@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0e6D+ZuGcVen",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Date formatting takes its time zone from the computer that runs the code, unless the code names a zone. So first find where the code runs.",
+    "situation": "A test formats a fixed moment and compares it with \"March 4\". It passes on the laptop of each developer in Sydney and fails on the build machine, which runs in UTC. The code under test names no time zone.",
+    "action": "Do not change the expected text to fit one machine. Name the intended time zone in the formatting code, so that each computer gives the same day.",
+    "difference": "The task is to repair a test that disagrees between two computers, and not to identify the source of a day on a page. The deciding fact is that the same code runs in two places, and there is no viewer or browser.",
+    "stopsWhere": "When the text of the date was already stored as plain text, no formatting occurs, so the zone of the present computer changes nothing. The principle also does not say which zone the users want.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An Express route runs on the server, so toLocaleDateString gives the day at the server\" names the marked source.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It follows the displayed route, the Date value and the finished page. \"The organizer's account\" is a different name for the account that created the talk, but a player can match the two at once.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It combines the default zone of the running computer with the place where an Express route runs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The browser is the natural choice for a display fault. The text says that it \"receives finished text, so it can no longer convert the date\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All statements are about the runtime or are advice, and none is presented as research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed in the evidence, so the check has no limit to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "For a date that is wrong at some hours, it says to \"tell the AI which hours fail, and where the code runs\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that Express builds the page, shows the call with no time zone and says that startsAt is a Date. The rest is knowledge of the platform.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause concerns the displayed code and no measured finding from a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general rule for date formatting, and sentence two applies the deciding fact that this route runs on the server.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the computer that runs the code explains a test that differs between a laptop and a build machine, and it gives the repair.", "suggestedFix": "" }
+  ]
+}

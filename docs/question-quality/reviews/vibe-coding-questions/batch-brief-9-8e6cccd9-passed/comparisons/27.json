@@ -1,0 +1,7 @@
+{
+  "questionKey": "JbXpJCtj0UPR",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask which cost follows the size of the table and which stays fixed. The reviewer names the reason, a limit in the application code after a full load. The question \"What grows for each visit\" asks for a difference between four quantities, so conceptual understanding fits, although prediction is also near.",
+  "flags": []
+}

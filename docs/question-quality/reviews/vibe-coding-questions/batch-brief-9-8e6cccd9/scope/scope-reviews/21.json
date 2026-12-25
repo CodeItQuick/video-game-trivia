@@ -1,0 +1,100 @@
+{
+  "questionKey": "WAElXnM7Eb61",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product page that an AI tool generated, and its screen reader users.",
+      "inEvidence": "300 UIs from three commercial models, and screen reader users.",
+      "standing": "match",
+      "explanation": "The HTML of the product page is a generated UI, and the question names the same affected users as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page \"passes an automated accessibility check\".",
+      "inEvidence": "Interfaces that \"can pass automated accessibility checks and still fail screen reader users\".",
+      "standing": "match",
+      "explanation": "The setup repeats the studied condition: the automatic check finds nothing, and a semantic problem stays.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The lamp photo with the alt text \"product image\" needs a better text.",
+      "inEvidence": "Semantic violations \"such as meaningless alt text\".",
+      "standing": "match",
+      "explanation": "\"product image\" is present but does not say what the photo shows, so it is the named type of violation. The other three texts give the function, the empty decoration or the content of the banner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A passed check does not mean that the alt text helps the user.",
+      "inEvidence": "Syntactic checkers cannot see the semantic violations.",
+      "standing": "match",
+      "explanation": "Both say that the automatic result is too positive, and that a judgment of meaning finds the remaining problem.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One page with one weak text, and no model or year.",
+      "inEvidence": "\"Models of 2025 to 2026\".",
+      "standing": "match",
+      "explanation": "The model years limit the count of 541 violations. The question does not use that count, and the lesson about the meaning of alt text does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of the four images still needs work.",
+      "inEvidence": "Moderate grade: a generated interface \"can\" pass and still fail.",
+      "standing": "match",
+      "explanation": "The question presents one page where this occurred, and the markup shows the weak text. That agrees with \"can\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and a \"2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The photo needs a better text for screen reader users.",
+      "inEvidence": "An analysis that counted semantic violations.",
+      "severity": "none",
+      "explanation": "The question identifies a violation. It does not say that the AI tool or the checker caused it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This page has a meaningless alt text.",
+      "inEvidence": "541 violations across 300 UIs.",
+      "severity": "none",
+      "explanation": "The alt attribute is visible in the setup, so the total for the corpus is not turned into a fact about one page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question says nothing about the frequency of weak alt texts.",
+      "inEvidence": "A count of violations in a sample.",
+      "severity": "none",
+      "explanation": "No word suggests that each page that passes a check has such a defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reader finds the weak text in the HTML.",
+      "inEvidence": "Categories of violations across the corpus.",
+      "severity": "none",
+      "explanation": "The question asks which image has the problem, not why the tool made it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and one product page.",
+      "inEvidence": "Three commercial models, and output of ChatGPT and Claude.",
+      "severity": "none",
+      "explanation": "The page is a single example of generated UI code, and the question gives no verdict on all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

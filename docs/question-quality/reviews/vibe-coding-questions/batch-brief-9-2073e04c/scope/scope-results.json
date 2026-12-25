@@ -1,0 +1,38 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon in 2025\" and \"ten design teams of 40 students\" read as observed teams, and \"team experiments of 47 students\" reads as an experiment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\" that compared advanced with introductory students."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

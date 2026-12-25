@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DsCg7T2ROVxN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A small requested repair can bring other edits, so compare the result with the version that you checked and look at every change.",
+    "situation": "An administrator will let an agent change one access rule in a cloud console. The console keeps no history, and the 80 present rules passed an audit last week.",
+    "action": "Export the rules before the agent starts. Export them again afterwards, and examine each difference between the two exports.",
+    "difference": "The task is to prepare a change in a system without history, not to select a Git command. The deciding fact is that no earlier version exists, so the person must create one first.",
+    "stopsWhere": "It gives little help when nobody checked the earlier version, because an unchanged line can then still be wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that git diff compares the working files with the earlier version and 'prints each changed line', which supports git diff prices.ts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 50 checked prices, the one repair, the rewrite and the four commands are all displayed. The number 49 follows from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the output to the need: if the diff shows one price, 'the other 49 are still the ones that you checked'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose git status learns that it shows that the file changed, 'but not which lines'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research. Its statements describe the behavior of tools.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence entry exists, so no population, year or sample is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is concrete: read the diff before you commit when an agent rewrites a file for one fix.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The commit of the checked file and the rewrite without a commit are both in the setup, and the reasons rest on them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "'A small repair can come with other edits' is a general caution and not a cause for a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the risk of other edits in a small repair, which is the situation here. The second sentence says how git diff compares with the committed version.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need to see every change beside a checked version tells an administrator to export access rules before an agent edits them.", "suggestedFix": "" }
+  ]
+}

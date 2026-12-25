@@ -1,0 +1,51 @@
+{
+  "questionKey": "n/TnbeKgaWzW",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A small function converts a title to a slug. Which new slug rule does not fit in that function and its test file, so that it is a separate piece of work for the agent?",
+  "inferredObjective": "The player can tell a rule on one string from a rule that depends on stored data, and splits the second one into its own task.",
+  "inferredConcept": "Split work where a pure transformation ends and a dependency on shared state begins.",
+  "givenInformation": [
+    "The function turns a post title into a URL slug.",
+    "One prompt and one test file were enough for it.",
+    "A new slug rule is added."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Length, characters and hyphens at the ends depend only on the title, so they extend the same pure function. Uniqueness needs the slugs of all other posts, so it needs a lookup or a database constraint and a test with existing data.",
+  "confidence": 0.95,
+  "decisiveClues": ["a function that turns a post title into a URL slug", "One prompt and one test file were enough."],
+  "assumedKnowledge": ["A uniqueness check needs access to the existing records, and a pure string function has no such access."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The function sees only the title and not the other posts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Uniqueness needs stored slugs and a way to handle a collision.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Each new rule needs its own test case, so each of the four rules fits.", "answer": "A", "removedByText": true, "resolvedBy": "The sentence \"One prompt and one test file were enough.\" sets the unit of work, and \"separate prompt\" asks for the rule that leaves that unit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A limit needs a decision about where to cut, such as at a word boundary, so it deserves its own prompt.", "assumptions": ["The cut is complex enough to be a separate task."], "contradictsScenario": false, "standing": "wrong", "reason": "The cut works on the one string that the function already has, and one more case in the same test file covers it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Accents, emoji and other alphabets make the character rule larger than it looks.", "assumptions": ["Transliteration is part of the rule."], "contradictsScenario": false, "standing": "wrong", "reason": "It is still a replacement in the same string function, with no other data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The function cannot know if another post has the slug. The rule needs a query, a collision strategy and a test with existing posts.", "assumptions": ["Posts are stored outside the function."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only rule that depends on data outside the title.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The trim interacts with other steps, such as a cut that leaves a hyphen at the end.", "assumptions": ["The interaction justifies separate work."], "contradictsScenario": false, "standing": "wrong", "reason": "A trim at the end of the same function solves it, and the same test file covers it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"with its own test\" has a second meaning, because each new rule normally gets its own test case. The setup speaks of a test file.",
+      "recommendation": "Write \"with its own test file\"."
+    }
+  ],
+  "verdict": "keep"
+}

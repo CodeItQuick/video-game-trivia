@@ -1,0 +1,26 @@
+{
+  "explanationKey": "jjidOIQX4GNR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A finding from an automated tester is a pointer to a place, and it becomes a fact only after you compare it with the thing itself.",
+    "situation": "An AI log analyzer says that last night's outage came from an expired database password. The on-call engineer wants to rotate the password now, which restarts three services. The log of successful database connections during the outage is available.",
+    "action": "Read the connection log first. If connections succeeded during the outage, reject the claim and do not rotate the password.",
+    "difference": "The task is to find the cause of an outage and to decide on a disruptive action, not to sort bug reports for a form. The deciding fact is a runtime log, not HTML semantics.",
+    "stopsWhere": "A report of an active leak of customer data. The check can take longer than the damage allows, so a reversible protection must come before the comparison.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"Send news\" stands outside a label and that only a label makes a click on the text tick the box. This makes the checkbox report true, and it calls the other three false.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The label, the button, type=\"email\" and type=\"password\" are all in the displayed form. The 120 academic websites belong to the study and are not presented as a part of the form.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a label connects text to its input, and this text has no label.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The button has no type attribute, so the submit report tempts most. The explanation answers with \"A button in a form submits it by default\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 85 percent stands in its own sentence with its test and \"one AI tester\". The advice follows after \"Next time\" and does not read as a result. The number agrees with the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The sentence names the year 2025, the 120 academic websites and the single tester. These are the limits that stop a player from applying 85 percent to each tool.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare each report with the code or the page before you fix or delete it\", which is a work habit and not a score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The form in the setup shows the missing label and each input type. The explanation adds only the default behavior of HTML.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the share of false reports and does not say why the tester made them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"a place to look, and not yet a bug\", and then gives the deciding fact that \"Send news\" is outside a label. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To treat an automated report as a place to look also decides what to do with an AI diagnosis of an outage.", "suggestedFix": "" }
+  ]
+}

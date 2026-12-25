@@ -1,0 +1,46 @@
+{
+  "questionKey": "SBi9AaXm8Xfn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You inherit a manual deployment from a colleague who leaves tomorrow. Which of her four commands is the one to run yourself before she goes?",
+  "inferredObjective": "The player sees that the upload needs AWS credentials and permissions that a clone does not contain.",
+  "inferredConcept": "In a handover, first test the step that depends on access outside the repository, while the owner can still help.",
+  "givenInformation": [
+    "The deployment runs from the laptop of the colleague.",
+    "The steps are npm ci, npm test, npm run build and aws s3 sync.",
+    "She leaves tomorrow.",
+    "You have a fresh clone of the repository."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The three npm commands work from files in the clone, but the upload needs credentials and bucket permissions that you possibly do not have. She can help to arrange those only before she leaves.",
+  "confidence": 0.95,
+  "decisiveClues": ["from her laptop", "She leaves tomorrow", "a fresh clone of the repository"],
+  "assumedKnowledge": ["aws s3 sync needs AWS credentials with rights on the bucket.", "Credentials are not kept in a repository.", "npm ci, npm test and npm run build normally need only the repository and the package registry."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The AWS access is set up on her laptop and not in the clone.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The scripts and the lockfile for the npm commands are in the repository.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The build also reads an uncommitted .env file on her laptop, so the build is the step at risk.", "answer": "A", "removedByText": true, "resolvedBy": "The setup mentions no such file, but it names an AWS command that always needs access from outside the clone." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A build that works on only one laptop is a common problem, for example because of an uncommitted environment file.", "assumptions": ["The build depends on a local file that is not in the repository."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup gives no sign of a local build dependency, and the upload needs outside access in every case.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Every later step needs the dependencies, so a failure here stops the whole deployment.", "assumptions": ["The install needs something that only she has, such as a private registry token."], "contradictsScenario": false, "standing": "wrong", "reason": "The lockfile is in the clone, and you can repeat the install at any time without her.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This is the only command that writes to a system outside the repository, and it needs credentials and rights.", "assumptions": ["Your access to the bucket is not proven yet."], "contradictsScenario": false, "standing": "defensible", "reason": "The clone cannot give you the access, and her departure removes the person who can sort it out.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Passing tests show that your copy of the app is healthy before you deploy.", "assumptions": ["The tests need her help to run."], "contradictsScenario": false, "standing": "wrong", "reason": "The tests come with the clone, so you can run and repair them after she leaves.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most important", "decidedBy": "Which step is most likely to need the colleague, because the question says 'while she is still here'.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

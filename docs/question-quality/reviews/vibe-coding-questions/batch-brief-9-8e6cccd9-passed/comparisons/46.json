@@ -1,0 +1,7 @@
+{
+  "questionKey": "WJ0CadThnVPb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two objectives are nearly equal: order two releases by how easily each one can be corrected. The answers are four schedules, and the setup gives the deadline and the goal, so practical-application fits. The player must know that a website changes at once and an installed app does not, which is the knowledge that the author expects. The text does not state this difference, so it does not give the key away.",
+  "flags": []
+}

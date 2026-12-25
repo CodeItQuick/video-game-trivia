@@ -1,0 +1,38 @@
+{
+  "questionKey": "lb3UX1g9UAYr",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The invoice query was written for one company, and now two companies share the table. Which expectation about the page of company A is no longer true?",
+  "inferredObjective": "The player can see that a query without a tenant filter shows the data of another customer.",
+  "inferredConcept": "In a shared database, each query must limit its rows to the current tenant.",
+  "givenInformation": ["Two companies share one database", "The page shows every row of the query", "The query filters only on status", "The query sorts by due_date", "The user signs in as company A"],
+  "selectedAnswer": "A",
+  "selectedReason": "The WHERE clause names only the status, so open invoices of company B also come back. The filter and the sort still satisfy the other three checks.",
+  "confidence": 0.98,
+  "decisiveClues": ["Now company B joins company A in the same database", "WHERE status = 'open'", "The invoice page shows every row that this query returns"],
+  "assumedKnowledge": ["How WHERE and ORDER BY act, with ascending order as the default"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Company B has at least one open invoice", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No row-level security in the database filters the rows by company", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The page adds no filter after the query", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Nothing in the query refers to a company, so the page mixes the invoices of both.", "assumptions": ["Company B has open invoices"], "contradictsScenario": false, "standing": "defensible", "reason": "The query returns open invoices of every company, and the page shows them all.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A generated page can show invoices with the wrong status.", "assumptions": ["Paid invoices keep the status 'open'"], "contradictsScenario": true, "standing": "wrong", "reason": "The WHERE clause keeps only open invoices.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rows of a new company can push out some invoices of company A.", "assumptions": ["The query has a limit"], "contradictsScenario": true, "standing": "wrong", "reason": "The query has no LIMIT, so every open invoice of company A comes back among the others.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The query does not say ASC, so the order can seem uncertain.", "assumptions": ["The default order is descending"], "contradictsScenario": true, "standing": "wrong", "reason": "ORDER BY sorts ascending by default, so the earliest date is first.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Cy+AwoxliD/d",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate the returned groups from the line that the chart draws between them. The reviewer names the GROUP BY rule in the objective, and the author lists the same rule as required knowledge. The question asks what the idea of a missing group means for the table, so conceptual understanding fits.",
+  "flags": []
+}

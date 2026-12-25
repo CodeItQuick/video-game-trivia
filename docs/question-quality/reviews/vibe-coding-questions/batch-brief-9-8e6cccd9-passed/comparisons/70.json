@@ -1,0 +1,7 @@
+{
+  "questionKey": "aQ1JCDR0fbF2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements use a second test run without the uncommitted edits to decide if the fault is new or old. The log shows the run and does not say what it proves, so the player must draw the conclusion. The player goes from two failures back to the source of the fault, which is a diagnosis. The effect of git stash is required knowledge, but the inference from the second failure is still necessary.",
+  "flags": []
+}

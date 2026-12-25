@@ -1,0 +1,7 @@
+{
+  "questionKey": "JpXsnzT/5CVu",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to separate a login from the right to open one specific invoice. The remark of the reviewer about the translation only adds that the gap stays in the prompt. The player applies the difference to the changed URL and does not recite a definition, so the terms are part of the objective and conceptual-understanding fits.",
+  "flags": []
+}

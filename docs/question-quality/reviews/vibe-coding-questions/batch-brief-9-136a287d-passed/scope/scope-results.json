@@ -1,0 +1,128 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2023 experiment', 'a 2024 quasi-experiment with 50 learners', and a study in which 'technical expertise ... predicted success'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study', and what 'more than 900 CS1 students' did when prompts failed. No assigned conditions are named"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'team experiments of 47 students' beside 'a four-week student hackathon in 2025' and 'ten design teams of 40 students'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 dataset of almost 18,000 open-source sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study', which compares participants under different tools"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'five AI design tools with 50 UIs in 2025', '84 percent of ChatGPT-built sites from 88 developers had violations' and builders 'tested with a screen reader', which are analyses of produced artifacts"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

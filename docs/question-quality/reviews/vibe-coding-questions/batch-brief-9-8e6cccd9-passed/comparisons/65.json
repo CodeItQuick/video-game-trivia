@@ -1,0 +1,7 @@
+{
+  "questionKey": "f9xDVLqfonsq",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The reviewer's concept, a defect is a result that contradicts a stated requirement, is the author's comparison with a written goal. The answer about two seconds tests the other side, a matter that the spec leaves to the owner. Status code classes are necessary but not sufficient, because the player must also compare each result with the spec. The player finds where the idea of a written goal stops, so conceptual understanding fits.",
+  "flags": []
+}

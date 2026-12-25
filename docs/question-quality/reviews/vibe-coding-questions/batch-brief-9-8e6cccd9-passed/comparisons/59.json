@@ -1,0 +1,7 @@
+{
+  "questionKey": "DoLygmrR2xPV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Each objective is about a CSS selector that does not match its element and the edit that corrects it. The four answers are actions, and the request for the smallest edit is the limit, so practical-application fits. The player must see that the button has an id and no class, which is the skill that the objective names.",
+  "flags": []
+}

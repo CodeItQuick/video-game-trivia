@@ -1,0 +1,7 @@
+{
+  "questionKey": "EypR9dH3crKH",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read the TypeError and name what it proves, that user is undefined. The written one is wider, because it adds the use of that fact in the next request, and the question text has this frame. The answers are conclusions from a shown message, so evidence-interpretation fits. The player needs to know how JavaScript reports a read on undefined, which the author expects.",
+  "flags": []
+}

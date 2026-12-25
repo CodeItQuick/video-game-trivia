@@ -1,0 +1,7 @@
+{
+  "questionKey": "ofYgzcNtziLF",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the input that makes the fault visible. The written one describes the check by a colleague who cannot read code, and the blind one names the || mechanism behind it. The player works out which order gives a different result, so prediction fits.",
+  "flags": []
+}

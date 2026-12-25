@@ -1,0 +1,7 @@
+{
+  "questionKey": "wfG9L7xpwvtV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements concern a test that passes because its expected value repeats the fault of the route. The written one adds that one author made both, and the setup says that the agent wrote both. The answers are causes of a missed leak, so diagnosis fits.",
+  "flags": []
+}

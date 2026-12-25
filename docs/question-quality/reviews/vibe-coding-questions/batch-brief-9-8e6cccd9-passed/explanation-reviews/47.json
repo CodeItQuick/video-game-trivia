@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6onOI+ldGLF5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Separate checks do not prove a connection, because each one uses an input that the tester chose. Check the second part with the real output of the first.",
+    "situation": "One team tested a nightly export that writes dates as day/month/year. Another team tested the report loader with a sample file that it typed itself, with month/day/year. Both teams report success, and the launch is tomorrow.",
+    "action": "Before the launch, load a file that the export really produced, and compare some dates in the report with the source.",
+    "difference": "The parts are two systems of two teams that exchange a file. The deciding fact is a sample file typed by hand with another date order, and no JavaScript type conversion occurs.",
+    "stopsWhere": "It gives no help when the parts exchange correct data but fail for another reason, such as two jobs that run at the same time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"readQuantity returns the string \"2\", and the second check used the number 2\" says that the returned type was never tried.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The values \"2\", 2 and \"21\" and both function names come from the displayed code.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the untested string to the wrong result: + \"joins text when one side is a string\", so the output is \"21\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea about digits is answered by \"The quantity is 2 in both cases, so its size is not the cause\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text explains a language rule and reports no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence field holds no claim.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Check the second part with a real result of the first part\" is a test habit that the player can use at once.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The body of addFreeItem is not displayed, but the addition of 1 follows from the shown results 3 and \"21\". So \"2\" + 1 is an inference and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The stated cause is how JavaScript handles +, which is subject knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"each check uses its own input\" and then names the string and the number of this case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice about real output decides how to check an export and a loader before a launch.", "suggestedFix": "" }
+  ]
+}

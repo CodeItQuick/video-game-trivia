@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9oc32gix/Kf/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "While a trusted old version is available, run the replacement beside it on real work, use the old result, and compare before you switch.",
+    "situation": "A team wants an AI model to sort support tickets into queues. The person who sorts them now is accurate and stays until the end of the month. A ticket in the wrong queue looks like any other ticket.",
+    "action": "Let the model label each ticket while the person still decides the queue. Compare the two labels, and switch only after the differences are acceptable.",
+    "difference": "The trusted version is a person and the task is classification of tickets. The deciding fact is the time that the person still works there, and no exception handling is involved.",
+    "stopsWhere": "It gives wrong advice when the new version has effects of its own, such as a second payment, because a run beside the old version then does harm.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With both calls, each live order compares the two totals, and the customer still gets the correct one\" supports the marked change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The fallback, the swapped calls, the log in the catch block and the type check are all displayed code or answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both halves of the reason: a comparison finds a wrong total that throws nothing, and the returned old total protects the customer.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A log in the catch block records crashes only\", after the statement that a wrong total \"is a normal return value\", corrects the player who wanted an alert there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All statements are about the code or are advice, and none is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With empty evidence, there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare before you switch\" is a practice that a player can use for any replacement of code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that oldTotal is correct and can stay, and it shows the catch block.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes describe how try and catch work, not why a study found something.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the idea of a parallel run to the deciding fact that \"a correct old version still exists\". The second adds why the present fallback is not enough.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The parallel run also decides how to introduce a model beside a person who sorts tickets.", "suggestedFix": "" }
+  ]
+}

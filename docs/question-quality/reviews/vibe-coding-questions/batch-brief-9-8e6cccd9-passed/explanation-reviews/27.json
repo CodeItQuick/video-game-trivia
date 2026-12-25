@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JjZ/nHPcwSF3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Code that is fast now can become slow only because its data grows, so find the work that follows the data and test with a realistic future amount.",
+    "situation": "A nightly job compares each new contact with every stored contact to find duplicates. It takes two minutes with 5,000 contacts. The company imports 20,000 contacts each month, and the job must end before 6:00.",
+    "action": "Estimate the contacts after a year, run the job with that amount, and change the comparison before the import if it does not end in time.",
+    "difference": "The task is to plan the run time of a batch job against a deadline. The deciding fact is the number of comparisons in the application, not a query that loads rows which a later line discards.",
+    "stopsWhere": "It gives no useful advice when the data has a fixed small size, such as a list of countries. A test with a year of growth then finds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The database sends the whole table to the server on every visit\" is the growing number of loaded rows.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the displayed query, the slice call and the 50 rows, and to requests and queries from the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the missing LIMIT together with the order of the steps: slice cuts the array only after the load.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the rows of the browser, it says that slice runs on the server first, so the browser \"always receives 50 rows\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All statements come from the code or are advice. No study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to estimate the rows of a year and to test the page with that many.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The growth of the table and the full code are in the setup. The \"first week\" is a general illustration and not a fact that the answer uses.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The described cause is the behavior of a query and of slice, not of a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with slowdown through data growth alone, then points at the query with no LIMIT.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The estimate of future data also decides what to do with a duplicate search that must meet a nightly deadline.", "suggestedFix": "" }
+  ]
+}

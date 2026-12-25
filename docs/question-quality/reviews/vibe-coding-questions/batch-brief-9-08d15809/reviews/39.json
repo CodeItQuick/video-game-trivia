@@ -1,0 +1,60 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A long, patched prompt with a contradiction always blocks the aisle. A short, fresh prompt to the same tool always frees it but omits two seats. What can you conclude from this?",
+  "inferredObjective": "The player can draw a conclusion that is no wider than the evidence: the prompt and not the tool causes the aisle fault.",
+  "inferredConcept": "Contradictory patches in a prompt cause faults, and a comparison with a fresh prompt isolates them",
+  "givenInformation": [
+    "The old request has 20 lines, and two of them disagree about the aisle",
+    "The old request always gives chairs in the aisle",
+    "The new request has six lines and goes to the same tool",
+    "The new request gives a free aisle, but two guests have no seat",
+    "Each result was the same in three runs"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The same tool frees the aisle with another request, so the tool is able to do it. The stable difference between the requests, with a contradiction about the aisle in the old one, points at the old request.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "two of them disagree about the aisle",
+    "gives the same tool six new lines",
+    "The aisle is now free",
+    "Each request gave the same result in three runs"
+  ],
+  "assumedKnowledge": [
+    "Contradictory instructions make the output of an AI tool unreliable for that point"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The tool is the same for both requests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The difference is not chance", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The long request holds many corrections, and only the aisle is still wrong.", "assumptions": ["One more line settles the contradiction"], "contradictsScenario": false, "standing": "wrong", "reason": "No run tested one more line. The request grew by corrections and now contradicts itself, so the results do not support this forecast.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The short request did better on the aisle, and length is the most visible difference.", "assumptions": ["Length alone caused the change"], "contradictsScenario": true, "standing": "wrong", "reason": "The content changed too, and the request with six lines still leaves two guests without a seat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One tool, two requests, two stable results: the request makes the difference for the aisle.", "assumptions": ["The three runs are typical"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from the comparison, and it claims nothing about a complete plan.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each request gave a plan with a fault, so the fault only changed its place.", "assumptions": ["Two requests show the limit of the tool"], "contradictsScenario": false, "standing": "wrong", "reason": "Two failed plans do not prove that no request can work, and nobody corrected the new request yet.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the old request gets in the way", "developerSays": "the old request causes the aisle fault" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"gets in the way\" are vague beside a text about chairs in an aisle, and they do not say what the old request does.",
+      "recommendation": "Write \"and the old request causes the fault\"."
+    }
+  ],
+  "verdict": "keep"
+}

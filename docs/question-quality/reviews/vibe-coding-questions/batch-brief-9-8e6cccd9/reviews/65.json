@@ -1,0 +1,44 @@
+{
+  "questionKey": "f9xDVLqfonsq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Given a short spec for an orders API, which observed behavior clearly breaks the spec, so that no product decision is necessary?",
+  "inferredObjective": "The player can map status codes to their classes and compare a result with a written spec.",
+  "inferredConcept": "A tester can call a result a defect only when it contradicts a stated requirement.",
+  "givenInformation": [
+    "The owner accepts any API that meets the spec.",
+    "Each response is JSON.",
+    "An unknown order returns a client error.",
+    "A new order returns a success status."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A 500 is a server error, and the spec requires a client error for an unknown order.",
+  "confidence": 0.98,
+  "decisiveClues": ["An unknown order returns a client error", "The product owner accepts any orders API that meets the spec."],
+  "assumedKnowledge": ["4xx codes are client errors, 5xx codes are server errors and 2xx codes are success."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The three listed rules are the whole spec.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A 500 belongs to the server errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any behavior that annoys users is a bug, also when the spec does not mention it.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the owner accepts any API that meets the spec, and the spec has no time limit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Somebody who expects a plain 200 sees a 201 as a deviation.", "assumptions": ["The spec demands exactly 200."], "contradictsScenario": true, "standing": "wrong", "reason": "201 Created is a success status, so it meets the rule for a new order.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The spec names the class of the error, and the API returns the other class.", "assumptions": ["500 is not a client error."], "contradictsScenario": false, "standing": "defensible", "reason": "It directly breaks the rule for an unknown order.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An error status looks like a failure of the API in a test report.", "assumptions": ["The spec wants no error for an unknown order."], "contradictsScenario": true, "standing": "wrong", "reason": "404 is a client error, which is what the spec requires.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two seconds is slow for a list, and users notice it.", "assumptions": ["A limit for the response time exists."], "contradictsScenario": false, "standing": "wrong", "reason": "The spec states no time limit, so the owner must decide if this is too slow.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

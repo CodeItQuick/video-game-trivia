@@ -1,0 +1,7 @@
+{
+  "questionKey": "58fq7RRN4qOE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both are about the source code as the starting point for an agent that extends an existing app. The reviewer adds that a clone also brings related files, which is a detail of the same concept. The player chooses one item by what each artifact contains, and that is the written task.",
+  "flags": []
+}

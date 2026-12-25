@@ -1,0 +1,47 @@
+{
+  "questionKey": "NSNAGyz0luvi",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The CSV export never worked, but the order list does. Which route or action delivers the order data tonight, when the format does not matter?",
+  "inferredObjective": "The player can see which code path is known to work and use it instead of one more repair of the broken path.",
+  "inferredConcept": "When a deadline is near, meet the real need through a part that already works and go around the broken part.",
+  "givenInformation": [
+    "The export was empty from the first version on",
+    "Five repairs failed",
+    "The app shows all orders on screen",
+    "The manager accepts any format, tonight",
+    "/orders returns getOrders() as JSON",
+    "/export returns joinRows(getOrders())"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both routes call getOrders, and the screen shows that the order data is available. The only extra step of the export is joinRows, so /orders gives the data without the suspect step, and JSON is acceptable.",
+  "confidence": 0.97,
+  "decisiveClues": ["The app lists all orders on screen", "in any format", "has been empty since the first version", "res.json(await getOrders());"],
+  "assumedKnowledge": ["A GET route that returns JSON can be opened in a browser and saved", "A different client does not change what the server computes"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The manager accepts JSON", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says \"in any format\"" },
+    { "text": "The list on screen gets its data through getOrders", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "You can reach /orders yourself as a user or developer of the app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The task is to deliver a working CSV file tonight", "answer": "D", "removedByText": true, "resolvedBy": "The words \"in any format\" drop the need for CSV" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The route already gives every order, needs no code change and takes a minute.", "assumptions": ["JSON is acceptable", "The screen uses this data"], "contradictsScenario": false, "standing": "defensible", "reason": "It avoids joinRows, the only step that the working list does not share with the export.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the download code in the browser empties the file, a direct request with curl gets the real CSV.", "assumptions": ["The server response is good and only the browser part is broken"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing points to the browser part. The request runs the same joinRows call, while /orders is known to have the data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Five failed repairs possibly made the code worse, and a restore is a usual way out.", "assumptions": ["The export worked before the repairs"], "contradictsScenario": true, "standing": "wrong", "reason": "The export was empty in the first version too, so the restored code gives an empty file.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A script outside the server removes the route and the browser from the problem.", "assumptions": ["joinRows itself is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "It keeps the one step that is under suspicion and adds work, when plain JSON is enough.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

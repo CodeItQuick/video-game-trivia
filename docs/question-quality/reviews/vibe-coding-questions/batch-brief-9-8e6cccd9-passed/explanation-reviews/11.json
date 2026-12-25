@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GxHqr8KKBkel",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Code gives a word its own literal meaning until the prompt defines the word, so state your meaning and add an example input that must fall under it.",
+    "situation": "You ask an agent for a report of \"active\" customers. The generated query counts everyone whose account is not closed. The sales team means customers who placed an order in the last 90 days, and the report lists people who did not buy for two years.",
+    "action": "Define \"active\" in the prompt as an order in the last 90 days, and add a sample customer with an old order who must not appear.",
+    "difference": "The task is a report query and not the validation of an input. The deciding fact is a business definition with a time window, and not how a string check treats whitespace.",
+    "stopsWhere": "It gives no advice when the prompt already defines the word exactly and the code implements the definition wrongly. The defect is then in the code, and a clearer word does not repair it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"trim() removes the spaces at both ends, and then nothing is left to save\" supports the rule that rejects a length of 0 after trim(). No sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the generated check, the three spaces, and the length, null or undefined, and required answers. All of them are on the screen, and no answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"A space is a character, so three spaces pass\", and trim() removes those characters before the length is measured.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The required attribute looks like the standard way to refuse an empty field. The text says that it \"also accepts spaces, because the input has a value\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable habit: with a word such as empty, \"add an input that must count as empty\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The check against '' and the saved name of three spaces are both in the setup. The behavior of trim() and required is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The causes in the text describe how strings and form inputs work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that code uses its own meaning of a word. The second gives the deciding fact: the generated check takes empty as a string with no characters.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an undefined word decides what to write about \"active\" customers in a report, which has no string check in it.", "suggestedFix": "" }
+  ]
+}

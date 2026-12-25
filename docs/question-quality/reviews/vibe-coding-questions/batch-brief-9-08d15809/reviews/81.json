@@ -1,0 +1,59 @@
+{
+  "questionKey": "Eew3dGCDtapc",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An owner exports the orders from a hosted AI app builder and then closes the account, which deletes the code and the orders there. Which of the two things does he still have to take to a new provider?",
+  "inferredObjective": "The player can tell which parts of a hosted app survive an account closure, by a comparison of what the export covers with what the platform deletes.",
+  "inferredConcept": "Vendor lock-in: an export of data is not an export of the software",
+  "givenInformation": [
+    "The platform keeps the code and the orders.",
+    "The platform deletes both when an account closes.",
+    "The export button saves the orders.",
+    "The owner clicks export and then closes the account.",
+    "The owner still owns the web address."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The export covers the orders only. The code existed only on the platform and was deleted with the account, so the orders are all that he can move.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "it deletes both when an account closes",
+    "Its export button saves the orders."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The export button does not also save the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the button saves the orders and names nothing else." },
+    { "text": "The export gives the owner a file outside the platform.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The owner has no other copy of the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The export saves the orders inside the platform, so the closure deletes the export too.", "answer": "B", "removedByText": true, "resolvedBy": "The word \"export\" means a copy that leaves the platform, and the platform already keeps the orders without the button." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "He exported the orders before the closure, and nothing exported the code.", "assumptions": ["The export is a file that he holds"], "contradictsScenario": false, "standing": "defensible", "reason": "Each half of the answer follows from one stated fact.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The closure deletes both, so nothing is left on the platform to move.", "assumptions": ["The export did not leave the platform"], "contradictsScenario": true, "standing": "wrong", "reason": "He clicked export before he closed the account, so a copy of the orders exists.", "resolvedBy": "" },
+    { "answer": "C", "argument": "He made an export and he still owns the address, so the whole shop looks portable.", "assumptions": ["The export contains the code"], "contradictsScenario": true, "standing": "wrong", "reason": "The button saves the orders only, and an address does not contain the code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "He built the app and owns its address, so he can point the address to a new host.", "assumptions": ["He has the code outside the platform"], "contradictsScenario": true, "standing": "wrong", "reason": "The code was on the platform and was deleted, and the orders are the part that he saved.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The price doubles, so", "reason": "The motive for the closure does not change what survives it." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The price doubles, so\" gives only the motive. The player drops it at once.",
+      "recommendation": "Remove the clause and start the sentence with \"The owner clicks export\"."
+    }
+  ],
+  "verdict": "keep"
+}

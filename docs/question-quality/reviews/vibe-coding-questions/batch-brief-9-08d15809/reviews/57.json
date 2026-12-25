@@ -1,0 +1,65 @@
+{
+  "questionKey": "ewmouh9wWFfq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI says that its tests pass, and the same claim was wrong last month. What do I do myself before I send the next export?",
+  "inferredObjective": "The player verifies the real output directly and does not rely on a report from the tool that made it.",
+  "inferredConcept": "Independent verification of the actual output",
+  "givenInformation": [
+    "The AI built the export and says that all tests pass",
+    "Last month it said the same, and the file had no addresses",
+    "In a study, developers handed checks to the AI instead of checking the output themselves"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only B looks at the real file. The other three rely on a message of the app or on a statement of the AI, and such a statement was wrong last month.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Last month it wrote the same, and the print shop got a file with no addresses.",
+    "instead of checking the output themselves"
+  ],
+  "assumedKnowledge": [
+    "Passing tests cover only what the tests check"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The test report of the AI did not catch the missing addresses", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A few rows are enough to see a field that is missing everywhere", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "You run the export yourself, so you do not depend on the AI.", "assumptions": ["The success message checks the content of the file"], "contradictsScenario": false, "standing": "wrong", "reason": "The message shows that the export finished and not that the addresses are in the file.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A look at real rows shows at once if the addresses are there.", "assumptions": ["The fault affects most rows"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step in which a person checks the output.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fresh run with a full report shows more than one sentence about the result.", "assumptions": ["The tests cover the addresses"], "contradictsScenario": true, "standing": "wrong", "reason": "The same tests passed when the addresses were missing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A list of the fields aims at the exact fault of last month, a missing field.", "assumptions": ["The list of the AI agrees with the file"], "contradictsScenario": false, "standing": "wrong", "reason": "It is another statement of the AI. The field can be in the code and still be empty in the file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In a study of chats in such editors, developers handed checks to the AI instead of checking the output themselves.", "reason": "The false report of last month already shows why the player must look at the file." }
+  ],
+  "unclearPhrases": [
+    { "quote": "this habit", "developerSays": "trusting the AI's test report" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The study sentence stands beside the facts of the choir app and is about the decision itself. The player must weigh it, but the wrong file of last month is enough. Its words \"instead of checking the output themselves\" also point strongly at the answer that opens the file.",
+      "recommendation": "Delete the study sentence."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"this habit\" refers to developers in a study, but the question is about your own next step. The player looks back to find the habit.",
+      "recommendation": "Ask \"What do you do before the next file goes to the print shop?\""
+    }
+  ],
+  "verdict": "reword"
+}

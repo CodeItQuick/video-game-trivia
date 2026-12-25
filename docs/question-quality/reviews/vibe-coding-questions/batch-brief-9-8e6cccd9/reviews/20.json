@@ -1,0 +1,62 @@
+{
+  "questionKey": "9Wueeg3QrGBI",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A prompt names a JavaScript Date call for each part of a date. Two tools followed it exactly. Which of the four calls gives a wrong value on the page?",
+  "inferredObjective": "The player knows that getMonth() counts from 0, and sees that an error in the prompt goes into each output that follows it.",
+  "inferredConcept": "Agreement between two outputs does not prove correctness when both come from the same faulty instruction",
+  "givenInformation": [
+    "Two tools got the same prompt and followed each line.",
+    "Their pages agree.",
+    "The lines use getFullYear(), getMonth(), getDate() and getHours()."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "getMonth() returns 0 to 11, so the page shows a month number that is one too low. The other three calls return the value that their label names.",
+  "confidence": 0.98,
+  "decisiveClues": ["Month number: now.getMonth()"],
+  "assumedKnowledge": ["getMonth() returns 0 for January", "getDate() returns the day of the month, and getDay() returns the weekday", "getHours() returns 0 to 23"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The four lines are the lines of the prompt.", "kind": "stated", "changesAnswer": false, "resolvedBy": "The question says \"Which line of the prompt\"." },
+    { "text": "A page shows January as month 1.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The block shows what the two pages contain or print, and not the prompt.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"line of the prompt\", and its answers name the four lines of the block." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The Date API has an old getYear() that returns the wrong year, so the year is a known trap.", "assumptions": ["The line uses getYear()"], "contradictsScenario": true, "standing": "wrong", "reason": "The line uses getFullYear(), which returns the four-digit year.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The names getDate() and getDay() are easy to confuse, and getDate() sounds like the full date.", "assumptions": ["getDate() does not return the day of the month"], "contradictsScenario": true, "standing": "wrong", "reason": "getDate() returns 1 to 31, which is what the line asks for.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An hour from 0 looks one too low, or needs a 12-hour format.", "assumptions": ["The page must use another range"], "contradictsScenario": true, "standing": "wrong", "reason": "The line asks for 0 to 23, and getHours() returns that range.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The method counts from 0, so December shows as 11 on both pages.", "assumptions": ["Readers expect months 1 to 12"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only call whose result differs from the usual value, and the line has no + 1.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "and their pages agree", "reason": "The faulty call is visible in the lines. The agreement does not help to pick or reject an answer." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Both followed each line, and their pages agree:", "developerSays": "Both followed the prompt exactly. These are its lines:" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The block comes directly after \"and their pages agree:\", so it looks like the content or the output of the pages. The setup never says that it is the prompt. Only the words \"line of the prompt\" in the question show that, and the player goes back to read the block again.",
+      "recommendation": "Introduce the block as the prompt, for example: \"You gave two AI tools this prompt for a page that shows the current date and time:\". Put the sentence about the tools after the block."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and their pages agree\" does not change the steps to the answer. The words \"Both followed each line\" already put the fault in the prompt.",
+      "recommendation": "Delete \"and their pages agree\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "/e+vIN3f5pZN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two people book one slot from pages that both loaded while it was free. What does this table do with the second INSERT?",
+  "inferredObjective": "The player can see that a table without a unique constraint accepts a double booking.",
+  "inferredConcept": "A check in the interface becomes stale, so the database must enforce uniqueness itself.",
+  "givenInformation": ["The page checks the slot only when it loads", "The button only runs an INSERT", "The primary key is a SERIAL id", "slot is NOT NULL and has no UNIQUE constraint", "Both users loaded the page while the slot was free"],
+  "selectedAnswer": "B",
+  "selectedReason": "The second INSERT gets a new id and a slot that is not NULL, so it breaks no constraint. The table then holds two bookings for one slot.",
+  "confidence": 0.98,
+  "decisiveClues": ["The button only runs an INSERT into this table", "id SERIAL PRIMARY KEY", "slot TIMESTAMP NOT NULL"],
+  "assumedKnowledge": ["A primary key makes only its own column unique", "SERIAL gives each row a new id", "NOT NULL rejects only missing values", "INSERT never overwrites a row by itself"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The table has no other constraint, index or trigger than the ones shown", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The click does not check the slot again", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The slot column has a constraint, and the slot is no longer available.", "assumptions": ["NOT NULL checks if a value is taken"], "contradictsScenario": true, "standing": "wrong", "reason": "NOT NULL only demands a value, and the second INSERT supplies one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No constraint covers duplicate slots, so the row goes in.", "assumptions": ["The schema shown is complete"], "contradictsScenario": false, "standing": "defensible", "reason": "The new row has its own id and a valid slot.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A primary key prevents duplicates in the table.", "assumptions": ["The primary key includes slot"], "contradictsScenario": true, "standing": "wrong", "reason": "The primary key is id, which is different for each row.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The last write wins in many systems, so the later booking can take over.", "assumptions": ["The statement is an upsert"], "contradictsScenario": true, "standing": "wrong", "reason": "A plain INSERT adds a row and never changes an existing one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

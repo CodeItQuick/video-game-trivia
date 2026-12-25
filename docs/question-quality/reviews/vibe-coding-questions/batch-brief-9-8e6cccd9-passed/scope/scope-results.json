@@ -1,0 +1,293 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ProjDevBench with six agents in 2026\". The second source is a \"backend constraint study\" that names root causes, and the boundary does not describe its method further."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs\" and \"a 2025 study of 18 users in which tests ... improved detection of issues\". The words show set tasks and a comparison, but they do not state a random assignment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and a \"2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 study of 300 artifacts from three coding agents\", with a measured share that \"ran out of the box in a clean environment\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score of 0.553\" is a benchmark, while \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" count failures in generated work"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\", with scores over fixed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\", where the ease of two types of task is compared for a model. The name is the main sign, because the boundary gives no more detail"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "claimIds": [
+        "vibe_coding-96"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models' and 'Interaction2Code, 127 pages and 374 interactions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools': the claim compares output with and without the accessibility request, and it also scores the output of tools"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an 'evaluation of ChatGPT and Claude output' with 'expert review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

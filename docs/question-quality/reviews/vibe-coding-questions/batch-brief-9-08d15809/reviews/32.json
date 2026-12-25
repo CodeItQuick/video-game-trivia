@@ -1,0 +1,55 @@
+{
+  "questionKey": "JMoUxQ1vb72D",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A form confirms before it sends the message and never looks at the result of the send. The mail service now rejects everything. What does the visitor see?",
+  "inferredObjective": "The player can trace the order of events and see that a success message shown before the send says nothing about the send.",
+  "inferredConcept": "A success message that does not depend on the result hides a silent failure",
+  "givenInformation": [
+    "The thank-you text appears as soon as the visitor presses Send",
+    "The message goes to the mail service after that",
+    "The form ignores the reply of the service",
+    "The service refuses each message from Friday on",
+    "The test is on Saturday"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The text appears before the mail service is involved, and the refusal is ignored. Neither the text nor its timing can change.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "as soon as a visitor presses Send",
+    "The form then passes the message to a mail service, and it ignores the reply"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The form shows the text before it contacts the service", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The form does nothing with a refusal", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody changed the form between Friday and Saturday", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The page confirms first and sends later, so a broken service leaves the page as it was.", "assumptions": ["The form is unchanged"], "contradictsScenario": false, "standing": "defensible", "reason": "Both the order of the steps and the ignored reply are given.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A refused request normally comes back as an error, and a good form shows it.", "assumptions": ["The form reads the reply"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the form ignores the reply.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A failing service can be slow or cause retries, and the page then waits.", "assumptions": ["The text waits for the service"], "contradictsScenario": true, "standing": "wrong", "reason": "The text appears before the message is passed on, so the speed of the service has no effect.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many forms keep the input after a failed send so that the visitor can try again.", "assumptions": ["The form notices the failure"], "contradictsScenario": true, "standing": "wrong", "reason": "The form never notices the failure, and it already showed the thank-you text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The answer says \"as quickly as on Thursday\", but the setup never names Thursday. The player must work out that it means the last day before the fault.",
+      "recommendation": "Write \"as quickly as before the fault\"."
+    }
+  ],
+  "verdict": "keep"
+}

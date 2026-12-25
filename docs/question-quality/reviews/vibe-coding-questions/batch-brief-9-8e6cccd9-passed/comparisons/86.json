@@ -1,0 +1,7 @@
+{
+  "questionKey": "wkTdFE2yFAFp",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Each objective asks the player to find the behavior fault that a check of the look cannot show. The written one names the trial, and the blind one names the static image and the unconnected dropdown. The question asks which fault \"the screenshots\" missed, and the player finds it in the markup. Diagnosis fits, because the player examines the code to find the fault. The required HTML knowledge is listed by the author, and no study result is necessary.",
+  "flags": []
+}

@@ -1,0 +1,57 @@
+{
+  "questionKey": "4gphPvZGexpV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A chart hides three months of missing counter data behind an interpolated line. Which claim rests on real measurements only?",
+  "inferredObjective": "The player separates measured points from values that the chart code filled in, and accepts only claims that the measured points prove.",
+  "inferredConcept": "Interpolated values are not evidence",
+  "givenInformation": [
+    "The line goes from 900 in March to 1,300 in July",
+    "The counter was broken only in April, May and June",
+    "The AI code drew a straight line across the broken months",
+    "The page does not tell the reader about the gap"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "March and July are the only two measured months, and 1,300 is more than 900. Each other claim needs a value from April, May or June, which nobody counted.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The door counter was broken only in April, May and June.",
+    "The line climbs evenly from 900 in March to 1,300 in July."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The counter worked in March and in July.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The word \"only\" in the sentence about the broken counter" },
+    { "text": "The chart shows the real counter values for March and July.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the chart shows, not what the counter measured.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"does the counter support\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The line is smooth through the spring, so no drop is visible.", "assumptions": ["The line in the spring months shows measured visits"], "contradictsScenario": true, "standing": "wrong", "reason": "The spring line is drawn by code, so a drop in April or May leaves no trace in it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both end points were counted, and 1,300 is higher than 900.", "assumptions": ["The counter worked in March and July"], "contradictsScenario": false, "standing": "defensible", "reason": "It compares two measured months and uses no filled-in value.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The middle of 900 and 1,300 is 1,100, and May is the middle month.", "assumptions": ["Visits grew at a constant rate"], "contradictsScenario": true, "standing": "wrong", "reason": "The number is the midpoint of the drawn line. The counter was broken in May.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The chart rises at each month, and the total did rise.", "assumptions": ["The three months in the middle follow the line"], "contradictsScenario": true, "standing": "wrong", "reason": "A higher end point does not prove a rise in each month between, and those months have no count.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "and the page does not say so", "reason": "The player already knows about the gap, so the silence of the page changes no step." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \"and the page does not say so\" describes a fault of the page, but the question asks only what the counter supports.",
+      "recommendation": "Delete the clause."
+    }
+  ],
+  "verdict": "keep"
+}

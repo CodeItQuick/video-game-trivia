@@ -1,0 +1,7 @@
+{
+  "questionKey": "Bsij0Jts79l/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for test data that separates the two count queries. The reviewer adds the NULL rule, which the author lists as required knowledge. The player chooses a row to add to a test table for a stated goal, so practical application fits.",
+  "flags": []
+}

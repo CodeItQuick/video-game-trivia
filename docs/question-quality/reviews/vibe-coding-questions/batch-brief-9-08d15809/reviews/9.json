@@ -1,0 +1,93 @@
+{
+  "questionKey": "GcIi2fyljp5X",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Availability is checked at page load and never again. Forty people load the page for a free slot, then ten press Book. How many bookings are stored?",
+  "inferredObjective": "The player can predict that a check made before the write, and not repeated at the write, lets several users take the same slot.",
+  "inferredConcept": "Check-then-act race condition",
+  "givenInformation": [
+    "The app checks availability only when the page opens",
+    "The Book button adds a booking to the list",
+    "Forty people open the page while the room is free",
+    "Ten of them press Book after that"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "All forty checks passed before the first booking. Each press adds an entry with no second check, so ten presses give ten bookings.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "only when a person opens the booking page",
+    "The Book button then adds a booking to the list.",
+    "After that, ten of them press Book."
+  ],
+  "assumedKnowledge": [
+    "A page that is already open does not learn that the room was taken"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "No check runs when a person presses Book", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each of the ten people presses Book one time", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Forty people saw a free room, so the app can seem to hold it for each of them.",
+      "assumptions": ["An open page reserves the room"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only the Book button adds an entry, and thirty people did not press it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A normal booking system refuses the room after the first booking.",
+      "assumptions": ["The app checks again on Book"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The word \"only\" excludes a check at the press, so nothing refuses the other nine.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "When several writes go to one record, the last write wins.",
+      "assumptions": ["A booking overwrites the entry for the room and hour"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The button adds to a list, so an earlier entry stays.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Ten presses run ten unconditional adds.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the one check at page load and the add at each press.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "In the demo, one person at a time booked.",
+      "reason": "It explains why nobody saw the fault before, but the result on Monday does not depend on it."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In the demo, one person at a time booked.\" is background that no step to the number of bookings uses.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

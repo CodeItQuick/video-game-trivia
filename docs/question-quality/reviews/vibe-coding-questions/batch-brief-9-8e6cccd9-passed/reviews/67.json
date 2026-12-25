@@ -1,0 +1,44 @@
+{
+  "questionKey": "fPaDC+BHtPTw",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The expert on the fee rules is away. Which problem in this function is certain from the code and the request alone?",
+  "inferredObjective": "The player spots an assignment in a condition, works out its effect, and separates a code bug from an open business rule.",
+  "inferredConcept": "A logic error is provable from the code and the stated intent, but a business rule needs the domain expert.",
+  "givenInformation": [
+    "The task is a late fee on unpaid invoices.",
+    "The accountant knows the fee rules and is absent.",
+    "The condition is invoice.paidAt = null, with one equals sign.",
+    "The body adds 25 to the total."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The condition assigns null, and the value of the assignment is null, which is falsy. The body never runs, so no unpaid invoice gets the fee that you asked for.",
+  "confidence": 0.98,
+  "decisiveClues": ["if (invoice.paidAt = null) {", "charge a late fee on unpaid invoices", "The accountant, who knows the fee rules, is on leave."],
+  "assumedKnowledge": ["A single equals sign assigns in JavaScript.", "An assignment expression returns the assigned value.", "null is falsy."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Unpaid invoices must get a fee.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The amount and the way to book the fee are rules of the accountant.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any statement that is true of the code, also when it is not certain to be a fault.", "answer": "B", "removedByText": true, "resolvedBy": "The question says 'fault', and the setup says that only the accountant knows the fee rules." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Accountants often book a fee as a separate line, and this code changes the total.", "assumptions": ["The rules forbid a fee inside the total."], "contradictsScenario": false, "standing": "wrong", "reason": "Whether this is a fault depends on the fee rules, which only the absent accountant knows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Late fees are often a percentage, and the number 25 has no source in the request.", "assumptions": ["The rules demand another amount."], "contradictsScenario": false, "standing": "wrong", "reason": "A fixed amount can be right, and the accountant must confirm it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The condition does not compare anything, so it seems to let every invoice through.", "assumptions": ["The assignment gives a truthy value."], "contradictsScenario": true, "standing": "wrong", "reason": "The assigned value is null, so the body runs for no invoice, paid or unpaid.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The condition is always false, so the function never adds the fee.", "assumptions": ["null is falsy."], "contradictsScenario": false, "standing": "defensible", "reason": "The code proves the effect, and the request shows that the effect is wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

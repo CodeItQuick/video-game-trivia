@@ -1,0 +1,7 @@
+{
+  "questionKey": "F9TLD8WrPuMu",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why parseInt keeps only the first part of the price text. The question starts from the wrong total and the logged values and asks for the cause, so diagnosis fits. The log shows where the value is lost but not how, so the player still needs to know how parseInt handles the comma.",
+  "flags": []
+}

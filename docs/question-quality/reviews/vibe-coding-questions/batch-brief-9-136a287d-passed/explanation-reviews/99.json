@@ -1,0 +1,81 @@
+{
+  "explanationKey": "4YYJPA4dGlTm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Text is readable only when its color differs enough from the color behind it, so legibility depends on the pair of colors and must be measured.",
+    "situation": "A team adds a dark theme to a settings page that passed its contrast check. The change sets the page background from white to #121212. The body text keeps its fixed color #222222. A developer wants to skip the accessibility check because no text style changed.",
+    "action": "Do not skip the check. The text and the new background are both near black, so measure the pair again and give the text a light color in the dark theme.",
+    "difference": "The task is to decide if a theme change needs a new check, not to name the defect in a list of styles. The deciding fact is that the background changed while an accepted text color stayed the same. In the question, the text color itself is a pale gray on a fixed white card.",
+    "stopsWhere": "It gives no advice when color difference is not the problem, such as an icon button without an accessible name. A screen reader user cannot identify that button at any contrast.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that #cccccc on a white card has a contrast that 'is too low', which is the marked answer. It rejects the font size, the tap height and the screen reader problem for this link.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The values #cccccc, 16px and 48px and the white card are all in the displayed CSS. The evaluation of 50 interfaces is presented as a separate research finding, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: text needs a color that 'differs enough from the background', and here a light gray is on white. The sentence about 00 and ff lets the player see from the hex value that the gray is light.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the small touch target reads that 'a height of 48px is large enough to tap'. This points to the min-height in the styles and settles the point.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "Only the sentence that starts 'A 2025 evaluation of 50 interfaces from five AI design tools found' reports research, and the claim and its boundary support it. The advice to measure contrast is a separate instruction and does not read as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The research sentence gives the year, the 50 interfaces and the five AI design tools. The other limits in the boundary belong to studies that the explanation does not use, and the answer follows from the CSS alone.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a practical step: 'Before a release, measure the contrast of each text color.'",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The text color, the white background, the font size and the height are all in the setup. The browser default of 16px and the meaning of hex values are knowledge of the subject.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The explanation says that the evaluation found contrast and target size problems, and it does not say why the tools produced them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea that text color must differ enough from the background. The second gives the deciding fact, light gray #cccccc on a white card. The study comes near the end.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The kind is new-situation. The idea that readability depends on the difference between text and background decides that a dark theme needs a new check, although no text style changed.",
+      "suggestedFix": ""
+    }
+  ]
+}

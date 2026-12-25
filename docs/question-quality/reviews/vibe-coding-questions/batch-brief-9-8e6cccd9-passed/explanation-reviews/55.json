@@ -1,0 +1,26 @@
+{
+  "explanationKey": "t6KWV5NhnwG0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To extend software, you need its source code. Output or a description of the software forces you to write the existing part again.",
+    "situation": "A manager wants an agent to add a filter inside a purchased chart component this week. The vendor delivers only a minified bundle, and sells access to the source as an option.",
+    "action": "Do not plan the change as a small extension of the bundle. Buy the source access first, or plan the larger cost of a replacement component.",
+    "difference": "The task is to estimate and plan a change to a product of another company, and not to select a file for a sandbox. The deciding fact is that the vendor does not deliver the source by default.",
+    "stopsWhere": "It gives the wrong advice when the software has a plugin interface or a public API. Then a person can add a function without the source code.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A clone holds that source code\" and \"start the agent from the repository that works\" both support the clone.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the clone, the build, the package.json with its lock file and the schema. \"The list\" is the member list app of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that an agent can extend an app \"only if it has the source code\", and that the clone is the thing that contains it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the schema learns that it only \"describes the tables\", so the agent \"must write the list again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The ViBench sentence says no more than the claim: a stable reference codebase is easier to extend than a build from zero. It does not say that the study compared the four answers.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one benchmark and its year, and warns that the \"result does not cover every old app\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action at work: begin the agent's task from the repository that works.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The empty sandbox, the stable app and the limit of one thing are in the setup. What each artifact contains is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It states the ViBench result and does not say why models found the extension easier.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general need for source code, and the second says that the clone meets it. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for source code decides how to plan a change to a purchased component, which is a planning task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

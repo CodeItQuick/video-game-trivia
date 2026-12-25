@@ -1,0 +1,72 @@
+{
+  "questionKey": "bXeTMl2vYB3W",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The judges run your uploaded file on a machine with nothing installed. Which of four trial runs is most like that?",
+  "inferredObjective": "The player can choose a test environment that has none of the tools and files of the development machines.",
+  "inferredConcept": "Test a release in a clean environment that matches the target",
+  "givenInformation": [
+    "The app runs on both laptops of the team",
+    "The upload is due in one hour",
+    "The judges start the app from the contest file on an empty machine",
+    "There is time for one check"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A laptop after a factory reset has no tools or packages from the development work, so it is the nearest thing to the empty machine. The other checks run on laptops where the app already works.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "on an empty machine",
+    "it runs on both of your laptops"
+  ],
+  "assumedKnowledge": [
+    "A development laptop holds installed tools and packages that an app can use without notice",
+    "A factory reset removes installed software"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The machine of the judges is empty", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The school laptop is already reset, or the reset fits in the hour", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say in the answer that the school laptop was just reset" }
+  ],
+  "otherReadings": [
+    { "reading": "Which check is the best one that still fits in the hour, if the reset takes too long?", "answer": "C", "removedByText": true, "resolvedBy": "The question asks only which check \"comes closest to the start that the judges will do\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new folder shows if the contest file lacks a project file.", "assumptions": ["Only project files can be absent"], "contradictsScenario": true, "standing": "wrong", "reason": "The installed tools of your laptop stay available, and the machine of the judges has none.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reset laptop has neither your files nor your tools, as on the day of the contest.", "assumptions": ["The reset removes the installed software"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that uses an empty machine and the contest file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second computer finds paths and settings that exist only on yours.", "assumptions": ["The laptop of the partner lacks the development tools"], "contradictsScenario": true, "standing": "wrong", "reason": "The app already runs on that laptop, so the needed tools are present there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A restart clears the memory and stops programs that still run in the background.", "assumptions": ["Only running programs differ"], "contradictsScenario": true, "standing": "wrong", "reason": "A restart keeps each installed tool and file, and this check does not use the contest file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "The similarity to the start from the contest file on an empty machine", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "You must upload the contest file in one hour.", "reason": "The question asks for the closest check, so the deadline decides nothing. It does make the player doubt that a factory reset fits." },
+    { "quote": "You have time for one more check.", "reason": "The question already asks for one last check." }
+  ],
+  "unclearPhrases": [
+    { "quote": "comes closest to the start that the judges will do", "developerSays": "is most like how the judges will run the app" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The sentence \"You must upload the contest file in one hour.\" is about the decision itself. A factory reset can take most of an hour, so the player must weigh if answer B is possible, and then drop the deadline because the question asks only for similarity.",
+      "recommendation": "Delete the deadline sentence, or write in answer B that the school laptop was already reset."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"comes closest to the start that the judges will do\" is stiff, because \"start\" is a noun here.",
+      "recommendation": "Write \"Which last check is most like how the judges will run the app?\""
+    }
+  ],
+  "verdict": "reword"
+}

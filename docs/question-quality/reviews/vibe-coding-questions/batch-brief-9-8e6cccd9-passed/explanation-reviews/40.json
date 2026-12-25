@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XspHQ7+roGT0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When a change that helps one part harms another, find the thing that both parts share, and make one change that serves both.",
+    "situation": "Your team gives the web app more database connections, and the nightly reports begin to time out. The team then gives the reports more connections, and the web app becomes slow. The database permits 100 connections in total.",
+    "action": "Stop the separate increases. Treat the limit of 100 connections as the shared part, and plan one division of it for the web app and the reports.",
+    "difference": "The task is to divide capacity between two systems, not to read event code. The deciding fact is a fixed total that both systems use up. No value is replaced by an assignment.",
+    "stopsWhere": "It gives no advice when the second fault only occurs at the same time by chance, such as an expired certificate. The two parts then share nothing that explains it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A property holds one value, so the second assignment replaces the first function' supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the M key, the S key and document.onkeydown from the setup. addEventListener is named only as the way to have many shortcuts, not as a part of the shown code.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the replacement and also the movement of the fault: 'If the lines change places, S does nothing'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea of a stopped event fails because 'The first function cannot stop an event that it never receives'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All of it is knowledge of the browser and advice, with no reported result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence behind the question, no population or year must be stated.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'stop the requests, and ask for one repair that names both parts' when a fault moves back and forth.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two assignments and the history of the repairs are in the setup, and no further event of the project is added.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause concerns the shown code and the way that a property works. No finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one tells the player to look for what the two parts share, and sentence two names it: 'both shortcuts use document.onkeydown'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the shared part finds a connection limit between two systems, where nothing is overwritten.", "suggestedFix": "" }
+  ]
+}

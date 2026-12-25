@@ -1,0 +1,7 @@
+{
+  "questionKey": "2TTpdUXsS8SN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to tell a message that leaves the check to the agent from one that shows evidence to the developer. The text tests this: only the npm test message lets the agent judge the work and commit it. The player shows where the idea applies, so conceptual-understanding fits. The player must know what each command shows, which the author lists as required knowledge.",
+  "flags": []
+}

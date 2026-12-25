@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dpC4mdUpGAxR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When many changes land at once, first remove each change that cannot produce the symptom. Look at what is left.",
+    "situation": "After a release, users in one country see prices with the wrong currency sign. The release has a new font, a larger image cache and a new function that formats numbers by locale.",
+    "action": "Set the font and the image cache aside, because neither selects a currency sign. Examine the locale function first.",
+    "difference": "The task is to find the cause of a wrong display after a release, and not of missing rows in a query. The deciding fact is that only one of the changes handles the locale.",
+    "stopsWhere": "It gives no answer when two of the changes can each cause the symptom, or when they cause it only together. Then the person must undo the changes one at a time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a row with no match \"disappears\" in the JOIN, and that none of the other changes \"removes a row\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "JOIN, ORDER BY, the alias and the column list are all lines of the displayed diff.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the loss: an inner join \"keeps a row only if it finds a match in the other table\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who blamed the change from * to named columns, it says that \"a column list decides which fields you get\" and removes no row.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no study in the text, only the behavior of SQL and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"ask the agent for one change to the query, and compare the row count\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "A note with no user_id or with a deleted user is given as a general way to have no match, and not as a new fact about the 12 notes. The diff and the counts already decide the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding. The cause of the missing rows is knowledge of SQL.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says to ask which change \"can cause the symptom at all\", and the second names the JOIN and its filter effect.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Elimination by possible effect also sorts the changes of a release with a currency fault, where SQL plays no part.", "suggestedFix": "" }
+  ]
+}

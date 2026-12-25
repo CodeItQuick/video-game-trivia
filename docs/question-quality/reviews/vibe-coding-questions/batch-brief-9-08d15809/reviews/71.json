@@ -1,0 +1,73 @@
+{
+  "questionKey": "iYmb5yvmS9Vi",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The model scores 99 percent on small puzzles and at most 45 percent on functional tests of whole apps. If a whole rental app behaves as in the whole-app benchmark, what share of the functional tests fails?",
+  "inferredObjective": "The player uses the score of the benchmark that resembles the task, and turns a pass rate into a failure rate.",
+  "inferredConcept": "A score predicts results only for work that resembles the test",
+  "givenInformation": [
+    "The tool solves 99 percent of short coding puzzles",
+    "In RAL-Bench, 16 models built whole apps from one request",
+    "The model in the tool was the best, with no more than 45 percent on tests of what the apps do",
+    "The user wants a complete rental app",
+    "The app is assumed to go as in RAL-Bench"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A pass rate of about 45 percent leaves about 55 percent of the tests failed, which is slightly more than half.",
+  "confidence": 0.96,
+  "decisiveClues": ["no more than 45 percent on tests of what the apps do", "If your app goes as in RAL-Bench"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The 45 percent is the share of tests that pass", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score of the model is close to the limit of 45 percent, and not far below it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rental app gives the same result as the apps of the benchmark", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The 99 percent score applies to the rental app", "answer": "D", "removedByText": true, "resolvedBy": "The words \"If your app goes as in RAL-Bench\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app lies between the two scores, so a middle pass rate near 72 percent leaves about a quarter failed.", "assumptions": ["The puzzle score and the app score can be averaged"], "contradictsScenario": true, "standing": "wrong", "reason": "The question fixes RAL-Bench as the only basis, and a quarter failed needs a pass rate of 75 percent, above the limit of 45.", "resolvedBy": "" },
+    { "answer": "B", "argument": "\"No more than 45 percent\" is an upper limit, so the real pass rate can be very low.", "assumptions": ["The score of the best model is far below the limit"], "contradictsScenario": false, "standing": "wrong", "reason": "A limit of 45 percent is normally given because the best score is close to it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "At most 45 percent pass, so at least 55 percent fail.", "assumptions": ["The score is near its limit"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the complement of the only score that the condition allows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool solves 99 percent of coding tasks, so one in a hundred fails.", "assumptions": ["Short puzzles predict whole apps"], "contradictsScenario": true, "standing": "wrong", "reason": "The 99 percent comes from puzzles, and the question asks about the RAL-Bench result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "a 2026 benchmark, 16 models each", "reason": "The year and the number of models do not change the failure rate." }
+  ],
+  "unclearPhrases": [
+    { "quote": "tests of what the apps do", "developerSays": "functional tests" },
+    { "quote": "with no more than 45 percent on", "developerSays": "and it passed only 45 percent of" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"tests of what the apps do\" stands in place of the usual term \"functional tests\", which the text never gives. It follows \"with no more than 45 percent on\", which gives a limit for one model and does not say that the percent is a pass rate. The player reads the sentence twice.",
+      "recommendation": "Write \"The model in your tool did best, and it passed about 45 percent of the functional tests.\""
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The useful judgment is which of the two scores predicts a complete app. \"If your app goes as in RAL-Bench\" makes that choice for the player, so only the subtraction of 45 from 100 remains.",
+      "recommendation": "Remove the condition and ask what the two scores let you expect from the first version of the rental app."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year and the count of 16 models have no role in the answer.",
+      "recommendation": "Remove \"2026\" and \"16\"."
+    }
+  ],
+  "verdict": "reword"
+}

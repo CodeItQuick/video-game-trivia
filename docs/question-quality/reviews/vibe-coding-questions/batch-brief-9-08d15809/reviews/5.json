@@ -1,0 +1,79 @@
+{
+  "questionKey": "+qKy5PGZkvZQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A person has ratings 5, 5 and a blank, and the script reports an average of 3.3. How did the script treat the blank?",
+  "inferredObjective": "The player can work back from a wrong output to the way the code handles missing data.",
+  "inferredConcept": "Missing values that are silently converted to zero distort an average",
+  "givenInformation": [
+    "Ratings go from 1 to 5",
+    "The person has two nights with a 5 and a third with no rating",
+    "The script shows 3.3 for this person",
+    "The average for all people is 4.1"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "(5 + 5 + 0) / 3 is 3.33, which is shown as 3.3. The other treatments give 5.0, 4.7 and 3.7.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "Two nights have a 5, and the third has no rating.",
+    "The script shows 3.3 for this person."
+  ],
+  "assumedKnowledge": [
+    "An average is the sum divided by the count"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The person has exactly three nights", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The value for the person is a mean, rounded to one decimal", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Skipping blanks is the usual correct treatment, and many statistics libraries do it by default.",
+      "assumptions": ["The script uses such a default"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without the blank the average of 5 and 5 is 5.0, not 3.3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Filling a gap with the overall mean is a known method, and the setup shows a normal overall mean.",
+      "assumptions": ["The script imputes the mean"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "(5 + 5 + 4.1) / 3 is 4.7, which is far from the value shown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A blank that becomes zero adds nothing to the sum but still counts as a night.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Ten divided by three is 3.33, and no other listed treatment gives 3.3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One is the lowest valid rating, so a script can use it as the default.",
+      "assumptions": ["The script uses the bottom of the scale for a blank"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Eleven divided by three is 3.67, which is shown as 3.7.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

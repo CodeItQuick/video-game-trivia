@@ -1,0 +1,51 @@
+{
+  "questionKey": "MgjAmmNqB/F/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A size check meant to allow 5 MB lets a 3 KB file through and blocks a 2 MB file. What about file.size explains that?",
+  "inferredObjective": "The player can find a unit error in a size limit by comparing the computed limit with the sizes of the two files.",
+  "inferredConcept": "A limit and the measured value must use the same unit",
+  "givenInformation": [
+    "A 3 KB image is accepted",
+    "A 2 MB photo is rejected",
+    "The check rejects a file when file.size is over 5 * 1024",
+    "The error message says that the maximum is 5 MB"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "file.size is in bytes, so 5 * 1024 is a limit of 5 KB. The 3 KB image is under it and the 2 MB photo is over it. The author of the code wrote a number that means 5 MB only in kilobytes.",
+  "confidence": 0.98,
+  "decisiveClues": ["file.size > 5 * 1024", "Maximum size: 5 MB", "3 KB test image", "2 MB photo"],
+  "assumedKnowledge": ["The size property of a File object is a number of bytes"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "file is a browser File object, whose size is in bytes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A photo needs far more preview memory than a tiny test image, so the measured size could pass the limit.", "assumptions": ["file.size includes decoded image data"], "contradictsScenario": false, "standing": "wrong", "reason": "file.size is the size of the file content only. A preview does not change it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A photo has millions of pixels and a small test image can have fewer than 5,120, so a pixel count gives the same result.", "assumptions": ["file.size is a pixel count"], "contradictsScenario": false, "standing": "wrong", "reason": "A File object knows nothing about image dimensions. Its size is a byte count.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The check runs before the upload, so the value may not be ready for a large file.", "assumptions": ["The browser sets file.size during the upload"], "contradictsScenario": true, "standing": "wrong", "reason": "The size is known when the user selects the file, and an empty value would not be over the limit, so the photo would pass.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The limit is 5,120 bytes, which lies between 3 KB and 2 MB.", "assumptions": ["file.size is in bytes"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the true unit of the property, and the numbers of the setup agree with it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": ", also on your laptop", "reason": "It excludes a difference between machines, but no answer names one. The code alone explains the result." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \", also on your laptop\" excludes a cause in the environment that no answer offers. The player drops it at once.",
+      "recommendation": "Delete \", also on your laptop\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "DE/9JLmqz9CC",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A chemist verified the calculations of her AI-built page, and later a stranger has her saved samples. What did she forget to verify?",
+  "inferredObjective": "The player sees that correct results say nothing about who can read the stored data.",
+  "inferredConcept": "Functional correctness and access control are separate properties, and each needs its own test",
+  "givenInformation": [
+    "The page converts units and saves each sample.",
+    "The AI tool got only the formulas.",
+    "50 results match her manual work.",
+    "A stranger has a correct list of the saved samples."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A stranger could read the saved data, so the page has no working access limit. Her check covered the numbers only.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "a stranger emails her a correct list of her saved samples",
+    "She gave the tool only the formulas."
+  ],
+  "assumedKnowledge": [
+    "A web page can show its stored data to anyone when nobody adds an access rule."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The stranger got the list through the page and not from a stolen device or password.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The AI tool never received the samples.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The samples leaked through the AI tool, which showed them to another user.", "answer": "D", "removedByText": true, "resolvedBy": "\"She gave the tool only the formulas.\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A test as a visitor without her account shows that the samples are open to all.", "assumptions": ["The page is reachable for the stranger"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only gap that lets another person read the samples.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With a short retention time, the old samples do not exist when the stranger looks.", "assumptions": ["The stranger looked after the samples expired"], "contradictsScenario": false, "standing": "wrong", "reason": "The retention time limits how much is exposed, but it does not explain why a stranger can read it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "She compared the conversions, not the stored records, so storage is untested.", "assumptions": ["A storage error sends data to other people"], "contradictsScenario": true, "standing": "wrong", "reason": "The list of the stranger is correct, so the page saved the samples correctly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "People worry that an AI tool keeps user data and shows it to others.", "assumptions": ["The tool saw the samples"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool received only the formulas.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

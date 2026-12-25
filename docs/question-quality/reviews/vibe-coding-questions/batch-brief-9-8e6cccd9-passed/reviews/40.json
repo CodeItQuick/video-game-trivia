@@ -1,0 +1,41 @@
+{
+  "questionKey": "q/CbbLFDzrt+",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two keyboard shortcuts never work together, and each fix swaps which one works. What in the two lines causes this?",
+  "inferredObjective": "The player can see that an event handler property holds one function, so a second assignment removes the first handler.",
+  "inferredConcept": "A slot that holds one value loses the old value at each new assignment.",
+  "givenInformation": [
+    "M must open the menu, and S the search.",
+    "After one repair only M works, and after the next only S works.",
+    "The code assigns two functions to document.onkeydown, the search handler last."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "document.onkeydown holds one function. The last assignment wins, so only the search key works now.",
+  "confidence": 0.99,
+  "decisiveClues": ["document.onkeydown = handleMenuKey;", "document.onkeydown = handleSearchKey;", "only S works"],
+  "assumedKnowledge": ["An on-event property keeps one handler, and addEventListener can register several."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Each handler reacts to its own key only.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The property onkeydown holds one function.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both lines write to the same property, so the handler that is assigned last is the only one.", "assumptions": ["Both lines run in this order."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why S works now, and why M worked when its handler was the last one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only one shortcut works at each moment, which looks like a limit of the browser.", "assumptions": ["Browsers limit the number of shortcuts."], "contradictsScenario": false, "standing": "wrong", "reason": "No such limit exists. One handler can serve many keys, and addEventListener accepts many handlers.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two handlers for one key can conflict, so that only one effect is visible.", "assumptions": ["Both handlers look for the same key."], "contradictsScenario": true, "standing": "wrong", "reason": "M and S each worked at a different time, so the handlers use different keys.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A handler can call stopImmediatePropagation, and then later listeners do not run.", "assumptions": ["Both handlers are registered at the same time."], "contradictsScenario": true, "standing": "wrong", "reason": "The first function is no longer registered, and the working key belongs to the second function.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

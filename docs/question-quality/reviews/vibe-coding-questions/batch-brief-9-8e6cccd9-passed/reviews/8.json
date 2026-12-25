@@ -1,0 +1,39 @@
+{
+  "questionKey": "kPbGhYHBUZgB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which property of this small Node service explains memory use that grows without a stop?",
+  "inferredObjective": "The player can find a memory leak in a module-level collection that only grows.",
+  "inferredConcept": "Garbage collection cannot free objects that a long-lived reference still reaches.",
+  "givenInformation": ["recent is declared outside the handler", "Each request pushes its rows into recent", "Nothing removes entries from recent", "Memory climbs all week in production", "The service has only this route"],
+  "selectedAnswer": "B",
+  "selectedReason": "The array recent stays reachable for the life of the process, and each request adds rows to it. The garbage collector can never free those rows.",
+  "confidence": 0.95,
+  "decisiveClues": ["const recent = [];", "recent.push(rows);", "its memory use climbs all week"],
+  "assumedKnowledge": ["A module-level variable lives until the process ends", "The garbage collector frees only objects that nothing references", "res.json does not keep the data after it sends the response"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Local arrays are freed after the request if nothing references them", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other code empties recent", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each request allocates another array, and those arrays are the memory that grows.", "assumptions": ["The arrays are not freed after the request"], "contradictsScenario": false, "standing": "wrong", "reason": "A new array per request is normal and is freed after the response. It stays here only because recent holds it, so B gives the cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The array is outside the handler, so everything pushed into it stays until a restart.", "assumptions": ["Nothing empties the array"], "contradictsScenario": false, "standing": "defensible", "reason": "The lifetime of recent is what keeps every result in memory.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Handlers that are registered again and again are a known cause of leaks.", "assumptions": ["app.get runs on each request"], "contradictsScenario": true, "standing": "wrong", "reason": "app.get runs one time at startup. Only its callback runs per request.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A framework that caches responses grows with the traffic.", "assumptions": ["Express keeps the bodies of its responses"], "contradictsScenario": true, "standing": "wrong", "reason": "res.json serializes and sends the data, and it keeps no copy.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The code shown, which is the only route and holds one reference that outlives a request", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

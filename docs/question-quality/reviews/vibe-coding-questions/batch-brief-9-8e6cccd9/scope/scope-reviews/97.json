@@ -1,0 +1,97 @@
+{
+  "questionKey": "fnzF02y8HUd/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sign-up form that Claude generated.",
+      "inEvidence": "Sites generated with ChatGPT and Claude.",
+      "standing": "match",
+      "explanation": "The setup names Claude, which is one of the two chat models in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The user asked for a form that 'works well with a screen reader'.",
+      "inEvidence": "'Asking for accessibility in the prompt'.",
+      "standing": "match",
+      "explanation": "A request for good screen reader use is a request for accessibility in the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The email input has no label, so a barrier remains.",
+      "inEvidence": "'semantic barriers persisted', measured against WCAG 2.1.",
+      "standing": "match",
+      "explanation": "A paragraph in the place of a label is an example of a semantic barrier. The claim does not name labels, but the code in the setup shows the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The request did not remove each barrier.",
+      "inEvidence": "The request reduced violations but did not make the site accessible.",
+      "standing": "match",
+      "explanation": "The word 'still' agrees with 'persisted'. The question does not say that the request had no use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No year and no model version for Claude.",
+      "inEvidence": "Two evaluations of 2025, with tools of that year.",
+      "standing": "match",
+      "explanation": "The missing year does not change the answer, because the player judges the given HTML. The habit that follows, a check of the output, does not depend on the version.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "This form has one barrier that the player can see.",
+      "inEvidence": "Moderate grade for barriers that persist.",
+      "standing": "match",
+      "explanation": "The statement is sure about four lines of HTML only, and those lines are in the setup.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools': the claim compares output with and without the accessibility request, and it also scores the output of tools" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The form came after the request and still has a barrier.",
+      "inEvidence": "The request reduced violations but left barriers.",
+      "severity": "none",
+      "explanation": "The question does not say that the request, or Claude, causes the missing label.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One form lacks one label.",
+      "inEvidence": "Barriers across the evaluated output.",
+      "severity": "none",
+      "explanation": "The markup proves the fault of this form, so no group result is applied to it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A barrier is 'still' in this form.",
+      "inEvidence": "Barriers persisted after the request.",
+      "severity": "none",
+      "explanation": "'Still' refers to 'this form' and does not say that each generated form has a barrier.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the barrier in the HTML.",
+      "inEvidence": "Evaluations of generated sites against WCAG 2.1.",
+      "severity": "none",
+      "explanation": "The question asks which barrier exists. It does not ask why the model left it there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One answer from Claude.",
+      "inEvidence": "ChatGPT, Claude and five AI design tools.",
+      "severity": "none",
+      "explanation": "The question names a tool that was evaluated and makes no statement about other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

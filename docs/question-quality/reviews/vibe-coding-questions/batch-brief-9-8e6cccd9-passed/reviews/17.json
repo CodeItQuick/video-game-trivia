@@ -1,0 +1,50 @@
+{
+  "questionKey": "Ckgd0My0CsAV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A profile save did not persist, and the server answered it with 401. What does that status say about the request?",
+  "inferredObjective": "The player reads a 401 in a server log as a failed authentication and not as a routing, validation or server error.",
+  "inferredConcept": "HTTP status codes identify the class of a failure",
+  "givenInformation": [
+    "The page shows the new address after Save.",
+    "A reload brings the old address back.",
+    "The server logged PATCH /api/profile 401."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "401 Unauthorized means that the request had no valid credentials. The other answers match 404, 500 and 400 or 422.",
+  "confidence": 0.98,
+  "decisiveClues": ["PATCH /api/profile 401"],
+  "assumedKnowledge": ["401 means missing or invalid authentication", "404, 500 and 400 or 422 stand for the other three causes"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The app uses 401 with its standard meaning.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated front ends often call an endpoint that the server does not have.", "assumptions": ["The server reports an unknown route with 401"], "contradictsScenario": true, "standing": "wrong", "reason": "An unknown URL gives 404.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The save call left out the token or sent an expired one, so the server refused it.", "assumptions": ["Standard use of 401"], "contradictsScenario": false, "standing": "defensible", "reason": "This is the definition of 401, and it explains why the old address is still stored.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A crash in the handler would also leave the old address in the database.", "assumptions": ["The server reports an exception with 401"], "contradictsScenario": true, "standing": "wrong", "reason": "An unhandled exception gives a 5xx status, usually 500.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The server possibly rejected the new address, so it kept the old one.", "assumptions": ["Validation errors use 401"], "contradictsScenario": true, "standing": "wrong", "reason": "A validation failure gives 400 or 422.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The profile page shows the new address, but a reload brings the old one back.", "reason": "The status code alone decides the answer and rejects the other three. Each wrong answer also fits this symptom." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The profile page shows the new address, but a reload brings the old one back.\" does not help to pick or reject an answer. The log line with 401 decides alone.",
+      "recommendation": "Shorten the symptom to \"The new address is gone after a reload.\""
+    }
+  ],
+  "verdict": "keep"
+}

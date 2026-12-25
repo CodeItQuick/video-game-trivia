@@ -1,0 +1,162 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"In 2023, someone new to programming\" gives a year and an experience level that no step to the answer uses. Fix: Start with \"You build a report page with ChatGPT.\"",
+        "Question clarity: minor: answer B: \"shows the monthly sales in a CSV file\" can also mean that the output goes into a CSV file. Fix: Write \"which charts the monthly sales from a CSV file\".",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"with its own test\" has a second meaning, because each new rule normally gets its own test case. The setup speaks of a test file. Fix: Write \"with its own test file\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"from 2023\" dates the model, and no answer depends on that date. Fix: Delete \"from 2023\".",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"student teams built with generative AI\" has no object, so for a moment it reads as teams that were put together by AI. Fix: Write \"student teams built software with generative AI\".",
+        "Question clarity: minor: setup: The years in \"In 2025 and 2026 studies\" have no use in the decision. Fix: Write \"In studies\".",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"In Cursor and GitHub Copilot sessions from 2025 and 2026\" is source detail that the player drops at once. Fix: Start with \"Developers often leave validation to the AI instead of checking code and output themselves.\"",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"the highest share of functional tests that you expect its first version to pass\" stacks an upper limit on an expectation, and \"its\" refers back to the booking system in the setup. Fix: Ask \"At best, what share of the functional tests will the first version pass?\"",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: Developers call the person who checks code a reviewer. \"Payment code gets a second reader\" is a stiff phrase for a second code review. Fix: Write \"second reviewer\" in the setup and in the question.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"2024 user study of a research prototype of this kind\" is source detail beside the one number that the question uses. Fix: Shorten it to \"In a study of a similar tool\".",
+        "Practical relevance: minor: question: \"how many of 200 queries are wrong\" asks only for 15 percent of 200. The player needs no knowledge of SQL, AI tools or review, and the text names no decision that uses the number. Fix: Ask what the team must still do with the final queries at this rate, so that the player uses the number."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"In 2025,\" has no use in the question, because the contrast of the two colors does not depend on a date. Fix: Delete \"In 2025,\".",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

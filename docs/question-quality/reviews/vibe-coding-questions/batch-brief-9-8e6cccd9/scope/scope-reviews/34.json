@@ -1,0 +1,100 @@
+{
+  "questionKey": "gmt7BwzSBk4u",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One Node app that an agent generated.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "A Node app is a JavaScript artifact from a coding agent, so it is one case of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs on the laptop where it was made, and a client will start it from a clone on a new computer.",
+      "inEvidence": "Complete generated apps were run \"on another machine\", \"out of the box in a clean environment\".",
+      "standing": "match",
+      "explanation": "The new computer of the client is the clean environment of the study. The claim does not say that a GitHub-hosted runner is clean, so the player must bring that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the app starts on a computer that never held it.",
+      "inEvidence": "The share of artifacts that ran out of the box, and the reasons for the failures.",
+      "standing": "match",
+      "explanation": "Both are about a start without earlier preparation. The study did not score checks as predictors, but its measure is the start in a clean environment, which is the check that the answer names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A start on a clean machine says more about the start of the client than a start on a machine that is already set up.",
+      "inEvidence": "Half of the failures were \"missing dependencies and configuration rather than faulty code\".",
+      "standing": "match",
+      "explanation": "Missing dependencies and configuration stay hidden where they are already present, so the finding points to the clean machine.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate and no other language is named.",
+      "inEvidence": "One 2026 study with three agents, and Java ran at 44 percent.",
+      "standing": "match",
+      "explanation": "The low Java rate and the single study change the size of the problem, not the choice of a clean start as the test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Best predicts\" ranks four checks and promises no result.",
+      "inEvidence": "Moderate grade, with 68.3 percent of artifacts that ran.",
+      "standing": "match",
+      "explanation": "The question asks for the best predictor among the options, which leaves room for a failure at the client.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 study of 300 artifacts from three coding agents\", with a measured share that \"ran out of the box in a clean environment\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A start on a hosted runner predicts the start of the client.",
+      "inEvidence": "A count of clean starts and a breakdown of the failure reasons.",
+      "severity": "none",
+      "explanation": "The word is \"predicts\". The question does not say that the runner causes the app to work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app and one client.",
+      "inEvidence": "Rates over 300 artifacts.",
+      "severity": "none",
+      "explanation": "The question asks which sign is the best one, and it does not say that this app will fail or will run.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The runner is the best predictor of the four.",
+      "inEvidence": "About a third of the artifacts did not run in a clean environment.",
+      "severity": "none",
+      "explanation": "\"Best predicts\" is a comparison and not a statement of what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred yet.",
+      "inEvidence": "Failure reasons across many artifacts.",
+      "severity": "none",
+      "explanation": "The setup has only a successful laptop start, so there is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed agent and a Node app.",
+      "inEvidence": "Three coding agents and three languages, JavaScript included.",
+      "severity": "none",
+      "explanation": "The finding covers more than one agent and it covers the language of the app.",
+      "suggestedFix": ""
+    }
+  ]
+}

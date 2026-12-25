@@ -1,0 +1,7 @@
+{
+  "questionKey": "q/CbbLFDzrt+",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective states the symptom, a fault that moves between two parts, and the inferred one states its cause here, a property that holds one function. The player does the same work for both: explain why each repair breaks the other shortcut. The question goes from the symptom to the cause, so diagnosis fits. The answer needs the listed knowledge that a new assignment replaces the old handler.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "fnzF02y8HUd/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the barrier that stays in the generated page, and the reviewer names that barrier: text near an input that is not its label. The reviewer is only more specific. The player examines the markup and finds the fault in it, so diagnosis fits, and the wrong answers need knowledge of native elements to reject.",
+  "flags": []
+}

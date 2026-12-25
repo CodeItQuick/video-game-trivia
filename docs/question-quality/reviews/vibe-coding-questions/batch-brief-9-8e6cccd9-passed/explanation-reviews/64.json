@@ -1,0 +1,26 @@
+{
+  "explanationKey": "x/MUtogKLiJW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Instructions that only their author tried can omit something that the author already has, so a second person must try them on a clean setup.",
+    "situation": "A support lead writes steps for a refund in the admin panel and tests them with her own account. New agents start on Monday with a basic role. She wants to publish the steps today.",
+    "action": "Ask a person with a basic account to follow the steps before Monday, and add each permission that this person lacks to the steps.",
+    "difference": "The task is to test a procedure before its release, not to explain a build error. The deciding fact is a permission of the author's account, not a program on a computer.",
+    "stopsWhere": "It gives no help when the second person has the same hidden advantage, such as another admin. The trial then passes and the gap stays.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A global install puts it on one computer, and package.json does not record it' supports the global TypeScript as the difference between the laptops.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of tsc, npm ci, tsconfig.json, dist, the npm version and the README, which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the two outcomes: the author has the compiler from a global install, and npm ci 'cannot install it for your colleague' because the project does not record it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea of leftover output it says 'An earlier build in dist does not help the shell to find tsc'. That is the exact error in the log.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no report of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Empty evidence leaves no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Two actions close the text: 'Add typescript to devDependencies' and let a second person try the README on another computer.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That package.json lacks TypeScript follows from the log, where npm ci succeeds and tsc is still not found. The player can infer it before the explanation.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause belongs to the scenario and to how npm works, not to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states the gap in notes that only the author tried. The second identifies tsc, the command that the log cannot find, as the missing tool.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a hidden advantage of the author also decides how to test refund steps for new staff.", "suggestedFix": "" }
+  ]
+}

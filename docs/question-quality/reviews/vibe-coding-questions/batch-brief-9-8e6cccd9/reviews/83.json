@@ -1,0 +1,51 @@
+{
+  "questionKey": "zm7fNPTG9KFb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four agent changes wait for acceptance. For which one does the rendered page show everything that can be wrong, so that a non-coder can accept it alone?",
+  "inferredObjective": "The player can separate a purely visual change from changes with a security fault that the page does not show.",
+  "inferredConcept": "Match the verification method to where the risk of a change is visible",
+  "givenInformation": [
+    "The colleague cannot read code and gets no review.",
+    "The map change puts a secret in the frontend.",
+    "The login change stores the password in localStorage.",
+    "The banner change sets a background color.",
+    "The order page change joins an id into a SQL string."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A background color has its whole effect on the screen. The other three changes hold faults that look normal on the page: an exposed secret, a stored password and SQL injection.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "by looking at the page",
+    ".banner { background: gold; }",
+    "cannot read code"
+  ],
+  "assumedKnowledge": [
+    "A secret in frontend code is readable by each visitor.",
+    "A password in localStorage is readable by any script on the page.",
+    "String concatenation in SQL permits injection."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The table shows the change of each ticket.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The id on the order page can come from the user.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The colleague opens the page and sees if the right order appears.", "assumptions": ["A correct display means a safe query."], "contradictsScenario": true, "standing": "wrong", "reason": "The query joins id into the SQL text, and a page with the right order does not show that injection hole.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A map either renders or not, and some map keys are public by design.", "assumptions": ["The key is a public key."], "contradictsScenario": true, "standing": "wrong", "reason": "The value is named MAP_SECRET and sits in the frontend. A map that renders does not show the leak.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rule only paints a background, so one look at the page checks the full change.", "assumptions": ["The CSS rule is the whole change."], "contradictsScenario": false, "standing": "defensible", "reason": "It has no data, no secret and no logic, so nothing stays hidden from the viewer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The colleague can log in and out and see that it works.", "assumptions": ["A login that works is a safe login."], "contradictsScenario": true, "standing": "wrong", "reason": "The password is kept in plain text in localStorage, which a successful login does not reveal.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

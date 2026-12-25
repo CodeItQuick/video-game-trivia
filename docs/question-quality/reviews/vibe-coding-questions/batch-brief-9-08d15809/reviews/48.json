@@ -1,0 +1,90 @@
+{
+  "questionKey": "RpW3gDP6keEe",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An AI wants to drop a rarely used allergy field from a clinic form. What do you find out before you accept or reject this?",
+  "inferredObjective": "The player asks the person who depends on a field about its effect, and does not judge its value by how often it is filled in.",
+  "inferredConcept": "Rare use does not mean low value, so ask the user of the data before you remove it",
+  "givenInformation": [
+    "The AI proposes to remove the field for a latex allergy",
+    "97 of 100 patients left it empty",
+    "The receptionist types the forms into the system",
+    "The nurse reads the field before she picks her gloves",
+    "The form must become shorter and stay as safe as before"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The safety of the form depends on the three patients who fill in the field, and the nurse is the person who acts on it. Her answer shows what is lost without the field.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The nurse reads this field before she picks her gloves.",
+    "You want a shorter form that is no less safe."
+  ],
+  "assumedKnowledge": [
+    "The frequency of a value does not show the cost of its absence"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The nurse changes her work when the field has an entry",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Safety limits the choice, and a shorter form comes second",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The nurse is the consumer of the field, so she knows the consequence of its removal.",
+      "assumptions": ["The nurse can describe what she does with an entry"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that gives information about safety, which is the limit in the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The aim is a shorter form, and the typing time shows how much the removal saves.",
+      "assumptions": ["The saving decides the matter"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The saving does not show if the form stays safe, and the field is empty in most cases, so the saving is small.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One hundred forms are a small sample, and 1,000 more give a better rate.",
+      "assumptions": ["The rate of empty fields decides the value of the field"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A more exact rate still says nothing about the patients who do have the allergy.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Other clinics have the same risks, so their forms show what is usual.",
+      "assumptions": ["Other clinics collect the allergy in the same way"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Another clinic can record the allergy elsewhere. The comparison does not show what this nurse depends on.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "9u1ArjtXCr56",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build with generative AI, and one student team that uses agents.",
+      "inEvidence": "Teams that build with generative AI: a student hackathon, team experiments of 47 students, and ten design teams of 40 students. \"Teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The setup says \"student teams\" and \"your student team\", which is the group that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A student team at a hackathon uses agents and runs into four problems.",
+      "inEvidence": "One of the studies is \"a four-week student hackathon in 2025\" with generative AI.",
+      "standing": "match",
+      "explanation": "The hackathon is a studied situation. The agents and the signup route are details of one example, and the finding still applies to a team that builds with generative AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Teamwork and communication counted more \"for the result\". The player then picks the problem that belongs to that factor.",
+      "inEvidence": "\"How the team works decides the result\", and \"hackathon success depended on team structure and communication\".",
+      "standing": "match",
+      "explanation": "The setup keeps the measure of the studies, the result of the team. The claim does not list duplicate routes as a measured problem, but the question uses them only as an example of work that two branches did not coordinate. It does not say that the studies counted such problems.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Teamwork and communication counted more than technical skill or AI access.",
+      "inEvidence": "How the team works decides the result \"more than technical expertise or access to AI\", and \"strong teamwork beat AI access\".",
+      "standing": "match",
+      "explanation": "The order of the three factors is the same in the setup and in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the years, the students and the teams. It does not name the small samples or the unnamed models.",
+      "inEvidence": "Small student samples, \"Models mostly not named\", \"Teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The limits that change the use of the answer are students and teams, and the setup states both. The missing sample sizes do not send the player to another situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In 2025 and 2026 studies\" the factor \"counted more\", and the question asks about \"the factor that counted most in these studies\".",
+      "inEvidence": "Grade moderate, with three studies that agree on the ranking.",
+      "standing": "match",
+      "explanation": "The past tense and the words \"in these studies\" report a finding and do not state a law. \"Counted most\" refers to the three factors that the setup compares, which are the factors in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025\" and \"ten design teams of 40 students\" read as observed teams, and \"team experiments of 47 students\" reads as an experiment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Teamwork and communication \"counted more for the result\" in the studies.",
+      "inEvidence": "The claim says \"decides the result\" and \"depended on\", and a part of the evidence is team experiments.",
+      "severity": "none",
+      "explanation": "The setup reports what the studies found, in weaker words than the claim. It predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team has four problems, and the player finds the one that belongs to teamwork.",
+      "inEvidence": "A result about teams in three studies.",
+      "severity": "none",
+      "explanation": "The question sorts a problem by its factor. It does not say that this team will win or lose because of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The factor \"counted most in these studies\".",
+      "inEvidence": "The way the team works decided the result more than the other two factors.",
+      "severity": "none",
+      "explanation": "The ranking stays tied to \"these studies\", and no word such as \"always\" turns it into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Two branches that each add a signup route are a problem of the teamwork factor.",
+      "inEvidence": "The studies compared teams. No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The link between the duplicate route and teamwork comes from the example itself, two pieces of work that were not coordinated. The question does not use a measured difference between systems to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is about student teams, and the case is a student team at a hackathon.",
+      "inEvidence": "Students in a hackathon, in team experiments and in design teams.",
+      "severity": "none",
+      "explanation": "The question does not carry the result to professionals or to companies, because it says \"student teams\" and \"your student team\".",
+      "suggestedFix": ""
+    }
+  ]
+}

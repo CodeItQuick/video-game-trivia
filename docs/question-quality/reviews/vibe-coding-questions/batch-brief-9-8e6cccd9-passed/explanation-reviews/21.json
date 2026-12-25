@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Ti005gn9Lp6b",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An automated check proves that a value is present, and not that it is useful to a person, so a person must read the content.",
+    "situation": "A linter requires a description on each field of a public API schema. A generated schema passes, and the field `status_2` has the description \"the status field\". Partner developers must choose a value for it.",
+    "action": "Read each description as a partner would, and rewrite the one for `status_2` so that it says what the values mean, although the linter passes.",
+    "difference": "The task is a review of API documentation for developers, not of images for screen reader users. The deciding fact is a description that repeats the field name, and no rule about decorative images or buttons applies.",
+    "stopsWhere": "It gives no advice when the check measures the needed property completely, such as a check that a file parses as JSON. A manual read adds nothing there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"product image\" tells a screen reader user nothing about the lamp, and it calls the other three alt texts correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The lamp, the empty alt of the divider, \"Open cart\" and the banner are all in the displayed HTML. The 300 interfaces are a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the words \"product image\" carry no information about the lamp, so the text is present but useless.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The divider looks wrong because its alt is empty. The text says that this is correct, \"because it marks a decorative image, and the screen reader skips it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the sentence that starts with \"A 2026 analysis\" reports research, and its 300 interfaces and 541 faults match the claim. \"Next time, read each alt text yourself\" reads as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2026, the sample of 300 and the population of AI-generated interfaces. The names of the models would not change what the player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to read each alt text personally after an automated check passes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact comes from the HTML. That an empty alt marks decoration is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The finding is that syntax checkers cannot see these faults, which the claim states. No other cause is given for the 541 faults.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one separates a present alt text from a helpful one, and sentence two applies that to \"product image\". The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between presence and usefulness also decides a review of generated API descriptions that pass a linter.", "suggestedFix": "" }
+  ]
+}

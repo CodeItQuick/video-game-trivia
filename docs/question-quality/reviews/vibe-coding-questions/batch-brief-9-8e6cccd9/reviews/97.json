@@ -1,0 +1,42 @@
+{
+  "questionKey": "fnzF02y8HUd/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Look at the HTML of a small sign-up form. Which of four claimed gaps is a real problem for a person with a screen reader?",
+  "inferredObjective": "The player sees that text next to an input is not its label, and knows which native elements need no extra attributes.",
+  "inferredConcept": "A form control needs a name that the code connects to it, and visible text nearby is not enough",
+  "givenInformation": [
+    "The word Email is in a p element before the input",
+    "The input has only the attributes type and name",
+    "The heading is a native h1 with text",
+    "The button is a native button with text"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The p element has no connection to the input. No label element, aria-label or aria-labelledby gives the field a name, so a screen reader user hears an unnamed edit field.",
+  "confidence": 0.98,
+  "decisiveClues": ["<p>Email</p>", "<input type=\"email\" name=\"email\">"],
+  "assumedKnowledge": ["A p element does not name an input", "Native inputs get the keyboard focus without tabindex", "Native headings and buttons have a role and take their name from their text"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A paragraph beside an input gives it no accessible name.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The shown markup is the full form.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Keyboard access matters for these users, and tabindex controls the focus.", "assumptions": ["An input needs tabindex to get the focus"], "contradictsScenario": true, "standing": "wrong", "reason": "A native input is in the tab order already.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An aria-label gives a screen reader a name to speak.", "assumptions": ["Heading text is not read without ARIA"], "contradictsScenario": true, "standing": "wrong", "reason": "The h1 has the text \"Sign up\", and the screen reader speaks it as a heading.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A role tells assistive technology what an element is.", "assumptions": ["The button element has no role of its own"], "contradictsScenario": true, "standing": "wrong", "reason": "The button element has the implicit role button.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The field has no connected name, so the user does not know what to type.", "assumptions": ["The paragraph does not count as a label"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed gap that takes information away from the user.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

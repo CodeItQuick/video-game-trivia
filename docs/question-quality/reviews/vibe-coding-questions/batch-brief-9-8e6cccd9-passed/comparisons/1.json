@@ -1,0 +1,7 @@
+{
+  "questionKey": "dGC12JoXxMcm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find when a UTC date and a local date for one moment differ. The written one names the general form, two readings of one prompt, and the reviewer names the time zone case that the text uses. The player works out a result from stated conditions, so prediction fits.",
+  "flags": []
+}

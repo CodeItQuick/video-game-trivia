@@ -1,0 +1,53 @@
+{
+  "questionKey": "DP65BFW5QaVE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two apps got equal self-ratings, but a developer tested one with an order and a beginner only looked at the start page of the other. Which further observation makes the two apps comparable?",
+  "inferredObjective": "The player can design a fair comparison: the same skilled tester does the same task in both apps.",
+  "inferredConcept": "A fair comparison keeps the evaluator and the test procedure constant",
+  "givenInformation": ["Lena is a developer and Omar is a beginner", "Both rate their own app eight", "Lena placed an order in hers and found two faults", "Omar saw only his start page and found no faults", "A survey linked checking capacity to experience"],
+  "selectedAnswer": "C",
+  "selectedReason": "The result of Lena for her own app exists. The same person with the same action in the app of Omar gives the matching result.",
+  "confidence": 0.96,
+  "decisiveClues": ["Lena placed an order in hers and found two faults", "Omar saw only his start page and found none", "Lena, a developer, and Omar, a beginner"],
+  "assumedKnowledge": ["The number of faults found depends on the tester and on the test, not only on the app"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "An experienced tester and a beginner find different faults in the same app", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An order is the central function of a shop app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the action must be equal, and each builder tests the own app", "answer": "B", "removedByText": true, "resolvedBy": "The words \"Lena, a developer, and Omar, a beginner\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The certainty of Omar shows how much weight his eight deserves.", "assumptions": ["Confidence follows quality"], "contradictsScenario": true, "standing": "wrong", "reason": "He saw only a start page, so his certainty says nothing about the function of the app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It makes the test action equal, because an order is then placed in both apps.", "assumptions": ["Omar sees the same faults as a developer"], "contradictsScenario": true, "standing": "wrong", "reason": "The tester still differs, and a beginner can miss faults that Lena notices.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It keeps the tester and the action equal and changes only the app.", "assumptions": ["Lena judges both apps with the same care"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that removes both differences between the two checks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A neutral person removes the bias of a builder who rates the own work.", "assumptions": ["A start page shows how well an app works"], "contradictsScenario": true, "standing": "wrong", "reason": "A start page does not show if an order succeeds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "how well", "decidedBy": "The faults that an equal test shows in each app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "In a survey, the capacity to check such apps differed with the experience of the builder.", "reason": "The setup already says that one builder is a developer and the other a beginner, which is enough to reject answer B." }
+  ],
+  "unclearPhrases": [
+    { "quote": "the capacity to check such apps differed with the experience of the builder", "developerSays": "experienced builders were better at testing these apps" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"In a survey, the capacity to check such apps differed with the experience of the builder.\" is a study result beside the case data. The player must work out its relation to Lena and Omar, but \"a developer\" and \"a beginner\" already carry the point. It also hides the direction of the difference.",
+      "recommendation": "Delete the survey sentence."
+    }
+  ],
+  "verdict": "reword"
+}

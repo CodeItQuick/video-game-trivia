@@ -1,0 +1,56 @@
+{
+  "questionKey": "f5IwqGDh+Y+p",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which modulo condition on the user id turns the flag on for exactly 20 of the 2,000 users?",
+  "inferredObjective": "The player can size a gradual rollout by the support capacity and check which users a modulo condition selects.",
+  "inferredConcept": "Limit the reach of a release to the number of failures that you can handle, and verify the size of the selected group.",
+  "givenInformation": [
+    "The app has 2,000 users with ids from 1 to 2000",
+    "In the worst case the page fails for everyone who gets it",
+    "You can help 20 users today",
+    "A feature flag selects the users"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "user.id % 100 === 0 is true for 100, 200 and so on up to 2000. That is 20 users, which equals the capacity.",
+  "confidence": 0.98,
+  "decisiveClues": ["2,000 users, with ids from 1 to 2000", "you can help 20 users today", "as many users as you can help"],
+  "assumedKnowledge": ["The remainder operator %, and how large a share of ids a condition on it selects"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Each id from 1 to 2000 belongs to one user", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives 2,000 users with ids from 1 to 2000" },
+    { "text": "The worst case is the basis for the size of the group", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says \"If the page fails for everyone who gets it\"" }
+  ],
+  "otherReadings": [
+    { "reading": "Release to 20 percent of the users", "answer": "A", "removedByText": true, "resolvedBy": "The words \"you can help 20 users today\" give a count and not a percentage" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The number 20 is in the condition, and % 100 is the usual pattern for a percentage rollout.", "assumptions": ["The limit is 20 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "Remainders 0 to 19 select 20 of each 100 ids, which is 400 users.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One id in each 100 has remainder 0, so 2,000 ids give 20 users.", "assumptions": ["The ids run from 1 to 2000"], "contradictsScenario": false, "standing": "defensible", "reason": "The group has exactly the size that you can help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The condition uses both the number of users and the limit of 20.", "assumptions": ["The comparison selects the first 20 ids"], "contradictsScenario": true, "standing": "wrong", "reason": "The sign points the other way. It selects ids 21 to 1999, which is 1,979 users.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The modulo by 20 looks like a selection of 20 users.", "assumptions": ["The divisor equals the size of the group"], "contradictsScenario": true, "standing": "wrong", "reason": "It selects each twentieth id, which is 100 users and five times the capacity.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "as many users as", "decidedBy": "The capacity of 20 users in the worst case", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "Your new login page worked for five teammates.", "reason": "The size of the group follows from the capacity and the ids, and the test by teammates is not used" }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"worked for five teammates\" adds a number that no step uses, beside the numbers that the player needs.",
+      "recommendation": "Start with \"You release a new login page to an app with 2,000 users, with ids from 1 to 2000.\""
+    }
+  ],
+  "verdict": "keep"
+}

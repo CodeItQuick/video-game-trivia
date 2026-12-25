@@ -1,0 +1,58 @@
+{
+  "questionKey": "hBUruC7spg12",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I asked for members sorted by name and got them by first name, but the club sorts by family name. What caused the difference?",
+  "inferredObjective": "The player can trace an unexpected result to an ambiguous word in the request.",
+  "inferredConcept": "An ambiguous requirement lets the implementer choose a meaning that you did not intend",
+  "givenInformation": [
+    "The request was \"Show our members, sorted by name.\"",
+    "The app shows Adam Young, Bella Archer and Zoe Cole, in that order",
+    "The club sorts by family name, from A to Z",
+    "You expected Bella first"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Adam, Bella, Zoe is the A to Z order of the first names. The request says only \"name\", so the code follows it with another meaning than the club has.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "sorted by name",
+    "Adam Young, Bella Archer and Zoe Cole, in that order",
+    "Your club always sorts by family name"
+  ],
+  "assumedKnowledge": [
+    "The AI does not know a rule of the club that the request leaves out"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The request is all that the AI got about the sort order", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The shown order is the ascending order of the first names", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "\"Name\" fits the first name and the family name, and the code took the first name.", "assumptions": ["The club rule was not in the request"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the exact order on the screen and the gap to the expected order.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The club has a clear rule, and the list breaks it, so the code is wrong.", "assumptions": ["You gave the family name rule to the AI"], "contradictsScenario": true, "standing": "wrong", "reason": "The rule that you gave was \"sorted by name\", and the list is sorted by first name.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request really leaves out the direction, so the result was open.", "assumptions": ["The direction of the list is wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The list already goes from A to Z, so the direction is not the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Young comes first, and that looks like a reversed list of family names.", "assumptions": ["The family names go down through the whole list"], "contradictsScenario": true, "standing": "wrong", "reason": "The order from Z to A is Young, Cole, Archer, but the list shows Archer before Cole.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You are a programming student, and", "reason": "The role of the player has no part in the cause." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You are a programming student, and\" does not help to find the cause of the order.",
+      "recommendation": "Start with \"You asked the AI:\"."
+    }
+  ],
+  "verdict": "keep"
+}

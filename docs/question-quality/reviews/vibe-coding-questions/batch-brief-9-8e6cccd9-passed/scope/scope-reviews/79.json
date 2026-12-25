@@ -1,0 +1,100 @@
+{
+  "questionKey": "uCK+le0l/agE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The setup names students on Replit as the source, and the player uses an AI app builder.",
+      "inEvidence": "19 students on Replit, and developers' sessions in Cursor and GitHub Copilot.",
+      "standing": "match",
+      "explanation": "The number stays with the students. The question moves to the player only with the condition \"if your next session follows that pattern\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A next session with an app builder on an app that already ran.",
+      "inEvidence": "Vibe coding sessions in which debugging continues after the opening turns framed the task.",
+      "standing": "match",
+      "explanation": "Continued work on an existing app is the part of the work in which the claim places repair. The note is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The item for debugging has the most use when most prompts are debugging requests.",
+      "inEvidence": "The share of prompts that are debugging requests.",
+      "standing": "match",
+      "explanation": "The share tells the player which type of work to prepare for, and only the stack trace belongs to that type. The study did not measure if a stack trace helps. The player must add the fact that a stack trace is input for debugging.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair comes before new screens and new stories in the preparation.",
+      "inEvidence": "\"Repair, not new features\".",
+      "standing": "match",
+      "explanation": "The mockup and the user stories stand for new features, and they are wrong answers as the claim implies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the percentage and the source group, but not the number of students.",
+      "inEvidence": "19 students in a think-aloud study, with models not named.",
+      "standing": "match",
+      "explanation": "The small sample makes the exact percentage weak, but the answer needs only that debugging is the largest part. The condition in the question keeps the player from a general use of the number.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which item helps most if your next session follows that pattern?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The word \"if\" leaves open that the session does not follow the pattern.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The stack trace \"helps most\" for a session of debugging.",
+      "inEvidence": "A share of prompt types, without a test of an aid.",
+      "severity": "none",
+      "explanation": "\"Helps\" ties the item to the type of work. The question does not say that research showed a better result with a stack trace.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The next session of one player.",
+      "inEvidence": "A share across the prompts of a group.",
+      "severity": "none",
+      "explanation": "The group result applies to the player only under the stated \"if\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "61 percent of the prompts were debugging requests.",
+      "inEvidence": "The same percentage.",
+      "severity": "none",
+      "explanation": "The setup repeats the number and does not turn the majority into all prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player prepares a note.",
+      "inEvidence": "Types of prompts in recorded sessions.",
+      "severity": "none",
+      "explanation": "No error of the app is explained with the percentage.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A result from students on Replit guides a player with an AI app builder.",
+      "inEvidence": "Students on Replit, with persistent debugging also in the IDE sessions.",
+      "severity": "none",
+      "explanation": "The source group is named in the setup, the transfer is conditional, and the IDE sessions show the same tendency outside the student group.",
+      "suggestedFix": ""
+    }
+  ]
+}

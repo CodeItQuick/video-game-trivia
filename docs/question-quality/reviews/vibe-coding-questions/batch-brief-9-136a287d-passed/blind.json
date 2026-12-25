@@ -1,0 +1,271 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "136a287d",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "setup": "Two agents get the same prompt: \"Add a customer search by name.\" You search for Ann. Version A finds 2 customers, and version B finds 9. Their queries:\n```sql\n-- Version A\nSELECT * FROM customers\nWHERE name = 'Ann';\n\n-- Version B\nSELECT * FROM customers\nWHERE name LIKE '%Ann%';\n```",
+      "question": "Which choice that the prompt left open explains the different results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whether the results are limited to one page"
+        },
+        {
+          "label": "B",
+          "text": "Whether deleted customers count as customers"
+        },
+        {
+          "label": "C",
+          "text": "Whether part of a name counts as a match"
+        },
+        {
+          "label": "D",
+          "text": "Whether customers with the same name appear once"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "setup": "In 2023, someone new to programming builds a report page with ChatGPT. The page must read a CSV file, sum the sales per month and draw a chart.",
+      "question": "Which request breaks off one part that ChatGPT can act on?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`parseCsv(text)`, which returns the rows as objects"
+        },
+        {
+          "label": "B",
+          "text": "`drawChart(file)`, which shows the monthly sales in a CSV file"
+        },
+        {
+          "label": "C",
+          "text": "`checkReport(file)`, which returns true for a correct report"
+        },
+        {
+          "label": "D",
+          "text": "`main(file)`, which turns a CSV file into the finished page"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "setup": "You gave two AI tools this prompt for a page that shows the current date and time:\n```log\nYear number: now.getFullYear()\nMonth number: now.getMonth()\nDay of the month: now.getDate()\nHour, 0 to 23: now.getHours()\n```\nBoth tools followed each line.",
+      "question": "Which line of the prompt makes both pages wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The line for the hour"
+        },
+        {
+          "label": "B",
+          "text": "The line for the day"
+        },
+        {
+          "label": "C",
+          "text": "The line for the month"
+        },
+        {
+          "label": "D",
+          "text": "The line for the year"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "setup": "An agent wrote a function that turns a post title into a URL slug: \"My First Post\" becomes \"my-first-post\". One prompt and one test file were enough. Now you add a rule for the slugs.",
+      "question": "Which rule needs a separate prompt with its own test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A slug has 50 characters or fewer"
+        },
+        {
+          "label": "B",
+          "text": "A slug has only letters, digits and hyphens"
+        },
+        {
+          "label": "C",
+          "text": "A slug is unique across the whole site"
+        },
+        {
+          "label": "D",
+          "text": "A slug has no hyphen at the start or end"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "setup": "A beginner asks a code model from 2023 for a signup endpoint. After these four prompts, the endpoint still returns the wrong status for a taken email:\n```log\n1: Build a signup endpoint.\n2: Prompt 1 + \"Taken email: send 409.\"\n3: Prompt 2 + \"I still get 200.\"\n4: Prompt 3 + \"409, not 200!\"\n```",
+      "question": "Which step did the beginner overlook in these four prompts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask for a client error status"
+        },
+        {
+          "label": "B",
+          "text": "Say that the request still succeeds"
+        },
+        {
+          "label": "C",
+          "text": "Name the input that causes the problem"
+        },
+        {
+          "label": "D",
+          "text": "Start over with a fresh prompt"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or access to AI. Your student team starts a web app at a hackathon, and each member directs an agent.",
+      "question": "Which first step for your team fits these findings best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Settle the API contract before anyone writes code"
+        },
+        {
+          "label": "B",
+          "text": "Give the hardest feature to the best programmer"
+        },
+        {
+          "label": "C",
+          "text": "Raise the token limit of each member's agent"
+        },
+        {
+          "label": "D",
+          "text": "Let one agent write the prompts for all members"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "setup": "In Cursor and GitHub Copilot sessions from 2025 and 2026, developers often left validation to the AI instead of checking code and output themselves. Your agent just changed the CSV export of your API. You send it one more message.",
+      "question": "Which message to the agent repeats this habit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"Run npm test, and commit if it exits with 0\""
+        },
+        {
+          "label": "B",
+          "text": "\"Show me the git diff of export.js\""
+        },
+        {
+          "label": "C",
+          "text": "\"Show me the response body of GET /export.csv\""
+        },
+        {
+          "label": "D",
+          "text": "\"Run npm ci, and start the server on port 3000\""
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "setup": "A 2026 benchmark asked 16 AI models for complete applications, each from one prompt. None scored above 45% on the functional tests. Your model took part, and it scores 99% on another benchmark, with tests like this:\n```python\nassert median([3, 1, 2]) == 2\n```\nYou want a complete booking system from one prompt.",
+      "question": "What is the highest share of functional tests that you expect its first version to pass?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nearly all of them"
+        },
+        {
+          "label": "B",
+          "text": "About three quarters"
+        },
+        {
+          "label": "C",
+          "text": "Slightly under half"
+        },
+        {
+          "label": "D",
+          "text": "Almost none of them"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "setup": "In a 2026 dataset of open-source sessions with coding agents, the agent wrote virtually all committed code in 41% of sessions. A person wrote all of it in 25%. Your open-source project expects the same shares. Payment code gets a second reader if an agent wrote any of it.",
+      "question": "For how many of 100 payment sessions do you plan a second reader?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 75"
+        },
+        {
+          "label": "B",
+          "text": "About 25"
+        },
+        {
+          "label": "C",
+          "text": "About 60"
+        },
+        {
+          "label": "D",
+          "text": "About 40"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "setup": "An AI tool writes SQL for your support team. It explains each step of a query, and the team can correct a step. In a 2024 user study of a research prototype of this kind, 85 percent of the final queries were right.",
+      "question": "If your team gets the same rate, how many of 200 queries are wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30"
+        },
+        {
+          "label": "B",
+          "text": "About 2"
+        },
+        {
+          "label": "C",
+          "text": "About 170"
+        },
+        {
+          "label": "D",
+          "text": "About 15"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "setup": "In 2025, an AI design tool generated an order card. The delivery address is a text link with these styles:\n```css\n.card { background: #ffffff; }\n.address {\n  display: block;\n  min-height: 48px;\n  font-size: 16px;\n  color: #cccccc;\n}\n```",
+      "question": "Which accessibility problem does the address link have?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its text is hidden from screen readers"
+        },
+        {
+          "label": "B",
+          "text": "Its font size is too small"
+        },
+        {
+          "label": "C",
+          "text": "Its color contrast is too low"
+        },
+        {
+          "label": "D",
+          "text": "Its touch target is too small"
+        }
+      ]
+    }
+  ]
+}

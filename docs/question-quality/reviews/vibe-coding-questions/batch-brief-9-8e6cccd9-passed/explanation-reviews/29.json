@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HqaCN5LGuoUt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When several steps end in one shared result, the result must keep the information about the step that produced it.",
+    "situation": "Three suppliers send stock counts, and a job adds them into one number per product. The number for one product is far too high, and the table stores only the sum.",
+    "action": "Store the count of each supplier beside the sum, so that a wrong number points to its source.",
+    "difference": "The task is to design stored data for a wrong value, and no error occurs. The deciding fact is a sum without its sources, and not a catch block that ignores an error object.",
+    "stopsWhere": "It is wrong advice for a message to an outside user, such as a failed login. There the result must not say which step failed, because that helps an attacker.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the catch block \"receives the error but prints only its own fixed text\", so the message and the stack trace are lost.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three steps, the catch block and the fixed output are displayed. It names no answer by its place.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It tells what the lost object holds, a message and a trace with the file and the line, and why each step then gives the same output.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that later steps replaced the error reads that they \"did not run, because an error jumps straight to the catch block\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text describes JavaScript and gives advice, with no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed, so the check has no limit to look for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Two actions are clear: log the error itself, and ask for a visible result after each step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The code and its only output are in the setup, and the text adds nothing about which step failed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause of the unclear output is the visible code. No research result is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule for a shared result, and the second says what the error object holds, which the catch block ignores.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule also tells a person to keep the count of each supplier beside a sum, where no error or log exists.", "suggestedFix": "" }
+  ]
+}

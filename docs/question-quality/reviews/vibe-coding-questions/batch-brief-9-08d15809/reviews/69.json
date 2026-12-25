@@ -1,0 +1,39 @@
+{
+  "questionKey": "dvYc4AEtMFd7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three additions, two of which depend on each other, need a split into changes that are checked one by one. Which split keeps each change testable and makes a failure easy to locate?",
+  "inferredObjective": "The player can cut work into the smallest changes that still work on their own.",
+  "inferredConcept": "Split work by functional dependency, not by location or by the smallest possible size",
+  "givenInformation": ["The items are a payment button, a confirmation page and a seating map", "The button and the map are on the ticket page", "The button and the confirmation page need each other", "A check runs after each change"],
+  "selectedAnswer": "B",
+  "selectedReason": "The payment pair works only as a unit, and the map is independent. Two changes give two meaningful checks with a small set of causes each.",
+  "confidence": 0.96,
+  "decisiveClues": ["The button and the confirmation page do not work without each other", "After each change, you run a check", "a failed check leaves few possible causes"],
+  "assumedKnowledge": ["A check of half of a dependent pair fails even when the code of that half is correct"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The seating map does not depend on the payment items", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The check exercises the function of the item that was added", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The smallest change always leaves the fewest causes", "answer": "D", "removedByText": true, "resolvedBy": "The words \"do not work without each other\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One change needs one check, and all dependencies are present.", "assumptions": ["The number of causes does not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "A failure can then come from any of the three items, against the stated goal.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each change is complete, so a failure points to the map or to the payment pair.", "assumptions": ["The map is independent"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the finest split in which every check can pass.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Work on one page stays together, so each file is changed once.", "assumptions": ["Location matters more than function"], "contradictsScenario": true, "standing": "wrong", "reason": "The button arrives without its confirmation page, and its check fails for that reason alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One item for each change is the smallest step and isolates a fault.", "assumptions": ["Each item can pass a check alone"], "contradictsScenario": true, "standing": "wrong", "reason": "The first payment item cannot work until the second one arrives, so its failed check says nothing about a fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

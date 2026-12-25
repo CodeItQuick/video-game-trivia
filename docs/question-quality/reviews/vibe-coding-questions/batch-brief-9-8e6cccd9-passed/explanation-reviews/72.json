@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uFjMQow7xiao",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Spend a scarce trial on the case where the tool is most likely to fail, not on a case that resembles an earlier success.",
+    "situation": "A support team wants to buy a speech-to-text tool. The demo used one clear speaker in a quiet room. Most real calls are similar, but some have two people who talk at once on a bad line. The team can test one recording before it signs.",
+    "action": "Test a recording with two speakers and a bad line, because a failure is most likely there.",
+    "difference": "The task is the purchase of an audio tool, not the use of a model on backend code. The deciding fact is the quality of the recording and the overlap of voices, not the conventions of a web framework.",
+    "stopsWhere": "If the team must estimate the average error rate over all calls, the hardest case gives a wrong picture. A representative sample is then the better choice.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names Rails as 'the convention-heavy framework here' and says that models failed more in such frameworks, which supports the Rails service.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Rails, Flask, FastAPI, Gin and Express are all displayed, and the benchmark is the one that the setup mentions. The task count is only research support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows what makes Rails convention-heavy: file, class and table names 'must follow its rules', and the framework connects them without explicit code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked FastAPI reads that it is small and that its code 'states its routes directly, much like Express', so it repeats the case that already passed.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is introduced with 'In BaxBench', and it matches the claim. The advice stands apart after 'Next time'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the 392 backend tasks and the year 2025. It also warns that 'One trial does not prove the whole service'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to run the next trial 'in the framework that differs most from the demo'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The Express success, the benchmark pattern and the single trial are in the setup. The description of each framework is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It describes how Rails connects names, but it does not say that this is why models failed in BaxBench. The finding stands without a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of a trial where the tool is most likely to fail. Sentence two gives the deciding fact, that Rails is the convention-heavy framework.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea to test where failure is most likely also decides which recording to use in the trial of a speech tool.", "suggestedFix": "" }
+  ]
+}

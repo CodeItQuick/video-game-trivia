@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZHKWjmOimo6s",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask why the final output \"Report failed\" does not lead back to a step, and both find the reason in the error details that the catch block drops. The player reads the code and goes from the symptom to its cause, so diagnosis fits.",
+  "flags": []
+}

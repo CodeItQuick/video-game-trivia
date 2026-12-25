@@ -1,0 +1,100 @@
+{
+  "questionKey": "WbTHg59FmMiq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who cannot code and who builds tools with an AI app builder.",
+      "inEvidence": "Non-technical users who vibe code, from a survey, interviews, a hackathon and an account of a health educator.",
+      "standing": "match",
+      "explanation": "\"Cannot code\" is the same group as \"non-technical users\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Of three tools that stay in use all year, the one that calls a vendor API needs a developer most.",
+      "inEvidence": "A contrast between throw-away prototypes and software that is deployed and maintained for a long time.",
+      "standing": "wider",
+      "explanation": "The finding separates the login prototype (\"Until Friday\") from the other three tools. It does not separate the dashboard from the help page and the unit converter, which are also in use \"All year\". The missing fact is that a dependency on an external API increases the need for maintenance more than static HTML or 900 lines without a network.",
+      "suggestedFix": "Make the dashboard the only tool with long-term use, and give the help page and the unit converter an end date in the same week."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The need for a developer who can maintain the tool.",
+      "inEvidence": "\"Long-term maintenance\" stays \"dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "Both are about the dependence of maintenance on a technical person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Longer use needs a developer, and a short-lived prototype does not.",
+      "inEvidence": "Prototypes are possible without technical skill, but maintenance is not.",
+      "standing": "match",
+      "explanation": "The prototype is a wrong answer and a tool in long use is the correct one, as the finding predicts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A present-day AI app builder and small internal tools.",
+      "inEvidence": "Cloud development environments of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "An AI app builder is close to the environments in the boundary, and no limit there reverses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which tool most needs a developer\" asks for a comparison.",
+      "inEvidence": "Moderate grade, from self-reports and a few cases.",
+      "standing": "match",
+      "explanation": "The word \"most\" gives a relative judgment and does not say that the other tools need no developer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The table lets the player infer that the vendor API creates the need, but the text does not state it.",
+      "inEvidence": "Maintenance depends on technical expertise.",
+      "severity": "none",
+      "explanation": "There is no predicted effect of a change and no \"because\". The gap about the API is a gap in the studied situation, not a correlation presented as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One colleague with four tools.",
+      "inEvidence": "Results for a group of non-technical users.",
+      "severity": "none",
+      "explanation": "The question ranks the tools by need. It does not say that this colleague will certainly fail to maintain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The dashboard needs a developer more than the others.",
+      "inEvidence": "Maintenance stays dependent on expertise.",
+      "severity": "none",
+      "explanation": "The question does not say that the dashboard will break.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "\"All four work today.\"",
+      "inEvidence": "No benchmark or corpus is part of the evidence.",
+      "severity": "none",
+      "explanation": "No tool failed, so the question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Tools for a workplace, built by a colleague.",
+      "inEvidence": "Survey users, hackathon participants and a health educator.",
+      "severity": "none",
+      "explanation": "The evidence has more than one source of non-technical builders, and the colleague is one more person of that type.",
+      "suggestedFix": ""
+    }
+  ]
+}

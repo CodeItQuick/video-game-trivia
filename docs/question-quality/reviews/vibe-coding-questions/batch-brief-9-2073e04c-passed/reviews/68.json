@@ -1,0 +1,116 @@
+{
+  "questionKey": "Mq6muA85g6A0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A non-coder and a professional developer each offer one hour of help with a vibe-coded shop. Which of four tasks needs the skill of the developer?",
+  "inferredObjective": "The player can assign the scarce time of a developer to the task that needs debugging skill, and see that content and design tasks do not need it.",
+  "inferredConcept": "Give expert time to the work that needs the expertise, and do not read equal satisfaction as equal skill",
+  "givenInformation": [
+    "The shop is vibe coded",
+    "One helper cannot code and the other is a professional developer",
+    "Both helpers vibe code",
+    "Both rate the shop 8/10",
+    "Each helper offers one hour"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A 500 is a server error. To find its cause, a person reads logs, a stack trace and the checkout code, which is the work of a developer. The other three tasks are writing or a color choice, and the non-coder can do them.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "A non-coder and a professional developer",
+    "Trace the 500 on checkout to its cause"
+  ],
+  "assumedKnowledge": [
+    "A 500 is a server-side error whose cause is in the code, the configuration or a dependency",
+    "Alt text and the text of a 404 page are copy, and a hex code only names a color"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    {
+      "text": "The two helpers differ in coding skill",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"A non-coder and a professional developer\""
+    },
+    {
+      "text": "The diagnosis of a server error needs more coding skill than copy or a color choice",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Common knowledge of web development"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Checkout fails on the server, and an agent can patch the symptom. A developer can read the trace, judge the explanation of the agent and find the true cause.",
+      "assumptions": ["The debugging of a server error needs coding skill"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only task of the four where the skill difference between the two helpers changes the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Alt text sits in the HTML and matters for accessibility, so a person who knows the markup does it well.",
+      "assumptions": ["The helper must edit the markup by hand"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The task is to describe photos in words. The non-coder sees the photos and can write that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A hex code is a technical notation that goes into the CSS, and the color needs enough contrast.",
+      "assumptions": ["Hex notation needs coding knowledge"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A color picker gives the hex code. The choice is about the brand, not about code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A 404 is an HTTP status, so the page looks like the work of a person who knows HTTP and routes.",
+      "assumptions": ["The task includes the route or the status code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer names only the text of the page. That is copy for the visitor, with no work on the route.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": ", although both gave the same rating",
+      "reason": "The setup already gives the equal rating, and the choice of the task depends only on the skill of the helpers."
+    }
+  ],
+  "unclearPhrases": [
+    {
+      "quote": "A non-coder and a professional developer, who both vibe code too, try the shop.",
+      "developerSays": "A non-coder and a professional developer try the shop. Both also vibe code."
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"although both gave the same rating\" repeats \"Both rate it 8/10\" from the setup and does not help to choose a task. The player drops it at once.",
+      "recommendation": "End the question after \"for the developer\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The inserted clause \"who both vibe code too\" splits the subject from its verb and reads stiffly.",
+      "recommendation": "Move the clause to its own short sentence, or remove it."
+    }
+  ],
+  "verdict": "keep"
+}

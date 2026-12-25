@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RztKPpplxCQL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Upkeep comes from how long something stays in use and from outside parts that others can change, not from its size.",
+    "situation": "You choose how to show a map on a store page that stays online for three years. One option embeds a live map from a provider. The other is an exported image of the map. The store does not move, and nobody has time for repairs.",
+    "action": "Use the exported image, because the provider can change its embed or its terms during the three years, and the image depends on nobody.",
+    "difference": "This is a design choice before anything is built, not the assignment of a developer to finished tools. The deciding fact is that nobody can do repairs, so the choice must remove the dependency.",
+    "stopsWhere": "It misleads when the rules inside the code change, such as a tax calculator with no network calls. It has no outside service, but it needs an edit each year.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that after a vendor change 'the dashboard needs a repair', and it clears the three other tools.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Static HTML, the converter with no network calls, the many screens and Friday all match rows of the table.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names how the dashboard breaks with no edit: 'The vendor can rename a field or retire a version of its API'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The converter attracts players with its 900 lines. The text says that it has 'no such dependency, whatever their size'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the paragraph is presented as a research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in the evidence, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets two questions to ask before upkeep is arranged: how long the tool stays in use and 'which outside services it calls'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The table already gives the vendor API and the periods of use. A renamed field is an example of what vendors can do, not a new event in the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern API changes, which is knowledge of software, and no finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'Code can break without an edit when it depends on something that another company changes', then points to the vendor API of the dashboard.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Lifetime and outside dependency also decide between a live map and an image before a build.", "suggestedFix": "" }
+  ]
+}

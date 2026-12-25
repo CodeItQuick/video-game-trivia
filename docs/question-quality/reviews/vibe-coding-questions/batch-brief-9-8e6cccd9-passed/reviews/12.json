@@ -1,0 +1,41 @@
+{
+  "questionKey": "tnzMDNInYTqV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An import from an external API begins to get 429 responses. Which fact do you need from the API owner so that the agent can fix the script?",
+  "inferredObjective": "The player reads 429 as rate limiting and knows that the limit itself is the input that a throttling fix needs.",
+  "inferredConcept": "Diagnose the failure from the status code, then get the external constraint before you request a fix",
+  "givenInformation": [
+    "The script imports customers from a partner's API.",
+    "Requests 117 and 118 return 200.",
+    "Requests 119 and 120 return 429.",
+    "The import stops partway."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "429 means Too Many Requests. The fix is to slow down or batch the calls, and that needs the permitted request rate.",
+  "confidence": 0.98,
+  "decisiveClues": ["GET /customers/119 429"],
+  "assumedKnowledge": ["HTTP 429 means Too Many Requests", "Missing credentials, forbidden records and unknown IDs give 401, 403 and 404"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The partner uses 429 with its standard meaning.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The API throttles the script, and the agent cannot know the permitted rate from the code.", "assumptions": ["429 signals a rate limit"], "contradictsScenario": false, "standing": "defensible", "reason": "It asks for the one external fact that a throttling fix depends on.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A missing header is a frequent reason why an API refuses a request.", "assumptions": ["The later requests differ in their headers"], "contradictsScenario": true, "standing": "wrong", "reason": "The same script got 200 for 117 and 118, and a missing header normally gives 400 or 401.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The key possibly covers only some customers, so the import fails from 119 on.", "assumptions": ["The API reports forbidden records with 429"], "contradictsScenario": true, "standing": "wrong", "reason": "A lack of permission gives 403, or 404 when the API hides the record.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The script counts through IDs, and 118 is possibly the last one that exists.", "assumptions": ["The API reports an unknown ID with 429"], "contradictsScenario": true, "standing": "wrong", "reason": "An unknown ID gives 404, not 429.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

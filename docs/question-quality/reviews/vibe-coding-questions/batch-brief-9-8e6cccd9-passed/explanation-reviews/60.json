@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8H3LBCXIzU2w",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An unwanted result can be a correct answer to the words of the request. Compare the result with those words before you look for a fault in the code.",
+    "situation": "You asked an AI for a script that deletes log files older than 30 days. The disk is still full, because one log file from yesterday has 80 GB. The script deleted each old file.",
+    "action": "Do not debug the script. It did what the request said, so change the request to a limit on the total size of the logs.",
+    "difference": "The task is to free disk space, and not to order a list. The deciding fact is that the large file is new, so a limit on age does not touch it.",
+    "stopsWhere": "It gives no help when the request was exact and the code breaks it, such as a sort by name that compares another field. Then the code is the part to repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A name is text\" and \"The code did sort by name\" support the answer that the prompt asked for name order.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The release names, the comparison of a with b, the arrow function and the missing direction are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: a text sort compares one character at a time, and \"The character 1 comes before 2\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who blamed the missing direction, it says that a direction \"does not help, because the list already runs in ascending order\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph has no study result, only the behavior of the sort and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so there is no limit to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is practical: \"compare the output with the exact words of your prompt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The prompt, the line of code, the present order and the wanted order are in the setup. The explanation adds only knowledge of sorting and JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the order on the page by how a text sort works, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the question if \"the result is what the request said\", and then gives the deciding fact that a name is text and sorts by character.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison with the words of the request also explains a cleanup script that obeys an age limit and leaves the disk full.", "suggestedFix": "" }
+  ]
+}

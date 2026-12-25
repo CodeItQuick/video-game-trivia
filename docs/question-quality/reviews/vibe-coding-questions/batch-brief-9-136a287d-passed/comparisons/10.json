@@ -1,0 +1,7 @@
+{
+  "questionKey": "vVK+CvRSBuFO",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives trace two different results of one prompt to a requirement that the prompt did not state. The reviewer adds the SQL match rule, which the author lists as required knowledge. The question asks for exactly that open choice, and the answers are possible causes, so diagnosis fits. The player compares = 'Ann' with LIKE '%Ann%' and can exclude the page limit, the deleted customers and the duplicates from the queries, which is sound reasoning.",
+  "flags": []
+}

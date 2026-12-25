@@ -1,0 +1,26 @@
+{
+  "explanationKey": "fjp5lyFdbAT1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Something that grows with each use and that nothing removes becomes a fault only after a long time, so ask what removes the items and do not trust a short test.",
+    "situation": "A generated tool writes one temporary PDF to disk for each quote that it sends. The trial of ten quotes went well. The company sends 3,000 quotes each day, and no code deletes the files.",
+    "action": "Before the launch, add a rule that deletes each file after it is sent or after a fixed time. Do not accept the trial as proof that the disk is large enough.",
+    "difference": "The task is a decision before a launch, and not the diagnosis of a running fault. The deciding fact is that files on a disk have no cleanup, and they stay even after the process stops.",
+    "stopsWhere": "Some data must grow, such as an accounting record that the law requires. To remove its items is wrong there, and the need is more storage.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a variable outside the handler \"stays in memory until the process ends\", which is the claim of the marked answer about recent.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats recent, rows, the sent response and app.get, which are all in the code or in the answers, and the week of growth is in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It adds the missing step to the long life of recent: each request pushes rows into it, \"and nothing removes them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that rows is new in each request, and then says why this does no harm alone: \"Node frees an array that nothing refers to\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph has no study result that a player can confuse with the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question cites no evidence, so it has no population or year to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a review habit: \"look for collections outside a handler, and ask what removes their items\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The passed tests, the climb during a week and the only route are given. Memory release and route registration are technical knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives the cause of the memory growth in the displayed code, and it reports no research.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The limit of a short test comes first. The life of a variable outside the handler, which decides the answer, follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of what removes the items also decides a cleanup rule for files on disk, where variables and handlers have no part.", "suggestedFix": "" }
+  ]
+}

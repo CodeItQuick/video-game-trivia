@@ -1,0 +1,26 @@
+{
+  "explanationKey": "gz40vZIdm+Kz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If the AI decides that its own work is right and you see none of the material behind that decision, you gave the validation away. Ask for the material and judge it yourself.",
+    "situation": "A product manager has an AI summarize 40 customer interviews for a public report. The planned message is: 'Check that the summary is accurate, then publish it.' No quotes from the interviews appear in the chat.",
+    "action": "Do not send that message. Ask for the quotes behind some statements, compare them with the summary, and publish after that.",
+    "difference": "The work is a text summary for the public, with no code, test command or commit. The deciding fact is that the source quotes are absent, not that an exit code triggers the next step.",
+    "stopsWhere": "The person cannot judge the material, for example a proof in a field that the person does not know. To see it does not validate it, and the principle does not say who must check instead.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It applies the habit directly to the marked message: 'With \"commit if it exits with 0\", the agent runs the check, judges it and commits.'", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The exit code, the git diff, the response body and npm ci all occur in the displayed messages, and the exported rows belong to the CSV export of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It defines the habit as the AI deciding while 'you see neither code nor output', then shows that the marked message gives the agent the run, the judgment and the commit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The npm ci message also runs commands without a look at the code, so it is the closest rival. 'npm ci only installs packages and validates nothing' shows that no validation is handed over there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the finding of the habit in the chats. The text then says that the study 'does not say how many faults the habit hides', and the advice follows as a separate sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 11,579 sessions, the 899 developers and the two tools, and the setup gives the years. The public repositories of the sample do not change which message hands over the check.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'read the diff or a few exported rows before the commit', which is a concrete habit for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The changed CSV export and the messages are already displayed. The meaning of exit code 0 and of npm ci is knowledge of the tools.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says only that the study 'found this habit' and gives no reason why developers have it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the general test for the habit, and sentence two applies it to 'commit if it exits with 0'. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test 'the AI decides and you see nothing' also decides what to do with an AI summary of interviews before publication, where no code or command exists.", "suggestedFix": "" }
+  ]
+}

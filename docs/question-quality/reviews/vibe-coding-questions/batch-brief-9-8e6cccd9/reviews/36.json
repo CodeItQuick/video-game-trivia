@@ -1,0 +1,42 @@
+{
+  "questionKey": "a6oIrtYQTDLE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A Delete click removes a calendar entry from the screen, but a reload brings it back. What in the code causes that?",
+  "inferredObjective": "The player can see that a handler changes only client state and never the stored data.",
+  "inferredConcept": "A change of the local view is not a change of the source of truth.",
+  "givenInformation": [
+    "The calendar loads its entries from an API.",
+    "After the click, the page looks correct.",
+    "After a reload, the entry is there again.",
+    "The click runs only deleteEntry, which filters the local state."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The function only calls setEntries. The API still has the entry, and the reload fetches it again.",
+  "confidence": 0.98,
+  "decisiveClues": ["loads its entries from an API", "The click runs only this function", "setEntries("],
+  "assumedKnowledge": ["React state exists only in the memory of the page, and a reload discards it."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "No other code sends the deletion to the API.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "setEntries is a React state setter with no network call.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An inverted filter condition is a usual mistake, and then the entry stays.", "assumptions": ["The condition keeps the matching id."], "contradictsScenario": true, "standing": "wrong", "reason": "The condition is !==, so the filter drops this entry, and the page is correct after the click.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The handler has no request, so the server returns the entry at the next load.", "assumptions": ["The API is the store of the entries."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the only function that runs and from where the entries come from.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Old data after a reload is a typical sign of a browser cache.", "assumptions": ["The server already deleted the entry."], "contradictsScenario": true, "standing": "wrong", "reason": "No request to delete was sent, so fresh data also holds the entry.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A page can persist its state, for example in local storage, and load it again.", "assumptions": ["React persists state by default."], "contradictsScenario": true, "standing": "wrong", "reason": "React does not keep state over a reload, and the entries come from the API.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

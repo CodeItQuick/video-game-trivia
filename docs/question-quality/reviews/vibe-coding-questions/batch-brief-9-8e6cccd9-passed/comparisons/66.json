@@ -1,0 +1,7 @@
+{
+  "questionKey": "mdZUpiqXVHsn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective speaks of an input that breaks code fitted to examples, and the inferred concept says the same about the hidden shape of the examples. The player traces the function forward for each name to find the one that throws, so prediction fits. The other names test a third word, lower case and an accented letter, and each needs a check against the code.",
+  "flags": []
+}

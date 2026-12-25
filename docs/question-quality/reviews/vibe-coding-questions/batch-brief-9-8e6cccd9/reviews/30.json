@@ -1,0 +1,43 @@
+{
+  "questionKey": "Gkw69hLNV2CW",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A saved note shows in the list, and the next feature needs that note in the database. Which test tells you that the note was really stored?",
+  "inferredObjective": "The player can choose a test that separates data held in the page from data that was saved.",
+  "inferredConcept": "Verify persistence with a fresh read, because the current view can show state that was never stored",
+  "givenInformation": [
+    "An agent built the notes page",
+    "One saved note appears in the list",
+    "The export will read the notes from the database"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The list can come from the memory of the page. A reload clears that memory, so a note that is still there was stored outside the page. The export depends on that.",
+  "confidence": 0.96,
+  "decisiveClues": ["it appears in the list", "reads the notes from the database"],
+  "assumedKnowledge": ["A page can add an item to its list in memory without a save on the server", "A reload clears the state in memory and loads the data again"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The export needs the notes to be in the database.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The list after a reload comes from the server and not from browser storage.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The check must cover more features of the notes page in general.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the next step \"reads the notes from the database\", so storage is the property to check." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An edit is a second operation on the note, and an export with old text would be wrong.", "assumptions": ["The list shows stored text"], "contradictsScenario": false, "standing": "wrong", "reason": "The new text can also exist only in the memory of the page, so the check passes with nothing stored.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two notes show that a save adds a note and does not replace the first one.", "assumptions": ["The list shows stored notes"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats the check that already passed. A list in memory can hold two notes as well.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A failed save request often gives a red line in the console.", "assumptions": ["The page tries to save and reports the failure"], "contradictsScenario": false, "standing": "wrong", "reason": "A page that never sends the note gives no error, so a clean console does not prove storage.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only a fresh load forces the page to get the note from storage.", "assumptions": ["The page loads its list from the server"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only one of the four that fails when the note exists only in the memory of the page.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

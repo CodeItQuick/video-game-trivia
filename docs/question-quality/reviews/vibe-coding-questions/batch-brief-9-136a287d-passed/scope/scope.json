@@ -1,0 +1,167 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "setup": "In 2023, someone new to programming builds a report page with ChatGPT. The page must read a CSV file, sum the sales per month and draw a chart.",
+      "question": "Which request breaks off one part that ChatGPT can act on?",
+      "correctAnswer": "`parseCsv(text)`, which returns the rows as objects",
+      "wrongAnswers": [
+        "`drawChart(file)`, which shows the monthly sales in a CSV file",
+        "`main(file)`, which turns a CSV file into the finished page",
+        "`checkReport(file)`, which returns true for a correct report"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "setup": "A beginner asks a code model from 2023 for a signup endpoint. After these four prompts, the endpoint still returns the wrong status for a taken email:\n```log\n1: Build a signup endpoint.\n2: Prompt 1 + \"Taken email: send 409.\"\n3: Prompt 2 + \"I still get 200.\"\n4: Prompt 3 + \"409, not 200!\"\n```",
+      "question": "Which step did the beginner overlook in these four prompts?",
+      "correctAnswer": "Start over with a fresh prompt",
+      "wrongAnswers": [
+        "Ask for a client error status",
+        "Say that the request still succeeds",
+        "Name the input that causes the problem"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or access to AI. Your student team starts a web app at a hackathon, and each member directs an agent.",
+      "question": "Which first step for your team fits these findings best?",
+      "correctAnswer": "Settle the API contract before anyone writes code",
+      "wrongAnswers": [
+        "Give the hardest feature to the best programmer",
+        "Raise the token limit of each member's agent",
+        "Let one agent write the prompts for all members"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "setup": "In Cursor and GitHub Copilot sessions from 2025 and 2026, developers often left validation to the AI instead of checking code and output themselves. Your agent just changed the CSV export of your API. You send it one more message.",
+      "question": "Which message to the agent repeats this habit?",
+      "correctAnswer": "\"Run npm test, and commit if it exits with 0\"",
+      "wrongAnswers": [
+        "\"Show me the git diff of export.js\"",
+        "\"Show me the response body of GET /export.csv\"",
+        "\"Run npm ci, and start the server on port 3000\""
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-46",
+          "claim": "Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "setup": "A 2026 benchmark asked 16 AI models for complete applications, each from one prompt. None scored above 45% on the functional tests. Your model took part, and it scores 99% on another benchmark, with tests like this:\n```python\nassert median([3, 1, 2]) == 2\n```\nYou want a complete booking system from one prompt.",
+      "question": "What is the highest share of functional tests that you expect its first version to pass?",
+      "correctAnswer": "Slightly under half",
+      "wrongAnswers": [
+        "Nearly all of them",
+        "About three quarters",
+        "Almost none of them"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "setup": "In a 2026 dataset of open-source sessions with coding agents, the agent wrote virtually all committed code in 41% of sessions. A person wrote all of it in 25%. Your open-source project expects the same shares. Payment code gets a second reader if an agent wrote any of it.",
+      "question": "For how many of 100 payment sessions do you plan a second reader?",
+      "correctAnswer": "About 75",
+      "wrongAnswers": [
+        "About 25",
+        "About 40",
+        "About 60"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-40",
+          "claim": "Real coding agent use is bimodal: in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it",
+          "grade": "moderate",
+          "boundary": "One 2026 dataset of almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only. The same study's vulnerability and code-survival findings belong to `security` and `code_quality`"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "setup": "An AI tool writes SQL for your support team. It explains each step of a query, and the team can correct a step. In a 2024 user study of a research prototype of this kind, 85 percent of the final queries were right.",
+      "question": "If your team gets the same rate, how many of 200 queries are wrong?",
+      "correctAnswer": "About 30",
+      "wrongAnswers": [
+        "About 2",
+        "About 15",
+        "About 170"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-101",
+          "claim": "How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise",
+          "grade": "moderate",
+          "boundary": "SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "setup": "In 2025, an AI design tool generated an order card. The delivery address is a text link with these styles:\n```css\n.card { background: #ffffff; }\n.address {\n  display: block;\n  min-height: 48px;\n  font-size: 16px;\n  color: #cccccc;\n}\n```",
+      "question": "Which accessibility problem does the address link have?",
+      "correctAnswer": "Its color contrast is too low",
+      "wrongAnswers": [
+        "Its font size is too small",
+        "Its touch target is too small",
+        "Its text is hidden from screen readers"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    }
+  ]
+}

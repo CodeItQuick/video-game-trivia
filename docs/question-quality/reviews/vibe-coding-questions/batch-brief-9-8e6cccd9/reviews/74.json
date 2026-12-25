@@ -1,0 +1,90 @@
+{
+  "questionKey": "Oop3F5u8p7I8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The script catches every exception, ignores it and then prints a success line. What appears in the log when the copy fails?",
+  "inferredObjective": "The player traces a swallowed exception and sees that the success message proves nothing.",
+  "inferredConcept": "A handler that swallows errors makes failure look the same as success.",
+  "givenInformation": [
+    "The log says \"Backup complete\".",
+    "copy_database() runs inside a try block.",
+    "The except block catches Exception and contains only pass.",
+    "The print call stands after the try statement."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The except block discards the exception, and execution continues with print. The log gets \"Backup complete\" in both cases.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "except Exception:\n    pass",
+    "print(\"Backup complete\")"
+  ],
+  "assumedKnowledge": [
+    "pass does nothing, and execution continues after a handled exception.",
+    "Python prints a stack trace only for an exception that nobody handles, unless code logs it."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The printed output of the script goes to the log.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Python does not report a caught exception by itself.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An exception normally ends a script, so the print call never runs.",
+      "assumptions": ["Nothing catches the exception."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The except clause catches it, so the script reaches print.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Python writes a traceback for a failed call, and a log usually captures it.",
+      "assumptions": ["The exception stays unhandled, or the handler logs it."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The handler contains only pass, so no traceback is written.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both paths lead to the same print call, and the failure path writes nothing else.",
+      "assumptions": ["The handler is silent."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The control flow of the shown code gives exactly this output.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The script continues to print, and Python reports the pending exception at exit.",
+      "assumptions": ["Python raises the exception again at the end, as after a finally block."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An except block with pass ends the exception, so nothing is left to report.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

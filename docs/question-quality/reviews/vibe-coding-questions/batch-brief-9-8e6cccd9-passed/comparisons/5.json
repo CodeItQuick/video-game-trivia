@@ -1,0 +1,7 @@
+{
+  "questionKey": "aVcPdkJhrB/H",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to work out the wrong average that a null produces with no error. The reviewer names the coercion, and the author puts it in the required knowledge. The answers are possible outputs of a displayed script, so prediction fits.",
+  "flags": []
+}

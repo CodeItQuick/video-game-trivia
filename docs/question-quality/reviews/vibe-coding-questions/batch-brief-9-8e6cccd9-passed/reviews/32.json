@@ -1,0 +1,42 @@
+{
+  "questionKey": "+1iP9DaCr4PO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The code calls an async function without await inside try/catch. When its promise rejects, what does the visitor see?",
+  "inferredObjective": "The player can predict that try/catch does not catch the rejection of a promise that nobody awaits, so the success text appears.",
+  "inferredConcept": "An error of an asynchronous operation reaches the caller only if the caller waits for the result.",
+  "givenInformation": [
+    "sendMail is async and rejects.",
+    "onSubmit calls sendMail with no await.",
+    "showText('Thank you!') is the next line in the try block.",
+    "The catch block shows 'Sending failed'."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The call returns a promise at once, so the next line shows the success text. The later rejection is unhandled and never enters the catch block.",
+  "confidence": 0.98,
+  "decisiveClues": ["sendMail is an async function", "sendMail(message);", "sendMail rejects"],
+  "assumedKnowledge": ["try/catch catches a promise rejection only when the promise is awaited."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "sendMail returns a rejected promise and does not throw synchronously.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An unhandled rejection does not change the page.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without await, execution goes on to the success text, and the catch block never sees the rejection.", "assumptions": ["sendMail is async, as stated."], "contradictsScenario": false, "standing": "defensible", "reason": "This is how JavaScript handles a promise that is not awaited.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The success text comes first, and when the rejection arrives later, the catch block handles it.", "assumptions": ["The catch block stays active after the function returned."], "contradictsScenario": true, "standing": "wrong", "reason": "The try block is finished when the promise rejects, so its catch block cannot run.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The unhandled rejection stops the script before a text appears.", "assumptions": ["A rejection interrupts the synchronous code."], "contradictsScenario": true, "standing": "wrong", "reason": "The synchronous code runs to its end before the rejection is reported.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The call fails inside try, so control jumps to catch before the success text.", "assumptions": ["sendMail is awaited or throws synchronously."], "contradictsScenario": true, "standing": "wrong", "reason": "The code has no await, and an async function never throws synchronously to its caller.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

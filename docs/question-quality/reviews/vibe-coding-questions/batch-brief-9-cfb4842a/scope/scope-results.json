@@ -1,0 +1,32 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 50,
+      "questionKey": "N5tvcBwW63nH",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"team experiments of 47 students\" shows an experimental part. \"A four-week student hackathon\" and \"ten design teams\" that \"used AI for technical support\" read as measured events with no assigned condition named."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Communication alone counted more for the result than both technical skill and AI access.",
+          "inEvidence": "Hackathon success depended on \"team structure and communication, not computational expertise\", and \"strong teamwork beat AI access in team experiments\".",
+          "standing": "wider",
+          "explanation": "The setup gives the whole effect to communication. The claim puts team structure beside communication for the hackathon, and it compares AI access with teamwork, not with communication. The correct answer still holds, because two people who build the same route show weak teamwork and weak communication.",
+          "suggestedFix": "In the setup, replace \"communication counted more\" with \"teamwork and communication counted more\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

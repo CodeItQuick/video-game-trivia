@@ -1,0 +1,44 @@
+{
+  "questionKey": "MzcdTEjOE/3z",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A deployed app tries to reach Postgres on its own machine and is refused, although the database runs at a cloud provider. Which piece of information did you not get from the team?",
+  "inferredObjective": "The player can read a connection error, see that the app uses the loopback address, and name the missing connection setting.",
+  "inferredConcept": "A deployed service needs the address of its remote dependency, because localhost means the machine of the service itself.",
+  "givenInformation": [
+    "One teammate wrote the queries.",
+    "Another teammate set up Postgres at a cloud provider.",
+    "The deployed app shows no data.",
+    "The log says connect ECONNREFUSED 127.0.0.1:5432."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "127.0.0.1 is the machine of the app, and the database is at a cloud provider. The app uses a local address because nobody gave you the real host to configure.",
+  "confidence": 0.97,
+  "decisiveClues": ["another set up Postgres at a cloud provider", "connect ECONNREFUSED 127.0.0.1:5432"],
+  "assumedKnowledge": ["127.0.0.1 is the loopback address.", "ECONNREFUSED means that nothing accepted the TCP connection, so no login and no query happened.", "5432 is the default port of Postgres."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The database does not run on the machine of the app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A local address is the usual default or development value when no host is configured.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The log shows a refused connection on a port, so a wrong port is a natural suspect.", "assumptions": ["5432 is the port of the web server."], "contradictsScenario": true, "standing": "wrong", "reason": "5432 is the Postgres port, and the failed connection goes from the app to the database and not to the web server.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new cloud database has credentials, and a teammate can easily forget to share the password.", "assumptions": ["The app reached the database and failed at the login."], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong password gives an authentication error from Postgres after the connection. Here the connection was refused first.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app looks for Postgres at its own address, while the database is elsewhere, so the configuration lacks the remote host.", "assumptions": ["The host is a setting that you must supply."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only missing fact that explains the loopback address in the log.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Another person wrote the queries, so table names that do not match can leave the page with no data.", "assumptions": ["A query reached the database."], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong table name gives a \"relation does not exist\" error after a connection, and no connection was made.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence in the log line, together with the location of the database.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

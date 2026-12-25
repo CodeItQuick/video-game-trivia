@@ -1,0 +1,46 @@
+{
+  "questionKey": "uKHNWZoO9U8K",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "If 85 percent of the queries are right after the users correct them, how many of 200 are still wrong?",
+  "inferredObjective": "The player turns a success rate into an expected number of errors, and sees that errors remain after human correction.",
+  "inferredConcept": "Expected residual errors from a measured success rate",
+  "givenInformation": [
+    "The tool explains each step and the team can correct a step.",
+    "In a user study of such a tool, 85 percent of the final queries were right.",
+    "The plan is for 200 queries."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "15 percent of the final queries were wrong, and 15 percent of 200 is 30. The word \"final\" means that the corrections are already in the rate.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "85 percent of the final queries were right",
+    "in every 200"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The rate is for queries after the corrections.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Without data of your own, the rate of a similar tool is the starting estimate for a plan.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The team corrects steps, so fewer queries stay wrong than the 15 percent of the study.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"final queries\" and \"such a tool\" show that the rate already includes the corrections." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "15 percent are wrong, and the corrections of the team can also halve the errors.", "assumptions": ["The plan is for 100 queries, or the rate excludes corrections."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan is for 200 queries, and the rate is for final queries.", "resolvedBy": "" },
+    { "answer": "B", "argument": "85 percent of 200 is 170.", "assumptions": ["The 85 percent are the wrong queries."], "contradictsScenario": true, "standing": "wrong", "reason": "170 is the number of right queries, and the question asks for the wrong ones.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The team sees each step, so almost every error is found and corrected.", "assumptions": ["Step explanations let users find nearly all errors."], "contradictsScenario": true, "standing": "wrong", "reason": "The study let users correct steps too, and 15 percent of the queries were still wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The remaining error rate is 15 percent, which gives 30 in 200.", "assumptions": ["Your team performs about as the users of the study did."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the only rate in the text, which already includes the corrections.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

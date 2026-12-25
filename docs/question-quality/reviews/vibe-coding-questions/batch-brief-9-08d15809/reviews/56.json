@@ -1,0 +1,66 @@
+{
+  "questionKey": "3AeozSaXVfSJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Eight tests on one laptop type pass, and the only phone test fails. What conclusion do all nine tests support?",
+  "inferredObjective": "The player sees that repeated tests in one environment say nothing about another environment.",
+  "inferredConcept": "Test coverage comes from varied conditions and not from the number of repeats",
+  "givenInformation": [
+    "Eight colleagues used the same kind of laptop and ordered with no problem",
+    "One colleague used her phone and cannot reach the order button",
+    "Other shop pages work on her phone",
+    "The customers use phones"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The eight passes cover only one kind of laptop. Other pages work on the phone, so the fault is in how this page behaves there.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "on the same kind of laptop",
+    "Other shop pages work on her phone."
+  ],
+  "assumedKnowledge": [
+    "A page layout can work on a wide screen and fail on a narrow one"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The phone itself works with comparable pages", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page can behave differently on a phone and on a laptop", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Eight of nine people succeed, so a single failure looks like noise.", "assumptions": ["The nine reports test the same conditions"], "contradictsScenario": true, "standing": "wrong", "reason": "The eight reports share one laptop type, so they do not outvote the only phone report.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The page works for all others, so the device that differs is the suspect.", "assumptions": ["Her phone also fails on other pages"], "contradictsScenario": true, "standing": "wrong", "reason": "Other shop pages work on her phone, and laptop orders cannot confirm a phone fault.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The device type is the difference between the passes and the failure, and the phone is otherwise fine.", "assumptions": ["The page is the common factor of the failure"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains all nine reports and the other pages.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Testers often miss a fault, so the laptop version can be broken too.", "assumptions": ["The eight orders did not really succeed"], "contradictsScenario": true, "standing": "wrong", "reason": "Each of the eight ordered a bouquet with no problem, so they reached the button.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your customers use phones.", "reason": "It shows that the fault matters, but it does not help to read the nine reports or to reject an answer." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Other shop pages", "developerSays": "The pages of other online shops" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Other shop pages\" can mean other pages of your shop or pages of other shops. Both meanings clear the phone, so the answer stays the same.",
+      "recommendation": "Write \"The pages of other online shops work on her phone.\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your customers use phones.\" is about the importance of the fault, and the question asks only what the reports show.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "48JmK0ibu4pk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Group only the edits that cannot work without each other, and let every independent edit go alone.",
+    "situation": "You plan releases for a mobile app and its server. A new server version requires a token that only the new app version sends. A new icon set for the app is also ready. The server and the app can go live at the same hour.",
+    "action": "Release the server change and the app change that sends the token together. Release the icons separately.",
+    "difference": "The task is to schedule releases of two running systems, not to divide file edits for CI. The deciding fact is a token that one system demands from the other, not the path in an import.",
+    "stopsWhere": "It gives poor advice when the dependent parts cannot go live at one moment, such as apps that users update over weeks. The server must then accept both versions first, which is an extra step and not a group.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the move and the import update 'in one pull request' and gives the bug fix 'its own', as the marked answer does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the three listed edits, CI and the wish for few suspects, and it adds no other edit.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It proves the dependency, 'the build cannot find the module, so CI fails', and the independence, 'The bug fix works in either folder'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Three separate pull requests look smallest. The player learns that a move without its import update fails CI, so that split breaks the stated condition.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'The best size for a change' is advice, and the text ties it to no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The author lists no evidence, so a boundary is not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can reuse the question 'which edits break the build when they go in alone'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that Cart.jsx imports need an update and that CI must pass each time. The broken path follows from knowledge of imports.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The CI failure is a consequence of module paths, not a research result with an invented cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with 'the smallest group of edits that works without the rest', then says that an import names a path, which ties the move to the imports.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of dependence also groups a server release with an app release and leaves the icons out.", "suggestedFix": "" }
+  ]
+}

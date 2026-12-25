@@ -1,0 +1,100 @@
+{
+  "questionKey": "337zUG0kECGP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two teammates at a hackathon, each with an AI agent.",
+      "inEvidence": "\"Teams that build with generative AI\", among them the teams of a student hackathon.",
+      "standing": "match",
+      "explanation": "The setup has a team, a hackathon and generative AI, and the boundary covers \"teams, not solo builders\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The work is split between two people, and their parts do not fit together.",
+      "inEvidence": "Hackathon work where team structure and communication mattered.",
+      "standing": "match",
+      "explanation": "Split work without an agreement is one concrete case of weak communication in a team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether one type of integration error occurs again in the next feature.",
+      "inEvidence": "\"Hackathon success\" and the results of teams in experiments.",
+      "standing": "different",
+      "explanation": "The studies measured the total result of a team. The claim gives no measure of interface errors, and it does not say that an agreed response format prevents them. That missing fact is what the correct answer needs.",
+      "suggestedFix": "Ask about the result of the team, for example \"Which change is most likely to help the team at this hackathon?\", or link a claim about agreed interfaces."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An agreement between teammates helps more than a stronger model.",
+      "inEvidence": "Teamwork decides the result \"more than technical expertise or access to AI\".",
+      "standing": "match",
+      "explanation": "The question puts coordination before AI power, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small team at a hackathon.",
+      "inEvidence": "Student teams, small samples and models that are mostly not named.",
+      "standing": "match",
+      "explanation": "The setup stays in the hackathon, and it does not extend the advice to solo builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely to prevent this error\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words ask for the best expectation among four changes, and they do not promise that the error stays away.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon\" was observed, and the \"multi-institution study with team experiments of 47 students\" was experimental"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An agreed response format prevents the error.",
+      "inEvidence": "Success \"depended on team structure and communication\" at a hackathon, and \"strong teamwork beat AI access in team experiments\".",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change that no study tested. The experiments support the general effect of teamwork, and a player who learns the exact finding also coordinates with the teammate first.",
+      "suggestedFix": "Ask which change fits what the research found about hackathon teams, and do not use \"prevent\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team and its next feature.",
+      "inEvidence": "Results across student teams.",
+      "severity": "none",
+      "explanation": "\"Most likely\" makes the answer an expectation and not a certainty for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The agreement has the best chance to help.",
+      "inEvidence": "Teamwork had more influence than expertise or AI access.",
+      "severity": "none",
+      "explanation": "The question does not say that a team with an agreement never sees the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page calls map() on a value that is not an array.",
+      "inEvidence": "Team results, with no difference across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The error text and the setup show the mismatch. No benchmark or corpus result is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A hackathon team of unknown experience.",
+      "inEvidence": "Student hackathon and design teams.",
+      "severity": "none",
+      "explanation": "The question keeps the hackathon setting of the study and does not name professionals or an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

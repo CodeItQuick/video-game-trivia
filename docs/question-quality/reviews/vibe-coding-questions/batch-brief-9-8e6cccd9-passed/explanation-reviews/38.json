@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NdMytc0upe/1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Software that runs without errors does not prove that it follows the specification. Compare it with the specification rule by rule, and count only the rules that you saw work.",
+    "situation": "A generated payroll job finishes each night with no errors. Its specification has six rules, and one of them pays double for work on a public holiday. The two test months had no public holiday. The team wants to use the job for December.",
+    "action": "Mark the holiday rule as not seen. Run the job with a month that has a public holiday, and compare the pay before the team uses it.",
+    "difference": "The task is a decision about release, and no code is shown. The deciding fact is that the test data never reached a rule. The question asks for the range of an expression that makes a rule impossible.",
+    "stopsWhere": "It gives no advice when the specification itself is wrong or silent. Each rule can then be seen at work, and the product is still not what the user needs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'it gives 0 to 5, so no roll is ever 6' makes the bonus turn for a six impossible.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It works through the displayed line and refers to rolls of 1, 3 and 6 and to repeated numbers, which are the four rules on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the range step by step from Math.random(), the multiplication by 6 and the rounding down.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the low end is lost learns that the range starts at 0 and that 'Rolls of 1 and 3 do occur'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'games ran far more often than they met their specification' is attributed to the benchmark and agrees with 'runs well ahead' in the claim. The advice to mark the rules is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 14 models and the 3,330 projects of the cited benchmark are given. The other two studies are not cited, and their limits change nothing about the dice line.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'go through your spec, and mark each rule that you saw in play' is a usable acceptance step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The line of code and the statement that each roll comes from it are in the setup. The range of Math.random() is knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what the benchmark found and does not say why games miss their specification.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'A game that runs is not always the game that you asked for', then starts on the deciding range of Math.random(). The benchmark comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison rule by rule finds the untried holiday rule of a payroll job, so it works outside games.", "suggestedFix": "" }
+  ]
+}

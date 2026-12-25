@@ -1,0 +1,97 @@
+{
+  "questionKey": "I7a7YSDMbqB2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer who builds a project with a coding agent.",
+      "inEvidence": "899 developers with Cursor and GitHub Copilot sessions, and one developer with a 108,000-line build.",
+      "standing": "match",
+      "explanation": "The player has the role of the 'builders' in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A long chat leads to a new session for each part, and each session starts in the cloud from a fresh clone.",
+      "inEvidence": "Developers 'start new sessions to refresh context' in IDE chat, and one long build ran over 283 sessions.",
+      "standing": "match",
+      "explanation": "The studied situation, a project that spans several sessions, is present. The cloud clone is an added detail. It decides which persistent place a new session can reach, and it leaves the need for a written plan as it was.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The plan is in a file that each new session can read.",
+      "inEvidence": "Developers 'keep plans in persistent files', and coherence was lost 'until project knowledge was written down'.",
+      "standing": "match",
+      "explanation": "A committed file is a persistent file. That a fresh clone holds only pushed files is a git fact that the claim does not give, but the setup supplies the clone and the finding still supports a file over the old chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A written plan carries knowledge from one session to the next.",
+      "inEvidence": "Agents lost coherence across sessions until the knowledge was written down.",
+      "standing": "match",
+      "explanation": "Both say that the file, and not the earlier session, carries the knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the place of the plan is asked.",
+      "inEvidence": "The writing of the plan file and drift within one conversation belong to other topics.",
+      "standing": "match",
+      "explanation": "The question does not tell how to write the plan and does not claim an effect on drift in one chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A committed and pushed file is the place that works in this setup.",
+      "inEvidence": "Moderate grade for a common practice and one experience report.",
+      "standing": "match",
+      "explanation": "The question promises only that a new session can read the plan. It does not promise a better project.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The file makes the plan readable for a new session.",
+      "inEvidence": "Observed practice and one report of coherence after knowledge was written down.",
+      "severity": "none",
+      "explanation": "The words 'so that each new session can read it' are about access to a file. They do not claim an effect on quality.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer chooses where to keep a plan.",
+      "inEvidence": "A practice across many developers.",
+      "severity": "none",
+      "explanation": "No group rate is given as a sure result for this developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated.",
+      "inEvidence": "The claim gives no rate for plan files.",
+      "severity": "none",
+      "explanation": "The question does not say that developers always do this or that a lost plan always harms the work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Session logs and an experience report.",
+      "severity": "none",
+      "explanation": "The question asks for a storage place, and it has no failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A cloud agent that works on a GitHub clone.",
+      "inEvidence": "Sessions of Cursor and GitHub Copilot in the IDE, and one long build.",
+      "severity": "none",
+      "explanation": "The use of written plans across sessions comes from many developers and two tools. The step to a cloud session rests on the clone in the setup and not on a measured result of one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

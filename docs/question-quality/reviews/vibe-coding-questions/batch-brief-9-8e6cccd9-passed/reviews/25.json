@@ -1,0 +1,43 @@
+{
+  "questionKey": "7dqtpxBrRmB3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A changed setting in .env works locally but production still uses the old value, and code changes do not help. Where do you look?",
+  "inferredObjective": "The player can place a fault in the production configuration when the same code behaves correctly on a laptop.",
+  "inferredConcept": "Configuration belongs to each environment and does not travel with the code",
+  "givenInformation": [
+    "The new payment URL is in .env",
+    "The app was deployed after the change",
+    "The laptop calls the new URL",
+    "The production server calls the old URL",
+    "Four rewrites of the payment code changed nothing"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The code reads the new URL correctly on the laptop, so the code works. A local .env file normally stays out of the deployment, so the host still holds its own old value.",
+  "confidence": 0.98,
+  "decisiveClues": ["You put a new payment URL in .env", "Your laptop calls the new URL", "the production server still calls the old one"],
+  "assumedKnowledge": ["A .env file is usually not committed or deployed, and the host has its own environment variables"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The .env file of the laptop does not set the variables of the production host.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code reads the URL from the environment.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An old value that survives a deploy often comes from a stale cache.", "assumptions": ["The browser calls the payment URL"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the production server makes the call, so browser files have no part in it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The old URL could be hardcoded in a branch that only production uses.", "assumptions": ["The code has a separate path for production"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests such a path. The change in .env worked on the laptop, and four rewrites of this code did not help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A different package version on the server is a known cause of a difference between a laptop and production.", "assumptions": ["A package holds the payment URL"], "contradictsScenario": true, "standing": "wrong", "reason": "The URL comes from a setting that the player changed, and a package version does not hold it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same code gives two URLs in two places, so the value that each place supplies must differ.", "assumptions": ["The host has its own variables"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the difference between the machines and also why no code change had an effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

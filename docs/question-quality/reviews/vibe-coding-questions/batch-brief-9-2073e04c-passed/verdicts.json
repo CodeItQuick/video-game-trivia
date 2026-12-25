@@ -1,0 +1,37 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"comes from the factor that counted most\" says that a problem comes from good teamwork, but the meaning is a lack of it. The reader also goes back one sentence to find the factor. The meaning stays clear. Fix: Write \"Which problem comes from a lack of what counted most in these studies?\"",
+        "Question clarity: minor: setup: The years in \"In 2025 and 2026 studies\" have no part in the answer. Fix: Write \"In recent studies\".",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"although both gave the same rating\" repeats \"Both rate it 8/10\" from the setup and does not help to choose a task. The player drops it at once. Fix: End the question after \"for the developer\".",
+        "Question clarity: minor: setup: The inserted clause \"who both vibe code too\" splits the subject from its verb and reads stiffly. Fix: Move the clause to its own short sentence, or remove it.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

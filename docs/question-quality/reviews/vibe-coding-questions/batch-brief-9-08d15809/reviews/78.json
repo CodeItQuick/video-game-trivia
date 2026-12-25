@@ -1,0 +1,52 @@
+{
+  "questionKey": "X5gwbn8YRXJo",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "AI explanations made errors clearer but made the repair faster in only one of six programs. Mia still plans for half the time. Which wrong assumption does she make?",
+  "inferredObjective": "The player finds the hidden assumption in an estimate and sees that the results contradict it.",
+  "inferredConcept": "To understand a problem faster does not mean to solve it faster",
+  "givenInformation": [
+    "Students repair six small programs with a compiler message or an AI explanation",
+    "The AI explanations make the errors clearer",
+    "The repair is faster in only one program",
+    "Mia expects half the time because she understands each error at once"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Mia goes from quick understanding to quick repair, and the result in five of the six programs contradicts that step.",
+  "confidence": 0.96,
+  "decisiveClues": ["the repair is faster in only one program", "I understand each error at once, so I need half the time."],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The result of the students also holds for the next repairs of Mia", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The reason in the quote is the real basis of the plan", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mia did the first programs, so she can expect to be quicker in the next ones.", "assumptions": ["Her estimate comes from practice"], "contradictsScenario": true, "standing": "wrong", "reason": "Her own words give understanding as the reason, and practice is not mentioned.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Her plan does rest on the clearness of AI explanations.", "assumptions": ["The explanations are not clearer"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the explanations are clearer, so this belief is not false.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The word \"so\" in her quote joins understanding with speed, and the results do not show that link.", "assumptions": ["Her quote gives her reasoning"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only belief that she uses and that the results contradict.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Half the time makes sense if the tool also makes the change for her.", "assumptions": ["Mia thinks that the tool edits the code"], "contradictsScenario": false, "standing": "wrong", "reason": "The belief is false, but she bases the plan on understanding and not on an automatic change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Mia is one of the students.", "reason": "The quote and the results are enough to find the belief." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Mia is one of the students.\" takes a whole sentence and does not change a step to the answer.",
+      "recommendation": "Join it with the next sentence: \"One student, Mia, plans her next repairs with AI explanations\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "1yjyBO3SlpXq",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both compare the harm of one missed fault in a read and in a write. The wrong answers about frequency, repair and a visible 404 are the properties that the written objective separates from harm. The reviewer adds the amount of testing, which is a use of the same idea. The player states a difference, so the type fits.",
+  "flags": []
+}

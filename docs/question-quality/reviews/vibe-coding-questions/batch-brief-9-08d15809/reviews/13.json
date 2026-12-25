@@ -1,0 +1,68 @@
+{
+  "questionKey": "kXFvn8LN3hAt",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Your prompt left out cousins who live together, so their price is wrong. A friend wants to translate the same prompt to English. Which problem stays after the translation?",
+  "inferredObjective": "The player sees that a faithful translation keeps an omission, so the missing rule must be added in whichever language.",
+  "inferredConcept": "A change of the form of a specification does not repair a gap in its content",
+  "givenInformation": [
+    "Brothers, sisters and cousins who share a home get the discount",
+    "The request names brothers and sisters only",
+    "Only the price of the cousins is wrong",
+    "The friend offers an exact translation of the request",
+    "The model scores slightly higher on coding tests in English"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An exact translation has the same content as the original. The original does not mention cousins, so the English request does not mention them either.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Your Portuguese request says only \"brothers and sisters\"",
+    "Only their price is wrong.",
+    "an exact English translation"
+  ],
+  "assumedKnowledge": [
+    "The model builds the rule that the prompt states and does not know an unstated exception"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The translation adds nothing to the request", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The wrong price comes from the missing cousins and not from poor understanding of Portuguese", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Any thing that is still in Portuguese after the translation counts as unsolved",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "\"Only their price is wrong\" limits the problem to the price of the cousins"
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A more technical prompt can give more exact code.", "assumptions": ["The tool did not understand the word discount"], "contradictsScenario": true, "standing": "wrong", "reason": "The discount works for brothers and sisters, so the tool understood it without special terms.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The gap is in the content, and an exact translation copies the gap.", "assumptions": ["The translation is faithful"], "contradictsScenario": false, "standing": "defensible", "reason": "The text says that the request omits the cousins and that the translation is exact.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code and the data can keep Portuguese names, and mixed languages can confuse a model.", "assumptions": ["Portuguese names cause the wrong price"], "contradictsScenario": true, "standing": "wrong", "reason": "All other prices are right with the same names, so the names are not the problem.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Examples of prices show the tool the expected results, also for cousins.", "assumptions": ["The tool needs an example for each price"], "contradictsScenario": true, "standing": "wrong", "reason": "The other prices are right without examples, and one sentence about cousins is enough.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "because your AI model scores slightly higher on coding tests in English", "reason": "The translation stays exact without this motive, so the answer and the reasons against the others do not change." }
+  ],
+  "unclearPhrases": [
+    { "quote": "the plan of your friend", "developerSays": "your friend's plan" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"because your AI model scores slightly higher on coding tests in English\" is a benchmark result about the decision itself. The player must weigh if a slightly better score helps here, and then drops it, because the answer follows from \"exact\" alone.",
+      "recommendation": "End the sentence after \"A friend offers an exact English translation of the request\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "f5IwqGDh+Y+p",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives match the width of the release to the number of users that the player can help. The reviewer also names the count of the users that a modulo condition selects. The author lists the % operator as required knowledge, and the player must calculate a group size with it, so the question needs more than the meaning of a term. The player picks a flag condition under a stated limit, so practical-application fits.",
+  "flags": []
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "fMt+rMps/RYZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A delete bug is noticed in the version that added photos, but the previous version with separate data has it too. Where does the bug come from?",
+  "inferredObjective": "The player can use an older version to decide if the newest change introduced a bug.",
+  "inferredConcept": "A bug that also occurs before a change was not introduced by that change",
+  "givenInformation": ["Version 7 adds photos", "In version 7, a delete also removes the next plant", "Version 6 has its own older copy of the data", "The same steps in version 6 give the same fault"],
+  "selectedAnswer": "A",
+  "selectedReason": "Version 6 has no photos and does not share data with version 7, but it shows the fault. The delete code was thus wrong earlier.",
+  "confidence": 0.98,
+  "decisiveClues": ["Version 7 of your garden app adds photos", "which has its own older copy of the data", "You repeat the steps there, and the next plant disappears too"],
+  "assumedKnowledge": ["A kept old version has the code from before the new change"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The two versions do not share data", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code of version 6 is unchanged since photos were added", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The version without photos shows the same fault, so the fault is older than the photos.", "assumptions": ["Version 6 is the state before the photos"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that is present in both versions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Damaged data gives the same symptom in every version that reads it.", "assumptions": ["Both versions read one data store"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 6 has its own older copy, which version 7 did not touch.", "resolvedBy": "" },
+    { "answer": "C", "argument": "AI tools often change code outside the request, and the fault was noticed after such a change.", "assumptions": ["The fault is new in version 7"], "contradictsScenario": true, "standing": "wrong", "reason": "A rewrite in version 7 cannot affect the code of version 6.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong link between records can make one delete remove two of them.", "assumptions": ["Photos exist where the fault occurs"], "contradictsScenario": true, "standing": "wrong", "reason": "The fault occurs in version 6, where no photos exist.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Agreement with the result of the test in version 6", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

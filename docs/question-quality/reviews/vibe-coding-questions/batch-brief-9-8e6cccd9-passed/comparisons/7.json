@@ -1,0 +1,7 @@
+{
+  "questionKey": "otLV7NJe/Ejl",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which time zone the formatting call uses, and both depend on where the code runs. The setup starts with a symptom, wrong days for evening talks, and the player finds its source in the code, so diagnosis fits.",
+  "flags": []
+}

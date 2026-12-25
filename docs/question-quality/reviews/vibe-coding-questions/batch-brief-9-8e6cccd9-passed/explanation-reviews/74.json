@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZSuZHYIeRF1q",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A signal proves success only if it changes when the thing fails.",
+    "situation": "A team must choose one dashboard signal for a worker that processes queued orders. One candidate is a green light that checks only the web server. The other is the age of the oldest order in the queue.",
+    "action": "Choose the age of the oldest order, because it rises when the worker stops. The green light stays the same.",
+    "difference": "The task is to select a monitoring signal, not to trace the output of a script. The deciding fact is which component the signal measures, not a swallowed exception.",
+    "stopsWhere": "It does not help when both signals change after a failure. The choice then depends on speed, cost or detail.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the log says \"Backup complete\" 'with or without a copy', which is the same line as after a good backup.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the except block, pass, the print line and the agent's claim, and all of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the flow: the block catches the exception, pass does nothing, and the script 'then continues with print'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the stack trace, it says that Python prints one 'only if nothing catches the exception'. The same sentence covers the idea that the script stops.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and the text says so: 'This follows from the code, and no study is behind it'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two actions: restore one table from the backup, and let the script fail loudly.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The script and the log line decide the answer, and both are in the setup. The behavior of except and pass is Python knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only how the program runs. No study result receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says when a message is evidence. The second says that the block catches the exception and pass ignores it, which decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test 'looks different after a failure' also selects a useful monitoring signal for a queue worker.", "suggestedFix": "" }
+  ]
+}

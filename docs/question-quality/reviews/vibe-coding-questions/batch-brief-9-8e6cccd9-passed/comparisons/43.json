@@ -1,0 +1,7 @@
+{
+  "questionKey": "RriZfZA3kBf0",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the correct old version to find faults of the new code on live work at low cost. The written words \"a wide release\" are loose, because the key runs newTotal on all live orders but returns oldTotal, and the reviewer names this more exactly as a parallel run. The player does the same thing in both. The answers are code changes to choose, so practical-application fits, and the needed knowledge of catch is in the author's list.",
+  "flags": []
+}

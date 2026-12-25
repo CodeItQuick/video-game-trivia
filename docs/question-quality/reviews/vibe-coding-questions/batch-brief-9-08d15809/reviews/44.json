@@ -1,0 +1,110 @@
+{
+  "questionKey": "rDSQS7mH5Uk7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One tool has a visible fault and many reports. Another tool silently drops order rows and has none. Why does nobody report the second tool?",
+  "inferredObjective": "The player sees that zero reports about a silent fault do not show that the tool is correct, because users notice the effect and blame something else.",
+  "inferredConcept": "Absence of reports is not evidence of correctness when a failure is silent",
+  "givenInformation": [
+    "The color tool shows some products in the wrong color and has ten reports",
+    "The order tool sometimes leaves out a row with no message and has no reports",
+    "The staff complains about empty shelves and blames the supplier",
+    "A colleague trusts the order tool because it has no reports"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The staff sees the empty shelves but gets no message about the missing row, so it blames the supplier and not the tool.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "it sometimes leaves out a row with no message",
+    "The staff also complains about empty shelves and blames the supplier."
+  ],
+  "assumedKnowledge": [
+    "Users report the faults that they can see and connect with a tool"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The left-out rows cause at least some of the empty shelves",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The staff gets no sign that a row is missing",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The effect appears later and in another place than the fault, and nothing points to the tool.",
+      "assumptions": ["The omitted rows lead to missing stock"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both the missing reports and the blame on the supplier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A missing report channel is a common reason for silence about a fault.",
+      "assumptions": ["The staff has no known way to report"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same staff sent ten reports about the other tool, so it knows where to report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People report what annoys them, and all ten reports are about the color.",
+      "assumptions": ["The staff does not mind missing products"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The staff complains about the empty shelves, so it does care about missing products.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool fails only sometimes, so the effect is possibly too small to notice.",
+      "assumptions": ["The empty shelves have another cause"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The shelves are empty often enough for complaints, and a left-out order row has exactly that effect.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The explanation that fits the silent fault, the ten color reports and the complaint about the shelves",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "A colleague now wants the order tool in all your shops, because it has no reports.",
+      "reason": "It shows why the matter is important, but the question asks only for the cause of the missing reports. No answer uses it."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The last sentence, \"A colleague now wants the order tool in all your shops, because it has no reports.\", introduces a rollout decision that the question does not ask about.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

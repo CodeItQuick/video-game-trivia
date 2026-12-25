@@ -1,0 +1,54 @@
+{
+  "questionKey": "vSbhMGBqUdfs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI says three times that the backup works, but it looks only at the source code. What can those answers really be evidence for?",
+  "inferredObjective": "The player separates what a read of the code can show from what only a run, the stored files or a restore can show.",
+  "inferredConcept": "A claim is supported only as far as the evidence that was inspected",
+  "givenInformation": [
+    "An AI built a nightly backup of a photo archive",
+    "The user asks three times if it works",
+    "Before each answer the AI reads the backup code and opens nothing else",
+    "Each answer is a yes with more details"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The AI saw only the code, so its answers can support a statement about the code and not about a run, a folder or a file.",
+  "confidence": 0.97,
+  "decisiveClues": ["it reads the backup code and opens nothing else"],
+  "assumedKnowledge": ["Code that contains a step is no proof that the step ran or succeeded"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The AI had no access to logs or to the backup folder", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The folder, the hour and the file names can be read in the code", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which statement does the AI claim with its yes, and not which one its evidence supports", "answer": "A", "removedByText": true, "resolvedBy": "The words \"opens nothing else\" together with \"support\" ask for evidence" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI names the folder and the files, so it seems to know what the folder holds.", "assumptions": ["The AI looked in the folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI opened nothing except the code, so the names come from the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A backup that works is one that you can restore, and the AI says that it works.", "assumptions": ["The AI opened a file from the backup"], "contradictsScenario": true, "standing": "wrong", "reason": "No backup file was opened.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI gives the hour of the backup, which looks like a report of the last run.", "assumptions": ["The AI read a log of the run"], "contradictsScenario": true, "standing": "wrong", "reason": "The hour is the schedule in the code, and no log was read.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI read the code three times, and the presence of a copy step is visible there.", "assumptions": ["The AI read the code correctly"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement about the one thing that the AI inspected.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Each answer is a longer yes", "developerSays": "Each time it says yes, with more detail" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Each answer is a longer yes\" is a stiff phrase. The meaning becomes clear only with the list that follows.",
+      "recommendation": "Write \"Each time it says yes, with more detail: the folder, the hour and the file names.\""
+    }
+  ],
+  "verdict": "keep"
+}

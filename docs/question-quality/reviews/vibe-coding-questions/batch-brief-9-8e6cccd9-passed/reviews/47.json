@@ -1,0 +1,43 @@
+{
+  "questionKey": "asvNoZtWXhPT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each function gave a good result alone, but together they turn 2 into \"21\". What was not covered when they were tried one by one?",
+  "inferredObjective": "The player can see from call results that one function returns a string and the other was tried only with a number.",
+  "inferredConcept": "Separate checks prove little about a connection when the test input differs from the real output of the other part.",
+  "givenInformation": [
+    "readQuantity() returns the string \"2\"",
+    "addFreeItem(2) returns the number 3",
+    "addFreeItem(readQuantity()) returns the string \"21\""
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The first check returned \"2\" with quotes, a string. The second check used the number 2. With a string, + 1 joins the text and gives \"21\", and no check tried that input.",
+  "confidence": 0.98,
+  "decisiveClues": ["readQuantity(); // \"2\"", "addFreeItem(2); // 3", "addFreeItem(readQuantity()); // \"21\""],
+  "assumedKnowledge": ["In JavaScript, + between a string and a number joins them as text"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The quotes in the comments show string values", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "addFreeItem adds 1 with the + operator", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The result is the number 21, so the function goes wrong on larger quantities", "answer": "C", "removedByText": true, "resolvedBy": "The user types 2, a single digit, and the result \"21\" has quotes" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated input code often reads a field too early, and that error appears only in real use.", "assumptions": ["The connected call got an incomplete value"], "contradictsScenario": true, "standing": "wrong", "reason": "The user typed 2 and the result starts with 2, so the full input arrived.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The nested call is the new part, and a second run would add one more item.", "assumptions": ["A nested call runs the outer function again"], "contradictsScenario": true, "standing": "wrong", "reason": "An argument is evaluated once and the outer function then runs once. Two runs on 2 would give 4 or \"211\".", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only check used one digit, so quantities with two digits stayed untested.", "assumptions": ["The failure depends on the number of digits"], "contradictsScenario": true, "standing": "wrong", "reason": "The connected call fails with the one-digit input 2, so the digit count is not the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The check of addFreeItem used a number that a person typed in the code, and not the string from the other function.", "assumptions": ["\"2\" is a string"], "contradictsScenario": false, "standing": "defensible", "reason": "The three results show the string output, the number input and the joined text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

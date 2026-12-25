@@ -1,0 +1,46 @@
+{
+  "questionKey": "+MCxqRmvtRTD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two agent requests finished 32 minutes apart, and the log gives the duration of each. What filled the larger part of that gap?",
+  "inferredObjective": "The player can calculate the start of a request from its end time and duration, and separates work time from idle time.",
+  "inferredConcept": "The gap between two completion log entries is the idle time plus the duration of the later request",
+  "givenInformation": [
+    "Each user message starts one request",
+    "The log line is written when the agent finishes",
+    "The first request ended at 10:02:00 after 120000ms",
+    "The second request ended at 10:34:00 after 180000ms"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The second request took 3 minutes, so it began at 10:31. From 10:02 to 10:31 no request ran, which is 29 of the 32 minutes. A request begins only when the user sends a message, so the agent waited for the user.",
+  "confidence": 0.97,
+  "decisiveClues": ["Each message that you send to your coding agent starts one request.", "When the agent finishes, the server logs the time and the duration:", "10:34:00 POST /agent/turns 200 180000ms"],
+  "assumedKnowledge": ["180000ms is 3 minutes", "The status 200 means success"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The logged time is the end of the request.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A request starts only when the user sends a message.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The logged time is the start of the request.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"When the agent finishes, the server logs the time and the duration\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No request ran for 29 minutes, and only a new message starts one.", "assumptions": ["The log shows both requests in full"], "contradictsScenario": false, "standing": "defensible", "reason": "The two durations and the two end times leave this idle time as the largest part.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A slow network can hold back the answer, so the user replies late.", "assumptions": ["The delivery took many minutes"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact points to a delay of that size, and the agent still waits for the next message in that time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The second line comes 32 minutes later, so the second task looks long.", "assumptions": ["The duration field does not count"], "contradictsScenario": true, "standing": "wrong", "reason": "The log gives 180000ms, which is 3 of the 32 minutes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repeated attempts can fill a gap between two successful lines.", "assumptions": ["Failed attempts happened and are not in the log"], "contradictsScenario": true, "standing": "wrong", "reason": "Both lines have the status 200, and a retry inside a request counts in its duration.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The share of the 32 minutes, which the times and the durations give", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

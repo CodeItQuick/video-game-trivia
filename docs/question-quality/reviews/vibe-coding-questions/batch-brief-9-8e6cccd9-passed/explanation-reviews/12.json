@@ -1,0 +1,26 @@
+{
+  "explanationKey": "x5yGHJN/wz16",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a fix depends on a rule that only another person holds, get the rule from that person and put it in the prompt, so that the AI does not guess it.",
+    "situation": "An agent must write the rounding of sales tax on invoices. The code can round each line or only the total, and the two ways differ by some cents. The accountant of the company knows which way the tax filing uses, and no document in the repository says it.",
+    "action": "Ask the accountant which rounding the filing uses, then write that rule in the prompt.",
+    "difference": "Nothing fails and no status code points to the missing rule. The task is to specify a calculation, and the deciding fact is an accounting policy inside the company, not the request limit of an external API.",
+    "stopsWhere": "It gives no advice when nobody holds the rule, for example when the team must still choose a policy. A question to another person then returns no answer, and a decision is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the API refuses calls because the script sends them too fast\" and \"The log does not show the limit\" both lead to the question about requests per minute.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Status 429, the log, the partner and the subjects of the three other questions are all displayed. The codes 403, 404, 400 and 401 are offered as contrasts and not as lines of the log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the code to the missing input: 429 means too many requests, and without the limit \"the agent has to guess a delay\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects that the key cannot read the later customers learns that \"A key without access usually gives 403\", and the log has 429.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. The text uses only the meaning of HTTP codes and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives three steps for a refused call: \"read the status, ask for the rule behind it, and put that rule in the prompt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The refused calls and their status are in the log of the setup. That the log does not show the limit is something the player can see.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause, calls that are sent too fast, is the standard meaning of 429 and not an account of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"Some rules are known only to another person\" and then gives the deciding fact, the status 429 and its meaning.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to get a rule from its owner before the prompt also settles a tax rounding rule, where no call is refused.", "suggestedFix": "" }
+  ]
+}

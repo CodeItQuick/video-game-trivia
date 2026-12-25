@@ -1,0 +1,97 @@
+{
+  "questionKey": "uKHNWZoO9U8K",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A support team that uses an AI tool to get SQL queries.",
+      "inEvidence": "People, non-experts included, who used a text-to-SQL tool, 'with no significant gap by expertise'.",
+      "standing": "match",
+      "explanation": "A support team is a plausible group of query users with mixed expertise, and the claim found no significant gap by expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool explains each step, and the team can correct a step.",
+      "inEvidence": "'interactive step-by-step explanations' that users work with to correct a query.",
+      "standing": "match",
+      "explanation": "The setup describes the same feature that gave the 85 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of final queries that are right, and thus the share that are wrong.",
+      "inEvidence": "Accuracy of 85 percent with the explanations.",
+      "standing": "match",
+      "explanation": "15 percent wrong is the complement of the measured accuracy, and 15 percent of 200 is 30.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Errors remain after users correct the steps.",
+      "inEvidence": "Accuracy rose to 85 percent and not to 100 percent.",
+      "standing": "match",
+      "explanation": "The question uses the remaining error and does not reverse the improvement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The team plans its own number of wrong queries from the rate of the study.",
+      "inEvidence": "One 2024 user study of SQLucid, with models of that year. 'Research prototypes'.",
+      "standing": "wider",
+      "explanation": "The setup says 'a user study of such a tool', but it does not say that the tool was a research prototype. A player learns to carry the exact rate to a tool in daily work, where the rate was not measured.",
+      "suggestedFix": "Change the question to 'If your team gets the same rate, how many queries in every 200 are wrong?'"
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Plan for 'About 30'.",
+      "inEvidence": "Moderate grade, one study with 85 percent.",
+      "standing": "match",
+      "explanation": "'About' and 'plan for' mark an estimate and not a guaranteed count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study', which compares assigned methods" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It gives a rate and asks for a count.",
+      "inEvidence": "A comparison of correction methods in a user study.",
+      "severity": "none",
+      "explanation": "The question does not say that the explanations produce the 85 percent. It only applies the rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team plans for about 30 wrong queries in 200.",
+      "inEvidence": "An average accuracy over the participants of a study.",
+      "severity": "none",
+      "explanation": "The question asks what to plan for, which is an expectation, and the answer is what the rate makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 30' in every 200.",
+      "inEvidence": "85 percent accuracy.",
+      "severity": "none",
+      "explanation": "The answer keeps the rate as a rate and does not make it a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single wrong query is explained.",
+      "inEvidence": "Accuracy across the queries of a study.",
+      "severity": "none",
+      "explanation": "The question asks for a number of errors and not for the reason of one error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate of the studied tool applies to the tool of a support team.",
+      "inEvidence": "The rate belongs to SQLucid, a research prototype with models of 2024.",
+      "severity": "minor",
+      "explanation": "The words 'such a tool' move the number of one prototype to a tool at work. The player still learns the useful point of the finding, that a clear share of corrected queries stays wrong, and plans to check them.",
+      "suggestedFix": "Write 'In a 2024 user study of a research prototype of this kind' in the setup."
+    }
+  ]
+}

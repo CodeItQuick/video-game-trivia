@@ -1,0 +1,44 @@
+{
+  "questionKey": "2M6MGhVDTkTG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An old instruction file names an npm script that npm no longer finds. Which change of last week explains the error?",
+  "inferredObjective": "The player can read the npm error, and sees that the instruction file is out of date against package.json.",
+  "inferredConcept": "Documentation that repeats a name breaks when the source of that name changes",
+  "givenInformation": [
+    "AGENTS.md is unchanged for a year",
+    "Each session runs the test command from it",
+    "The failure began last week",
+    "The error is npm error Missing script: \"test:unit\""
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "npm prints this message when the scripts section of package.json has no entry with that name. The command in AGENTS.md did not change, so the entry in package.json did.",
+  "confidence": 0.97,
+  "decisiveClues": ["npm error Missing script: \"test:unit\"", "which nobody has edited for a year"],
+  "assumedKnowledge": ["npm looks up script names in package.json", "A missing script means that npm started nothing"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The message means that package.json has no script with this name.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AGENTS.md did not change.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Something is missing, and a deleted test file is a missing thing.", "assumptions": ["The script starts and then looks for the file"], "contradictsScenario": true, "standing": "wrong", "reason": "npm reports the script itself as missing. A deleted file gives an error of the test runner after the script starts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A rename leaves the old name in AGENTS.md, and npm cannot find that name.", "assumptions": ["Someone changed package.json last week"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the exact message, the start date and the unchanged file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The unit test command shows an error, so a unit test is possibly red.", "assumptions": ["npm found and ran the script"], "contradictsScenario": true, "standing": "wrong", "reason": "A red test prints a test report and an exit code, not a missing script.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without the test runner package, the test command cannot work.", "assumptions": ["npm found the script and then failed on the command"], "contradictsScenario": true, "standing": "wrong", "reason": "An absent package gives a \"command not found\" or a module error, because npm still finds the script.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The event that produces this exact npm message", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

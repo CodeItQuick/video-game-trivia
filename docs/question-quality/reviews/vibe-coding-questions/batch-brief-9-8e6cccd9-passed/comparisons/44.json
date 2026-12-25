@@ -1,0 +1,7 @@
+{
+  "questionKey": "oxr3qFADwTrq",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to find why a hidden fault gives no reports, and the reviewer states the mechanism of this case: the handler runs in the browser, so the server log gets nothing. The inferred concept also says that an empty log proves no success elsewhere. The question asks \"Why\" and the answers are causes, so diagnosis fits. The code and the knowledge of where it runs lead to the key.",
+  "flags": []
+}

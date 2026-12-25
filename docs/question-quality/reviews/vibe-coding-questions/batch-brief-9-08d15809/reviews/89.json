@@ -1,0 +1,60 @@
+{
+  "questionKey": "FCrNUhtErlYY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two lists with one row for each of the same 100 members are joined by name, and the result has 104 rows. What problem does the joined list reveal that the average fee on the page hides?",
+  "inferredObjective": "The player can diagnose a join on a key that is not unique from an unexpected row count.",
+  "inferredConcept": "A join on a non-unique key multiplies rows and pairs data of different records",
+  "givenInformation": [
+    "Each list has one row for each of the same 100 members.",
+    "The code joins each row with every row of the same name.",
+    "The joined list has 104 rows.",
+    "The page shows only the average fee."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The four extra rows come from members who share a name. Two members with one name give four rows, and two of these pair the age of one with the fee of the other. Two such pairs give 104 rows.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "joins each row with every row that has the same name",
+    "The joined list has 104 rows.",
+    "one row for each of the same 100 members"
+  ],
+  "assumedKnowledge": [
+    "A join on a value that is not unique gives each combination of the matching rows."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Two different members can have the same name.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both source lists are complete and have no duplicate member.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the single rows show in general, so an unusual fee in one row is an answer.", "answer": "D", "removedByText": true, "resolvedBy": "The 104 rows for 100 members are the only evidence, and nothing in the text shows a wrong fee." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A wrong row count often means that the two lists do not match.", "assumptions": ["One list has fewer members"], "contradictsScenario": true, "standing": "wrong", "reason": "Each list has a row for each of the same 100 members, and a missing row lowers the count.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More than 100 rows means that some names matched more than one member.", "assumptions": ["Some members share a name"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that explains the four extra rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list shows each fee, and an average hides a high one.", "assumptions": ["The planned fees are known"], "contradictsScenario": false, "standing": "wrong", "reason": "The joined list does not contain the planned fees, and a high fee does not add rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A strange fee is visible in its row and disappears in an average.", "assumptions": ["One fee is clearly impossible"], "contradictsScenario": false, "standing": "wrong", "reason": "The text gives no sign of a wrong fee, and a wrong fee does not change a join by name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "AI code joins each row with every row that has the same name.", "developerSays": "AI code joins the two lists by member name." }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"joins each row with every row that has the same name\" does not say that the match is between the two lists, and the text did not say before that the rows hold a name. The context makes it clear.",
+      "recommendation": "Write \"AI code joins the two lists by member name.\""
+    }
+  ],
+  "verdict": "keep"
+}

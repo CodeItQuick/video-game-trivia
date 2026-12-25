@@ -1,0 +1,7 @@
+{
+  "questionKey": "lWMUhx9fHSB2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the contrast fault of a generated screen in its CSS. The player reads #cccccc on #ffffff as light gray on white and rules out the font size and the target height by their values. The answers are four possible faults, and the styles separate them, so diagnosis fits. The study is only background, and no result of it is necessary.",
+  "flags": []
+}

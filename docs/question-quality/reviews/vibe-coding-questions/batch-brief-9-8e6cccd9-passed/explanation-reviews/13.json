@@ -1,0 +1,26 @@
+{
+  "explanationKey": "TcbQs4eleRAM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A faithful change of the form of a text keeps its content, so it cannot supply a requirement that the text never stated. Find the missing requirement and write it.",
+    "situation": "A generated file upload accepts files of 2 GB and fills the disk. The prompt says only \"let users upload a photo\". A teammate wants to reformat the same sentence as a structured template with headings, and to change nothing else.",
+    "action": "Do not expect the template to help. Add the missing requirement, a maximum file size, to the prompt.",
+    "difference": "The change is a new layout and not a translation, and the missing requirement is a resource limit and not an access rule. The person must decide between a reformat and an added limit, and no knowledge of authentication and authorization decides it.",
+    "stopsWhere": "It gives the wrong advice when the prompt states the requirement but the model misreads the wording. A clearer version or another language can then help, although no content is added.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It never says which invoices that user can open, which is authorization\" names the marked requirement as the gap, and the text says that the gap stays in English.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The login, the two languages, invoice 8, validation and encryption are all in the displayed question or its answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons that work together: a translation \"adds no missing requirement\", and a login identifies the user but does not say what the user can open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who mixes up the two terms, \"The prompt asks for a login, which is authentication\" shows that this requirement is already present.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph refers to no study, so there is no finding to separate from the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and so no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time you ask for a login, also write who can see each record\" is a concrete addition to a prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says what the prompt asks for, a login, and shows a logged-in customer with another customer's invoice. \"It never says which invoices\" follows from that and from a question about a lacking requirement.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is mentioned. The reasons concern translation, identity and access.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states what an exact translation can and cannot do. The second states the deciding fact, that the prompt asks only for a login.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that a new form adds no missing content decides against a reformatted prompt for an upload with no size limit.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "lpWKUdCuipfF",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page loads its HTML fast, but its script needs nine seconds to get the data. What duration does curl report for that page?",
+  "inferredObjective": "The player knows that curl times one HTTP response and misses the work that a browser does after it.",
+  "inferredConcept": "A measuring tool sees only the part of the process that it executes",
+  "givenInformation": [
+    "The page opens at once",
+    "A spinner then shows for nine seconds",
+    "JavaScript of the page fetches the rows in that time",
+    "The AI times each page with curl"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "curl downloads the HTML, which arrives at once, and never runs the script that makes the slow request. So the measured time is short.",
+  "confidence": 0.97,
+  "decisiveClues": ["opens at once", "while its JavaScript fetches the rows", "times each page with curl"],
+  "assumedKnowledge": ["curl downloads the response of a URL and does not execute scripts in it"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The HTML response takes less than a second.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI requests the URL of the page and not the URL of the data request.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI times the data endpoint behind the page, which takes nine seconds.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that it \"times each page with curl\", and the AI does not know about the rows." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "curl is known as a tool for APIs, so it may not handle a full page.", "assumptions": ["curl cannot fetch HTML"], "contradictsScenario": true, "standing": "wrong", "reason": "An HTML page is an ordinary HTTP response, and curl requests it like any other URL.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The user waits nine seconds for the rows, so a tool that loads the page waits too.", "assumptions": ["curl runs the script and waits for its requests"], "contradictsScenario": false, "standing": "wrong", "reason": "curl stops when the HTML is complete. The request for the rows never starts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A browser reuses cached files and curl does not, so curl must be slower than the browser.", "assumptions": ["curl loads the rows and all files of the page"], "contradictsScenario": false, "standing": "wrong", "reason": "curl has no browser cache, but it also never loads the slow part, so the nine seconds do not appear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The slow part starts only when JavaScript runs, and curl leaves the script as plain text.", "assumptions": ["The HTML arrives fast"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that the page opens at once and that the delay comes from JavaScript.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You tell the AI only that \"a page is slow\", so it", "reason": "It explains why the AI picks a poor measurement. The time that curl reports is the same without it." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \"You tell the AI only that \"a page is slow\", so it\" gives the reason for the measurement, and no answer depends on that reason.",
+      "recommendation": "Shorten the sentence to \"The AI times each page with curl.\""
+    }
+  ],
+  "verdict": "keep"
+}

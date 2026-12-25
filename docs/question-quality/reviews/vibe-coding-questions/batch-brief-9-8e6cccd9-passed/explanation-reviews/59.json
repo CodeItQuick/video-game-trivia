@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5wwbWdmB2GGi",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Find out if the request or the result is wrong, and change only that one. If the request is right and the fault is in one known place, repair that place.",
+    "situation": "You asked an AI for a deployment guide for Linux servers in a company that uses only Windows servers. The guide is correct for Linux, and each of its 30 commands fails on your server.",
+    "action": "Do not repair the 30 commands one by one. The request named the wrong system, so correct the request and ask again.",
+    "difference": "The task is to get a usable document, and the correct action is the opposite one: a new request and not a direct repair. The deciding fact is that the request is wrong, while the output follows it.",
+    "stopsWhere": "It gives no clear advice when the request is right but the faults are many or their place is not known. A new attempt can then cost less than a search for each fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a # selects an id, that the button has the id cancel and no class, and that the rule \"matches nothing\". This leads to #cancel.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The prompt, the selector, font-color, #ff0000 and new code are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the mismatch between a class selector and an element that has only an id.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked font-color reads that \"CSS has no property named font-color, and color is the correct one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study. The text holds rules of CSS and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an order of work: \"compare the prompt with the result first, and then change the one that is wrong\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The words of the prompt, the id and the absence of a class are all visible in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported, so none gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says to repair the line when the request was right. The second gives the fact that the prompt \"already asked for red text on this button\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of request and result also decides the case of a guide for the wrong system, where it leads to a new request.", "suggestedFix": "" }
+  ]
+}

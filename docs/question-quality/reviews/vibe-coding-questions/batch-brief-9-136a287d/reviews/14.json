@@ -1,0 +1,62 @@
+{
+  "questionKey": "N7h3UJyR7qFY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A report page needs three jobs: read a CSV, sum per month, draw a chart. Which of the four function requests isolates one of these jobs and is specific enough for ChatGPT to implement?",
+  "inferredObjective": "The player can split a task into a function with one responsibility and a clear input and output before the request goes to a model.",
+  "inferredConcept": "Decomposition into units with one responsibility and a defined contract.",
+  "givenInformation": [
+    "A person new to programming builds a report page with ChatGPT.",
+    "The page must read a CSV file, sum the sales per month and draw a chart.",
+    "Each answer gives a function signature and what the function does."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "parseCsv(text) covers only the first of the three jobs and has a clear input and output. drawChart(file) starts from the raw file, so it hides the read and the sum. main(file) is the whole page, and checkReport(file) does not define a correct report.",
+  "confidence": 0.92,
+  "decisiveClues": ["read a CSV file, sum the sales per month and draw a chart", "breaks off one part"],
+  "assumedKnowledge": ["A function that takes the raw file must also parse and aggregate it before it can draw monthly totals."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "One part means one of the three jobs that the setup lists.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The input of a function shows how much work it must do.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any function that ChatGPT can write in one reply counts, so the chart function is a part too.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"one part\" and the list of three jobs, together with the CSV file as the input of drawChart." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It does one listed job, with text as the input and row objects as the output, and a beginner can test it alone.", "assumptions": ["Reading the CSV is one part of the page."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only request that covers exactly one of the three jobs and defines its result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chart is one of the three jobs, and the name says that the function only draws.", "assumptions": ["The function gets data that is already parsed and summed."], "contradictsScenario": true, "standing": "wrong", "reason": "Its input is the CSV file and its output is the monthly chart, so it must do all three jobs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A check is separate from the build, and a true or false result is a simple contract.", "assumptions": ["ChatGPT knows what makes the report correct."], "contradictsScenario": false, "standing": "wrong", "reason": "The request gives no criterion for a correct report, and a check is not one of the jobs of the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The task is small, and ChatGPT can write the whole page in one reply.", "assumptions": ["The question asks for any request that works."], "contradictsScenario": true, "standing": "wrong", "reason": "It turns the file into the finished page, so it is the whole task and not one part of it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In 2023, someone new to programming", "reason": "Neither the year nor the experience of the person changes which request covers one job." }
+  ],
+  "unclearPhrases": [
+    { "quote": "shows the monthly sales in a CSV file", "developerSays": "charts the monthly sales from a CSV file" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In 2023, someone new to programming\" gives a year and an experience level that no step to the answer uses.",
+      "recommendation": "Start with \"You build a report page with ChatGPT.\""
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"shows the monthly sales in a CSV file\" can also mean that the output goes into a CSV file.",
+      "recommendation": "Write \"which charts the monthly sales from a CSV file\"."
+    }
+  ],
+  "verdict": "keep"
+}

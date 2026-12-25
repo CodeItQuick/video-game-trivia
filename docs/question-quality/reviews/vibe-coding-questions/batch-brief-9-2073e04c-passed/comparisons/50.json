@@ -1,0 +1,7 @@
+{
+  "questionKey": "9u1ArjtXCr56",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to connect a symptom in the repository to a failure of coordination. The written one says \"a fact that the members of a team did not share\", and the blind one says duplicate work on two branches is \"a coordination failure\", which is the same concept in a narrower form. The text tests it: the setup names teamwork and communication as the main factor, and the player must see that \"Two feature branches each add a signup route\" comes from it. Diagnosis fits, because the player matches each symptom with its cause. The setup gives the study result, and no answer repeats the words teamwork or communication, so the player must reason from the branches.",
+  "flags": []
+}

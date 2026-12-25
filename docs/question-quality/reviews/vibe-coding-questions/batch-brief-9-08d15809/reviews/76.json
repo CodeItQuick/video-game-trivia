@@ -1,0 +1,44 @@
+{
+  "questionKey": "phCfMNVvXSJo",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A three-step report starts with 200 correct orders and has 212 rows after the customer lookup. Why is the sum too high?",
+  "inferredObjective": "The player compares row counts between steps and finds the lookup that duplicates rows before a sum.",
+  "inferredConcept": "A join that matches more than one row multiplies rows and inflates a sum",
+  "givenInformation": [
+    "Step one picks the paid orders of May and shows the right 200 orders",
+    "Step two looks up the customer of each order and shows 212 rows",
+    "Step three adds the amounts",
+    "The total is too high"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A lookup must keep 200 rows. The 12 extra rows are repeated orders, and their amounts are added again.",
+  "confidence": 0.98,
+  "decisiveClues": ["The first step shows the right 200 orders.", "The second step shows 212 rows."],
+  "assumedKnowledge": ["A lookup that finds two customer records for one order returns that order twice"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Each order must have one row after the lookup", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The last step adds the amounts of all 212 rows", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A wrong filter for paid orders is a common reason for a total that is too high.", "assumptions": ["The first step returns wrong orders"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the first step shows the right 200 orders.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Rounding each amount up raises a sum by a small sum for each row.", "assumptions": ["The last step rounds"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing suggests rounding, and it leaves the 12 extra rows without an explanation.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Duplicate customer records make 12 extra rows, and each adds its amount once more.", "assumptions": ["The extra rows are repeated orders"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the 212 rows and the high total.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Wrong source data gives a wrong total even when each step is right.", "assumptions": ["Some saved amounts are wrong"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact points to wrong amounts, and it does not explain the change from 200 to 212.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the row counts, 200 before the lookup and 212 after it", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

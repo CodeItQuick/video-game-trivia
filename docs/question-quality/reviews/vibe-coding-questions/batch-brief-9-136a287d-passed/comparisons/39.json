@@ -1,0 +1,7 @@
+{
+  "questionKey": "BNvFie7gcuDb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives find the fresh start as the step that is missing when each prompt only extends the failed one. The player reads the log, matches 409, 200 and the taken email with three answers, and sees that no prompt starts again. This goes from a failed series to what is missing in it, so diagnosis fits. The elimination uses the stated prompts and the meaning of two status codes, which the author lists as required knowledge. No result of a study is necessary.",
+  "flags": []
+}

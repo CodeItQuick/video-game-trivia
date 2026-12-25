@@ -1,0 +1,26 @@
+{
+  "explanationKey": "z9Pk0dRljivd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Give a person sole ownership of work only when that person can notice its mistakes.",
+    "situation": "A manager who speaks only English must sign off AI output without help. One output is a shortened English product text. The other is a Japanese translation of the safety instructions.",
+    "action": "Let the manager sign off the English text, and give the Japanese translation to a person who reads Japanese.",
+    "difference": "The work is text and not code, and no security fault is involved. The deciding fact is the language that the reviewer reads, and not whether a code change shows on a page.",
+    "stopsWhere": "A visible mistake can still do harm before anybody sees it, such as a wrong price in an email to all customers. The principle looks at visibility and not at the cost or the undo.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A CSS rule changes only how the page looks, so a wrong color is visible at once\" supports the banner ticket.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The CSS rule, the frontend secret, the password in localStorage and the joined SQL text are the four rows of the table. No letter or position is used.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties safe ownership to a visible mistake and says that a color mistake is visible, so the banner fits a person who cannot read code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the order page, the text says that the page looks correct and that \"a query that joins the input to the SQL text allows SQL injection\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research, so no advice can pass for a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence and so no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It says to give such a colleague a task whose mistakes show on the screen, and to review the other tasks yourself.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fault that it names can be read from the code in the table. The colleague who cannot read code is in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes given are how CSS, localStorage and SQL work, and not causes of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that an owner must be able to see that a change is wrong. The second gives the fact that the CSS rule changes only the look.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test \"can this person see that it is wrong\" also decides who signs off a translation.", "suggestedFix": "" }
+  ]
+}

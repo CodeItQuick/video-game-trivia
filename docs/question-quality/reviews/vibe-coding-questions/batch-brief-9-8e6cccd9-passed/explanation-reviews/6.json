@@ -1,0 +1,26 @@
+{
+  "explanationKey": "p7vvogzz97e4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A mistake about whether a limit is included shows only at the limit, so examine the exact limit and take the expected result from the rule.",
+    "situation": "The finance team says that the June sales report is a little too low. The report must include all of June. Its filter ends at \"2026-06-30 00:00\". Totals for the first three weeks agree with the bank.",
+    "action": "Compare the sales of June 30 with the bank first, because that is the last day that the rule includes. Then correct the end of the filter.",
+    "difference": "The task is to find the cause of a wrong total in existing data, and not to choose an input for a validator. The deciding fact is a timestamp at the start of the last day.",
+    "stopsWhere": "A fault inside the interval, such as a currency error on some sales, does not show at the limits. Tests at the limits then pass while the result is wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The code rejects a name with 20 characters, and the spec allows it\" states the conflict that the marked answer needs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers range(3, 20), the spec, the passing name with 10 characters and the four displayed lengths, and nothing else as part of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the range \"stops before 20, so its last number is 19\", which explains why the longest allowed name fails.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "3 characters is the other limit and thus the natural error. The text answers that \"the range includes its start, so 3 characters pass\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no reported study, only the Python rule and test advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence entry, there is no research boundary that the text must carry.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"take the expected result from the spec, and test the values at both limits\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both inclusive limits and the code are displayed. How range treats its end is knowledge of Python.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the output of code and no empirical finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the idea that a misread limit shows only at the limit, and then gives the deciding fact that range(3, 20) ends at 19.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to examine the exact limit directs a person to the last day of a report, which is a different task with a different fault.", "suggestedFix": "" }
+  ]
+}

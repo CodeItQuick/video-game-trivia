@@ -1,0 +1,100 @@
+{
+  "questionKey": "6Onsz/oaW1lJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A dice game that an AI tool built from a specification.",
+      "inEvidence": "3,330 generated projects from 14 LLMs, 97 games across 11 genres, and generated board games.",
+      "standing": "match",
+      "explanation": "A dice game with turns is a generated game, close to the board games of Boardwalk.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game starts and a few turns run without errors, but one specified rule cannot occur.",
+      "inEvidence": "\"A generated game that runs is often not the game that was asked for\".",
+      "standing": "match",
+      "explanation": "The setup separates a clean run from the specification in the same way as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a rule of the spec takes effect.",
+      "inEvidence": "Whether the project executes against whether it meets the specification, with game rules among the hardest parts.",
+      "standing": "match",
+      "explanation": "The bonus turn on a six is a game rule, and the question asks if the game meets it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Execution succeeds while a rule fails.",
+      "inEvidence": "Execution \"runs well ahead of\" the specification.",
+      "standing": "match",
+      "explanation": "In both, the run is the part that works and the rule is the part that is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One line of one game.",
+      "inEvidence": "Named benchmarks of 2025 and 2026, where 55.6 percent of the board games of one model had no errors.",
+      "standing": "match",
+      "explanation": "A part of the games had no errors, but the question does not say that all games have one. No limit changes which rule a range of 0 to 5 excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Can never take effect\".",
+      "inEvidence": "Moderate grade, \"often not the game that was asked for\".",
+      "standing": "match",
+      "explanation": "\"Never\" is about the range of the shown expression, which is exact. It is not a statement about how frequently generated games break rules.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The roll line makes the rule for a six impossible.",
+      "inEvidence": "Scores for execution and for the specification.",
+      "severity": "none",
+      "explanation": "The link follows from the arithmetic of the line, and the question draws no cause from the scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This game misses one rule.",
+      "inEvidence": "A result over many generated games.",
+      "severity": "none",
+      "explanation": "The code shows the miss in this game, so no group rate is used as a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Never\" applies to a roll of six in this code.",
+      "inEvidence": "\"Often\" applies to generated games.",
+      "severity": "none",
+      "explanation": "The two words have different subjects. The question does not change \"often\" into \"always\" for generated games.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the broken rule from the expression.",
+      "inEvidence": "Game rules were among the hardest parts across the tasks.",
+      "severity": "none",
+      "explanation": "The question does not ask why the tool made the error, and it does not use the benchmark to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and one dice game.",
+      "inEvidence": "14 LLMs, coding agents and 11 genres.",
+      "severity": "none",
+      "explanation": "The evidence is wide for games, and the question does not go outside games.",
+      "suggestedFix": ""
+    }
+  ]
+}

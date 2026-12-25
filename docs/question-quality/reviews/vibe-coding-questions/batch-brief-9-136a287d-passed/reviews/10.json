@@ -1,0 +1,42 @@
+{
+  "questionKey": "vVK+CvRSBuFO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two agents implemented the same vague search request with different SQL. Which decision that the request did not specify makes one query return 2 rows and the other 9?",
+  "inferredObjective": "The player can read an exact match and a wildcard match in SQL and trace the difference to an unspecified requirement in the prompt.",
+  "inferredConcept": "An underspecified requirement lets each implementer choose a different behavior.",
+  "givenInformation": [
+    "Both agents got the prompt \"Add a customer search by name.\"",
+    "A search for Ann returns 2 customers in version A and 9 in version B.",
+    "Version A compares with = 'Ann'.",
+    "Version B compares with LIKE '%Ann%'."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The queries differ only in the WHERE condition. Equality accepts only the full name Ann, and LIKE with a wildcard on both sides also accepts names such as Joanna or Ann Lee.",
+  "confidence": 0.98,
+  "decisiveClues": ["WHERE name = 'Ann';", "WHERE name LIKE '%Ann%';"],
+  "assumedKnowledge": ["In SQL, % in a LIKE pattern matches any run of characters, and = needs the whole value to match."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Both queries run against the same customer data.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The % wildcard matches text before and after Ann.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The prompt says nothing about pagination, and a page limit can make one version show fewer rows.", "assumptions": ["Version A has a page limit."], "contradictsScenario": true, "standing": "wrong", "reason": "Neither query has a LIMIT or an OFFSET, so no page limit cuts the 9 rows to 2.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Soft-deleted customers are a usual open point, and a version that includes them returns more rows.", "assumptions": ["Version A filters out deleted rows."], "contradictsScenario": true, "standing": "wrong", "reason": "Neither query has a condition on a deleted flag, so both treat deleted rows in the same way.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only difference between the queries is an exact comparison against a substring pattern, and the prompt did not say which one to use.", "assumptions": ["% is a wildcard in LIKE."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one difference that the two queries show, and it explains why version B finds more rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If version A merged customers with the same name, it would return fewer rows.", "assumptions": ["Version A removes duplicates."], "contradictsScenario": true, "standing": "wrong", "reason": "Both queries use SELECT * with no DISTINCT and no GROUP BY. Version A also returns 2 rows for the same name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

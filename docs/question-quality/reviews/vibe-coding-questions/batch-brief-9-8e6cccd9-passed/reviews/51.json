@@ -1,0 +1,37 @@
+{
+  "questionKey": "B7RG0470m9ue",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A Python app crashes because it reads an environment variable that is not set. How does the client supply the key so that the next start works?",
+  "inferredObjective": "The player recognizes that os.environ reads an environment variable and knows how to set one in a Linux shell.",
+  "inferredConcept": "A program takes configuration and secrets from the environment of its process, so the person who runs it must set them there.",
+  "givenInformation": ["The client runs the app on Linux", "The client has a maps key", "app.py reads os.environ['MAPS_KEY']", "The error is KeyError: 'MAPS_KEY'"],
+  "selectedAnswer": "B",
+  "selectedReason": "os.environ holds the environment variables of the process. The KeyError says that MAPS_KEY is not one of them, and export sets it for programs started from that shell.",
+  "confidence": 0.98,
+  "decisiveClues": ["os.environ['MAPS_KEY']", "KeyError: 'MAPS_KEY'", "on Linux"],
+  "assumedKnowledge": ["os.environ maps the names of environment variables to their values", "export sets an environment variable for child processes of a shell"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The client starts the app from the same terminal after the export", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The app does not read a key from a file", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some deployments mount a secret as a file with the name of the secret, so a file named MAPS_KEY looks like a normal way to supply it.", "assumptions": ["The app reads the file"], "contradictsScenario": true, "standing": "wrong", "reason": "The failing line reads os.environ, which never looks at files, so the same KeyError returns.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The lookup fails because the variable is not set, and export sets it for the next process started in that shell.", "assumptions": ["The app starts from that shell"], "contradictsScenario": false, "standing": "defensible", "reason": "It puts the value exactly where the failing line looks for it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code names a placeholder, and the client has the real value, so the client puts the value in its place.", "assumptions": ["The brackets hold the value and not the name"], "contradictsScenario": true, "standing": "wrong", "reason": "The brackets hold the name of the variable. With the key there, Python looks for a variable named after the key and raises KeyError again.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A Python app that stops at the start often lacks a package, and pip installs it.", "assumptions": ["MAPS_KEY is a package"], "contradictsScenario": true, "standing": "wrong", "reason": "A lacking package raises ModuleNotFoundError at an import. This is a KeyError on a lookup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

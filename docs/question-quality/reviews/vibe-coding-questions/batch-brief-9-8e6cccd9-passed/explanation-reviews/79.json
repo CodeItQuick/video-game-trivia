@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Ls/oTsXSms0Z",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Prepare for the work that will most likely occur, and not for the work that you planned or finished.",
+    "situation": "A manager can put one specialist on call for the weekend after a release. A frontend developer built most of the release. After the last six releases, most incidents were database locks.",
+    "action": "Put the database specialist on call, because the weekend will most likely hold that type of work.",
+    "difference": "The task is to assign a person, not to write context for an AI tool. The deciding fact is the history of incidents after releases, not a share of debugging prompts.",
+    "stopsWhere": "It gives the wrong advice when a rare event is much more harmful than the usual work, such as a security incident that only one person can handle.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the stack trace 'the item for debugging', which is the main work under the stated pattern.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The note, the mockup, the user stories, the release notes and the 61 percent are displayed. The number of students is research detail.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the stack trace contributes to a repair: 'the error and the file and line where it occurred'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "User stories 'describe new features', so a player sees that they serve a different type of work than debugging.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports the 61 percent as the finding, says that 'the study did not test notes', and labels the last sentence 'As our advice'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 19 students, Replit and the think-aloud setting, and it says that the group is small.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on 'save the open errors beside your decisions' when the next note is written.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the space for one item and the debugging pattern, and the question tells the player to assume that pattern.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the share of debugging prompts and does not say why the students debugged so much.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the rule that a note must cover the most likely work, and sentence two ties the stack trace to debugging. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Preparation for the most likely work also decides which specialist a manager puts on call after a release.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "questionKey": "h6fuTgWWpkYy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The shop discounts orders of ten or more, but the page discounts only orders above ten. For which of four order sizes is the page's price wrong?",
+  "inferredObjective": "The player can find the boundary input where \"at least\" and \"more than\" give different results.",
+  "inferredConcept": "Boundary value testing",
+  "givenInformation": [
+    "The rule gives the discount from ten posters up",
+    "The page gives the discount only above ten posters",
+    "Orders of three and forty had correct prices",
+    "The candidates are nine, ten, eleven and twenty"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The rule and the page differ only at exactly ten: the rule gives the discount there and the page does not.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "Your print shop gives a discount on ten or more posters.",
+    "its page gives the discount only on more than ten posters"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The page has no other pricing error", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Eleven is the first order size where the discount of the page starts, so it looks like the critical one.",
+      "assumptions": ["The page is wrong just above the limit"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Eleven is more than ten, so the page gives the discount, and the rule does too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Nine is next to the limit, where comparison errors occur.",
+      "assumptions": ["The page treats nine differently from the rule"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Neither the rule nor the page gives a discount on nine posters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Ten satisfies \"ten or more\" and does not satisfy \"more than ten\".",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the single quantity for which the two conditions disagree.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A larger order carries a larger discount, so an error is easier to see.",
+      "assumptions": ["The page miscalculates large orders"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Twenty meets both conditions, exactly as the correct order of forty did.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "Your next test is an order of nine, ten, eleven or twenty posters.",
+      "reason": "The four answers already list these order sizes."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your next test is an order of nine, ten, eleven or twenty posters.\" only repeats the four answers.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

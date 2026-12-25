@@ -1,0 +1,39 @@
+{
+  "questionKey": "iZsnfckNedTR",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A mobile app has a misspelled API path behind one button. At which moment between the build and the use of the app does the mistake show?",
+  "inferredObjective": "The player knows that a wrong URL in a client passes the build and fails only when the request is sent.",
+  "inferredConcept": "A compiler does not check a string against an external system, so such an error appears only at run time on the path that uses it.",
+  "givenInformation": ["The Buy button calls /api/tikets", "The server has only /api/tickets", "The app is built, installed and used in that order"],
+  "selectedAnswer": "D",
+  "selectedReason": "The URL is a string to the compiler. The request goes out only on a tap on Buy, and the server then answers 404 because it has no such route.",
+  "confidence": 0.97,
+  "decisiveClues": ["Its Buy button calls the URL \"/api/tikets\"", "the server has only the route \"/api/tickets\""],
+  "assumedKnowledge": ["A compiler does not compare URL strings with the routes of a server", "A server returns 404 for a path with no route"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The build has no step that checks URLs against the server", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Only the Buy button sends this request", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Android code is compiled, and a compiler reports names that do not exist.", "assumptions": ["The compiler knows the routes of the server"], "contradictsScenario": false, "standing": "wrong", "reason": "The path is the content of a string, and the routes are in another program. The compiler has nothing to compare.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Android builds run lint, which warns about suspicious values.", "assumptions": ["Lint checks API paths against a live server"], "contradictsScenario": false, "standing": "wrong", "reason": "Standard lint does not know which paths a server offers, so the build is silent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A broken dependency on the backend can stop an app at launch.", "assumptions": ["The app calls the path at launch"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup ties the call to the Buy button, so nothing requests the path at launch.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first request to the wrong path is the tap on Buy, and an unknown path gives 404.", "assumptions": ["The server is reachable"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the first moment at which the string meets the real routes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of build, install and use", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

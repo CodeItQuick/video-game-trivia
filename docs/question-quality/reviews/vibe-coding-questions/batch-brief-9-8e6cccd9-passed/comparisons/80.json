@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZBg/HOwFYDE6",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why a change to one constant had only a partial effect: a second copy of the value was in the code. The written one adds the setting of a team that never read the code, which the setup and the question both state. The player goes from the symptom to its cause, so diagnosis fits.",
+  "flags": []
+}

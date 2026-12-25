@@ -1,0 +1,62 @@
+{
+  "questionKey": "8DdAnd/MvkSQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Students own a working shop that an AI wrote. Without the AI they find the price in nine places and do not know which ones to edit. Why not?",
+  "inferredObjective": "The player sees that a team that ships generated code without understanding it cannot maintain it alone.",
+  "inferredConcept": "Working software does not mean that its owners understand it well enough to change it",
+  "givenInformation": [
+    "An AI tool wrote the shop, and the shop sells tickets each day",
+    "The tool is not available today, and the price must change",
+    "The students can edit the files and put them online without the tool",
+    "They find the old price in nine places and guess which ones to change"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "They have access and found the places. What they lack is the knowledge of what each place does.",
+  "confidence": 0.96,
+  "decisiveClues": ["let an AI tool write their ticket shop", "The students can edit the files and put them online without the tool.", "they guess which ones to change"],
+  "assumedKnowledge": ["A person who knows the code can tell what each use of a value does"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The students did not study the code that the tool wrote", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students can change and deploy the files", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool wrote everything, so nobody knows what each of the nine places does.", "assumptions": ["The students did not read the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It directly explains a guess between places that they can find and edit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some AI builders host the app, and then no change is possible without the tool.", "assumptions": ["The shop depends on the tool for each change"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they can edit the files and put them online without the tool.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same price in nine places is poor design, and it makes a safe change difficult.", "assumptions": ["The repeated price is a fault in the prices"], "contradictsScenario": false, "standing": "wrong", "reason": "The shop sells tickets each day at the intended price. Repetition is a design weakness, and a team that knows the code still does not guess.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Tests show which behavior depends on the price, so an untested shop is risky to change.", "assumptions": ["A test before the launch teaches the role of each place"], "contradictsScenario": false, "standing": "wrong", "reason": "A test of the shop shows that it works, and not what each of the nine places in the code does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause explains the guess, when access and a working shop are given", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the tool is closed", "developerSays": "the tool is down" },
+    { "quote": "before the start", "developerSays": "before the launch" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the tool is closed\" is not how a developer describes a service that is not available. It can also mean that somebody closed the window.",
+      "recommendation": "Write \"Today the tool is down\", and use the same word in answer B."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"before the start\" does not say the start of what. The usual word is \"launch\".",
+      "recommendation": "Write \"before the launch\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,103 @@
+{
+  "questionKey": "F9TLD8WrPuMu",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "parseInt turned the text \"1,200\" into 1, so the total is too small. What behavior of parseInt caused this?",
+  "inferredObjective": "The player explains how parseInt handles a character that is not a digit and so finds the cause of a wrong total.",
+  "inferredConcept": "A lenient parser returns the valid prefix of its input and drops the rest with no error.",
+  "givenInformation": [
+    "The text is \"1,200\".",
+    "parseInt(text) returns 1.",
+    "The total is 51, and the expected total is 1250.",
+    "The price in the file is correct."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "parseInt reads digits until the first character that is not a digit. The comma ends the read after the 1.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "// \"1,200\"",
+    "// 1"
+  ],
+  "assumedKnowledge": [
+    "parseInt parses the leading digits and ignores the rest of the string.",
+    "parseInt knows no thousands separator and no decimal separator."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "parseInt stops at the first character that is not part of an integer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The comma is a thousands separator.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The logged value is exactly the digits before the comma, which is the documented behavior of parseInt.",
+      "assumptions": ["parseInt keeps the valid prefix."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is how the function works, and it explains the logged 1.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many locales write decimals with a comma. Then \"1,200\" is 1.2, and its integer part is 1.",
+      "assumptions": ["parseInt uses a locale with a decimal comma."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The result fits, but parseInt has no locale support and does not interpret any decimal separator.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "parseInt returns an integer, so a player can expect that it rounds.",
+      "assumptions": ["1200 is too large for parseInt."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "1200 is a small integer, and no form of rounding turns it into 1.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A wrong order of operations in JavaScript often gives an incomplete value.",
+      "assumptions": ["parseInt is asynchronous."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "parseInt is synchronous, and the log shows 1 before the addition.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "The price in the imported file is correct.",
+      "reason": "The question gives 1250 as the correct total, which already shows that 1200 is the right price."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The price in the imported file is correct.\" repeats what \"instead of 1250\" implies, and no answer blames the file.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,630 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find when a UTC date and a local date for one moment differ. The written one names the general form, two readings of one prompt, and the reviewer names the time zone case that the text uses. The player works out a result from stated conditions, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "sameConcept": true,
+      "reason": "Both statements ask for test data that separates the two count queries. The reviewer adds the NULL rule, which the author lists as required knowledge. The player chooses a row to add to a test table for a stated goal, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "sameConcept": true,
+      "reason": "The author asks for the condition that separates the failing reload, and the reviewer asks for exact steps from a cookie lifetime. Both lead to the same act: choose the wait that makes the fault repeat. The answers are actions with the goal of a reproducible report, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "sameConcept": true,
+      "reason": "Both objectives are about a query that has no customer filter and shows the rows of another customer after a second one joins. The written objective states it as the failing check, and the blind one names the missing filter. The player works out the result of the stated change from the SQL, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "sameConcept": true,
+      "reason": "Both ask the player to work out the wrong average that a null produces with no error. The reviewer names the coercion, and the author puts it in the required knowledge. The answers are possible outputs of a displayed script, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "sameConcept": true,
+      "reason": "\"Misread limit\" and \"boundary value\" name one concept, and both objectives ask for the input on which the code and the spec disagree. The player runs the check mentally for each length, so prediction fits. The setup states the inclusive spec but not the excluded end of the range.",
+      "flags": []
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "sameConcept": true,
+      "reason": "Both objectives ask which time zone the formatting call uses, and both depend on where the code runs. The setup starts with a symptom, wrong days for evening talks, and the player finds its source in the code, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "sameConcept": true,
+      "reason": "The author describes a fault that needs a long run to appear, and the reviewer names it: a collection outside the handler that only grows. The reviewer is narrower, but the player does the same thing. The path goes from a memory symptom to its cause in the code, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "sameConcept": true,
+      "reason": "Both concern a stale check on the page and a save that the table does not refuse. The author stresses the two users, and the reviewer stresses the missing unique constraint, which are two parts of one double booking. The question asks what the second click does to the database, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to replace the unclear word \"empty\" with an exact rule that fits the intention of the developer. The reviewer adds the case that slipped through, which is the three spaces of the setup. The player chooses a sentence for the prompt, so practical-application fits. The knowledge of trim() and of string length serves that choice.",
+      "flags": []
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to get a rule from the partner before the fix. The reviewer names the rule, the request limit, and the author states it in general. The player chooses what to ask, so practical-application fits. But the choice between the four questions depends on the meaning of 429, which the written objective does not name.",
+      "flags": [
+        {
+          "kind": "vocabulary",
+          "explanation": "All four answers are questions to the partner, and the partner can answer each one. So the written skill, to ask the person who knows the rule, does not separate them. Only the meaning of \"429\", Too Many Requests, does, and it leads directly to \"How many requests can we send per minute?\".",
+          "suggestedFix": "The written objective is the weak part. Name the status code in it, for example: choose the question that gets the limit behind a status code before a fix. If the general objective must stay, say in the setup that the API refuses calls that come too fast.",
+          "rule": "QQ030"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to separate a login from the right to open one specific invoice. The remark of the reviewer about the translation only adds that the gap stays in the prompt. The player applies the difference to the changed URL and does not recite a definition, so the terms are part of the objective and conceptual-understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "sameConcept": true,
+      "reason": "Both objectives are about a success message with no save behind it, and both ask the player to find that in the code. The answers are causes of an empty table, so diagnosis fits. The player must trace the handler and know that preventDefault stops the normal submission, which is the knowledge that the author expects. The setup shows the code but does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "sameConcept": true,
+      "reason": "The author asks for a check that shows if a value is stored for all devices or in one browser. The reviewer asks for a check that separates server persistence from browser storage, which is the same task. The player chooses where to look, so practical-application fits. All four places are plausible, and only knowledge of what each one shares with the first tab separates them.",
+      "flags": []
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the cause of a failed save from its status code. The author adds the symptom on the page, and the reviewer states only the reading of the 401, which is a narrower form of the same concept. The answers are causes, so diagnosis fits. The answer depends almost completely on the meaning of 401, but the written objective asks for a diagnosis \"from a status code\", so this is not an accident.",
+      "flags": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "sameConcept": true,
+      "reason": "Both objectives start from records on a page that the database does not have, and both send the player to the code as their source. The question asks what to search for, so practical-application fits, although the choice includes a small diagnosis. The player excludes the query, the JOIN and the loop because zero rows stay zero. That is elimination on substance and not a giveaway.",
+      "flags": []
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "sameConcept": true,
+      "reason": "The author asks for expected results that did not come from the code under test, and the reviewer names the same idea as an independent test oracle. The player chooses a file to compare with, so practical-application fits. The order of the log is necessary, but it only helps to apply the idea: the player must still see why a file from the new function cannot show its bugs. The setup does not state that reason.",
+      "flags": []
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "sameConcept": true,
+      "reason": "Both objectives separate an alt text that exists from one that is useful. The text tests this: all four images pass the check, and only \"product image\" says nothing. The type fits, because the player shows what a passed check does not cover.",
+      "flags": []
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "sameConcept": true,
+      "reason": "Both ask the player to explain why the 3 KB file passes and the 2 MB file fails. The reviewer names the unit error, which is a narrower statement of the same diagnosis. The answers are causes of a symptom, so the type is diagnosis.",
+      "flags": []
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "sameConcept": true,
+      "reason": "The written objective asks which input explains the wrong output, and the blind one asks which string Number() cannot convert. The second is a narrower statement of the first. The player goes from the visible NaN back to the typed price that caused it, which is a diagnosis, and the necessary behavior of Number() is in the required knowledge.",
+      "flags": []
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "sameConcept": true,
+      "reason": "Both say that a tool misses a delay that it does not trigger. The written objective states it generally, and the reviewer states it for curl and the browser. The player works out a result from the stated conditions, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "sameConcept": true,
+      "reason": "The shared assumption of the four rewrites is that production has the new URL, and the reviewer names exactly that place: the production configuration. The written objective is the wider statement. In both, the player turns from the code to the host. The answers are things to check next, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "sameConcept": true,
+      "reason": "Both ask the player to choose what the app does while an outside service is temporarily unavailable. The reviewer adds that the ignored duplicates make the retry safe, which is a detail of the same choice. The four answers are actions, so the written type fits. The meaning of 503 alone is not enough, because the player must still turn it into an action.",
+      "flags": []
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "sameConcept": true,
+      "reason": "Both ask which cost follows the size of the table and which stays fixed. The reviewer names the reason, a limit in the application code after a full load. The question \"What grows for each visit\" asks for a difference between four quantities, so conceptual understanding fits, although prediction is also near.",
+      "flags": []
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "sameConcept": true,
+      "reason": "Both compare the harm of one missed fault in a read and in a write. The wrong answers about frequency, repair and a visible 404 are the properties that the written objective separates from harm. The reviewer adds the amount of testing, which is a use of the same idea. The player states a difference, so the type fits.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "sameConcept": true,
+      "reason": "Both ask why the final output \"Report failed\" does not lead back to a step, and both find the reason in the error details that the catch block drops. The player reads the code and goes from the symptom to its cause, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a check that shows if the note was stored. The written one names the reason for the choice, the export that reads the database, and the inferred one names the difference between page data and saved data. The answers are actions, so practical-application fits. The player needs to know that a reload empties the memory of the page, which the author expects.",
+      "flags": []
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "sameConcept": true,
+      "reason": "The written objective is the wider statement: predict the page when the step behind the success text fails. The inferred one names the mechanism of the same case, a rejection that nobody awaits. The question goes forward from 'sendMail rejects' to the displayed text, so prediction fits. The answer comes from the code and the known behavior of await.",
+      "flags": []
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "sameConcept": true,
+      "reason": "Both objectives trace a missing module to a package that is on one machine and not in the project files. The player goes from the log back to an earlier action, so diagnosis fits. The successful install without requests rules out the listed and the pinned package, and this needs only the knowledge of pip that the author names.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "sameConcept": true,
+      "reason": "A start on 'a machine that never ran it' and a test environment with 'the least hidden state' are the same idea, and both ask the player to choose that environment. The player selects a check for a delivery, so practical-application fits. The knowledge about hosted runners, laptops and staging servers is the knowledge that the author lists, and no study result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the difference between two systems that explains why the same files start on one and fail on the other. The reviewer names the letter case, which is the specific cause in this case. The player must compare the file list with the error and know how each system treats case, so the answer is a cause and diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "sameConcept": true,
+      "reason": "The written objective is wider: a fault that a test of the look cannot find. The inferred one names the fault of this case, a handler that changes only the local view. The text holds both, because the screenshot test passes and the entry returns after a reload. The question 'Why does the deleted entry come back?' goes from a symptom to a cause, so diagnosis fits. The code must be read to find the absent request, so the setup does not state the key.",
+      "flags": []
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the loss that a repeated email causes. The author describes it as the case that the tests did not try, and the reviewer describes it as a write without an existence check. The question gives the condition and asks 'What happens', so prediction fits. The player works out the result from the assignment and the empty orders list, with the expected knowledge of JavaScript objects.",
+      "flags": []
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "sameConcept": true,
+      "reason": "Both objectives compare what the code can produce with what the specification needs, and find the rule that is out of range. The inferred one is only more exact about the random expression. The player calculates the range 0 to 5 and says which rule never occurs, so prediction fits. Each wrong answer is a rule that the calculation permits, so the choice needs the calculation and not a study.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "sameConcept": true,
+      "reason": "The written objective states the symptom, a fault that moves between two parts, and the inferred one states its cause here, a property that holds one function. The player does the same work for both: explain why each repair breaks the other shortcut. The question goes from the symptom to the cause, so diagnosis fits. The answer needs the listed knowledge that a new assignment replaces the old handler.",
+      "flags": []
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read the TypeError and name what it proves, that user is undefined. The written one is wider, because it adds the use of that fact in the next request, and the question text has this frame. The answers are conclusions from a shown message, so evidence-interpretation fits. The player needs to know how JavaScript reports a read on undefined, which the author expects.",
+      "flags": []
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "sameConcept": true,
+      "reason": "Both statements ask for a way around the part that five repairs did not correct. The reviewer adds that the other path is known to work, which is the same idea in more detail. The answers are actions under a deadline, so practical-application fits. The player compares the two routes and sees that only /export calls joinRows, and that is sound reasoning from the code.",
+      "flags": []
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "sameConcept": true,
+      "reason": "Both objectives use the correct old version to find faults of the new code on live work at low cost. The written words \"a wide release\" are loose, because the key runs newTotal on all live orders but returns oldTotal, and the reviewer names this more exactly as a parallel run. The player does the same thing in both. The answers are code changes to choose, so practical-application fits, and the needed knowledge of catch is in the author's list.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "sameConcept": true,
+      "reason": "The written objective is to find why a hidden fault gives no reports, and the reviewer states the mechanism of this case: the handler runs in the browser, so the server log gets nothing. The inferred concept also says that an empty log proves no success elsewhere. The question asks \"Why\" and the answers are causes, so diagnosis fits. The code and the knowledge of where it runs lead to the key.",
+      "flags": []
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "sameConcept": true,
+      "reason": "Both objectives match the width of the release to the number of users that the player can help. The reviewer also names the count of the users that a modulo condition selects. The author lists the % operator as required knowledge, and the player must calculate a group size with it, so the question needs more than the meaning of a term. The player picks a flag condition under a stated limit, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "sameConcept": true,
+      "reason": "The two objectives are nearly equal: order two releases by how easily each one can be corrected. The answers are four schedules, and the setup gives the deadline and the goal, so practical-application fits. The player must know that a website changes at once and an installed app does not, which is the knowledge that the author expects. The text does not state this difference, so it does not give the key away.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "sameConcept": true,
+      "reason": "Both objectives go from the wrong joined result \"21\" back to the gap between the two checks. The reviewer names the string and the number of this case, and the written objective states the same task more widely. The answers are possible causes of the symptom, so diagnosis fits. The player reasons from the three displayed calls with the knowledge of + that the author lists.",
+      "flags": []
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "sameConcept": true,
+      "reason": "The written objective is to find the person who has the fact that the agent did not find, and the inferred concept is a consumer outside the repository. These are one idea, and the question asks for that person. The choice of whom to ask is an action, so practical-application fits. But the choice depends on one association with the term aria-label.",
+      "flags": [
+        {
+          "kind": "vocabulary",
+          "explanation": "A player who knows that \"aria-label\" is for screen readers picks \"A user who works with a screen reader\" at once, without the icon, the search of the repository or the proposal of the agent. A player who does not know the term has no other route. The three other users have no relation to the attribute, so the meaning of the term is enough.",
+          "suggestedFix": "Replace the users with a slow connection and with blocked JavaScript by users of other accessibility settings, such as keyboard-only use or high contrast. Then the player must work out who loses the name of a button that shows only an icon.",
+          "rule": "QQ030"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "sameConcept": true,
+      "reason": "Both objectives ask how the person who runs the app supplies a setting that the code reads from the environment. The reviewer names os.environ and the Linux shell, which are this case of the wider written objective. The answers are instructions to the client, so practical-application fits. The player connects the failed line and the KeyError to a missing variable and then to export, and the author lists that knowledge.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "sameConcept": true,
+      "reason": "Both objectives are about a fault that a successful build hides until the request is sent. The reviewer names the wrong URL, which is the case of the written objective. The text asks for the first sign after a build and an install, so the player predicts it from how a compiler and a server treat the path.",
+      "flags": []
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "sameConcept": true,
+      "reason": "Both say that the commit is the limit of a search with git bisect, and that a mixed commit makes the result coarse. The written objective speaks of a search for a fault in general, and the reviewer names the tool. The player must know how bisect works to say how far it narrows, which is the expected knowledge.",
+      "flags": []
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "sameConcept": true,
+      "reason": "The written objective is to find which of several simultaneous changes explains a fault. The reviewer states the same task more narrowly, as the change in a SQL diff that drops rows. The question asks \"Which part of the rewrite removed the 12 notes\", and the player must judge the effect of each change on the row count.",
+      "flags": []
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "sameConcept": true,
+      "reason": "Both are about the source code as the starting point for an agent that extends an existing app. The reviewer adds that a clone also brings related files, which is a detail of the same concept. The player chooses one item by what each artifact contains, and that is the written task.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "sameConcept": true,
+      "reason": "Both ask the player to explain a failure by the computer that makes the request. The reviewer names the localhost address, and the written objective names the computer behind each check. The text needs both: eight people used your laptop, the ninth used her own, and the log shows localhost.",
+      "flags": []
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a true bug report from false ones by reading the form code. The reviewer adds the browser behavior that this needs, and the author lists the same facts as required knowledge. Each answer is a report that the displayed markup supports or contradicts, so the written type also fits.",
+      "flags": []
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "sameConcept": true,
+      "reason": "Each objective is about a CSS selector that does not match its element and the edit that corrects it. The four answers are actions, and the request for the smallest edit is the limit, so practical-application fits. The player must see that the button has an id and no class, which is the skill that the objective names.",
+      "flags": []
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "sameConcept": true,
+      "reason": "Both say that the code obeyed a prompt for name order, while the user wanted the order of the numbers. The reviewer puts the text comparison first and the prompt second, and the written objective does the reverse. The player goes from the displayed order back to its cause and needs both parts for the key.",
+      "flags": []
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "sameConcept": true,
+      "reason": "Both objectives separate an edit of the prompt from an edit of the running code. The text tests this, because the diff changes only docs/prompt.md and no agent runs. The player goes from a change to its result, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to find the release step that a new person possibly cannot do without the builder. The reviewer names the reason, access outside the repository, which the author lists as required knowledge. The player chooses an action before a deadline, so practical application fits. The key is the only command that is not npm, but that difference is the substance of the question: the upload needs an account and the others do not.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "sameConcept": true,
+      "reason": "The author separates tools that need later repairs from tools that end or run unchanged. The reviewer judges the same need from lifetime and outside dependencies, which are the two columns that decide the table. The player distinguishes cases of one idea, so conceptual understanding fits. The table gives the vendor API but does not say that it causes upkeep, so the key is not stated.",
+      "flags": []
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "sameConcept": true,
+      "reason": "The reviewer's objective is the narrower form of the author's: the README works for its author because of a global tool that the project does not declare. The player goes from 'tsc: command not found' and a working second laptop back to a cause, which is a diagnosis. The error text rules out the three other causes, so the answer needs more than the meaning of tsc.",
+      "flags": []
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "sameConcept": true,
+      "reason": "The reviewer's concept, a defect is a result that contradicts a stated requirement, is the author's comparison with a written goal. The answer about two seconds tests the other side, a matter that the spec leaves to the owner. Status code classes are necessary but not sufficient, because the player must also compare each result with the spec. The player finds where the idea of a written goal stops, so conceptual understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "sameConcept": true,
+      "reason": "The written objective speaks of an input that breaks code fitted to examples, and the inferred concept says the same about the hidden shape of the examples. The player traces the function forward for each name to find the one that throws, so prediction fits. The other names test a third word, lower case and an accented letter, and each needs a check against the code.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "sameConcept": true,
+      "reason": "Both objectives separate a fault that the code proves from a rule that the accountant must judge. The answers carry the split: two are open fee rules, and two are claims about what the condition does. The player distinguishes the limits of two kinds of knowledge, so conceptual understanding fits. The single = needs to be understood, but it does not decide alone which answers wait for the accountant.",
+      "flags": []
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "sameConcept": true,
+      "reason": "The author's smallest change that can pass a check is the reviewer's smallest pull request that leaves the project in a working state. The answer with three separate pull requests tests the wrong idea that the objective names, the smallest item on a list. The player chooses a split under two stated limits, CI on every pull request and few suspects, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "sameConcept": true,
+      "reason": "Both statements use a second test run without the uncommitted edits to decide if the fault is new or old. The log shows the run and does not say what it proves, so the player must draw the conclusion. The player goes from two failures back to the source of the fault, which is a diagnosis. The effect of git stash is required knowledge, but the inference from the second failure is still necessary.",
+      "flags": []
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to spend the one trial on the framework where the model is most likely to fail. The setup gives the benchmark pattern, and the player supplies the knowledge that Rails is convention-heavy. The choice of a trial under a limit fits practical-application.",
+      "flags": []
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "sameConcept": true,
+      "reason": "Both statements concern a test that passes because its expected value repeats the fault of the route. The written one adds that one author made both, and the setup says that the agent wrote both. The answers are causes of a missed leak, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "sameConcept": true,
+      "reason": "Both objectives ask if the success message also appears after a failure. The player traces the caught exception to the print line and learns that the message proves nothing. The question goes from a stated condition to its output, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the input that makes the fault visible. The written one describes the check by a colleague who cannot read code, and the blind one names the || mechanism behind it. The player works out which order gives a different result, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "sameConcept": true,
+      "reason": "Both objectives ask why parseInt keeps only the first part of the price text. The question starts from the wrong total and the logged values and asks for the cause, so diagnosis fits. The log shows where the value is lost but not how, so the player still needs to know how parseInt handles the comma.",
+      "flags": []
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the command that shows, line by line, what a rewrite changed since the checked commit. The player must know what each command prints and apply it to an uncommitted file. The player chooses an action for a case, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "sameConcept": true,
+      "reason": "Both objectives go from a correct description of the symptom to the cause that it omits. The question asks for exactly that with 'leave out', and the player finds the comparison of 7 with '7' in the code. The answers are causes, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to select the context that serves a session of mostly debugging. The setup states the 61 percent, so no study result is hidden, and the player connects a stack trace with the repair of errors. The choice of one item for a limited note fits practical-application.",
+      "flags": []
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "sameConcept": true,
+      "reason": "Both objectives ask why a change to one constant had only a partial effect: a second copy of the value was in the code. The written one adds the setting of a team that never read the code, which the setup and the question both state. The player goes from the symptom to its cause, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate what survives in the repository from what exists only on the platform. The written one looks at what remains after the account closes, and the blind one names the same split as committed files against database rows. The text tests it with \"What can you not restore from your clone?\". Prediction fits, because the player works out the result of a closed account from the stated start state.",
+      "flags": []
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "sameConcept": true,
+      "reason": "The written objective is to choose the event that fits the control method of a left-out user. The blind objective is the narrower form of it: click also comes from the keyboard on a native button. The player must match the event to a keyboard user in both. Practical application fits, because the player selects a listener for a stated goal. The answer needs knowledge of event behavior, and not only the meaning of a term.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "sameConcept": true,
+      "reason": "Both statements ask for the change whose faults are visible to a person who only looks at the page. The written one speaks of a first task and its owner, and the blind one of a visual change against hidden security faults. The words \"safely accept by looking at the page\" test this directly. The player chooses a ticket for a colleague with a stated limit, so practical application fits. The security knowledge that rules out the other rows is part of the expected knowledge.",
+      "flags": []
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both name a server route with no login check behind a page that has one. The player goes from the leaked list back to the way in, so diagnosis fits. The code shows the open handler without a comment on it, and the player must see that the login of the page does not protect the route.",
+      "flags": []
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "sameConcept": true,
+      "reason": "Each objective asks the player to find the behavior fault that a check of the look cannot show. The written one names the trial, and the blind one names the static image and the unconnected dropdown. The question asks which fault \"the screenshots\" missed, and the player finds it in the markup. Diagnosis fits, because the player examines the code to find the fault. The required HTML knowledge is listed by the author, and no study result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "sameConcept": true,
+      "reason": "The written objective separates the parts of a trial that carry over from the parts that do not. The blind objective says the same with other words: hold the task and the tests constant, and let the new model make its own code and result. The question asks for the \"two files\" to reuse, so the player makes that choice. Practical application fits. The file conventions help the player to identify each part, but the player must still decide which parts a new trial needs.",
+      "flags": []
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "sameConcept": true,
+      "reason": "Both objectives concern a trial that repeats the generation, so that it measures the failure rate of the prompt and not the state of one app. The blind one calls it the repeat of the random step. The text tests it, because the player must see that ten test runs examined one build and then pick the change. Practical application fits, because each answer is a change to the script for a stated goal.",
+      "flags": []
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "sameConcept": true,
+      "reason": "Both statements contrast a pairing by position with a pairing by name. The player must work out the rows that zip makes from the two lists, because the setup does not show them. The question can also be read as a prediction of the output, but it asks what zip does and does not do with the names, so conceptual-understanding fits too.",
+      "flags": []
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate the returned groups from the line that the chart draws between them. The reviewer names the GROUP BY rule in the objective, and the author lists the same rule as required knowledge. The question asks what the idea of a missing group means for the table, so conceptual understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "sameConcept": true,
+      "reason": "The author wants the intermediate value that separates two steps, and the reviewer wants the data that crosses the client-server boundary. This is one concept, and the reviewer states it for the case of the question. The player chooses what to inspect, which is a practical application.",
+      "flags": []
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to put shared context where a new session receives it. The reviewer adds the mechanism, the content of a fresh clone, which the author has as required knowledge. The answers are places to keep the plan, so the player chooses an action, and the written type fits.",
+      "flags": []
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both describe an error that occurs because AGENTS.md no longer agrees with package.json. The player goes from the npm message back to the event of last week, so diagnosis is the correct type. The message must be understood and not only recognized, because each wrong answer is a different failure of the same command.",
+      "flags": []
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "sameConcept": true,
+      "reason": "The written objective is wider: bring a decision to every session. The reviewer states the narrower form in git: the merge direction that brings a file change to all new branches. The player does the same thing in both, and chooses one step for today, which is a practical application.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "sameConcept": true,
+      "reason": "Both objectives use the durations in the log to separate work time from waiting time. The reviewer describes the calculation, and the author describes its purpose. The log is given and the player says what it supports, so evidence interpretation fits, and no result of a study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "sameConcept": true,
+      "reason": "The author asks for the barrier that stays in the generated page, and the reviewer names that barrier: text near an input that is not its label. The reviewer is only more specific. The player examines the markup and finds the fault in it, so diagnosis fits, and the wrong answers need knowledge of native elements to reject.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "sameConcept": true,
+      "reason": "Both statements ask for a fault that a screen reader user meets and that an automated checker accepts. The reviewer adds how the player finds it, from the spoken name of each control. The answers pair a control with a cause, which agrees with the written type, diagnosis.",
+      "flags": []
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "sameConcept": true,
+      "reason": "The author speaks of a tester whose difference exposes a fault, and the reviewer speaks of a valid input that the validation refuses. In this question the difference of the tester is the name, so the player does the same task in both. The player chooses a test input for one remaining place, which is a practical application.",
+      "flags": []
+    }
+  ]
+}

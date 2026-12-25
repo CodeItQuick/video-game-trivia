@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ENEYwbyGelfz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Size the first exposure to a risky change by the number of failures that you can repair, and count what the selection really covers before you start.",
+    "situation": "A script will move customer accounts to a new billing system. A failed move needs a manual repair of 30 minutes, and two colleagues have three free hours each today. The script takes a list of accounts.",
+    "action": "Give the script at most 12 accounts today, because the team can repair 12 failures. Count the accounts in the list before the start.",
+    "difference": "The task is to set the batch size of a data move, and no flag condition or remainder is involved. The deciding fact is repair time per failure, from which the person must first derive the capacity.",
+    "stopsWhere": "A failure that nobody can repair, such as a leak of private data. The capacity to help is then zero for each user, and the principle does not say how to test the change at all.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a remainder of 0 after a division by 100 occurs for 100, 200 and so on up to 2000, \"which is 20 users\". That is the marked condition and the correct count.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 users, the ids up to 2000 and each of the four conditions are on the screen. It describes the conditions by their arithmetic. \"The last condition\" comes after the other three are discussed, but the content \"leaves out only the first 20 ids and the id 2000\" identifies it in any order.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the capacity of 20 to the need to \"select 20\", explains the % operator, and lists the ids that match.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who saw the 20 in user.id % 20 === 0 learns that it matches \"every twentieth id, which is 100 users\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. Its counts follow from arithmetic.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Count the users that a flag selects before you turn it on\" is a practical step for each release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The id range, the 2,000 users and the capacity of 20 are all in the setup. The explanation adds only how % works.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence ties the width of a release to the failures that you can handle. The second gives the deciding fact, \"You can help 20 users today\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the number of failures that you can handle also sets the size of a batch in a data move, where no flag exists.", "suggestedFix": "" }
+  ]
+}

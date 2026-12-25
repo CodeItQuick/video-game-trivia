@@ -1,0 +1,130 @@
+{
+  "questionKey": "9u1ArjtXCr56",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Studies of student teams found that teamwork and communication mattered more than technical skill or AI access. Which of four hackathon problems is a teamwork and communication problem?",
+  "inferredObjective": "The player can recognize duplicate work on two branches as a coordination failure, and separate it from a security defect, a performance defect and an AI resource limit.",
+  "inferredConcept": "Duplicate parallel work is a symptom of missing coordination, not of missing technical skill",
+  "givenInformation": [
+    "Teamwork and communication counted more for the result than technical skill or AI access",
+    "The team is a student team at a hackathon and uses agents",
+    "The team has four problems, one in each answer"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Two branches that each add the same route show that nobody agreed who builds signup. That is a failure of teamwork and communication. Plain-text passwords and a missing index are gaps in technical skill, and a token limit is a limit of the AI access.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Teamwork and communication counted more for the result than technical skill or AI access",
+    "Two feature branches each add a signup route"
+  ],
+  "assumedKnowledge": [
+    "Separate feature branches usually hold the parallel work of different people or agents",
+    "Plain-text password storage and a missing index are technical defects",
+    "A token limit belongs to the AI tool or its plan"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Teamwork and communication are the factor that counted most",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The second sentence of the setup"
+    },
+    {
+      "text": "Two branches with the same route come from work that was not divided or announced",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Common experience with parallel feature branches"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The duplicate routes come from two agents of one person, so the cause is the use of the AI and not the team",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"your student team uses agents\" describe team work, and the division of tasks between agents is still coordination"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The same feature was built twice in parallel. One short talk about who owns signup prevents it, so the cause is teamwork and communication.",
+      "assumptions": ["The two branches belong to parallel work in the team"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only problem that better coordination removes with no new technical skill and no more AI access.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A teammate who knew about password hashing did not tell the others, or nobody reviewed the route.",
+      "assumptions": ["Somebody in the team knew the risk and did not share it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The direct cause is missing security knowledge, which is the technical skill that the setup ranks lower. Nothing says that a teammate knew the risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The person who wrote the query and the person who owns the schema did not talk about the index.",
+      "assumptions": ["Two different people own the query and the schema"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A missing index is a database performance defect. One developer alone makes it as easily, so it points to technical skill.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The team did not divide the token budget, so one agent ran out.",
+      "assumptions": ["The team shares one token budget"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The text names the limit of the agent itself, which belongs to AI access, the factor that the setup ranks lower.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The ranking of the factors by their effect on the result",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": "The second sentence of the setup"
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "In 2025 and 2026 studies",
+      "reason": "The years do not help to sort the four problems. Only the ranking of the factors is used."
+    }
+  ],
+  "unclearPhrases": [
+    {
+      "quote": "comes from the factor that counted most in these studies",
+      "developerSays": "is a teamwork problem, or: comes from a lack of what counted most"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"comes from the factor that counted most\" says that a problem comes from good teamwork, but the meaning is a lack of it. The reader also goes back one sentence to find the factor. The meaning stays clear.",
+      "recommendation": "Write \"Which problem comes from a lack of what counted most in these studies?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The years in \"In 2025 and 2026 studies\" have no part in the answer.",
+      "recommendation": "Write \"In recent studies\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "9Wueeg3QrGBI",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A prompt maps four date parts to JavaScript Date methods, and both tools obeyed it. Which mapping is itself wrong, so that both pages show a wrong value?",
+  "inferredObjective": "The player knows that getMonth() counts from 0 and sees that an error in the prompt reaches each tool that obeys it.",
+  "inferredConcept": "An error in the specification goes into each faithful implementation, here through a zero-based index.",
+  "givenInformation": [
+    "The page shows the current date and time.",
+    "The prompt maps year, month, day of the month and hour to four Date methods.",
+    "Both tools followed each line."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Date.prototype.getMonth() returns 0 to 11, so a page that shows it as the month number is one month behind. The other three methods return the value that their line describes.",
+  "confidence": 0.98,
+  "decisiveClues": ["Month number: now.getMonth()"],
+  "assumedKnowledge": ["getMonth() returns 0 for January.", "getDate() returns the day of the month, getFullYear() the full year and getHours() 0 to 23."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "now is a JavaScript Date object with the current time.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "getMonth() is zero-based.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Hours cause many errors, through 12-hour clocks and time zones.", "assumptions": ["getHours() does not return local hours from 0 to 23."], "contradictsScenario": true, "standing": "wrong", "reason": "getHours() returns the local hour from 0 to 23, exactly as the line says.", "resolvedBy": "" },
+    { "answer": "B", "argument": "JavaScript has both getDay() and getDate(), and people confuse them.", "assumptions": ["getDate() returns something other than the day of the month."], "contradictsScenario": true, "standing": "wrong", "reason": "getDate() returns 1 to 31. The weekday comes from getDay(), which the prompt does not use.", "resolvedBy": "" },
+    { "answer": "C", "argument": "getMonth() returns 0 for January, so the month number on the page is always one too low.", "assumptions": ["The page shows the value with no + 1, because the tools followed the line."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only line whose method does not return the value that the label promises.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The old getYear() method returned the year minus 1900, so a year method can be wrong.", "assumptions": ["getFullYear() has the same offset as getYear()."], "contradictsScenario": true, "standing": "wrong", "reason": "getFullYear() returns the four-digit year with no offset.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

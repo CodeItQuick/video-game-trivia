@@ -1,0 +1,7 @@
+{
+  "questionKey": "V+RD8B6py3X7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The reviewer's objective is the narrower form of the author's: the README works for its author because of a global tool that the project does not declare. The player goes from 'tsc: command not found' and a working second laptop back to a cause, which is a diagnosis. The error text rules out the three other causes, so the answer needs more than the meaning of tsc.",
+  "flags": []
+}

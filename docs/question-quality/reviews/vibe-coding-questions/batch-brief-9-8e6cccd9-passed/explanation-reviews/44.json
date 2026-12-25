@@ -1,0 +1,26 @@
+{
+  "explanationKey": "H99xik2Ls0sq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The absence of reports proves something only if a fault would produce a report in the place that you watch.",
+    "situation": "A company closes its feedback mailbox review with the result that no customer complained about the new invoices. The invoices are sent from a no-reply address and give no contact address.",
+    "action": "Do not count the empty mailbox as approval. Give customers a way to answer, or call some of them, before the invoices go to more customers.",
+    "difference": "The channel is contact with customers and not a program log. The deciding fact is a missing reply address, where the question turns on the computer that runs the code.",
+    "stopsWhere": "It gives no advice when the channel does work and is still silent, because the principle does not say how much silence is enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"console.error prints to the developer tools of that user. No message goes to your server\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the click handler, the catch block, console.error and the planned wider release, and the player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the place of execution: \"A click handler runs in the browser\", so its output stays there.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a server can send console.error output to a separate file, then says \"but this code does not run there\". That corrects the exact mistake.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains platform knowledge and advice, with no claim of research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim with a boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Before a wider release, the player must \"ask who sees each fault\" and send skipped rows to a log that the team reads.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the handler is in the page is in the setup, \"The page contains this code\". The place where it runs is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the clean log by the behavior of browsers, and no finding is involved.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The idea \"Silence is evidence only if a fault can reach the place where you look\" comes first, and the browser handler follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of whether a fault can reach the observer decides the case of the invoices with no reply address.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "WAElXnM7Eb61",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four images have alt attributes that an automated checker accepts. Which one has an alt text that does not help a person who uses a screen reader?",
+  "inferredObjective": "The player can judge the quality of alt text by hand, where an automated check only sees that the attribute exists.",
+  "inferredConcept": "An automated check proves that a value is present, not that the value is meaningful",
+  "givenInformation": [
+    "The page passes an automated accessibility check",
+    "The cart icon is inside a button and has the alt text Open cart",
+    "The divider has an empty alt text",
+    "The lamp photo has the alt text product image",
+    "The sale banner has the alt text Sale: 20% off"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The alt text \"product image\" does not say what the photo shows. The other three give the action, the banner message, or correctly mark a decorative image.",
+  "confidence": 0.97,
+  "decisiveClues": ["alt=\"product image\"", "lamp-photo.jpg"],
+  "assumedKnowledge": [
+    "An empty alt is correct for a decorative image, because a screen reader skips it",
+    "The alt text of an icon in a button names the action"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The divider is only decorative.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The lamp photo shows the product that the page sells, so its content matters to the buyer.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "An empty alt is a missing description, so the divider needs text.", "answer": "C", "removedByText": true, "resolvedBy": "The file name divider.svg shows a decorative image, and an empty alt is the standard mark for one." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The banner text could also say which products are on sale and until when.", "assumptions": ["The banner shows more text than the alt gives"], "contradictsScenario": false, "standing": "wrong", "reason": "The alt already carries the message of the banner, and nothing in the page shows that more text exists.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The alt does not describe the picture, which is a cart.", "assumptions": ["Alt text must describe the look of an image"], "contradictsScenario": false, "standing": "wrong", "reason": "The image is the only content of a button, so its alt must name the action, and it does.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The alt is empty, so a screen reader user gets nothing for this image.", "assumptions": ["The divider carries information"], "contradictsScenario": true, "standing": "wrong", "reason": "A divider is decoration, and an empty alt makes the screen reader skip it as intended.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A listener hears \"product image\" and learns nothing about the lamp.", "assumptions": ["The photo informs the buyer"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only informative image whose alt gives a generic label and not its content.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "better", "decidedBy": "How well the alt text gives a screen reader user the content or purpose of the image", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

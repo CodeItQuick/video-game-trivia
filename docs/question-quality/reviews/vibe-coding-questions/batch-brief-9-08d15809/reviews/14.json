@@ -1,0 +1,60 @@
+{
+  "questionKey": "3DTRh3WipM/R",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app has three steps: read a photo, scale the amounts, print a list. Which opening prompt builds a single step with output that the cook can check against the recipe herself?",
+  "inferredObjective": "The player can cut an app into small steps and start with one that a person without programming skills can verify.",
+  "inferredConcept": "Build in small increments, each with an output that the user can verify against a known source",
+  "givenInformation": [
+    "The app reads amounts from a photo of a recipe",
+    "It changes the amounts for the number of guests",
+    "It prints a shopping list",
+    "The cook cannot program",
+    "The first request must cover one part, with a result that the recipe confirms"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A covers only the photo step, and its output has the same ingredients and amounts as the recipe, so she compares them line by line.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "one part whose result she can compare with the recipe",
+    "The app reads the amounts from the photo, changes them for the guests, and prints a shopping list."
+  ],
+  "assumedKnowledge": [
+    "A statement by an AI tool that its own output is correct is not a check"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The cook has the recipe and can read its amounts", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Scaled amounts are not the amounts that the recipe shows", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It isolates the photo step and shows its raw result.", "assumptions": ["The output appears on the screen"], "contradictsScenario": false, "standing": "defensible", "reason": "It is one part, and each line has a counterpart in the recipe.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It gives a useful result at once, and she can calculate the amounts for ten guests.", "assumptions": ["A mix of all steps is acceptable as one part"], "contradictsScenario": true, "standing": "wrong", "reason": "It contains the photo, the scaling and the list, so a wrong amount does not show which step failed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Placeholder data is a normal way to build one part before the others exist.", "assumptions": ["The check does not need the recipe"], "contradictsScenario": true, "standing": "wrong", "reason": "Invented amounts have no counterpart in the recipe.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is about the photo step only, and it asks for correct amounts.", "assumptions": ["The tool can judge its own reading"], "contradictsScenario": false, "standing": "wrong", "reason": "The result is a confirmation and not a list of amounts, so she has nothing to compare.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of the requests: the opening one, before any part exists", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "changes them for the guests", "developerSays": "scales them to the number of guests" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"changes them for the guests\" does not say which change it is. The usual word is \"scales\".",
+      "recommendation": "Write \"scales them to the number of guests\"."
+    }
+  ],
+  "verdict": "keep"
+}

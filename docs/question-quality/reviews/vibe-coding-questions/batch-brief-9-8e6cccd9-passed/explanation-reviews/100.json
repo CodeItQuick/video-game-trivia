@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3BjyRpxvBzNd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A tester who differs from the earlier testers in a way that real users differ shows more than another similar tester.",
+    "situation": "Eight colleagues tested the photo upload of your app on the fast office network, and all uploads worked. Many customers are field workers with a weak mobile connection. You have time for one more test before the release.",
+    "action": "Test the upload on a weak mobile connection, and do not ask a ninth colleague in the office.",
+    "difference": "The task is to choose a test condition for an upload. The deciding fact is the network of the real users, and there is no pattern to read and no input text to choose.",
+    "stopsWhere": "If the goal is to measure how often a fault occurs, one unusual tester gives no rate. That needs many typical users.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The letter ë is outside both ranges, so the form rejects a real name\" supports Zoë Martin.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed pattern and the properties of the displayed names. \"No minimum length\" is a little loose, because the plus sign demands one character, but it is correct for the short name in the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that A-Z and a-z contain only the 26 basic letters, and so why this name is refused.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the name with punctuation it says that the pattern \"also lists the space, the hyphen and the apostrophe\", so that name passes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no research. The first sentence is a general rule and does not claim to be a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim stands behind the question, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to list how real users differ from the testers and to try the main task with one difference.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The pattern, the rejection rule and the ten successful testers are in the setup. That the ten names matched the pattern follows from their success.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "All the causes are about how a regular expression matches characters.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The value of a different tester comes first, and then the narrow range of the pattern, which is the fact that decides between the names.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a difference between testers and real users decides the last test of an upload feature.", "suggestedFix": "" }
+  ]
+}

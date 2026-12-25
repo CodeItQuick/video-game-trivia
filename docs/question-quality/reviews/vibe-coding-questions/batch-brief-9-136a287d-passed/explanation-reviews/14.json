@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WSkSDnsOOMNw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Judge the size of a piece of work by what it starts from and what it delivers. The steps hidden between the two show if it is one part or the whole task.",
+    "situation": "A team lead assigns first tickets to a new colleague for an email alert feature. One ticket says \"from the raw server logs, send the weekly error email\". Another says \"from a list of error counts, produce the email text\".",
+    "action": "Give the second ticket first. Its input and output are one step apart, and the text can be compared with the counts. The first ticket hides the log parse, the count and the delivery.",
+    "difference": "The task is to assign work to a person, not to write a function request for a model. The deciding fact is the distance between raw logs and a sent email, and the small part is at the end of the chain, not at its start.",
+    "stopsWhere": "It gives no advice when the steps cannot be separated, such as a layout where each element depends on the others. A count of steps also does not show that one single step is very hard.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"parseCsv only turns text into rows\" presents the marked request as the one part, and the text describes each other request as larger or later.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of parseCsv, main, the check of the report and \"a function that starts from the raw file and shows monthly sales\", which is the displayed drawChart(file). The 2023 experiment is a supporting finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the request covers only one step, and \"you can compare those rows with the file\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The chart request looks like one part. The text says that a function from the raw file \"must also parse and sum, so it holds the whole task\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is limited to a score that \"predicted who could develop software with ChatGPT\", as the claim says. \"It did not compare these requests\" separates the author's judgment of the four requests from it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the tool and that it was one experiment, and it says that the requests were not compared. The studies of 50 and 36 learners are not cited, so their limits change nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Look at what a function receives and returns, and count the steps between them\" is a method for the next request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three steps of the page and the parameter of each function are in the question. The explanation only reads them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the score predicted success and gives no cause for that result. \"Covers breaking a task into parts\" describes the score, and the claim makes the same link.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"easier to act on when it covers one part of a task\", and then gives the deciding fact, that parseCsv \"only turns text into rows\". The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The count of steps between input and output also decides which ticket to give a new colleague.", "suggestedFix": "" }
+  ]
+}

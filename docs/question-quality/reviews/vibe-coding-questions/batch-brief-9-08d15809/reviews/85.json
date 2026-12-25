@@ -1,0 +1,69 @@
+{
+  "questionKey": "GQuzJz06IGDX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A team plans 50 risky and 50 harmless sessions, and expects the agent to write nearly all the code in 41 percent of each. A second person reviews the sessions that are both risky and agent-written. How many is that?",
+  "inferredObjective": "The player can apply a review rule with two conditions to a plan and estimate the review load.",
+  "inferredConcept": "Risk-based review: spend human review where high cost of failure and low human authorship meet",
+  "givenInformation": [
+    "The agent wrote nearly all the code in 41 percent of the sessions.",
+    "A person wrote all the code in 25 percent of the sessions.",
+    "The team expects the same shares in each kind of work.",
+    "50 sessions are on payment rules and 50 are on throwaway charts.",
+    "The second developer reads the code when a mistake is expensive and the agent wrote nearly all of it."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only the 50 payment sessions are expensive to get wrong. 41 percent of 50 is about 20.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The agent wrote nearly all the code in 41 percent of them",
+    "It plans 50 sessions on payment rules and 50 on throwaway charts.",
+    "a mistake is expensive, and the agent wrote nearly all the code"
+  ],
+  "assumedKnowledge": [
+    "A mistake in payment code is expensive, and a mistake in a throwaway chart is not."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The 41 percent share applies to the payment sessions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Payment sessions are the expensive ones, and chart sessions are not.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "41 percent of all 100 sessions are nearly all agent code.", "assumptions": ["Chart sessions need the review too"], "contradictsScenario": true, "standing": "wrong", "reason": "It ignores the first condition, because a mistake in a throwaway chart is not expensive.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both conditions hold in 41 percent of the 50 payment sessions, which is 20.5.", "assumptions": ["The shares hold for payment work"], "contradictsScenario": false, "standing": "defensible", "reason": "It applies both conditions with the stated share.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All payment code is critical, so a second person must read all of it.", "assumptions": ["The rule has only the condition of cost"], "contradictsScenario": true, "standing": "wrong", "reason": "The rule also needs a session in which the agent wrote nearly all the code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "25 percent of the 50 payment sessions is about 12.", "assumptions": ["The 25 percent share is the agent share"], "contradictsScenario": true, "standing": "wrong", "reason": "The 25 percent are sessions in which a person wrote all the code, so they fail the second condition.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": ", and a person wrote all of it in 25 percent", "reason": "The rule uses only the share of the agent." },
+    { "quote": "A 2026 study looked at almost 18,000 open-source coding sessions with AI agents.", "reason": "The team states its own expectation, so the year and the size of the study do not matter." }
+  ],
+  "unclearPhrases": [
+    { "quote": "payment rules", "developerSays": "payment logic" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"and a person wrote all of it in 25 percent\" is a second share of the same sessions. The player must hold it and test it against the review rule before dropping it, and the rule never uses it.",
+      "recommendation": "Remove the clause about the 25 percent."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A 2026 study looked at almost 18,000 open-source coding sessions with AI agents.\" gives a year and a sample size that no step uses.",
+      "recommendation": "Write \"In a study of coding sessions with AI agents, the agent wrote nearly all the code in 41 percent.\""
+    }
+  ],
+  "verdict": "reword"
+}

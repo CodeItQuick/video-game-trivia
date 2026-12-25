@@ -1,0 +1,47 @@
+{
+  "questionKey": "X4MGHH6XGnvG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two agents built the same search in different ways. Which decision did the prompt not make, so that the agents chose differently?",
+  "inferredObjective": "The player can trace two different results to the requirement that the prompt left open.",
+  "inferredConcept": "An unstated requirement is filled in by the implementer, so two implementations can differ.",
+  "givenInformation": ["The prompt asks only for a customer search by name", "Version A uses equality and finds 2 customers", "Version B uses LIKE with wildcards and finds 9 customers", "The queries differ only in the name condition"],
+  "selectedAnswer": "C",
+  "selectedReason": "The queries differ only in an exact match against a match on a part of the name. The prompt does not say which one it wants.",
+  "confidence": 0.96,
+  "decisiveClues": ["WHERE name = 'Ann';", "WHERE name LIKE '%Ann%';", "Version A finds 2 customers, and version B finds 9"],
+  "assumedKnowledge": ["The % wildcard in LIKE matches any text around the word"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The question asks for the choice that the two agents made differently", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "% matches any text before and after Ann", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any decision that the prompt does not mention. The prompt also says nothing about pages, deleted customers or repeated names.", "answer": "D", "removedByText": false, "resolvedBy": "The question must ask for the open choice that explains the 2 and the 9 results." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The prompt does not mention deleted customers, so each agent had to decide if the search includes them.", "assumptions": ["The table keeps deleted customers"], "contradictsScenario": false, "standing": "edge-case", "reason": "The choice matters only if the table marks deleted customers, which nothing shows. It does not explain the different counts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The prompt does not say if two customers with the name Ann appear as one result.", "assumptions": ["A person wants to merge customers by name"], "contradictsScenario": false, "standing": "wrong", "reason": "Neither query uses DISTINCT or GROUP BY, so this choice does not separate the versions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One agent chose an exact match and the other a partial match, and the prompt allows both.", "assumptions": ["The question is about the difference between the versions"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only difference between the queries, and it explains 2 against 9 results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The prompt says nothing about pages, so each agent decided for itself to return every row.", "assumptions": ["The question accepts a choice that both agents made in the same way"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is literally a choice that the prompt left open, but neither query has a LIMIT, so it does not explain the difference that the setup shows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which choice did the prompt leave to each agent?\" has two likely meanings. The prompt \"Add a customer search by name.\" also leaves open the page limit, deleted customers and repeated names, so answers A, B and D are literally true as well. Only a player who adds \"and that explains the different results\" gets one answer.",
+      "recommendation": "Tie the question to the difference, for example: \"Which choice that the prompt left open explains the different results?\""
+    }
+  ],
+  "verdict": "reword"
+}

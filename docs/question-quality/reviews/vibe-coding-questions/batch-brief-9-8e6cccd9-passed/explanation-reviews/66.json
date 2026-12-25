@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Kjxft48ZdboD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An agent fits its work to the users in your description, so describe the users who differ from your examples before it starts.",
+    "situation": "You ask an agent to design a booking form for a clinic. Your request describes only patients who book for themselves with a mouse. You know that parents book for children and that some patients use only a keyboard.",
+    "action": "Add the parents and the keyboard users to the request before the agent builds the form.",
+    "difference": "The task is to complete a request before a design, not to trace a function for a failing input. The deciding fact is what you know about patients, and no string or array is involved.",
+    "stopsWhere": "It gives no advice when you do not know who differs from your examples. You then need real data or real users first, because you cannot describe them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It traces Sukarno to a read on undefined that 'throws a TypeError', and it says that the other names run.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "'The name with three parts', the lowercase letters and the letter ë refer to names that the player sees, and split and parts[1] are in the function.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Each step is there: no space, an array with one element, parts[1] undefined, then the error.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Ana Maria Silva also differs from the two examples. The text shows that her name 'gives the first two letters, AM, with no error'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The opening remark about agents is not attributed to research, and no study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so it has no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to 'tell the agent about the users who differ from your examples before it writes the code'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two users in the chat, the function and the four names are all displayed. The rest is the behavior of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The TypeError is explained from the language, and no research finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The idea about undescribed users comes first, and 'The name Sukarno has no space' follows at once as the deciding fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to describe unusual users decides what to add to the request for a clinic form.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "Zv8/x63sBZE3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A new dashboard is full of customers that nobody entered. How do you find out if it can show the gym's real customers?",
+  "inferredObjective": "The player recognizes sample data in a generated app and tests with a known record of his own.",
+  "inferredConcept": "Verify a data path with a known input that you follow to the output, because placeholder content proves nothing",
+  "givenInformation": [
+    "The dashboard shows twelve customers on its first day",
+    "The customers have names, photos and payments",
+    "Nobody at the gym entered or imported a customer"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The twelve customers cannot come from the gym, so they are sample data. A record that you enter yourself is the only one whose way to the dashboard you can follow.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Nobody at the gym has entered or imported a customer yet."
+  ],
+  "assumedKnowledge": [
+    "AI tools often fill a new screen with invented sample data"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The twelve customers are not real customers of the gym", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app has a way to enter a customer", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same customers on a second device suggest a central source and not one browser.", "assumptions": ["The twelve customers come from the gym's data"], "contradictsScenario": true, "standing": "wrong", "reason": "Sample data in the code appears on each device in the same way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Payments that match the total show that the dashboard calculates correctly.", "assumptions": ["Correct sums mean real data"], "contradictsScenario": true, "standing": "wrong", "reason": "Invented payments can also add up, and the check uses no record of the gym.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A customer that you enter is known data, so its appearance proves the path from entry to display.", "assumptions": ["The dashboard is the view for entered customers"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that puts data of the gym into the app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A reload is the usual test for data that is really saved.", "assumptions": ["The twelve customers were saved by someone"], "contradictsScenario": true, "standing": "wrong", "reason": "Fixed sample data also returns after each reload.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Answers A, B and D all name \"the twelve customers\" or \"the same twelve customers\", and only C does not. C is the odd one out, although the pattern alone does not prove that it is correct.",
+      "recommendation": "Remove \"twelve customers\" from one wrong answer. For example, let B compare the payments with the total on the dashboard."
+    }
+  ],
+  "verdict": "keep"
+}

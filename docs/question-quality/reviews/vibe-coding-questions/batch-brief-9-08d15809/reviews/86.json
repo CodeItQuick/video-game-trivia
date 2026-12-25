@@ -1,0 +1,54 @@
+{
+  "questionKey": "Z1ZnzZGyaPDX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A team scored an AI tool only on visual likeness to a picture. The real page looks right but its controls do nothing. Why did the high scores not reveal that risk?",
+  "inferredObjective": "The player can find the blind spot of an evaluation by a comparison of what it measured with the failure that occurred.",
+  "inferredConcept": "Construct validity: an evaluation warns only about the property that it measures",
+  "givenInformation": [
+    "The trial had five shop pages with filters and forms.",
+    "The score was the likeness between the page and the picture.",
+    "All five scores were high.",
+    "The real page looks right, but the filters and the form do nothing."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The score measured appearance. Dead controls do not change the appearance, so each trial page could have the same fault and still score high.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "you scored how closely its page matched the picture",
+    "The page looks right, but the filters and the form do nothing."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Nobody used the filters and forms in the trial.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup names the match with the picture as the only score." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five pages are a small sample, and a rare fault can stay hidden in it.", "assumptions": ["The score can detect the fault when it occurs"], "contradictsScenario": true, "standing": "wrong", "reason": "More pages with the same visual score still do not show a dead control.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The score looked at appearance, and the failure is in behavior.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why even a trial page with the same fault gets a high score.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Trial tasks are often easier than production work.", "assumptions": ["The trial pages had less function than the real page"], "contradictsScenario": true, "standing": "wrong", "reason": "The trial pages also had filters and forms, and the score did not test them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A team can be too kind to a tool that it wants to use.", "assumptions": ["The scores were biased"], "contradictsScenario": false, "standing": "wrong", "reason": "An outsider with the same visual score also gets no information about the controls.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "this fault is in its use", "developerSays": "this fault is in how it works" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"this fault is in its use\" is stiff, and a suspicious reader can take it as an error of the user.",
+      "recommendation": "Write \"It scored how a page looks, and this fault is in how it works\"."
+    }
+  ],
+  "verdict": "keep"
+}

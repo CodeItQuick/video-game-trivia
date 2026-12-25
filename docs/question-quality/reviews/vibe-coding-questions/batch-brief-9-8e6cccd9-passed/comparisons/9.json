@@ -1,0 +1,7 @@
+{
+  "questionKey": "/e+vIN3f5pZN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both concern a stale check on the page and a save that the table does not refuse. The author stresses the two users, and the reviewer stresses the missing unique constraint, which are two parts of one double booking. The question asks what the second click does to the database, so prediction fits.",
+  "flags": []
+}

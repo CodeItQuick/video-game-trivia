@@ -1,0 +1,7 @@
+{
+  "questionKey": "kg/ThF8AYq0P",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the loss that a repeated email causes. The author describes it as the case that the tests did not try, and the reviewer describes it as a write without an existence check. The question gives the condition and asks 'What happens', so prediction fits. The player works out the result from the assignment and the empty orders list, with the expected knowledge of JavaScript objects.",
+  "flags": []
+}

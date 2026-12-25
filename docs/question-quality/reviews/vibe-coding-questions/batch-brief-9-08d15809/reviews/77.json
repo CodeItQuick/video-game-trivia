@@ -1,0 +1,44 @@
+{
+  "questionKey": "zxZJh1oNZqtD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Fifty hard-coded prices were checked and one is wrong. If the AI generates the page from scratch to correct it, which prices need a new check?",
+  "inferredObjective": "The player knows that regenerated code loses the earlier verification, also for the parts that were right.",
+  "inferredConcept": "Verification belongs to one version of an artifact and does not carry over to a regenerated one",
+  "givenInformation": [
+    "The AI copied fifty prices into the code of a page",
+    "All fifty were compared with the list, and only the mug is wrong",
+    "A colleague wants to generate the page again",
+    "The AI then writes every line anew"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each price on the new page is a new copy by the AI, so the old comparison says nothing about it.",
+  "confidence": 0.97,
+  "decisiveClues": ["The AI then writes every line anew."],
+  "assumedKnowledge": ["A generator can make a new copy error in a line that was right before"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The new page is written from scratch and not edited in one line", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody compared the new page with the list or with the old page", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which products have a price that was never checked on any page", "answer": "A", "removedByText": true, "resolvedBy": "The words \"on the new page\" and \"writes every line anew\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All fifty were compared, and the only fault is gone when the mug costs 18.", "assumptions": ["The other 49 lines stay the same"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI writes every line again, so the 49 compared lines no longer exist.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The mug is the one price that must change, so it is the one to check.", "assumptions": ["Only the mug line changes"], "contradictsScenario": true, "standing": "wrong", "reason": "That is true for an edit of one line, and here the whole page is generated.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An AI edit sometimes damages the lines beside the changed one.", "assumptions": ["The change stays local"], "contradictsScenario": true, "standing": "wrong", "reason": "The change covers every line and not one region.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Fifty new copies need fifty new comparisons.", "assumptions": ["No check of the new page happened"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the full rewrite that the setup states.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

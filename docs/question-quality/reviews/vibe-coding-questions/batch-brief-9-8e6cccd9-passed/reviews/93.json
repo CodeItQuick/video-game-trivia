@@ -1,0 +1,43 @@
+{
+  "questionKey": "I7a7YSDMbqB2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Cloud agent sessions each begin from a new clone of the GitHub repository. Which storage place for the plan reaches all of them?",
+  "inferredObjective": "The player knows which project state a fresh clone contains, and puts shared context there.",
+  "inferredConcept": "Only committed and pushed content travels to a fresh clone",
+  "givenInformation": [
+    "The user starts a new session for each part of the project",
+    "Each session runs in the cloud",
+    "Each session starts from a fresh clone of the GitHub repository"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A fresh clone holds what was pushed to GitHub. A committed and pushed file is there, but a stash, an ignored file and an old chat are not.",
+  "confidence": 0.98,
+  "decisiveClues": ["Each session runs in the cloud on a fresh clone of your GitHub repository."],
+  "assumedKnowledge": ["A stash stays in the local repository", "Git does not add an ignored file to a commit by default", "A new agent session does not see an earlier chat"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The session begins from a clone of the GitHub repository.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Stashes and ignored files do not reach GitHub with a normal push.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The file goes to a branch that the clone does not check out.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for a place that \"each new session can read\", and a clone also fetches the other branches." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A named stash is easy to find again and keeps the plan out of the history.", "assumptions": ["The sessions share one local repository"], "contradictsScenario": true, "standing": "wrong", "reason": "A clone does not copy stashes, and each session has its own clone.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The long chat already holds the full context of the project.", "assumptions": ["A new session can read the old chat"], "contradictsScenario": true, "standing": "wrong", "reason": "A new session starts with an empty context, so the message stays behind in the old one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The push puts the file on GitHub, and each clone brings it along.", "assumptions": ["The file is on a branch that the session uses"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option whose content is in the remote repository.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A plan is a private note, so an ignored file keeps it out of the commits.", "assumptions": ["The sessions work in the same local folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The ignored file stays on the local disk, and the cloud session never gets it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

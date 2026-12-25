@@ -1,0 +1,47 @@
+{
+  "questionKey": "XvHVv7Vvi3I1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I can add three features in one go with one test, or one at a time with a test after each. When a test fails, what work do I have only in the first case?",
+  "inferredObjective": "The player can explain that small tested steps point to the change that caused a failure.",
+  "inferredConcept": "Fault isolation through small increments",
+  "givenInformation": [
+    "A working one-team version is kept",
+    "Three additions are wanted: teams, a timer and saved scores",
+    "Option one is one request and one test round",
+    "Option two is three requests with a test round after each one"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "With a test after each addition, a new failure points to the last addition. With one big request, any of the three can be the cause.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "play a test round after each one",
+    "comes only with the one big request"
+  ],
+  "assumedKnowledge": [
+    "A failure that appears after one change most likely comes from that change"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "In the stepwise plan, each round tests one new addition", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failure after one addition is traced to that addition", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A failure in a big change is harder to describe, so the description becomes a job of its own.", "assumptions": ["Small steps need no description of the fault"], "contradictsScenario": false, "standing": "wrong", "reason": "A failed round needs a description of the fault in both plans.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The big plan has only one round, so a repeat is an extra round.", "assumptions": ["A repair in the stepwise plan needs no new test"], "contradictsScenario": false, "standing": "wrong", "reason": "A repair needs a new test in both plans.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Three additions arrive together, so the failure does not show which one is guilty.", "assumptions": ["Each step of the other plan adds one thing"], "contradictsScenario": false, "standing": "defensible", "reason": "Only the big request leaves three candidates for the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "After a large failed change, a return to the kept version is the natural escape.", "assumptions": ["Nobody goes back in the stepwise plan"], "contradictsScenario": false, "standing": "wrong", "reason": "A return to the last working version is possible in both plans, and it is not forced in either one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

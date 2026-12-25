@@ -1,0 +1,130 @@
+{
+  "questionKey": "N5tvcBwW63nH",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Studies found that communication mattered more to the outcome of student AI-built projects than technical skill or access to AI. Of four problems at a hackathon, which one is a symptom of poor communication in the team?",
+  "inferredObjective": "The player can tell a symptom of poor team coordination from a security mistake, a performance mistake and a limit of the AI tool.",
+  "inferredConcept": "Duplicate work on parallel branches is a symptom of missing coordination, not of missing technical skill.",
+  "givenInformation": [
+    "In the studies, communication counted more for the result than technical skill or AI access.",
+    "The team is a student team at a hackathon and uses agents.",
+    "The four problems are a plain-text password store, a query on a column with no index, an agent that stops at its token limit, and two branches that each add a signup route."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Two branches that build the same route show that nobody agreed who owns signup. That is a communication failure. The plain-text passwords and the missing index are gaps in technical skill, and the token limit is a limit of AI access.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "communication counted more for the result than technical skill or AI access",
+    "Two feature branches each add a signup route"
+  ],
+  "assumedKnowledge": [
+    "Two feature branches with the same route usually mean that two people did the same work without an agreement on ownership.",
+    "Password hashing and column indexes are matters of technical skill.",
+    "A token limit is a limit on the use of the AI tool."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Communication is the factor that counted most among the factors named.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Duplicate routes on two branches come from work that the team did not divide or discuss.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which of the four problems does the most damage to the project?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words \"counted most in these studies\" tie the choice to the study result, which names communication."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Plain-text passwords are the most serious defect of the four, and a team that reviews and talks about its work catches them.",
+      "assumptions": ["The question asks for the most serious defect."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The defect shows a gap in security knowledge, and the setup ranks technical skill below communication.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A slow search can spoil a demo, and the missing index shows that the query author and the schema author did not talk.",
+      "assumptions": ["Different people wrote the schema and the query, and one of them knew that the index was necessary."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The usual cause of a missing index is a gap in database knowledge, and nothing in the text suggests a handover between people.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The team depends on agents, so an agent that stops early blocks the work, and shorter instructions possibly prevent it.",
+      "assumptions": ["Communication means the communication with the agent."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A token limit is a limit of the AI tool, and the setup says that AI access counted less than communication.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Two people or their agents built the same feature because the team did not agree on who does signup.",
+      "assumptions": ["The two branches belong to the same team and were not a planned comparison."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Duplicate work is the standard symptom of missing coordination, and it is the only one of the four that needs no gap in skill or tool access to explain it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The study result in the setup, which puts communication above technical skill and AI access.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "In 2025 and 2026",
+      "reason": "The years of the studies play no part in the steps to the answer."
+    }
+  ],
+  "unclearPhrases": [
+    {
+      "quote": "points to the weakness that counted most in these studies",
+      "developerSays": "is a sign of poor communication, the factor that mattered most in these studies"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The years in \"In 2025 and 2026\" do not help the player to find or reject an answer. The player drops them at once.",
+      "recommendation": "Delete the years and start with \"Studies of student teams\"."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup ranks factors, such as communication, but the question asks for \"the weakness that counted most\". The studies as described did not rank weaknesses, so the player turns the factor into its absence first.",
+      "recommendation": "Use the word of the setup, for example \"Which problem comes from the factor that mattered most in these studies?\"."
+    }
+  ],
+  "verdict": "keep"
+}

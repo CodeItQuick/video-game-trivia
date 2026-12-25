@@ -1,0 +1,227 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "explanationKey": "++0GPRZ8FsNP",
+      "setup": "Two agents get the same prompt: \"Add a customer search by name.\" You search for Ann. Version A finds 2 customers, and version B finds 9. Their queries:\n```sql\n-- Version A\nSELECT * FROM customers\nWHERE name = 'Ann';\n\n-- Version B\nSELECT * FROM customers\nWHERE name LIKE '%Ann%';\n```",
+      "question": "Which choice that the prompt left open explains the different results?",
+      "correctAnswer": "Whether part of a name counts as a match",
+      "wrongAnswers": {
+        "a": "Whether customers with the same name appear once",
+        "b": "Whether deleted customers count as customers",
+        "e": "Whether the results are limited to one page"
+      },
+      "explanation": "When two results of one prompt differ, look for a choice that the prompt left open before you look for a bug. In SQL, = compares the whole value, so version A finds only customers named exactly Ann. In LIKE, % stands for any characters, so version B also finds names such as Annabel Lee. Both are a search by name. Neither query removes duplicates, leaves out deleted customers or limits the rows. Next time you ask for a search, give one example that must match and one that must not.",
+      "evidence": []
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "explanationKey": "WSkSDnsOOMNw",
+      "setup": "In 2023, someone new to programming builds a report page with ChatGPT. The page must read a CSV file, sum the sales per month and draw a chart.",
+      "question": "Which request breaks off one part that ChatGPT can act on?",
+      "correctAnswer": "`parseCsv(text)`, which returns the rows as objects",
+      "wrongAnswers": {
+        "a": "`drawChart(file)`, which shows the monthly sales in a CSV file",
+        "b": "`main(file)`, which turns a CSV file into the finished page",
+        "e": "`checkReport(file)`, which returns true for a correct report"
+      },
+      "explanation": "A request is easier to act on when it covers one part of a task. parseCsv only turns text into rows, and you can compare those rows with the file. A function that starts from the raw file and shows monthly sales must also parse and sum, so it holds the whole task. So does main, and a check of the report needs the finished report. In a 2023 experiment, a computational thinking score, which covers breaking a task into parts, predicted who could develop software with ChatGPT. It did not compare these requests. Next time, look at what a function receives and returns, and count the steps between them.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "explanationKey": "StQ5Qvbu4PGQ",
+      "setup": "You gave two AI tools this prompt for a page that shows the current date and time:\n```log\nYear number: now.getFullYear()\nMonth number: now.getMonth()\nDay of the month: now.getDate()\nHour, 0 to 23: now.getHours()\n```\nBoth tools followed each line.",
+      "question": "Which line of the prompt makes both pages wrong?",
+      "correctAnswer": "The line for the month",
+      "wrongAnswers": {
+        "a": "The line for the year",
+        "b": "The line for the day",
+        "e": "The line for the hour"
+      },
+      "explanation": "Two apps that agree can share one mistake, because both got it from the same prompt. In JavaScript, getMonth() counts from 0, so January is 0 and December is 11. Both pages follow the prompt, and both show a month number that is one too low. The other three lines are correct. getFullYear() returns all four digits, getDate() returns the day of the month from 1, and getHours() returns 0 to 23. The weekday comes from getDay(), which is easy to confuse with getDate(). Next time, compare the page with a calendar, because a calendar did not get its answer from your prompt.",
+      "evidence": []
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "explanationKey": "OzZJCPhnlS5v",
+      "setup": "An agent wrote a function that turns a post title into a URL slug: \"My First Post\" becomes \"my-first-post\". One prompt and one test file were enough. Now you add a rule for the slugs.",
+      "question": "Which rule needs a separate prompt with its own test?",
+      "correctAnswer": "A slug is unique across the whole site",
+      "wrongAnswers": {
+        "a": "A slug has 50 characters or fewer",
+        "b": "A slug has only letters, digits and hyphens",
+        "e": "A slug has no hyphen at the start or end"
+      },
+      "explanation": "Split a small tool when a new step needs something that the first step does not have. A length limit, a set of permitted characters and a trimmed hyphen all follow from the title alone. The same function can apply them, and the same tests can check them. A unique slug is another matter, because two posts can have the same title. The app must look up the slugs in the database before it accepts a new one. That lookup can fail on its own, so it gets its own prompt and test. Next time, ask if the new rule needs data from somewhere else.",
+      "evidence": []
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "explanationKey": "BLPPMl6HRAPr",
+      "setup": "A beginner asks a code model from 2023 for a signup endpoint. After these four prompts, the endpoint still returns the wrong status for a taken email:\n```log\n1: Build a signup endpoint.\n2: Prompt 1 + \"Taken email: send 409.\"\n3: Prompt 2 + \"I still get 200.\"\n4: Prompt 3 + \"409, not 200!\"\n```",
+      "question": "Which step did the beginner overlook in these four prompts?",
+      "correctAnswer": "Start over with a fresh prompt",
+      "wrongAnswers": {
+        "a": "Ask for a client error status",
+        "b": "Say that the request still succeeds",
+        "e": "Name the input that causes the problem"
+      },
+      "explanation": "After several failed corrections, beginners often add one more line and overlook a fresh start. Here each prompt contains the whole previous one, so the beginner never started over. The other three steps are in the log. The code 409 is a client error status, because it starts with 4. The code 200 means success, so prompt 3 says that the request still succeeds. The input is the taken email. A study watched 120 beginning coders with a code model of 2023. They kept extending a failing prompt, even when a fresh one would have worked better. Next time, also try a new prompt that states the current goal.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "explanationKey": "ugxwvun/XHkm",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or access to AI. Your student team starts a web app at a hackathon, and each member directs an agent.",
+      "question": "Which first step for your team fits these findings best?",
+      "correctAnswer": "Settle the API contract before anyone writes code",
+      "wrongAnswers": {
+        "a": "Give the hardest feature to the best programmer",
+        "b": "Raise the token limit of each member's agent",
+        "e": "Let one agent write the prompts for all members"
+      },
+      "explanation": "People who direct agents must first agree on the decisions that all parts share. An API contract is an agreement between the people who build the two sides of an API. The team settles it by talking. In a student hackathon in 2025, success depended on team structure and communication, and not on computational expertise. In team experiments, strong teamwork beat access to AI. The best programmer adds skill, and a higher token limit adds access to AI. One agent that writes all prompts takes the place of the talk between the members. Next time, settle the shared decisions before each member writes a prompt.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "explanationKey": "gz40vZIdm+Kz",
+      "setup": "In Cursor and GitHub Copilot sessions from 2025 and 2026, developers often left validation to the AI instead of checking code and output themselves. Your agent just changed the CSV export of your API. You send it one more message.",
+      "question": "Which message to the agent repeats this habit?",
+      "correctAnswer": "\"Run npm test, and commit if it exits with 0\"",
+      "wrongAnswers": {
+        "a": "\"Show me the git diff of export.js\"",
+        "b": "\"Show me the response body of GET /export.csv\"",
+        "e": "\"Run npm ci, and start the server on port 3000\""
+      },
+      "explanation": "You leave validation to the AI when it decides that the work is right and you see neither code nor output. With \"commit if it exits with 0\", the agent runs the check, judges it and commits. Exit code 0 means that a command succeeded. A git diff shows you the changed code, and a response body shows you the exported rows. npm ci only installs packages and validates nothing. A study of 11,579 sessions from 899 developers found this habit in Cursor and GitHub Copilot chats. It does not say how many faults the habit hides. Next time, read the diff or a few exported rows before the commit.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-46",
+          "claim": "Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "explanationKey": "enfxKB7BPdKd",
+      "setup": "A 2026 benchmark asked 16 AI models for complete applications, each from one prompt. None scored above 45% on the functional tests. Your model took part, and it scores 99% on another benchmark, with tests like this:\n```python\nassert median([3, 1, 2]) == 2\n```\nYou want a complete booking system from one prompt.",
+      "question": "What is the highest share of functional tests that you expect its first version to pass?",
+      "correctAnswer": "Slightly under half",
+      "wrongAnswers": {
+        "a": "Nearly all of them",
+        "b": "About three quarters",
+        "e": "Almost none of them"
+      },
+      "explanation": "A benchmark score is a guide only for work that looks like its tasks. The assert calls one function with a list, so the 99% is a score for single functions. A booking system is a complete application, so the first benchmark is the closer match. No score there passed 45%, so plan with that limit. An average with the 99% mixes in the wrong kind of work. The benchmark is RAL-Bench, which tested 16 models in 2026 with no examples in the prompt. Your own app can differ. Next time, read a few tasks of a benchmark before you trust its score.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "explanationKey": "ooMQVSs3A7hC",
+      "setup": "In a 2026 dataset of open-source sessions with coding agents, the agent wrote virtually all committed code in 41% of sessions. A person wrote all of it in 25%. Your open-source project expects the same shares. Payment code gets a second reader if an agent wrote any of it.",
+      "question": "For how many of 100 payment sessions do you plan a second reader?",
+      "correctAnswer": "About 75",
+      "wrongAnswers": {
+        "a": "About 25",
+        "b": "About 40",
+        "e": "About 60"
+      },
+      "explanation": "Before you plan reviews, ask which sessions your rule includes. This rule includes each session with some code from an agent. A person wrote all the committed code in 25 of 100 sessions, so the agent wrote some or nearly all of it in the other 75. The answer 40 counts only the sessions where the agent wrote virtually everything. The answer 60 counts the sessions outside that group, and 25 counts those with no agent code. The 2026 dataset has almost 18,000 open-source sessions, and about 85 percent of them used Claude Code. Next time, include the mixed sessions, and later use the shares of your own project.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-40",
+          "claim": "Real coding agent use is bimodal: in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it",
+          "grade": "moderate",
+          "boundary": "One 2026 dataset of almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only. The same study's vulnerability and code-survival findings belong to `security` and `code_quality`"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "explanationKey": "8+komthv9i3g",
+      "setup": "An AI tool writes SQL for your support team. It explains each step of a query, and the team can correct a step. In a 2024 user study of a research prototype of this kind, 85 percent of the final queries were right.",
+      "question": "If your team gets the same rate, how many of 200 queries are wrong?",
+      "correctAnswer": "About 30",
+      "wrongAnswers": {
+        "a": "About 2",
+        "b": "About 15",
+        "e": "About 170"
+      },
+      "explanation": "Visible steps help people find errors, and some errors still remain. If 85 percent of the queries are right, 15 percent are wrong, and that is 30 of 200. A plan for 2 treats the visible steps as proof. The 15 is a percentage, and 170 counts the right queries. The result comes from a 2024 user study of SQLucid, a research prototype. With interactive explanations of each step, accuracy rose from 48 to 85 percent. Your team can differ, so 30 is a first estimate. Next time, show the steps, and keep a second check for the queries that matter most.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-101",
+          "claim": "How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise",
+          "grade": "moderate",
+          "boundary": "SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "explanationKey": "4YYJPA4dGlTm",
+      "setup": "In 2025, an AI design tool generated an order card. The delivery address is a text link with these styles:\n```css\n.card { background: #ffffff; }\n.address {\n  display: block;\n  min-height: 48px;\n  font-size: 16px;\n  color: #cccccc;\n}\n```",
+      "question": "Which accessibility problem does the address link have?",
+      "correctAnswer": "Its color contrast is too low",
+      "wrongAnswers": {
+        "a": "Its font size is too small",
+        "b": "Its touch target is too small",
+        "e": "Its text is hidden from screen readers"
+      },
+      "explanation": "People can read text only when its color differs enough from the background. Here #cccccc is a light gray on a white card, and its contrast is too low. In a hex color, 00 is the darkest value of a channel and ff is the lightest. A font of 16px is the usual browser default, and a height of 48px is large enough to tap. These styles do not hide the text from a screen reader. A 2025 evaluation of 50 interfaces from five AI design tools found contrast and target size problems. Before a release, measure the contrast of each text color.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    }
+  ]
+}

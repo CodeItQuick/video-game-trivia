@@ -1,0 +1,61 @@
+{
+  "questionKey": "qzBVleAe0j1v",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The loop tests one generated app ten times. What must change so that it samples many generations of the same prompt?",
+  "inferredObjective": "The player sees that the random step is the generation, so the generation must repeat in each round.",
+  "inferredConcept": "Repeat the variable step, not only the measurement, to estimate a failure rate",
+  "givenInformation": [
+    "generate.sh has an agent build a new app from a fixed prompt.",
+    "The script calls generate.sh one time, before the loop.",
+    "The loop runs npm test ten times.",
+    "All ten runs pass."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "With the call in the loop, each round builds and tests a new app, so the share of failed rounds estimates the failure rate of the prompt.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "has an AI agent build a new app from a fixed prompt",
+    "how often the app comes out broken",
+    "./generate.sh\nfor i in {1..10}; do"
+  ],
+  "assumedKnowledge": [
+    "An AI agent can give different code for the same prompt.",
+    "A command before a shell loop runs one time."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The output of the agent varies between runs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each call of generate.sh replaces the app that npm test then checks.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The script\" in the question means generate.sh, which the setup calls a script, and not the shown loop.", "answer": "A", "removedByText": true, "resolvedBy": "Each answer is about the loop or its commands, which are in the shown code only." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten rounds then give ten independent apps, and each failure counts against the prompt.", "assumptions": ["The agent output varies."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that makes more than one app, which a rate for the prompt needs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second run in each round exposes flaky tests.", "assumptions": ["The unknown is the stability of the tests."], "contradictsScenario": true, "standing": "wrong", "reason": "It still tests the one app, so it says nothing about other results of the prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The script then reports a failure as soon as it finds one.", "assumptions": ["One failure is enough to know."], "contradictsScenario": true, "standing": "wrong", "reason": "An early stop hides the count, and the loop still has only one app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger sample gives a more exact rate.", "assumptions": ["Each round is a new sample of the prompt."], "contradictsScenario": true, "standing": "wrong", "reason": "The rounds repeat the tests of one app, so 100 rounds still have a sample size of one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "makes the script measure", "developerSays": "makes this loop measure" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup uses the word script only for generate.sh (\"The script generate.sh\"), but \"makes the script measure\" is about the shown loop. The answers settle it quickly.",
+      "recommendation": "In the question, write \"your test script\", or start the setup with \"generate.sh has an AI agent build\"."
+    }
+  ],
+  "verdict": "keep"
+}

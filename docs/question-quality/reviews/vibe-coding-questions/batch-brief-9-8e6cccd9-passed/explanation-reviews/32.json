@@ -1,0 +1,26 @@
+{
+  "explanationKey": "kLUEjD8lqs0k",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Code that does not await an async call continues before the result is known, so it cannot react to a failure of that call.",
+    "situation": "A pull request adds a unit test. The test calls an async helper that rejects when the total is wrong, but the test function has no await and returns nothing. The test is green, and a reviewer must decide if it protects the total.",
+    "action": "Do not accept the green result. Ask for an await on the helper, then break the total on purpose and see the test fail.",
+    "difference": "The task is to judge the worth of a passed test, not to predict a text on a page. The deciding fact is that the test function ends before its assertion settles, and there is no try block.",
+    "stopsWhere": "It gives no advice when the service accepts the message and loses it later. The promise then resolves, so an await reports success although the work failed.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'the next line shows \"Thank you!\"' and 'the catch block never runs' together give only the success text.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses sendMail, the try and catch blocks and the two texts of the displayed code. The version with await is clearly a changed version, not the shown one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the order of events: the promise returns at once, the success line runs, and the rejection comes after the function ended.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects the catch block to run reads that a try block catches an async failure 'only if the code awaits that call', and that an await would give 'Sending failed'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no study and says so: 'no study is behind it'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'make the mail service fail on purpose, and look at what the page says' is a concrete test to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The async function, the missing await and the rejection are all in the setup. The unhandled rejection in the console is knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Its causes describe how promises work, and they do not explain a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule about await and try, and the next sentence applies it: 'this function does not wait for the result'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about await decides how to treat a green test with an assertion that nobody waits for.", "suggestedFix": "" }
+  ]
+}

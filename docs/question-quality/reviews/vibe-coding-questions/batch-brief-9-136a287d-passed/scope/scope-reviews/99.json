@@ -1,0 +1,97 @@
+{
+  "questionKey": "lWMUhx9fHSB2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An order card from an AI design tool in 2025.",
+      "inEvidence": "Five AI design tools with 50 UIs in 2025.",
+      "standing": "match",
+      "explanation": "The kind of tool, the year and the kind of artifact are the ones that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Generated interface code is inspected for an accessibility fault.",
+      "inEvidence": "Generated interfaces and sites were checked for accessibility failures.",
+      "standing": "match",
+      "explanation": "The player does on one card what the studies did on many interfaces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The fault is low color contrast.",
+      "inEvidence": "The tools 'produced contrast, target size and screen reader problems'.",
+      "standing": "match",
+      "explanation": "Contrast is one of the named problems. Target size and screen readers are wrong options here because the styles show a 48px block and visible, unhidden text. The contrast threshold for `#cccccc` on `#ffffff` is a fact that the claim does not give, but the styles and not the research decide it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The generated card contains a fault.",
+      "inEvidence": "Generated interfaces mostly ship with failures.",
+      "standing": "match",
+      "explanation": "The card is an instance of the failures that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Dates the card to 2025 and speaks of one card.",
+      "inEvidence": "Tools of 2024 to 2026 in small samples.",
+      "standing": "match",
+      "explanation": "The year is given, and no rate is stated that would need the sample.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The link has one definite problem.",
+      "inEvidence": "Moderate grade for the pattern across tools.",
+      "standing": "match",
+      "explanation": "The certainty comes from the visible color values and is not borrowed from the pattern.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'five AI design tools with 50 UIs in 2025', '84 percent of ChatGPT-built sites from 88 developers had violations' and builders 'tested with a screen reader', which are analyses of produced artifacts" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Says that a tool generated the card, not that AI is the reason for the fault.",
+      "inEvidence": "Counts of failures in generated interfaces.",
+      "severity": "none",
+      "explanation": "The question asks which problem exists and not where it comes from.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One card has a contrast fault.",
+      "inEvidence": "Failures over many interfaces.",
+      "severity": "none",
+      "explanation": "The CSS of this card proves the fault, so no rate is applied to the single case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often tools do this.",
+      "inEvidence": "Most sites had violations.",
+      "severity": "none",
+      "explanation": "The setup does not say that AI tools always produce low contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault is read from `color: #cccccc` on `background: #ffffff`.",
+      "inEvidence": "A pattern across a set of interfaces.",
+      "severity": "none",
+      "explanation": "The player finds the fault from the given code and not from the corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI design tool' made one card.",
+      "inEvidence": "Five AI design tools.",
+      "severity": "none",
+      "explanation": "The example makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

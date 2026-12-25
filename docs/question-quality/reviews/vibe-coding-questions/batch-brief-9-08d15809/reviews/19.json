@@ -1,0 +1,54 @@
+{
+  "questionKey": "aHnRD4gH9tE8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page sums machine hours per month. Paper totals of last year were made by hand, and those of this year are copies of the page's own output. Which test really verifies the page's sum?",
+  "inferredObjective": "The player can pick an expected value that does not come from the program under test.",
+  "inferredConcept": "A test needs an independent source for its expected result",
+  "givenInformation": [
+    "Last year the mechanic added up each month by hand",
+    "This year the monthly totals on paper are copied from the page",
+    "The daily hours are on paper in both years"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The paper total for April of last year was calculated without the page. A match with it is evidence, while a match with this year's total only compares the page with itself.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "added up each month by hand",
+    "he copies each month's total from the page"
+  ],
+  "assumedKnowledge": [
+    "A comparison of a program with its own output cannot show an error",
+    "A wrong sum usually gives no error message"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The manual total of last year is reliable enough as a reference", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The paper total of this year comes from the page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The total on paper for this year is a new sum of the daily hours on paper",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"he copies each month's total from the page\""
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The daily hours are on paper, and current data is the data that matters.", "assumptions": ["The paper total was added up by hand"], "contradictsScenario": true, "standing": "wrong", "reason": "This total is a copy of the page's result, so a wrong sum matches it too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Old data that the page never saw can reveal a crash or a rejected entry.", "assumptions": ["A wrong total causes a visible error"], "contradictsScenario": false, "standing": "wrong", "reason": "A page can show a wrong number without any error, and this test ignores the manual total.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses real daily hours with a total that a person calculated.", "assumptions": ["The daily hours of last year are still available"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test with an expected value that is exact and independent of the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A plausibility check catches a total that is far too high or too low.", "assumptions": ["Each wrong total is unusual"], "contradictsScenario": false, "standing": "wrong", "reason": "One day that is missing from the sum still gives a usual total, so the test does not show a correct one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

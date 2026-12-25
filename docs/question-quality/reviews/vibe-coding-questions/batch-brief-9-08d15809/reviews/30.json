@@ -1,0 +1,42 @@
+{
+  "questionKey": "X+C9fDgqDRXS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The receipt will copy its amount from a price page that you barely looked at. What must you do first, so that the receipt does not repeat a wrong amount?",
+  "inferredObjective": "The player verifies the part on which the next part depends before the build continues.",
+  "inferredConcept": "Verify a dependency before you build on it",
+  "givenInformation": [
+    "Ten calendar bookings were tested and correct",
+    "The price page was opened one time and showed an amount",
+    "Nobody checked that the amount was correct",
+    "The receipt copies its amount from the price page"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The receipt inherits any error of the price page, and that page has no real test. A comparison with the known prices checks its correctness.",
+  "confidence": 0.98,
+  "decisiveClues": ["You opened the price page one time, and it showed an amount.", "which copies its amount from the price page"],
+  "assumedKnowledge": ["Output that appears is not proof that the output is correct"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The price page is not verified yet", "kind": "stated", "changesAnswer": true, "resolvedBy": "You opened the price page one time, and it showed an amount." },
+    { "text": "Your price list has the correct prices", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clear requirement prevents a receipt that differs from the page.", "assumptions": ["The price page is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The receipt copies the amount already. A perfect match with a wrong page still gives a wrong receipt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Dates near the end of a month or a year often cause faults, and ten bookings are few.", "assumptions": ["Wrong amounts come from the calendar"], "contradictsScenario": false, "standing": "wrong", "reason": "The amount comes from the price page, which has less evidence behind it than the calendar.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A written list of fields is good preparation for a request to an AI.", "assumptions": ["The risk is a missing field"], "contradictsScenario": false, "standing": "wrong", "reason": "The list makes the receipt complete, but it does not check the value of the amount.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests the source of the amount against a trusted reference before anything copies it.", "assumptions": ["The price list is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that can find a wrong amount before it reaches the receipt.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

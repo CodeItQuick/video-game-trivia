@@ -1,0 +1,55 @@
+{
+  "questionKey": "j6RqfwHekxdq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A slug function works after one prompt. Which of four new slug rules is big enough to be built as a separate step with a separate test, instead of a small addition to the same function?",
+  "inferredObjective": "The player can tell a rule that a pure text function can satisfy from a rule that needs stored data, and splits the work there.",
+  "inferredConcept": "Split work where a requirement needs a new dependency or shared state, not at each small rule.",
+  "givenInformation": [
+    "The function takes a post title and returns a slug.",
+    "One prompt and one test file were enough for it.",
+    "One new rule comes in."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Allowed characters, edge hyphens and length depend on the one title only, so they fit in the same function and test file. Uniqueness depends on all other slugs of the site, so it needs a lookup and a different kind of check.",
+  "confidence": 0.9,
+  "decisiveClues": ["turns a post title into a URL slug", "One prompt and one test file were enough"],
+  "assumedKnowledge": ["A uniqueness rule needs access to the stored slugs, and a pure string function does not have it."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The function sees only the title and not the slugs that exist.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A rule that needs stored data deserves a separate step, and a small string rule does not.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"A second part\" is one more step inside the slug function with one more test case, such as a trim of the hyphens after the replacement.", "answer": "B", "removedByText": false, "resolvedBy": "Say what the part is, for example a separate prompt with its own test." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Accents, emoji and punctuation give many cases, so the character rule deserves its own tests.", "assumptions": ["The number of input cases decides the split."], "contradictsScenario": false, "standing": "wrong", "reason": "It is one replacement in the same function, and the same test file covers it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A trim runs after the other replacements, so it is a separate step that is easy to forget.", "assumptions": ["A step inside the function counts as a part."], "contradictsScenario": false, "standing": "wrong", "reason": "It is one more line on the same string and needs no new data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The function cannot know the other slugs. The rule needs a lookup, a policy for a collision and a test with stored posts.", "assumptions": ["The slugs of the site are stored outside the function."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only rule that the title alone cannot satisfy.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A cut at 50 characters can split a word or leave a hyphen at the end, so it interacts with other rules.", "assumptions": ["The cut must respect words."], "contradictsScenario": false, "standing": "wrong", "reason": "It is still a string operation on one title, with one more case in the same test file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "worth", "decidedBy": "Whether the rule needs data or a check that the present function and test file do not have.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "worth a second part with its own check", "developerSays": "needs a separate prompt with its own test" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"a second part with its own check\" does not say what it is a part of. The setup speaks of a function, a prompt and a test file, but of no parts. The player reads the question twice, and can take it as one more step in the function, which also fits the hyphen rule.",
+      "recommendation": "Name the thing: \"Which rule needs a separate prompt with its own test?\""
+    }
+  ],
+  "verdict": "reword"
+}

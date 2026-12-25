@@ -1,0 +1,7 @@
+{
+  "questionKey": "2M6MGhVDTkTG",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both describe an error that occurs because AGENTS.md no longer agrees with package.json. The player goes from the npm message back to the event of last week, so diagnosis is the correct type. The message must be understood and not only recognized, because each wrong answer is a different failure of the same command.",
+  "flags": []
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "BPmYnJcu7IP2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A wrong total appears on a page. Which one place tells you if the server sent a wrong number or if the browser code spoiled a right one?",
+  "inferredObjective": "The player can locate a bug on one side of the client-server boundary with a look at the data that crosses it.",
+  "inferredConcept": "Inspect the value at the boundary between two components to find which one is at fault",
+  "givenInformation": [
+    "The page shows a wrong total",
+    "The server calculates the total and sends it",
+    "JavaScript in the browser formats it",
+    "The correct total is known"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The response holds the value after the server work and before the browser work. If it equals the known total, the browser code is wrong. If it does not, the server is wrong.",
+  "confidence": 0.96,
+  "decisiveClues": ["The server calculates the total and sends it to the browser, where JavaScript formats it.", "You know the correct total."],
+  "assumedKnowledge": ["The network tab shows the raw response of the server", "The page HTML after JavaScript runs shows the formatted value"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The network tab shows the value before the browser code changes it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The total crosses from the server to the browser.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It is the handover point, so one comparison with the known total names the faulty side.", "assumptions": ["The response carries the total"], "contradictsScenario": false, "standing": "defensible", "reason": "No other listed place separates the output of the server from the work of the browser.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Wrong order rows cause a wrong total, so the source data is a good start.", "assumptions": ["The fault is in the stored data"], "contradictsScenario": false, "standing": "wrong", "reason": "The rows are the input of the server calculation. They show neither the result of the server nor the result of the browser.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A failure in the format code can leave an error in the console.", "assumptions": ["The bug throws an exception"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong number usually throws nothing, so an empty console clears neither side.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the server puts the raw total in the HTML document, the page source shows what it sent.", "assumptions": ["The total arrives inside the HTML", "The player reads the original source and not the live page"], "contradictsScenario": false, "standing": "edge-case", "reason": "The usual meaning is the page as it is now, after JavaScript wrote the formatted total. That repeats the wrong value on the screen.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "\"The total in the HTML of the page\" has a second meaning for a suspicious reader: the original page source, which can hold the unformatted total of the server. The setup does not say that the total arrives through an API.",
+      "recommendation": "Write \"sends it to the browser as JSON\" in the setup."
+    }
+  ],
+  "verdict": "keep"
+}

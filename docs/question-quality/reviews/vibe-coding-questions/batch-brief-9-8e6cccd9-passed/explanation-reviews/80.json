@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9JN187CUS75/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "You can change code that you did not read only after you know each place that holds the value, because a change at one place does not reach a separate copy.",
+    "situation": "A webhook secret leaked from a generated integration. The team wants to revoke the old secret at once. Nobody knows which jobs read it from the configuration and which have it in their own source.",
+    "action": "Search the code and the job settings for each copy of the old secret, replace all of them, and then revoke it.",
+    "difference": "The task is a security rotation where the order of the steps matters, not the diagnosis of a wrong receipt. The deciding fact is that a missed copy stops a job after the revocation, and no symptom exists yet.",
+    "stopsWhere": "A value that the code calculates or builds from parts. A search for the literal finds no copy, so the principle gives a false sense of safety.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The email template most likely has its own literal 20\" is the same statement as the marked answer about a hard-coded amount.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses TICKET_PRICE, the charge of 25 and the receipt from the setup, and the const, the mail provider and the migration from the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons that a constant \"changes only the code that reads it\", so a receipt that did not follow the change has a separate value.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A stale receipt suggests a cache. The sentence \"A mail provider sends the text that your app gives it\" tells that player that the old amount comes from the app.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, and the conclusion about the template carries \"most likely\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"make one small change without the assistant, and search for each copy of the value\" before the team depends on the code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that orders are charged 25 and receipts say 20. The literal in the template is the conclusion, stated as likely, and not a new fact used as a reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is for the wrong receipt in the scenario. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a safe change needs knowledge of where the code keeps each value. Sentence two gives the split: the charge followed the constant and the receipt did not.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Knowledge of each copy also decides when a team can revoke a leaked secret, which is a different task with a different risk.", "suggestedFix": "" }
+  ]
+}

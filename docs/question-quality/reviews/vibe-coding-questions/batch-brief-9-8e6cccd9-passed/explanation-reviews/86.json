@@ -1,0 +1,26 @@
+{
+  "explanationKey": "VaGci08ZjS91",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trial can show only the kind of fault that its measurement can detect, so add a measurement for each quality that matters.",
+    "situation": "A team tests a new search service with one user at a time, and each response takes 80 ms. On the sale day, 2,000 people will search at the same moment.",
+    "action": "Do not use the single-user times as proof for the sale day. Add a run with many users at the same time before the decision.",
+    "difference": "The task is to plan a load test for a service, and not to find a dead control in HTML. The deciding fact is the number of users at one time, and no page, screenshot or script is involved.",
+    "stopsWhere": "The principle does not say which unmeasured quality deserves the effort. A team with one hour must choose by risk, and the explanation gives no order.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"This filter has neither, so a new color changes nothing in the list\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the trial, the screenshots, the filter, the label, the option values and the first option, which the player sees. The benchmark is a supporting finding and is not presented as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a script or a form must react to a choice, and that this code has neither.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who saw no value attribute and expected an empty value reads that \"an option without a value attribute uses its text\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding has its own sentence with the name Interaction2Code, and it matches the claim that interactive behavior is worse than the static page. The advice starts apart from it with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the 127 pages and the fact that it is a benchmark. These are the limits that matter for this finding. The Design2Code numbers of the boundary are not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Use each control in the trial too\" is an action, and the lesson does not depend on the benchmark score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says \"This is all the code of the color filter\", so the absence of a script and a form is already given.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text reports that models built interactive behavior worse, and it gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the general idea about what a trial measures. Sentence two applies it to the screenshots of the scenario. The benchmark comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence shows that a test with one user cannot find a fault that needs many users.", "suggestedFix": "" }
+  ]
+}

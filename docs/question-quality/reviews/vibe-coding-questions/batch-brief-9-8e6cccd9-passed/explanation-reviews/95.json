@@ -1,0 +1,26 @@
+{
+  "explanationKey": "O4QjDU0f+zRZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A shared rule works only for those whose own version contains it, so bring it into the version that they use.",
+    "situation": "Your team publishes version 2 of a shared lint package, which forbids a dangerous date function. Three services have version 1 fixed in their lock files, and their builds install exactly that version.",
+    "action": "Update the dependency in each of the three services, because the published package alone changes none of their builds.",
+    "difference": "The task is to roll out a package to services. The deciding fact is a fixed version in a lock file, and there is no branch from main and no merge direction to choose.",
+    "stopsWhere": "The principle says nothing when each session already reads the rule and does not obey it. The rule then needs a test or a check, and not a wider distribution.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"When fix/dates is merged into main, each new branch from main has the rule\" directly supports the marked merge.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed branch names, git fetch and the agent of the teammate, and identifies each answer by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects two facts: a commit stays on its branch until a merge, and the new branches start from main.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The opposite merge \"goes in the other direction, and main stays without the rule\", which corrects a player who mixed up the direction.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the paragraph is presented as the result of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so the check has nothing to demand.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player leaves with one step: make sure that a rule for all reaches main.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the branches come from the latest main and that each agent reads AGENTS.md from its branch. The explanation adds only how git works.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains git commands and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that a decision must be in the version that the session reads. The second sentence says that a commit on one branch does not reach another without a merge, which is the state of the rule here.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which version each consumer reads decides the rollout of a lint package with fixed versions.", "suggestedFix": "" }
+  ]
+}

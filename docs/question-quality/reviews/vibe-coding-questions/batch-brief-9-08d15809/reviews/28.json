@@ -1,0 +1,53 @@
+{
+  "questionKey": "T1YUszyvhhC2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two small apps are equal in origin, size, complexity and test coverage. Why is it sensible to ship the lunch vote now and hold the pay calculator back?",
+  "inferredObjective": "The player bases a release decision on the damage of an undetected fault, and not only on the amount of testing.",
+  "inferredConcept": "Risk-based release: the necessary verification depends on the impact and the visibility of a failure",
+  "givenInformation": [
+    "The same AI tool built both apps",
+    "Both do simple sums and are equally long",
+    "The same test covered half of each",
+    "Everybody sees a wrong vote count",
+    "Nobody checks a payment before it reaches the bank"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Everything else is equal. A wrong vote is seen at once and costs little, but a wrong payment goes to the bank with no check.",
+  "confidence": 0.97,
+  "decisiveClues": ["Everybody sees a wrong vote count at noon.", "Nobody looks at a payment before it reaches the bank."],
+  "assumedKnowledge": ["A wrong salary payment does more damage than a wrong lunch vote"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The two apps have about the same probability of a hidden fault", "kind": "stated", "changesAnswer": true, "resolvedBy": "one AI tool, simple sums, equally long, and half of each covered" },
+    { "text": "A wrong payment is more serious than a wrong lunch choice", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An unseen fault in payments moves real money, while people correct a wrong vote at the table.", "assumptions": ["Money errors are costly"], "contradictsScenario": false, "standing": "defensible", "reason": "The only stated difference between the apps is who sees a fault and what it reaches.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Payroll code is often hard to change.", "assumptions": ["The pay calculator is more complex"], "contradictsScenario": true, "standing": "wrong", "reason": "Both apps do simple sums and have the same length, so nothing makes the repair of a known fault longer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Pay rules are difficult, so an AI probably makes more mistakes there.", "assumptions": ["The pay logic is harder than the vote logic"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup makes the tool, the type of logic and the length equal.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Half of a payroll app without tests feels like a larger gap.", "assumptions": ["The uncovered part is larger there"], "contradictsScenario": true, "standing": "wrong", "reason": "Half of two equally long programs leaves the same amount untested.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "a release of the vote today while the pay calculator waits", "developerSays": "shipping the lunch vote app today and holding back the pay calculator" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A release of the vote\" is stiff, and for a moment it can mean the publication of the vote result and not of the app.",
+      "recommendation": "Write \"Which reason supports releasing the vote app today and holding back the pay calculator?\""
+    }
+  ],
+  "verdict": "keep"
+}

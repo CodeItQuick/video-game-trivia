@@ -1,0 +1,7 @@
+{
+  "questionKey": "Gkw69hLNV2CW",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a check that shows if the note was stored. The written one names the reason for the choice, the export that reads the database, and the inferred one names the difference between page data and saved data. The answers are actions, so practical-application fits. The player needs to know that a reload empties the memory of the page, which the author expects.",
+  "flags": []
+}

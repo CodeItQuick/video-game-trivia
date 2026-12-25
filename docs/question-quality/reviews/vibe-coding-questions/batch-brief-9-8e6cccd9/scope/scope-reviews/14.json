@@ -1,0 +1,100 @@
+{
+  "questionKey": "vcXnOgNPFR1j",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who directs an agent and can name functions such as `parseCsv(text)`.",
+      "inEvidence": "Learners and non-major students who built software with ChatGPT.",
+      "standing": "wider",
+      "explanation": "The boundary names \"50 learners\" and \"36 non-major students\". The question speaks to software people without a limit, and the claim does not say that the result holds for them.",
+      "suggestedFix": "Make the person in the setup a beginner who builds the report page with an AI tool."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person gives an AI a task with three steps as separate requests.",
+      "inEvidence": "People had to \"turn a task into requests the model could act on\".",
+      "standing": "match",
+      "explanation": "The report page is one example of a task that a person divides into requests for an LLM. The agent in place of ChatGPT is a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The parser is the correct first request, because it can be checked before the next part.",
+      "inEvidence": "A computational thinking score predicted who could develop software. No order of the parts and no check of each part was measured.",
+      "standing": "wider",
+      "explanation": "The claim supports \"break a task into parts\". The setup already gives the three parts, and the question asks which part comes first. The missing fact is a finding that a start with the input step, or a check after each part, gives a better result.",
+      "suggestedFix": "Ask which request splits the task into a part that the agent can act on, and not which part comes first."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A request for one small part is better than a request for the full report.",
+      "inEvidence": "The ability to break a task into parts goes with success.",
+      "standing": "match",
+      "explanation": "The answer prefers a single step to `drawChart(file)`, which hides all three steps. That agrees with the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no effect size and no proof of success.",
+      "inEvidence": "A 2023 experiment that its authors call limited, and small samples.",
+      "standing": "match",
+      "explanation": "A player who learns to request one part first does not rely on a number or on the strength of the 2023 result. The gap in who was studied is recorded under `population`.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One function is the right first request for a person who wants to check each part.",
+      "inEvidence": "Moderate grade, with a score that \"predicted\" success.",
+      "standing": "match",
+      "explanation": "The setup states the goal \"check each part before the next one\", and the answer is certain only for that goal. The question does not promise that the project succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The person selects a first request.",
+      "inEvidence": "A score for computational thinking predicted success.",
+      "severity": "none",
+      "explanation": "The question does not say that the split causes a better page. It asks for the choice that fits the stated wish to check each part.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person builds one report page.",
+      "inEvidence": "A prediction across groups of learners.",
+      "severity": "none",
+      "explanation": "No success or failure is predicted for this person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives a choice and no expected result.",
+      "inEvidence": "A higher chance of success with more ability to break down a task.",
+      "severity": "none",
+      "explanation": "The text has no \"always\" and no result that must follow from the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing fails in the setup.",
+      "inEvidence": "No benchmark difference is in the claim.",
+      "severity": "none",
+      "explanation": "The question plans work and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Advice for any person who works with an agent.",
+      "inEvidence": "Learners and students with ChatGPT.",
+      "severity": "minor",
+      "explanation": "The setup moves from students with a chat tool to an unspecified user with an agent. A player who learns the exact finding also divides the task into parts, so the behavior stays the same.",
+      "suggestedFix": "Say in the setup that the person is new to programming."
+    }
+  ]
+}

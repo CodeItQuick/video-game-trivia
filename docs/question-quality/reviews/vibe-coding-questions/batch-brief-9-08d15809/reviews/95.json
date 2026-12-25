@@ -1,0 +1,46 @@
+{
+  "questionKey": "jbNy2qFoPXMf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A formatting rule lives in one person's chat. Which one action makes it known to every current and future chat of the team?",
+  "inferredObjective": "The player puts a team convention in the shared context that every AI chat reads, not in one private chat.",
+  "inferredConcept": "Keep shared conventions in one shared source of truth",
+  "givenInformation": [
+    "A chat sees its own messages and the shared notes file only",
+    "Only Mia's chat has the date rule",
+    "Your pages show the month first",
+    "Two more builders start tomorrow with new chats"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The shared notes file is the only place that all four chats see, so one entry reaches them all, also the two that start tomorrow.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "A chat sees its own messages and the shared notes file, and nothing else.",
+    "Which single step brings the date rule to all four chats?"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Every chat, also a new one, sees the shared notes file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"A chat sees its own messages and the shared notes file\"" }
+  ],
+  "otherReadings": [
+    { "reading": "It is enough that the builders know the rule, because they can pass it on.", "answer": "A", "removedByText": true, "resolvedBy": "\"single step\" and \"to all four chats\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each builder then knows the rule and can tell the own chat.", "assumptions": ["Every builder repeats the rule to the chat"], "contradictsScenario": true, "standing": "wrong", "reason": "The message reaches people and no chat. Three more steps are necessary.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The visible fault on the pages is repaired at once.", "assumptions": ["The chats learn the format from the pages"], "contradictsScenario": true, "standing": "wrong", "reason": "A chat does not see the pages, so the next page gets the month first again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One written rule in the common file serves present and future chats.", "assumptions": ["All chats see the file"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only channel that all four chats share.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Your chat is the one that is wrong today, so this removes the present conflict.", "assumptions": ["Only two chats matter"], "contradictsScenario": true, "standing": "wrong", "reason": "The two new chats still do not get the rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

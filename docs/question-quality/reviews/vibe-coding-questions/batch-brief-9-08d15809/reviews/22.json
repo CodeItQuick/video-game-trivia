@@ -1,0 +1,62 @@
+{
+  "questionKey": "SPEXxbS7YrqV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two customers cannot upload a scan. You upload one of their scans on your own machine and get the same error. What does that reproduction prove that you did not know before?",
+  "inferredObjective": "The player can say which cause a reproduction on a second machine rules out.",
+  "inferredConcept": "Isolate a cause by a change of one variable while the others stay the same",
+  "givenInformation": [
+    "The app accepts a phone photo on your computer",
+    "Two customers get an error with scans on their own computers",
+    "Both scans come from the same scanner model",
+    "One of the scans opens normally on your computer",
+    "Your app on your computer gives the same error for that scan"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The same file fails on a different computer, and that computer handles another upload correctly. The failure follows the file and not the customer's machine.",
+  "confidence": 0.95,
+  "decisiveClues": ["It opens normally on your computer, but your app gives the same error.", "On your computer, your app accepts a photo from your phone."],
+  "assumedKnowledge": ["A fault that you reproduce on another machine is not caused by the first machine"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Your computer does not share a fault with the computers of the customers", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The same file gives the same error on your computer", "kind": "stated", "changesAnswer": true, "resolvedBy": "your app gives the same error" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The fault comes with the file\" means that the file itself is damaged", "answer": "C", "removedByText": true, "resolvedBy": "It opens normally on your computer" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two scans fail, so perhaps the app rejects all scans.", "assumptions": ["Scans of other models fail too"], "contradictsScenario": false, "standing": "wrong", "reason": "You tested one scan of the one known model. The test says nothing about other models.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The customer's machine is out of the picture during your test, and the error stays.", "assumptions": ["Your machine is a different environment"], "contradictsScenario": false, "standing": "defensible", "reason": "The test changes only the computer and keeps the file, so it separates exactly these two causes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both failures share one scanner model, so the device possibly writes bad files.", "assumptions": ["The files are invalid"], "contradictsScenario": true, "standing": "wrong", "reason": "The scan opens normally outside the app, so the test gives evidence against a bad file and does not clear the app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Scans are often much larger than phone photos, and upload limits are a usual cause.", "assumptions": ["The scan is over a size limit"], "contradictsScenario": false, "standing": "wrong", "reason": "No size appears in the setup, and your test does not vary size apart from type.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "The fault comes with the file", "developerSays": "The error follows the file" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question speaks of \"the report for the AI\", but the setup never says that you write a report or that an AI works on the app.",
+      "recommendation": "Add a short clause to the setup, such as \"You write a bug report for the AI\"."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The fault comes with the file\" can sound as if the file is defective, although the setup shows that it opens normally.",
+      "recommendation": "Write \"The error follows the file, and not their computers\"."
+    }
+  ],
+  "verdict": "keep"
+}

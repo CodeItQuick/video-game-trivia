@@ -1,0 +1,74 @@
+{
+  "questionKey": "xlWpWmaF9LqK",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app uses midnight as the moment a rental becomes late, but the shop uses closing time plus one hour. Which sentence gives the AI tool the shop's real rule?",
+  "inferredObjective": "The player can turn a private business rule into a concrete statement with an exact boundary that an AI tool can implement.",
+  "inferredConcept": "Specify a domain rule with a concrete example that fixes the boundary, not with a relative or vague word",
+  "givenInformation": [
+    "The shop closes at 6 pm",
+    "The owner gives one more hour after closing",
+    "The app calls a rental late from midnight",
+    "A drill that is not back shows up in the list on the next day"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Closing at 6 pm plus one hour gives 7 pm on the due day. Only C names the due day and that time, so the tool does not have to guess from when the hour counts.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "His shop closes at 6 pm, and he gives people one more hour.",
+    "The app calls a rental late from midnight"
+  ],
+  "assumedKnowledge": [
+    "An AI tool fills in an unstated reference point with its own default"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A rental is due at closing time on its due day", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The extra hour starts at 6 pm", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool generalizes a Monday example to the other days", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The tool already knows the closing time, so only the extra hour is missing",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"The app calls a rental late from midnight\" shows that the app does not use the closing time"
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The owner allows one hour, so the list must wait until a rental is one hour late.", "assumptions": ["The app already counts lateness from 6 pm"], "contradictsScenario": true, "standing": "wrong", "reason": "The app counts from midnight, so this sentence gives 1 am and still does not say from when the hour runs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The list shows the drill too late, so a shift to an earlier time corrects it.", "assumptions": ["The error of the app is exactly one hour"], "contradictsScenario": true, "standing": "wrong", "reason": "One hour before midnight is 11 pm, and the shop needs 7 pm.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It gives the due day and the exact time, so the rule can be coded and tested.", "assumptions": ["The rule is the same on each day"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches 6 pm plus one hour and replaces the midnight boundary.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI model saw many rental policies, so it can use the usual meaning.", "assumptions": ["All rental shops share one rule for late returns"], "contradictsScenario": true, "standing": "wrong", "reason": "The closing hour and the extra hour belong to this shop, and no trade custom contains them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "who cannot program", "reason": "The rule and the four sentences stay the same for an owner who programs." }
+  ],
+  "unclearPhrases": [
+    { "quote": "so a missing drill appears the next day", "developerSays": "so an unreturned drill is not on the list until the next day" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a missing drill appears the next day\" can also mean that a lost drill turns up again. The list is not named in that sentence.",
+      "recommendation": "Write \"so an unreturned drill is not on the list until the next day\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"who cannot program\" has no effect on the answer.",
+      "recommendation": "Delete the clause."
+    }
+  ],
+  "verdict": "keep"
+}

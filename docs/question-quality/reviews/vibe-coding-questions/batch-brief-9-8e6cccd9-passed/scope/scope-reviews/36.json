@@ -1,0 +1,100 @@
+{
+  "questionKey": "a6oIrtYQTDLE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-generated React calendar.",
+      "inEvidence": "Generated web apps from 14 coding systems, and 4 apps from 3 vibe coding systems.",
+      "standing": "match",
+      "explanation": "A React calendar that an AI made is a generated web app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page matches the design after a click on Delete, but the entry returns after a reload.",
+      "inEvidence": "An app \"can look right and still fail in behavior\", and every app in a four-app study \"held a silent failure\".",
+      "standing": "match",
+      "explanation": "The passed screenshot is the visual match, and the delete that reports no error and does not last is a silent failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The delete changes the screen and not the stored data.",
+      "inEvidence": "Behavior scores against visual match, unresponsive controls and silent failures.",
+      "standing": "match",
+      "explanation": "The question is about behavior behind a correct look, which is what the studies measured. The exact reason comes from the shown code and not from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look is right and the behavior is wrong.",
+      "inEvidence": "\"13 of 14 systems scored lower on behavior than on visual match\".",
+      "standing": "match",
+      "explanation": "The gap goes the same way in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One web app, with no rate.",
+      "inEvidence": "Small app counts, named systems of 2026, and lower scores on mobile.",
+      "standing": "match",
+      "explanation": "The limits concern the size of the rates. The question gives no rate, and it stays on the web.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer states the reason as a fact.",
+      "inEvidence": "Moderate grade for the general pattern.",
+      "standing": "match",
+      "explanation": "\"The click runs only this function\", and the function has only a state update. The certainty rests on the code in the setup, and not on a rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score of 0.553\" is a benchmark, while \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" count failures in generated work"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The entry returns because no request goes to the server.",
+      "inEvidence": "Generated apps show a gap between look and behavior.",
+      "severity": "none",
+      "explanation": "The cause is readable in the function, so the question does not turn an association from the studies into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This one calendar has a silent failure.",
+      "inEvidence": "Every app in a four-app study held one.",
+      "severity": "none",
+      "explanation": "The setup gives the failure as an observed event. It does not infer it from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One case, with no statement about how frequent it is.",
+      "inEvidence": "Rates such as 90.1 percent of audited deliveries with unresponsive controls.",
+      "severity": "none",
+      "explanation": "The question does not say that a generated app always fails like this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The answer explains one failed delete.",
+      "inEvidence": "Differences in score across many tasks and systems.",
+      "severity": "none",
+      "explanation": "The explanation uses the shown function and the reload, and not the benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool.",
+      "inEvidence": "14 coding systems, 3 vibe coding systems and three models.",
+      "severity": "none",
+      "explanation": "The evidence has many systems, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

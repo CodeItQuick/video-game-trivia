@@ -1,0 +1,49 @@
+{
+  "questionKey": "7ruQwYh5jNko",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Accounts and their paid orders are stored by email address, and only new people were tested. With one test left, which sign-up covers the most expensive risk?",
+  "inferredObjective": "The player can use the storage key and the cost of a failure to select the most valuable untested case.",
+  "inferredConcept": "Risk-based test selection: test the untested case with the most expensive failure",
+  "givenInformation": [
+    "Ten tests passed, each with a new person and a correct address",
+    "An account and its paid orders are saved under the email address",
+    "A lost paid order costs far more than a lost sign-up",
+    "One test is left"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A second sign-up with the same address can overwrite the record that holds the paid orders. The other three cases concern a new person who has no orders, so the worst result is a bad or lost sign-up.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Each test used a new person",
+    "saves each account, with its paid orders, under the email address",
+    "A lost paid order costs you far more than a lost sign-up"
+  ],
+  "assumedKnowledge": [
+    "A save under a key that already exists can replace the old record"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A save under an existing address possibly replaces the old account", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The loss of a paid order is the most expensive failure", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customer in answer D already has a paid order", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An empty address is a common input fault, and several accounts can then share one empty key.", "assumptions": ["The form accepts an empty address", "More than one person leaves it empty"], "contradictsScenario": false, "standing": "wrong", "reason": "One new person with no orders risks a sign-up only, and the setup ranks that loss lower.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Long input breaks fields with a size limit.", "assumptions": ["The name field has a limit without a check"], "contradictsScenario": false, "standing": "wrong", "reason": "The failure affects the new sign-up and no stored order.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All ten tests used correct addresses, so validation is untested.", "assumptions": ["The form does not check the format"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong address gives an account that cannot be reached, but it touches no existing paid order.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is the only case where the form writes to a place that already holds data of value.", "assumptions": ["The save can overwrite"], "contradictsScenario": false, "standing": "defensible", "reason": "It is untested, and its failure is the expensive one that the setup names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

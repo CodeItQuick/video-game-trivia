@@ -1,0 +1,7 @@
+{
+  "questionKey": "+1iP9DaCr4PO",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is the wider statement: predict the page when the step behind the success text fails. The inferred one names the mechanism of the same case, a rejection that nobody awaits. The question goes forward from 'sendMail rejects' to the displayed text, so prediction fits. The answer comes from the code and the known behavior of await.",
+  "flags": []
+}

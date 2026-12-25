@@ -1,0 +1,47 @@
+{
+  "questionKey": "1yjyBO3SlpXq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two scripts share a possible bug that gives a wrong user id. One script reads the user and the other writes to the user. Why does the bug do less harm in the script that reads?",
+  "inferredObjective": "The player can compare the damage of the same bug in a read and in a write, and set the amount of testing by that damage.",
+  "inferredConcept": "The risk of a change depends on the damage that an undetected fault causes, and a write causes more than a read",
+  "givenInformation": [
+    "Both scripts get ids from the same function",
+    "Both passed the same small test",
+    "Only the team reads the report",
+    "report.js sends a GET",
+    "sync.js sends a PUT with a body"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A GET only reads, so a wrong id gives a wrong line in an internal report. A PUT with a wrong id replaces the data of another user.",
+  "confidence": 0.97,
+  "decisiveClues": ["method: 'GET'", "method: 'PUT', body", "get their user ids from the same function"],
+  "assumedKnowledge": ["GET reads a resource, and PUT replaces it"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The API follows the usual meaning of GET and PUT.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong id can belong to another existing user.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A wrong id is an id that does not exist, so the request fails.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for a difference between the scripts, and the shared url path gives a missing id the same chance of a 404 in both." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The worst result of report.js is a wrong line that the team can correct, and the stored users stay as they are.", "assumptions": ["GET changes nothing on the server"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one effect that differs between the two requests in the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A read of an unknown id gives a 404, so the fault becomes visible before harm occurs.", "assumptions": ["The wrong id does not exist", "The script stops on a 404"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong id can be a real id of another user, and then the GET returns 200. Also, fetch does not throw on a 404.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A report is simpler, so it could meet fewer bad ids.", "assumptions": ["The scripts use different id logic"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that both scripts get their ids from the same function.", "resolvedBy": "" },
+    { "answer": "D", "argument": "After a bad report you run it again, but after a bad sync you must restore data.", "assumptions": ["Repair includes the restored data"], "contradictsScenario": false, "standing": "wrong", "reason": "The fault is in the shared function, so the code repair is equal. The extra cleanup exists only because sync.js overwrites records, which answer A says directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "safer", "decidedBy": "The harm that a wrong id causes after the release", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

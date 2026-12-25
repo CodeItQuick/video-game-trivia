@@ -1,0 +1,63 @@
+{
+  "questionKey": "BBOzI4X4oBSz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app works for its author. On a second laptop, a clean install succeeds, yet one package is absent at startup. Why does this happen only there?",
+  "inferredObjective": "The player can diagnose an undeclared dependency from a successful install and one missing package.",
+  "inferredConcept": "An undeclared dependency works only where somebody installed it by hand",
+  "givenInformation": [
+    "The app starts on the laptop of the builder",
+    "The colleague has the same files",
+    "The install command installs each package on the project list",
+    "The install ends without an error",
+    "Nine packages load, and the tenth is missing"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The command installs everything on the list and it succeeded. A package that is still missing is therefore not on the list, and the builder has it from an earlier separate install.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "which installs each package on the list of the project",
+    "The command ends without an error",
+    "a tenth package is missing"
+  ],
+  "assumedKnowledge": [
+    "A developer can install a package on a laptop without an entry in the project list",
+    "An install command reports an error when a download fails"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The install command covers the full list and reports a failed download", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The copied files do not include the installed packages", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A network fault during the install leaves exactly one package out.", "assumptions": ["The command hides a failed download"], "contradictsScenario": true, "standing": "wrong", "reason": "The command ended without an error, and package managers report a failed download.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The builder added the package by hand once, and nothing on the list tells the other laptop to fetch it.", "assumptions": ["The builder has the package outside the list"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the clean install, the single missing package and the working laptop of the builder.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Open version ranges often give two laptops different versions, and this breaks apps.", "assumptions": ["A different version appears as a missing package"], "contradictsScenario": true, "standing": "wrong", "reason": "An older version is present and can fail in use, but the setup says that the package is missing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fixed path to a folder of the builder works on one laptop only.", "assumptions": ["Only the tenth package uses that path"], "contradictsScenario": true, "standing": "wrong", "reason": "With such a path, the first nine packages do not load either.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the evidence: a successful install, nine loaded packages and one missing package", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the list of the project", "developerSays": "the dependency list of the project" },
+    { "quote": "it stops because a tenth package is missing", "developerSays": "it crashes with a \"package not found\" error for the tenth one" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrases \"the list of the project\" and \"it stops because a tenth package is missing\" are stiff forms of \"dependency list\" and \"crashes\".",
+      "recommendation": "Write \"the dependency list of the project\" and \"it crashes because a tenth package is missing\"."
+    }
+  ],
+  "verdict": "keep"
+}

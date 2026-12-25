@@ -1,0 +1,48 @@
+{
+  "questionKey": "nD3dCdM0bHEw",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A client got my app without the hand-made settings file that holds a paid map key. What do I hand over so that the app runs with maps and the client pays for the map use?",
+  "inferredObjective": "The player can hand over an app that needs a secret without sharing their own secret.",
+  "inferredConcept": "Share the shape of the configuration, and let each party supply its own credentials",
+  "givenInformation": [
+    "The app reads a secret key from a settings file that was made by hand",
+    "The client has all other files",
+    "The app stops with \"map key not found\"",
+    "The service bills the owner of a key",
+    "The client pays for its own maps"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The client lacks the settings file and must be billed on its own key. A sample file shows the format, and the note tells the client how to get a key.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "The client received the other files",
+    "The service bills the owner of a key, and the client pays for its own maps."
+  ],
+  "assumedKnowledge": [
+    "A sample settings file has the setting names with placeholder values and no real secret"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The client pays for its own map use, so it needs its own key", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A sample settings file does not contain the real key", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It supplies the missing file format and leads the client to a key that is billed to the client.", "assumptions": ["The client can open an account at the map service"], "contradictsScenario": false, "standing": "defensible", "reason": "It repairs the missing file and meets the billing condition.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is the exact missing file, and the app with its maps works at once.", "assumptions": ["You accept the bill and the exposure of your secret"], "contradictsScenario": true, "standing": "wrong", "reason": "The service then bills you, but the client pays for its own maps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The crash at startup goes away, so the client can use the rest of the app.", "assumptions": ["The client can do without maps"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the app and its maps, and the maps still need a key.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Missing packages are a usual reason why an app fails on another computer.", "assumptions": ["The failure comes from a missing package"], "contradictsScenario": true, "standing": "wrong", "reason": "The error names a missing key and not a missing package.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

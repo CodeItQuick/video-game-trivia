@@ -1,0 +1,91 @@
+{
+  "questionKey": "Z5hdgnL2AZXI",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A checked version of the price file is committed, and an agent rewrote the file without a commit. Which command shows the changed lines?",
+  "inferredObjective": "The player selects the Git command that compares the working copy with the committed version line by line.",
+  "inferredConcept": "Compare a change against a trusted baseline to see everything that changed, not only what was requested.",
+  "givenInformation": [
+    "The 50 prices were checked by hand and committed.",
+    "One price needed a correction.",
+    "The agent rewrote the whole file.",
+    "The rewrite is not committed."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "git diff prices.ts lists the lines that differ between the working copy and the committed file, so each changed price is visible.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "commit the file",
+    "does not commit it",
+    "changed any other price"
+  ],
+  "assumedKnowledge": [
+    "git diff shows the content of uncommitted changes.",
+    "git status names changed files only, git log lists commits, and tsc checks types."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "git diff compares the working copy with the last recorded content.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agent did not stage the file with git add, because a plain git diff hides staged changes.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The words \"does not stage or commit it\". No other listed command shows the prices in either case."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The compiler checks the rewritten TypeScript file and reports what the agent broke.",
+      "assumptions": ["A changed price causes a type error."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A wrong number is still a number, so the type check passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The committed file is the checked baseline, and the diff shows each line that departs from it.",
+      "assumptions": ["The change is in the working copy."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed command that prints the old and the new content.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "git status reports uncommitted changes, and the rewrite is one.",
+      "assumptions": ["The report includes the changed lines."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It says only that prices.ts is modified, which is already known.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "git log shows the history of the file, so it can show who changed a price.",
+      "assumptions": ["The rewrite is in the history."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The agent made no commit, so the log does not contain the rewrite.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

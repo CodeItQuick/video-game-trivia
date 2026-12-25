@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RzY1808nd1XO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Under a deadline, deliver what the person needs by a path that avoids the broken part, and repair that part later.",
+    "situation": "A customer demo starts in one hour. The sign-up form rejects every new account, and nobody knows why. The demo is about the reporting screens, and an existing test account can open them.",
+    "action": "Sign in with the existing account and show the reports. Look for the fault of the sign-up form after the demo.",
+    "difference": "The task is a live demo and not a delivery of data. The deciding fact is that the audience needs the reports and not the sign-up, where the question turns on two routes that share a function.",
+    "stopsWhere": "It gives no advice when the broken part is itself the goal, for example when the customer comes to see the sign-up form.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the first route \"sends the orders as JSON\" and that you can open the URL \"and save the result\", which is the marked action.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "getOrders, joinRows, curl and the version before the repairs are all displayed. \"The first route\" is the order in the code and not the position of an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the comparison of the routes: both call getOrders, \"but only the second one also calls joinRows\", so the first avoids the suspect.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The script idea is refuted by \"runs the suspected function again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so there is no finding to separate from advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"ask what the reader needs, deliver that in the simplest way\" and to find the cause later.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The deadline, the free choice of format, the routes and the export that was empty from the first version are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern which code each route runs, and that is knowledge of software. It calls joinRows only \"suspected\".", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the way \"that skips the broken part\" and then gives the code difference between the two routes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a path around the fault decides what to do in a demo with a broken sign-up form.", "suggestedFix": "" }
+  ]
+}

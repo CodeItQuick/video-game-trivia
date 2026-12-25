@@ -1,0 +1,100 @@
+{
+  "questionKey": "hE3oljbIngcP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app does what the request says, but the request does not fit a parent who holds four tickets. Who had the knowledge that the writer of the request needed?",
+  "inferredObjective": "The player traces a wrong requirement to domain knowledge that never reached the person who wrote the requirement.",
+  "inferredConcept": "Correct code for a wrong requirement comes from domain knowledge that was not shared",
+  "givenInformation": [
+    "Mia worked at the festival entrance",
+    "Jon knows the old ticket database",
+    "Lea writes all requests to the AI tool",
+    "The request says that each phone shows one ticket, and the app does this",
+    "A parent with four tickets blocks the entrance at the first test"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The app follows the request, so the request is wrong. Mia knows from the entrance that one person often brings tickets for a group, and Lea needed this fact when she wrote the request.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "Mia worked at the festival entrance",
+    "Lea writes all requests to the AI tool.",
+    "The app does this.",
+    "a parent with four tickets blocks the entrance"
+  ],
+  "assumedKnowledge": [
+    "A person who worked in the real situation knows the cases that a requirement must cover"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Mia saw visitors who carry tickets for other people",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The app does exactly what the request says",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Mia knows the entrance, and with knowledge of the app content she can object before the test.",
+      "assumptions": ["Jon knows what the new app contains"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Jon knows the old database and not the new app. The fault is the rule for the display, not the set of tickets.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The screen shows the wrong thing, so an unclear request to the AI tool looks like the cause.",
+      "assumptions": ["The request did not describe the screen"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request says exactly what each phone shows, and the app does it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the old database stores several tickets for one buyer, this fact also warns Lea about groups.",
+      "assumptions": ["The database links tickets to a buyer in a way that shows group purchases"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not say that the database shows this. The failure occurs with people at the entrance, not with stored data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Mia knows how groups come to the entrance, and Lea wrote a rule that ignores them.",
+      "assumptions": ["Mia knows about visitors with several tickets"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It connects the person with the needed knowledge, the person who wrote the rule, and the case that failed.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "The conversation whose content directly prevents the rule of one ticket for each phone",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

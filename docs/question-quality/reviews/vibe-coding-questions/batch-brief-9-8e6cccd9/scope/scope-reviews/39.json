@@ -1,0 +1,100 @@
+{
+  "questionKey": "sGxMpwxgNlPX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"You\", a person of any experience, with an unnamed current AI tool.",
+      "inEvidence": "120 beginning coders with a code model of 2023, and more than 900 CS1 students with GPT-4o mini.",
+      "standing": "wider",
+      "explanation": "The claim is about novices and two older or small models. The setup names neither a beginner nor a model, so the player applies the advice to each developer and each tool.",
+      "suggestedFix": "Start the setup with a beginner, for example \"A beginner's signup endpoint must return 409\"."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The user added a line to the same prompt after each failure, and the program is still wrong.",
+      "inEvidence": "\"Beginners kept extending a failing prompt\".",
+      "standing": "match",
+      "explanation": "The log shows the studied habit. The contradiction between the 4xx line and the 409 line is an added detail that the claim does not name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which next prompt gets the correct program.",
+      "inEvidence": "What novices do after a failure: they add detail \"even when a fresh one would have worked better\".",
+      "standing": "wider",
+      "explanation": "The finding is mainly about the behavior of the users. It says that a fresh prompt was better in some cases, but it gives no success rate for a fresh prompt against an extended one, or against a prompt with the test output.",
+      "suggestedFix": "Ask what the log shows about the user, for example \"Which option did this user overlook?\", with a new prompt as the answer."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A fresh prompt is better than one more addition.",
+      "inEvidence": "\"A fresh one would have worked better\".",
+      "standing": "match",
+      "explanation": "Both prefer the new start to the extension.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A new prompt is the next step after repeated failures.",
+      "inEvidence": "The boundary leaves \"the choice between editing and re-prompting by bug source\" to another claim.",
+      "standing": "match",
+      "explanation": "All four options are prompts, so the question does not set a new prompt against an edit of the code. The limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely to get the 409\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks the options by likelihood and does not promise that the new prompt works.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\" describe measured behavior, and no assigned condition is named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The change to a new prompt makes the 409 more likely.",
+      "inEvidence": "Observed habits of novices, with the remark that a fresh prompt would have worked better in some cases.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change, and the claim names no experiment that compared the two prompts. The claim still points to the same action, so the player does the same thing.",
+      "suggestedFix": "Ask which step beginners tend to miss at this point, and do not ask which prompt gets the 409."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One endpoint and one user.",
+      "inEvidence": "Results over groups of students.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the answer an expectation for this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The new prompt has the best chance.",
+      "inEvidence": "A fresh prompt would have worked better in cases where beginners kept extending.",
+      "severity": "none",
+      "explanation": "The question asks for the likely best option and does not say that a new prompt always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The log shows a chain of additions and a wrong status.",
+      "inEvidence": "Behavior of novices, and no benchmark difference.",
+      "severity": "none",
+      "explanation": "The question asks for the next step. It does not use a measured difference to explain why the model returned 200.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Advice for each developer with each tool.",
+      "inEvidence": "Beginning coders and CS1 students with a code model of 2023 and GPT-4o mini.",
+      "severity": "minor",
+      "explanation": "The step from students to all users is not covered. The advice is a low-cost retry after repeated failures, so the wider belief changes little in what the player does.",
+      "suggestedFix": "Make the user in the setup a beginner."
+    }
+  ]
+}

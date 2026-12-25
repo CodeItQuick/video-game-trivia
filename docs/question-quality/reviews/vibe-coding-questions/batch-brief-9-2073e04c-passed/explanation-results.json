@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "explanationKey": "wbFl2IQugMkI",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Look at what a defect shows about its origin. Work that collides although each part is sound shows that the members did not share a plan, so the repair is an agreement and not more skill or more tools.",
+        "situation": "A backend developer renames a field in an API response and deploys it. The mobile app, which another developer maintains, then shows empty prices. The tests of both projects pass, and each change is correct alone. The mobile developer did not hear about the rename. The lead can buy a better coding tool, book a course on API design, or agree on a rule for the announcement of API changes.",
+        "action": "Treat the empty prices as a communication failure. Agree who announces an API change, and when, before the next change starts.",
+        "difference": "The task is to choose a repair for a broken contract between two systems, not to classify a list of hackathon problems. The deciding fact is a change that nobody announced, not the same work done twice.",
+        "stopsWhere": "One developer works alone and an agent writes the same helper two times. No second member exists, so an agreement about who builds what gives no help. The cause is then the context of the agent or the review.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea, but the second one, \"A feature branch holds one separate piece of work\", is a definition. The deciding fact, that two branches add the same route, comes only in the third sentence.",
+          "suggestedFix": "Move the sentence about the two branches with the same route to the second place, and put the definition of a feature branch after it."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "explanationKey": "8Kl0ZFkv+FyX",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A technical symptom can come from how people divide and agree on work, not from weak skill or weak tools. Find which of these sources made the symptom, then fix that source.",
+        "situation": "A TLS certificate expires in production and the site goes down for an hour. The platform team and the web team both know how to renew it, and the renewal tool worked. Each team's notes say that the other team renews it. A manager proposes a course on certificates.",
+        "action": "Treat the outage as a problem of teamwork. Name one team as the owner of the renewal before the next expiry date, and do not spend the time on the course.",
+        "difference": "The question sorts four build problems and finds duplicated work in two branches. Here the task is to choose the remedy after an outage, and the deciding fact is work that nobody did because each team assumed that the other had it.",
+        "stopsWhere": "It gives the wrong advice when the duplicate has another source, for example one solo developer whose agent did not find an existing route. No agreement between members is missing there, so a talk about who builds what fixes nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "explanationKey": "osatIAsNHUBJ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The same opinion of a product does not show the same ability to examine it. Give a task to a person who can tell if its result is right.",
+        "situation": "An AI tool builds a monthly report with the sales tax for three countries. A marketing colleague and an accountant both say that the report looks great. The company must send the tax totals to the authorities tomorrow, and one person must approve them.",
+        "action": "Do not count the two compliments as two approvals. Ask the accountant to approve the totals, because only that person can see that a tax rate is wrong.",
+        "difference": "The task is to decide whose approval counts before a legal deadline, not to divide hours of help on a web shop. The deciding fact is knowledge of tax rules, and no debugging or server error occurs.",
+        "stopsWhere": "No available person can judge the result, for example a cryptography change in a team with no expert. The principle then names nobody, and it does not say if the team must wait, pay for a review or use a known library.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

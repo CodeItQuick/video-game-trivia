@@ -1,0 +1,56 @@
+{
+  "questionKey": "d20P7QcmIFiJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One page is slow only above 100 rows. The AI measures every page with 20 rows of made-up data. What do the measurements show?",
+  "inferredObjective": "The player can predict that a performance test with too little data does not show a slowdown that depends on data size.",
+  "inferredConcept": "A test finds a fault only when it recreates the condition that triggers the fault",
+  "givenInformation": [
+    "The stock page takes nine seconds only above 100 rows",
+    "In all other cases a page opens in one second",
+    "The AI knows only that something is slow",
+    "The AI uses 20 rows in each list and measures all 40 pages"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Twenty rows are below the limit of 100, so the stock page falls under \"all other cases\" and opens in one second like the rest.",
+  "confidence": 0.98,
+  "decisiveClues": ["but only when the list has more than 100 rows", "In all other cases, a page opens in one second.", "fills each list with 20 invented rows"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The slowdown starts only above 100 rows and does not grow gradually", "kind": "stated", "changesAnswer": true, "resolvedBy": "In all other cases, a page opens in one second." },
+    { "text": "The test environment behaves like the real app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Load time grows in proportion to the rows, so 20 rows still cost a little extra", "answer": "C", "removedByText": true, "resolvedBy": "In all other cases, a page opens in one second." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A large project can be slow as a whole.", "assumptions": ["Project size sets the load time"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives one second for every page outside the one slow case.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No list is over 100 rows, so no page meets the slow condition.", "assumptions": ["The limit of 100 rows is exact"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated rule gives one second for all 40 pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "In many real apps, the time grows with the rows, so a small difference remains.", "assumptions": ["The growth is gradual"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup describes a threshold, and below it the page takes one second like the others.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI has the code, so it can find the inefficient page.", "assumptions": ["Access to code changes a measurement"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks about measured times. Knowledge of the code does not make a page with 20 rows slow.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You paste the whole project into the chat and write: \"Something is slow.\"", "reason": "The result of the measurement depends only on the row counts. The sentence gives background and a base for answers A and D." }
+  ],
+  "unclearPhrases": [
+    { "quote": "20 invented rows", "developerSays": "20 rows of test data" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You paste the whole project into the chat and write: \"Something is slow.\"\" does not affect the measurements, and the player drops it at once.",
+      "recommendation": "Shorten it to \"You tell the AI only that something is slow.\""
+    }
+  ],
+  "verdict": "keep"
+}

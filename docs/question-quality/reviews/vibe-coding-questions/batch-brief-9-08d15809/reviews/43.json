@@ -1,0 +1,98 @@
+{
+  "questionKey": "TQ/dC6L4hT+P",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A barely tested stock tool must replace a correct paper list. Which way of working this week exercises the tool on the widest range of products while the shop still has a trustworthy stock count?",
+  "inferredObjective": "The player selects a parallel run, in which real use tests the new system and the old system stays the reference.",
+  "inferredConcept": "Parallel run of an old and a new system before the switch",
+  "givenInformation": [
+    "The tool passed on ten products",
+    "The shop has 2,000 products and sells about 100 a day",
+    "The paper list is correct and can stay one more week",
+    "The staff has a free hour each evening"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each real sale tests the tool, the paper stays correct, and the evening comparison finds the differences. The other plans test few products or give up the correct list.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "sells about 100 of them a day",
+    "The old paper list is correct, and it can stay for one more week.",
+    "The staff has a free hour each evening."
+  ],
+  "assumedKnowledge": [
+    "A comparison with a trusted record shows the faults of a new system"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The daily sales cover clearly more than ten different products",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The staff can compare one day of sales in an hour",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Only products with a passed check go into the tool, so the stock numbers stay safe.",
+      "assumptions": ["Safety matters more than the number of tested products"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool sees no new product this week, and the question asks for the most products.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The sales themselves are the test cases, and the paper is both the reference and the fallback.",
+      "assumptions": ["Double entry of about 100 sales a day is possible for the staff"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets both conditions of the question, and the free hour covers the comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The paper stays correct, and a controlled test each evening adds products with no double entry during the day.",
+      "assumptions": ["Ten products each evening is the widest test that the week allows"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It adds about 70 products in a week, while the daily sales put up to 100 products through the tool each day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool handles each sale, so it meets as many products as in the double recording, with less work.",
+      "assumptions": ["The staff notices each wrong stock number"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without the paper there is no correct reference, so a silent fault makes the stock numbers wrong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most products",
+      "decidedBy": "The number of different products that the tool handles and that somebody compares with a correct record",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

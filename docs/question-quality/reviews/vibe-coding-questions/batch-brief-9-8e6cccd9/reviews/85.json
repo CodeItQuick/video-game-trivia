@@ -1,0 +1,59 @@
+{
+  "questionKey": "ziuuxyrU6MW/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The team reads agent-written payment code closely. Blame shows a human name on a line. Does that name prove that a human wrote it, and do you still read the line?",
+  "inferredObjective": "The player knows that git blame shows the commit author from the Git configuration, so it does not prove that a person typed the line.",
+  "inferredConcept": "Commit metadata records identity, not how the code was produced",
+  "givenInformation": [
+    "Agents run on the laptops of the team.",
+    "The team closely reads agent-written payment code.",
+    "git blame names Kim on one payment line.",
+    "In 41% of the sessions of a dataset, an agent wrote virtually all committed code."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An agent on Kim's laptop commits with Kim's Git identity. The name does not rule out agent code, so the line still needs the close read.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "runs agents on its laptops",
+    "closely reads agent-written payment code",
+    "git blame names Kim on one payment line"
+  ],
+  "assumedKnowledge": [
+    "A local agent usually commits with the Git user configured on the machine.",
+    "git blame names the author of the last commit that changed the line."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "An agent on a laptop can commit under the configured name of the laptop owner.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team has no stated rule that forces agents to use their own commit identity.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The line is payment code, so you read it, and blame tells you whom to ask.", "assumptions": ["Blame shows who first wrote the line."], "contradictsScenario": false, "standing": "wrong", "reason": "Blame names the author of the last change to the line, so the reason is false.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agents run on Kim's laptop with Kim's Git identity, so the name cannot clear the line.", "assumptions": ["The agent uses the local Git configuration."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup places the agents on the laptops, and the word \"can\" claims only what is commonly true.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If Kim already reviewed the line, a second read adds little.", "assumptions": ["Blame records reviewers."], "contradictsScenario": false, "standing": "wrong", "reason": "Blame shows a commit author and holds no review information.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some agents sign their commits, so a human name suggests human code.", "assumptions": ["Each agent on the team commits under its own name."], "contradictsScenario": false, "standing": "wrong", "reason": "Many local agents commit as the configured user, often with at most a trailer in the message that blame does not show.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In 41% of the open-source coding sessions in a 2026 dataset, an agent wrote virtually all committed code.", "reason": "The answer follows from agents on laptops and from the meaning of blame. The share of sessions decides nothing." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The setup opens with \"In 41% of the open-source coding sessions in a 2026 dataset, an agent wrote virtually all committed code.\" It is about who wrote the code, which is the subject of the decision, so the player weighs the 41% as a probability for Kim's line before dropping it. No answer uses it.",
+      "recommendation": "Delete the first sentence and start with \"Your team runs agents on its laptops and closely reads agent-written payment code.\""
+    }
+  ],
+  "verdict": "reword"
+}

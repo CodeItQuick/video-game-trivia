@@ -1,0 +1,68 @@
+{
+  "questionKey": "TPyDwSIG0pyh",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "There is a stable member list, and the club wants it together with event sign-up. Which prompt makes the job easiest for the AI?",
+  "inferredObjective": "The player chooses to extend working code instead of a rebuild.",
+  "inferredConcept": "Extend a stable codebase before you consider a rewrite",
+  "givenInformation": [
+    "The member list exists and is stable",
+    "The club wants one app with the list and event sign-up",
+    "The AI offers to build a new app with both parts",
+    "In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "It is the only request that extends the stable app, and the benchmark sentence says that this is the easier task.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "AI models found it easier to extend a stable codebase than to build the same app from zero",
+    "it is stable"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "giveaway",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The member list is a stable codebase that can take a new feature", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The list already works, so the AI writes only the sign-up.", "assumptions": ["The code of the list is available"], "contradictsScenario": false, "standing": "defensible", "reason": "It has the least new work and keeps the stable part.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small steps make a new build easier to control, and the result has one consistent design.", "assumptions": ["The old code is not worth keeping"], "contradictsScenario": true, "standing": "wrong", "reason": "It builds the stable list a second time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The sign-up is the unknown part, so it comes first, and the known list follows.", "assumptions": ["A move of the list into new code is simple"], "contradictsScenario": false, "standing": "wrong", "reason": "It starts from zero and adds a migration of the list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only the member data has value, and a new app gives a clean start.", "assumptions": ["The code of the list has no value"], "contradictsScenario": true, "standing": "wrong", "reason": "It throws away stable code and keeps only the names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "easier", "decidedBy": "The benchmark result in the setup, which compares extension with a build from zero", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "likely", "decidedBy": "The same benchmark result, applied to the club app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero.", "reason": "A developer finds the answer from the stable list alone. The sentence only states the conclusion." }
+  ],
+  "unclearPhrases": [
+    { "quote": "give the AI the easier way to the app that the club wants", "developerSays": "be easier for the AI" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [
+    { "kind": "leaked-key", "explanation": "The setup says that it is easier to extend a stable codebase, and it calls the list \"stable\". The question then asks which request is easier, so the player only matches the words.", "resolvedBy": "Remove the benchmark sentence from the setup." }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The benchmark sentence says that it is \"easier to extend a stable codebase than to build the same app from zero\". That is the conclusion that the player must reach, in the same words as the question (\"easier\") and the setup (\"stable\").",
+      "recommendation": "Delete the benchmark sentence. The stable list and the offer of the AI are enough to decide."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"give the AI the easier way to the app that the club wants\" is a long way to say which request is easier for the AI.",
+      "recommendation": "Ask \"Which request is likely to need the least new work from the AI?\""
+    }
+  ],
+  "verdict": "reword"
+}

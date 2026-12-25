@@ -1,0 +1,80 @@
+{
+  "questionKey": "3ZrYGa4IM/y4",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app built for one school gets a second school in the same database. Which test targets the problem that did not exist with one school?",
+  "inferredObjective": "The player knows that a shared database needs a check that one customer cannot see the data of another.",
+  "inferredConcept": "Tenant isolation in a shared database",
+  "givenInformation": [
+    "The prompts assumed a single school",
+    "Only one school used the demo",
+    "The second school shares the database",
+    "Signed-in teachers see classes with names of pupils"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "With one school, a query without a school filter looks correct. With two, a signed-in teacher can see the pupils of the other school, and only this test looks for that.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Each prompt talked about \"the school\"",
+    "in the same database"
+  ],
+  "assumedKnowledge": [
+    "Queries written for one customer often have no filter for the customer",
+    "A valid sign-in does not limit which rows a user sees"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Both schools share one database", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A teacher must not see classes of another school", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It exercises the exact boundary that appears when a second customer shares the data.",
+      "assumptions": ["Test data for two schools exists"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A leak between schools is impossible with one school, so this risk is new, and the test observes it directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "More users mean more sign-in attempts, and names of pupils need protection from strangers.",
+      "assumptions": ["The password check is the weak point"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong password was equally dangerous with one school, so the second school does not add this risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The new data can break the list, so a teacher's own classes need a regression check.",
+      "assumptions": ["The new school causes missing classes"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The check passes when the list also shows classes of the other school, because it only looks for what must be present.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An open page would now expose the pupils of two schools.",
+      "assumptions": ["The page does not enforce the sign-in"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Access with no sign-in is a risk that the demo already had. The test says nothing about signed-in teachers of two schools.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

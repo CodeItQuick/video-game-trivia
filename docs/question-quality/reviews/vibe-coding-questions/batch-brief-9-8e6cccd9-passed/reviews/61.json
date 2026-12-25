@@ -1,0 +1,46 @@
+{
+  "questionKey": "j30ogwz+QmjS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Only the prompt document that once produced the code changes, and nobody regenerates the code. How does the deployed API treat a 17-year-old?",
+  "inferredObjective": "The player knows that an edit to a generation prompt does not change the running behavior until somebody regenerates or edits the code.",
+  "inferredConcept": "A change to the source of a generated artifact has no effect until the artifact is generated again.",
+  "givenInformation": [
+    "An agent generated the signup API from docs/prompt.md last month.",
+    "The diff changes only docs/prompt.md, from under 16 to under 18.",
+    "Only this change is merged and deployed, with no new agent run."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The deployed code still holds the limit of 16 from the first generation, so a 17-year-old passes the check.",
+  "confidence": 0.97,
+  "decisiveClues": ["merge and deploy only this change, with no new agent run", "-Reject users under 16."],
+  "assumedKnowledge": ["A normal build compiles the code and does not regenerate it from a prompt document.", "An API does not read its generation prompt at run time."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The diff touches no code file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The generated code implements the rule of 16 from the old prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The build does not call an agent and the API does not read docs/prompt.md.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The API sends docs/prompt.md to a model for each signup, so the new text applies at once.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that an agent generated the API from the file, so the file is an input of the generation." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The pipeline turns sources into a deployed product, and the prompt is the source of this API.", "assumptions": ["The build regenerates code from the prompt."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that no agent runs, so nothing turns the prompt into code during the deployment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The limit lives in the generated code, and the diff leaves that code alone.", "assumptions": ["The code holds the old limit."], "contradictsScenario": false, "standing": "defensible", "reason": "Only a document changes, and 17 is not under the old limit of 16.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A service can read its limits from a file, and the deployment ships the new file.", "assumptions": ["The API reads docs/prompt.md at run time."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests that the API loads a file from docs, which served only as input for the generation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A mismatch between two sources of truth can break a system.", "assumptions": ["Something compares the prompt with the code at run time."], "contradictsScenario": false, "standing": "wrong", "reason": "No component compares a prompt document with code, so the mismatch raises no error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual behavior of an API whose code did not change in the deployment.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

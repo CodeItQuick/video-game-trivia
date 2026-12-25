@@ -1,0 +1,13 @@
+{
+  "questionKey": "tnzMDNInYTqV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to get a rule from the partner before the fix. The reviewer names the rule, the request limit, and the author states it in general. The player chooses what to ask, so practical-application fits. But the choice between the four questions depends on the meaning of 429, which the written objective does not name.",
+  "flags": [
+    {
+      "kind": "vocabulary",
+      "explanation": "All four answers are questions to the partner, and the partner can answer each one. So the written skill, to ask the person who knows the rule, does not separate them. Only the meaning of \"429\", Too Many Requests, does, and it leads directly to \"How many requests can we send per minute?\".",
+      "suggestedFix": "The written objective is the weak part. Name the status code in it, for example: choose the question that gets the limit behind a status code before a fix. If the general objective must stay, say in the setup that the API refuses calls that come too fast."
+    }
+  ]
+}

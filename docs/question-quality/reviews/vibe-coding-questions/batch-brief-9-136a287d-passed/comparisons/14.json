@@ -1,0 +1,7 @@
+{
+  "questionKey": "N7h3UJyR7qFY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the request that breaks an app idea into a part that the AI can act on. The reviewer asks for a split into a function with one responsibility before the request goes to the model. This is one concept, decomposition of a request. The player picks a request for a given page with three steps, so practical application fits. The choice needs the insight that drawChart(file) starts from the raw file and hides two steps, and the year 2023 needs no study result.",
+  "flags": []
+}

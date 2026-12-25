@@ -1,0 +1,81 @@
+{
+  "explanationKey": "8Kl0ZFkv+FyX",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A technical symptom can come from how people divide and agree on work, not from weak skill or weak tools. Find which of these sources made the symptom, then fix that source.",
+    "situation": "A TLS certificate expires in production and the site goes down for an hour. The platform team and the web team both know how to renew it, and the renewal tool worked. Each team's notes say that the other team renews it. A manager proposes a course on certificates.",
+    "action": "Treat the outage as a problem of teamwork. Name one team as the owner of the renewal before the next expiry date, and do not spend the time on the course.",
+    "difference": "The question sorts four build problems and finds duplicated work in two branches. Here the task is to choose the remedy after an outage, and the deciding fact is work that nobody did because each team assumed that the other had it.",
+    "stopsWhere": "It gives the wrong advice when the duplicate has another source, for example one solo developer whose agent did not find an existing route. No agreement between members is missing there, so a talk about who builds what fixes nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It ties the marked answer to teamwork: 'two branches add the same route, so two members most likely gave their agents the same job without an agreement'. It then puts the three other problems under technical skill or AI access.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The same route in two branches, 'the missing index', 'the plain passwords' and 'the token limit' are all displayed answers. No letter or position is used, and the 2025 hackathon is a supporting finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a mechanism and not only a study: a feature branch is 'for one separate piece of work', so the same route in two of them points to members who did not agree on the split.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the plain text passwords, the most serious defect, reads that 'the missing index and the plain passwords are gaps in technical skill'. The setup says that this factor counted less.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are marked with 'In a student hackathon in 2025' and 'In team experiments', and both match the claim. The reading of the branches has 'most likely', and the advice starts with 'Next time', so neither reads as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names 'a student hackathon in 2025' and 'team experiments', and the setup already says that the studies had student teams in 2025 and 2026. The scenario is also a student team at a hackathon, so the other details of the boundary do not change the use of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence is a practical step: 'say who builds what before each member starts a branch'.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the student team, the agents and the ranking of the factors, and the answer gives the two branches. The two members without an agreement are a hedged inference from those words ('most likely'), not a new given fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports that success 'depended on team structure and communication' and that teamwork 'beat access to AI', which the claim says. It does not tell why the studies found this. The 'most likely' cause is about the duplicated route, not about a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea, that a problem in a repository 'can show how a team works'. The second gives the deciding fact, 'two branches add the same route'. The studies come later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a technical symptom can show how a team works, and not only its skill, decides the case of an expired certificate that two capable teams each left to the other. That is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

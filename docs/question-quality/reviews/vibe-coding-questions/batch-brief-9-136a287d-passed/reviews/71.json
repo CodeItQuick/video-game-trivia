@@ -1,0 +1,101 @@
+{
+  "questionKey": "ZUBlnGhfCWO5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A model has 99% on small function tests and at most 45% on whole applications from one prompt. What is the upper limit of the pass rate to expect for a one-prompt booking system?",
+  "inferredObjective": "The player picks the benchmark that resembles the task and uses its score to set an expectation.",
+  "inferredConcept": "A benchmark score predicts only work that resembles the tasks of the benchmark",
+  "givenInformation": [
+    "16 models built complete applications, each from one prompt.",
+    "No model passed 45% on the functional tests.",
+    "The model of the player was among them.",
+    "The same model has 99% on a benchmark with small function tests, shown by an assert on median.",
+    "The player wants a complete booking system from one prompt."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The booking system matches the complete-application benchmark, where the ceiling was 45%. The 99% comes from single functions and does not transfer.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "None scored above 45% on the functional tests.",
+    "Your model took part",
+    "You want a complete booking system from one prompt."
+  ],
+  "assumedKnowledge": [
+    "The assert tests one small function, which is much easier than an application with connected parts"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The model was one of the 16, so 45% limits its score too.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A booking system is about as hard as the applications of the benchmark.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The median test stands for the size of the tasks in the other benchmark.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the typical result of the model, which can be far below the ceiling.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"highest share\" ask for the upper limit, and the setup gives 45%."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model has 99% on a coding benchmark, so its code is almost always right.",
+      "assumptions": ["The score on small functions transfers to a whole application"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same model stayed at or below 45% when the task was a complete application.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The two benchmarks give 45% and 99%, so a value between them, near 72%, is a fair estimate.",
+      "assumptions": ["Both benchmarks are equally relevant"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only one benchmark has the same kind of task, so an average has no basis.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The matching benchmark caps the model at 45%, which is slightly under half.",
+      "assumptions": ["The booking system resembles the benchmark applications"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the upper limit that the relevant evidence supports.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The text gives only a ceiling, and this model possibly scored much lower than the best one.",
+      "assumptions": ["The model was near the bottom of the benchmark"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks for the highest share, and nothing in the text puts the ceiling near zero.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "highest", "decidedBy": "The maximum score of 45% in the benchmark of complete applications", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "What is the highest share of functional tests that you expect its first version to pass?", "developerSays": "At best, what share of the functional tests will the first version pass?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the highest share of functional tests that you expect its first version to pass\" stacks an upper limit on an expectation, and \"its\" refers back to the booking system in the setup.",
+      "recommendation": "Ask \"At best, what share of the functional tests will the first version pass?\""
+    }
+  ],
+  "verdict": "keep"
+}

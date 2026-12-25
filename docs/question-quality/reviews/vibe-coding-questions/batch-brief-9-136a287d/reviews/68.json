@@ -1,0 +1,99 @@
+{
+  "questionKey": "pZN/30fy/Uqy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two people offer an hour of help with a vibe-coded shop: one cannot code, one is a professional developer. Which of four tasks needs the developer?",
+  "inferredObjective": "The player can separate work that needs code and server knowledge from checks that any user can do in the browser.",
+  "inferredConcept": "Root-cause diagnosis needs engineering skill, while observation of behavior does not",
+  "givenInformation": [
+    "The shop is vibe coded.",
+    "One tester is a non-coder and the other is a professional developer.",
+    "Both rate the shop 8/10.",
+    "Each one offers one hour."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A 500 is a server error. To find its cause, a person reads logs, stack traces and server code. The other tasks only need somebody who uses the site and reports what happens.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "A non-coder and a professional developer",
+    "Which task do you keep for the developer"
+  ],
+  "assumedKnowledge": [
+    "A 500 is a server-side failure whose cause does not show in the browser",
+    "A reload, a form entry and a click on a link are enough for the other three tasks"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "One helper cannot code and the other is a professional.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The cause of a 500 is in server code, logs or configuration.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other three tasks are possible in the browser without code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Cart persistence depends on local storage or a session, which a developer understands.",
+      "assumptions": ["The task includes the storage mechanism"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The task only asks to confirm the behavior. Any user adds an item and reloads the page.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Validation rules are in the code, so a developer lists every faulty field quickly.",
+      "assumptions": ["The list comes from the code and not from use of the forms"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A non-coder types valid dates and writes down each field that rejects them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The work goes from a symptom back through logs and code to a fault, which a non-coder cannot do reliably.",
+      "assumptions": ["The cause is not visible on the page"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only task that asks for a cause instead of an observation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A 404 is an HTTP status, and a developer knows routing.",
+      "assumptions": ["The task includes the repair of the route"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "To reproduce it, a person clicks the contact link and sees the error page.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "who both vibe code too", "reason": "The skill difference between a non-coder and a professional developer decides the answer, with or without this clause." },
+    { "quote": "Both rate it 8/10", "reason": "The rating is a decoy, and the question itself tells the player to look past it." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \"who both vibe code too\" interrupts the sentence and does not help to separate the tasks.",
+      "recommendation": "Delete the clause."
+    },
+    {
+      "part": "question",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"although both gave the same rating\" repeats \"Both rate it 8/10\", and no answer depends on the rating.",
+      "recommendation": "End the question after \"for the developer\"."
+    }
+  ],
+  "verdict": "keep"
+}

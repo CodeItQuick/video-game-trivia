@@ -1,0 +1,37 @@
+{
+  "questionKey": "aVcPdkJhrB/H",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "What is the output of this JavaScript average when one of the three ratings is null?",
+  "inferredObjective": "The player can trace how a missing value silently changes an average in JavaScript.",
+  "inferredConcept": "Implicit coercion turns a missing value into zero, so a calculation gives a wrong result with no error.",
+  "givenInformation": ["The ratings are 5, 5 and null", "The loop adds each value to sum", "The sum is divided by ratings.length", "The expected average is 5"],
+  "selectedAnswer": "B",
+  "selectedReason": "In an addition with a number, null becomes 0, so the sum is 10. The length still counts the null, so the script prints 10 / 3 as 3.33.",
+  "confidence": 0.99,
+  "decisiveClues": ["const ratings = [5, 5, null];", "sum += rating;", "ratings.length"],
+  "assumedKnowledge": ["null becomes 0 in a numeric addition", "undefined, not null, gives NaN", "The length of an array includes null elements"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "JavaScript converts null to 0 in a numeric addition", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The array length counts the null element", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The null night carries no rating, so the average of the two real ratings is 5.", "assumptions": ["The script skips null in the sum and in the count"], "contradictsScenario": true, "standing": "wrong", "reason": "The divisor is ratings.length, which is 3.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The null adds nothing to the sum but still counts as a night, so 10 is divided by 3.", "assumptions": ["null becomes 0"], "contradictsScenario": false, "standing": "defensible", "reason": "This is the exact behavior of the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Arithmetic with a null value raises an error in several languages, such as Python with None.", "assumptions": ["JavaScript throws on null in an addition"], "contradictsScenario": true, "standing": "wrong", "reason": "JavaScript throws for property access on null, not for an addition.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A missing value in JavaScript arithmetic often gives NaN.", "assumptions": ["null acts like undefined"], "contradictsScenario": true, "standing": "wrong", "reason": "Only undefined becomes NaN. The value here is null, which becomes 0.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

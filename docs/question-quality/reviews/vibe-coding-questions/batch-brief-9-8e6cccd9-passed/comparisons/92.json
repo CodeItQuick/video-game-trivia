@@ -1,0 +1,7 @@
+{
+  "questionKey": "BPmYnJcu7IP2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the intermediate value that separates two steps, and the reviewer wants the data that crosses the client-server boundary. This is one concept, and the reviewer states it for the case of the question. The player chooses what to inspect, which is a practical application.",
+  "flags": []
+}

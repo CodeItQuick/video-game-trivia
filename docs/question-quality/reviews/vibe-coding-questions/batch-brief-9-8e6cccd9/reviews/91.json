@@ -1,0 +1,41 @@
+{
+  "questionKey": "Cy+AwoxliD/d",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A daily count query gives no result for Wednesday, but the chart line runs through 9 there. What is really in the table for that day?",
+  "inferredObjective": "The player knows that GROUP BY returns no group for a day without rows, and that a chart line between two points is not data.",
+  "inferredConcept": "A missing group in an aggregate means zero source rows, and interpolation hides that gap",
+  "givenInformation": [
+    "The query counts the rows of the errors table with GROUP BY day",
+    "The result has Monday 12, Tuesday 10 and Thursday 8, and no Wednesday",
+    "The smooth line passes through 9 on Wednesday"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "GROUP BY makes one group for each day that has at least one row. Wednesday is absent from the result, so the table has no row for it, and the 9 is only the line between 10 and 8.",
+  "confidence": 0.95,
+  "decisiveClues": ["The query returns Monday 12, Tuesday 10 and Thursday 8.", "GROUP BY day"],
+  "assumedKnowledge": ["GROUP BY returns no row for a group that has no source rows", "A line chart interpolates between its data points"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "GROUP BY gives no result row for a day without rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The query counts the rows of the table and has no filter that drops Wednesday.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A day with even one row forms a group. Wednesday forms none, so it has no rows.", "assumptions": ["The query reads all rows of the table"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct meaning of an absent group in a GROUP BY result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chart shows 9 for Wednesday, and 9 fits the trend from 10 to 8.", "assumptions": ["The line shows measured data on each day"], "contradictsScenario": true, "standing": "wrong", "reason": "Nine rows on Wednesday give a Wednesday group in the result, and the result has none.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A day without errors has the count 0, so there is a zero for Wednesday.", "assumptions": ["The table stores one count for each day"], "contradictsScenario": true, "standing": "wrong", "reason": "The table holds error rows and the count comes from the query. A stored row for Wednesday also gives a group with count 1.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A filter or a time zone conversion can move or drop the rows of one day.", "assumptions": ["The query has a condition that the text does not show"], "contradictsScenario": false, "standing": "edge-case", "reason": "The text describes a plain count of the table rows, and GROUP BY itself drops no rows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

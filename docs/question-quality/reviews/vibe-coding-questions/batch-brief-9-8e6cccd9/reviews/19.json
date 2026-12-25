@@ -1,0 +1,63 @@
+{
+  "questionKey": "jOFR1apgf8PZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The expected output was regenerated before and after an AI rewrite of totals(). Which version is an independent reference for the new function?",
+  "inferredObjective": "The player knows that a snapshot made by the code under test cannot expose its bugs, and finds the last snapshot from the trusted code.",
+  "inferredConcept": "A test oracle must be independent of the code that it checks",
+  "givenInformation": [
+    "The script runs totals() on an unchanged orders.csv and writes expected.json.",
+    "The old totals() was trusted.",
+    "The log lists the newest commit at the top.",
+    "expected.json was regenerated in 7c52ab9, before the replacement, and in f3a9c21, after it."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The trusted function wrote the file in 7c52ab9. The other three files all come from the new function, so they agree with it even when it is wrong.",
+  "confidence": 0.97,
+  "decisiveClues": ["replaced your trusted totals() function", "b81d0e4 Replace totals() with AI version", "7c52ab9 Regenerate expected.json"],
+  "assumedKnowledge": ["git log shows the newest commit first", "A snapshot from the code under test repeats its bugs"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The input is the same for each run.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"a fixed orders.csv\"" },
+    { "text": "The file in 7c52ab9 comes from the trusted function.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The log puts 7c52ab9 before the replacement in b81d0e4." },
+    { "text": "git log lists the newest commit first.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which file contains the output of the new function, so that a bug is visible in it?", "answer": "D", "removedByText": true, "resolvedBy": "The words \"trusted\" and \"expected.json\" show that the file is a reference. Under this reading A, B and D are also equal, so no single answer remains." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It is the newest committed reference, so it matches the current code and data.", "assumptions": ["The regenerated file was checked by hand"], "contradictsScenario": true, "standing": "wrong", "reason": "It was written after b81d0e4 by the new function, so it contains the same bug.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tests normally compare with the file on main.", "assumptions": ["main holds output of the trusted function"], "contradictsScenario": true, "standing": "wrong", "reason": "The file on main is the one from f3a9c21, which the new function wrote.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The trusted function wrote it from the same input, so each difference points to the new code.", "assumptions": ["orders.csv did not change"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only file that is independent of the new function.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fresh run shows what the new function really does.", "assumptions": ["Someone calculates the correct totals separately"], "contradictsScenario": false, "standing": "wrong", "reason": "It is the output to check. Without the older file it gives no reference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "a fixed orders.csv", "developerSays": "an orders.csv that never changes" },
+    { "quote": "Which expected.json can reveal a bug in the new totals()?", "developerSays": "Which version of expected.json do you compare the new output with to find a bug in totals()?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"a fixed orders.csv\", the word \"fixed\" can also mean repaired, next to a question about a bug.",
+      "recommendation": "Write \"an orders.csv that never changes\"."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which expected.json can reveal a bug\" does not say that the file is compared with the new output. A reader can take it for a moment as the file in which the bug is visible.",
+      "recommendation": "Name the comparison: \"Which expected.json do you compare the new output with to find a bug in totals()?\""
+    }
+  ],
+  "verdict": "keep"
+}

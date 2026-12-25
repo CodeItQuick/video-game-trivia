@@ -1,0 +1,97 @@
+{
+  "questionKey": "il8O1USMrz5B",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A support team that uses an AI tool for SQL.",
+      "inEvidence": "Non-experts in user studies, with 'no significant gap by expertise'.",
+      "standing": "match",
+      "explanation": "A support team is a plausible group of non-experts, and the finding held across levels of expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool explains each step of a query, and the team can correct a step.",
+      "inEvidence": "'Interactive step-by-step explanations' in SQLucid, and editable step explanations in a 2023 study.",
+      "standing": "match",
+      "explanation": "The described tool has the two features that define the studied condition, and the setup calls it 'of this kind'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "85 percent of the final queries were right, so about 30 of 200 are wrong.",
+      "inEvidence": "Accuracy rose to 85 percent with the interactive explanations.",
+      "standing": "match",
+      "explanation": "Accuracy of the queries is restated as the share of right queries, and 15 percent of 200 is 30.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Gives only the level that was reached with explanations.",
+      "inEvidence": "A rise from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The 85 percent is attached to the right condition, and the question makes no statement against the rise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Says '2024 user study' and 'research prototype'.",
+      "inEvidence": "A 2024 user study with models of that year, research prototypes.",
+      "standing": "match",
+      "explanation": "The two limits that matter for a real tool are both in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'If your team gets the same rate' and 'about 30'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The condition makes the number a calculation and not a forecast.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study', which compares participants under different tools" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "States a rate for a prototype and no effect.",
+      "inEvidence": "A comparison of ways to show a query.",
+      "severity": "none",
+      "explanation": "The question does not say that the explanations produce the 85 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The rate is applied to one team under an 'if'.",
+      "inEvidence": "An average over study participants.",
+      "severity": "none",
+      "explanation": "The conditional clause leaves open if this team reaches the rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "About 30 wrong queries of 200.",
+      "inEvidence": "15 percent of queries were not right.",
+      "severity": "none",
+      "explanation": "The player learns that errors remain, which is the opposite of a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No query is examined.",
+      "inEvidence": "An accuracy over many tasks.",
+      "severity": "none",
+      "explanation": "The question counts errors and does not say why one occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The figure is credited to 'a research prototype of this kind'.",
+      "inEvidence": "SQLucid, a research prototype.",
+      "severity": "none",
+      "explanation": "The setup keeps the prototype apart from the tool of the team, and the 'if' avoids a promise for a product.",
+      "suggestedFix": ""
+    }
+  ]
+}

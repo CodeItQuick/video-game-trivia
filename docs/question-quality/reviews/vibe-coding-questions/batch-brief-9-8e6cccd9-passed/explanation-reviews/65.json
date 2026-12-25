@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NbUO9YuDluhS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Anyone can judge a result against a written goal, but a matter that the goal does not mention goes to the person who owns the goal.",
+    "situation": "An agent screens photos for a catalog. The written guide asks for a white background and a width of at least 1000 pixels. One photo is 800 pixels wide. Another meets both rules but shows the product from behind.",
+    "action": "Let the agent reject the narrow photo. Send the photo from behind to the catalog manager, because the guide says nothing about the angle.",
+    "difference": "The task is to sort images into reject and ask, not to find a bug in an API. The deciding facts are a minimum width and a silent guide, and HTTP knowledge has no role.",
+    "stopsWhere": "It gives the wrong advice when the written goal is itself out of date or wrong. A correct comparison then rejects good work, and the owner must see it although the goal has an answer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The spec asks for a client error for an unknown order, so a 500 breaks it' is the marked answer with its proof.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each result that it judges, the 500, the 404, the 201 and the two seconds, is a displayed answer, and the spec is quoted correctly.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It places 500 in the server error range and shows the conflict with the client error that the spec demands.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Slow lists look like a bug to many players. The text answers that 'The spec has no speed limit, so only the owner can judge two seconds'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The status code ranges are a standard, not a study, and no research is cited.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to let the agent compare results with the written goal and to 'take each question that the goal does not answer to its owner'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The required client error, the success status and the lack of a speed rule are all visible in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding appears, so no cause of a finding appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea and its basis in the scenario, a goal that is written down. The second gives the code classes that separate a 500 from the client error in the spec.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a written rule and a silent rule sorts the two catalog photos with no knowledge of status codes.", "suggestedFix": "" }
+  ]
+}

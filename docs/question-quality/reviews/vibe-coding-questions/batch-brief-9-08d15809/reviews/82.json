@@ -1,0 +1,57 @@
+{
+  "questionKey": "t6rx0ed5pHLp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A date picker works with mouse clicks only. Which change lets a sighted customer who uses only a keyboard pick a date?",
+  "inferredObjective": "The player can match an accessibility fix to the input method of the user, and does not pick a fix for a different disability.",
+  "inferredConcept": "Keyboard accessibility: each function needs a path that does not need a pointer",
+  "givenInformation": [
+    "The calendar opens and takes a day by mouse clicks only.",
+    "The testers used a mouse and had no problem.",
+    "The customer sees the page well.",
+    "The customer controls her computer only with the keyboard."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A text field takes focus and input from the keyboard, so she can type the day. The other changes leave a calendar that needs a mouse click.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The calendar reacts to nothing else.",
+    "she controls her computer only with the keyboard"
+  ],
+  "assumedKnowledge": [
+    "A normal text field is reachable and usable with the keyboard."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The keyboard can reach the text field and the form accepts a typed day.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other changes do not add keyboard support to the calendar.", "kind": "stated", "changesAnswer": true, "resolvedBy": "Each answer names its whole change, and none of the three names the keyboard." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An open calendar removes one of the two mouse actions.", "assumptions": ["The days accept a key press"], "contradictsScenario": true, "standing": "wrong", "reason": "She still must click a day, and the calendar reacts only to the mouse.", "resolvedBy": "" },
+    { "answer": "B", "argument": "She can move to the field with the Tab key and type the day.", "assumptions": ["The field is a normal input"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that gives a path with no mouse.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Labels for assistive software are a standard accessibility fix.", "assumptions": ["Her problem is sight"], "contradictsScenario": true, "standing": "wrong", "reason": "She sees the page well, and a description does not make a day react to a key.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Larger targets help people who have difficulty with precise movement.", "assumptions": ["She can use a pointer"], "contradictsScenario": true, "standing": "wrong", "reason": "She does not use a pointer, so the size of the target has no effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The testers all used a mouse and bought tickets.", "reason": "It explains why nobody saw the problem, but the question asks only for the fix." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The testers all used a mouse and bought tickets.\" tells the history of the defect. No answer depends on it.",
+      "recommendation": "Remove the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

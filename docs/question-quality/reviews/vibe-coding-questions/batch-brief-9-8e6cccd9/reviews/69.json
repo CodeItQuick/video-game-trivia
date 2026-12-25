@@ -1,0 +1,47 @@
+{
+  "questionKey": "b+V968vMi0m1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Group a file move, a bug fix in that file and an import update into pull requests, so that each one passes CI and a failure has few possible causes.",
+  "inferredObjective": "The player can split work into the smallest pull requests that each leave the project in a working state.",
+  "inferredConcept": "Keep edits that depend on each other in one change, and separate a behavior change from a structural change.",
+  "givenInformation": [
+    "One edit moves formatPrice.js to another folder.",
+    "One edit repairs a rounding bug in the same file.",
+    "One edit updates the imports in Cart.jsx.",
+    "CI must pass on every pull request.",
+    "A failure must leave few suspects."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The move breaks the imports until Cart.jsx changes, so those two belong together. The bug fix is independent, and its own pull request keeps the number of suspects small.",
+  "confidence": 0.98,
+  "decisiveClues": ["CI must pass on every pull request", "you want few suspects when it fails", "update the imports in Cart.jsx"],
+  "assumedKnowledge": ["A moved file breaks each import that uses the old path.", "CI finds a broken import in the build or the tests."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "Each pull request must pass CI alone.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Cart.jsx imports formatPrice.js by its path, and CI fails on a broken import.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The smallest possible pull requests are always best.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that CI must pass on every pull request, and the move alone breaks Cart.jsx." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both edits touch formatPrice.js, so one pull request for each file looks tidy.", "assumptions": ["CI passes while Cart.jsx has the old path."], "contradictsScenario": true, "standing": "wrong", "reason": "The first pull request leaves a broken import, and it also mixes the move with a change of behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One edit in each pull request gives exactly one suspect.", "assumptions": ["The move alone passes CI."], "contradictsScenario": true, "standing": "wrong", "reason": "The import in Cart.jsx points to the old folder until the last pull request, so CI fails before that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The move is complete with its imports, and the rounding change stands alone.", "assumptions": ["The bug fix does not depend on the move."], "contradictsScenario": false, "standing": "defensible", "reason": "Both pull requests can pass CI, and a failure points to either the move or the fix.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One pull request never has a broken import between two steps.", "assumptions": ["The number of suspects does not matter."], "contradictsScenario": true, "standing": "wrong", "reason": "It can pass CI, but a failure then has all three edits as suspects, which the setup wants to avoid.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "few", "decidedBy": "The number of independent edits in one pull request, under the condition that each one passes CI.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

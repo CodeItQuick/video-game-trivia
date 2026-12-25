@@ -1,0 +1,67 @@
+{
+  "questionKey": "42gruT5ND2bX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Given that almost every generated app compiled but only half worked, how strong is a clean build as evidence that the ticket purchase works?",
+  "inferredObjective": "The player can judge that a successful build is weak evidence of correct behavior, and can say which data supports that.",
+  "inferredConcept": "A check that good and bad results both pass does not tell them apart",
+  "givenInformation": [
+    "Nearly all apps in the test built without an error",
+    "About half of the apps completed their task",
+    "One of the tested models wrote the ticket app for the same system",
+    "The ticket app built without an error",
+    "Nobody installed the ticket app on a phone"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Nearly all apps built and only half worked, so many apps that failed their task also built. The build does not separate the two groups.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Nearly all of the apps built without an error, and about half completed their task."
+  ],
+  "assumedKnowledge": [
+    "A build checks that the code compiles and not that a feature does its job"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Many apps built without an error and still failed their task", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A build does not run the purchase", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A build report often hides warnings, so a clean report is not the full picture.", "assumptions": ["A hidden warning is what matters for the purchase"], "contradictsScenario": false, "standing": "wrong", "reason": "Even a report with every warning does not show that the purchase works. The test data gives the real reason.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The compiler rejects broken code, so a purchase with a type or syntax error does not get through.", "assumptions": ["Each purchase fault is a compile error"], "contradictsScenario": true, "standing": "wrong", "reason": "About half of the apps did not complete their task, and nearly all of them built.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The data shows many apps with a clean build and a failed task, so the build has little weight.", "assumptions": ["The ticket app is similar to the apps of the test"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the two rates, and it agrees with what a build checks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same models completed the task in a good share of the apps, so there is a real chance that this one works.", "assumptions": ["A rate of one half is strong evidence"], "contradictsScenario": true, "standing": "wrong", "reason": "A rate of one half leaves the result open, and it is not information that the build adds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "2026", "reason": "The year has no part in the reasoning." },
+    { "quote": "eight", "reason": "The number of models does not change what the two rates show." }
+  ],
+  "unclearPhrases": [
+    { "quote": "the good build", "developerSays": "the successful build" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year \"2026\" and the count \"eight\" sit beside the two rates that the question uses, and neither one helps the player.",
+      "recommendation": "Start with \"In a test, AI models wrote apps for one phone system.\""
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the good build\" is a stiff phrase, and \"good\" can suggest quality.",
+      "recommendation": "Write \"the successful build\"."
+    }
+  ],
+  "verdict": "keep"
+}

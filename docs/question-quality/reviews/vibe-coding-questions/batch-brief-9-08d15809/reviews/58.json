@@ -1,0 +1,46 @@
+{
+  "questionKey": "FvKBGL9igLAf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One of four checked AI bug reports was real. A colleague drops the eight unchecked ones and wants to ship. What is wrong with that?",
+  "inferredObjective": "The player knows that a tool with many false alarms still gives reports that need a check.",
+  "inferredConcept": "A high rate of false positives does not make the remaining alerts false",
+  "givenInformation": [
+    "The AI tester reported twelve bugs",
+    "Four reports were followed by hand",
+    "One was real and is repaired, and three do not happen",
+    "The colleague deletes the other eight unchecked and wants to release today"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "One of four checked reports was real, so the eight unchecked ones can hold a real bug too. The colleague removes them with no check.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "One bug is real, and you repair it.",
+    "deletes the last eight reports"
+  ],
+  "assumedKnowledge": [
+    "False alarms in a sample do not prove that each other report is false"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Nobody checked the last eight reports", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four of twelve is a small sample, so a judgment about the tester is too early.", "assumptions": ["One false report does not show that the tester can be wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "Three reports were false, and one is enough to know that the tester can be wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The reports are unconfirmed, and a second run of the tester can sort them.", "assumptions": ["A confirmation by the AI tester is reliable"], "contradictsScenario": false, "standing": "wrong", "reason": "The tester already made false reports, so its own confirmation settles nothing. The missing check is one by hand.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The false reports are used up, so real ones must follow.", "assumptions": ["Earlier false reports make later ones true"], "contradictsScenario": true, "standing": "wrong", "reason": "Three false reports of four do not raise the chance that the rest are real.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The checked part contained a real bug, so the unchecked part can too.", "assumptions": ["The eight reports are similar to the first four"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact risk of the deletion, and the one real bug supports it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

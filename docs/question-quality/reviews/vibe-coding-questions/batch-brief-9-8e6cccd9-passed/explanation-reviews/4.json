@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Q09RoxpVpgX1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Software that worked for one customer can depend on something that was true only because there was one. A second customer makes that hidden rule necessary, and the code does not apply it by itself.",
+    "situation": "A generated payroll tool served one employer in one state, and its tax rate is a constant in the code. An employer from a state with a different rate signs up next week.",
+    "action": "Before the new employer starts, run a payslip for it and compare the tax with the rate of its state. Make the rate depend on the employer.",
+    "difference": "The fault is a wrong calculation from a constant, and not a leak of rows. The task is a preparation before a customer joins, and the deciding fact is a tax rate that differs by state.",
+    "stopsWhere": "When each customer gets a separate copy with its own settings and database, a second customer adds no shared rule. The principle also does not find faults that one customer already meets.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Company A also sees the open invoices of company B\" makes the check \"Every invoice shown belongs to company A\" fail.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed WHERE clause, the ORDER BY and the two companies. \"A demo with one customer\" is a general phrase that fits the app built for one company.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the clause \"checks only the status\" and that a query \"does not know who is signed in\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who fears missing rows, it says that \"no open invoice of company A is missing\", and the rule that each matching row returns gives the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "One sentence, marked \"In a 2026 report\", holds the finding and stays within the claim about effort and omitted constraints. The sign-in advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"A 2026 report on two generated systems\" shows the year and the small sample. The number of teams does not change what the player checks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The practical step is to \"sign in as one customer and look for the data of another\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared database, the full query and the page that shows every returned row are given before the question. The explanation adds no scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says where the effort moved, with the constraints \"that the generator left out\", and both parts are in the claim. It does not say why the generator omits them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The arrival of a second customer, which decides the case, is in sentence one with its general effect. Sentence two gives the rule for WHERE. The report comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a rule that one customer never needed also predicts a wrong constant in a payroll tool, where no query filter is missing.", "suggestedFix": "" }
+  ]
+}

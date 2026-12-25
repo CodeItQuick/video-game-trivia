@@ -1,0 +1,81 @@
+{
+  "explanationKey": "osatIAsNHUBJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The same opinion of a product does not show the same ability to examine it. Give a task to a person who can tell if its result is right.",
+    "situation": "An AI tool builds a monthly report with the sales tax for three countries. A marketing colleague and an accountant both say that the report looks great. The company must send the tax totals to the authorities tomorrow, and one person must approve them.",
+    "action": "Do not count the two compliments as two approvals. Ask the accountant to approve the totals, because only that person can see that a tax rate is wrong.",
+    "difference": "The task is to decide whose approval counts before a legal deadline, not to divide hours of help on a web shop. The deciding fact is knowledge of tax rules, and no debugging or server error occurs.",
+    "stopsWhere": "No available person can judge the result, for example a cryptography change in a team with no expert. The principle then names nobody, and it does not say if the team must wait, pay for a review or use a known library.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that the capacity to \"evaluate, debug and verify\" differs with experience, and that for a 500 \"somebody must read the server log and the code\". Both sentences support the checkout task for the developer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the equal rating, the 500, the 404 text, the alt text and the hex code, which the player sees. It uses no letter, and the survey appears as support only.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "\"The page does not show the cause, so somebody must read the server log and the code\" tells why this task needs the skill of a developer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The 404 text is the closest trap, because it also has an HTTP status code. The explanation says that this text only \"tells a visitor that the page does not exist\" and that nobody debugs code in it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In a 2026 survey of 162 vibe coders\" opens the finding, and the next sentence stays with the words of the claim. The advice starts later with \"Next time\" and does not read as a survey result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The year, the size and the population of the survey are in the text. The second study in the boundary, about students on Replit, does not change who gets the checkout task.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Give each task to a person who can judge its result\" is a rule for the division of work, not a score from a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The two helpers, their experience, the equal rating and the 500 on checkout are all displayed. The place of the cause, in the log and the code, is knowledge of servers and not a new fact about this shop.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The difference \"with experience\" is in the claim itself. The explanation does not say why the groups saw the quality similarly.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence, \"People can rate an app alike and still differ in what they can find out about it\", holds the equal rating of the scenario and the idea that makes it a poor guide. The survey comes after it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The first and last sentences together decide who approves tax totals after two equal compliments, a case with no app error and no help to divide.",
+      "suggestedFix": ""
+    }
+  ]
+}

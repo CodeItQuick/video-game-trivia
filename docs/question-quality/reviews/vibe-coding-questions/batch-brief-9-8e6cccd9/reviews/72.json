@@ -1,0 +1,117 @@
+{
+  "questionKey": "mmbWq0FptYpr",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The model did well in Express, and models fail more in frameworks with many conventions. Which of four services is the hardest trial?",
+  "inferredObjective": "The player recognizes which web framework relies most on conventions and picks it as the trial that carries the most information.",
+  "inferredConcept": "Test a tool where failure is most probable, not where it resembles a case that already passed.",
+  "givenInformation": [
+    "The model built a small Express API correctly.",
+    "Four other backend services are candidates.",
+    "Models failed more often in convention-heavy web frameworks than in minimal ones.",
+    "One more trial is possible."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Rails is the standard example of convention over configuration. Gin, Flask and FastAPI are light frameworks closer to Express.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "models failed more often in convention-heavy web frameworks than in minimal ones"
+  ],
+  "assumedKnowledge": [
+    "Rails depends on naming, folder and database conventions.",
+    "Gin, Flask and FastAPI leave the structure mostly to the developer."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Rails is the most convention-heavy of the four frameworks.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The benchmark pattern applies to this model.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The language that differs most from JavaScript, or has the least training data, exposes the weakness.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup names the conventions of the framework as the factor: \"convention-heavy web frameworks\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Go is compiled and statically typed, so success in JavaScript says little about it.",
+      "assumptions": ["The change of language matters more than framework conventions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Gin is a minimal router like Express, and the benchmark links failure to conventions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Rails expects exact names, folders, migrations and generated behavior, so generated code can break a rule that no line of code shows.",
+      "assumptions": ["Rails is convention-heavy."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one clear member of the group in which models failed more often.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Flask gives little structure, so the model must invent it and can choose badly.",
+      "assumptions": ["Missing structure causes more failures than required conventions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The benchmark found fewer failures in minimal frameworks, and Flask is one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "FastAPI has its own idioms, such as dependency injection and typed models, which Express lacks.",
+      "assumptions": ["These idioms count as heavy conventions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Its idioms are explicit in the code, and Rails has far more implicit conventions.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The failure rate by type of framework in the benchmark.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "You have time for one more trial.",
+      "reason": "The question already asks for one service, so the steps to the answer stay the same."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You have time for one more trial.\" explains why one service is chosen, but the answer does not need it.",
+      "recommendation": "Delete the sentence, or move the word \"trial\" into the question."
+    }
+  ],
+  "verdict": "keep"
+}

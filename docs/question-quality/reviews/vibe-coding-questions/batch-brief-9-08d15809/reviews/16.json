@@ -1,0 +1,57 @@
+{
+  "questionKey": "JJEuWqrKbSFs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two people will reduce shared stock numbers from two phones. With time for a single test, which test proves that this shared use works?",
+  "inferredObjective": "The player can choose an acceptance test that repeats the real use: writes from two devices to one shared value.",
+  "inferredConcept": "Test the real usage scenario end to end, with shared state that several clients change",
+  "givenInformation": [
+    "Two employees use two phones",
+    "Both lower the same stock counts",
+    "The pages look finished",
+    "There is time for one check"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Only C writes from both phones and then reads the combined result on both. It fails if each phone has its own data or if one write replaces the other.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "two employees will lower the same stock counts, each on their own phone"
+  ],
+  "assumedKnowledge": [
+    "An app can keep data on each device only",
+    "One client can overwrite the change of another client"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Both changes in the check are to the same product", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Equal starting counts on two phones do not prove shared storage", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The reload proves that the change was saved and is not only on the screen.", "assumptions": ["A save that survives a reload is visible to the other phone"], "contradictsScenario": false, "standing": "wrong", "reason": "Storage in one browser also survives a reload, and the second employee then sees the old count.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses both phones and looks at the same product.", "assumptions": ["Equal counts mean one shared source"], "contradictsScenario": false, "standing": "wrong", "reason": "Both phones can show the same built-in starting number, and nobody lowers a count in this check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repeats the work of tomorrow in small, with a clear expected number.", "assumptions": ["Both phones show the current count after the changes"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers two writers, one value and the view on each phone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten products test more data and more calculations.", "assumptions": ["Volume is the risk of tomorrow"], "contradictsScenario": true, "standing": "wrong", "reason": "The new condition is the second phone, and this check never uses it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The shop has ten minutes today, which is enough for one check.", "reason": "The question already asks for one check, and no answer fails because of the time." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The shop has ten minutes today, which is enough for one check.\" does not separate the answers. The player drops it at once.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

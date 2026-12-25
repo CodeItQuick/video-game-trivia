@@ -1,0 +1,56 @@
+{
+  "questionKey": "337zUG0kECGP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Frontend and API come from two separate agents, and the page expects an array that the API does not send. What do the two of you do differently for the next feature?",
+  "inferredObjective": "The player can trace \"map is not a function\" to a mismatch of the response shape and prevent it with a shared contract.",
+  "inferredConcept": "Parts that are built in parallel need an agreed interface before the work starts.",
+  "givenInformation": [
+    "One agent writes the frontend and another writes the API",
+    "The page parses the JSON and calls orders.map()",
+    "The API returns 200",
+    "The error is \"orders.map is not a function\""
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The request succeeded, but the parsed value is not an array, for example an object that wraps the list. Each side assumed its own shape, so an agreed format removes the cause.",
+  "confidence": 0.98,
+  "decisiveClues": ["your agent writes the frontend and a teammate's agent writes the API", "The API returns 200", "orders.map is not a function"],
+  "assumedKnowledge": ["map is a method of arrays, so the error means that the response has another shape"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The response is valid JSON but not an array", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The request itself did not fail", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says \"The API returns 200\"" }
+  ],
+  "otherReadings": [
+    { "reading": "The API failed and the page got an error body in place of the orders", "answer": "D", "removedByText": true, "resolvedBy": "The words \"The API returns 200\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An agent that plans its next step possibly notices more of its own errors.", "assumptions": ["Each agent can see what the other side returns"], "contradictsScenario": true, "standing": "wrong", "reason": "It keeps the two agents apart, and that separation let the shapes differ.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both agents get the same description of the response, so the page and the API fit.", "assumptions": ["Both sides follow the agreed format"], "contradictsScenario": false, "standing": "defensible", "reason": "It acts on the mismatch between the two sides, which is what the error shows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stronger model makes fewer coding errors, and hackathon teams often try this first.", "assumptions": ["One of the agents wrote faulty code"], "contradictsScenario": false, "standing": "wrong", "reason": "Each side can be correct by its own assumption. No model knows a format that nobody gave it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Retries are normal protection for a page that depends on a network call.", "assumptions": ["The request failed"], "contradictsScenario": true, "standing": "wrong", "reason": "The status was 200, and a repeated request returns the same shape.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which change acts on the cause that the 200 status and the error message show", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Let each agent plan its own next prompt", "developerSays": "Let each agent write its own plan first" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Let each agent plan its own next prompt\" is not a usual step in work with agents. A player reads it twice and then drops it, so it attracts almost nobody.",
+      "recommendation": "Use a step that teams really take, such as \"Let each agent write a plan first\"."
+    }
+  ],
+  "verdict": "keep"
+}

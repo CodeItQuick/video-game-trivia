@@ -1,0 +1,4100 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "setup": "Your prompt says: \"Save today's date with each order.\" One agent takes the date from the server, which runs in UTC. Another agent takes it from the customer's browser. You compare both versions for a customer in New York.",
+      "question": "Which order gets a different date in each version?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One placed at 10 pm in New York"
+        },
+        {
+          "label": "B",
+          "text": "One placed at 3 pm in New York"
+        },
+        {
+          "label": "C",
+          "text": "One placed at 10 am in New York"
+        },
+        {
+          "label": "D",
+          "text": "One placed at 1 am in New York"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict when two correct readings of one prompt give different results.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a browser uses the local time zone of its user, and New York is four or five hours behind UTC"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the local times at which a UTC date and a local date disagree.",
+        "inferredConcept": "A calendar date depends on the time zone in which an instant is read.",
+        "selectedReason": "New York is four or five hours behind UTC, so 10 pm there is 2 or 3 am on the next day in UTC. The other three times fall on the same day in both zones.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "which runs in UTC",
+          "from the customer's browser",
+          "for a customer in New York"
+        ],
+        "assumedKnowledge": [
+          "New York is four or five hours behind UTC"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "setup": "An AI tool offers two PostgreSQL queries for the total number of users. You test both on a small table that you counted by hand:\n```sql\nSELECT COUNT(*) FROM users;\nSELECT COUNT(phone) FROM users;\n```",
+      "question": "Which extra row makes only one query return the right total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user with an empty string as phone"
+        },
+        {
+          "label": "B",
+          "text": "A second user with the same phone number"
+        },
+        {
+          "label": "C",
+          "text": "A user with NULL as phone"
+        },
+        {
+          "label": "D",
+          "text": "A user with \"0\" as phone"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a test row with a known count that separates a correct query from a wrong one.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "COUNT(*) counts each row, and COUNT(column) skips the rows where the column is NULL"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose test data that separates a row count from a count of one column.",
+        "inferredConcept": "SQL aggregates over a column skip NULL values, while COUNT(*) counts rows.",
+        "selectedReason": "COUNT(phone) counts only rows whose phone is not NULL. COUNT(*) counts every row, so the NULL row makes the second query one too low.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "SELECT COUNT(phone) FROM users;",
+          "the total number of users"
+        ],
+        "assumedKnowledge": [
+          "COUNT(column) ignores NULL",
+          "In PostgreSQL an empty string is not NULL",
+          "COUNT(column) keeps duplicates without DISTINCT"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "setup": "A generated shop sometimes shows signed-out visitors an empty cart after a reload. The server finds a cart by its cookie, which it sets once, with the first item: \"Set-Cookie: cartId=8f2c; Max-Age=3600\".",
+      "question": "Which step before the reload makes your bug report reproducible?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Wait for at least four seconds"
+        },
+        {
+          "label": "B",
+          "text": "Open the shop in a second tab"
+        },
+        {
+          "label": "C",
+          "text": "Close the browser and reopen it"
+        },
+        {
+          "label": "D",
+          "text": "Wait for more than an hour"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the condition that separates the reload that fails from the reload that works.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "Max-Age gives the life of a cookie in seconds, and the browser keeps the cookie for that time, also after a restart",
+          "the tabs of one browser window share their cookies"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a cookie lifetime and turn an intermittent bug into exact steps.",
+        "inferredConcept": "State with a fixed lifetime disappears when it expires, so the elapsed time is a step of the reproduction.",
+        "selectedReason": "Max-Age is in seconds, so the cookie expires after one hour, and nothing renews it. A reload after that sends no cartId, and the server finds no cart.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Max-Age=3600",
+          "which it sets once, with the first item"
+        ],
+        "assumedKnowledge": [
+          "Max-Age is a number of seconds",
+          "A cookie with Max-Age survives a browser restart",
+          "Tabs of one browser share cookies"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "setup": "An agent built your invoicing app for one company. Now company B joins company A in the same database. The invoice page shows every row that this query returns:\n```sql\nSELECT number, total, due_date\nFROM invoices\nWHERE status = 'open'\nORDER BY due_date;\n```\nYou sign in as company A.",
+      "question": "Which check of the invoice page fails?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Every invoice shown belongs to company A"
+        },
+        {
+          "label": "B",
+          "text": "No paid invoice is shown"
+        },
+        {
+          "label": "C",
+          "text": "Every open invoice of company A is shown"
+        },
+        {
+          "label": "D",
+          "text": "The earliest due date is shown first"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which check fails when a second customer uses an app that was built for one customer.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a query returns every row that matches its WHERE clause, whoever is signed in",
+          "ORDER BY sorts from the lowest value to the highest by default"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a query without a tenant filter shows the data of another customer.",
+        "inferredConcept": "In a shared database, each query must limit its rows to the current tenant.",
+        "selectedReason": "The WHERE clause names only the status, so open invoices of company B also come back. The filter and the sort still satisfy the other three checks.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Now company B joins company A in the same database",
+          "WHERE status = 'open'",
+          "The invoice page shows every row that this query returns"
+        ],
+        "assumedKnowledge": [
+          "How WHERE and ORDER BY act, with ascending order as the default"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "setup": "An AI tool wrote this script for a sleep study. This participant skipped the third night, so you expect an average of 5:\n```javascript\nconst ratings = [5, 5, null];\nlet sum = 0;\nfor (const rating of ratings) {\n  sum += rating;\n}\nconsole.log((sum / ratings.length).toFixed(2));\n```",
+      "question": "What does the script do with these ratings?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It prints 5.00"
+        },
+        {
+          "label": "B",
+          "text": "It prints 3.33"
+        },
+        {
+          "label": "C",
+          "text": "It stops with a TypeError"
+        },
+        {
+          "label": "D",
+          "text": "It prints NaN"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the wrong average that a script gives for one small case with a known answer.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "JavaScript converts null to 0 in arithmetic"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace how a missing value silently changes an average in JavaScript.",
+        "inferredConcept": "Implicit coercion turns a missing value into zero, so a calculation gives a wrong result with no error.",
+        "selectedReason": "In an addition with a number, null becomes 0, so the sum is 10. The length still counts the null, so the script prints 10 / 3 as 3.33.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "const ratings = [5, 5, null];",
+          "sum += rating;",
+          "ratings.length"
+        ],
+        "assumedKnowledge": [
+          "null becomes 0 in a numeric addition",
+          "undefined, not null, gives NaN",
+          "The length of an array includes null elements"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "setup": "Your spec allows usernames of 3 to 20 characters, including both limits. An AI tool wrote this check, and a name with 10 characters passes:\n```python\ndef is_valid(username):\n    return len(username) in range(3, 20)\n```",
+      "question": "Which username gets a result that breaks the spec?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One with 3 characters"
+        },
+        {
+          "label": "B",
+          "text": "One with 21 characters"
+        },
+        {
+          "label": "C",
+          "text": "One with 2 characters"
+        },
+        {
+          "label": "D",
+          "text": "One with 20 characters"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which input shows a misread limit, when the spec gives the correct result.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a Python range includes its start and excludes its end"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the boundary value at which a Python range check disagrees with an inclusive spec.",
+        "inferredConcept": "Half-open intervals exclude their upper bound, so tests must cover the boundary values.",
+        "selectedReason": "range(3, 20) holds 3 to 19, so the check rejects a name with 20 characters that the spec allows.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "including both limits",
+          "range(3, 20)"
+        ],
+        "assumedKnowledge": [
+          "The end of a Python range is excluded and its start is included"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "setup": "Morning talks show the correct day, but some viewers see evening talks on the wrong day. This Express code builds the page:\n```javascript\napp.get('/talks/:id', async (req, res) => {\n  const talk = await findTalk(req.params.id);\n  const day = talk.startsAt\n    .toLocaleDateString('en-US');\n  res.send(`<p>${day}</p>`);\n});\n```\nThe startsAt value is a JavaScript Date.",
+      "question": "Whose time zone decides which day the viewer sees?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server that sends the page"
+        },
+        {
+          "label": "B",
+          "text": "The database that stores the talk"
+        },
+        {
+          "label": "C",
+          "text": "The browser that shows the page"
+        },
+        {
+          "label": "D",
+          "text": "The account that created the talk"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which time zone gives the wrong day for evening events.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an Express route runs on the server, and toLocaleDateString uses the time zone of the machine that runs it",
+          "a JavaScript Date stores a moment and no time zone"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell where date formatting runs, and so which time zone it uses.",
+        "inferredConcept": "Code uses the environment of the machine that runs it, so server rendering uses the settings of the server.",
+        "selectedReason": "The call to toLocaleDateString runs in Node, with no timeZone option, so it uses the time zone of the server process. The browser receives only finished text.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "This Express code builds the page",
+          ".toLocaleDateString('en-US')",
+          "res.send(`<p>${day}</p>`)"
+        ],
+        "assumedKnowledge": [
+          "Express code runs on the server",
+          "toLocaleDateString uses the time zone of its runtime by default",
+          "A JavaScript Date holds an instant and no time zone",
+          "'en-US' sets the format and not the time zone"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "setup": "A generated Node service passes its tests. In production, its memory use climbs all week. This is its only route:\n```javascript\nconst recent = [];\n\napp.get('/departures', async (req, res) => {\n  const rows = await loadDepartures();\n  recent.push(rows);\n  res.json(rows);\n});\n```",
+      "question": "What most likely makes the memory use climb?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "rows is a new array per request"
+        },
+        {
+          "label": "B",
+          "text": "recent lives as long as the process"
+        },
+        {
+          "label": "C",
+          "text": "app.get adds a new route per request"
+        },
+        {
+          "label": "D",
+          "text": "res.json stores the responses it sends"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that appears only when a service runs longer than its tests.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a variable outside the handler keeps its content between requests, and a local variable does not",
+          "Express registers a route once and runs its handler for each request",
+          "Express does not store the responses that it sends"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a memory leak in a module-level collection that only grows.",
+        "inferredConcept": "Garbage collection cannot free objects that a long-lived reference still reaches.",
+        "selectedReason": "The array recent stays reachable for the life of the process, and each request adds rows to it. The garbage collector can never free those rows.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "const recent = [];",
+          "recent.push(rows);",
+          "its memory use climbs all week"
+        ],
+        "assumedKnowledge": [
+          "A module-level variable lives until the process ends",
+          "The garbage collector frees only objects that nothing references",
+          "res.json does not keep the data after it sends the response"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "setup": "When your booking page loads, it shows a Book button if the slot is free. The button only runs an INSERT into this table:\n```sql\nCREATE TABLE bookings (\n  id SERIAL PRIMARY KEY,\n  slot TIMESTAMP NOT NULL\n);\n```\nTwo users load the page for the same free slot. Both click Book, a minute apart.",
+      "question": "What happens in the database on the second click?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The NOT NULL constraint rejects the taken slot"
+        },
+        {
+          "label": "B",
+          "text": "The table stores a second row for the slot"
+        },
+        {
+          "label": "C",
+          "text": "The primary key rejects the duplicate slot"
+        },
+        {
+          "label": "D",
+          "text": "The INSERT replaces the first booking"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what an app stores when two users act between its check and its save.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a primary key keeps only its own column unique, and SERIAL gives each row a new number",
+          "INSERT adds a row and changes no existing row",
+          "NOT NULL refuses only a missing value"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a table without a unique constraint accepts a double booking.",
+        "inferredConcept": "A check in the interface becomes stale, so the database must enforce uniqueness itself.",
+        "selectedReason": "The second INSERT gets a new id and a slot that is not NULL, so it breaks no constraint. The table then holds two bookings for one slot.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The button only runs an INSERT into this table",
+          "id SERIAL PRIMARY KEY",
+          "slot TIMESTAMP NOT NULL"
+        ],
+        "assumedKnowledge": [
+          "A primary key makes only its own column unique",
+          "SERIAL gives each row a new id",
+          "NOT NULL rejects only missing values",
+          "INSERT never overwrites a row by itself"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "setup": "You prompt an agent: \"Don't save a user with an empty name.\" It writes this:\n```javascript\nfunction submitUser(name) {\n  if (name === '') {\n    return showError('Enter a name');\n  }\n  saveUser({ name });\n}\n```\nLater, you find a saved name that is just three spaces.",
+      "question": "Which sentence tells the agent what you mean by \"empty\"?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Reject a name if its length after `trim()` is 0"
+        },
+        {
+          "label": "B",
+          "text": "Reject a name if its length is 0"
+        },
+        {
+          "label": "C",
+          "text": "Reject a name if it is null or undefined"
+        },
+        {
+          "label": "D",
+          "text": "Put the `required` attribute on the name input field"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the sentence that states what a word means for the developer, when the code gives it another meaning.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a space is a character, so a string of spaces has a length above 0, and trim() removes the spaces",
+          "the required attribute accepts an input that holds only spaces"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can turn a vague word in a prompt into a precise, checkable rule that covers the case that slipped through.",
+        "inferredConcept": "Replace an ambiguous term in a requirement with an exact condition that covers the edge cases",
+        "selectedReason": "trim() removes the three spaces, so the length becomes 0 and the name is rejected. The rule also still rejects the empty string.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "a saved name that is just three spaces",
+          "if (name === '')"
+        ],
+        "assumedKnowledge": [
+          "trim() removes whitespace at both ends of a string",
+          "A string of three spaces has length 3"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "setup": "An agent wrote a script that imports customers from a partner's API. The import stops partway:\n```log\nGET /customers/117 200\nGET /customers/118 200\nGET /customers/119 429\nGET /customers/120 429\n```",
+      "question": "What do you ask the partner before you prompt for a fix?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many requests can we send per minute?"
+        },
+        {
+          "label": "B",
+          "text": "Which headers does each request need?"
+        },
+        {
+          "label": "C",
+          "text": "Which customers can our API key read?"
+        },
+        {
+          "label": "D",
+          "text": "Which customer IDs exist in your database?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the question that brings out a rule that only another person knows.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "HTTP status 429 means too many requests, 403 means no permission, 404 means not found, and 400 means a malformed request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads 429 as rate limiting and knows that the limit itself is the input that a throttling fix needs.",
+        "inferredConcept": "Diagnose the failure from the status code, then get the external constraint before you request a fix",
+        "selectedReason": "429 means Too Many Requests. The fix is to slow down or batch the calls, and that needs the permitted request rate.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "GET /customers/119 429"
+        ],
+        "assumedKnowledge": [
+          "HTTP 429 means Too Many Requests",
+          "Missing credentials, forbidden records and unknown IDs give 401, 403 and 404"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "setup": "Your Portuguese prompt says that invoice pages need a login. In the generated app, a logged-in customer changes `/invoices/7` to `/invoices/8` in the URL and sees another customer's invoice. A colleague suggests an exact English translation of the prompt.",
+      "question": "Which requirement would the English prompt still lack?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Authorization for each invoice"
+        },
+        {
+          "label": "B",
+          "text": "Authentication on each invoice page"
+        },
+        {
+          "label": "C",
+          "text": "Encryption of the invoice pages"
+        },
+        {
+          "label": "D",
+          "text": "Input validation of the invoice number"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the login that a prompt asks for from the authorization that it leaves out.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "authentication shows who a user is, and authorization decides what that user can open"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates a login check from an ownership check, and sees that a translation does not add an absent requirement.",
+        "inferredConcept": "Authentication does not give object-level authorization, and an unstated requirement stays unstated in any wording",
+        "selectedReason": "The app knows who the customer is but does not check that the invoice belongs to that customer. The prompt never asked for that check, so its translation does not either.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "says that invoice pages need a login",
+          "a logged-in customer",
+          "sees another customer's invoice",
+          "exact English translation"
+        ],
+        "assumedKnowledge": [
+          "Authentication proves identity, and authorization decides what that identity can access"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "setup": "An agent generated this submit handler for a booking form:\n```javascript\nfunction handleSubmit(event) {\n  event.preventDefault();\n  const booking = new FormData(event.target);\n  setMessage('Booking saved!');\n}\n```\nUsers see the message, but the bookings table stays empty.",
+      "question": "Why does no booking reach the table?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code never sends the booking to the API"
+        },
+        {
+          "label": "B",
+          "text": "The message appears before the database commits the booking"
+        },
+        {
+          "label": "C",
+          "text": "The page reloads before the API receives the booking"
+        },
+        {
+          "label": "D",
+          "text": "The API receives the booking but rejects its format"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a success message for data that no part of the app stored.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "preventDefault stops the normal form submission of the browser, so the data leaves the page only if the code sends a request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads generated code and sees that the success message has no save operation behind it.",
+        "inferredConcept": "A success message is not evidence that the operation ran, so trace the code path of the effect",
+        "selectedReason": "The handler builds booking and never uses it. There is no fetch or other call, and preventDefault() also stops the native submit.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "event.preventDefault();",
+          "const booking = new FormData(event.target);",
+          "setMessage('Booking saved!');"
+        ],
+        "assumedKnowledge": [
+          "preventDefault() stops the native form submit and the page load",
+          "new FormData() only collects the values and sends nothing"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "setup": "An AI app builder generated a stock app that needs no login. You lower a count from 8 to 7, and the page shows 7. You want to know if the server stored it, or only your browser.",
+      "question": "Where do you look for the 7 to find out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "In a new tab of the same window"
+        },
+        {
+          "label": "B",
+          "text": "In a private window of the same browser"
+        },
+        {
+          "label": "C",
+          "text": "In the same tab, after a hard reload"
+        },
+        {
+          "label": "D",
+          "text": "In the same browser, after a restart"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a short check that shows if a changed value is stored for all devices or in one browser only.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "localStorage is shared by the normal tabs of one browser and survives a reload and a restart, and a private window starts without it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a check that separates server persistence from local browser storage.",
+        "inferredConcept": "Test persistence from a client that shares no local state with the one that made the change",
+        "selectedReason": "A private window does not see the localStorage of the normal profile, so a 7 there must come from the server. The other three places share that storage and can show 7 in both cases.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "if the server stored it, or only your browser",
+          "needs no login"
+        ],
+        "assumedKnowledge": [
+          "localStorage survives a hard reload, a new tab and a browser restart",
+          "A private window has separate storage"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "setup": "You change your address in a generated app and click Save. The profile page shows the new address, but a reload brings the old one back. The server log has this line for the save: \"PATCH /api/profile 401\".",
+      "question": "What was wrong with the save request?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It used a URL that does not exist"
+        },
+        {
+          "label": "B",
+          "text": "It carried no valid login"
+        },
+        {
+          "label": "C",
+          "text": "It caused an exception on the server"
+        },
+        {
+          "label": "D",
+          "text": "It contained an invalid address"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose from a status code why a change that the page displayed was never stored.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "HTTP status 401 means that the request has no valid authentication"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads a 401 in a server log as a failed authentication and not as a routing, validation or server error.",
+        "inferredConcept": "HTTP status codes identify the class of a failure",
+        "selectedReason": "401 Unauthorized means that the request had no valid credentials. The other answers match 404, 500 and 400 or 422.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "PATCH /api/profile 401"
+        ],
+        "assumedKnowledge": [
+          "401 means missing or invalid authentication",
+          "404, 500 and 400 or 422 stand for the other three causes"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "setup": "An agent generated a dashboard that lists twelve customers. You connect to the app's only database and run \"SELECT COUNT(*) FROM customers\". It returns 0.",
+      "question": "What do you search the code for to explain the twelve customers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A SELECT with no WHERE clause"
+        },
+        {
+          "label": "B",
+          "text": "A JOIN that duplicates rows"
+        },
+        {
+          "label": "C",
+          "text": "A loop that renders rows twice"
+        },
+        {
+          "label": "D",
+          "text": "A hard-coded array in a component"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose where to look when a page shows records that the database does not have.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a query on an empty table returns no rows, whatever its WHERE clause or JOIN, so the records of the page come from another place"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player concludes that displayed data with no stored rows must come from the code, and looks for mock data.",
+        "inferredConcept": "Trace displayed data to its source, because generated interfaces can contain placeholder data",
+        "selectedReason": "With zero rows, no query, join or render loop can produce twelve customers. Only data written into the code can.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "the app's only database",
+          "It returns 0"
+        ],
+        "assumedKnowledge": [
+          "A SELECT or an inner or left JOIN from an empty table gives no customer rows",
+          "Agents often fill a generated interface with sample data"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "setup": "A script runs totals() on a fixed orders.csv and writes expected.json. An AI agent replaced your trusted totals() function. This is the history of main:\n```log\n$ git log --oneline\nf3a9c21 Regenerate expected.json\nb81d0e4 Replace totals() with AI version\n7c52ab9 Regenerate expected.json\n```",
+      "question": "Which expected.json can reveal a bug in the new totals()?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The one committed in f3a9c21"
+        },
+        {
+          "label": "B",
+          "text": "The one on main now"
+        },
+        {
+          "label": "C",
+          "text": "The one committed in 7c52ab9"
+        },
+        {
+          "label": "D",
+          "text": "The one that the script writes today"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose expected results that did not come from the code under test.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "git log lists the newest commit first"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a snapshot made by the code under test cannot expose its bugs, and finds the last snapshot from the trusted code.",
+        "inferredConcept": "A test oracle must be independent of the code that it checks",
+        "selectedReason": "The trusted function wrote the file in 7c52ab9. The other three files all come from the new function, so they agree with it even when it is wrong.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "replaced your trusted totals() function",
+          "b81d0e4 Replace totals() with AI version",
+          "7c52ab9 Regenerate expected.json"
+        ],
+        "assumedKnowledge": [
+          "git log shows the newest commit first",
+          "A snapshot from the code under test repeats its bugs"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "setup": "An AI tool generated this product page, and it passes an automated accessibility check:\n```html\n<button>\n  <img src=\"cart-icon.svg\" alt=\"Open cart\">\n</button>\n<img src=\"divider.svg\" alt=\"\">\n<img src=\"lamp-photo.jpg\" alt=\"product image\">\n<img src=\"sale-banner.png\" alt=\"Sale: 20% off\">\n```",
+      "question": "Which image still needs a better alt text for screen reader users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The sale banner"
+        },
+        {
+          "label": "B",
+          "text": "The cart icon"
+        },
+        {
+          "label": "C",
+          "text": "The divider"
+        },
+        {
+          "label": "D",
+          "text": "The lamp photo"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish an alt text that is present from an alt text that helps the user.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "an empty alt attribute marks a decorative image, and a screen reader skips it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can judge the quality of alt text by hand, where an automated check only sees that the attribute exists.",
+        "inferredConcept": "An automated check proves that a value is present, not that the value is meaningful",
+        "selectedReason": "The alt text \"product image\" does not say what the photo shows. The other three give the action, the banner message, or correctly mark a decorative image.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "alt=\"product image\"",
+          "lamp-photo.jpg"
+        ],
+        "assumedKnowledge": [
+          "An empty alt is correct for a decorative image, because a screen reader skips it",
+          "The alt text of an icon in a button names the action"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "setup": "A generated upload form accepts your 3 KB test image. It rejects a customer's 2 MB photo, also on your laptop. The form runs this check:\n```javascript\nif (file.size > 5 * 1024) {\n  showError('Maximum size: 5 MB');\n}\n```",
+      "question": "Why does the check treat the two images differently?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`file.size` includes the memory for a preview"
+        },
+        {
+          "label": "B",
+          "text": "`file.size` counts pixels, not kilobytes"
+        },
+        {
+          "label": "C",
+          "text": "`file.size` is empty until the upload ends"
+        },
+        {
+          "label": "D",
+          "text": "`file.size` counts bytes, not kilobytes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why one file passes a check and another file fails it.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "file.size in JavaScript is the number of bytes of the file, and it is known before the upload"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a unit error in a size limit by comparing the computed limit with the sizes of the two files.",
+        "inferredConcept": "A limit and the measured value must use the same unit",
+        "selectedReason": "file.size is in bytes, so 5 * 1024 is a limit of 5 KB. The 3 KB image is under it and the 2 MB photo is over it. The author of the code wrote a number that means 5 MB only in kilobytes.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "file.size > 5 * 1024",
+          "Maximum size: 5 MB",
+          "3 KB test image",
+          "2 MB photo"
+        ],
+        "assumedKnowledge": [
+          "The size property of a File object is a number of bytes"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "setup": "You type a price into a text field of a generated invoice form, and the total shows NaN. The JavaScript code reads the price with Number(priceField.value). So far, the AI has the code and a screenshot of the total.",
+      "question": "Which typed price in your report would explain the NaN?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "1200.50, with a decimal point"
+        },
+        {
+          "label": "B",
+          "text": "1200, with a space at the end"
+        },
+        {
+          "label": "C",
+          "text": "-1200, with a minus sign"
+        },
+        {
+          "label": "D",
+          "text": "1,200, with a thousands separator"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which input explains a wrong output that a bug report shows.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "Number() gives NaN for text with a comma, and it accepts a decimal point, a minus sign and a space at the end"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can predict which input strings Number() cannot convert, and so knows which input value to report with the bug.",
+        "inferredConcept": "Strict string-to-number conversion rejects human number formatting",
+        "selectedReason": "Number(\"1,200\") returns NaN, because a comma is not part of a JavaScript numeric string. The decimal point, the minus sign and outer spaces all convert.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Number(priceField.value)",
+          "the total shows NaN"
+        ],
+        "assumedKnowledge": [
+          "Number() returns NaN for a string with a comma",
+          "Number() ignores spaces at the start and the end of a string"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "setup": "Your stock page opens at once, then shows a spinner for nine seconds while its JavaScript fetches the rows. You tell the AI only that \"a page is slow\", so it times each page with curl.",
+      "question": "Which time does the AI measure for the stock page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "None, because curl cannot request a page"
+        },
+        {
+          "label": "B",
+          "text": "About nine seconds, because curl waits for the rows"
+        },
+        {
+          "label": "C",
+          "text": "Over nine seconds, because curl has no cache"
+        },
+        {
+          "label": "D",
+          "text": "Under a second, because curl runs no JavaScript"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the result of a measurement that lacks the condition of the fault.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "curl downloads the response of one URL and does not run the JavaScript in it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that curl times one HTTP response and misses the work that a browser does after it.",
+        "inferredConcept": "A measuring tool sees only the part of the process that it executes",
+        "selectedReason": "curl downloads the HTML, which arrives at once, and never runs the script that makes the slow request. So the measured time is short.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "opens at once",
+          "while its JavaScript fetches the rows",
+          "times each page with curl"
+        ],
+        "assumedKnowledge": [
+          "curl downloads the response of a URL and does not execute scripts in it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "setup": "You put a new payment URL in .env and deployed. Your laptop calls the new URL, but the production server still calls the old one. The AI rewrote the payment code four times, with no effect.",
+      "question": "What do you check before you ask for a fifth rewrite?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The cached files in the browser"
+        },
+        {
+          "label": "B",
+          "text": "The payment code in the repository"
+        },
+        {
+          "label": "C",
+          "text": "The package versions in the lockfile"
+        },
+        {
+          "label": "D",
+          "text": "The environment variables on the host"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check of the shared assumption when the same kind of repair keeps failing.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a .env file normally stays out of Git, so the host needs its own environment variables"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can place a fault in the production configuration when the same code behaves correctly on a laptop.",
+        "inferredConcept": "Configuration belongs to each environment and does not travel with the code",
+        "selectedReason": "The code reads the new URL correctly on the laptop, so the code works. A local .env file normally stays out of the deployment, so the host still holds its own old value.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "You put a new payment URL in .env",
+          "Your laptop calls the new URL",
+          "the production server still calls the old one"
+        ],
+        "assumedKnowledge": [
+          "A .env file is usually not committed or deployed, and the host has its own environment variables"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "setup": "Your shop sends each order to a shipping API. The API ignores duplicate orders. Every demo order worked, but today the log shows:\n```log\n10:02 POST /v1/shipments 201\n10:03 POST /v1/shipments 503\n10:04 POST /v1/shipments 503\n```",
+      "question": "How should the app handle the orders that got a 503?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Request a new API key, then send them again"
+        },
+        {
+          "label": "B",
+          "text": "Correct the order data, then send it again"
+        },
+        {
+          "label": "C",
+          "text": "Treat them as accepted, then ask for their status"
+        },
+        {
+          "label": "D",
+          "text": "Keep them in a queue, then send them again"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose what an app does when an outside system that always answered in the demo is unavailable.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a 503 says that the server is temporarily unavailable, and not that the request is wrong"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a 503 as a temporary server failure and choose a safe retry that loses no order.",
+        "inferredConcept": "Retry a transient failure from durable storage when the operation is idempotent",
+        "selectedReason": "A 503 means that the service is unavailable for now, so the same request can work later. A queue keeps the orders until then, and the API ignores a duplicate if one request did get through.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The API ignores duplicate orders.",
+          "POST /v1/shipments 503"
+        ],
+        "assumedKnowledge": [
+          "503 is Service Unavailable, a temporary fault on the server side",
+          "4xx codes report a problem with the request or the key"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "setup": "An agent wrote this route for your audit page. The table gains 1,000 rows a week, and you may never delete any.\n```javascript\napp.get('/audit', async (req, res) => {\n  const { rows } = await db.query(\n    'SELECT * FROM audit_log ORDER BY id'\n  );\n  res.json(rows.slice(-50));\n});\n```",
+      "question": "What grows for each visit as the table grows?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of queries that the server runs"
+        },
+        {
+          "label": "B",
+          "text": "The number of rows that the server loads"
+        },
+        {
+          "label": "C",
+          "text": "The number of requests that the browser sends"
+        },
+        {
+          "label": "D",
+          "text": "The number of rows that the browser receives"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what grows with the stored data from what stays the same for each visit.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a query without a LIMIT or a WHERE returns the whole table, and slice cuts the array only after that"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a request and see that a limit in application code does not limit what the database returns.",
+        "inferredConcept": "Filter data at its source, or the cost follows the total size and not the result size",
+        "selectedReason": "The query has no LIMIT, so the server loads the full table into memory for each visit. The slice then cuts the response to 50 rows.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "SELECT * FROM audit_log ORDER BY id",
+          "rows.slice(-50)"
+        ],
+        "assumedKnowledge": [
+          "A query with no LIMIT returns each row to the application",
+          "slice(-50) keeps the last 50 elements of an array already in memory"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "setup": "Two generated scripts get their user ids from the same function and passed the same small test. Only your team reads the report.\n```javascript\n// report.js\nawait fetch(`${api}/users/${id}`, { method: 'GET' });\n\n// sync.js\nawait fetch(`${api}/users/${id}`, { method: 'PUT', body });\n```",
+      "question": "If the test missed a wrong id, why is report.js the safer release?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It overwrites no user record"
+        },
+        {
+          "label": "B",
+          "text": "It stops with a 404 error"
+        },
+        {
+          "label": "C",
+          "text": "It gets a wrong id less often"
+        },
+        {
+          "label": "D",
+          "text": "It takes less time to repair"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the harm of a missed fault from its frequency, its repair and its visibility.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a GET request reads a record, and a PUT request replaces it",
+          "a 404 appears only when the record does not exist"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare the damage of the same bug in a read and in a write, and set the amount of testing by that damage.",
+        "inferredConcept": "The risk of a change depends on the damage that an undetected fault causes, and a write causes more than a read",
+        "selectedReason": "A GET only reads, so a wrong id gives a wrong line in an internal report. A PUT with a wrong id replaces the data of another user.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "method: 'GET'",
+          "method: 'PUT', body",
+          "get their user ids from the same function"
+        ],
+        "assumedKnowledge": [
+          "GET reads a resource, and PUT replaces it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "setup": "An agent generated this report script:\n```javascript\ntry {\n  const rows = parseFile(file);\n  const totals = sumByMonth(rows);\n  saveReport(totals);\n} catch (error) {\n  console.log('Report failed');\n}\n```\nYou run it, and the only output is \"Report failed\".",
+      "question": "Why can't you tell which of the three steps failed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script continued with the next step after the error"
+        },
+        {
+          "label": "B",
+          "text": "The later steps replaced the first error with their own"
+        },
+        {
+          "label": "C",
+          "text": "The console shows stack traces only for syntax errors"
+        },
+        {
+          "label": "D",
+          "text": "The catch block throws away the message and stack trace"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a failed final result does not point to the step that caused it.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an error object holds a message and a stack trace that names the file and the line",
+          "an error in a try block jumps to the catch block and skips the lines after it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a catch block that ignores its error object removes the information needed to find the fault.",
+        "inferredConcept": "An error handler must keep the details of the original error",
+        "selectedReason": "The catch block gets the error object, which holds the message and the stack trace, but it logs only a constant text. Each of the three failures gives the same output.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "catch (error)",
+          "console.log('Report failed');"
+        ],
+        "assumedKnowledge": [
+          "An Error object has a message and a stack trace that names the failed call",
+          "An exception jumps directly to the catch block"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "setup": "An agent built the notes page of your web app. You save one note, and it appears in the list. Next, the agent will build an export that reads the notes from the database.",
+      "question": "Which check of the notes page do you do before the export?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Edit the note, and look for the new text in the list"
+        },
+        {
+          "label": "B",
+          "text": "Save a second note, and look for both in the list"
+        },
+        {
+          "label": "C",
+          "text": "Open the browser console, and look for red errors"
+        },
+        {
+          "label": "D",
+          "text": "Reload the page, and look for the note in the list"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the check of a finished part by what the next part depends on.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page can show data from memory, and a reload empties the state in memory"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a test that separates data held in the page from data that was saved.",
+        "inferredConcept": "Verify persistence with a fresh read, because the current view can show state that was never stored",
+        "selectedReason": "The list can come from the memory of the page. A reload clears that memory, so a note that is still there was stored outside the page. The export depends on that.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "it appears in the list",
+          "reads the notes from the database"
+        ],
+        "assumedKnowledge": [
+          "A page can add an item to its list in memory without a save on the server",
+          "A reload clears the state in memory and loads the data again"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "setup": "An agent generated this code for a contact form. sendMail is an async function that calls a mail service.\n```javascript\nfunction onSubmit(message) {\n  try {\n    sendMail(message);\n    showText('Thank you!');\n  } catch {\n    showText('Sending failed');\n  }\n}\n```\nThe mail service is down, so sendMail rejects.",
+      "question": "Which text does the visitor see after a click on Send?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only \"Thank you!\""
+        },
+        {
+          "label": "B",
+          "text": "\"Thank you!\", then \"Sending failed\""
+        },
+        {
+          "label": "C",
+          "text": "Neither of the two texts"
+        },
+        {
+          "label": "D",
+          "text": "Only \"Sending failed\""
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what a page shows when a step behind its success text fails.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "without await, the code after an async call runs at once, and try/catch does not catch its rejection"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can predict that try/catch does not catch the rejection of a promise that nobody awaits, so the success text appears.",
+        "inferredConcept": "An error of an asynchronous operation reaches the caller only if the caller waits for the result.",
+        "selectedReason": "The call returns a promise at once, so the next line shows the success text. The later rejection is unhandled and never enters the catch block.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "sendMail is an async function",
+          "sendMail(message);",
+          "sendMail rejects"
+        ],
+        "assumedKnowledge": [
+          "try/catch catches a promise rejection only when the promise is awaited."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "setup": "A generated Python app runs on your laptop. A colleague clones the repository and gets this:\n```log\n$ pip install -r requirements.txt\nSuccessfully installed python-dotenv-1.0.1\n$ python app.py\nModuleNotFoundError: No module named 'requests'\n```",
+      "question": "Which earlier action of yours best explains the error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "You upgraded requests to a newer version"
+        },
+        {
+          "label": "B",
+          "text": "You listed requests without a version number"
+        },
+        {
+          "label": "C",
+          "text": "You installed requests by hand in the terminal"
+        },
+        {
+          "label": "D",
+          "text": "You pinned a version of requests that pip cannot find"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a package that is on the developer's machine and not in the files of the app.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "pip install adds a package to the local environment and does not change requirements.txt",
+          "pip installs each package that requirements.txt lists, or stops with an error"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read an install log and trace a missing module to a dependency that was installed locally but never recorded.",
+        "inferredConcept": "A dependency that exists only on one machine and not in the manifest breaks each other installation.",
+        "selectedReason": "The install succeeded and did not include requests, so the file does not list it. The app still runs on my laptop, so requests was installed there directly.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "runs on your laptop",
+          "Successfully installed python-dotenv-1.0.1",
+          "No module named 'requests'"
+        ],
+        "assumedKnowledge": [
+          "pip install -r installs what the file lists, and a manual pip install does not change the file.",
+          "pip stops with an error when it cannot find a pinned version."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "setup": "An agent generated a Node app, and it runs on your laptop. Tomorrow, a client will clone the repository and start the app on a new computer.",
+      "question": "Which successful start best predicts that the client's start will work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On your laptop, from a new clone"
+        },
+        {
+          "label": "B",
+          "text": "On your staging server, after a redeploy"
+        },
+        {
+          "label": "C",
+          "text": "On a GitHub-hosted runner, in a workflow"
+        },
+        {
+          "label": "D",
+          "text": "On your laptop, after a system restart"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the start that shows if an app runs on a machine that never ran it.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a GitHub-hosted runner is a new virtual machine for each job, with nothing from your earlier runs",
+          "a laptop and a staging server keep packages and settings from earlier runs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can pick the test environment that shares the least hidden state with the developer machine.",
+        "inferredConcept": "A test predicts a result only as well as its environment matches the target environment.",
+        "selectedReason": "A GitHub-hosted runner is a fresh machine that gets the code from the repository, so uncommitted files, local environment variables and global packages of my laptop cannot help it.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "clone the repository",
+          "on a new computer"
+        ],
+        "assumedKnowledge": [
+          "A GitHub-hosted runner is a new virtual machine for each job.",
+          "A new clone on the same laptop still uses its global packages, environment variables and local services.",
+          "A staging server keeps configuration from earlier deployments."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "setup": "A generated Node app starts on your Mac. You copy its complete folder to a Linux computer, and this happens there:\n```log\n$ ls\napp.js  orderTotal.js  package.json\n$ node app.js\nError: Cannot find module './ordertotal'\n```",
+      "question": "Which difference between the Mac and the Linux computer most likely explains the error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The globally installed npm packages"
+        },
+        {
+          "label": "B",
+          "text": "The path separator of the system"
+        },
+        {
+          "label": "C",
+          "text": "The case sensitivity of file names"
+        },
+        {
+          "label": "D",
+          "text": "The installed version of Node"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a start failure from a difference between two computers that run the same files.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a Mac normally ignores upper and lower case in file names, and Linux does not",
+          "a module path that starts with \"./\" is a file of the project, and Mac and Linux both write paths with a slash"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare the requested module name with the file list and find a letter-case mismatch that macOS hides.",
+        "inferredConcept": "A tolerant environment can hide a defect that a stricter environment shows.",
+        "selectedReason": "The file is orderTotal.js, and the import asks for ./ordertotal. The default file system of macOS ignores case, and the usual Linux file systems do not.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "orderTotal.js",
+          "Cannot find module './ordertotal'"
+        ],
+        "assumedKnowledge": [
+          "The default macOS file system ignores the case of file names, and Linux file systems normally do not."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "setup": "An AI-generated React calendar loads its entries from an API. A screenshot test clicks Delete, and the page matches the design. After a reload, the entry is back. The click runs only this function:\n```javascript\nfunction deleteEntry(id) {\n  setEntries(\n    entries.filter((entry) => entry.id !== id)\n  );\n}\n```",
+      "question": "Why does the deleted entry come back?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The filter keeps the entry with this id"
+        },
+        {
+          "label": "B",
+          "text": "The function never tells the server to delete it"
+        },
+        {
+          "label": "C",
+          "text": "The browser shows a cached copy of the page"
+        },
+        {
+          "label": "D",
+          "text": "React saves the old state and restores it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that stays possible after a test of the look passed.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "React state lives in the memory of the open page, and a change of it sends nothing to the server"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a handler changes only client state and never the stored data.",
+        "inferredConcept": "A change of the local view is not a change of the source of truth.",
+        "selectedReason": "The function only calls setEntries. The API still has the entry, and the reload fetches it again.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "loads its entries from an API",
+          "The click runs only this function",
+          "setEntries("
+        ],
+        "assumedKnowledge": [
+          "React state exists only in the memory of the page, and a reload discards it."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "setup": "An AI tool wrote this sign-up code. It passes ten tests, and each test uses a new email. The accounts object also holds the paid orders:\n```javascript\nfunction signUp(email, name) {\n  accounts[email] = { name, orders: [] };\n  saveAccounts(accounts);\n}\n```",
+      "question": "What happens when a customer signs up again with the same email?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The old account stays, and nothing changes"
+        },
+        {
+          "label": "B",
+          "text": "The new account erases the saved orders"
+        },
+        {
+          "label": "C",
+          "text": "A second account with the same email appears"
+        },
+        {
+          "label": "D",
+          "text": "The assignment throws a duplicate key error"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the costly fault in a case that the passed tests did not try.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "an assignment to an existing key of a JavaScript object replaces the old value"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read an unconditional write to a keyed object and predict the loss of the old value.",
+        "inferredConcept": "A write without an existence check overwrites the existing record.",
+        "selectedReason": "The assignment replaces the value under the same key with an object whose orders list is empty, and saveAccounts stores that.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "accounts[email] = { name, orders: [] };",
+          "saveAccounts(accounts);",
+          "The accounts object also holds the paid orders"
+        ],
+        "assumedKnowledge": [
+          "An assignment to an existing key of a JavaScript object replaces the value without an error."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "setup": "An AI tool built the dice game that you specified. It starts, and a few turns run without errors. Each roll comes from this line:\n```javascript\nconst roll = Math.floor(Math.random() * 6);\n```",
+      "question": "Which rule of your spec can never take effect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A roll of three counts double"
+        },
+        {
+          "label": "B",
+          "text": "A roll of one ends the turn"
+        },
+        {
+          "label": "C",
+          "text": "Two equal rolls in a row cost a point"
+        },
+        {
+          "label": "D",
+          "text": "A roll of six wins a bonus turn"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which requested rule a generated game never reaches, although the game runs.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "Math.random() returns a number from 0 up to but not including 1, and Math.floor() rounds down"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the range of a random integer expression and see the off-by-one error against a six-sided die.",
+        "inferredConcept": "Compare the range of values that code can produce with the range that the requirement needs.",
+        "selectedReason": "Math.random() is at least 0 and less than 1, so the expression gives 0 to 5. A six never occurs.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Math.floor(Math.random() * 6)",
+          "Each roll comes from this line"
+        ],
+        "assumedKnowledge": [
+          "Math.random() never returns 1, and Math.floor rounds down."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "setup": "The M key must open the menu, and the S key the search. After one generated repair, only M works. After the next one, only S works. The code is now:\n```javascript\ndocument.onkeydown = handleMenuKey;\ndocument.onkeydown = handleSearchKey;\n```",
+      "question": "Why does each repair break the other shortcut?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The second assignment replaces the first one"
+        },
+        {
+          "label": "B",
+          "text": "The browser allows one shortcut per page"
+        },
+        {
+          "label": "C",
+          "text": "Both functions react to the same key"
+        },
+        {
+          "label": "D",
+          "text": "The first function stops the event for the second"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that moves between two parts after each repair.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a property holds one value, so a new assignment replaces the old value, also for an event handler such as onkeydown"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that an event handler property holds one function, so a second assignment removes the first handler.",
+        "inferredConcept": "A slot that holds one value loses the old value at each new assignment.",
+        "selectedReason": "document.onkeydown holds one function. The last assignment wins, so only the search key works now.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "document.onkeydown = handleMenuKey;",
+          "document.onkeydown = handleSearchKey;",
+          "only S works"
+        ],
+        "assumedKnowledge": [
+          "An on-event property keeps one handler, and addEventListener can register several."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "setup": "Two generated repairs of your reminder job failed without a message. Now the line send(user.email) logs \"TypeError: Cannot read properties of undefined (reading 'email')\".",
+      "question": "Which new fact can your third request give the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The value of user is undefined"
+        },
+        {
+          "label": "B",
+          "text": "The value of user.email is undefined"
+        },
+        {
+          "label": "C",
+          "text": "The value of user.email is an empty string"
+        },
+        {
+          "label": "D",
+          "text": "The value of send is undefined"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret an error message to find the new fact that separates the next request from a repeat.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "\"Cannot read properties of undefined (reading 'x')\" means that the value before .x is undefined",
+          "JavaScript reads a missing or empty property of an object with no error"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a JavaScript TypeError and name the value that is undefined.",
+        "inferredConcept": "An error about reading a property names the property, and the undefined value is the object before the dot.",
+        "selectedReason": "The runtime tried to read the property email on undefined. In the expression user.email the object is user, so user is undefined.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Cannot read properties of undefined (reading 'email')",
+          "send(user.email)"
+        ],
+        "assumedKnowledge": [
+          "In this error, the word in parentheses is the property that was read, and undefined is the object that it was read from"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "setup": "Your CSV export has been empty since the first version, and five repairs failed. The app lists all orders on screen. Your manager needs them tonight, in any format. The server has these routes:\n```javascript\napp.get('/orders', async (req, res) => {\n  res.json(await getOrders());\n});\napp.get('/export', async (req, res) => {\n  res.send(joinRows(await getOrders()));\n});\n```",
+      "question": "How do you get the orders to your manager tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open /orders and save the response"
+        },
+        {
+          "label": "B",
+          "text": "Request /export with curl"
+        },
+        {
+          "label": "C",
+          "text": "Restore the version before the repairs"
+        },
+        {
+          "label": "D",
+          "text": "Call joinRows from a small script"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a way to the goal that does not depend on a repair that keeps failing.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a GET route that calls res.json sends its data to each client that opens the URL",
+          "curl and a browser get the same response from a route"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see which code path is known to work and use it instead of one more repair of the broken path.",
+        "inferredConcept": "When a deadline is near, meet the real need through a part that already works and go around the broken part.",
+        "selectedReason": "Both routes call getOrders, and the screen shows that the order data is available. The only extra step of the export is joinRows, so /orders gives the data without the suspect step, and JSON is acceptable.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The app lists all orders on screen",
+          "in any format",
+          "has been empty since the first version",
+          "res.json(await getOrders());"
+        ],
+        "assumedKnowledge": [
+          "A GET route that returns JSON can be opened in a browser and saved",
+          "A different client does not change what the server computes"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "setup": "An agent rewrote your order total. oldTotal is correct, and it can stay one more week.\n```javascript\nfunction getTotal(order) {\n  try {\n    return newTotal(order);\n  } catch (err) {\n    return oldTotal(order);\n  }\n}\n```",
+      "question": "Which change exposes wrong new totals on live orders without charging customers for them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Call both, return oldTotal, and log any difference"
+        },
+        {
+          "label": "B",
+          "text": "Call oldTotal in the try block, and newTotal in the catch"
+        },
+        {
+          "label": "C",
+          "text": "Log err in the catch block, and alert the team"
+        },
+        {
+          "label": "D",
+          "text": "Return newTotal only if its result is a number"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a wide release of new code while a correct old version makes its faults visible and cheap.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a catch block runs only when the code throws, and a wrong return value throws nothing"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a parallel run of old and new code, where the old result stays in use and differences go to the log.",
+        "inferredConcept": "Shadow comparison: run the replacement beside the trusted version and compare the outputs before the switch.",
+        "selectedReason": "A wrong number throws no error, so only a comparison with the correct total reveals it. The return of oldTotal keeps the charge correct.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "oldTotal is correct",
+          "without charging customers for them",
+          "} catch (err) {"
+        ],
+        "assumedKnowledge": [
+          "A catch block runs only on a thrown error, and a wrong value does not throw"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "setup": "After a month with no import errors in the server log, a teammate wants to roll your import page out to everyone. The page contains this code:\n```javascript\nbutton.addEventListener('click', () => {\n  for (const row of rows) {\n    try {\n      items.push(parseRow(row));\n    } catch (err) {\n      console.error('Row skipped', err);\n    }\n  }\n});\n```",
+      "question": "Why can rows go missing while the server log stays clean?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The messages appear only in the user's console"
+        },
+        {
+          "label": "B",
+          "text": "The server drops the bad rows and returns a 200"
+        },
+        {
+          "label": "C",
+          "text": "The catch block discards the error before it is logged"
+        },
+        {
+          "label": "D",
+          "text": "The server writes console.error output to another file"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a hidden fault gets no reports before a team uses that silence to widen a release.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a click handler of a page runs in the browser, and console.error prints to the console of that browser"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell that code in a click handler runs in the browser, so its console output stays on the machine of the user.",
+        "inferredConcept": "A log shows only the errors of the place where the code runs, so an empty log is no proof of success elsewhere.",
+        "selectedReason": "The handler is on a button in the page, so it runs in the browser. There console.error writes to the developer console of that user, and the server gets nothing.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The page contains this code",
+          "button.addEventListener('click'",
+          "console.error('Row skipped', err);"
+        ],
+        "assumedKnowledge": [
+          "DOM event handlers run in the browser",
+          "console.error in a browser writes to the local developer console and not to the server"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "setup": "Your new login page worked for five teammates. The app has 2,000 users, with ids from 1 to 2000. If the page fails for everyone who gets it, you can help 20 users today. A feature flag decides who gets the page.",
+      "question": "Which flag condition releases the page to as many users as you can help?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "user.id % 100 < 20"
+        },
+        {
+          "label": "B",
+          "text": "user.id % 100 === 0"
+        },
+        {
+          "label": "C",
+          "text": "user.id % 2000 > 20"
+        },
+        {
+          "label": "D",
+          "text": "user.id % 20 === 0"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a release that is as wide as the help that you can give after a small friendly test.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the % operator gives the remainder of a division, so id % n === 0 selects one of every n ids"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can size a gradual rollout by the support capacity and check which users a modulo condition selects.",
+        "inferredConcept": "Limit the reach of a release to the number of failures that you can handle, and verify the size of the selected group.",
+        "selectedReason": "user.id % 100 === 0 is true for 100, 200 and so on up to 2000. That is 20 users, which equals the capacity.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "2,000 users, with ids from 1 to 2000",
+          "you can help 20 users today",
+          "as many users as you can help"
+        ],
+        "assumedKnowledge": [
+          "The remainder operator %, and how large a share of ids a condition on it selects"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "setup": "An agent rewrote the price calculation that ships inside both your website and your mobile app. You checked five prices. Both releases are due by Friday, and users of either one can report a wrong price.",
+      "question": "Which schedule gets early feedback and keeps a wrong price easy to correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Website and mobile app on Monday"
+        },
+        {
+          "label": "B",
+          "text": "Mobile app on Monday, website on Friday"
+        },
+        {
+          "label": "C",
+          "text": "Website on Monday, mobile app on Friday"
+        },
+        {
+          "label": "D",
+          "text": "Website and mobile app on Friday"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the order of two releases by which one you can still correct.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a website serves new code on the next page load, and an installed app keeps its old code until the user updates it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can order releases by how fast each platform can be corrected.",
+        "inferredConcept": "Release first where a change is quick to reverse, and use what you learn before the release that is hard to reverse.",
+        "selectedReason": "A website is corrected with one deployment. A mobile app needs a new build, often a store review, and an update on each phone. Website first gives reports from Monday on, and the correction goes into the app before Friday.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "ships inside both your website and your mobile app",
+          "early feedback",
+          "easy to correct"
+        ],
+        "assumedKnowledge": [
+          "A deployed website is corrected for all users at once",
+          "A released mobile app stays on phones until a store release and an update by the user"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "setup": "You checked two generated functions separately, and both results looked right. Then you connected them:\n```javascript\n// Check 1: the user types 2\nreadQuantity(); // \"2\"\n\n// Check 2\naddFreeItem(2); // 3\n\n// Connected: the user types 2\naddFreeItem(readQuantity()); // \"21\"\n```",
+      "question": "What did the two separate checks miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`readQuantity` reads the input before the user finishes"
+        },
+        {
+          "label": "B",
+          "text": "`addFreeItem` runs twice when it gets a function call"
+        },
+        {
+          "label": "C",
+          "text": "`addFreeItem` fails for each quantity with more than one digit"
+        },
+        {
+          "label": "D",
+          "text": "`addFreeItem` never got the type that `readQuantity` returns"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why two joined parts give a wrong result after each one passed its own check.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "in JavaScript, \"2\" is a string, and + joins text when one side is a string"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see from call results that one function returns a string and the other was tried only with a number.",
+        "inferredConcept": "Separate checks prove little about a connection when the test input differs from the real output of the other part.",
+        "selectedReason": "The first check returned \"2\" with quotes, a string. The second check used the number 2. With a string, + 1 joins the text and gives \"21\", and no check tried that input.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "readQuantity(); // \"2\"",
+          "addFreeItem(2); // 3",
+          "addFreeItem(readQuantity()); // \"21\""
+        ],
+        "assumedKnowledge": [
+          "In JavaScript, + between a string and a number joins them as text"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "setup": "An agent cleans up your page. It proposes to remove aria-label=\"Delete invoice\" from a button that shows only an icon, because no CSS or JavaScript in the repository uses the attribute.",
+      "question": "Which user can best tell you what this removal breaks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user who zooms the page to 200%"
+        },
+        {
+          "label": "B",
+          "text": "A user who blocks JavaScript in the browser"
+        },
+        {
+          "label": "C",
+          "text": "A user who works with a screen reader"
+        },
+        {
+          "label": "D",
+          "text": "A user who browses on a slow connection"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the person who has the missing fact before you accept a removal that an agent proposes.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a screen reader announces aria-label as the name of an element, and the browser does not show it on the page"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that aria-label gives a control its name for assistive technology, although no code of the project reads it.",
+        "inferredConcept": "Code without a reference in the repository can still have a consumer outside it.",
+        "selectedReason": "A screen reader announces the aria-label as the name of the button. An icon has no text, so without the label the user hears only \"button\".",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "aria-label=\"Delete invoice\"",
+          "a button that shows only an icon"
+        ],
+        "assumedKnowledge": [
+          "aria-label has no visible effect and is read by assistive technology such as screen readers"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "setup": "A client starts your app on Linux with their own maps key ready. The app stops at this line in app.py:\n```python\nmaps_key = os.environ['MAPS_KEY']\n```\nThe error is \"KeyError: 'MAPS_KEY'\".",
+      "question": "What do you tell the client to do before the next start?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Save their key in a file named MAPS_KEY"
+        },
+        {
+          "label": "B",
+          "text": "Run \"export MAPS_KEY=their-key\" in the terminal"
+        },
+        {
+          "label": "C",
+          "text": "Replace MAPS_KEY in the brackets with their key"
+        },
+        {
+          "label": "D",
+          "text": "Run \"pip install MAPS_KEY\" in the terminal"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose how another person supplies a setting that exists only on the developer's machine.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "os.environ reads environment variables by name, and export sets one in a Linux terminal"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes that os.environ reads an environment variable and knows how to set one in a Linux shell.",
+        "inferredConcept": "A program takes configuration and secrets from the environment of its process, so the person who runs it must set them there.",
+        "selectedReason": "os.environ holds the environment variables of the process. The KeyError says that MAPS_KEY is not one of them, and export sets it for programs started from that shell.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "os.environ['MAPS_KEY']",
+          "KeyError: 'MAPS_KEY'",
+          "on Linux"
+        ],
+        "assumedKnowledge": [
+          "os.environ maps the names of environment variables to their values",
+          "export sets an environment variable for child processes of a shell"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "setup": "An agent generated an Android app. Its Buy button calls the URL \"/api/tikets\", but the server has only the route \"/api/tickets\". You build the app, install it on a phone and start to use it.",
+      "question": "What is the first sign of the typo?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A compiler error for the unknown route"
+        },
+        {
+          "label": "B",
+          "text": "A build warning about the wrong URL"
+        },
+        {
+          "label": "C",
+          "text": "A crash when the app starts"
+        },
+        {
+          "label": "D",
+          "text": "A 404 response after a tap on Buy"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which fault a successful build of a generated phone app leaves hidden.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a compiler does not check if the URL in a string exists on the server"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a wrong URL in a client passes the build and fails only when the request is sent.",
+        "inferredConcept": "A compiler does not check a string against an external system, so such an error appears only at run time on the path that uses it.",
+        "selectedReason": "The URL is a string to the compiler. The request goes out only on a tap on Buy, and the server then answers 404 because it has no such route.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Its Buy button calls the URL \"/api/tikets\"",
+          "the server has only the route \"/api/tickets\""
+        ],
+        "assumedKnowledge": [
+          "A compiler does not compare URL strings with the routes of a server",
+          "A server returns 404 for a path with no route"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "setup": "One commit from an agent adds three features and changes 300 lines in six files. A test fails on that commit and passes on the commit before it. You run git bisect to find the cause.",
+      "question": "What is the smallest thing that git bisect can blame for this failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A single file"
+        },
+        {
+          "label": "B",
+          "text": "A single commit"
+        },
+        {
+          "label": "C",
+          "text": "A single line"
+        },
+        {
+          "label": "D",
+          "text": "A single feature"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how far a search for a fault can narrow when several additions share one commit.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "git bisect tests whole commits and names the first bad one"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that git bisect works on whole commits, so a large mixed commit limits what it can tell.",
+        "inferredConcept": "A search through history is only as precise as the units that were recorded, so small commits make faults easier to locate.",
+        "selectedReason": "Bisect checks out commits and marks each one good or bad. Its result is the first bad commit, and it never looks inside that commit.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "git bisect",
+          "One commit from an agent adds three features and changes 300 lines in six files."
+        ],
+        "assumedKnowledge": [
+          "git bisect does a binary search over commits and reports the first bad one"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "setup": "An agent rewrote the query behind your notes page:\n```diff\n-SELECT * FROM notes\n+SELECT notes.id, notes.title,\n+  notes.created_at AS date\n+FROM notes\n+JOIN users ON users.id = notes.user_id\n+ORDER BY notes.title\n```\nThe table still holds 40 notes. The old query returned all 40, but the new one returns 28.",
+      "question": "Which part of the rewrite removed the 12 notes from the result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Selecting columns by name"
+        },
+        {
+          "label": "B",
+          "text": "Joining the users table"
+        },
+        {
+          "label": "C",
+          "text": "Renaming the date column"
+        },
+        {
+          "label": "D",
+          "text": "Sorting by title"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which of several changes made at the same time explains a new fault.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a plain SQL JOIN drops each row that has no match in the other table, and ORDER BY, an alias and a column list keep every row"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads a SQL diff and knows that an inner join drops rows with no match in the other table.",
+        "inferredConcept": "An inner join also acts as a filter, while projection, aliases and sorting keep every row.",
+        "selectedReason": "JOIN without a qualifier is an inner join. A note whose user_id is NULL or matches no user disappears, and no other change can drop a row.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "+JOIN users ON users.id = notes.user_id",
+          "The old query returned all 40, but the new one returns 28."
+        ],
+        "assumedKnowledge": [
+          "JOIN means INNER JOIN and keeps only rows with a match",
+          "A column list, an alias and ORDER BY do not change the number of rows"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "setup": "Your member list app is stable, and now it needs an event sign-up page. An AI agent will do the work in a sandbox that starts empty. You can give it one thing from the current app.",
+      "question": "What do you put into the sandbox to make the task easiest for the agent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The package.json and its lock file"
+        },
+        {
+          "label": "B",
+          "text": "The database schema and its migrations"
+        },
+        {
+          "label": "C",
+          "text": "The production build of the app"
+        },
+        {
+          "label": "D",
+          "text": "A clone of the Git repository"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the starting point that lets an agent extend a stable app and not build it again.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a Git clone holds the source code, a production build holds bundled output, package.json names dependencies, and a schema describes tables"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an agent needs the source code of the project to extend it, and that a clone brings the related files too.",
+        "inferredConcept": "Someone who extends an existing system works best from its complete source, which shows the patterns, the dependencies and the data model together.",
+        "selectedReason": "The page must fit into the existing code. A clone gives the source to edit, and normally the manifest, the lock file and the migrations with it.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "now it needs an event sign-up page",
+          "a sandbox that starts empty",
+          "You can give it one thing from the current app."
+        ],
+        "assumedKnowledge": [
+          "A repository normally holds the source, the package manifest and the migrations",
+          "A production build is bundled output that is hard to edit"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "setup": "Your laptop runs a generated app and its API. Eight teammates try the app on your laptop, and the orders load. A ninth opens the page from her own laptop over the network. The page appears, but its console says:\n```log\nGET http://localhost:3000/api/orders\nnet::ERR_CONNECTION_REFUSED\n```",
+      "question": "Why do the orders fail to load only for the ninth teammate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your firewall blocks her request to the API"
+        },
+        {
+          "label": "B",
+          "text": "Your API accepts no more than eight users"
+        },
+        {
+          "label": "C",
+          "text": "Her browser looks for the API on her laptop"
+        },
+        {
+          "label": "D",
+          "text": "Her account has no permission to read orders"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that only one of many checks shows, by the computer that each check used.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "localhost means the computer that makes the request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds a hard-coded localhost address as the cause of a failure that only remote visitors see.",
+        "inferredConcept": "localhost always means the machine that makes the request, so an address that works on the host fails on any other device.",
+        "selectedReason": "Code in the page runs in her browser, where localhost is her own laptop. Nothing listens on port 3000 there, so the connection is refused.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "A ninth opens the page from her own laptop over the network.",
+          "GET http://localhost:3000/api/orders",
+          "net::ERR_CONNECTION_REFUSED"
+        ],
+        "assumedKnowledge": [
+          "localhost resolves to the machine that makes the request",
+          "Frontend code runs in the browser of the visitor"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "setup": "An AI tester reports four bugs in this sign-up form. You compare each report with the code:\n```html\n<form action=\"/signup\" method=\"post\">\n  <label>Email\n    <input type=\"email\" name=\"email\">\n  </label>\n  <label>Password\n    <input type=\"password\" name=\"pw\">\n  </label>\n  <input type=\"checkbox\" name=\"news\"> Send news\n  <button>Sign up</button>\n</form>\n```",
+      "question": "Which of the four reports describes a real bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A click on \"Send news\" does not tick the checkbox"
+        },
+        {
+          "label": "B",
+          "text": "The form accepts an email address without an @"
+        },
+        {
+          "label": "C",
+          "text": "A click on \"Sign up\" does not submit the form"
+        },
+        {
+          "label": "D",
+          "text": "The password is readable while the user is typing it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the bug reports of an AI tester by comparing each one with the code.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a label connects its text to an input, and plain text beside an input does not",
+          "a button in a form submits the form by default",
+          "the input types email and password check for an @ and hide the characters"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads form markup, predicts what the browser does, and separates a true bug report from false ones.",
+        "inferredConcept": "Text next to a form control belongs to the control only when a label connects them, while other native behavior comes for free.",
+        "selectedReason": "\"Send news\" is plain text outside a label, so a click on it does nothing to the checkbox. The browser already handles the other three cases.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "<input type=\"checkbox\" name=\"news\"> Send news"
+        ],
+        "assumedKnowledge": [
+          "A click on a label activates its control, and a click on plain text does not",
+          "type=\"email\" makes the browser validate the address on submit",
+          "A button in a form submits by default",
+          "type=\"password\" masks the characters"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "setup": "You prompted an AI: \"Make the text of the Cancel button red.\" It wrote this code, but the text stays black:\n```html\n<style>\n  .cancel { color: red; }\n</style>\n<button id=\"cancel\">Cancel</button>\n```",
+      "question": "What is the smallest edit that turns the text red?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Change .cancel to #cancel in the rule"
+        },
+        {
+          "label": "B",
+          "text": "Change color to font-color in the rule"
+        },
+        {
+          "label": "C",
+          "text": "Change red to #ff0000 in the rule"
+        },
+        {
+          "label": "D",
+          "text": "Ask for red text again, and regenerate the code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the edit that makes a generated CSS rule match its element.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "in a CSS selector, a dot selects a class and a # selects an id",
+          "the CSS property color sets the text color, and red is a valid value"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a class selector does not match an element that has only an id, and corrects the selector.",
+        "inferredConcept": "A style rule takes effect only when its selector matches the element, so check the match before the declaration.",
+        "selectedReason": "A dot selects a class and a hash selects an id. The button has only the id cancel, so #cancel makes the rule match.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          ".cancel { color: red; }",
+          "<button id=\"cancel\">Cancel</button>"
+        ],
+        "assumedKnowledge": [
+          "In CSS, . selects a class and # selects an id",
+          "color is the property for the color of text"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "setup": "You prompted an AI: \"Sort the releases by name.\" It wrote this line:\n```javascript\nreleases.sort((a, b) => a.name.localeCompare(b.name));\n```\nThe page lists release-1, release-10, release-2. You wanted release-2 before release-10.",
+      "question": "Why does release-10 come before release-2?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code returns nothing, so the list stays unsorted"
+        },
+        {
+          "label": "B",
+          "text": "The code swaps a and b, which reverses the list"
+        },
+        {
+          "label": "C",
+          "text": "The prompt gives no direction, so the sort picks one"
+        },
+        {
+          "label": "D",
+          "text": "The prompt asks for name order, which compares text"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a prompt that asked for another sort order than the one you wanted.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a text sort compares character by character, so the text \"10\" comes before the text \"2\"",
+          "comparing a with b sorts in ascending order",
+          "an arrow function without braces returns its expression"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a text sort compares characters and not numbers, and sees that the code did what the prompt asked.",
+        "inferredConcept": "Numbers inside text sort character by character unless somebody asks for a numeric order.",
+        "selectedReason": "localeCompare without the numeric option compares text. The character 1 of release-10 comes before the 2 of release-2, so the code gives the name order that the prompt asked for.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Sort the releases by name.",
+          "a.name.localeCompare(b.name)",
+          "release-1, release-10, release-2"
+        ],
+        "assumedKnowledge": [
+          "Text comparison goes character by character, so \"10\" comes before \"2\"",
+          "An arrow function without braces returns its expression",
+          "a before b in a comparator gives ascending order"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "setup": "Last month, an agent generated your signup API from docs/prompt.md. Today you merge and deploy only this change, with no new agent run:\n```diff\n--- a/docs/prompt.md\n+++ b/docs/prompt.md\n@@ -4 +4 @@\n-Reject users under 16.\n+Reject users under 18.\n```",
+      "question": "What does the API most likely do when a 17-year-old signs up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It rejects the user, because the build updates the code"
+        },
+        {
+          "label": "B",
+          "text": "It accepts the user, because its code did not change"
+        },
+        {
+          "label": "C",
+          "text": "It rejects the user, because it loads the new limit"
+        },
+        {
+          "label": "D",
+          "text": "It returns a 500, because the code and prompt disagree"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a corrected request from corrected code when a rule changes.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a server runs its code, and neither the server nor a build applies the text of a Markdown prompt",
+          "a 500 reports an error on the server"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an edit to a generation prompt does not change the running behavior until somebody regenerates or edits the code.",
+        "inferredConcept": "A change to the source of a generated artifact has no effect until the artifact is generated again.",
+        "selectedReason": "The deployed code still holds the limit of 16 from the first generation, so a 17-year-old passes the check.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "merge and deploy only this change, with no new agent run",
+          "-Reject users under 16."
+        ],
+        "assumedKnowledge": [
+          "A normal build compiles the code and does not regenerate it from a prompt document.",
+          "An API does not read its generation prompt at run time."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "setup": "A colleague deploys your web app from her laptop. She runs npm ci, npm test, npm run build and aws s3 sync. She leaves tomorrow, and you take over with a fresh clone of the repository.",
+      "question": "Which command is most important to try yourself while she is still here?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "npm run build"
+        },
+        {
+          "label": "B",
+          "text": "npm ci"
+        },
+        {
+          "label": "C",
+          "text": "aws s3 sync"
+        },
+        {
+          "label": "D",
+          "text": "npm test"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the handover exercise that shows if a new person can release a repair without the builder.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the AWS CLI needs credentials with permission on the account, and a clone of the repository does not contain them",
+          "npm ci, npm test and npm run build run on the files of the repository"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that the upload needs AWS credentials and permissions that a clone does not contain.",
+        "inferredConcept": "In a handover, first test the step that depends on access outside the repository, while the owner can still help.",
+        "selectedReason": "The three npm commands work from files in the clone, but the upload needs credentials and bucket permissions that you possibly do not have. She can help to arrange those only before she leaves.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "from her laptop",
+          "She leaves tomorrow",
+          "a fresh clone of the repository"
+        ],
+        "assumedKnowledge": [
+          "aws s3 sync needs AWS credentials with rights on the bucket.",
+          "Credentials are not kept in a repository.",
+          "npm ci, npm test and npm run build normally need only the repository and the package registry."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "setup": "A colleague who cannot code built four tools with an AI app builder. All four work today.\n| Tool | In use | Code |\n| --- | --- | --- |\n| Login prototype | Until Friday | 12 screens |\n| Help page | All year | Static HTML |\n| Stock dashboard | All year | Calls a vendor API |\n| Unit converter | All year | 900 lines, no network |",
+      "question": "Which tool most needs a developer who can maintain it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The login prototype"
+        },
+        {
+          "label": "B",
+          "text": "The help page"
+        },
+        {
+          "label": "C",
+          "text": "The unit converter"
+        },
+        {
+          "label": "D",
+          "text": "The stock dashboard"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a tool that needs a developer for later repairs from tools that can end or run unchanged.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a vendor can change or retire its API, and code that calls it then breaks without an edit",
+          "static HTML and code without network calls depend on no outside service"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can judge the maintenance risk of a tool from its lifetime and its external dependencies, not from its size.",
+        "inferredConcept": "Software that depends on an external system for a long time needs maintenance even when nobody changes it.",
+        "selectedReason": "The dashboard runs all year and depends on an API that the vendor can change or stop, so it can break without a change on your side.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "| Stock dashboard | All year | Calls a vendor API |",
+          "900 lines, no network",
+          "Until Friday"
+        ],
+        "assumedKnowledge": [
+          "Vendor APIs change, expire keys and go down.",
+          "Self-contained code with stable rules keeps its behavior."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "setup": "A colleague follows your README on her laptop:\n```log\n$ npm ci\nadded 212 packages in 9s\n$ npm run build\n> tsc\nsh: tsc: command not found\n```\nOn your laptop, the same commit builds with the same two commands.",
+      "question": "What most likely makes the build work on your laptop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your tsconfig.json is different"
+        },
+        {
+          "label": "B",
+          "text": "Your npm version is newer"
+        },
+        {
+          "label": "C",
+          "text": "You installed TypeScript globally"
+        },
+        {
+          "label": "D",
+          "text": "Your dist folder has old output"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why setup notes that work for their author fail for the first other developer.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a global npm install puts a command on one computer, and package.json does not record it",
+          "tsc is the command of the TypeScript compiler",
+          "\"command not found\" says that the shell cannot find the program"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a missing command to a tool that is installed globally on one machine and not declared in the project.",
+        "inferredConcept": "An undeclared dependency on the global environment of one machine makes a build that works only there.",
+        "selectedReason": "The install did not put tsc into node_modules/.bin, so the project does not declare TypeScript. Your shell then finds tsc on the PATH, which a global installation explains.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "sh: tsc: command not found",
+          "the same commit builds with the same two commands"
+        ],
+        "assumedKnowledge": [
+          "tsc is the command of the TypeScript package.",
+          "npm scripts search node_modules/.bin and then the PATH.",
+          "npm ci installs exactly what the lockfile declares."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "setup": "The product owner accepts any orders API that meets the spec. Each response is JSON. An unknown order returns a client error, and a new order returns a success status. An agent tests the API against this spec.",
+      "question": "Which result can the agent report as a bug without asking the owner?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new order returns a 201"
+        },
+        {
+          "label": "B",
+          "text": "An unknown order returns a 500"
+        },
+        {
+          "label": "C",
+          "text": "An unknown order returns a 404"
+        },
+        {
+          "label": "D",
+          "text": "A list of 500 orders takes two seconds"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a comparison with a complete written goal from the choice of the goal.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "HTTP status codes: 2xx is success, 4xx is a client error and 5xx is a server error"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can map status codes to their classes and compare a result with a written spec.",
+        "inferredConcept": "A tester can call a result a defect only when it contradicts a stated requirement.",
+        "selectedReason": "A 500 is a server error, and the spec requires a client error for an unknown order.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "An unknown order returns a client error",
+          "The product owner accepts any orders API that meets the spec."
+        ],
+        "assumedKnowledge": [
+          "4xx codes are client errors, 5xx codes are server errors and 2xx codes are success."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "setup": "Your chat with an agent mentions two users, Eva Berg and Tom Ito. The agent wrote this function, and it works for both:\n```javascript\nfunction initials(user) {\n  const parts = user.name.split(' ');\n  return parts[0][0] + parts[1][0];\n}\n```",
+      "question": "For which new user does this function throw an error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user named Ana Maria Silva"
+        },
+        {
+          "label": "B",
+          "text": "A user named li wei"
+        },
+        {
+          "label": "C",
+          "text": "A user named Zoë Ng"
+        },
+        {
+          "label": "D",
+          "text": "A user named Sukarno"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which input breaks code that an agent fitted to the examples in a chat.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "an array index that does not exist gives undefined, and reading a property of undefined throws a TypeError"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a string split and see that a name of one word leaves the second element undefined.",
+        "inferredConcept": "Code that fits only the examples at hand fails on an input that breaks their hidden shape.",
+        "selectedReason": "Sukarno has no space, so parts[1] is undefined, and the read of [0] on undefined throws a TypeError.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "const parts = user.name.split(' ');",
+          "return parts[0][0] + parts[1][0];"
+        ],
+        "assumedKnowledge": [
+          "split returns one element when the separator is absent.",
+          "An index past the end of an array gives undefined.",
+          "A property read on undefined throws a TypeError."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "setup": "You asked an agent to charge a late fee on unpaid invoices. The accountant, who knows the fee rules, is on leave. The agent wrote:\n```javascript\nfunction addLateFee(invoice) {\n  if (invoice.paidAt = null) {\n    invoice.total += 25;\n  }\n}\n```",
+      "question": "Which fault can you confirm before the accountant returns?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fee becomes part of the total"
+        },
+        {
+          "label": "B",
+          "text": "The fee is a fixed amount of 25"
+        },
+        {
+          "label": "C",
+          "text": "The fee also reaches paid invoices"
+        },
+        {
+          "label": "D",
+          "text": "The fee never reaches an unpaid invoice"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that knowledge of software shows from a choice that only knowledge of the subject can judge.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "in JavaScript, a single = assigns a value, and a condition whose value is null counts as false"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player spots an assignment in a condition, works out its effect, and separates a code bug from an open business rule.",
+        "inferredConcept": "A logic error is provable from the code and the stated intent, but a business rule needs the domain expert.",
+        "selectedReason": "The condition assigns null, and the value of the assignment is null, which is falsy. The body never runs, so no unpaid invoice gets the fee that you asked for.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "if (invoice.paidAt = null) {",
+          "charge a late fee on unpaid invoices",
+          "The accountant, who knows the fee rules, is on leave."
+        ],
+        "assumedKnowledge": [
+          "A single equals sign assigns in JavaScript.",
+          "An assignment expression returns the assigned value.",
+          "null is falsy."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "setup": "An agent proposes three edits: move formatPrice.js to another folder, fix a rounding bug in formatPrice.js, and update the imports in Cart.jsx. CI must pass on every pull request, and you want few suspects when it fails.",
+      "question": "How do you split the three edits into pull requests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The move with the bug fix, then the imports"
+        },
+        {
+          "label": "B",
+          "text": "The move, then the bug fix, then the imports"
+        },
+        {
+          "label": "C",
+          "text": "The move with the imports, then the bug fix"
+        },
+        {
+          "label": "D",
+          "text": "The move, the bug fix and the imports together"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the smallest change that can pass a check, and not the smallest item on a list.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an import names the path of a file, so a moved file breaks the build until its imports change"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can split work into the smallest pull requests that each leave the project in a working state.",
+        "inferredConcept": "Keep edits that depend on each other in one change, and separate a behavior change from a structural change.",
+        "selectedReason": "The move breaks the imports until Cart.jsx changes, so those two belong together. The bug fix is independent, and its own pull request keeps the number of suspects small.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "CI must pass on every pull request",
+          "you want few suspects when it fails",
+          "update the imports in Cart.jsx"
+        ],
+        "assumedKnowledge": [
+          "A moved file breaks each import that uses the old path.",
+          "CI finds a broken import in the build or the tests."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "setup": "You edit three tracked files to add a photo upload, and you commit nothing. Then a test for the delete button fails:\n```log\n$ npm test\nFAIL src/deleteItem.test.js\n$ git stash\nSaved working directory and index state\nWIP on main: 3f2a91c Add item list\n$ npm test\nFAIL src/deleteItem.test.js\n```",
+      "question": "Which code most likely causes the failing delete test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Code that the stash restored"
+        },
+        {
+          "label": "B",
+          "text": "Code from an earlier commit"
+        },
+        {
+          "label": "C",
+          "text": "Your edit to a source file"
+        },
+        {
+          "label": "D",
+          "text": "Your edit to the test file"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose whether a fault is new or old by running the same test on the last committed version.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "git stash puts uncommitted edits aside and returns the tracked files to the last commit"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that git stash takes uncommitted edits out of the working tree, and uses that to clear the edits of blame.",
+        "inferredConcept": "If a failure stays after you remove a change, that change is not the cause.",
+        "selectedReason": "After the stash, the tracked files match the last commit, and the test still fails. So the fault is in code that was committed before your edits.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "You edit three tracked files",
+          "you commit nothing",
+          "$ git stash",
+          "FAIL src/deleteItem.test.js"
+        ],
+        "assumedKnowledge": [
+          "git stash saves uncommitted changes of tracked files and resets those files to HEAD."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "setup": "An AI model built a small Express API correctly. Your team wants to use it on four other backend services. In a benchmark, models failed more often in convention-heavy web frameworks than in minimal ones. You have time for one more trial.",
+      "question": "Which service is most likely to expose a weakness of the model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The Gin service"
+        },
+        {
+          "label": "B",
+          "text": "The Rails service"
+        },
+        {
+          "label": "C",
+          "text": "The Flask service"
+        },
+        {
+          "label": "D",
+          "text": "The FastAPI service"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a trial in the framework of your own work where a model is most likely to fail.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "Rails relies on conventions for names and files, and Flask, FastAPI, Gin and Express are minimal frameworks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes which web framework relies most on conventions and picks it as the trial that carries the most information.",
+        "inferredConcept": "Test a tool where failure is most probable, not where it resembles a case that already passed.",
+        "selectedReason": "Rails is the standard example of convention over configuration. Gin, Flask and FastAPI are light frameworks closer to Express.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "models failed more often in convention-heavy web frameworks than in minimal ones"
+        ],
+        "assumedKnowledge": [
+          "Rails depends on naming, folder and database conventions.",
+          "Gin, Flask and FastAPI leave the structure mostly to the developer."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "setup": "Only logged-in users may read invoices. An agent wrote the route and this test, which passes:\n```javascript\ntest('invoices without login', async () => {\n  const res = await request(app)\n    .get('/invoices');\n  expect(res.status).toBe(200);\n});\n```\nIn a private browser window, you can read every invoice.",
+      "question": "Why did the passing test not reveal this leak?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It calls a mock instead of the route"
+        },
+        {
+          "label": "B",
+          "text": "It ends before the response arrives"
+        },
+        {
+          "label": "C",
+          "text": "It treats a successful response as correct"
+        },
+        {
+          "label": "D",
+          "text": "It sends the request as a user who is logged in"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a test passes when the author of the code and of the test has one wrong idea.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "status 200 means success, and a refused request gets an error status such as 401",
+          "await waits for the response",
+          "a request is logged in only if it carries a cookie or a token",
+          "a mock is a replacement that the test sets up"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads a test, compares its expected value with the requirement, and sees that the test asserts the faulty behavior.",
+        "inferredConcept": "A green test proves only that the code matches the assertion, and the assertion itself can contradict the requirement.",
+        "selectedReason": "A request without login must get 401 or a similar rejection. The test expects 200, so it confirms the leak as the wanted result.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Only logged-in users may read invoices.",
+          "invoices without login",
+          "expect(res.status).toBe(200);"
+        ],
+        "assumedKnowledge": [
+          "Status 200 means success, and a refused anonymous request returns 401, 403 or a redirect.",
+          "A supertest request carries no login unless the test adds one."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "setup": "An agent insists that last night's backup worked, because the log says \"Backup complete\". The script ends like this:\n```python\ntry:\n    copy_database()\nexcept Exception:\n    pass\nprint(\"Backup complete\")\n```",
+      "question": "What does the log show if copy_database() raises an exception?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nothing, because the script stops there"
+        },
+        {
+          "label": "B",
+          "text": "The exception with its stack trace"
+        },
+        {
+          "label": "C",
+          "text": "The same line as after a good backup"
+        },
+        {
+          "label": "D",
+          "text": "The same line, followed by the exception"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict if the message that an AI cites as proof also appears after a failure.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a caught exception does not stop the script or print a stack trace",
+          "pass does nothing, and the code after the try statement runs next"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player traces a swallowed exception and sees that the success message proves nothing.",
+        "inferredConcept": "A handler that swallows errors makes failure look the same as success.",
+        "selectedReason": "The except block discards the exception, and execution continues with print. The log gets \"Backup complete\" in both cases.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "except Exception:\n    pass",
+          "print(\"Backup complete\")"
+        ],
+        "assumedKnowledge": [
+          "pass does nothing, and execution continues after a handled exception.",
+          "Python prints a stack trace only for an exception that nobody handles, unless code logs it."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "setup": "Orders without a discount value get the default of 10 percent. An agent wrote `const percent = order.discount || 10;` in JavaScript. A sales colleague who cannot read code calculates some orders by hand and compares them with the app.",
+      "question": "Which order gives her a different result from the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One with a discount of 10"
+        },
+        {
+          "label": "B",
+          "text": "One with a discount of null"
+        },
+        {
+          "label": "C",
+          "text": "One with a discount of 0"
+        },
+        {
+          "label": "D",
+          "text": "One with a discount of 100"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which worked case lets an expert who cannot read code find a fault.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "in JavaScript, 0 and null are falsy, and || then returns its right side"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds the input for which the || operator replaces a valid value with the default.",
+        "inferredConcept": "A default based on truthiness also replaces valid falsy values, so zero is a boundary case to test.",
+        "selectedReason": "0 is falsy in JavaScript, so the app uses 10 percent. The colleague sees an explicit discount of 0 and applies none.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Orders without a discount value get the default of 10 percent.",
+          "order.discount || 10"
+        ],
+        "assumedKnowledge": [
+          "|| returns its right side for each falsy left side, and 0 is falsy.",
+          "null stands for a missing value."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "setup": "An agent wrote this price calculation. The comments show the value that you logged after each step:\n```javascript\nconst text = row.price;       // \"1,200\"\nconst price = parseInt(text); // 1\nconst total = price + 50;     // 51\n```\nThe price in the imported file is correct.",
+      "question": "Why is the total 51 instead of 1250?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "parseInt stops reading at the comma"
+        },
+        {
+          "label": "B",
+          "text": "parseInt treats the comma as a decimal point"
+        },
+        {
+          "label": "C",
+          "text": "parseInt rounds a large number down"
+        },
+        {
+          "label": "D",
+          "text": "The addition runs before parseInt finishes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a conversion of text to a number returns only a part of the value.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "parseInt reads digits and stops at the first character that is not a digit",
+          "a normal function call finishes before the next line runs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player explains how parseInt handles a character that is not a digit and so finds the cause of a wrong total.",
+        "inferredConcept": "A lenient parser returns the valid prefix of its input and drops the rest with no error.",
+        "selectedReason": "parseInt reads digits until the first character that is not a digit. The comma ends the read after the 1.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "// \"1,200\"",
+          "// 1"
+        ],
+        "assumedKnowledge": [
+          "parseInt parses the leading digits and ignores the rest of the string.",
+          "parseInt knows no thousands separator and no decimal separator."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "setup": "You check the 50 prices in prices.ts by hand and commit the file. One price is wrong, so you ask an agent to correct it. The agent rewrites the whole file and does not commit it.",
+      "question": "Which command shows if the agent changed any other price?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "npx tsc --noEmit prices.ts"
+        },
+        {
+          "label": "B",
+          "text": "git diff prices.ts"
+        },
+        {
+          "label": "C",
+          "text": "git status prices.ts"
+        },
+        {
+          "label": "D",
+          "text": "git log prices.ts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the command that shows which checked lines a rewrite changed when only one line was wrong.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "git diff prints the changed lines of uncommitted files",
+          "git status names changed files, and git log lists commits",
+          "the TypeScript compiler checks types and not values"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player selects the Git command that compares the working copy with the committed version line by line.",
+        "inferredConcept": "Compare a change against a trusted baseline to see everything that changed, not only what was requested.",
+        "selectedReason": "git diff prices.ts lists the lines that differ between the working copy and the committed file, so each changed price is visible.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "commit the file",
+          "does not commit it",
+          "changed any other price"
+        ],
+        "assumedKnowledge": [
+          "git diff shows the content of uncommitted changes.",
+          "git status names changed files only, git log lists commits, and tsc checks types."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "setup": "This script crashes. An AI explains: \"user is undefined, so reading user.name fails.\"\n```javascript\nconst users = [{ id: 7, name: 'Ada' }];\nconst user = users.find((u) => u.id === '7');\nconsole.log(user.name);\n```",
+      "question": "Which cause does the clear explanation leave out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The search returns an array and not one object"
+        },
+        {
+          "label": "B",
+          "text": "The search compares a number with a string"
+        },
+        {
+          "label": "C",
+          "text": "The search runs before the array has its data"
+        },
+        {
+          "label": "D",
+          "text": "The search returns only the id of the user"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the cause that a clear explanation of an error leaves open.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "=== is false for a number and a string",
+          "find returns the first matching element, or undefined"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player goes from the symptom to the root cause: a strict comparison between a number and a string.",
+        "inferredConcept": "A correct description of a symptom is not yet its root cause.",
+        "selectedReason": "=== does not convert types, so 7 === '7' is false. find matches nothing and returns undefined.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "id: 7",
+          "u.id === '7'"
+        ],
+        "assumedKnowledge": [
+          "=== is false for values of different types.",
+          "find returns the first matching element, or undefined when none matches."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "setup": "You write a note for your next session with an AI app builder, and it has room for one more item. When students built apps on Replit, 61 percent of their prompts were debugging requests.",
+      "question": "Which item helps most if your next session follows that pattern?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The mockup of the next screen"
+        },
+        {
+          "label": "B",
+          "text": "The user stories for the next sprint"
+        },
+        {
+          "label": "C",
+          "text": "The stack trace from the last run"
+        },
+        {
+          "label": "D",
+          "text": "The release notes of the last version"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the fact to write down for the next session when most prompts are likely to be debugging.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a stack trace names the error and the file and line where it occurred"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player selects the context that supports debugging, which is the expected main activity of the session.",
+        "inferredConcept": "Give a tool the context that fits the work that you expect to do most.",
+        "selectedReason": "The session is mostly debugging, and a stack trace names the error and the place in the code where it occurred.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "61 percent of their prompts were debugging requests",
+          "follows that pattern"
+        ],
+        "assumedKnowledge": [
+          "A stack trace shows the error and the calls that led to it, so it is direct evidence for debugging."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "setup": "An AI assistant wrote your ticket app, and nobody on the team read the code. The assistant is down today. You change the constant TICKET_PRICE from 20 to 25 and deploy. New orders are charged 25, but their receipts say 20.",
+      "question": "What did the team most likely not know about this code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The mail provider caches the text of a receipt"
+        },
+        {
+          "label": "B",
+          "text": "A new price needs a database migration first"
+        },
+        {
+          "label": "C",
+          "text": "A const keeps the first value that it gets"
+        },
+        {
+          "label": "D",
+          "text": "The email template hard-codes the amount"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a team that never read its generated code makes an incomplete change without the AI tool.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a changed constant affects only the code that reads it, and a hard-coded copy of the value stays the same",
+          "a deploy runs the new value of a const",
+          "a migration changes the structure of a database"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player infers from a partial effect of a change that the same value is written in a second place.",
+        "inferredConcept": "A duplicated value goes out of step when only one of its copies changes.",
+        "selectedReason": "The charge follows the constant, so the deploy worked. The receipt does not follow it, so the template holds its own copy of 20.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "New orders are charged 25, but their receipts say 20.",
+          "about this code"
+        ],
+        "assumedKnowledge": [
+          "A hard-coded value does not change with the constant.",
+          "A deploy starts the program again with the new value of a constant."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "setup": "A platform hosts your generated app and its database. Your Git repository has the source, the lockfile and the database migrations. You clone the repository to your laptop, and then you close the platform account.",
+      "question": "What can you not restore from your clone?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The exact versions of the packages"
+        },
+        {
+          "label": "B",
+          "text": "The columns of each database table"
+        },
+        {
+          "label": "C",
+          "text": "The orders that customers placed"
+        },
+        {
+          "label": "D",
+          "text": "The code before the last commit"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what a developer still has after a platform account closes.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a Git repository holds committed files and not the rows of a running database",
+          "a clone includes the commit history",
+          "migrations hold the structure of the tables, and a lockfile holds package versions"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell what a repository preserves (code, history, dependency versions, schema) from what lives only in the running database (rows).",
+        "inferredConcept": "Version control backs up code and schema, not runtime data",
+        "selectedReason": "Customer orders are rows in the hosted database. Migrations recreate the tables but not the rows, and no export is mentioned.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Your Git repository has the source, the lockfile and the database migrations.",
+          "A platform hosts your generated app and its database."
+        ],
+        "assumedKnowledge": [
+          "A lockfile pins exact package versions.",
+          "Migrations define the table columns and do not hold customer rows.",
+          "A Git clone includes the earlier commits."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "setup": "A native HTML button opens your generated date picker. Its only listener is for the mousedown event. A user who controls the page only with a keyboard cannot open the picker.",
+      "question": "Which event do you listen for instead, so that this user can open the picker?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "click"
+        },
+        {
+          "label": "B",
+          "text": "mouseup"
+        },
+        {
+          "label": "C",
+          "text": "input"
+        },
+        {
+          "label": "D",
+          "text": "pointerdown"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the event that fits how a left-out user controls the page.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a native button fires click when the user presses Enter or Space",
+          "mouse and pointer events do not come from a key press",
+          "the input event comes from a field whose value changes"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a native button fires click for keyboard activation as well as for a mouse.",
+        "inferredConcept": "Device-independent activation events for keyboard accessibility",
+        "selectedReason": "The browser dispatches click on a focused native button when the user presses Enter or Space. The other three events do not fire from that key press.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "A native HTML button",
+          "controls the page only with a keyboard"
+        ],
+        "assumedKnowledge": [
+          "Enter and Space on a focused native button fire a click event.",
+          "Mouse and pointer events do not fire from the keyboard."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "setup": "A colleague who cannot read code wants to own one ticket without your review. An agent wrote the changes:\n| Ticket | Change |\n| --- | --- |\n| Map | Frontend: MAP_SECRET='sk_7f3a' |\n| Login | localStorage.password=password |\n| Banner | .banner { background: gold; } |\n| Order page | 'SELECT * FROM orders WHERE id='+id |",
+      "question": "Which ticket can your colleague safely accept by looking at the page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The order page ticket"
+        },
+        {
+          "label": "B",
+          "text": "The map ticket"
+        },
+        {
+          "label": "C",
+          "text": "The banner ticket"
+        },
+        {
+          "label": "D",
+          "text": "The login ticket"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a first task whose wrong results the owner can see without help.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a CSS rule changes only how the page looks, and a security fault in code does not show on the page"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate a purely visual change from changes with a security fault that the page does not show.",
+        "inferredConcept": "Match the verification method to where the risk of a change is visible",
+        "selectedReason": "A background color has its whole effect on the screen. The other three changes hold faults that look normal on the page: an exposed secret, a stored password and SQL injection.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "by looking at the page",
+          ".banner { background: gold; }",
+          "cannot read code"
+        ],
+        "assumedKnowledge": [
+          "A secret in frontend code is readable by each visitor.",
+          "A password in localStorage is readable by any script on the page.",
+          "String concatenation in SQL permits injection."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "setup": "A chemist built a lab app with an agent and checked every calculation. The page asks for a login, then loads the samples from this server:\n```javascript\nconst app = express();\napp.get('/api/samples', async (req, res) => {\n  res.json(await db.allSamples());\n});\napp.listen(3000);\n```\nA stranger now has the full list.",
+      "question": "How did the stranger most likely get the samples?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "By copying the session cookie of the chemist"
+        },
+        {
+          "label": "B",
+          "text": "By reading them in the HTML of the login page"
+        },
+        {
+          "label": "C",
+          "text": "By sending SQL code to the samples route"
+        },
+        {
+          "label": "D",
+          "text": "By opening the URL of the samples route"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a data leak from a server route that does not check the login.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "anybody can request a server route directly, so the server itself must check the login"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that an API route has no authentication check and that a login on the page does not protect it.",
+        "inferredConcept": "Access control must be enforced on the server, not in the client",
+        "selectedReason": "The handler answers each GET request with all samples and never checks a session. A direct request to the URL is enough.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "app.get('/api/samples', async (req, res) => {",
+          "res.json(await db.allSamples());",
+          "The page asks for a login, then loads the samples from this server"
+        ],
+        "assumedKnowledge": [
+          "An Express route is public unless middleware or the handler checks the caller.",
+          "SQL injection needs input that reaches a query."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "setup": "In a trial, an AI tool built five pages, and their screenshots matched the mockups. Now its shop page matches too. This is all the code of the color filter:\n```html\n<label for=\"color\">Color</label>\n<select id=\"color\">\n  <option>Red</option>\n  <option>Blue</option>\n</select>\n<ul id=\"products\">\n  <li>Red shirt</li>\n  <li>Blue mug</li>\n</ul>\n```",
+      "question": "Which fault of the shop page did the screenshots miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The dropdown has no selected color after a page load"
+        },
+        {
+          "label": "B",
+          "text": "A click on the label does not reach the dropdown"
+        },
+        {
+          "label": "C",
+          "text": "The dropdown returns an empty value for each color"
+        },
+        {
+          "label": "D",
+          "text": "A new color leaves the product list unchanged"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the fault that a trial missed because it measured only the look of a page.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a select element changes no other part of a page without a script or a form",
+          "basic HTML: for and id connect a label, an option without a value uses its text, and the first option is selected"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads the markup and sees that nothing connects the dropdown to the list, a fault that a static image cannot show.",
+        "inferredConcept": "A visual match does not verify interactive behavior",
+        "selectedReason": "No script handles a change of the select, so the list always shows both products.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "This is all the code of the color filter",
+          "<select id=\"color\">",
+          "<ul id=\"products\">"
+        ],
+        "assumedKnowledge": [
+          "A select does not filter other elements without a script or a server request.",
+          "A single select preselects its first option.",
+          "An option without a value attribute uses its text as the value.",
+          "The for attribute links a label to the control with that id."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "setup": "A colleague had a paid AI model build an order API, and it scored 10 out of 10. Her trial folder holds prompt.md, orders.js, orders.spec.js and junit.xml. You want to run the same trial with the free model.",
+      "question": "Which two files do you reuse to judge the free model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "prompt.md and orders.js"
+        },
+        {
+          "label": "B",
+          "text": "prompt.md and junit.xml"
+        },
+        {
+          "label": "C",
+          "text": "prompt.md and orders.spec.js"
+        },
+        {
+          "label": "D",
+          "text": "orders.js and orders.spec.js"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the parts of a trial that carry over to another model, and leave out the parts that do not.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a .spec.js file holds tests, the .js file beside it holds the code under test, and junit.xml is a test report"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player keeps the task and the tests constant and lets the new model produce its own code and results.",
+        "inferredConcept": "A fair comparison holds the task and the measure constant",
+        "selectedReason": "The prompt gives the same task, and the spec file scores the new code in the same way. The other two files are the output and the result of the paid model.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "run the same trial with the free model",
+          "prompt.md, orders.js, orders.spec.js and junit.xml"
+        ],
+        "assumedKnowledge": [
+          "A .spec.js file holds tests.",
+          "junit.xml is a report of a past test run.",
+          "orders.js is the implementation that the model wrote."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "setup": "The script generate.sh has an AI agent build a new app from a fixed prompt. You want to know how often the app comes out broken, so you run this:\n```bash\n./generate.sh\nfor i in {1..10}; do\n  npm test\ndone\n```\nAll ten test runs pass.",
+      "question": "Which change makes the script measure how often the prompt fails?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Move the generate.sh call into the loop"
+        },
+        {
+          "label": "B",
+          "text": "Add a second npm test to each round"
+        },
+        {
+          "label": "C",
+          "text": "Stop the loop at the first failed test"
+        },
+        {
+          "label": "D",
+          "text": "Raise the loop from 10 to 100 rounds"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the repeated trial that shows how often a prompt fails, and not only that one result passed.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a shell loop repeats only the commands between do and done"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that the random step is the generation, so the generation must repeat in each round.",
+        "inferredConcept": "Repeat the variable step, not only the measurement, to estimate a failure rate",
+        "selectedReason": "With the call in the loop, each round builds and tests a new app, so the share of failed rounds estimates the failure rate of the prompt.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "has an AI agent build a new app from a fixed prompt",
+          "how often the app comes out broken",
+          "./generate.sh\nfor i in {1..10}; do"
+        ],
+        "assumedKnowledge": [
+          "An AI agent can give different code for the same prompt.",
+          "A command before a shell loop runs one time."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "setup": "A generated Python script joins your services with their response times in ms:\n```python\nservices = [\"auth\", \"cart\"]\ntimings = [(\"cart\", 90), (\"auth\", 10)]\njoined = list(zip(services, timings))\n```\nThe report shows only the correct average, 50 ms. You print the joined list.",
+      "question": "What does the printed list show that zip did?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It gave each service the timing of the other"
+        },
+        {
+          "label": "B",
+          "text": "It left out a service that has no timing"
+        },
+        {
+          "label": "C",
+          "text": "It gave both services the same timing"
+        },
+        {
+          "label": "D",
+          "text": "It matched each service with its own timing"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a join by position from a join by name in the printed rows.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "zip pairs the items of two lists by position, and it does not compare their values"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace zip and see that it pairs by position and not by name.",
+        "inferredConcept": "Positional pairing against a join on a key",
+        "selectedReason": "zip pairs auth with (\"cart\", 90) and cart with (\"auth\", 10), so each service sits beside the timing of the other one.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "services = [\"auth\", \"cart\"]",
+          "timings = [(\"cart\", 90), (\"auth\", 10)]",
+          "list(zip(services, timings))"
+        ],
+        "assumedKnowledge": [
+          "zip pairs elements by position and ignores their content."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "setup": "A generated chart counts the rows of your `errors` table with `GROUP BY day`. The query returns Monday 12, Tuesday 10 and Thursday 8. The chart draws a smooth line, which passes through 9 on Wednesday.",
+      "question": "What does the errors table hold for Wednesday?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No rows at all"
+        },
+        {
+          "label": "B",
+          "text": "About nine rows"
+        },
+        {
+          "label": "C",
+          "text": "One row with count 0"
+        },
+        {
+          "label": "D",
+          "text": "Rows that the query skipped"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the values of a chart that come from data from the line that joins them.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "GROUP BY returns a group only for a value that occurs in the rows, so a day without rows is missing and not 0"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that GROUP BY returns no group for a day without rows, and that a chart line between two points is not data.",
+        "inferredConcept": "A missing group in an aggregate means zero source rows, and interpolation hides that gap",
+        "selectedReason": "GROUP BY makes one group for each day that has at least one row. Wednesday is absent from the result, so the table has no row for it, and the 9 is only the line between 10 and 8.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The query returns Monday 12, Tuesday 10 and Thursday 8.",
+          "GROUP BY day"
+        ],
+        "assumedKnowledge": [
+          "GROUP BY returns no row for a group that has no source rows",
+          "A line chart interpolates between its data points"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "setup": "A generated page shows a wrong order total. The server calculates the total and sends it to the browser, where JavaScript formats it. You know the correct total.",
+      "question": "What do you inspect to learn whether the server or the browser code is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The API response in the network tab"
+        },
+        {
+          "label": "B",
+          "text": "The order rows in the database"
+        },
+        {
+          "label": "C",
+          "text": "The error messages in the browser console"
+        },
+        {
+          "label": "D",
+          "text": "The total in the HTML of the page"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the intermediate value that separates a fault in one step from a fault in the next.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the network tab shows the response as the server sent it",
+          "the console shows errors and log messages, and a wrong calculation throws no error",
+          "the HTML of the page holds the result after the JavaScript ran"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can locate a bug on one side of the client-server boundary with a look at the data that crosses it.",
+        "inferredConcept": "Inspect the value at the boundary between two components to find which one is at fault",
+        "selectedReason": "The response holds the value after the server work and before the browser work. If it equals the known total, the browser code is wrong. If it does not, the server is wrong.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The server calculates the total and sends it to the browser, where JavaScript formats it.",
+          "You know the correct total."
+        ],
+        "assumedKnowledge": [
+          "The network tab shows the raw response of the server",
+          "The page HTML after JavaScript runs shows the formatted value"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "setup": "Your agent chat is very long, so you start a new session for each part of the project. Each session runs in the cloud on a fresh clone of your GitHub repository.",
+      "question": "Where do you keep the project plan so that each new session can read it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "In a stash that you name \"plan\""
+        },
+        {
+          "label": "B",
+          "text": "In the first message of the long chat"
+        },
+        {
+          "label": "C",
+          "text": "In a file that you commit and push"
+        },
+        {
+          "label": "D",
+          "text": "In a file that .gitignore lists"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a place for the project plan that each new session can read.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a fresh clone contains pushed commits, and no ignored file and no stash",
+          "a new session does not see an older chat"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows which project state a fresh clone contains, and puts shared context there.",
+        "inferredConcept": "Only committed and pushed content travels to a fresh clone",
+        "selectedReason": "A fresh clone holds what was pushed to GitHub. A committed and pushed file is there, but a stash, an ignored file and an old chat are not.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Each session runs in the cloud on a fresh clone of your GitHub repository."
+        ],
+        "assumedKnowledge": [
+          "A stash stays in the local repository",
+          "Git does not add an ignored file to a commit by default",
+          "A new agent session does not see an earlier chat"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "setup": "Each new agent session reads AGENTS.md, which nobody has edited for a year, and runs the test command from it. Since last week, the command prints: npm error Missing script: \"test:unit\".",
+      "question": "What most likely happened last week?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A test file that the script loads was deleted"
+        },
+        {
+          "label": "B",
+          "text": "A script in package.json got a different name"
+        },
+        {
+          "label": "C",
+          "text": "A unit test that the script runs started to fail"
+        },
+        {
+          "label": "D",
+          "text": "A package that the script needs was uninstalled"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a repeated error that comes from a project note that is out of date.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "npm run looks up a script by its name in package.json, and \"Missing script\" means that the name is not there"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read the npm error, and sees that the instruction file is out of date against package.json.",
+        "inferredConcept": "Documentation that repeats a name breaks when the source of that name changes",
+        "selectedReason": "npm prints this message when the scripts section of package.json has no entry with that name. The command in AGENTS.md did not change, so the entry in package.json did.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "npm error Missing script: \"test:unit\"",
+          "which nobody has edited for a year"
+        ],
+        "assumedKnowledge": [
+          "npm looks up script names in package.json",
+          "A missing script means that npm started nothing"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "setup": "A teammate pushes a new date format rule in AGENTS.md on the branch fix/dates. Tomorrow, four developers each create a branch from the latest main and start an agent there. Each agent reads AGENTS.md from its branch.",
+      "question": "Which step today gives all four agents the date rule?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Have all four run git fetch"
+        },
+        {
+          "label": "B",
+          "text": "Merge fix/dates into main"
+        },
+        {
+          "label": "C",
+          "text": "Tell the teammate's agent the rule"
+        },
+        {
+          "label": "D",
+          "text": "Merge main into fix/dates"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the step that brings a decision to every session, and not only to one branch or one chat.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a commit reaches another branch only through a merge into that branch",
+          "git fetch downloads commits and does not change the files of a branch",
+          "agent sessions do not share their chats"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can follow a file change through branches, and knows the merge direction that shares it.",
+        "inferredConcept": "A new branch contains only what its base branch contains at that moment",
+        "selectedReason": "The four branches start from the latest main. The rule reaches them only if main contains it, and a merge of fix/dates into main puts it there.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "create a branch from the latest main",
+          "Each agent reads AGENTS.md from its branch."
+        ],
+        "assumedKnowledge": [
+          "git fetch does not change main or the working files",
+          "A merge changes only the branch that receives it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "setup": "Each message that you send to your coding agent starts one request. When the agent finishes, the server logs the time and the duration:\n```log\n10:02:00 POST /agent/turns 200 120000ms\n10:34:00 POST /agent/turns 200 180000ms\n```",
+      "question": "What took most of the time between these two log lines?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The agent waited for your second message"
+        },
+        {
+          "label": "B",
+          "text": "The network delayed the first response"
+        },
+        {
+          "label": "C",
+          "text": "The agent worked on your second message"
+        },
+        {
+          "label": "D",
+          "text": "The server retried a failed request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the durations in a log to see on which side the work waited.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "ms means milliseconds, so 180000ms is three minutes",
+          "the HTTP status 200 means success"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can calculate the start of a request from its end time and duration, and separates work time from idle time.",
+        "inferredConcept": "The gap between two completion log entries is the idle time plus the duration of the later request",
+        "selectedReason": "The second request took 3 minutes, so it began at 10:31. From 10:02 to 10:31 no request ran, which is 29 of the 32 minutes. A request begins only when the user sends a message, so the agent waited for the user.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Each message that you send to your coding agent starts one request.",
+          "When the agent finishes, the server logs the time and the duration:",
+          "10:34:00 POST /agent/turns 200 180000ms"
+        ],
+        "assumedKnowledge": [
+          "180000ms is 3 minutes",
+          "The status 200 means success"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "setup": "You asked Claude for a sign-up form that works well with a screen reader. It generated this:\n```html\n<h1>Sign up</h1>\n<p>Email</p>\n<input type=\"email\" name=\"email\">\n<button>Create account</button>\n```",
+      "question": "Which barrier for screen reader users is still in this form?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The input has no tabindex"
+        },
+        {
+          "label": "B",
+          "text": "The heading has no aria-label"
+        },
+        {
+          "label": "C",
+          "text": "The button has no explicit role"
+        },
+        {
+          "label": "D",
+          "text": "The input has no label"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the barrier that stays in a generated page after a request for accessibility.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "text near an input is not its label, and a label element or an ARIA attribute makes the link",
+          "native inputs, buttons and headings need no extra attribute for focus, role or name"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that text next to an input is not its label, and knows which native elements need no extra attributes.",
+        "inferredConcept": "A form control needs a name that the code connects to it, and visible text nearby is not enough",
+        "selectedReason": "The p element has no connection to the input. No label element, aria-label or aria-labelledby gives the field a name, so a screen reader user hears an unnamed edit field.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "<p>Email</p>",
+          "<input type=\"email\" name=\"email\">"
+        ],
+        "assumedKnowledge": [
+          "A p element does not name an input",
+          "Native inputs get the keyboard focus without tabindex",
+          "Native headings and buttons have a role and take their name from their text"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "setup": "An automated accessibility checker reports no violations for this generated toolbar:\n```html\n<button>Save draft</button>\n<button aria-label=\"Print\">\n  <svg aria-hidden=\"true\"></svg>\n</button>\n<button aria-label=\"Icon button\">\n  Delete draft\n</button>\n<a href=\"/help\">Help</a>\n```",
+      "question": "Which control most likely still fails a screen reader user?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Print, because aria-hidden hides the whole button"
+        },
+        {
+          "label": "B",
+          "text": "Help, because a link needs a title attribute"
+        },
+        {
+          "label": "C",
+          "text": "Delete draft, because its aria-label replaces its text"
+        },
+        {
+          "label": "D",
+          "text": "Save draft, because it has no aria-label"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault for screen reader users that a clean report of an automated checker hides.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a screen reader announces the aria-label of a button in place of the text inside it",
+          "a button or a link with text gets its name from that text",
+          "aria-hidden hides only the element that has it and its content"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can work out the name that a screen reader speaks for each control, and finds a bad name that a tool accepts.",
+        "inferredConcept": "An automated check proves that a name exists, not that the name is meaningful",
+        "selectedReason": "The aria-label has priority over the content of a button. The screen reader speaks \"Icon button\", so the user does not learn that the control deletes the draft.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "<button aria-label=\"Icon button\">",
+          "Delete draft"
+        ],
+        "assumedKnowledge": [
+          "aria-label overrides the text content in the accessible name",
+          "aria-hidden applies to its element and the children, not to the parent",
+          "Visible text is enough to name a button or a link"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "setup": "Ten testers signed up without an error. Your generated form rejects each name that does not match this pattern:\n```javascript\nconst namePattern = /^[A-Za-z' -]+$/;\n```\nYou can add one more tester.",
+      "question": "Which name should the extra tester enter to expose a fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Zoë Martin"
+        },
+        {
+          "label": "B",
+          "text": "Bo Li"
+        },
+        {
+          "label": "C",
+          "text": "anna de vries"
+        },
+        {
+          "label": "D",
+          "text": "Mary-Jane O'Neil"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the extra tester whose difference exposes a fault that the first testers did not meet.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "A-Z and a-z in a regular expression cover only the basic Latin letters, without accents",
+          "a character that stands between the brackets is allowed, and + means one or more"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a character class, and picks a valid input that the validation refuses.",
+        "inferredConcept": "A good test input is a valid value outside the set that the code accepts",
+        "selectedReason": "The letter ë is outside A-Z and a-z, so the form rejects a real name. The other three names have only characters of the class.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "const namePattern = /^[A-Za-z' -]+$/;",
+          "rejects each name that does not match this pattern"
+        ],
+        "assumedKnowledge": [
+          "The range A-Za-z holds only the unaccented letters",
+          "A hyphen at the end of a character class is a literal hyphen",
+          "The anchors and the plus sign demand that each character matches"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

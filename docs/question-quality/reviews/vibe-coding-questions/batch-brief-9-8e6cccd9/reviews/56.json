@@ -1,0 +1,39 @@
+{
+  "questionKey": "FtVMbKRwZSaB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app works in the browser of the machine that hosts it. From another machine the page loads, but its API call to localhost is refused. Why?",
+  "inferredObjective": "The player finds a hard-coded localhost address as the cause of a failure that only remote visitors see.",
+  "inferredConcept": "localhost always means the machine that makes the request, so an address that works on the host fails on any other device.",
+  "givenInformation": ["The app and the API run on your laptop", "Eight people used the app on that laptop with success", "The ninth uses her own laptop over the network", "The page loads for her", "Her browser requests http://localhost:3000/api/orders and the connection is refused"],
+  "selectedAnswer": "C",
+  "selectedReason": "Code in the page runs in her browser, where localhost is her own laptop. Nothing listens on port 3000 there, so the connection is refused.",
+  "confidence": 0.98,
+  "decisiveClues": ["A ninth opens the page from her own laptop over the network.", "GET http://localhost:3000/api/orders", "net::ERR_CONNECTION_REFUSED"],
+  "assumedKnowledge": ["localhost resolves to the machine that makes the request", "Frontend code runs in the browser of the visitor"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Her laptop runs no server on port 3000", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The first eight used the browser of your laptop", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first eight also connected from their own devices, so the number of users is the difference", "answer": "B", "removedByText": true, "resolvedBy": "The words \"from her own laptop over the network\" contrast with \"on your laptop\", and the log shows a request to localhost." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She is the only one who comes over the network, and a firewall often blocks a port for other machines.", "assumptions": ["Her request goes to your laptop"], "contradictsScenario": true, "standing": "wrong", "reason": "The log shows that the request goes to localhost, so it never reaches your laptop or its firewall.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Eight succeeded and the ninth failed, which looks like a limit on connections.", "assumptions": ["The API has a limit of eight"], "contradictsScenario": true, "standing": "wrong", "reason": "Her request goes to her own machine, so the API never counts her.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request names localhost, and in her browser that is her own laptop.", "assumptions": ["No API runs on her laptop"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the address, the refused connection and the success on the host.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A failure for one person only often comes from the rights of the account.", "assumptions": ["The API answered and denied access"], "contradictsScenario": true, "standing": "wrong", "reason": "A lack of permission gives an HTTP response such as 403. Here no connection exists.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

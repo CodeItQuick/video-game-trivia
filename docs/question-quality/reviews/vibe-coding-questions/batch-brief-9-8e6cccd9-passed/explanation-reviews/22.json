@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FV8SEb6ozn2V",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When one input works and another fails, put both inputs into the condition in the code and see where they part.",
+    "situation": "A signup form accepts the name \"Maria\" and rejects \"O'Neil\". The code tests the name against the pattern /^[A-Za-z]+$/.",
+    "action": "Hold both names against the pattern. The apostrophe is the only part that the pattern does not allow, so change the pattern and leave the rest of the form alone.",
+    "difference": "The deciding fact is a character that a text pattern excludes. No unit, size or number is involved, and the repair is a wider pattern and not a corrected limit.",
+    "stopsWhere": "It gives no advice when the same input sometimes works and sometimes fails, as with a race between two requests. The two inputs then have no difference to compare.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The size of a file in JavaScript is a number of bytes\" is the marked answer, and the 5 KB limit follows from it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed expression 5 * 1024, the 3 KB test image and the 2 MB photo, and names no answer by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works out the effect: in bytes the limit is 5 KB and not 5 MB, so 3 KB is under it and 2 MB is over it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose pixels reads that the size is a number of bytes and \"says nothing about pixels\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph reports no research, only how the File size works.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to send the AI a file that works and one that fails, with both sizes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both sizes, the condition and the intended 5 MB are in the setup. The unit of file.size is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The cause of the rejection is the behavior of the code.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the comparison of two inputs against the condition, then gives the unit that makes the condition decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of a good and a bad input with the condition also finds a fault in a name pattern, where no unit exists.", "suggestedFix": "" }
+  ]
+}

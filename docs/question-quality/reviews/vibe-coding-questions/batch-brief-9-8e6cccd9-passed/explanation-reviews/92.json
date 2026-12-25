@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XgMSGIrxzLtY",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To find which of two steps is at fault, look at the value that the first step hands to the second.",
+    "situation": "A support bot searches the help articles and then a language model writes an answer from the articles found. It told a customer that refunds take 60 days, but the correct article says 30 days. The team must decide whether to spend the sprint on the search or on the prompt.",
+    "action": "Read the articles that the search passed to the model for that chat. If the 30-day article is there, work on the prompt. If it is not there, work on the search.",
+    "difference": "The task is to choose where to invest work in a search and generation pipeline. The deciding fact is the presence of a document in the input of a model, and not a number in an HTTP response.",
+    "stopsWhere": "If both steps are wrong, or if the fault occurs only through their timing, one look at the middle value finds at most one side of the problem.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the network tab, because that tab \"shows what the server sent, before the JavaScript of the page changes it\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The server, the browser code, the HTML, the console and the database rows all occur in the question or the answers, and each is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both outcomes: a wrong total in the response blames the server, and a right total blames the browser code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the database learns that its rows are \"the input of the server, before both steps\", so they cannot separate the two steps.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so nothing can be confused with a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and so no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a usable habit: \"look first at the value that passes from one part to the next\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the server calculates, that JavaScript formats, and that the player knows the correct total. The rest is knowledge of browser tools.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is present. \"A wrong calculation usually throws none\" is knowledge of how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea of a value between two steps. Sentence two applies it to the server and the JavaScript of this page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the middle value decides where to work in a bot that searches and then writes.", "suggestedFix": "" }
+  ]
+}

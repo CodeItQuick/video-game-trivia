@@ -1,0 +1,26 @@
+{
+  "explanationKey": "StQ5Qvbu4PGQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Agreement between two results proves little when both come from the same source. Check against something that did not use that source.",
+    "situation": "Two analysts report the same revenue for March. Both took the figures from one exported spreadsheet, and that export left out refunds. The finance lead wants to publish the number because the two reports match.",
+    "action": "Do not treat the match as proof. Compare the number with the bank statement or the payment provider, which did not come from the export.",
+    "difference": "The task is to approve a financial figure, not to find a wrong line in a prompt. The deciding fact is a shared export with missing refunds, not a method that counts from 0.",
+    "stopsWhere": "It gives no advice when no independent reference exists, such as a forecast. It also does not help when the two results differ, because then a shared mistake is not the first suspect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"getMonth() counts from 0\" and \"a month number that is one too low\" make the month line the wrong one, and \"The other three lines are correct\" excludes the rest.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the four displayed methods and the two pages. getDay() is not displayed, but the text presents it as a name that is easy to confuse, not as a line of the prompt.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rule of the method with two values, \"January is 0 and December is 11\", and the visible effect on the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects getDate() learns that it \"returns the day of the month from 1\" and that the weekday comes from getDay().", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, only the behavior of JavaScript dates and a piece of advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the page with a calendar, \"because a calendar did not get its answer from your prompt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared prompt, its four lines and the fact that both tools followed them are in the setup. The return values are knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"Both got it from the same prompt\" explains the scenario from its stated facts. It does not explain a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that two apps that agree can share one mistake from one prompt. The second gives the deciding fact, that getMonth() counts from 0.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for a check outside the shared source also decides what to do with two matching revenue reports from one export.", "suggestedFix": "" }
+  ]
+}

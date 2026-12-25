@@ -1,0 +1,26 @@
+{
+  "explanationKey": "oFZ4X0OdpfZH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A correct description of a symptom is not its cause, so ask why the bad state exists.",
+    "situation": "A database stops at night. An AI reports that the disk was full, so the database could not write. A colleague proposes a larger disk. The disk use grows by the same amount each day, and old log files are never deleted.",
+    "action": "Do not stop at the full disk. Ask why it is full, and correct the deletion of old logs before you buy more space.",
+    "difference": "The task is to choose a lasting repair for an outage, not to read a comparison in a script. The deciding fact is the growth of log files, not the types of two values.",
+    "stopsWhere": "During an active outage, the first need is to restore the service. The principle does not say when to stop the search for deeper causes.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'the number 7 does not equal the string '7'', which is the comparison in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It addresses the AI's sentence, the === comparison, the id 7 and the find call, and the player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It completes the chain from the strict comparison to no match, and from no match to undefined.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The array idea is corrected by 'The find method returns the first matching object, and not an array or an id'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research appears, so advice cannot be confused with a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, and the explanation does not pretend to have any.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a usable question for work: when an explanation sounds complete, 'ask why the value is wrong'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The types of both ids and the filled array are visible in the script. The rules of === and find are language knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the crash and follows from the code, not from a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with symptom against cause. It then says that the AI is right about undefined but 'does not say why', which is the gap that the question asks about.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a symptom and its cause also decides the repair for a database that stops because of a full disk.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "questionKey": "hlA2xeZiUTbe",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A colleague evaluated the paid tier of an AI product on a piece of your app. You will use the free tier, which has another model. Which part of her evaluation still helps you to judge the free tier?",
+  "inferredObjective": "The player knows that a test can be repeated on another model, but that its result belongs to the model that produced it.",
+  "inferredConcept": "An evaluation transfers between systems, and its score does not",
+  "givenInformation": [
+    "The paid version got ten out of ten on the checks of the colleague.",
+    "The task was a small part of your app.",
+    "The free version has the same screens and buttons.",
+    "A different model writes the code in the free version."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model decides the quality of the code, so the score and the code say nothing certain about the free version. The task and the checks come from the app and can run again.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "a different model writes the code",
+    "a small part of your swim school app"
+  ],
+  "assumedKnowledge": [
+    "The quality of generated code depends on the model and not on the user interface."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A different model can give a different quality on the same task.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The product, the screens and the buttons are the same, so the experience is the same.", "assumptions": ["The interface decides the quality of the code"], "contradictsScenario": true, "standing": "wrong", "reason": "A different model writes the code, and the score measured the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Run the same task on the free version and apply the same checks.", "assumptions": ["The app did not change much"], "contradictsScenario": false, "standing": "defensible", "reason": "The task and the checks depend on the app, which stays the same.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A free tier usually has a weaker model, so a small reduction is a fair estimate.", "assumptions": ["The price predicts the size of the difference"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing gives the size of the difference, so the reduced score is an invention.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A finished example shows what good output looks like.", "assumptions": ["Both models write code of the same quality"], "contradictsScenario": true, "standing": "wrong", "reason": "The code came from the paid model, so it does not show the usual quality of the free one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "gave the paid version of an AI product a small part of your swim school app", "developerSays": "had the paid version of an AI product build a small part of your swim school app" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"gave the paid version of an AI product a small part of your swim school app\" does not name the task. The later words \"The result\" and \"writes the code\" show that the product built the part.",
+      "recommendation": "Write \"A colleague had the paid version of an AI product build a small part of your swim school app.\""
+    }
+  ],
+  "verdict": "keep"
+}

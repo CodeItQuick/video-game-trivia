@@ -1,0 +1,7 @@
+{
+  "questionKey": "lb3UX1g9UAYr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a query that has no customer filter and shows the rows of another customer after a second one joins. The written objective states it as the failing check, and the blind one names the missing filter. The player works out the result of the stated change from the SQL, so prediction fits.",
+  "flags": []
+}

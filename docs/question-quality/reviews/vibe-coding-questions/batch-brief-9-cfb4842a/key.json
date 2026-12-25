@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "cfb4842a",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "N5tvcBwW63nH",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Team Knowledge"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which problem comes from a fact that the members of a team did not share.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a feature branch holds one separate piece of work, so the same route in two branches is the same work done twice"
+        ],
+        "essentialContext": [
+          "Decisive clue: communication counted more for the result than technical skill or AI access",
+          "two feature branches each add a signup route",
+          "the team consists of students who build with generative AI at a hackathon"
+        ],
+        "misconceptionTested": "a problem in the repository always shows a lack of technical skill",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A slow part of the app is the main weakness of a team.",
+            "whyPlausible": "A search with no index does get slow when the table grows.",
+            "whyIncorrect": "A missing index is a gap in technical skill, which counted less than communication.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A team that builds with AI is as good as its access to the AI.",
+            "whyPlausible": "The work of an agent does stop when it reaches the limit.",
+            "whyIncorrect": "A token limit is a limit of AI access, which counted less than communication.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The most serious bug shows the weakness that decides the result of the team.",
+            "whyPlausible": "Passwords in plain text are a serious security fault.",
+            "whyIncorrect": "The question asks for the weakness in the studies, and this fault is a gap in technical skill.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

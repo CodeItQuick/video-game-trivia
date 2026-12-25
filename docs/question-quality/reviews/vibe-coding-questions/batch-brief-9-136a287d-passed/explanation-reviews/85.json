@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ooMQVSs3A7hC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Find out exactly which cases a rule includes. A rule about \"any\" also includes the mixed cases, and not only the extreme ones.",
+    "situation": "After a data leak, a company must notify each customer who lost any personal data. The incident report has a list of accounts that were copied completely and a list of accounts that were not touched. Other accounts were copied in part and are on neither list.",
+    "action": "Notify every customer who is not on the untouched list, so that the customers with a partial copy also get the message.",
+    "difference": "The task is to decide who gets a legal notice, not to estimate the work of reviewers from percentages. The deciding fact is that a partial copy is on no list, and no calculation is necessary.",
+    "stopsWhere": "It gives no advice when the rule itself is unclear, such as a rule for \"significant\" exposure. Then the mixed cases need a threshold that the principle does not supply.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"in the other 75\" the agent wrote some or nearly all of the code, so the text arrives at the marked 75.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the shares and the rule from the setup, and it names the answers by their displayed values 40, 60 and 25.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the reasoning: the rule includes each session with some agent code, and only 25 of 100 sessions have none.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who took the 41% learns that 40 \"counts only the sessions where the agent wrote virtually everything\", so the mixed sessions are missing.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The dataset supplies only the shares and its size. The review rule belongs to the project, and \"Next time\" marks the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the 2026 data is open source and that about 85 percent of the sessions used Claude Code, and it tells the player to \"later use the shares of your own project\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to \"include the mixed sessions\" in a review plan and to replace the borrowed shares with local ones.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The 25%, the 41%, the equal shares and the rule for a second reader are all in the setup. The mixed group follows from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It counts the groups and does not say why agents or people wrote those shares.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"ask which sessions your rule includes\" and then gives the deciding fact, that the rule includes each session with some agent code.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The step to ask what a rule includes, mixed cases too, decides who gets a notice after a partial data leak.", "suggestedFix": "" }
+  ]
+}

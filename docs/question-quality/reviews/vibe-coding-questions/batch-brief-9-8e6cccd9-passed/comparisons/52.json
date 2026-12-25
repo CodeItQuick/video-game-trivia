@@ -1,0 +1,7 @@
+{
+  "questionKey": "iZsnfckNedTR",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a fault that a successful build hides until the request is sent. The reviewer names the wrong URL, which is the case of the written objective. The text asks for the first sign after a build and an install, so the player predicts it from how a compiler and a server treat the path.",
+  "flags": []
+}

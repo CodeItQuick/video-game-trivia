@@ -1,0 +1,100 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or AI access. At a hackathon, your student team uses agents and runs into four problems.",
+      "question": "Which problem comes from the factor that counted most in these studies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two feature branches each add a signup route"
+        },
+        {
+          "label": "B",
+          "text": "The signup route saves passwords as plain text"
+        },
+        {
+          "label": "C",
+          "text": "The search query reads a column with no index"
+        },
+        {
+          "label": "D",
+          "text": "An agent stops early at its token limit"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which problem comes from a fact that the members of a team did not share.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a feature branch holds one separate piece of work, so the same route in two branches is the same work done twice"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize duplicate work on two branches as a coordination failure, and separate it from a security defect, a performance defect and an AI resource limit.",
+        "inferredConcept": "Duplicate parallel work is a symptom of missing coordination, not of missing technical skill",
+        "selectedReason": "Two branches that each add the same route show that nobody agreed who builds signup. That is a failure of teamwork and communication. Plain-text passwords and a missing index are gaps in technical skill, and a token limit is a limit of the AI access.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Teamwork and communication counted more for the result than technical skill or AI access",
+          "Two feature branches each add a signup route"
+        ],
+        "assumedKnowledge": [
+          "Separate feature branches usually hold the parallel work of different people or agents",
+          "Plain-text password storage and a missing index are technical defects",
+          "A token limit belongs to the AI tool or its plan"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "setup": "You vibe code a web shop. A non-coder and a professional developer, who both vibe code too, try the shop. Both rate it 8/10, and each one offers you an hour of help.",
+      "question": "Which task do you keep for the developer, although both gave the same rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Trace the 500 on checkout to its cause"
+        },
+        {
+          "label": "B",
+          "text": "Write the alt text of the product photos"
+        },
+        {
+          "label": "C",
+          "text": "Pick the hex code of the brand color"
+        },
+        {
+          "label": "D",
+          "text": "Write the text of the 404 page"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the task that needs the experience of a developer when two people rate an app the same.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a 500 says that the server code failed, and its cause is in the server log and the code, not on the page"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can assign the scarce time of a developer to the task that needs debugging skill, and see that content and design tasks do not need it.",
+        "inferredConcept": "Give expert time to the work that needs the expertise, and do not read equal satisfaction as equal skill",
+        "selectedReason": "A 500 is a server error. To find its cause, a person reads logs, a stack trace and the checkout code, which is the work of a developer. The other three tasks are writing or a color choice, and the non-coder can do them.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "A non-coder and a professional developer",
+          "Trace the 500 on checkout to its cause"
+        ],
+        "assumedKnowledge": [
+          "A 500 is a server-side error whose cause is in the code, the configuration or a dependency",
+          "Alt text and the text of a 404 page are copy, and a hex code only names a color"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

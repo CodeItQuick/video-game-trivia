@@ -1,0 +1,49 @@
+{
+  "questionKey": "0TzKE2Zu4FOJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A person who cannot program has a one-evening voting app with a paper fallback and a weekly ordering app that depends on a changing supplier form. Which one needs a developer who can maintain it?",
+  "inferredObjective": "The player can decide where maintenance support is worth its cost, from the lifetime of an app, its dependencies and its fallback.",
+  "inferredConcept": "The need for maintenance grows with the lifetime of software and with outside change",
+  "givenInformation": ["You cannot program", "Both apps passed the tests today", "The voting app is for one party and has paper as a fallback", "The shop app runs each week", "The supplier sometimes changes its order form"],
+  "selectedAnswer": "D",
+  "selectedReason": "The shop app continues to run, and a change of the supplier form will break it at some time. The party app ends on Saturday and paper replaces it if it fails.",
+  "confidence": 0.95,
+  "decisiveClues": ["the guests can also vote on paper", "sends the orders of a shop each week", "the supplier sometimes changes its order form"],
+  "assumedKnowledge": ["An integration breaks when the format on the other side changes", "Tests that pass today do not cover later changes"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The party app is not used after Saturday", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A changed order form can break the app that fills it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any app that its owner cannot repair needs a developer on call", "answer": "A", "removedByText": true, "resolvedBy": "The words \"the guests can also vote on paper\" and the single date of the party" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The owner has no way to repair either app, so each one is a risk.", "assumptions": ["A failure of each app has a real cost"], "contradictsScenario": true, "standing": "wrong", "reason": "Paper votes cover a failure of the party app, and it has no \"later\" in which somebody repairs it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both apps work, so money for a developer is wasted now.", "assumptions": ["Nothing around the apps changes"], "contradictsScenario": true, "standing": "wrong", "reason": "The supplier changes its form, and a test of today says nothing about the new form.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many users at the same time is a load that a small test does not show.", "assumptions": ["A failure at the party has no fallback"], "contradictsScenario": true, "standing": "wrong", "reason": "The guests can vote on paper, and the app is finished after one evening.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It runs for a long time against a form that changes, and the shop depends on it.", "assumptions": ["The orders continue"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this app has a future in which a repair is probable and necessary.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "For which app do you find a developer who can repair it later?", "developerSays": "Which app needs a developer who can maintain it?" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"do you find a developer\" can sound like a question about success in a search. The intended sense is a need, which the reader gets after a moment.",
+      "recommendation": "Write \"Which app needs a developer who can repair it later?\""
+    }
+  ],
+  "verdict": "keep"
+}

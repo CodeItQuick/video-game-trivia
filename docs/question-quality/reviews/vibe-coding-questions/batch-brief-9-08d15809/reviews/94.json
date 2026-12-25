@@ -1,0 +1,48 @@
+{
+  "questionKey": "0/HZyrplaXaw",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Chats that read a year-old project file assume one store, and a chat without the file asks for the number. What causes the assumption?",
+  "inferredObjective": "The player uses a test with the file removed to trace wrong AI output to an outdated instruction file.",
+  "inferredConcept": "Stale persistent context causes confident wrong output",
+  "givenInformation": [
+    "Each new chat reads the project file first",
+    "The file was written a year ago",
+    "A second store opened last month",
+    "Chats with the file build for one store",
+    "A chat without the file asks how many stores there are"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The behavior changes when the file is removed, so the file is the source. It is older than the second store, so it describes a shop with one store.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "You wrote it a year ago.",
+    "It asks you how many stores the shop has."
+  ],
+  "assumedKnowledge": ["A removal test shows whether the removed part causes the behavior"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Nobody updated the file after the second store opened.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The normal chats read the file before they build.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"each new chat reads it first\"" }
+  ],
+  "otherReadings": [
+    { "reading": "The file never mentions the number of stores, and the AI fills the gap with one.", "answer": "D", "removedByText": true, "resolvedBy": "The chat without the file has no number either, and it asks: \"It asks you how many stores the shop has.\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One store is a natural default for a shop site.", "assumptions": ["The AI guesses when the number is missing"], "contradictsScenario": true, "standing": "wrong", "reason": "The test chat had no number, and it asked and did not assume one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The file is a year old, the change is a month old, and only chats with the file go wrong.", "assumptions": ["The file was not updated"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the wrong pages and also the different behavior of the test chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If a chat skips the file, it misses facts about the shop.", "assumptions": ["The chats do not read the file in time"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each new chat reads the file first. A chat with no file knowledge also asks for the number.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The file does not mention the second store, so it lacks a fact about the stores.", "assumptions": ["The file leaves the number open"], "contradictsScenario": true, "standing": "wrong", "reason": "If the file left the number open, the chat would ask as the test chat did. The file gives an old picture, not a thin one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

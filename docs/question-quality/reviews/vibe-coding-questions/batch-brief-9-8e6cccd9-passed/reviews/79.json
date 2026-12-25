@@ -1,0 +1,109 @@
+{
+  "questionKey": "uCK+le0l/agE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Most prompts to an app builder were about debugging. If your next session is the same, which one item belongs in the handover note?",
+  "inferredObjective": "The player selects the context that supports debugging, which is the expected main activity of the session.",
+  "inferredConcept": "Give a tool the context that fits the work that you expect to do most.",
+  "givenInformation": [
+    "The note has room for one more item.",
+    "61 percent of the prompts of students on Replit were debugging requests.",
+    "The next session follows the same pattern."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The session is mostly debugging, and a stack trace names the error and the place in the code where it occurred.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "61 percent of their prompts were debugging requests",
+    "follows that pattern"
+  ],
+  "assumedKnowledge": [
+    "A stack trace shows the error and the calls that led to it, so it is direct evidence for debugging."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The next session is mostly debugging.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The last run failed, so a stack trace exists and its error is still open.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An app builder generates screens, and a mockup tells it exactly what to build next.",
+      "assumptions": ["The next session builds a new screen."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that the session follows the pattern, and most of that is debugging.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "User stories give the assistant the goals and prevent work on the wrong feature.",
+      "assumptions": ["The next session is mostly about new features."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Stories for future work do not help to find an existing fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The trace gives the assistant the error type, the file and the line, which is where debugging starts.",
+      "assumptions": ["The session continues with the open error."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only item that is direct evidence of a fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Release notes say what changed recently, and a recent change is a frequent cause of a bug.",
+      "assumptions": ["The fault came with the last version, and the notes name the change."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The notes give at most a hint, and the trace points to the failing code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "helps most",
+      "decidedBy": "The use of the item for debugging, the main activity of the session.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "When students built apps on Replit",
+      "reason": "The answer needs only the fact that most prompts are debugging requests, not who sent them or on which product."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The source \"When students built apps on Replit\" stands beside the useful fact, and the player drops it at once.",
+      "recommendation": "Shorten it to a statement that most prompts in such sessions are debugging requests."
+    }
+  ],
+  "verdict": "keep"
+}

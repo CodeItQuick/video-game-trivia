@@ -1,0 +1,7 @@
+{
+  "questionKey": "FtVMbKRwZSaB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to explain a failure by the computer that makes the request. The reviewer names the localhost address, and the written objective names the computer behind each check. The text needs both: eight people used your laptop, the ninth used her own, and the log shows localhost.",
+  "flags": []
+}

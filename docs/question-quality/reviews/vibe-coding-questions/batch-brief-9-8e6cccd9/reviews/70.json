@@ -1,0 +1,56 @@
+{
+  "questionKey": "aQ1JCDR0fbF2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test fails with your uncommitted edits, and it still fails after git stash removes them. Where is the faulty code?",
+  "inferredObjective": "The player knows that git stash takes uncommitted edits out of the working tree, and uses that to clear the edits of blame.",
+  "inferredConcept": "If a failure stays after you remove a change, that change is not the cause.",
+  "givenInformation": [
+    "You edited three tracked files and committed nothing.",
+    "The delete test fails with the edits.",
+    "git stash saves the edits, and HEAD is 3f2a91c.",
+    "The delete test fails again after the stash."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "After the stash, the tracked files match the last commit, and the test still fails. So the fault is in code that was committed before your edits.",
+  "confidence": 0.97,
+  "decisiveClues": ["You edit three tracked files", "you commit nothing", "$ git stash", "FAIL src/deleteItem.test.js"],
+  "assumedKnowledge": ["git stash saves uncommitted changes of tracked files and resets those files to HEAD."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "All edits are in tracked files, so the stash removes all of them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both runs fail for the same reason, and not because of the environment.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Code that the stash restored' means the committed version of the three files, which git stash puts back.", "answer": "A", "removedByText": true, "resolvedBy": "The log shows the same failure before the stash, so the cause did not arrive with the stash. The fault can also be in a committed file that you did not edit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "git stash changes the working tree, and the second failure comes directly after it.", "assumptions": ["The stash brought the faulty code into the tree."], "contradictsScenario": true, "standing": "wrong", "reason": "The test failed before the stash too, and git stash puts edits away and does not bring them back.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With the edits gone, only committed code remains, and the test still fails.", "assumptions": ["The stash removed all edits."], "contradictsScenario": false, "standing": "defensible", "reason": "The second run tests the last commit alone, so the fault existed before your work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The failure appeared after your edits, so a side effect of the upload is the first suspect.", "assumptions": ["The edits are still in the tree during the second run."], "contradictsScenario": true, "standing": "wrong", "reason": "The second run has none of your edits and gives the same failure.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An accidental change in the test file can break a test of an old feature.", "assumptions": ["You edited deleteItem.test.js, and the edit is still there."], "contradictsScenario": true, "standing": "wrong", "reason": "The stash also removes an edit to a tracked test file, and the failure stays.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The result of the second test run in the log, without the edits.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Code that the stash restored", "developerSays": "Code that git stash added" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Code that the stash restored' has a second meaning. git stash puts the committed version of the edited files back, so a suspicious reader sees an overlap with 'Code from an earlier commit'. The failure before the stash still makes answer B better.",
+      "recommendation": "Change answer A to 'Code that git stash added'."
+    }
+  ],
+  "verdict": "keep"
+}

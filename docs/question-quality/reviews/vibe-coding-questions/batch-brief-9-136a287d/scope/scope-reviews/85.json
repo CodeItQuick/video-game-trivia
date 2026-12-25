@@ -1,0 +1,97 @@
+{
+  "questionKey": "OnaQ/MhYElFZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Open-source sessions with coding agents, and an open-source project.",
+      "inEvidence": "Almost 18,000 open-source sessions, 'open-source developers only'.",
+      "standing": "match",
+      "explanation": "The project of the player is open source too, so it stays in the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Payment sessions of a project that 'expects the same shares'.",
+      "inEvidence": "Sessions of all kinds. Payment work is not singled out.",
+      "standing": "match",
+      "explanation": "The evidence gives no share for payment code, but the setup states the equal shares as an assumption of the project and not as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who wrote the committed code: virtually all by the agent in 41%, all by a person in 25%.",
+      "inEvidence": "'In 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it'.",
+      "standing": "match",
+      "explanation": "The figures and the measure are the same. The remaining 75 percent are the sessions in which an agent wrote some code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "25% belongs to the human-only sessions, and the rest involves the agent.",
+      "inEvidence": "The same assignment of the two figures.",
+      "standing": "match",
+      "explanation": "The two shares are not swapped, and 100 minus 25 gives the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names one 2026 dataset and open source.",
+      "inEvidence": "One 2026 dataset, about 85 percent Claude Code.",
+      "standing": "match",
+      "explanation": "The share of Claude Code is absent, but the setup makes the transfer of the shares an explicit expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 75' sessions to plan for.",
+      "inEvidence": "Moderate grade, exact shares in one dataset.",
+      "standing": "match",
+      "explanation": "'About' and 'plan' present the number as an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'One 2026 dataset of almost 18,000 open-source sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Reports shares and applies a review rule.",
+      "inEvidence": "Measured shares of authorship.",
+      "severity": "none",
+      "explanation": "The second reader is a rule of the project. No effect of agent code is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One project uses the shares of the dataset.",
+      "inEvidence": "Shares over many projects.",
+      "severity": "none",
+      "explanation": "'Your open-source project expects the same shares' marks the transfer as a planning assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "About 75 of 100.",
+      "inEvidence": "75 percent of sessions were not fully human-written.",
+      "severity": "none",
+      "explanation": "The frequency stays a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No defect or failure occurs.",
+      "inEvidence": "The claim holds authorship only.",
+      "severity": "none",
+      "explanation": "Nothing is explained from the dataset.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Coding agents' in open-source work.",
+      "inEvidence": "About 85 percent Claude Code sessions, the rest from other agents.",
+      "severity": "none",
+      "explanation": "The setup describes the dataset as the claim does and does not go to company projects.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "ziuuxyrU6MW/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An open-source team that runs coding agents on its laptops.",
+      "inEvidence": "Almost 18,000 open-source sessions, with open-source developers only.",
+      "standing": "match",
+      "explanation": "The setup says 'Your open-source team', which is the group in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Agents write code that the team commits, and a reviewer looks at one committed payment line.",
+      "inEvidence": "Real coding agent sessions that end in committed code.",
+      "standing": "match",
+      "explanation": "The team commits agent-written code, as in the studied sessions. The payment code is a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The name that git blame shows does not tell if an agent wrote the line, because agent commits can name Kim.",
+      "inEvidence": "The share of committed code that the agent or the human wrote in each session.",
+      "standing": "different",
+      "explanation": "The claim measured who wrote the code. It says nothing about the author name on a commit or about git blame. The correct answer needs a fact that the claim does not give: a commit of agent-written code can carry the name of the developer.",
+      "suggestedFix": "Add a claim about the author name on agent commits, or state in the setup that the agents commit under the name of the developer."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Much committed code comes from agents, so a line in the history can be agent-written.",
+      "inEvidence": "In 41 percent of sessions the agent wrote virtually all committed code.",
+      "standing": "match",
+      "explanation": "Both say that agents write a large part of committed code in many sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The figure comes from 'the open-source coding sessions in a 2026 dataset'.",
+      "inEvidence": "One 2026 dataset, open-source developers only, about 85 percent Claude Code.",
+      "standing": "match",
+      "explanation": "The setup names the year, the single dataset and the open-source limit. The share of Claude Code does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Agent commits 'can' name Kim, and 41% is a figure of one dataset.",
+      "inEvidence": "Moderate grade, with 41 percent of sessions in one dataset.",
+      "standing": "match",
+      "explanation": "The word 'can' states a possibility, and the number is tied to its dataset.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Real coding agent use' and 'One 2026 dataset of almost 18,000 open-source sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because agent commits can name Kim' gives the reason to read the line.",
+      "inEvidence": "An observed distribution of authorship across sessions.",
+      "severity": "none",
+      "explanation": "The word 'because' gives a reason for a review decision. It does not turn an observed association into an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Kim's line is possibly agent-written.",
+      "inEvidence": "A rate across sessions.",
+      "severity": "none",
+      "explanation": "The question does not say that an agent wrote this line. It only says that the name does not exclude it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agent commits 'can' name Kim.",
+      "inEvidence": "41 percent of sessions had virtually all code from the agent.",
+      "severity": "none",
+      "explanation": "'Can' is not a claim that this always happens, and the setup gives the 41% as it is.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No benchmark result.",
+      "severity": "none",
+      "explanation": "The question asks for a review decision and not for the cause of a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An open-source team with agents of no named brand.",
+      "inEvidence": "Open-source sessions, about 85 percent of them Claude Code.",
+      "severity": "none",
+      "explanation": "The team is open-source, and the 41% stays with its dataset. The question does not extend the figure to enterprise teams.",
+      "suggestedFix": ""
+    }
+  ]
+}
