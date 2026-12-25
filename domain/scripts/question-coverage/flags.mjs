@@ -63,10 +63,14 @@ function similarScenarios(questions) {
     }));
 }
 
+/**
+The questions of one tier with the same scenario. Each tier uses a scenario one time, so a question in another tier is no repeat.
+*/
 function mappedScenarios(questions) {
-    const groups = Map.groupBy(questions.filter(one => one.mapping), one => one.mapping.scenarioId);
-    return [...groups].filter(([, group]) => group.length > 1)
-        .map(([scenarioId, group]) => ({ message: `${group.length} questions have the scenario ${scenarioId}`, questions: group }));
+    const tiers = Map.groupBy(questions.filter(one => one.mapping), one => one.file).values().toArray();
+    return tiers.flatMap(tier => [...Map.groupBy(tier, one => one.mapping.scenarioId)])
+        .filter(([, group]) => group.length > 1)
+        .map(([scenarioId, group]) => ({ message: `${group.length} questions of one tier have the scenario ${scenarioId}`, questions: group }));
 }
 
 /**

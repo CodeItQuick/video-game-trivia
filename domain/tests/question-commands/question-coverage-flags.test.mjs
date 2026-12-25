@@ -61,9 +61,15 @@ describe('the repeated scenarios', () => {
         expect(flagsFor(base, base).repeatedScenarios).toEqual([]);
     });
 
-    it('flags two questions that the mapping gives one scenario', () => {
-        const questions = placed('area-questions/mid.ts', [base, base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
+    const inShop = file => placed(file, [base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
 
-        expect(flagsOf(questions).repeatedScenarios.map(one => one.message)).toEqual(['2 questions have the scenario area.goal.shop']);
+    it('flags two questions of one tier that the mapping gives one scenario', () => {
+        const questions = [...inShop('area-questions/mid.ts'), ...inShop('area-questions/mid.ts'), ...inShop('area-questions/staff.ts')];
+
+        expect(flagsOf(questions).repeatedScenarios.map(one => one.message)).toEqual(['2 questions of one tier have the scenario area.goal.shop']);
+    });
+
+    it('does not flag one question in each of two tiers', () => {
+        expect(flagsOf([...inShop('area-questions/mid.ts'), ...inShop('area-questions/staff.ts')]).repeatedScenarios).toEqual([]);
     });
 });

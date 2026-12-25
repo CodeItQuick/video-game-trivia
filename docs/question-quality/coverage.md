@@ -45,7 +45,7 @@ The two parts are separate, because they have different sources.
 | Warning | It names |
 |---|---|
 | Repeated templates | Five or more questions, or setups, with the same first four words. In a bank of more than 400 questions, the limit is one percent |
-| Repeated scenarios | Questions with the same `scenarioId`, or setups that share 40 percent of their words |
+| Repeated scenarios | Questions of one tier with the same `scenarioId`, or setups that share 40 percent of their words |
 | Incidental figures | A setup that names a study and gives a figure that nothing uses, or numeric answers with no figure in the setup |
 
 A number is not a defect. The command does not flag a figure that the question, an answer or `essentialContext`
