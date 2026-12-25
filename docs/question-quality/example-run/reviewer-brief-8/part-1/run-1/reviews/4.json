@@ -1,0 +1,130 @@
+{
+  "questionKey": "EL3UxlZHW26p",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A rule about the data lives in application code and not in the database. At which moment do teams most often add the database constraint?",
+  "inferredObjective": "The player knows an observed habit: teams add database constraints late, after bad data causes a problem.",
+  "givenInformation": [
+    "The application code checks that an order always has a customer.",
+    "The schema declares no foreign key."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The constraint is already missing, so design time is over. Bad data is a common reason to go back to a schema, but the text gives no evidence of how often each moment occurs.",
+  "confidence": 0.82,
+  "inferredConcept": "Teams often add a safeguard only after its absence causes damage.",
+  "solutionMethod": "study-result",
+  "decisiveClues": [
+    "usually",
+    "missing constraints"
+  ],
+  "assumedKnowledge": [
+    "A check in application code does not stop every path that writes bad data.",
+    "How often real projects add constraints at each stage."
+  ],
+  "assumptions": [
+    {
+      "text": "Among projects with a missing constraint, more add it after an incident than in a review or never.",
+      "kind": "study-result",
+      "changesAnswer": true,
+      "resolvedBy": "A count from schema histories that shows when the missing constraints were added, and how many were never added."
+    },
+    {
+      "text": "The question counts only constraints that somebody adds at some time.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of whether the constraints that stay missing are part of the count."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "What usually happens to a missing constraint, if the cases where nobody adds it also count?",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Words that limit the question to constraints that a team did add, or data on how many stay missing."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A careful team declares its relations when it designs the tables.",
+      "assumptions": [
+        "The design is still open."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The app and its schema exist and the constraint is absent, so design time passed without it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A reviewer sees the check in code, asks why the schema does not hold the rule, and requests a foreign key.",
+      "assumptions": [
+        "Reviewers examine the schema when they see a check in the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This occurs in teams with strong schema reviews, and the setup mentions no such team or review.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The code check seems to work, a migration has a cost, and many applications run for years with no foreign keys.",
+      "assumptions": [
+        "The check in the code satisfies the team.",
+        "Constraints that nobody adds are part of the count."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the setup makes this outcome less frequent than a late repair. It is correct if most missing constraints stay missing, and the text does not tell.",
+      "resolvedBy": "Data on the share of missing constraints that stay missing."
+    },
+    {
+      "answer": "D",
+      "argument": "Work on a schema that seems to function has low priority until an order without a customer breaks something.",
+      "assumptions": [
+        "An incident occurs, and the team repairs the schema and not only the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It agrees with common experience, but the setup reports no incident and no frequency. The word \"usually\" makes a claim that only a measurement supports.",
+      "resolvedBy": "A measured frequency of the moments when teams add missing constraints."
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "usually",
+      "decidedBy": "The frequency of each moment across real projects.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The set of projects that was counted, and the frequency of each moment in it."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"When do such missing constraints usually get added?\" has no answer that the given facts support fully. \"After an incident\" and \"Never at all\" both describe real teams, and a player with experience of old applications can pick either one.",
+      "recommendation": "Remove the answer \"Never at all\", or ask only about constraints that a team did add."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The word \"usually\" asks for a measured frequency. The setup describes one app and gives no data on when teams add constraints.",
+      "recommendation": "Give the observed data in the setup, or ask for a decision about this schema that does not depend on a frequency."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what other teams tend to do. The developer of this app must decide whether to add the foreign key, and no answer helps with that decision.",
+      "recommendation": "Ask what the code check does not protect against, or what the developer must do with the schema."
+    }
+  ],
+  "verdict": "replace"
+}

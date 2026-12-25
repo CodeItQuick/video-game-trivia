@@ -1,0 +1,48 @@
+{
+  "questionKey": "8NGSoilyJBGx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test that only compares a picture of the page with the design passes, yet the user cannot delete. Which cause leaves the picture correct and still breaks the deletion?",
+  "inferredObjective": "The player can tell which faults a visual comparison test detects and which faults it cannot detect.",
+  "givenInformation": [
+    "The only test compares a picture of the page with the design.",
+    "The design shows a delete button beside each entry.",
+    "The test uses the screen size and the entries of Mia.",
+    "The test passes today.",
+    "Mia cannot delete an entry."
+  ],
+  "explanationOnly": [
+    "An AI tool built the app and the test"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A button with no code behind it looks the same as a correct button, so the picture agrees with the design and the deletion still fails. Each other fault changes the picture.",
+  "confidence": 0.96,
+  "inferredConcept": "A test proves only what it observes: a check of appearance says nothing about behavior.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "takes a picture of the page and compares it with the design",
+    "shows a delete button beside each entry",
+    "It uses the screen size and the entries of Mia",
+    "The test passes today"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The test sees the same page as Mia, with her screen size and her entries.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The comparison fails when the button is not visible in the picture.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Mia sees a different layout from the one in the test, so a layout fault can exist only for her.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"It uses the screen size and the entries of Mia\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mia cannot press a button that she cannot see, and the button still exists in the page.", "assumptions": ["The picture comparison does not notice an invisible button."], "contradictsScenario": true, "standing": "wrong", "reason": "The design shows the button, so a picture without a visible button differs from it and the test fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The button is drawn as the design shows it, and a press has no effect. The picture test never presses it.", "assumptions": ["The test does not press the button."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the failed deletion and leaves the picture equal to the design.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Mia cannot reach a button that is outside the page, which is a usual fault on small screens.", "assumptions": ["The test used a larger screen than Mia."], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her screen size, so the button is absent from the picture and the comparison fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A long entry can cover the button, and then a press reaches the entry and not the button.", "assumptions": ["The test used other entries, or the entry that covers the button is transparent."], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her entries, so the picture shows the covered button and differs from the design.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

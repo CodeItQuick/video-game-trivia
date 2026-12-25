@@ -1,0 +1,43 @@
+{
+  "questionKey": "wZg7u+Mb0S/r",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A timestamp at the start of the system prompt makes each prefix different. What do you change so that the prompt cache saves money reliably?",
+  "inferredObjective": "The player can order a prompt so that its stable part comes first and the prefix cache gets hits.",
+  "givenInformation": ["Caching reuses work for an identical prompt prefix", "The system prompt starts with the current timestamp"],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The timestamp changes the prefix on each request. With the changing content last, the long stable part is identical and the cache can reuse it.",
+  "confidence": 0.98,
+  "inferredConcept": "A cache that matches from the start needs stable content before variable content.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["reuses work for an identical prompt prefix", "starts with the current timestamp"],
+  "assumedKnowledge": ["The current timestamp differs between requests"],
+  "assumptions": [
+    { "text": "Only an identical prefix is reused.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rest of the system prompt is stable and long enough for the cache.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Spread load can avoid rate limits and keep the response time steady.", "assumptions": ["The savings come from load and not from the cache"], "contradictsScenario": true, "standing": "wrong", "reason": "Different models do not share a cached prefix, so there are fewer hits.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short prompt costs less on every request, with no dependence on cache hits.", "assumptions": ["The prompt can lose most of its content"], "contradictsScenario": true, "standing": "wrong", "reason": "It abandons the cache that you turned on, and a reorder keeps the content and the savings.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The stable instructions become the prefix, so each request can hit the cache.", "assumptions": ["The remaining prefix does not change"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the exact cause of the misses that the setup describes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More cached text means more text at the reduced price.", "assumptions": ["The whole context repeats without a change"], "contradictsScenario": true, "standing": "wrong", "reason": "The timestamp still comes first, so the prefix never matches. Tool results also change often.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more consistent", "decidedBy": "How regularly requests reuse the cached prefix, compared with the present prompt", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer D can attract a person with some knowledge. Answer B says \"so that it is never cached\", which rejects the goal in its own words. Answer A speaks of \"spread load\", which is not about cache savings.",
+      "recommendation": "Replace A and B with changes that seem to help the cache, such as a longer cache lifetime or a timestamp rounded to the second at the same place."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "TJGFSfozPbKB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The same package list without a version gave two packages in March and one in July. What explains the absence of the second package in July?",
+  "inferredObjective": "The player can read two install logs and see that a package came in as a dependency of another package, and that a new version no longer includes it.",
+  "givenInformation": [
+    "The package list has had one line since the first day: chart-kit, with no version.",
+    "Both people ran the same command with the same files.",
+    "Both logs end without an error.",
+    "The March log shows chart-kit 4 and color-kit 2 as added.",
+    "The July log shows only chart-kit 5 as added.",
+    "The app starts on the first laptop, and on the second it stops because color-kit is missing."
+  ],
+  "explanationOnly": [
+    "An AI agent wrote the app.",
+    "The app takes orders for cakes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The list never named color-kit, so something else caused its install in March. The only package that the list names is chart-kit, and its version is the difference between the two logs.",
+  "confidence": 0.98,
+  "inferredConcept": "Something that you use but never declared can disappear when the thing that supplied it changes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Since the first day, its package list has one line: chart-kit, with no version",
+    "added chart-kit 4, added color-kit 2",
+    "added chart-kit 5",
+    "Both logs end without an error"
+  ],
+  "assumedKnowledge": [
+    "An install tool also adds the packages that a listed package needs.",
+    "An entry with no version lets the tool take a newer version later."
+  ],
+  "assumptions": [
+    {
+      "text": "The package list never named color-kit.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"Since the first day, its package list has one line: chart-kit\"."
+    },
+    {
+      "text": "An install tool adds the dependencies of a listed package.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An install tool reports a package that it fails to install.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The two laptops can have different security settings, and the error on the second one shows that the package is absent there.",
+      "assumptions": [
+        "A blocked package leaves no trace in the log."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The log ends without an error, and nothing suggests a block. The visible change from version 4 to version 5 explains the difference with no hidden event.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "chart-kit is the only listed package, so it is the only source of color-kit, and its version changed between the installs.",
+      "assumptions": [
+        "The tool installs what a listed package needs."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the list, with both logs and with the error message.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An agent often edits files, and a removed line is a usual cause of a missing package.",
+      "assumptions": [
+        "The list had a second line in March."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list has had only the chart-kit line since the first day, and both installs used the same files.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The laptop of the builder can hold packages from other projects, which explains why the app starts there.",
+      "assumptions": [
+        "color-kit was present before the install in March."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The March log says \"added color-kit 2\", so the install put the package there and did not keep an old copy.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

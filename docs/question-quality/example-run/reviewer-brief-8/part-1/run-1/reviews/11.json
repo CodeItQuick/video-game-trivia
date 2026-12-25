@@ -1,0 +1,104 @@
+{
+  "questionKey": "ncPfC5FiTCD0",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "How does a saga keep several services consistent, compared with a two-phase commit?",
+  "inferredObjective": "The player can tell apart the two ways to coordinate a change over several services, by what each one does when a step fails.",
+  "givenInformation": [
+    "One order spans three services.",
+    "Stock must not stay reserved when the payment fails."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Each step of a saga commits locally, and a compensating action reverses it after a later failure. In a two-phase commit, the participants prepare and hold their locks until the coordinator has a common decision.",
+  "confidence": 0.98,
+  "inferredConcept": "A distributed change can commit in steps and undo them later, or hold every participant until one common decision.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "A saga is a chain of local transactions with compensating actions.",
+    "A two-phase commit has a coordinator, and its participants hold locks between prepare and commit."
+  ],
+  "assumptions": [
+    {
+      "text": "\"2PC\" in the answers is the two-phase commit of the question.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The participants of the two-phase commit use locks, as common databases do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A protocol with no central part scales well, and a saga often has an orchestrator.",
+      "assumptions": [
+        "A two-phase commit runs with no coordinator."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The coordinator is a defining part of a two-phase commit, and the wait for it limits scale.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It names the compensation of the saga and the held locks of the two-phase commit, which are the central mechanisms.",
+      "assumptions": [
+        "The usual definitions apply."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves are true, and the first half also fits the release of the reserved stock.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A saga runs for a long time, so a person can think that its locks last as long.",
+      "assumptions": [
+        "A saga keeps its locks from the first step to the last."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It swaps the two. A saga releases the locks after each local commit, and a two-phase commit keeps them until the decision.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A two-phase commit does work across separate participants, so the first half is true.",
+      "assumptions": [
+        "A saga stays inside one process."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Sagas are a common pattern exactly for work that spans several services.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks \"What is the difference between saga pattern and two-phase commit?\". A player answers it from the definitions and does not need the order, the stock or the payment of the setup.",
+      "recommendation": "Ask what each pattern does with the reserved stock when the payment fails."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A and D write \"Two-phase commit\", and answers B and C write \"2PC\". The text does not introduce the abbreviation.",
+      "recommendation": "Use one name in all four answers, or write \"two-phase commit (2PC)\" in the question."
+    }
+  ],
+  "verdict": "keep"
+}

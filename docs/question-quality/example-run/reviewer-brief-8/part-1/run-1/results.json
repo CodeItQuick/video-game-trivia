@@ -1,0 +1,685 @@
+{
+  "bank": "fixtures",
+  "file": "effort-tuning-questions.ts",
+  "seed": "quiz-1341",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T14:59:37.483Z",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 1,
+      "questionKey": "7g7hL1uGFRDN",
+      "tags": [
+        "Locks & Deadlock",
+        "Interrupt Deadlocks"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can classify a kernel deadlock that a user can trigger as an availability problem, and not as a memory, privilege or confidentiality problem.",
+      "inferredConcept": "A fault that stops progress and that an untrusted user can trigger is a security problem of availability.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "can wait for a spinlock that the interrupted code on the same processor holds",
+        "Any local user can trigger this",
+        "kernel deadlocks"
+      ],
+      "assumedKnowledge": [
+        "A processor that waits for a spinlock does no other work.",
+        "The interrupted code continues only after the interrupt handler returns.",
+        "A loss of availability is a security impact."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 2,
+      "questionKey": "MaL/VYNAfyng",
+      "tags": [
+        "Prototype to Production",
+        "Delivery Dates"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The safest promise is no date at all until every unknown is gone.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "\"Tomorrow, the shop starts to plan with your dates\" and \"It accepts a separate date for each part\"."
+        }
+      ],
+      "inferredObjective": "The player can commit to a date only for the work that past pace predicts, and can hold back the dates of untried work until a trial.",
+      "inferredConcept": "An estimate is valid only for work that resembles the work it was measured on, so unknown work needs a trial before a commitment.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Four similar screens are left",
+        "Nobody has tried these three",
+        "Tomorrow, the shop starts to plan with your dates",
+        "It accepts a separate date for each part, and you pay for each late part"
+      ],
+      "assumedKnowledge": [
+        "The pace of screens with invented data does not predict the time for a link to an external system."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 3,
+      "questionKey": "kzUwMkyypAqz",
+      "tags": [
+        "Organization Strategy & Planning",
+        "Communications & Stakeholder Management"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "style: the form of the answers shows C",
+          "resolvedBy": "Remove the extreme words from the wrong answers, and state answer C as a concrete action in place of a list of good qualities."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The market is so unstable that any plan beyond the near term has no value.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "\"Leadership wants a two-year technical roadmap\"."
+        }
+      ],
+      "inferredObjective": "The player knows that a long roadmap ties technical work to business outcomes and stays open to change.",
+      "inferredConcept": "A long plan in an uncertain environment fixes the goals and leaves the route open to change.",
+      "solutionMethod": "giveaway",
+      "decisiveClues": [
+        "two-year technical roadmap",
+        "the market shifted twice last year"
+      ],
+      "assumedKnowledge": [
+        "A roadmap can state outcomes without fixed details for each period."
+      ],
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 4,
+      "questionKey": "EL3UxlZHW26p",
+      "tags": [
+        "Schema Design & Constraints",
+        "Foreign Keys"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "C",
+      "confidence": 0.82,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "study-result-hidden",
+          "text": "Among projects with a missing constraint, more add it after an incident than in a review or never.",
+          "resolvedBy": "A count from schema histories that shows when the missing constraints were added, and how many were never added."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The question counts only constraints that somebody adds at some time.",
+          "resolvedBy": "A statement of whether the constraints that stay missing are part of the count."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "usually: The frequency of each moment across real projects.",
+          "resolvedBy": "The set of projects that was counted, and the frequency of each moment in it."
+        },
+        {
+          "reason": "no-answer",
+          "text": "D: It agrees with common experience, but the setup reports no incident and no frequency. The word \"usually\" makes a claim that only a measurement supports.",
+          "resolvedBy": "A measured frequency of the moments when teams add missing constraints."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Among projects with a missing constraint, more add it after an incident than in a review or never.",
+          "resolvedBy": "A count from schema histories that shows when the missing constraints were added, and how many were never added."
+        },
+        {
+          "text": "The question counts only constraints that somebody adds at some time.",
+          "resolvedBy": "A statement of whether the constraints that stay missing are part of the count."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "What usually happens to a missing constraint, if the cases where nobody adds it also count?",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "Words that limit the question to constraints that a team did add, or data on how many stay missing."
+        }
+      ],
+      "inferredObjective": "The player knows an observed habit: teams add database constraints late, after bad data causes a problem.",
+      "inferredConcept": "Teams often add a safeguard only after its absence causes damage.",
+      "solutionMethod": "study-result",
+      "decisiveClues": [
+        "usually",
+        "missing constraints"
+      ],
+      "assumedKnowledge": [
+        "A check in application code does not stop every path that writes bad data.",
+        "How often real projects add constraints at each stage."
+      ],
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 5,
+      "questionKey": "TJGFSfozPbKB",
+      "tags": [
+        "Whole-App Generation",
+        "Borrowed Package"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read two install logs and see that a package came in as a dependency of another package, and that a new version no longer includes it.",
+      "inferredConcept": "Something that you use but never declared can disappear when the thing that supplied it changes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Since the first day, its package list has one line: chart-kit, with no version",
+        "added chart-kit 4, added color-kit 2",
+        "added chart-kit 5",
+        "Both logs end without an error"
+      ],
+      "assumedKnowledge": [
+        "An install tool also adds the packages that a listed package needs.",
+        "An entry with no version lets the tool take a newer version later."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 6,
+      "questionKey": "8Yx+yCx5Dpo0",
+      "tags": [
+        "Checking Unread Code",
+        "Smoothed Values"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Only the months that the code filled count as points with a guess.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "\"each point of the chart becomes the average of three months\", so a point is not the value of one month."
+        }
+      ],
+      "inferredObjective": "The player can follow invented values through a centered average of three months and find every output that they reach.",
+      "inferredConcept": "A calculation that combines neighbors spreads a bad input to outputs beyond its own position.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the month before, the month itself and the month after",
+        "broken in May, June and July",
+        "worked in all other months"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 7,
+      "questionKey": "E6OKO8YdEZCP",
+      "tags": [
+        "Builders & Skills",
+        "Correct First Step"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The second and third parts do not exist yet, and time is left to build them after this request.",
+          "resolvedBy": "A statement in the setup of which parts are finished."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The most urgent need is a list of any kind by tomorrow, so the missing parts come first.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a list that \"has the correct amounts\"."
+        }
+      ],
+      "inferredObjective": "The player can put a human correction directly after an unreliable step, before later steps use its output.",
+      "inferredConcept": "Correct an unreliable output at its source, with a person who has the truth, before later steps build on it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "two better prompts did not change that",
+        "The dyer has her cards beside her",
+        "she buys the dye tomorrow"
+      ],
+      "assumedKnowledge": [
+        "An error in an early step passes through all later steps."
+      ],
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 8,
+      "questionKey": "i0YxAFAh2816",
+      "tags": [
+        "Memory Model & Lock-Free",
+        "CAS Interconnect Traffic"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a failed compare-and-swap still causes traffic between processor cores, and that this traffic delays the other threads.",
+      "inferredConcept": "A failed attempt on a shared resource still uses capacity that the successful work needs.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Many Java threads retry compare-and-swap on one hot AtomicReference",
+        "most of their attempts fail"
+      ],
+      "assumedKnowledge": [
+        "Compare-and-swap takes no lock in the program.",
+        "A failed compare-and-swap still requests the cache line.",
+        "The interconnect is the hardware path that carries cache lines between cores."
+      ],
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 9,
+      "questionKey": "5jpzF5Dlv0J9",
+      "tags": [
+        "Database & Data Persistence",
+        "Concurrency & Async Programming"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows the definitions of the two locking strategies: one checks for a conflict late, the other blocks it early.",
+      "inferredConcept": "A system can prevent a conflict before the work starts, or let the work continue and detect the conflict at the end.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [],
+      "assumedKnowledge": [
+        "Optimistic locking takes no lock during the edit and compares a version or timestamp when it saves.",
+        "Pessimistic locking takes a lock before the edit."
+      ],
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 10,
+      "questionKey": "KWmQl8zCMEBO",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can choose a measurement that removes memorization and keeps difficulty constant.",
+      "inferredConcept": "To test one cause, change that cause and keep the other possible causes constant.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Nobody compared the difficulty of the two benchmarks",
+        "memorization of the old questions explains the whole gap"
+      ],
+      "assumedKnowledge": [
+        "A model that memorized the text of a question loses much of that help when the question is rewritten."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 11,
+      "questionKey": "ncPfC5FiTCD0",
+      "tags": [
+        "Distributed Systems & Microservices",
+        "Architecture & Design Patterns"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell apart the two ways to coordinate a change over several services, by what each one does when a step fails.",
+      "inferredConcept": "A distributed change can commit in steps and undo them later, or hold every participant until one common decision.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [],
+      "assumedKnowledge": [
+        "A saga is a chain of local transactions with compensating actions.",
+        "A two-phase commit has a coordinator, and its participants hold locks between prepare and commit."
+      ],
+      "categories": [
+        "consistent-style",
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 12,
+      "questionKey": "rh0zuPHmocvc",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The team wants to know how many labels of the whole benchmark are wrong.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"to learn if wrong labels caused the lead\" set the goal."
+        }
+      ],
+      "inferredObjective": "The player can see which items produce a difference between two scores, and can spend a limited check on them.",
+      "inferredConcept": "A difference between two totals comes only from the items on which the two sides differ.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A score is the share of answers that match the labels",
+        "if wrong labels caused the lead",
+        "Your team can check only some of the labels"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 13,
+      "questionKey": "yI1bkhNzUZL1",
+      "tags": [
+        "Iteration & Repair",
+        "Right by Chance"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read sample output, find the rule that made it, and see that a correct-looking result can hide a wrong rule.",
+      "inferredConcept": "Test data on which two rules give the same result cannot show which rule the code uses.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Both pages call the same sort function, which gets only the list",
+        "Adam Archer, Bella Hill, Carl Moss, Dina Young",
+        "Eva Young, Finn Archer, Gina Moss, Hugo Hill"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 14,
+      "questionKey": "ohj+2gKMyJ3E",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can predict that a larger random draw keeps the imbalance of the pool that it comes from.",
+      "inferredConcept": "A larger sample reduces random error, but it does not correct a bias in the source of the sample.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "They start far fewer code chats with the AI tool than the men do",
+        "each chat gives one vote",
+        "2,000 of the code chats by lot"
+      ],
+      "assumedKnowledge": [
+        "A large random draw comes close to the proportions of its pool."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 15,
+      "questionKey": "is8K+vd1N/HX",
+      "tags": [
+        "Dependencies",
+        "Transitive Dependency"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "\"The dependencies\" in answer D are those of the app and not those of `chart-kit`.",
+          "resolvedBy": "Answer D names the package whose dependency lists it means."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Answer D speaks of the `package.json` of `chart-kit`. Its new version lists `color-kit` as a dev dependency, so npm does not install it for the app.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "Answer D says \"in the `package.json` of your app\"."
+        }
+      ],
+      "inferredObjective": "The player can recognize an import that worked only because another package installed the module.",
+      "inferredConcept": "Code that relies on something it did not declare breaks when the unrelated provider of that thing changes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "`package.json` lists only `chart-kit`",
+        "After an upgrade of `chart-kit`, the import fails"
+      ],
+      "assumedKnowledge": [
+        "npm can place the dependencies of a dependency where the app can import them."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-tuning-questions.ts",
+      "position": 16,
+      "questionKey": "JZRyTmSr6mxM",
+      "tags": [
+        "Iteration & Repair",
+        "New Facts"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A repeat is any request with the same goal as an earlier one.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says of the third request \"you ask again for a repair\", and the question says that the third request was not a repeat."
+        }
+      ],
+      "inferredObjective": "The player can see that a new attempt is worth the effort when it brings new information, and not when it only changes the words.",
+      "inferredConcept": "A retry differs from the last attempt only when it adds new evidence.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "a file that you did not know about",
+        "You put this text in your third request",
+        "It has new words, the same error text and the same goal",
+        "when the third request was not one"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

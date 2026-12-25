@@ -1,0 +1,101 @@
+{
+  "questionKey": "JZRyTmSr6mxM",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Requests three and four both ask an AI for the same repair after a failure. Which property does only the fourth one have, so that it is just the third one again?",
+  "inferredObjective": "The player can see that a new attempt is worth the effort when it brings new information, and not when it only changes the words.",
+  "givenInformation": [
+    "Two repairs failed before the third request.",
+    "The error text after the second repair named mail-keys.txt, a file that was unknown until then.",
+    "The third request included this error text and asked again for a repair.",
+    "The third repair failed with exactly the same error text.",
+    "The fourth request goes to the same AI with new words, the same error text and the same goal."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The third request gave the AI a new fact, the error text with the file name. The fourth gives that same text again and adds only new words. The other three properties are true of both requests.",
+  "confidence": 0.95,
+  "inferredConcept": "A retry differs from the last attempt only when it adds new evidence.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a file that you did not know about",
+    "You put this text in your third request",
+    "It has new words, the same error text and the same goal",
+    "when the third request was not one"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The new words of the fourth request bring no new fact.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The third request went to the AI that made the first two repairs.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A repeat is any request with the same goal as an earlier one.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says of the third request \"you ask again for a repair\", and the question says that the third request was not a repeat."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The error text was new in the third request and old in the fourth, so only the fourth gives the AI nothing to work with.",
+      "assumptions": [
+        "New words are not a new fact."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed property that is true of the fourth request and false of the third.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The colleague keeps the same AI after three failures, and another tool can give a different result.",
+      "assumptions": [
+        "The third request went to an AI with no failure."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI already failed two times before the third request, so this does not separate the two requests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The fourth request directly follows a failed repair, which is typical of a loop of retries.",
+      "assumptions": [
+        "No failure came directly before the third request."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The third request also followed a failed repair, the second one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The setup stresses \"the same goal\", and the same goal looks like the meaning of a repeat.",
+      "assumptions": [
+        "The third request had a different goal."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The third request also asked again for the repair, so by this test it is a repeat too, and the question says that it was not.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

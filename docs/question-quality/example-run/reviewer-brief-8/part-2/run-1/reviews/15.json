@@ -1,0 +1,45 @@
+{
+  "questionKey": "nSaUKIVptgj5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A guest who uses only the keyboard can pick a date but then stays inside the open calendar. Which fault of the page keeps her from the Send button?",
+  "inferredObjective": "The player can diagnose a keyboard trap from the behavior of mouse users and a keyboard user.",
+  "givenInformation": ["All testers used a mouse, clicked one day, clicked beside the calendar and sent the booking", "The guest uses only the keyboard", "The date field shows the day that she picked", "With the calendar open, Tab goes through the days in a loop", "With the calendar closed, Tab reaches the Send button"],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The testers left the calendar with a click beside it. She has no such click, the calendar stays open after her choice, and Tab stays inside it.",
+  "confidence": 0.96,
+  "inferredConcept": "Each step that a pointer can do needs a keyboard equivalent, and a test with one input method hides the gap.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["clicked beside the calendar", "after 31 July back to 1 July", "she leaves the calendar closed, and Tab takes her to the Send button"],
+  "assumedKnowledge": ["A click outside a popup usually closes it"],
+  "assumptions": [
+    { "text": "The click beside the calendar closed it for the testers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other key, such as Escape, closes the calendar.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that Escape and Enter leave the calendar open" }
+  ],
+  "otherReadings": [
+    { "reading": "While the calendar is open, Tab does not get to Send, so answer A describes the symptom.", "answer": "A", "removedByText": true, "resolvedBy": "\"she leaves the calendar closed, and Tab takes her to the Send button\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "After she picks a date, Tab never arrives at Send, so the button seems to be outside the Tab order.", "assumptions": ["The button never takes the focus"], "contradictsScenario": true, "standing": "wrong", "reason": "On another visit Tab took her to the Send button.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A calendar that stays open after a choice looks like a calendar that did not register it.", "assumptions": ["The date field is empty"], "contradictsScenario": true, "standing": "wrong", "reason": "The date field shows 4 July.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only way out that the setup shows is a click beside the calendar, and she cannot click.", "assumptions": ["No key closes the calendar"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the loop, the success of the testers and her success with a closed calendar.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A campsite booking needs a departure day, so the calendar stays open for a second choice.", "assumptions": ["The page demands two days"], "contradictsScenario": true, "standing": "wrong", "reason": "The testers clicked only the day of arrival and sent the booking.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit of the cause with all observed behavior of the testers and the guest", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer C says \"Only a mouse click closes the calendar\", but the setup describes only the Tab key. A player who knows date pickers asks if Escape closes it. The best answer stays the same, because the other three contradict the setup.",
+      "recommendation": "Add that the Escape key leaves the calendar open."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,102 @@
+{
+  "questionKey": "i0YxAFAh2816",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Many threads compete to update one atomic reference, and most tries fail. How does a failed try cost time for a try that succeeds?",
+  "inferredObjective": "The player knows that a failed compare-and-swap still causes traffic between processor cores, and that this traffic delays the other threads.",
+  "givenInformation": [
+    "Many Java threads retry compare-and-swap.",
+    "They all use one hot AtomicReference.",
+    "Most attempts fail."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Each attempt, also a failed one, needs the cache line of the reference. The requests from many cores fill the shared path between them, so a successful attempt waits longer for the line.",
+  "confidence": 0.97,
+  "inferredConcept": "A failed attempt on a shared resource still uses capacity that the successful work needs.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Many Java threads retry compare-and-swap on one hot AtomicReference",
+    "most of their attempts fail"
+  ],
+  "assumedKnowledge": [
+    "Compare-and-swap takes no lock in the program.",
+    "A failed compare-and-swap still requests the cache line.",
+    "The interconnect is the hardware path that carries cache lines between cores."
+  ],
+  "assumptions": [
+    {
+      "text": "The threads run on several cores at the same time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A failed attempt causes coherence traffic on usual processors.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Every try moves or requests the same cache line, and the extra traffic delays the thread that is about to succeed.",
+      "assumptions": [
+        "Several cores share the line through one interconnect."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names a real cost of a failed attempt that reaches other threads.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "On x86 the instruction has a lock prefix, and a core keeps the cache line for a short time during the attempt.",
+      "assumptions": [
+        "The word lock includes the brief hold of a cache line in hardware."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "In Java terms, compare-and-swap is the alternative to a lock. A failed attempt returns at once and holds nothing that another thread waits for.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Threads that run without a break can take processor time from the garbage collector.",
+      "assumptions": [
+        "The retries stop the collector, and that delays the other threads."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A failed attempt does not pause the garbage collector, and a paused collector does not slow an atomic update.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The word flush also describes caches and memory, and a write to a slow device delays other work.",
+      "assumptions": [
+        "An atomic update of memory leads to disk activity."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The operation works on a reference in memory and never touches a disk.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"They hold a lock\" can attract a person with some knowledge. \"They flush the disk\" belongs to storage and not to an atomic update in memory. \"They pause the collector\" has no link to the retries, and it does not say that it means the garbage collector.",
+      "recommendation": "Replace answers C and D with costs that a Java developer can suspect here, such as a new object that each failed attempt leaves for the garbage collector to remove, or a switch of threads by the operating system after each failure. Make sure that the text rules each one out."
+    }
+  ],
+  "verdict": "reword"
+}

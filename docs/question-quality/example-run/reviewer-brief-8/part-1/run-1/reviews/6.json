@@ -1,0 +1,110 @@
+{
+  "questionKey": "8Yx+yCx5Dpo0",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three months hold invented values, and each chart point averages a month with its two neighbors. Which chart points use at least one invented value?",
+  "inferredObjective": "The player can follow invented values through a centered average of three months and find every output that they reach.",
+  "givenInformation": [
+    "The code puts a guess into each month with no count.",
+    "After that, each point is the average of the month before, the month itself and the month after.",
+    "The counter was broken in May, June and July.",
+    "The counter worked in all other months."
+  ],
+  "explanationOnly": [
+    "The page does not mention a guess.",
+    "An AI built the page."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The April point uses May, and the August point uses July. The March point uses February to April, and the September point uses August to October, so neither uses a guess.",
+  "confidence": 0.99,
+  "inferredConcept": "A calculation that combines neighbors spreads a bad input to outputs beyond its own position.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the month before, the month itself and the month after",
+    "broken in May, June and July",
+    "worked in all other months"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The averages use the filled values, because the code fills the months first.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"First\" and \"Then\" give the order."
+    },
+    {
+      "text": "A point contains a guess when at least one of its three months is a guess.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only the months that the code filled count as points with a guess.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"each point of the chart becomes the average of three months\", so a point is not the value of one month."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The counter failed in exactly these months, so the code invented values only there.",
+      "assumptions": [
+        "A chart point shows only the value of its own month."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each point also includes both neighbors, so April and August take in a guess.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The average reaches one month to each side, so the range of three months grows by one month at each end.",
+      "assumptions": [
+        "One guess among the three months is enough."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A check of each window from March to September gives exactly these five points.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The code smooths the whole chart, so it changes every point.",
+      "assumptions": [
+        "The smoothing carries a value across the full year."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each window covers three months only. The January point, for example, uses no month from May to July.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The August point includes July through its month before, so the guess moves forward by one month.",
+      "assumptions": [
+        "The average looks back and not forward."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The window also includes the month after, so the April point uses the guess of May.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The page does not mention a guess\" does not help to find the affected points. It explains why the matter is important, and the answer stays the same without it.",
+      "recommendation": "Remove the last sentence of the setup, or move it to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

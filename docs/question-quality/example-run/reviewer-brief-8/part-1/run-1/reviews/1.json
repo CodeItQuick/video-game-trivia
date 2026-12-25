@@ -1,0 +1,114 @@
+{
+  "questionKey": "7g7hL1uGFRDN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A driver can deadlock a processor because its interrupt handler waits for a spinlock that the interrupted code holds. A local user can cause it. Which security impact follows?",
+  "inferredObjective": "The player can classify a kernel deadlock that a user can trigger as an availability problem, and not as a memory, privilege or confidentiality problem.",
+  "givenInformation": [
+    "An interrupt handler can wait for a spinlock that the interrupted code on the same processor holds.",
+    "Any local user can trigger this.",
+    "The bug is a kernel deadlock.",
+    "Two bugs of this type got an ID as public vulnerabilities.",
+    "The security team asks about the impact."
+  ],
+  "explanationOnly": [
+    "A tool found 76 unknown kernel deadlocks of this type.",
+    "Developers fixed 46 of them."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The handler spins for a lock that only the interrupted code can release, and that code cannot run until the handler returns. The processor hangs, and a local user can cause it on purpose, so the impact is a loss of availability.",
+  "confidence": 0.98,
+  "inferredConcept": "A fault that stops progress and that an untrusted user can trigger is a security problem of availability.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "can wait for a spinlock that the interrupted code on the same processor holds",
+    "Any local user can trigger this",
+    "kernel deadlocks"
+  ],
+  "assumedKnowledge": [
+    "A processor that waits for a spinlock does no other work.",
+    "The interrupted code continues only after the interrupt handler returns.",
+    "A loss of availability is a security impact."
+  ],
+  "assumptions": [
+    {
+      "text": "A local user can trigger the deadlock.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says \"Any local user can trigger this\"."
+    },
+    {
+      "text": "The interrupted code cannot release the lock while the handler spins on the same processor.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Security teams count a loss of availability as a security impact.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Errors with locks often lead to races, and a race in the kernel can corrupt memory.",
+      "assumptions": [
+        "Both pieces of code change the protected data at the same time."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The handler waits for the lock and does not enter the protected section. The lock still protects the data, so the fault is a hang and not a race.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The processor spins with no end, and any local user can cause that state, so a user can take the machine out of service.",
+      "assumptions": [
+        "The spin on the same processor never ends."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The deadlock and the local trigger lead directly to a loss of availability.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A user without rights reaches a fault in kernel code, and many such faults end in higher privileges.",
+      "assumptions": [
+        "The user controls what the kernel executes."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The user only causes existing driver code to wait. Nothing in the setup lets the user supply code or change privileges.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No data leaves the system, so a team that thinks only of confidentiality can call this an ordinary reliability bug.",
+      "assumptions": [
+        "Only the exposure of data counts as a security impact."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Availability is also a security property, and the setup says that two such bugs got a public vulnerability ID.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46\" gives counts that no answer uses. The player reads three numbers to find the impact of one driver bug.",
+      "recommendation": "Remove the counts 76 and 46, and move them to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

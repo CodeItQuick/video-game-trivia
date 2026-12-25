@@ -1,0 +1,93 @@
+{
+  "questionKey": "yI1bkhNzUZL1",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One sort function serves two pages. What explains that its result looks correct on one page and incorrect on the other?",
+  "inferredObjective": "The player can read sample output, find the rule that made it, and see that a correct-looking result can hide a wrong rule.",
+  "givenInformation": [
+    "The club always sorts people by family name.",
+    "The request said only \"sorted by name\".",
+    "Both pages call the same sort function, and the function gets only the list.",
+    "The members appear as Adam Archer, Bella Hill, Carl Moss, Dina Young, and the club accepts this.",
+    "The coaches appear as Eva Young, Finn Archer, Gina Moss, Hugo Hill, and the club rejects this."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Both lists are in order of the first name. The members are also in order of the family name, so the wrong rule does not show there. The coaches are not, so it shows.",
+  "confidence": 0.97,
+  "inferredConcept": "Test data on which two rules give the same result cannot show which rule the code uses.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Both pages call the same sort function, which gets only the list",
+    "Adam Archer, Bella Hill, Carl Moss, Dina Young",
+    "Eva Young, Finn Archer, Gina Moss, Hugo Hill"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "One function applies one rule to both lists.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each page shows the result of the function that it calls.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One rule, the first name, produces both displayed lists exactly, and the members happen to satisfy the family-name rule too.",
+      "assumptions": [
+        "Both pages show the sorted result."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains every displayed name with one rule and no coincidence in the coaches list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A page can call a function and still show the old list, and this gives one correct page and one incorrect page.",
+      "assumptions": [
+        "The unsorted coaches list was already in first-name order by accident."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It leaves the exact order Eva, Finn, Gina, Hugo as an accident, and nothing in the setup suggests a page that ignores the sort.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The club is happy with one group only, so the other group seems to need separate treatment.",
+      "assumptions": [
+        "The club has a different order for coaches."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The club \"always sorts people by family name\", so one rule serves both groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The word \"name\" is ambiguous, and an AI can read it in two ways in two places.",
+      "assumptions": [
+        "The code has a separate rule for each page."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both pages share one function that gets only the list, so it cannot know which group it sorts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

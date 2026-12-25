@@ -1,0 +1,76 @@
+{
+  "questionKey": "hgbzPRVa6zWb",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A benchmark scored two things: the clarifying questions and the requirements document. The question seems to ask for the second thing, but it does not say what the player checks or for which purpose.",
+  "inferredObjective": "The question appears to test that good clarifying questions do not prove a good requirements document. In practice it tests only if the player read the setup.",
+  "givenInformation": [
+    "A 2026 benchmark scored six LLMs.",
+    "It scored their clarifying questions.",
+    "It scored the requirements document that they produced."
+  ],
+  "explanationOnly": [
+    "The year of the benchmark",
+    "The number of LLMs"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup names two scored things, the questions and the document. The question removes the first one, so the document is left.",
+  "confidence": 0.97,
+  "inferredConcept": "Measure the final result of a process and not only the quality of a step before it.",
+  "solutionMethod": "giveaway",
+  "decisiveClues": [
+    "and on the requirements document they produced"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The player must check the same two things as the benchmark.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the player selects or evaluates, and of the goal of the check" }
+  ],
+  "otherReadings": [
+    { "reading": "The player selects an LLM for a team and asks which other property matters, such as its price.", "answer": "A", "removedByText": false, "resolvedBy": "A statement of the goal of the check, for example a complete requirements document" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A team that selects an LLM pays for each token, so the cost is a usual second criterion.", "assumptions": ["The budget is the concern of the team."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not speak of cost, and it names the document as the other scored item.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Too many questions tire the user, so the number of questions matters beside their quality.", "assumptions": ["The time of the user is the concern."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup gives no problem with the number of questions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The questions are only a means. The document is what the team uses, and good questions do not guarantee a good document.", "assumptions": ["The purpose of the check is a good requirements document."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the output of the process and the only other item that the setup names.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A slow LLM interrupts a conversation with a user, so the time matters.", "assumptions": ["The LLM works in a live conversation."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not speak of speed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "What else do you check"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [
+    { "kind": "leaked-key", "explanation": "The setup says that the benchmark scored the \"requirements document they produced\", and answer C is \"Final document\". The player only finds the second item of the sentence.", "resolvedBy": "A setup that does not name the document as a scored item" }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup lists two scored items, \"their clarifying questions\" and \"the requirements document they produced\". The question names the first one and answer C repeats the second one. No reasoning is necessary.",
+      "recommendation": "Remove the scored items from the setup, and give a situation from which the player must conclude that the document needs its own check."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What else do you check\" gives no goal. If the player selects an LLM for a team, token cost, question count and response time are also sensible checks. Only the repeated words of the setup favor the document.",
+      "recommendation": "State what the player evaluates and which result matters."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup is about a benchmark, and then the question asks what \"you check\" with no object and no situation. The player reads it twice to find what is checked.",
+      "recommendation": "Name the object of the check in the question."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player recalls what a benchmark scored and makes no decision at work.",
+      "recommendation": "Put the player in a situation in which the check changes a decision."
+    }
+  ],
+  "verdict": "replace"
+}

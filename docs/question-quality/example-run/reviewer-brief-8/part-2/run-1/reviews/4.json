@@ -1,0 +1,50 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The nurse checked the app against her own requirements. Which fact explains why that check is weaker evidence for the other five clinics than for her own clinic?",
+  "inferredObjective": "The player can find the limit of an acceptance check that comes from where its requirements came from, and can separate it from limits that apply everywhere.",
+  "givenInformation": [
+    "The nurse cannot write code and built the app in 13 hours with an AI tool.",
+    "She wrote eight requirements from the daily work of her clinic.",
+    "She tried each requirement on the real stock, and the app met all eight.",
+    "A manager wants the app in six clinics because it met every requirement."
+  ],
+  "explanationOnly": [
+    "The build time",
+    "The start on Monday"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Requirements from the work of one clinic describe the needs of that clinic. The other three facts limit the check equally for all six clinics, so they do not make a difference between them.",
+  "confidence": 0.95,
+  "inferredConcept": "A check against requirements is valid only for the context that the requirements describe.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "from the daily work of her clinic",
+    "less about the other five clinics than about hers"
+  ],
+  "assumedKnowledge": [
+    "Clinics can differ in how they work with their stock."
+  ],
+  "assumptions": [
+    { "text": "The requirements describe the work of her clinic only.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Other clinics can have different daily work and stock.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any weakness of the check, not for a difference between the clinics.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"less about the other five clinics than about hers\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person without code knowledge can miss faults inside the app that appear when more clinics use it.", "assumptions": ["The missed faults affect only the other clinics."], "contradictsScenario": false, "standing": "wrong", "reason": "Her lack of code knowledge weakens the check for her own clinic in the same way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short build leaves little time for cases outside the first clinic.", "assumptions": ["A longer build includes the needs of the other clinics."], "contradictsScenario": false, "standing": "wrong", "reason": "The build time says nothing about one clinic against another, and it is not a property of the check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The requirements repeat what her clinic does each day, so a need that only another clinic has is not in the check.", "assumptions": ["The clinics do not all work in the same way."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact that ties the check to one clinic and so makes the difference that the question asks for.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Eight requirements are few, and six clinics together have more needs than eight.", "assumptions": ["The number of requirements matters more than their origin."], "contradictsScenario": false, "standing": "wrong", "reason": "A small number limits the check for every clinic. More requirements from the same clinic leave the gap for the others.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "less", "decidedBy": "How well the check represents the other five clinics against how well it represents her clinic", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

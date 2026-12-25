@@ -1,0 +1,56 @@
+{
+  "questionKey": "ITtx5m+xzuxF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The team reads coding chats and brainstorming chats, and no chat covers both subjects. Which group says nothing about coding in the chats that the team reads?",
+  "inferredObjective": "The player can see that more voices in a data source do not add evidence about a subject on which those voices do not speak.",
+  "givenInformation": [
+    "The next feature is a coding feature and must suit women and men.",
+    "The team reads the coding chats and the brainstorming chats.",
+    "Many women speak in the brainstorming chats.",
+    "No chat mixes the two subjects.",
+    "A colleague claims that the team heard everybody who uses the tool."
+  ],
+  "explanationOnly": [
+    "The result of the hackathon about the use of AI by women and men"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "These women appear only in brainstorming chats, and those chats never speak of coding. Each other group writes coding chats, which the team reads.",
+  "confidence": 0.9,
+  "inferredConcept": "To hear a group is not to hear it on the subject of the decision: people who do not use a feature leave no evidence about it in usage data.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "No chat mixes the two subjects",
+    "Now it also reads the brainstorming chats",
+    "about the coding feature"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The team still reads the coding chats and now adds the brainstorming chats.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A brainstorming chat contains nothing about coding.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person who uses the tool for coding gives evidence about coding needs in the coding chats.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which group is absent from the new brainstorming chats.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"about the coding feature in these chats\" and \"Now it also reads\" remove it, because the coding chats are still read." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Women code less with AI, so the women who only code are few and their voice is weak in the data.", "assumptions": ["A small share of the chats is the same as no voice."], "contradictsScenario": true, "standing": "wrong", "reason": "Their coding chats are in the set that the team reads, so they do speak about coding.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team hears these women, but only on brainstorming. Their reasons not to code with the tool are in no chat.", "assumptions": ["Brainstorming chats do not touch on coding."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that no chat mixes the subjects, so this group is the only one of the four with no coding chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new chats add nothing from men who only code, so the second step did not hear them.", "assumptions": ["Only the brainstorming chats count now."], "contradictsScenario": true, "standing": "wrong", "reason": "The team read the coding chats first and these men wrote some of them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "These women divide their chats, so the team can miss how the two uses connect.", "assumptions": ["A chat must mix both subjects to count."], "contradictsScenario": true, "standing": "wrong", "reason": "Their coding chats are in the set and speak about coding.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The two sentences \"At a large hackathon, women used AI less than men for coding. For brainstorming, the gap was small or reversed.\" are not necessary for the answer. The answer follows from the chats that the team reads and from \"No chat mixes the two subjects\".",
+      "recommendation": "Move the hackathon result to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

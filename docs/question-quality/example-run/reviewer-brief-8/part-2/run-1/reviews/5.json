@@ -1,0 +1,65 @@
+{
+  "questionKey": "94gcCXlomySO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A first fix for a concurrency bug passed review. What other effect can such a fix have?",
+  "inferredObjective": "The player knows that a reviewed fix for a concurrency bug can introduce another concurrency bug.",
+  "givenInformation": [
+    "The team fixes a concurrency bug in an open-source project.",
+    "The first fix passes review."
+  ],
+  "explanationOnly": [
+    "The project is open source"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It is the only answer that is about concurrency and the only one that is a risk. A change of locks or order can cause a deadlock or a new race.",
+  "confidence": 0.98,
+  "inferredConcept": "A repair can introduce new faults of the same kind, and an approval in review does not exclude them.",
+  "solutionMethod": "giveaway",
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "A change of synchronization can cause a new race or a deadlock."
+  ],
+  "assumptions": [
+    { "text": "A change of synchronization can introduce a new race or a deadlock.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fix can remove code or a dependency, and then the build takes less time.", "assumptions": ["The fix removes a large part of the code."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the setup is about the build, and a concurrency fix has no usual effect on it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the bug wrote repeated errors to the log, the fix makes the log shorter.", "assumptions": ["The bug wrote many log lines."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not speak of log lines, and most concurrency bugs leave few traces.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fix can stop a leak that a race caused, and then the memory use drops.", "assumptions": ["The bug caused a leak."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not say that memory was a part of the bug.", "resolvedBy": "" },
+    { "answer": "D", "argument": "New locks or a new order of operations can cause a deadlock or another race that a reviewer does not see.", "assumptions": ["The fix changes synchronization."], "contradictsScenario": false, "standing": "defensible", "reason": "It is a known risk of each change to synchronization and needs no special circumstance.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of the fixes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "giveaways": [
+    { "kind": "implausible-alternatives", "explanation": "Build times, log output and memory use have no link to a concurrency fix in the setup. A person without knowledge of concurrency drops all three.", "resolvedBy": "Wrong answers that are real beliefs about a reviewed concurrency fix" }
+  ],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Faster build times\", \"Shorter log output\" and \"Lower memory use\" do not belong to the problem of a concurrency fix. A person with some knowledge picks none of them, so the count is zero.",
+      "recommendation": "Replace the three with beliefs that a developer can hold about a reviewed concurrency fix."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers are improvements, and only \"New concurrency bugs\" is a problem. It is also the only answer that repeats \"concurrency\" from the setup and the question. The set shows the answer with no reasoning.",
+      "recommendation": "Make all four answers the same kind of outcome, and do not repeat \"concurrency\" in one answer only."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What else can such a first concurrency fix bring?\" asks for a general possibility. The player makes no decision about the fix, and the setup gives no fact to reason from.",
+      "recommendation": "Ask for the next action of the team after the review, and give one fact about the fix that decides it."
+    }
+  ],
+  "verdict": "replace"
+}
