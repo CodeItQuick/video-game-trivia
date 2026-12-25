@@ -12,7 +12,9 @@ The hash of what an explanation review reads: the setup, the question, the four
 answers, the explanation and the ids of the evidence claims. An approval belongs to
 this hash and not to the key of the question, because an authored `id` keeps the key
 through a rewrite. ADR 0006. A question with no claim has the hash that it had before
-the claims were part of it, so its recorded approval stays valid. QUIZ-1279.
+the claims were part of it, so its recorded approval stays valid. QUIZ-1279. The version
+of the brief is not a part of the hash, so an approval of an older brief stays valid for
+the text that it read, and for no other text. QUIZ-1327.
 */
 export function explanationKeyOf(raw: RawQuestion): string {
     const claims = [...(raw.intent?.evidenceClaimIds ?? [])];

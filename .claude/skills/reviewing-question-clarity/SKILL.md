@@ -502,8 +502,10 @@ also failed the same 6 questions in 7 runs, with no design and no named overstat
 
 This review is part of step 10, when the words of the question no longer change. It
 finds an explanation that contradicts the key, or that belongs to an earlier version
-of the question. The reviewer sees the key. So never give this review to the agent of
-a blind review, and never give a blind reviewer `explanations.json`.
+of the question. It also finds one that teaches nothing for the next problem. A good
+explanation starts with the decisive fact and the principle, answers the closest wrong
+answer, and gives a practical takeaway. The reviewer sees the key. So never give this
+review to the agent of a blind review, and never give a blind reviewer `explanations.json`.
 
 1. Write the input. The command refuses while the blind review of the folder is not recorded.
 
@@ -522,9 +524,9 @@ a blind review, and never give a blind reviewer `explanations.json`.
 
 | Status | Means | What to do |
 |---|---|---|
-| `approved` | Each of the eight checks passes | Nothing |
+| `approved` | Each of the eleven checks passes | Nothing |
 | `revise` | The explanation is true, and it leaves out something that a player needs | Change the explanation, and review it again |
-| `blocked` | The explanation contradicts the key, or it is stale. The script exits 1 | The question does not ship until the explanation is correct and reviewed again |
+| `blocked` | The explanation contradicts the key, it is stale, it is the first place that gives a necessary fact, or it gives a cause that no claim supports. The script exits 1 | The question does not ship until the explanation is correct and reviewed again |
 
 The script adds each status to `explanation-results.json`. Commit that file with
 `explanations.json` and `explanation-reviews/`. The approval belongs to
@@ -533,9 +535,24 @@ So each rewrite removes the approval, also a cosmetic one that keeps the `id`. R
 QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
 has no explanation or no approval.
 
+The reviewer also writes a `transfer`: a materially different situation that the principle solves, and
+the case where the principle stops. The check `transfers` fails when the reviewer finds only a paraphrase
+of the question or a ranking from a paper. `transfer` stays in `explanation-results.json`. It shows the
+principle of the question, so it never goes to a blind reviewer.
+
+**Older approvals.** An approval of `explanation-brief-1` stays valid for the exact text that it read, so an
+unchanged question needs no new review. After any change, only a review of the present brief gives an approval.
+If `explanation-reviews/` holds a file of an older brief for that position, move it to
+`explanation-reviews-brief-1/` first. `batch-prompts.mjs` skips a position that has a review, and the script
+refuses the older version.
+
+`docs/question-quality/fixtures/explanation-pair-questions.ts` shows one question with a good explanation and
+two bad ones. `explanation-pair-reviews.json` beside it holds the expected review of each.
+
 `explanation-brief-1` read four questions one time each on 2026-12-22. It blocked the
 two whose explanation was changed to be contradictory or stale. Of the two that were not
-changed, it approved one and gave `revise` to the other.
+changed, it approved one and gave `revise` to the other. No agent run measured
+`explanation-brief-2` yet. The expected reviews of the fixture are the work of an author.
 
 ## The report
 
