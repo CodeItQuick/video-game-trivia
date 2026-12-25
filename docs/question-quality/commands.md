@@ -41,7 +41,7 @@ Four checks run at a time. The last lines give the time of each check and of the
 |---|---|
 | `rules` | An Error of the question rules |
 | `guesses` | Never |
-| `questions` | A wrong `id` or `intent`, and QQ027, QQ028, QQ029 and QQ031 |
+| `questions` | A wrong `id` or `intent`, and QQ027, QQ028, QQ029, QQ031 and QQ037 |
 | `changed questions` | QQ034, QQ035 and QQ036. It runs only with `--changed` or `--base` |
 | `objectives` | A learning objective catalogue or a mapping with a problem |
 | `reviewer cases` | The stored run of [the transfer cases](transfer-cases.md) has a new miss, or is of an older brief |
@@ -112,6 +112,9 @@ The table "Reading effort" compares the words with the targets of E106, and with
 bank. It counts the prose, and it counts code, logs and tables apart. The reading grade reads the setup and the question with
 no technical term, because a developer knows those terms. No value of the table fails a command. A long question needs a written
 reason in `word-budgets.json`.
+
+The table "Technical depth" gives the three shares of [the difficulty rubric](difficulty.md). It counts a written exception apart, and it gives
+the number of questions that do not state their depth. Those are in no share.
 
 [bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-25, after E105 replaced the Vibe Coding
 questions and before E106 changes any question. The report lists each count that is different now. It compares whole banks only, so a file or
