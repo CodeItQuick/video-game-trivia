@@ -57,7 +57,7 @@ to a reviewed question. This skill is step 4.
 
 - **Owns:** the words of a question and its answers.
 - **Input:** one bank file, and for a new question the objective and the situation that `designing-learning-objectives` planned.
-  The claim behind a question supports its principle or limits it. `keying-a-bank-to-its-ledger` owns that link.
+  The claim behind a key supports it. A claim that only limits the principle never keys an answer. `keying-a-bank-to-its-ledger` owns that link.
 - **Output:** the revised `RawQuestion` text of that file, and the gate counts before and after.
 - **Next:** the checks of step 5 on that page. After them comes the blind review of
   `reviewing-question-clarity`, which reads each new or changed question with no key.
