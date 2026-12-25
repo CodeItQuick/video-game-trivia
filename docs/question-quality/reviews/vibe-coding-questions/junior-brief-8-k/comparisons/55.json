@@ -1,0 +1,7 @@
+{
+  "questionKey": "TPyDwSIG0pyh",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose an extension of working code when the AI offers a rebuild. The reviewer names the benchmark as the basis, which is a narrower statement of the same choice. The answers are requests to an AI, so practical-application fits. The benchmark result is in the setup, so no knowledge of the study is necessary. The step from the result to the key is short, but the player must still see that the member list is the stable codebase and that small steps, copied names and a sign-up that comes first each start new code. That is reasoning from stated facts.",
+  "flags": []
+}

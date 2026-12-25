@@ -1,0 +1,26 @@
+{
+  "explanationKey": "nv0ecb2b60iD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Multiply the known share of debugging by the number of prompts, and put the open faults in the note because they take the larger part.",
+    "situation": "A student ends the day in another AI builder and plans 30 prompts for tomorrow. The note for the new chat has the color rules and does not name two broken buttons.",
+    "action": "Expect about 18 prompts on faults, and add the two broken buttons to the note.",
+    "difference": "Not enough: the product and the number change, but the task is still a share of prompts and a note that omits the faults.",
+    "stopsWhere": "It gives no advice for a session with no known share or no handover note, because the text never says why a share of work decides what a plan must contain.",
+    "kind": "paraphrase"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'61 percent of 20 prompts is about 12' gives the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The share, the 20 prompts, the rounding rule and the three other numbers are all displayed. It names the answers by their value and not by a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation from the share to the count, which is the full reason for an estimate of 12.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose 8 learns that it 'is the other part, the prompts that are not debugging'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It marks the advice clearly: 'That advice is our step, and the study did not test it.' The sentence about Monday applies the share under the condition that the question already set.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that 'the study had only 19 students, so use the number as a rough plan'. The setup already shows Replit and the year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write 'the decisions and also the open faults' in the note for the next session.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the share and says that the note lists no open faults, and the question gives the 20 prompts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It never says why the students debugged so much.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "It starts with a study and a number: 'The study counted 61 percent debugging requests'. The gap in the note comes second, and no general idea says why it matters.", "suggestedFix": "Start with the note that lists no open faults and the idea that a note must cover the work that fills the next session. Put the 61 percent after that." },
+    { "check": "transfers", "passes": false, "reason": "The text has a multiplication and advice for this one kind of note. Each case that I found is again a chat session with a note that omits faults.", "suggestedFix": "State the general idea in one sentence: a plan must cover first the work that takes the largest share of the time." }
+  ]
+}

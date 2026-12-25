@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Pd1eJRzpZYVW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Ask what total each percentage is a part of. Two percentages of different totals cannot be compared until one of them is measured against the total of the other.",
+    "situation": "An online service failed on 1% of its requests this morning. The support lead wants to publish a notice that 99% of the customers had no problem. Some customers send one request a day and others send thousands.",
+    "action": "Do not publish the sentence. Count the different customers behind the failed requests first, because the 1% is a part of the requests and the notice speaks of customers.",
+    "difference": "The task is to approve a public statement about reach, and not to choose which time loss to fix first. The deciding fact is that customers send very different numbers of requests, and not that prompts take different times.",
+    "stopsWhere": "It gives no advice when both percentages already have the same total but come from biased samples. The totals agree there, and the comparison can still be wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The time of the repeats is the missing number\" names the marked answer, and no sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20%, the 40%, the four prompts and the paper size are all in the setup. The seven sessions and 254 prompts are presented as details of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"A repeated prompt can be quick or slow, so 40% of the prompts can take much less or much more than 40% of the time.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the minutes of the wait reads that they \"give the known side of the comparison in another unit\". The other two wrong answers also get a sentence each.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the two shares are assigned to the study. The rule about shares stands as general reasoning, and \"Next time\" marks the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the seven live-streamed sessions and the 254 prompts, and adds \"which is a small sample\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what each percentage is a part of before you use it to choose what to change\" is an action for work, and not a study result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says \"20% of the time\" and \"40% of the prompts\". That prompts can differ in length is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why builders waited or repeated an aim in the study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule about shares of the same thing. The second gives the deciding fact, that one share is of time and the other of prompts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the total behind a percentage decides whether a notice about customers can rest on a failure rate of requests, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

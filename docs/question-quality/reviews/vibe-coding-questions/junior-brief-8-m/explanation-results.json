@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "explanationKey": "bUAEzF6vnW8R",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Split the elapsed time into the periods when a worker is active and the gaps when it waits for someone. The totals show where the time went, but they do not show why.",
+        "situation": "A team wants to deliver pull requests faster and has budget for one change. For a typical pull request, the automated checks run for 12 minutes, the reviewer reads for 20 minutes, and the pull request is open for two days. A colleague proposes faster build servers.",
+        "action": "Compare the active minutes with the open time first. Almost all of the two days is a gap between activities, so do not buy the servers. Ask why the pull requests wait for a reviewer, because the times do not give that cause.",
+        "difference": "The task is to choose an investment in a process between people, not to read which conclusion a chat log supports. The deciding fact is that the proposed change acts on a small active part of the elapsed time, not that a tool has no message between turns.",
+        "stopsWhere": "It gives wrong advice when work continues in the gaps, for example when a background agent runs after the visible turn ends. Then a gap in the log is not waiting time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

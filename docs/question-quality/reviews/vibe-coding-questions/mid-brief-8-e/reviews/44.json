@@ -1,0 +1,111 @@
+{
+  "questionKey": "cmzdAJJpFqKe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app was right on ten whole-loaf orders. Tonight some orders are of a kind that nobody checked. Which split between app and paper gives the app all the work that the check covers, and no more?",
+  "inferredObjective": "The player can limit the use of a new tool to the kind of input that was checked, and can send the unchecked kind through the trusted method.",
+  "givenInformation": [
+    "There are 200 orders, and 20 of them are for cake by weight.",
+    "The check covered ten orders, all for whole loaves, and the app was right.",
+    "The paper method is correct and is available for one more week.",
+    "The staff can do 40 orders on paper before the baking starts at two.",
+    "A wrong sum sends the wrong goods to a cafe."
+  ],
+  "explanationOnly": [
+    "The exact hour at which the baking starts."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The check says nothing about cake by weight. Paper for those 20 orders fits in the limit of 40, and the app keeps the kind of order that the check covered.",
+  "confidence": 0.95,
+  "inferredConcept": "Evidence from a sample supports a tool only for the kind of case that the sample contained.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "ten orders, all for whole loaves",
+    "20 of the 200 orders are for cake by weight",
+    "time for 40 orders on paper before the baking starts",
+    "as widely as your check supports"
+  ],
+  "assumedKnowledge": [
+    "A correct result on one kind of input does not show a correct result on a different kind."
+  ],
+  "assumptions": [
+    {
+      "text": "The staff can finish the 20 cake orders on paper in time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup gives time for 40 orders."
+    },
+    {
+      "text": "The other 180 orders are like the whole-loaf orders of the check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The setup names cake by weight as the only different kind tonight. No other answer handles a further kind better."
+    },
+    {
+      "text": "Ten correct whole-loaf orders are enough to trust the app with whole loaves.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "Each answer gives the app at least 160 orders, so a stricter view of the sample does not favor another answer."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The plan must use all the paper time of the staff, so that the most orders get a safe sum.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the widest use of the app that the check supports, and not for the most paper."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A random sample is a fair way to find faults, and it uses the full paper time of the staff.",
+      "assumptions": ["The aim is an estimate of the error rate and not safe orders tonight."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Chance leaves most of the 20 cake orders to the app, and the check did not cover them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong sum on a large order costs the most, so the trusted method goes to the large orders.",
+      "assumptions": ["The risk comes from the size of an order and not from its kind."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing says that the cake orders are among the largest, so unchecked cake orders can stay with the app while checked kinds go to paper.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The one kind without evidence goes to paper, it fits in the time, and the app does all the rest.",
+      "assumptions": ["The rest of the orders are of the checked kind."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The split follows the exact limit of the check and gives the app 180 orders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The app does all the work tonight, and the paper sums still show if the cake orders were right.",
+      "assumptions": ["An error that is found tomorrow does no harm."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The baking starts at two, so a check tomorrow comes after the wrong goods are made and sent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "as widely as",
+      "decidedBy": "The number of orders that the app adds up, limited to the kind of order that the check covered.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

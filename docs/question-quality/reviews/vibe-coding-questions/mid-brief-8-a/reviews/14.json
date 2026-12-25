@@ -1,0 +1,37 @@
+{
+  "questionKey": "E6OKO8YdEZCP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The photo reader sometimes misreads a digit and prompts do not cure it. What do you ask the tool to build next, so that tomorrow's shopping list is right?",
+  "inferredObjective": "The player can put a human correction step after an unreliable step, before later steps use its output.",
+  "givenInformation": ["The app has three parts: read, multiply, print", "The first part reads a 1 as a 7 on three of 30 cards", "Two better prompts did not change that", "The dyer has her cards beside her", "She buys the dye tomorrow"],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The reading error continues, and the dyer has the true amounts on her cards. A correction step stops wrong amounts before the multiplication and the list.",
+  "confidence": 0.95,
+  "inferredConcept": "Contain an error that you cannot remove with a check against the source, before later steps depend on it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["two better prompts did not change that", "The dyer has her cards beside her", "she buys the dye tomorrow"],
+  "assumedKnowledge": ["A wrong input passes through correct later steps and gives a wrong result"],
+  "assumptions": [
+    { "text": "The dyer can compare the shown amounts with her cards", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the cards are beside her and that the first part shows the amounts." },
+    { "text": "There is time to build the other two parts after the correction step", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which missing part of the plan comes next in the build order", "answer": "A", "removedByText": true, "resolvedBy": "The question gives the goal \"so that the shopping list of tomorrow has the correct amounts\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app needs the multiplication for tomorrow, and typed amounts let you test it apart from the bad reader.", "assumptions": ["The input of the second part is correct in real use"], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses typed amounts, so the misread amounts still reach the real list.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It finishes the app today, and a 7 in place of a 1 often gives a large amount.", "assumptions": ["A misread amount always looks large", "The dyer goes back to the card for each warning"], "contradictsScenario": false, "standing": "wrong", "reason": "A 7 for a 1 in a later digit does not look large, and a warning does not correct the amount.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Examples of the two digits aim at the exact error, which the earlier prompts possibly did not do.", "assumptions": ["A third prompt works where two failed"], "contradictsScenario": false, "standing": "wrong", "reason": "Two better prompts had no effect, so a third does not secure correct amounts by tomorrow.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The person with the true values corrects them before any calculation uses them.", "assumptions": ["The dyer checks each amount against her card"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone corrects the misread amounts with a source that is available now.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The request that gives tomorrow's list the correct amounts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

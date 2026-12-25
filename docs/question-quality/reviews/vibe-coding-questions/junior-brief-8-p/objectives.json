@@ -1,0 +1,96 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "setup": "An AI tool must build a new recipe app for each cooking school, always from the same request. You tried the request one time, and the app passed your check. A colleague sent the same request to the same tool. Her app lost each recipe after a restart.",
+      "question": "Which extra evidence best shows how often a school will get a broken app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score of the tool on a public test of many apps"
+        },
+        {
+          "label": "B",
+          "text": "The results of ten other requests, with one run for each"
+        },
+        {
+          "label": "C",
+          "text": "The differences between the code of your two apps"
+        },
+        {
+          "label": "D",
+          "text": "The results of ten more runs of this request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish evidence that a request can fail from evidence of how often it fails.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "more runs of the same thing show how often it fails"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows to repeat the same request many times to measure how reliable a variable generator is.",
+        "inferredConcept": "To estimate the failure rate of a variable process, take repeated samples of that same process.",
+        "selectedReason": "Each school gets one new run of this exact request. More runs of it are samples of the same process, so their share of broken apps estimates the rate.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "always from the same request",
+          "how often a school will get a broken app"
+        ],
+        "assumedKnowledge": [
+          "An AI tool can give a different result for the same request.",
+          "Repeated samples estimate a rate."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "setup": "A museum page shows a smooth chart of visits. The line climbs evenly from 900 in March to 1,300 in July. The door counter was broken only in April, May and June. The AI code drew a straight line across these months, and the page does not say so.",
+      "question": "Which statement about the visits does the counter support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The visits rose in each month from March to July"
+        },
+        {
+          "label": "B",
+          "text": "The museum had about 1,100 visits in May"
+        },
+        {
+          "label": "C",
+          "text": "The museum had more visits in July than in March"
+        },
+        {
+          "label": "D",
+          "text": "The spring months had no sudden drop in visits"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the values of a chart that somebody measured from the line that joins them.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a broken counter records no reliable number"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates measured points from interpolated points and accepts only a claim that the measured points support.",
+        "inferredConcept": "Interpolated values are not evidence about the period that they fill.",
+        "selectedReason": "March and July are the only months with a working counter, and 1,300 is more than 900. Each other statement needs a value for April, May or June.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The door counter was broken only in April, May and June",
+          "from 900 in March to 1,300 in July"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

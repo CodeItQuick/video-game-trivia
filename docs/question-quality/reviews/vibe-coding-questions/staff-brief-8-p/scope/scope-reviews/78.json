@@ -1,0 +1,100 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds a museum ticket page with an AI and can edit its code by hand.",
+      "inEvidence": "Builders of vibe-coded apps, in a grounded-theory study, in 8 hours of sessions and in one case of a non-programmer with Cursor.",
+      "standing": "match",
+      "explanation": "The page comes from a \"request to the AI\", so it is a vibe-coded app, and the person is its builder. The ability to edit the code is a detail of the case that the claim allows, because it speaks of \"manual practice\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The request is right, the page charges the wrong price, and the AI blames a missing rule in the request.",
+      "inEvidence": "The builder must fix a vibe-coded app, and can do so by prompts alone or by manual debugging.",
+      "standing": "match",
+      "explanation": "The builder has a fault in a generated page and chooses between another prompt and work on the code. That is the studied situation. The wrong answer of the AI about members is an added detail, and the stated facts of the setup show that it is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which next step makes the page charge Mia the right price.",
+      "inEvidence": "Whether prompts alone fix the app, and what debugging demands of the builder.",
+      "standing": "match",
+      "explanation": "Both are about the repair of a fault in the app. The question does not move to another measure such as speed or satisfaction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Correct the code, and do not change the request or prompt again.",
+      "inEvidence": "Prompting alone is \"a roll of the dice\", and debugging pulls the builder back into \"programming concepts and manual practice\".",
+      "standing": "match",
+      "explanation": "The correct answer goes toward manual work on the code, and two wrong answers rely on a further prompt. This is the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small page with one price rule, and a builder who can edit the code.",
+      "inEvidence": "Small qualitative studies from 2025, with models that are not named.",
+      "standing": "match",
+      "explanation": "The setup says \"You can edit the code\", so the answer does not go to a builder who cannot. The missing model names do not change the answer, because the stated facts already show that the request is complete.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The correction of the code is the best of four next steps for this case.",
+      "inEvidence": "Moderate grade. Prompts alone give an uncertain result, not a certain failure.",
+      "standing": "match",
+      "explanation": "The question does not say that a prompt never repairs a page. The wrong answers fail on the facts of the case, because the request already covers each visitor with a valid number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The code treats a valid number wrongly, and its correction gives the right price.",
+      "inEvidence": "Observed sessions and cases, with no assigned conditions.",
+      "severity": "none",
+      "explanation": "The cause in the question is the logic of one page, and it follows from the setup. The question does not present a cause as a result of the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder chooses a step for one page.",
+      "inEvidence": "Qualitative findings about builders, with no average or rate.",
+      "severity": "none",
+      "explanation": "No group result is used to predict this builder. The facts about the card number and the request decide the step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks for the next step, and does not say how often prompts fail.",
+      "inEvidence": "Prompting alone is \"a roll of the dice\".",
+      "severity": "none",
+      "explanation": "No words such as \"always\" or \"never\" occur, and the correct answer does not need a certain failure of prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault is in how the code treats a valid number.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from the setup: the request has the rule, the number is valid, and the page still charges the full price.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI without a name built one small page.",
+      "inEvidence": "Several 2025 studies, one with Cursor, and models that are not named.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or about enterprise products. It shows one case of the general claim about vibe-coded apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

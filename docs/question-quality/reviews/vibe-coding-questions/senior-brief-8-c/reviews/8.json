@@ -1,0 +1,113 @@
+{
+  "questionKey": "u8hyNlSK0fxE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two gyms share one database. After a restore of the whole database to Monday night, what does the gym that made no mistake see in its member list, and what does its separate card machine still show for Tuesday?",
+  "inferredObjective": "The player can work out what a full restore of a shared database does to another customer, and which records outside that database stay as they were.",
+  "givenInformation": [
+    "The nightly copy holds the whole database, and it can be put back",
+    "Both gyms use the same database, and each page only filters by gym",
+    "Gym A signed up 40 people on Tuesday",
+    "Those people paid at a card machine with no link to the app",
+    "Gym B deleted its members at five on Tuesday",
+    "The copy of Monday night was put back"
+  ],
+  "explanationOnly": [
+    "An AI tool built the app",
+    "The app was first made for one gym"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The restore returns every row of the shared database to Monday night, so the Tuesday members of gym A are gone. The card machine is a separate system, so it keeps the 40 payments.",
+  "confidence": 0.97,
+  "inferredConcept": "A restore rolls back everything inside its scope for all tenants, and nothing outside its scope, so systems can disagree afterward.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it copies its whole database",
+    "in the same database",
+    "a card machine that has no link to the app",
+    "You put back the copy of Monday night"
+  ],
+  "assumedKnowledge": [
+    "To put back a full copy replaces the current data, including rows added after the copy"
+  ],
+  "assumptions": [
+    {
+      "text": "The restore covers the data of both gyms",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "whole database, same database"
+    },
+    {
+      "text": "The restore replaces the current rows and does not merge with them",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The normal meaning of putting back a full database copy"
+    },
+    {
+      "text": "The card machine keeps its own records",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "no link to the app"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The repair touches only the members of gym B, because each page separates the gyms",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The copy is of the whole database, and both gyms are in the same database"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The app goes back to Monday night, so everything that happened on Tuesday is gone.",
+      "assumptions": [
+        "The payments are stored in the app database"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The card machine has no link to the app, so a database restore cannot remove its records.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Gym A made no mistake and sees only its own members, so a repair for gym B leaves it alone.",
+      "assumptions": [
+        "The data of the gyms can be restored separately with this copy"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Separation exists only on the pages. The copy covers the one shared database.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The member list belongs to gym A and survives, while the unlinked payments get lost.",
+      "assumptions": [
+        "The restore spares gym A and affects the card machine"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It reverses both effects: the restore changes the database and cannot reach the card machine.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The Tuesday rows were not in the Monday copy, and the payments live in another system.",
+      "assumptions": [
+        "A full restore replaces the current data"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves follow from the stated scope of the copy and the missing link of the card machine.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "n2R+QLbTJQqP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four prompts describe one parking tariff. Which of them omits a key detail, as opposed to stating a detail wrongly or being complete?",
+  "inferredObjective": "The player can compare a prompt with a specification and tell an omission from a wrong statement.",
+  "givenInformation": ["The most common cause of failure was a key detail that was left out", "Parking costs $3 for each started hour", "The first 20 minutes are free, also for longer stays", "The AI tool cannot see the task"],
+  "explanationOnly": ["The course had more than 900 students and took place in 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "B never says what happens to the first 20 minutes of a longer stay, so the tool must guess where the paid hours start. A and C state a definite but wrong rule, and D states the full tariff.",
+  "confidence": 0.9,
+  "inferredConcept": "An omitted requirement leaves the reader to guess, and it differs from a requirement that is stated wrongly.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a key detail that the student left out", "also when a car stays longer"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "A prompt that contradicts the task has a different fault from a prompt that omits a detail.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The paid hours of the task start after the 20 free minutes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A also lacks the detail that the first 20 minutes stay free for longer stays.", "answer": "A", "removedByText": true, "resolvedBy": "The setup asks for a detail 'left out', and 'since arrival' in A answers that point, with a wrong rule." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The free minutes of a longer stay are not mentioned, so that detail of the task is absent.", "assumptions": ["A contradicted detail counts as left out"], "contradictsScenario": true, "standing": "wrong", "reason": "'Since arrival' settles the start of the paid time, so the fault is a false statement and not a gap.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Everything it says can agree with the task, but the start of the paid time is absent.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only prompt whose fault is purely a missing detail.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The word 'started' from the task does not appear, so a detail got lost.", "assumptions": ["A replaced word counts as an omission"], "contradictsScenario": true, "standing": "wrong", "reason": "'Full hour' is a definite wrong rule in place of 'started hour'.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It does not repeat the words 'also when a car stays longer'.", "assumptions": ["The detail is not covered by other words"], "contradictsScenario": true, "standing": "wrong", "reason": "'Of each stay' and 'after them' carry that detail, so the prompt is complete.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most common", "decidedBy": "The setup names the fault: a key detail that the student left out", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

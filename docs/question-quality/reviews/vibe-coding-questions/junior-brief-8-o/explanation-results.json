@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "explanationKey": "dmOQm0/dxW5u",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check gives evidence only for the condition in which it ran, so many passes in one condition do not outvote a failure in another.",
+        "situation": "A nightly report ran correctly on twenty working days. On the first night of a month it stops with an error, and other reports ran well that night. The manager calls it bad luck, because twenty runs passed.",
+        "action": "Treat the failure as real, and examine what the report does at the start of a month, because none of the twenty runs covered that date.",
+        "difference": "The task is to judge a scheduled job, with no page and no device. The deciding fact is the date of the run.",
+        "stopsWhere": "It gives little help when the passes and the failure ran in the same condition. The count of passes then matters, because the fault can be rare or random.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

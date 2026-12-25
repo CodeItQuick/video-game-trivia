@@ -1,0 +1,26 @@
+{
+  "explanationKey": "rtW7Ll54Jm8b",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A likely cause is there in each failure and missing in each success. When several differences come together, change one at a time to separate them.",
+    "situation": "A nightly report is slow on Mondays and fast on other days. On Mondays the server also runs a backup, and the report covers three days and not one. The team can start both by hand on a Wednesday.",
+    "action": "On Wednesday, run the three-day report without the backup, and then the one-day report with the backup. Name the factor that is present in each slow run and absent in each fast run.",
+    "difference": "The task is a slow scheduled job and the design of two runs, not a conclusion about rejected files. The deciding fact is the overlap of a backup and a longer period, not the origin of a file.",
+    "stopsWhere": "It misleads when two factors cause the fault only together. Then each single change removes the fault, and neither factor alone is present as a full cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Every scan fails, and every photo works\" supports the answer that the error follows the files of the scanner at both sizes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The large photo, the small scan and the test on \"your own computer\" are the uploads that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rule of presence in each failure and absence in each success, and applies it to all the uploads.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who chose the size, it says that \"the large photo works, so size alone does not cause the error\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research claim. It also says openly that the report \"does not yet say what is special in the scans\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed as evidence, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to \"make a test that changes one difference at a time\" before the player writes what a fault follows.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The person, the size and the origin of each file are given in the setup, and the explanation only sorts them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding of a study appears. The deeper reason in the scans is left open and not invented.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule for a likely cause, and the second is the pattern of failed scans and accepted photos.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule plans two runs that separate a backup from a longer report period, which is another task.", "suggestedFix": "" }
+  ]
+}

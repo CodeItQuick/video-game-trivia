@@ -1,0 +1,100 @@
+{
+  "questionKey": "wEAdeWElEr54",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A board game for two players that an AI tool built.",
+      "inEvidence": "Generated games, and Boardwalk covers board games.",
+      "standing": "match",
+      "explanation": "The scenario is one generated board game, which the boundary includes by name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game runs, the moves follow the rules, and the end names the wrong winner.",
+      "inEvidence": "A generated game that runs but does not meet the specification, with ending conditions among the hardest parts.",
+      "standing": "match",
+      "explanation": "The game executes and fails at its ending, which is the situation of the claim. The two test days are added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The game breaks the wish of its owner at the ending.",
+      "inEvidence": "Whether the project meets the specification, apart from whether it executes.",
+      "standing": "match",
+      "explanation": "A loser who is named as the winner is a failure against the specification and not a failure to run.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Good early turns do not show that the ending is correct.",
+      "inEvidence": "Execution runs ahead of the specification, and endings are harder.",
+      "standing": "match",
+      "explanation": "The part that works and the part that fails are on the same sides as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One game, one version and no rate.",
+      "inEvidence": "Benchmarks with named models and genres in 2025 and 2026.",
+      "standing": "match",
+      "explanation": "The claim does not measure how much human play finds a fault, but the question makes no such general statement. Its answer needs only the fact that the Monday test stopped after ten turns.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault is in the ending, stated as a fact.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "All four full games show the fault at the end with correct moves before it, so the setup supports the firm words.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The Monday test missed the fault because it stopped before the ending.",
+      "inEvidence": "Ending conditions are among the hardest parts.",
+      "severity": "none",
+      "explanation": "The reason follows from the two test days in the story and is not given as a result of the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This game has a wrong ending.",
+      "inEvidence": "Endings are a hard part across generated games.",
+      "severity": "none",
+      "explanation": "The wrong ending was seen in four games of play. It was not derived from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Each of the four full games ends wrong.",
+      "inEvidence": "A generated game is \"often\" not what was asked for.",
+      "severity": "none",
+      "explanation": "The repeated fault belongs to one version of one game, and the text does not say that generated endings always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why one test missed one fault.",
+      "inEvidence": "Differences between execution and specification across projects.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the ten turns on Monday and the full games on Friday, and no benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool and one board game.",
+      "inEvidence": "14 LLMs, 11 genres and one study of board games.",
+      "severity": "none",
+      "explanation": "The answer covers only this game and this test.",
+      "suggestedFix": ""
+    }
+  ]
+}

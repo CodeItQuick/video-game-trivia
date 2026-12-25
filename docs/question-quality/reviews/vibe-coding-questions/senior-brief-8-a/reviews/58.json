@@ -1,0 +1,97 @@
+{
+  "questionKey": "l/b5/OY3E9e5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With two hours left and a broken export, how do you get a complete and checked list of 900 gifts to the auditor?",
+  "inferredObjective": "The player can stop a failed repair loop, choose a manual way that fits the time, and check that the result is complete.",
+  "givenInformation": [
+    "900 gifts are due in two hours",
+    "Five repairs of the export failed and did not show the cause",
+    "The page shows the gifts, with a correct number and sum",
+    "Typing goes at three gifts a minute",
+    "Copying is possible, but the page loads more gifts only during a scroll"
+  ],
+  "explanationOnly": [
+    "The organization is a charity"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Typing takes 300 minutes and only 120 remain. A copy is fast but can miss gifts that did not load, and the number and sum of the page reveal that.",
+  "confidence": 0.97,
+  "inferredConcept": "Under a deadline, use a feasible workaround and verify completeness with control totals.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "with their correct number and sum at the top",
+    "You type three gifts a minute",
+    "it loads more gifts only while you scroll"
+  ],
+  "assumedKnowledge": [
+    "A match of the first rows does not show that the last rows are present"
+  ],
+  "assumptions": [
+    {
+      "text": "To scroll through and copy 900 gifts takes less than two hours",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The total on the page is correct",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "with their correct number and sum at the top"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A copy is fast, and a sample of 50 rows shows that the columns arrived correctly.",
+      "assumptions": ["Faults appear in the first rows"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Gifts that did not load are missing at the end, where this sample does not look.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It fits the time, and the totals expose any gift that the copy missed.",
+      "assumptions": ["The copy is fast enough"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan that is both possible by 9 pm and checked for the whole list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Typing avoids the trouble with the scroll, and the totals catch typing faults.",
+      "assumptions": ["There is time for all 900 gifts"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "At three a minute, only 360 gifts are ready at 9 pm.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A new description can give the AI a fresh angle, and one success solves the export for good.",
+      "assumptions": ["The sixth repair differs from the first five"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Five attempts gave no cause, and a file that opens can still lack gifts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["its number and sum"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"compare its number and sum with the page\" uses \"number\" for the count of gifts. The number of a sheet is unclear until the reader returns to the setup.",
+      "recommendation": "Write \"the count and the sum\" in the setup and in answers B and C."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "zqskfsV4AqgJ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the pair of options that a trial compared from the pair that a decision needs. The reviewer also says that the player names the correct comparison, and the question asks for exactly that. The setup gives the trial result and the plan, so the player needs no knowledge of a study. The concept agrees, and only the written type does not fit.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup shows a measured result, \"nine additions worked\" against \"six worked\", and a colleague who reads more into it than it supports. The question then asks \"Which comparison does the colleague still need to support this plan?\" The player says what the data leaves open and which comparison decides. That is evidence-interpretation. The text has no practice or idea with a defined meaning whose limit the player must find, which conceptual-understanding asks for.",
+      "suggestedFix": "Change the written assessment type to evidence-interpretation, and start the objective with the verb \"interpret\". The question text can stay."
+    }
+  ]
+}

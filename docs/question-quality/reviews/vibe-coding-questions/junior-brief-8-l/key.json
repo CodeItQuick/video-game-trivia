@@ -1,0 +1,166 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Long Running Apps"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that appears only when a service runs longer than its tests.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who builds services with AI tools",
+        "requiredKnowledge": [
+          "a restart empties the memory of a service and keeps its saved files"
+        ],
+        "essentialContext": [
+          "Decisive clue: a restart on any day brings the memory down again",
+          "the service uses more memory each day",
+          "each functional test runs after a restart"
+        ],
+        "misconceptionTested": "a service that passes its tests runs the same way all week",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A service that uses more memory has more work to do.",
+            "whyPlausible": "More trains do mean more departures to send.",
+            "whyIncorrect": "A restart late in the week brings the memory down, and the timetable is the same after it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A service that uses more memory in one place needs a larger computer there.",
+            "whyPlausible": "The tests ran well, and the station has different equipment.",
+            "whyIncorrect": "The same computer has enough memory after each restart, and its size does not explain a growth from day to day.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A restart undoes each kind of growth.",
+            "whyPlausible": "A file that grows each day does take more memory each day.",
+            "whyIncorrect": "The saved file is just as large after a restart, but the memory is low then.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Unclear Sort Rule"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a request with two possible meanings as the cause of a wrong order.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who builds apps with AI",
+        "requiredKnowledge": [
+          "the order of the alphabet",
+          "a person has a first name and a family name"
+        ],
+        "essentialContext": [
+          "Decisive clue: the request says only \"sorted by name\", and the list is in order of first name",
+          "the club sorts by family name, from A to Z"
+        ],
+        "misconceptionTested": "a result that is wrong for the club shows a fault in the code",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The code sorts by the correct name, in the wrong direction.",
+            "whyPlausible": "Young is first in the list, and Y is near the end of the alphabet.",
+            "whyIncorrect": "Archer comes before Cole, so the family names are not in reverse order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each missing detail of a request explains the wrong result.",
+            "whyPlausible": "The request does leave out the direction, and Young is first in the list.",
+            "whyIncorrect": "The first names already run from A to Z, so a direction in the request leaves the same order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A result that is wrong for the club shows that the code ignored the request.",
+            "whyPlausible": "An AI does sometimes skip a part of a request.",
+            "whyIncorrect": "The rule was \"sorted by name\", and the list is sorted by first name, which is a name.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "One Extra Line"
+      ],
+      "intent": {
+        "learningObjective": "Choose the intermediate value that separates a fault in one step from a fault in the next.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a person can calculate a step again if the person knows its rule and its entries"
+        ],
+        "essentialContext": [
+          "Decisive clue: the page works in two steps, and the worker sees only the entries and the grant",
+          "the worker knows both rules",
+          "only one more line fits on the page"
+        ],
+        "misconceptionTested": "A final result and the rules are enough to find a wrong step.",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The rules beside a result show which step of the calculation is wrong.",
+            "whyPlausible": "The worker does need the rules to check a grant.",
+            "whyIncorrect": "The worker knows both rules already, and the rules hold no value that the page calculated.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A comparison with other results shows where a fault starts.",
+            "whyPlausible": "An unusual grant does stand out beside an average.",
+            "whyIncorrect": "The average is about the final grant, so it does not separate the two steps.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An explanation in words is the same as a value from the calculation.",
+            "whyPlausible": "A clear explanation does name each step.",
+            "whyIncorrect": "The explanation is a text of the AI, and the worker needs a value to compare with the own calculation.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

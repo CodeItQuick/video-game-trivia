@@ -1,0 +1,81 @@
+{
+  "explanationKey": "8obL4UivcPBm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The split between good old records and bad new records points to the step that creates records, because a changed reader would damage both groups.",
+    "situation": "A shop report shows wrong totals for orders placed after a release of the checkout. Orders from before the release still have correct totals in the same report. The team can inspect the report query or the checkout code first.",
+    "action": "Inspect the checkout code that stores the totals first, and leave the report query for later.",
+    "difference": "The task is to choose where to start an investigation of wrong amounts, not to name an unannounced change of a date format. The deciding fact is a release boundary between good and bad totals, with no ambiguous text format.",
+    "stopsWhere": "It misleads when the new records are correct but have a property that the reader never handled, such as the first order in a foreign currency. Then only new data looks wrong, although the reader has the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It concludes that \"Mia's page now saves April 5 as 05/04\", which is the day first in each new date, as the marked answer says.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "April 5, May 4, the rejected date and the correct older deliveries are all displayed. The value 05/04 is a deduction from them, and no answer is named by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It derives both symptoms from the change: the reader takes 05/04 as May 4, and \"it finds no month 25\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A changed reader would give the same two symptoms for new dates, so it is attractive. The explanation rejects it with \"A new way to read or show dates makes the older deliveries wrong too\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "No study is mentioned. The text is a deduction from the behavior of the two pages.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "No research claim stands behind this question, so no limit is due.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives two usable points: look first at the writer when only new data is wrong, and write a format decision in shared notes before the code changes.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The statement that the older dates in the table did not change follows from \"It still shows each older delivery correctly\". It is not a new fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The causes given are for the fault in the farm app, and none is given for a research finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "It opens with \"When only new data is wrong, look first at the part that writes the data\", and then gives the decisive fact that the older dates still read correctly.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The old-against-new split also tells a person where to start with wrong order totals after a release, where no date format is involved.",
+      "suggestedFix": ""
+    }
+  ]
+}

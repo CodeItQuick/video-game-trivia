@@ -1,0 +1,43 @@
+{
+  "questionKey": "Mjkenuanq7kZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Ten checks, three on the page and seven behind it. If the page checks all pass and the total is at most 60 percent, what is the smallest number of failures behind the page?",
+  "inferredObjective": "The player can see that an overall score with a perfect visible part puts all failures in the hidden part.",
+  "givenInformation": ["Ten checks of equal weight", "Three checks for the page and seven for the work behind it", "All three page checks pass", "At most 60 percent of the ten pass"],
+  "explanationOnly": ["The study had six app builders and is from 2026", "The builders made polished pages over missing or broken server parts"],
+  "selectedAnswer": "A",
+  "selectedReason": "At most 6 of 10 pass, and 3 of those are page checks. So at most 3 of the 7 pass behind the page, and at least 4 fail.",
+  "confidence": 0.98,
+  "inferredConcept": "When the visible part takes its full share of a total score, the whole shortfall lies in the hidden part.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["three for the page, and seven for the work behind it", "passes all three page checks, and at most 60 percent of the ten"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Each check either passes or fails.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The limit of 60 percent applies to all ten checks together.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four of ten must fail, and none of them can be a page check.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It follows exactly from the assumptions of the plan.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Six passes minus three page passes leaves three.", "assumptions": ["The number three counts failures"], "contradictsScenario": true, "standing": "wrong", "reason": "Three is the largest number of passes behind the page, not of failures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Four failures shared with the three page checks leaves one for the rest.", "assumptions": ["The page checks can fail"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan assumes that all page checks pass.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The office gets no message, so perhaps nothing behind the page works.", "assumptions": ["Each of the seven checks depends on the message"], "contradictsScenario": false, "standing": "wrong", "reason": "The question asks for the minimum, and the assumptions permit three passes behind the page.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "at least", "decidedBy": "The smallest number of failures that the two assumptions permit", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'It says \"Thank you\", but the office gets no message' does not enter the calculation. The answer needs only the check counts and the two assumptions.",
+      "recommendation": "Delete the sentence about the message."
+    }
+  ],
+  "verdict": "keep"
+}

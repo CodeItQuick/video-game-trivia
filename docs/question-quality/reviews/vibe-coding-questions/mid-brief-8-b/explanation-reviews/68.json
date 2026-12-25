@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1/L5IHgWXltZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tendency across a group is good enough to order checks, because a wrong order is cheap, but a judgment about one case needs a check of that case.",
+    "situation": "Servers from one supplier fail more often than others in the records of a data center. An outage starts, and one server from that supplier and one from another supplier are both possible sources.",
+    "action": "Inspect the server from the weaker supplier first, but do not replace it or blame it until the inspection shows a fault.",
+    "difference": "The task is the search for the source of an outage, not the review of student work. The deciding fact is a failure record of hardware and the low cost of the order of inspection, not a grade of a builder.",
+    "stopsWhere": "It gives the wrong advice when only one check is possible or when the first check is expensive, because the order is then the decision itself.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"That is enough to pick the first test\" supports the marked answer, and the text rejects the three other decisions.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The grades, the untested apps, the ratings and the study of 100 students are all displayed. The detail about general thinking skills is a research finding, not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the grade gives a reasonable guess about where faults are more likely, and that \"a wrong pick costs little\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the app that works better, it says \"A student with a high grade can still build a shop that loses orders\" and that only a test shows the better app.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentences near the end, and they agree with the claim. The advice starts with \"Next time\", and the text says that the study \"did not look at these two apps\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 100 students and the tool \"like the commercial ones\". These are the limits that matter for the teacher.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use knowledge about the builder to order checks, and to judge the app by the checks.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the equal ratings, the equal writing skill and the missing tests. The later test of the other app follows from the words \"first test\" in the marked answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that achievement \"predicted their results\" and gives no reason for that link.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates the order of checks from the check of one case. The second gives the deciding facts: no test exists, and the grades are the only difference.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides which server to inspect first in an outage and forbids a verdict before the inspection.", "suggestedFix": "" }
+  ]
+}

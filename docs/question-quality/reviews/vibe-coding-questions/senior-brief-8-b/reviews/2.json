@@ -1,0 +1,48 @@
+{
+  "questionKey": "nXw7qEYEs1KN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two people will lower the same stock count on separate offline phones, and the phones send their changes later. Which single trial reproduces that?",
+  "inferredObjective": "The player can design a test that reproduces concurrent offline edits and looks at the result after the phones synchronize.",
+  "givenInformation": [
+    "Two employees take bottles from the same shelf tonight.",
+    "Each one lowers the count on their own phone in the cellar.",
+    "The cellar has no connection.",
+    "A phone sends its changes when it is upstairs again.",
+    "There is time for one check with four bottles."
+  ],
+  "explanationOnly": [
+    "An AI app builder made the app.",
+    "Each page looks finished."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Tonight has two phones, no connection during the edits, and a later send. Only this check has all three, and it reads the count after the changes of both phones meet.",
+  "confidence": 0.98,
+  "inferredConcept": "A test must reproduce the real operating conditions and observe the point where conflicting updates merge.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Each one lowers the count on their own phone, there in the cellar",
+    "The cellar has no connection",
+    "A phone sends its changes when it is upstairs again"
+  ],
+  "assumedKnowledge": [
+    "Two offline changes to one number can overwrite each other when they are sent."
+  ],
+  "assumptions": [
+    { "text": "Both phones send their changes before the count is read upstairs.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The risk is in the merge of the two sets of changes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It uses two phones at the real place with no connection.", "assumptions": ["The count in the cellar already includes both phones"], "contradictsScenario": true, "standing": "wrong", "reason": "The phones have sent nothing in the cellar, so each one shows only its own two bottles.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It tests the offline edit and the later send of the change.", "assumptions": ["One phone behaves like two"], "contradictsScenario": true, "standing": "wrong", "reason": "Two employees use two phones tonight, and one phone cannot show a conflict between them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repeats the evening in small: two phones, no connection, then the count after the send.", "assumptions": ["Both phones go upstairs before the count is read"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches each stated condition and reads the result at the point where a lost change is visible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests two phones that change the same count.", "assumptions": ["The connection makes no difference"], "contradictsScenario": true, "standing": "wrong", "reason": "Upstairs the phones are connected, so the delayed send of tonight does not occur.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

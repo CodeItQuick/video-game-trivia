@@ -1,0 +1,26 @@
+{
+  "explanationKey": "btp+8ES+asDF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A value that two real things can share does not identify one of them, so an operation that treats equal values as one thing loses real data.",
+    "situation": "A script stores uploaded invoices in one folder and uses the original file name. Many suppliers name their file invoice.pdf, and a new upload replaces a file with the same name. The upload page always reports success.",
+    "action": "Store each file under a unique number, and compare the number of stored files with the number of uploads.",
+    "difference": "The task is file storage and not the repair of a joined list. The deciding fact is that a later write replaces an earlier file, and not that a step keeps the first row for each name.",
+    "stopsWhere": "It gives no advice when the repeated entries are true copies of one thing, such as one order sent two times with two different numbers. A unique number keeps both, and a person must decide which values show that they are the same order.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So 99 rows stay, and one Ana Silva is gone\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The members, the shared name, the new step and the average are displayed. The member number appears only in the advice, and the text does not say that the lists already have one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: 100 members have \"only 99 different names\", and the step keeps one row for each name.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a clean list of 100 reads that the step cannot give 100 rows \"because it does not know that two people share a name\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so nothing can be confused with a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so the check has no boundary to apply.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to show the number of rows after each step, to compare it with the known number of people, and to join by a member number.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the 100 members, the two people with one name and the rule \"only the first row for each name\". The 99 names follow from these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how the step treats equal names, and there is no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the general effect of a removal \"by a value that is not unique\" and then gives the deciding fact of 99 different names for 100 members.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about a value that is not unique decides the invoice storage case, where files and not rows are lost.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "questionKey": "SR+Fj77ii6Ao",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A service uses more memory each day while it runs, and a restart on any day lowers the memory. Which cause explains both the rise and the drop?",
+  "inferredObjective": "The player can recognize a memory leak from its pattern: growth with running time and a reset at restart.",
+  "givenInformation": [
+    "The service sends train departures to the screens of a station",
+    "It passes each functional test after a restart",
+    "It answers requests all week and uses more memory each day",
+    "A restart on any day brings the memory down again"
+  ],
+  "explanationOnly": [
+    "An AI tool built the service",
+    "The service passes each functional test after a restart"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Data that a running process keeps and never releases adds up day by day, and it disappears when the process ends. This fits both the growth and the drop at a restart on any day.",
+  "confidence": 0.97,
+  "inferredConcept": "State that a long-running process accumulates and never releases grows with uptime, and a restart clears it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "it uses more memory each day",
+    "A restart of the service on any day brings the memory down again"
+  ],
+  "assumedKnowledge": [
+    "A restart clears the memory of a process, but it does not clear a file on the disk"
+  ],
+  "assumptions": [
+    { "text": "The memory falls at a restart on any day", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The memory of a process is released when the process stops", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A service that loads a saved file loads it again after a restart", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The growth follows the amount of data of the week and not the running time", "answer": "A", "removedByText": true, "resolvedBy": "The words \"A restart of the service on any day brings the memory down again\" remove it, because the timetable is the same after a restart." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More trains need more data in memory, so a timetable that fills up toward the weekend gives a rise during the week.", "assumptions": ["The number of trains rises on each day of the week", "A restart loads less of the timetable"], "contradictsScenario": true, "standing": "wrong", "reason": "After a restart late in the week the service still needs the same timetable, so the memory does not fall for this reason.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each day adds departures that stay in memory. The end of the process releases them all, so the count starts again.", "assumptions": ["Old departures are held in the memory of the process"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that depends on the time since the last restart, which is the pattern in the setup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A small computer reaches its limit soon, so a memory problem shows there first.", "assumptions": ["The size of the memory has an effect on how much the service uses"], "contradictsScenario": false, "standing": "wrong", "reason": "The size of the computer sets the limit. It does not make the use of memory grow each day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A file that gets larger each day needs more memory when the service holds it, so the use rises daily.", "assumptions": ["The service does not load the file again after a restart"], "contradictsScenario": true, "standing": "wrong", "reason": "The file stays on the disk, so a restarted service loads the full file again and the memory returns to the high level.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The service passes each functional test after a restart\" does not help to select or reject any of the four causes.",
+      "recommendation": "Delete the sentence about the functional tests."
+    }
+  ],
+  "verdict": "keep"
+}

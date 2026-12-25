@@ -1,0 +1,38 @@
+{
+  "questionKey": "GIS/B3PGc8Ae",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A bug message blames the scanner for failed uploads. What in this message can send the AI after the wrong cause?",
+  "inferredObjective": "The player can see that a bug report states a guess as the cause while other differences are not ruled out.",
+  "givenInformation": [
+    "Your own photos work, and they are in color with one page",
+    "Two customer scans fail, also on your computer, with the same error each time",
+    "Both scans come from one scanner model, are black and white and have several pages",
+    "The message blames the scanner and asks for support of it"
+  ],
+  "explanationOnly": ["The app is for insurance"],
+  "selectedAnswer": "D",
+  "selectedReason": "The failed files differ from the good ones in scanner, color and number of pages. The message names only the scanner, so the AI can repair that and miss the color or the pages.",
+  "confidence": 0.97,
+  "inferredConcept": "A shared trait of the failures is not the proven cause while other traits are shared too",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["They are black and white and have several pages", "Your photos are in color and have one page", "Files from this scanner fail"],
+  "assumedKnowledge": ["A report must separate observations from a guess about the cause"],
+  "assumptions": [
+    { "text": "The color or the page count can also cause the error", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An AI tends to follow the cause that the request names", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The environment of a customer is a usual part of a bug report.", "assumptions": ["The error depends on the customer's computer"], "contradictsScenario": true, "standing": "wrong", "reason": "The same scans fail on your own computer, so the customers' computers are not needed for the error.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two files are a small sample for a claim about a scanner model.", "assumptions": ["The fault does not repeat with these files"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer says that the fault cannot be repeated, and the setup says that the error comes each time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI has no scanner, so it cannot test a repair on the real device.", "assumptions": ["A test needs the device"], "contradictsScenario": true, "standing": "wrong", "reason": "The app receives files, and the two failed files are enough for a test without the scanner.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Three differences exist, and the message turns one of them into the cause.", "assumptions": ["No test separated the differences"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup lists color and page count as differences that the message leaves out.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

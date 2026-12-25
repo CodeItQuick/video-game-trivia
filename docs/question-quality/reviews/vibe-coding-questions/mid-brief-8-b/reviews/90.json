@@ -1,0 +1,34 @@
+{
+  "questionKey": "kpQzvARnSZjq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The rows agree with the two described steps. What can still be wrong with the list of members who owe the fee?",
+  "inferredObjective": "The player can separate a check that the steps ran as described from a check that the steps answer the original request.",
+  "givenInformation": ["Each member owes a fee this year", "The request is for all members who did not pay it yet", "Step 1 keeps only members who joined before this year", "Step 2 keeps those with no payment of the fee this year", "All rows agree with the sentences of the steps"],
+  "explanationOnly": ["The office worker cannot read the code"],
+  "selectedAnswer": "B",
+  "selectedReason": "Step 1 removes everybody who joined this year, but they owe the fee too. The rows agree with the sentence, so her check does not reveal that the sentence is wrong.",
+  "confidence": 0.97,
+  "inferredConcept": "Output that agrees with its description can still be wrong if the description does not agree with the request.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Each member of a rowing club owes a fee this year", "Keep the members who joined before this year", "She compares each row with the sentence, and all rows agree"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Members who joined this year owe the fee", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rows that the tool shows are the rows that the code used", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The source data holds all members and payments", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first step concerns the join date, so a fault there puts new members in the wrong place.", "assumptions": ["Step 1 keeps new members"], "contradictsScenario": true, "standing": "wrong", "reason": "Step 1 removes the new members, and the rows agree with that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "New members owe the fee, and the first step drops them before anybody looks at payments.", "assumptions": ["At least one new member did not pay"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the fee for each member and from the text of step 1, and the row check cannot reveal it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the source data lacks a member, no step shows that person.", "assumptions": ["The member data is incomplete"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests incomplete data. For the members in the data, the two steps keep each earlier member with no payment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A payment that nobody recorded leaves a paid member on the list.", "assumptions": ["A payment is absent from the data"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup suggests no missing payment, and step 2 removes each member with a payment this year.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

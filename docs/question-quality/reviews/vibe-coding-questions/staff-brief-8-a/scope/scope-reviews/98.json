@@ -1,0 +1,100 @@
+{
+  "questionKey": "Zg9h/qZlM3JS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "'New developers without accessibility training'.",
+      "inEvidence": "'Developers without accessibility training', with 20 novice developers in the 2025 study.",
+      "standing": "match",
+      "explanation": "The zoo developers have the two properties of the participants: new and not trained in accessibility.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant inserts a placeholder text and adds a note to replace it.",
+      "inEvidence": "The assistant suggests manual steps, 'such as replacing placeholder alt text'.",
+      "standing": "match",
+      "explanation": "The placeholder with a note is the example that the claim itself gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Developers leave the placeholder in place, so the picture has a text that does not help.",
+      "inEvidence": "Developers 'skip the manual steps it suggests'.",
+      "standing": "match",
+      "explanation": "The skipped replacement is the measured behavior. The lower count of the checker follows from its stated rule, because a placeholder is a text.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visitors hear fewer useful texts than the 70 of 100 from before the assistant.",
+      "inEvidence": "Developers skip the step. The claim gives no rate and no comparison with work without the assistant.",
+      "standing": "wider",
+      "explanation": "The number falls below 70 only if developers leave more than 30 of 100 placeholders. The claim does not say how often they skipped the step, so a fall is not established. That skip rate is the missing fact.",
+      "suggestedFix": "Change the condition in the question to 'If the zoo developers skip this step for most pictures, like those in the study', if the study supports 'most'. If not, write 'If the zoo developers skip this step for most pictures'."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names 'a 2025 study' of novice developers.",
+      "inEvidence": "GitHub Copilot, 16 and 20 developers, one research group.",
+      "standing": "match",
+      "explanation": "The small size and the single tool are not mentioned, but the setup keeps to novices and to the same assistant behavior. The player does not apply the result to trained teams.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks what to 'expect' if the developers act like those in the study.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The condition and the word 'expect' make the answer a prediction and not a fact.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The new assistant leads to fewer useful texts.",
+      "inEvidence": "A controlled study in which developers skipped suggested steps.",
+      "severity": "none",
+      "explanation": "The effect runs through skipped steps, which the claim reports from a controlled study. The size of the effect is a separate matter.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Predicts the result of one group of developers.",
+      "inEvidence": "Behavior of small groups.",
+      "severity": "none",
+      "explanation": "The question includes the condition that this group acts 'like those in the study' and asks for an expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Treats the skipped step as frequent enough to lose more texts than the 30 that were missing before.",
+      "inEvidence": "Developers skip the manual steps, with no frequency.",
+      "severity": "minor",
+      "explanation": "The answer reads 'skipped manual steps' as nearly always skipped. A player would still do the right thing, which is to check for placeholders and not trust the count of the checker.",
+      "suggestedFix": "State in the condition of the question that the developers skip the step for most pictures."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Predicts future pictures.",
+      "inEvidence": "Studies of developers, not a score over tasks.",
+      "severity": "none",
+      "explanation": "The question has no failed system to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses the result for 'an AI assistant' with no name.",
+      "inEvidence": "GitHub Copilot only.",
+      "severity": "none",
+      "explanation": "The setup gives this assistant the behavior that was studied, a placeholder with a note, and the developers are novices as in the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

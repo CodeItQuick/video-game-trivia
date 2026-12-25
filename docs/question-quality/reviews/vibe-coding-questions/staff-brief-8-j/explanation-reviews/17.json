@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IWNI6zOf32MO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check in a clean place is clean only until something from the first check stays behind. What stays can hide the same fault in each later check, so reset the place between checks.",
+    "situation": "A tester checks five sign-up forms of a web shop one after the other in the same browser. The first form sets a login cookie. The four later forms must work for a visitor who has no login, and all four pass.",
+    "action": "Do not trust the four later passes. Clear the browser data or open a new profile before each form, and run the four checks again.",
+    "difference": "The task is to decide if test passes are trustworthy, and not to compare the lengths of two lists of apps. The deciding fact is a login cookie that a form leaves, and not a package that a person installs as a repair.",
+    "stopsWhere": "It gives the wrong advice when the leftover state is the thing under test, such as an upgrade that must work on a computer with the old version. An empty place then hides the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the app starts, and its fault never gets on the list\" gives a shorter list, which is the marked answer. No sentence points to an equal or a longer list.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the owner, the installed packages, the list and the empty computer, which the player sees. The three coding agents are a detail of the study and not of the museum.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: an installed package \"stays there for the next apps\", so a later app that does not name it starts anyway.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer says that he lists each app that stops. The explanation accepts that and shows the gap: \"an app with a hidden fault does not stop\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences give only the 68 percent and the half of the failures, as the evidence does. The effect of the shared computer is explained from the scenario, and \"likely, but it is not certain\" marks it as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 300 apps and the three agents. The lower rate for Java does not change the direction of the answer, so its absence costs the player nothing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"give each app its own empty place, or empty the computer between two starts\" is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared packages, the order of the starts and the install for the whole computer are all in the setup. The explanation uses no other fact of the case.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The one cause for the study result is \"missing packages and settings\" for half of the failures, and the claim says the same.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea, \"clean for the first app only\", and sentence two gives the deciding fact, that each installed package stays.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that leftovers of one check hide faults in the next one also decides the case of the sign-up forms and the login cookie.", "suggestedFix": "" }
+  ]
+}

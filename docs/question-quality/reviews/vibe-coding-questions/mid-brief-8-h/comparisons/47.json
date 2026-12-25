@@ -1,0 +1,7 @@
+{
+  "questionKey": "QnvHlNFeY8Oy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about two parts that work alone and fail when they exchange data. The reviewer adds the swap of day and month, which is the specific form of that fault in the text. The player goes from the wrong and missing visits back to a cause, so diagnosis fits. The separate checks and the pattern of the dates decide the answer, with common knowledge of date formats.",
+  "flags": []
+}

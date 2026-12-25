@@ -1,0 +1,33 @@
+{
+  "questionKey": "XvHVv7Vvi3I1",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three features can arrive together with one test, or one at a time with a test after each. After a failed test, which work exists only in the first plan?",
+  "inferredObjective": "The player can explain why small steps with a test after each one make a fault easy to locate.",
+  "givenInformation": ["A version for one team works and is kept", "Three additions are planned: teams, a timer and saved scores", "Plan one is one request and one test round", "Plan two is three requests with a test round after each"],
+  "explanationOnly": ["The Friday deadline"],
+  "selectedAnswer": "B",
+  "selectedReason": "With a round after each request, the newest addition is the suspect. With all three in one request, a failure leaves three suspects and someone must separate them.",
+  "confidence": 0.95,
+  "inferredConcept": "One change between two checks ties a failure to its cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["play a test round after each one", "one big request and play one test round", "comes only with"],
+  "assumedKnowledge": ["A fault that appears after a passed test usually comes from the latest change"],
+  "assumptions": [
+    { "text": "In the three-step plan, each earlier round passed before the next request", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Each of the three requests has one addition", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The big plan includes only one round, so a repeat is an additional round.", "assumptions": ["A repair in the small-step plan needs no new round"], "contradictsScenario": false, "standing": "wrong", "reason": "A repair needs a new test in both plans.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Three additions arrive before the only test, so its failure does not name the guilty one.", "assumptions": ["The small-step plan shows the guilty addition by its timing"], "contradictsScenario": false, "standing": "defensible", "reason": "The search among additions disappears when each addition gets its own round.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fault in a large change is harder to describe, so a clear description feels like additional work.", "assumptions": ["In small steps the AI needs no description"], "contradictsScenario": false, "standing": "wrong", "reason": "The AI needs to know the fault in either plan.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The user kept the one-team version, and a failed big change can force a return to it.", "assumptions": ["A failed small step never needs a return"], "contradictsScenario": false, "standing": "wrong", "reason": "A return to the last good version is possible in both plans, so it is not special to the big request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

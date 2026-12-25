@@ -1,0 +1,7 @@
+{
+  "questionKey": "XvHVv7Vvi3I1",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the extra search work after several additions in one request, and the reviewer asks why a test after each small step locates a fault. These are two sides of one concept. The question gives a condition, \"If a test round fails\", and asks for the work that follows, so prediction fits. The player must compare each job in both plans, so the text does not state the key.",
+  "flags": []
+}

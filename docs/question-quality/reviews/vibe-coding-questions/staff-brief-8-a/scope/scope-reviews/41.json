@@ -1,0 +1,97 @@
+{
+  "questionKey": "otngG37Kz9Bl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Builders in live sessions, and one person who builds a label app with AI.",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions with 254 prompts.",
+      "standing": "match",
+      "explanation": "The label app is one example of a vibe coding session, and the setup names \"live sessions\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A second session in which the AI gives the same answers in half the time.",
+      "inEvidence": "Sessions with the tools that streamers chose in 2025. The claim has no comparison between a slower and a faster AI.",
+      "standing": "different",
+      "explanation": "The question asks for the result of a change of speed. The study describes sessions as they were, and the claim says nothing about a change of speed.",
+      "suggestedFix": "Remove the faster AI. Ask what each of the two shares counts in today's session."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of time spent on waiting, and the share of prompts that repeat an earlier aim.",
+      "inEvidence": "\"over 20 percent of session time waiting\" and \"nearly 40 percent of prompts repeated an earlier intent\".",
+      "standing": "match",
+      "explanation": "The two shares are the same measures, and the setup keeps \"for some of them\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Speed lowers waiting but not repetition, \"because repeats follow the answers\".",
+      "inEvidence": "Two shares side by side, with no cause for either one.",
+      "standing": "wider",
+      "explanation": "The claim does not say what makes builders repeat an aim. The missing fact is a result that ties repeats to the answers and not to the speed.",
+      "suggestedFix": "Remove \"because repeats follow the answers\", and ask only which share is a share of time."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"a study of live sessions\" and does not give the small sample.",
+      "inEvidence": "\"Small sample, and the tools are those streamers chose in 2025\".",
+      "standing": "match",
+      "explanation": "The app of the player has the two shares by stipulation, so the sample size does not decide the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you predict\" for one session with the same work and the same answers.",
+      "inEvidence": "Moderate grade, one grounded-theory study.",
+      "standing": "match",
+      "explanation": "The question asks for a prediction and not for a known result. The defect is the untested change, which the conditions and the direction cover.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A faster AI lowers only the share of waiting, \"because repeats follow the answers\".",
+      "inEvidence": "An observational description of two shares, with no cause and no change of speed.",
+      "severity": "material",
+      "explanation": "The question predicts the effect of a change and gives a reason with \"because\". The correct answer depends on that reason, and a player would believe that the study explains repeated prompts.",
+      "suggestedFix": "Ask which of the two shares measures time and which one measures prompts, with no prediction and no \"because\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The label app \"shows the same two shares today\".",
+      "inEvidence": "Shares across sessions, with the 40 percent for some participants only.",
+      "severity": "none",
+      "explanation": "The setup gives the shares of this app as its own facts, and does not derive them from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"For some of them, almost 40% of the prompts repeated an earlier aim.\"",
+      "inEvidence": "\"for some participants nearly 40 percent\".",
+      "severity": "none",
+      "explanation": "The setup keeps the restriction to some participants.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The unchecked paper size is a fact of the scenario.",
+      "inEvidence": "No benchmark difference is given.",
+      "severity": "none",
+      "explanation": "The question does not use a corpus measure to say why the label prints outside the paper.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One label app with one new AI.",
+      "inEvidence": "Tools that streamers chose in 2025.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "questionKey": "3AeozSaXVfSJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Eight people with equal laptops could order, and one person with a phone could not. What conclusion do all nine results support?",
+  "inferredObjective": "The player can see that many tests under one condition say nothing about another condition.",
+  "givenInformation": ["Eight colleagues used the same kind of laptop", "All eight ordered with no problem", "The ninth used a phone and could not reach the order button", "Other shop pages work on that phone", "Customers use phones"],
+  "explanationOnly": ["The shop sells flowers"],
+  "selectedAnswer": "B",
+  "selectedReason": "The laptops repeat one condition, so they cannot show a phone fault. The phone works on other shop pages, which points to this page.",
+  "confidence": 0.96,
+  "inferredConcept": "Repeated tests under one condition are not evidence about a different condition.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["on the same kind of laptop", "Other shop pages work on her phone", "cannot reach the order button"],
+  "assumedKnowledge": ["A page can have a different layout on a small screen"],
+  "assumptions": [
+    { "text": "The phone itself works, because it shows other shop pages correctly", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page can fail on a phone and work on a laptop", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only one device fails, and eight others order well, so the odd device is the suspect.", "assumptions": ["The phone has trouble with pages in general"], "contradictsScenario": true, "standing": "wrong", "reason": "Her phone opens other shop pages, and good laptop orders cannot confirm a phone fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The failure appears exactly where the device type changes, and the page is the item that is new.", "assumptions": ["Laptop tests cannot find a small-screen fault"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains all nine reports and the good result of the other pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Eight good results outvote one bad result, and a single report can be a user error.", "assumptions": ["All nine tests check the same condition"], "contradictsScenario": true, "standing": "wrong", "reason": "The only phone test failed. A vote across different devices has no meaning, and customers use phones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Testers sometimes miss a defect, so the fault can be general.", "assumptions": ["Eight completed orders can hide an unreachable order button"], "contradictsScenario": true, "standing": "wrong", "reason": "Each laptop user completed an order, so the button was reachable there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

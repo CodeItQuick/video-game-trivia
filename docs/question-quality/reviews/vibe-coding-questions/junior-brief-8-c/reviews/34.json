@@ -1,0 +1,43 @@
+{
+  "questionKey": "bXeTMl2vYB3W",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The judges will run your contest file on a machine with nothing installed. Which of four trial starts is most like that?",
+  "inferredObjective": "The player can choose a test environment that matches the target, without the tools and settings that remain on the machines of the developers.",
+  "givenInformation": [
+    "The app runs on both laptops of the team",
+    "The judges start the app from the contest file",
+    "The judges use an empty machine",
+    "One hour is left, with time for one check"
+  ],
+  "explanationOnly": ["An AI coding tool built the app"],
+  "selectedAnswer": "B",
+  "selectedReason": "A laptop after a factory reset has none of the installed parts of the team, and the check uses the contest file. It matches both conditions of the judges.",
+  "confidence": 0.96,
+  "inferredConcept": "Test the delivered package in a clean environment that matches the target",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["from this file on an empty machine", "it runs on both of your laptops"],
+  "assumedKnowledge": ["A development laptop holds installed parts that an app can need", "A factory reset removes installed programs and files"],
+  "assumptions": [
+    { "text": "The machine of the judges has no parts installed for the app", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both team laptops hold tools or packages from the development", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The check on the reset laptop fits in the hour", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which check is the most practical in one hour, because a factory reset is slow?", "answer": "D", "removedByText": true, "resolvedBy": "The question asks which check \"comes closest to the start that the judges will do\", not which is fastest." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A restart clears programs in memory, so the app must start from zero.", "assumptions": ["Only running programs differ between the machines"], "contradictsScenario": true, "standing": "wrong", "reason": "The installed parts stay on the disk, and the check does not use the contest file.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The reset laptop is empty and the check starts the real upload, so a missing part shows now.", "assumptions": ["A reset removes what was installed"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that matches both the file and the empty machine.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses the real file on a different computer from the one that made it.", "assumptions": ["The laptop of the partner lacks the parts of the app"], "contradictsScenario": true, "standing": "wrong", "reason": "The app already runs on that laptop, so its needed parts are there and a missing one stays hidden.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A new folder shows if the file misses something from the project folder.", "assumptions": ["All dependencies are in the project folder"], "contradictsScenario": false, "standing": "wrong", "reason": "Programs and settings of the whole laptop stay available, which an empty machine does not have.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "Likeness to the start of the judges: the contest file on an empty machine", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

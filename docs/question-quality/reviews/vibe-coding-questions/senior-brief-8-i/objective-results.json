@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "sameConcept": true,
+      "reason": "The written objective asks which fact about the goal was missing when the tool directed itself. The reviewer calls it unstated intent, with the wanted crooked walls as the missing fact, so the concept and the task agree. The answers are four causes for a known bad result, which is a diagnosis. The instruction \"Straighten it\" and the straight wall on the next page rule out causes on substance, and the player still has to infer what the tool did not know.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "sameConcept": true,
+      "reason": "Both objectives read the study result as evidence that a warning does not make people find faults, and so does not replace a check. The player says what a shown result contradicts, so evidence-interpretation fits. The setup gives the result, so no knowledge of the study is necessary. The weak part is the key, which is the shown result with the opposite sign.",
+      "flags": [
+        {
+          "kind": "giveaway",
+          "explanation": "The setup says that people \"were warned\" and \"still missed critical flaws\". The key says that a manager who \"gets the warning notices the critical flaws\". The key reverses the stated result in almost the same words, and the other answers bring in trust, an ignored warning or programming skill. A player can match the words and does not have to conclude that a check is still necessary.",
+          "suggestedFix": "Keep the setup, and ask what the result leaves open or missing in the plan of the colleague, so that the key is a consequence, such as a check with a visible result, and not the reversed sentence of the setup."
+        }
+      ]
+    }
+  ]
+}

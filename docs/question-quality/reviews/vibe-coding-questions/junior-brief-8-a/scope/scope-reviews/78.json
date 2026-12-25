@@ -1,0 +1,100 @@
+{
+  "questionKey": "MQNIB78CAY1l",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who learns to program and reads an error explanation from an AI.",
+      "inEvidence": "Novices: 106 students with GPT-4, and 103 crowdsourced participants.",
+      "standing": "match",
+      "explanation": "\"You learn to program\" is a novice who gets an LLM explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The learner reads the explanation, makes no repair and says that the error is solved. No file changes.",
+      "inEvidence": "Novices got an explanation and then worked on the repair, and their speed and debugging performance were measured.",
+      "standing": "different",
+      "explanation": "\"Your project shows no changed file\" removes the repair attempt that the studies measured. The claim does not describe novices who take an explanation for a repair and stop.",
+      "suggestedFix": "Let the learner try the repair after the explanation: replace the last three sentences of the setup with \"You feel that you understand the error, and you start the repair.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The error comes back because the code was not changed.",
+      "inEvidence": "How clear an error feels, and how fast or how well novices repair it.",
+      "standing": "different",
+      "explanation": "The answer is a fact about unchanged code. It holds with a good, a bad or no explanation. The measured gap between the feeling of clarity and the speed of the repair is not what the player must know.",
+      "suggestedFix": "Ask \"What does the clear explanation change most, by the 2024 study?\" with the correct answer \"How clear the error feels, more than how fast you repair it\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clear explanation does not bring a repair with it.",
+      "inEvidence": "The explanation makes the error feel clearer \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "Neither one says that the explanation improves the repair, so the question does not turn the finding around.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One error with one explanation.",
+      "inEvidence": "GPT-4 of 2024, six tasks with a gain in one, and a second study in 2026.",
+      "standing": "match",
+      "explanation": "The question does not say that explanations never help, so the gain in one of six tasks does not contradict it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One definite reason for the second error.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The certainty comes from the project that shows no changed file, and not from the strength of the studies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", with explanations compared to compiler messages in six tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The remaining fault in the code causes the second error.",
+      "inEvidence": "A comparison of explanations and compiler messages.",
+      "severity": "none",
+      "explanation": "The cause follows from the unchanged files in the setup. The question gives no causal effect of explanations.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One learner made no change.",
+      "inEvidence": "Results across groups of participants.",
+      "severity": "none",
+      "explanation": "What this learner did is a given fact and is not concluded from a group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This one error returned.",
+      "inEvidence": "A gain in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that a repair always fails after an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The second error is explained by the project state.",
+      "inEvidence": "No benchmark or corpus difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the empty phone field and the unchanged files only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A learner with an unnamed AI.",
+      "inEvidence": "Novices with GPT-4 and a second participant group.",
+      "severity": "none",
+      "explanation": "The question stays with a novice and claims nothing about all AI explanations.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202562635",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:46:02.082Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "tags": [
+        "Builders & Skills",
+        "Size Of A Split"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The length is the total number of formulas in the spreadsheet.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"each calculation uses the result of the one before\" exclude the 40 independent formulas from one chain."
+        }
+      ],
+      "inferredObjective": "The player can tell the depth of a dependency chain from the number of formulas, and so can judge if a research limit applies to a task.",
+      "inferredConcept": "Dependency depth is different from the total count of steps: parallel steps add width and not depth.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "In a chain, each calculation uses the result of the one before",
+        "One formula for each swimmer picks the best time",
+        "one last formula adds the 40 best times"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "tags": [
+        "Prototype to Production",
+        "Expected Results"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The same number of cases, 17, needs a correction in your app.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The text says that you use the share, and not the count."
+        }
+      ],
+      "inferredObjective": "The player can scale a published error rate to an own test suite and turn it into a time estimate, and does not take passing tests as proof of correct expected results.",
+      "inferredConcept": "Apply a reference rate, and not a reference count, to a different total to estimate the work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "All 240 test cases pass",
+        "corrected the expected results of 17 of them",
+        "you use its share as a first guess for your app",
+        "she can correct five a day"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "tags": [
+        "Checking Unread Code",
+        "Bug Reports"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can compare the conditions of a failed and a successful attempt, and find the timing condition before the player rejects a bug report.",
+      "inferredConcept": "A failure that does not reproduce often depends on a condition, such as timing, that the second attempt did not repeat.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the tester presses the button one second after the page opens, and no form appears",
+        "the tester presses it after 20 seconds, and the form opens",
+        "You read the page first, and then you press the button"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "tags": [
+        "Builders & Skills",
+        "Two Kinds of Knowledge"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the gap between a domain check and a code check, where one person knows what a missing value means and the other knows how the code treats it.",
+      "inferredConcept": "Separate checks by two specialists miss a fault that needs the knowledge of both, such as the meaning of a missing value.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the code counts an empty crack size as zero, and this looks normal to him",
+        "Inspectors leave the size empty when ice hides a crack",
+        "The two never talk about empty sizes"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "leaked-key: The setup says that stable means \"its code stays the same\", and answer D says \"nobody changed anything for a year\". These are the same statement in other words, and each other answer names a recent or current change. The player matches words and does not have to reason about the result.",
+          "resolvedBy": "Remove the definition from the setup, or describe each list by facts from which the player must deduce its stability."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which list is the easiest to extend in general, so a small code base wins.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"support from this result\", and the definition of stable."
+        }
+      ],
+      "inferredObjective": "The player can match the condition of a benchmark result to a real project, and can ignore size and age as reasons.",
+      "inferredConcept": "A research result supports a decision only as far as the situation meets the condition of the study.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "a list is stable when its code stays the same",
+        "easier to extend a stable reference app"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "tags": [
+        "Builders & Skills",
+        "Limits of Expertise"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can diagnose an input format fault from a wrong result, and can see that many checks of values do not cover a variation in how users enter them.",
+      "inferredConcept": "Many tests of one kind of input give no evidence about another kind, so coverage depends on variety and not on count.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "His photo of the page shows \"2,5\" in the box",
+        "some of them with half feet, and each result of the page matches",
+        "The page shows 7.62 meters each time that he tries, and 0.76 is correct"
+      ],
+      "assumedKnowledge": [
+        "People in Germany write a decimal comma, and people in the United States write a decimal point."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

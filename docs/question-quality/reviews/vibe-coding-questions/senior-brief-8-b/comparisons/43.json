@@ -1,0 +1,7 @@
+{
+  "questionKey": "Qh4IEexu6oVX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective speaks of faults that reach both records, and the reviewer speaks of errors in data that both sides share. This is one concept, and the player uses it to find the fault that the comparison misses. The question asks for the limit of a check, so `conceptual-understanding` fits. The player must trace each fault through the list and the two stocks, because the setup does not state the limit.",
+  "flags": []
+}

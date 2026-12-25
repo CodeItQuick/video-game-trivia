@@ -1,0 +1,81 @@
+{
+  "explanationKey": "sIC34qjsNHQ7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Split a failing loop into its separate jobs, use the results to find which job failed, and take back only that job. Leave the job that the tool does correctly with the tool.",
+    "situation": "A team uses an AI to handle support tickets. The AI sorts each ticket into a category and then writes the reply. An audit of 200 tickets shows that the categories are right, but customers reopen most tickets because the replies are wrong. The team lead wants to stop all use of the AI, and staff have little time.",
+    "action": "Keep the AI on the sorting, and let staff write the replies.",
+    "difference": "The task is a support process with no repeated comparison to a target image. The deciding fact is an audit of categories against reopened tickets, and the choice is whether to drop the tool completely, not how to run a third trial.",
+    "stopsWhere": "It gives no advice when the output of the two jobs cannot be checked separately, because then nobody can tell which job failed. It also misleads when one job depends on knowledge that a person gets only from doing the other job.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It concludes that \"the tool can take over the lists, and that you keep the instructions\", which is the marked answer. The study sentence, \"people instructed and the AI evaluated\", points the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The correct lists, the map that moved away and the time for the lists are all in the setup. \"Only 10 of the 50 minutes\" follows from 40 of 50. The opposite split, shorter instructions and the start from a better map match the displayed answers, and no letter or position is used.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It reasons from the trials: the lists were correct and the map still moved away, \"so the instructions were the weak part\", while the person's instructions worked and the lists took most of the time.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the reversed split reads that it \"keeps your slow job and gives the tool the job that failed\". That names both of its defects.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The conclusion from the trials is marked with \"suggest\". The research is in its own two sentences, which start with \"In 20 experiments with 737 people\" and match the claim. The advice starts separately with \"Next time\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the size and the year: \"20 experiments with 737 people, published in 2026\". The missing model names do not change the choice, because the player decides from the two trials.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"find out which of the two jobs failed before you take back both\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "Each scenario fact that it uses is in the setup: the checked lists, the direction of the map in each trial and the 40 of 50 minutes. The 10 minutes is a subtraction, not a new fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports that instructions from people beat instructions from an AI and that one mix did best, and it does not say why. The causes that it gives are about the two trials, not about the study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": false,
+      "reason": "The first two sentences give only the general idea: \"A loop with an AI has two jobs\" and \"Each job can go to a different side\". The deciding fact, that the lists were correct and the map still moved away, comes in the third sentence.",
+      "suggestedFix": "Join the first two sentences into one, so that the sentence about the correct lists in trial 1 becomes the second sentence."
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea to find which job failed before a person takes back both decides a support process where the sorting is right and the replies are wrong.",
+      "suggestedFix": ""
+    }
+  ]
+}

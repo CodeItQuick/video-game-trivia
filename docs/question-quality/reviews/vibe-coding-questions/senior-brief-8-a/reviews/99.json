@@ -1,0 +1,49 @@
+{
+  "questionKey": "T93djOnaBA8X",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One test used the old phones indoors, and the other used bright phones in the sun. What can you conclude about pickers who use old phones in the sun?",
+  "inferredObjective": "The player can see that two passed tests of separate conditions do not cover the combination of the conditions.",
+  "givenInformation": [
+    "The text is light gray on white",
+    "Pickers read it at noon in full sun on old phones with a dim screen",
+    "The testers picked grapes in the same fields until last year and did not know the text",
+    "The testers read each line on old phones in the office",
+    "The testers read each line on much brighter new phones in the field at noon"
+  ],
+  "explanationOnly": [
+    "Low contrast text has a higher risk in bright light"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The dim screen and the sun act together at work, and each test removed one of them. The tests therefore leave the real case unknown.",
+  "confidence": 0.96,
+  "inferredConcept": "Tests that pass for each condition alone do not prove that the combination of the conditions passes",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "at noon in full sun, on old phones with a dim screen",
+    "In the office, they read each line on the old phones",
+    "on new phones with a much brighter screen"
+  ],
+  "assumedKnowledge": [
+    "Screen brightness and sunlight together affect how readable a text is"
+  ],
+  "assumptions": [
+    { "text": "A dim screen is harder to read in the sun than a bright one", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The testers are similar enough to the pickers", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a prediction from general knowledge of contrast", "answer": "A", "removedByText": true, "resolvedBy": "The words \"What do these two tests tell you\" limit the answer to the tests" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Light gray on white has low contrast, and a dim screen in full sun makes it worse.", "assumptions": ["A test showed the failure"], "contradictsScenario": true, "standing": "wrong", "reason": "It is a fair suspicion, but both tests passed and neither shows a failure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The one combination that matters at work was not tried.", "assumptions": ["The two conditions affect each other"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between the tests and the work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each risk was tested and each one passed.", "assumptions": ["The two risks are independent"], "contradictsScenario": true, "standing": "wrong", "reason": "The bright screen can be the reason for the pass in the sun, so the passes do not add up.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Testers must be real users, and these people left the job.", "assumptions": ["One year away changes how they read the text"], "contradictsScenario": true, "standing": "wrong", "reason": "They know the same fields, and the text was new to them, so their old job does not weaken the tests in a way that matters here.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

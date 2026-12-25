@@ -1,0 +1,7 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements apply the known share of debugging prompts to a planned session and connect it to a note that omits the faults. The estimate is what the player produces. The second half of the written objective, what the note lacks, is not tested, because the text says \"It lists no open faults\" and \"the part that your note omits\". That narrows the objective and does not change its concept. The answers are amounts on one scale, so research-calibration fits, and the setup supplies the 61 percent.",
+  "flags": []
+}

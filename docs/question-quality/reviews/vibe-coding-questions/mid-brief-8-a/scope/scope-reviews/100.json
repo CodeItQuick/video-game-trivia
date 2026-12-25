@@ -1,0 +1,100 @@
+{
+  "questionKey": "V5hnlJrMdYfm",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-built Android app, in Jetpack Compose and in another layout method",
+      "inEvidence": "Generated native Android screens, in Jetpack Compose and in other layout methods",
+      "standing": "match",
+      "explanation": "The two versions of the photo app are one example of the two compared groups. \"Older\" is an added detail, and the setup reports the study with \"other layout methods\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two generated versions, no fault found by students, and users with the largest text size",
+      "inEvidence": "Four studies of seven mobile UI types that were generated with AI assistants",
+      "standing": "match",
+      "explanation": "The choice between toolkits for a generated screen is the studied situation. The claim does not name text size, but the setup gives it as separate knowledge about the grandparents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which version to take for access, and with whom to test it",
+      "inEvidence": "Accessibility issues for each layout toolkit, with faults in generated screens too",
+      "standing": "match",
+      "explanation": "The choice of Compose rests on the measured accessibility. The test rests on \"carry accessibility faults too\" and on the text size in the setup. The claim does not say which test method is best, and the question does not give that to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Compose screens were more accessible",
+      "inEvidence": "\"Jetpack Compose screens were more accessible than screens built with other layout methods\"",
+      "standing": "match",
+      "explanation": "The order of the two methods is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Take the better group, and still test it with a real user",
+      "inEvidence": "One paper, and faults that remain in generated screens",
+      "standing": "match",
+      "explanation": "The test on the grandfather's phone respects the limit that Compose screens are not free of faults.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plan that starts with Compose and then checks it",
+      "inEvidence": "Moderate grade from one paper with four studies",
+      "standing": "match",
+      "explanation": "The plan uses the result to choose where to start and does not say that the Compose version is accessible.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Across 702 issues in four studies\" of \"seven mobile UI types\". The text does not say that conditions were assigned"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports that Compose screens were more accessible, and the plan uses this",
+      "inEvidence": "\"The layout toolkit matters\", from a comparison of issues",
+      "severity": "none",
+      "explanation": "The setup states the result as a finding in the past tense and does not say that Compose makes an app accessible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice for one app",
+      "inEvidence": "A difference between groups of screens",
+      "severity": "none",
+      "explanation": "The group result guides the choice, and the test on a real phone checks the one app. No result is promised for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Compose is the version to test",
+      "inEvidence": "Compose screens were more accessible, and they also carry faults",
+      "severity": "none",
+      "explanation": "The plan includes a test, so it does not treat the advantage as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault was found in the two versions",
+      "inEvidence": "A count of 702 issues",
+      "severity": "none",
+      "explanation": "The question asks for a plan and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An app from an AI without a name",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot in one paper",
+      "severity": "none",
+      "explanation": "The studies cover more than one assistant and seven UI types, and the setup gives the result to one 2026 study.",
+      "suggestedFix": ""
+    }
+  ]
+}

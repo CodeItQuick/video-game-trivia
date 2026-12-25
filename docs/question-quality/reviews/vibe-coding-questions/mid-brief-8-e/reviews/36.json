@@ -1,0 +1,102 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A page has one test, and that test only compares a picture of the opened page with the design. Three faults are put in, one per copy. Which faults make the test fail?",
+  "inferredObjective": "The player can predict which faults a picture comparison catches and which faults of behavior pass through it.",
+  "givenInformation": [
+    "The only test opens the page and compares one picture with the design.",
+    "Copy A: the Cancel button looks the same, but a press does nothing.",
+    "Copy B: the Cancel button moves below the calendar.",
+    "Copy C: a press on Book saves the wrong day."
+  ],
+  "explanationOnly": [
+    "An AI tool built the page."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The test sees only the look of the page after it opens. Only copy B changes that look. The faults in A and C appear only after a press, and the test presses nothing.",
+  "confidence": 0.97,
+  "inferredConcept": "A check detects only the faults that change what the check observes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Its only test opens the page and compares one picture with the design",
+    "looks the same",
+    "this button moves below the calendar",
+    "a press on Book saves the wrong day"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The test does not press a button.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the test opens the page and compares one picture."
+    },
+    {
+      "text": "The picture shows the area of the Cancel button and the calendar, and the comparison notices a moved button.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "A picture test of a page normally covers the page, and a moved button is a large visible change."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which copies a good test must reject, because all three are broken or differ from the design.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"the test\", and the setup describes exactly what that test does."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A dead Cancel button and a wrong saved day are the real faults for a user, and a moved button is only a matter of layout.",
+      "assumptions": ["The test uses the buttons and checks the result."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test only compares a picture after the page opens, so it cannot see either fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Only the moved button changes the picture that the test compares.",
+      "assumptions": ["The picture includes the button and the calendar."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Copy B differs from the design in its look, and the other two copies look the same until a press.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both copies change the Cancel button, and that button is on the picture.",
+      "assumptions": ["A dead button looks different on the picture."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the Cancel button in copy A looks the same.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Each copy differs from the correct page, and a test exists to reject a page that is not correct.",
+      "assumptions": ["The one test covers look and behavior."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test never presses Cancel or Book, so two of the changes stay invisible to it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The words \"and no other\" are in one answer only. The other three answers are plain lists of copies, although each of them is also a complete list.",
+      "recommendation": "Write the answer as \"Only copy B\", or give each answer the same plain list form."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to find the fault in the step from one group to more groups. The reviewer says that a requirements check reaches only as far as the source of its requirements. This is the same fault, stated for the case in the text. The player must find the fact that separates her clinic from the other five. Diagnosis fits, because the answers are four possible causes of a weak conclusion and three of them do not explain the difference between the clinics. Evidence interpretation is also near, because the text shows a check and its limit, but the written type is one of the two that fit. The wrong answers are true facts from the setup, and the player rejects them on substance.",
+  "flags": []
+}

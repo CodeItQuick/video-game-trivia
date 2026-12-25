@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UI0kSSXFtKsJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A normal overall number can hide a fault, so work out one small awkward case yourself and compare it with the program.",
+    "situation": "A gym uses a generated script to set the next payment date of each member. The number of payments per month looks usual. Some members joined on 31 January, and February has no such day.",
+    "action": "Take one member who joined on 31 January, write down the correct next date by hand from the gym's rule, and compare it with the date from the script.",
+    "difference": "The task is to check dates before they are used, not to explain a wrong average. The deciding fact is a day that does not exist in the next month, and no value is missing.",
+    "stopsWhere": "It gives no advice when a person cannot work out any case by hand, as with a simulation of many particles. It also misses a fault that only appears with a large amount of data.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The sum \"5 plus 5 plus 0, divided by three, gives 3.3\" is correct and leads only to the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 3.3, the two ratings of 5, the gap and the 4.1 are all in the setup, and each calculated alternative belongs to a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the arithmetic that produces the displayed 3.3, and shows that the other treatments produce 3.7, 4.7 and 5.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who thought that the gap is left out, it says \"Without the missing rating, the average is 5\", which is not the 3.3 on the screen.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 91 percent and the 1 of 80 are tied to \"A 2026 evaluation\" of simulation scripts. The advice to pick a small case comes after \"Next time\" and is not given as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the eight models, the molecular simulation and the \"most complex prompt\", so the low number does not read as a rate for all scripts.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable habit: \"pick one small case with a gap in it, and work it out yourself\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each number comes from the setup or from a calculation with its numbers. No new fact about the sleep study is used.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what share of the simulation scripts passed or was correct, and does not say why they were wrong.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are only arithmetic: \"5 plus 5 plus 0, divided by three, gives 3.3\" and \"A 1 for the missing rating gives 3.7\". The general idea, that a case you can solve in your head shows what a normal average hides, waits until the fifth sentence.", "suggestedFix": "Move the sentence \"The average of 4.1 looked normal, and only a case that you can solve in your head showed the fault\" to the start." },
+    { "check": "transfers", "passes": true, "reason": "The advice to solve one small case by hand when the total looks normal also decides how to check payment dates at the end of a month.", "suggestedFix": "" }
+  ]
+}

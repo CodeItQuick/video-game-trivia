@@ -1,0 +1,81 @@
+{
+  "explanationKey": "wLGEeQw4pa+I",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When you can reach every real user, a test with them on their own equipment is better than a larger group of substitutes.",
+    "situation": "A company replaces the tool that its two payroll clerks use each month. The project lead can ask thirty office workers to try it this week, or wait two days for the clerks, who use a screen magnifier and special keyboards. There is budget for one session.",
+    "action": "Wait two days and let the two clerks run a payroll with their own equipment.",
+    "difference": "The task is to accept a replacement of a business tool, with a choice between a quick large session and a delay. The deciding fact is the special equipment and work of two clerks, not a text size on family phones.",
+    "stopsWhere": "It gives no clear advice for a product with thousands of unknown users, because nobody can name or reach them all. The explanation says that a large group is stronger there, but not how to select it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"a test with three people covers each user, each phone and each text size\", which supports the test with the three grandparents.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the displayed strangers, students, pictures and grandparents by their content. The public app is a contrast and is not presented as the app of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The reason is complete coverage: the app has three users, so three testers include every person and every device that matters.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The size of the group and the same age make the fifty strangers attractive. The explanation admits that they \"sound stronger\" and then says that here they \"bring other phones and other habits\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It makes its case from the small number of users and claims no support from a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "With no evidence behind the question, no research limit is necessary. The text still says that a public app is a different case.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives a first step for any test plan: write down who will use the app, and test with those persons if you can name each one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The three users, the three phone models and the largest text size are in the setup. That strangers have other phones and habits is a general expectation and not a hidden fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports no finding from research that needs a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence says that the best testers are the people who will use the app. The second gives the deciding fact, \"This app has three users\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The preference for reachable real users over a large substitute group decides who tries a new payroll tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

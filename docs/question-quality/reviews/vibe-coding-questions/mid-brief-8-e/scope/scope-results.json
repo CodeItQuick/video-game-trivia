@@ -1,0 +1,26 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    44,
+    54
+  ],
+  "results": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"14 coding systems in 2026 with a best joint score of 0.553 on web\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are observations of delivered apps."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "questionKey": "3DTRh3WipM/R",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app has three steps: read a photo, scale the amounts, print a list. The question asks which opening request covers only one step and gives output that the cook can check against her recipe.",
+  "inferredObjective": "The player can cut an app into a first small piece whose output a person without code knowledge can verify.",
+  "givenInformation": [
+    "The cook cannot program",
+    "She gives a photo of a recipe and a number of guests",
+    "The app reads the amounts, changes them for the guests, and prints a shopping list",
+    "The wanted request covers one part, and she can compare its result with the recipe"
+  ],
+  "explanationOnly": [
+    "An error in the reading step spreads to each later step"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "It stops after the reading step and shows the ingredients and amounts. The recipe has the same items, so she can compare them line by line.",
+  "confidence": 0.97,
+  "inferredConcept": "Build in small steps that each have an observable, checkable result",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "one part whose result she can compare with the recipe",
+    "The app reads the amounts from the photo, changes them for the guests, and prints a shopping list"
+  ],
+  "assumedKnowledge": [
+    "A statement by the tool that a result is correct is not a result to compare"
+  ],
+  "assumptions": [
+    {
+      "text": "The cook has the recipe that she took a photo of",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The three verbs of the setup are the parts of the app",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It gives the cook something useful at once, and she can work out the amounts for ten guests from the recipe.",
+      "assumptions": ["The whole flow counts as one part"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It asks for reading, scaling and printing together, and the scaled amounts no longer match the recipe directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One step, and its output has the same form as the source that she holds.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets both conditions of the question: one part, and a result that the recipe can confirm.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It stays with the reading step and asks for a check of the amounts at the same time.",
+      "assumptions": ["The tool also displays the amounts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It returns only a confirmation from the tool, so the cook has no amounts to compare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It is one part, and invented data is a normal way to build the output step early.",
+      "assumptions": ["A look at the layout is enough of a check"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Invented amounts have no match in the recipe, so the second condition of the question fails.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The place of the request in the order of work. The two conditions of the question, one part and a comparable result, decide the choice.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

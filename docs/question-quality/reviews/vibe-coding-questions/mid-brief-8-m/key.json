@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Splitting the Loop"
+      ],
+      "intent": {
+        "learningObjective": "Choose which job in the loop goes to the tool and which stays with the person, from the results of two trials.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a round has two jobs: a comparison and a new instruction"
+        ],
+        "essentialContext": [
+          "Decisive clue: the lists of the tool were correct, and the map still moved away under its instructions",
+          "the instructions of the person brought the map closer",
+          "the lists took 40 of the 50 minutes of the person"
+        ],
+        "misconceptionTested": "a side that does one job in the loop well or badly must do the whole loop",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A correct list of differences is enough for the tool to write a good instruction.",
+            "whyPlausible": "The tool writes fast, and a careful human list sounds like a safe start.",
+            "whyIncorrect": "In trial 1 the tool had correct lists, and its instructions still led away from the photo.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The person must keep the whole loop, because the trial of the person went well.",
+            "whyPlausible": "Trial 2 is the only one that came closer, so a repeat looks safe.",
+            "whyIncorrect": "The lists took 40 of the 50 minutes, so shorter instructions leave almost all of the work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The tool failed because of a poor starting map.",
+            "whyPlausible": "A better start does leave fewer differences to repair.",
+            "whyIncorrect": "Each round of the tool moved the map further away, so a better start is likely to get worse too.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

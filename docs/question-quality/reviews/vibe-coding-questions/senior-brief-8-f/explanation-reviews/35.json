@@ -1,0 +1,26 @@
+{
+  "explanationKey": "z9uaLR38jQ5o",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test of what others will get is valid only when nothing personal of the builder reaches the test place, and a personal login can bring such things.",
+    "situation": "You share a report by a link and want to know if customers can open it. You open the link in a private window, but you sign in with your company account when the page asks. The report opens.",
+    "action": "Do not count this as proof. Open the link with no company account, because your sign-in brought access rights that a customer does not have.",
+    "difference": "The task is a check of access to a shared document, and the deciding fact is a permission of an account. The question is about a settings file that a synchronized folder copies to a computer.",
+    "stopsWhere": "It gives no advice when the product must work with the state of the user, such as an upgrade that must keep old settings, because an empty account then misses the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the usual login 'brings your personal folder to the new laptop', so the app finds the key there and starts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the new laptop, the guest account, the colleague with the packages and the server, and all four are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the chain from login to folder to settings file to mail key, and not only the name of the laptop.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the builder's own reset laptop still has the file reads that 'A guest account does not bring your folder'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no study, so there is no finding to separate from the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two actions: test 'with an account that never held your files', and give the client a list of the settings.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The place of the file, the synchronized personal folder and the stop without a key are in the setup. The behavior of a guest account is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes that it gives are about how accounts and folders work, and none is for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence defines a clean computer as one that 'nothing of yours reaches', and the second gives the login that brings the folder.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that nothing of the builder must reach the test also decides a check of a shared report, where access rights and not files are the hidden help.", "suggestedFix": "" }
+  ]
+}

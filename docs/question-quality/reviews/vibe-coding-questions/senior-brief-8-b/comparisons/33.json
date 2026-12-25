@@ -1,0 +1,7 @@
+{
+  "questionKey": "ID1QpogSwG9F",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a test start that lacks the same things as the judges' machine, and the reviewer asks for a check that copies each relevant condition of the target. This is one concept with one task. The player chooses a check under a limit of one check, so practical-application fits. The answer needs the order of the reset, the disconnection and the start, and each wrong answer misses one condition.",
+  "flags": []
+}

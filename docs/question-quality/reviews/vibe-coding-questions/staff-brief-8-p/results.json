@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203858175",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T13:05:41.523Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "tags": [
+        "Iteration & Repair",
+        "Clear but Wrong"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Members are a separate group whose price the request does not settle, so the right price for Mia is unknown.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"A visitor with a valid card number pays 10 percent less\" cover every visitor with a valid number, and Mia enters one."
+        }
+      ],
+      "inferredObjective": "The player can test an AI explanation against the request and the known facts, see that it does not explain the fault, and repair the code instead of the request.",
+      "inferredConcept": "A clear explanation from a tool is a claim to compare with the evidence. When the specification already covers the case, the fault is in the implementation.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A visitor with a valid card number pays 10 percent less.",
+        "The number is all that the page knows about a visitor.",
+        "She enters a valid number, and the page still charges the full price."
+      ],
+      "assumedKnowledge": [
+        "Generated code can fail to follow a correct request."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

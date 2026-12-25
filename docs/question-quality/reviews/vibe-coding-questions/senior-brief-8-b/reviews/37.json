@@ -1,0 +1,39 @@
+{
+  "questionKey": "wER+hfhi/ePO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A picture test passes for the good calendar and for a copy with a broken button. Which statement goes further than this evidence?",
+  "inferredObjective": "The player can separate a proven weakness of a test from an unproven claim that the tested product has a fault.",
+  "givenInformation": [
+    "The only test compares a picture of the page with the design.",
+    "The test passes for the original.",
+    "The copy has no code behind its Delete button, and the test passes for it too."
+  ],
+  "explanationOnly": ["An AI tool built the calendar"],
+  "selectedAnswer": "D",
+  "selectedReason": "The experiment shows that the test cannot see a dead button. It does not show that the original has a fault, so this statement claims a fact with no evidence.",
+  "confidence": 0.95,
+  "inferredConcept": "A blind check proves that a fault is possible and undetected, and not that a fault exists.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["compares a picture of the page with the design", "you remove the code behind the Delete button of the copy", "says more than the two passes show"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Nobody saw a fault in the original.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The picture test gives the same result again for the same page.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The result covers one button and one change, so a general statement about buttons goes further.", "assumptions": ["\"Can\" means that it occurs for each button"], "contradictsScenario": true, "standing": "wrong", "reason": "The copy is a direct example of a change that got past the test, and \"can\" claims no more than that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The experiment used the copy, so a statement about the original looks like a step too far.", "assumptions": ["The test treats the original in a different manner from the copy"], "contradictsScenario": true, "standing": "wrong", "reason": "The copy is the original with a dead button, and it passed. The statement gives only a possibility.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Nobody did another run, so a statement about its result looks like a prediction.", "assumptions": ["A later run can give new information about Delete"], "contradictsScenario": true, "standing": "wrong", "reason": "The same test passes with a working and with a dead button, so one more pass has no information about Delete.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It states that the original has a fault. The two passes agree with a correct original and also with a faulty one.", "assumptions": ["The statement claims a real fault and not a possible one"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement that turns a possible fault into an existing one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more", "decidedBy": "The evidence of the two passes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

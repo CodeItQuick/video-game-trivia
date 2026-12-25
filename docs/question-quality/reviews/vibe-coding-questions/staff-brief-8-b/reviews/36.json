@@ -1,0 +1,40 @@
+{
+  "questionKey": "Etxzv1E7DeLt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The labels exist, are unique and are mushroom names, but nobody compared them with the photos. What can still go wrong for a blind visitor?",
+  "inferredObjective": "The player finds the gap that remains after checks of presence, uniqueness and form: the label can be false for its photo.",
+  "givenInformation": [
+    "All 30 photos have labels, and all labels differ",
+    "The colleague reads the labels without the photos",
+    "Each label is the name of a mushroom",
+    "A screen reader reads the label aloud"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Neither check looks at a label and its photo together, so a label can name the wrong mushroom.",
+  "confidence": 0.97,
+  "inferredConcept": "A check of form does not show that content is true for the thing it describes",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["all photos have labels, and that all labels differ", "without the photos", "Each label is the name of a mushroom"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The two checks are the automatic one and the reading by the colleague", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The screen reader reads each label as written", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The two checks are the two results of the automatic check, for presence and for difference, so a file name is still possible", "answer": "D", "removedByText": true, "resolvedBy": "The words \"Each label is the name of a mushroom\" exclude a file name in each case" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two labels can be swapped, and both checks still pass.", "assumptions": ["Nobody compared labels with photos"], "contradictsScenario": false, "standing": "defensible", "reason": "No check covers the match of a label and its photo.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An AI tool easily repeats a name for two similar photos.", "assumptions": ["Two labels can be equal"], "contradictsScenario": true, "standing": "wrong", "reason": "The automatic check found that all labels differ.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Missing labels are the usual accessibility fault of a generated page.", "assumptions": ["A photo has no label"], "contradictsScenario": true, "standing": "wrong", "reason": "The automatic check found a label on each photo.", "resolvedBy": "" },
+    { "answer": "D", "argument": "File names are unique and present, so they pass the automatic check.", "assumptions": ["Nobody read the labels"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague read the list, and each entry is a mushroom name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

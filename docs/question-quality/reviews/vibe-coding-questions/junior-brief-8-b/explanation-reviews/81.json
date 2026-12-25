@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1c9vB7aUpLy/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "After the original is deleted, you have only what your copy contains, so open the copy and look for what you need before you delete.",
+    "situation": "A developer moved customer records to a new database table and wants to drop the old table tonight. The row counts match. The new table has no column for the notes of the support team.",
+    "action": "Do not drop the old table yet. Open some new records, find that the notes are missing, and copy them first.",
+    "difference": "The task is to approve or stop a deletion inside one system, with no vendor and no export button. The deciding fact is a missing column behind a matching row count.",
+    "stopsWhere": "It gives no advice when the law requires the deletion of the original by a date, because it treats a delay as free.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the owner has 'a list of orders and an address, but no app', which matches the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The export button, the deletion at the end of the account and the web address are the facts that the player saw.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both halves: the export has the orders, and 'the platform deletes the code when the account closes'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected to move the app too learns that the code is deleted, that the address 'does not contain the code' and that a new build is 'not a move'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a usable step: open the saved copy and check it for the code before the account closes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "'Saves only the orders' is the normal meaning of the setup, which says that the platform keeps code and orders and that the export saves the orders.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence sets the content of the export against the deletion, and the second draws the idea that the owner keeps only what was saved.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to open the copy before the original goes away stops the deletion of a database table with a missing column.", "suggestedFix": "" }
+  ]
+}

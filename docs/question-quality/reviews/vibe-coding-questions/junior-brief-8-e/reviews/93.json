@@ -1,0 +1,52 @@
+{
+  "questionKey": "nsn/2wpif/h4",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A long chat contains old information about a page that no longer belongs to the project. The question asks where to begin the menu work and what to give the AI.",
+  "inferredObjective": "The player can choose a clean context for a new task and supply the current facts that the AI cannot see.",
+  "givenInformation": [
+    "The chat has 200 messages, and many describe the page Offers",
+    "The team dropped Offers yesterday in a meeting",
+    "A file on the laptop lists the current pages",
+    "The new task is a menu with all pages",
+    "The AI sees only its own chat"
+  ],
+  "explanationOnly": [
+    "The exact number of messages",
+    "The effect of a long context on the quality of answers"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The old chat holds outdated facts about Offers, and a new chat holds no facts about the pages. A new chat with the current list has the correct facts and no old ones.",
+  "confidence": 0.98,
+  "inferredConcept": "A new task needs a fresh context that contains the current facts and leaves out the outdated ones",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "many describe the page Offers",
+    "Yesterday your team dropped that page in a meeting",
+    "A file on your laptop lists the current pages",
+    "The AI sees only its own chat"
+  ],
+  "assumedKnowledge": [
+    "Old messages in a chat influence the next answers of the AI"
+  ],
+  "assumptions": [
+    { "text": "The file does not list Offers", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the file lists the current pages" },
+    { "text": "The AI does not know about the meeting or the file", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the AI sees only its own chat" },
+    { "text": "The AI uses old messages about Offers when they are in its chat", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI tool can read the project files, so a new chat needs no list", "answer": "B", "removedByText": true, "resolvedBy": "The words \"The AI sees only its own chat\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new chat has no messages about Offers, and the list gives the AI each page that the menu needs.", "assumptions": ["The list is current"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that gives the AI the present pages and removes the old ones.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clean start removes the messages about Offers, and the request for the menu is short and clear.", "assumptions": ["The AI knows the pages without the old chat"], "contradictsScenario": true, "standing": "wrong", "reason": "The new chat does not contain the pages, so the AI must invent them or ask.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The old messages contain the history of the project, so the AI does not lose context.", "assumptions": ["The history is still correct"], "contradictsScenario": true, "standing": "wrong", "reason": "The paste brings the messages about Offers into the new chat, and the AI still does not learn that the page is gone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "This chat already knows the project, so the player does not need to explain it again.", "assumptions": ["The chat reflects the decision of the meeting"], "contradictsScenario": true, "standing": "wrong", "reason": "The chat never got the decision, so the menu will probably include Offers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

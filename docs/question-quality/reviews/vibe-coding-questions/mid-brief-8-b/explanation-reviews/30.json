@@ -1,0 +1,26 @@
+{
+  "explanationKey": "H2AaJP6U2+Oo",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Two results that agree prove nothing about a mistake that both took from the same source. A check needs a side that does not depend on the thing in doubt.",
+    "situation": "Two AI tools summarize a contract, and both say that the notice period is 30 days. Both received the same scanned text, and the scan is hard to read at that line.",
+    "action": "Do not accept the agreement as proof. Read the notice period in the original paper contract.",
+    "difference": "The task is to trust or reject a fact in a document, with no calculation and no software test. The deciding fact is a shared bad scan, not a price that a tester copies from the tool.",
+    "stopsWhere": "If the shared input was already checked on its own, agreement of the two sides is useful evidence about the later part, and the warning does not apply.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Both totals are $33, and the test passes with a wrong amount\" is the marked answer, and the shared $30 is its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two hours, the extra hour, the tax and the amounts $33, $22, $11 and $1 all come from the displayed setup and answers. The $30 and $20 follow from the hourly price.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that the hand calculation and the receipt start from the same $30, so the extra hour is in both totals.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a match at $22 reads that \"The correct total is $22, but neither side of your test contains it\". The text also grants that the receipt adds the tax correctly.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation uses no study. It reasons only from the amounts in the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in `evidence`, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"check the part that comes first against your own numbers\" before a test of a part that uses its result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the price has one hour too many and that the tester takes the price that the tool shows. The explanation only calculates with these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding from research is given, so there is no invented cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A comparison cannot find a mistake that both of its sides share\". The second sentence gives the mistake of the scenario, three hours charged for two.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a mistake that both sides share decides how far to trust two summaries of one bad scan, which is a different task.", "suggestedFix": "" }
+  ]
+}

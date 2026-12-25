@@ -1,0 +1,7 @@
+{
+  "questionKey": "7Rbb0sat6ole",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements separate a report of the AI about its own work from a check by a person. The text tests this difference: the line says \"done and working\", but the AI writes it \"as soon as it saves its code\". The player says what the line does and does not cover, so conceptual understanding fits. The setup does not state the conclusion, because the player must connect the moment of the line with the later check.",
+  "flags": []
+}

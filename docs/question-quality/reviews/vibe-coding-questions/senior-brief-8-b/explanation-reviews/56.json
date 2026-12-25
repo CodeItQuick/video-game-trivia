@@ -1,0 +1,26 @@
+{
+  "explanationKey": "CWcCfoK0bIcc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A failed attempt to repeat a fault proves nothing until the attempt has the same conditions as the report.",
+    "situation": "An accountant reports that a monthly export loses rows. The report is about a client with 40,000 orders. A developer runs the export for a test client with 30 orders, sees every row, and wants to close the ticket.",
+    "action": "Keep the ticket open and run the export again for the client with 40,000 orders, or for a copy of that data, before anybody calls the report false.",
+    "difference": "The task is to decide on a ticket about lost data, and the deciding condition is the quantity of data. The question asks for the cause of a dead button, and the time of the press decides it.",
+    "stopsWhere": "It gives no advice when the report does not record its conditions, because there is nothing to copy. It also does not tell which condition matters when many differ at once.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"After one second nothing happens, and after 20 seconds the form opens\" supports a button that does not work in the first moments of a visit.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The one second, the 20 seconds, the videos and the reading of the page are all in the setup, and the rejected causes are displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the condition that separates failure from success, \"The time of the press separates the videos\", and connects it to the player: \"so you also pressed late\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects an invented fault reads that a fault \"can still be real under conditions that you did not repeat\" and that \"the tester did not invent the fault\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Copy the timing and the steps of a report before you call it false\" is an action for the next bug report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"The videos show the press and no reaction, so the tester did not invent the fault\" uses a new fact as a reason. The setup says only that the videos show the press after one second. The words \"does nothing\" come from the reports, which are the thing in doubt.", "suggestedFix": "Correct the setup: say that in the three videos the tester presses the button after one second and nothing happens." },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding, so it gives no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea of conditions that were not repeated, and the second gives the deciding fact, the time of the press.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of matching the conditions of a report decides the case of the large export, where quantity and not time is the condition.", "suggestedFix": "" }
+  ]
+}

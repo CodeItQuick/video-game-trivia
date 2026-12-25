@@ -6,7 +6,9 @@
       "category": "Builders & Skills",
       "action": "Find the fact that only the builder knows and that the request leaves out",
       "principle": "A request with two correct readings gets one of them, and the builder does not control which one",
-      "prerequisites": ["The AI sees only the request and the files that it receives"],
+      "prerequisites": [
+        "The AI sees only the request and the files that it receives"
+      ],
       "misconception": "If the request is clear to its writer, it is complete",
       "limits": [
         "A detail with one usual answer does not need a sentence",
@@ -23,6 +25,21 @@
           "id": "vibe_coding.say-what-the-ai-cannot-know.two-invoices",
           "pattern": "diagnosis",
           "description": "Two builders send the same short request for an invoice page. One page adds tax to each line and the other adds tax to the total, and the two totals differ by one cent."
+        },
+        {
+          "id": "vibe_coding.say-what-the-ai-cannot-know.same-word-two-meanings",
+          "pattern": "word-with-two-meanings",
+          "description": "A rental shop asks for a list of late items. For the shop, late means one hour after closing, and the app counts from midnight."
+        },
+        {
+          "id": "vibe_coding.say-what-the-ai-cannot-know.house-rule",
+          "pattern": "choose-the-question",
+          "description": "A choir asks for a seat plan. One singer must sit near the door for a health reason, and only the leader knows it."
+        },
+        {
+          "id": "vibe_coding.say-what-the-ai-cannot-know.translated-request",
+          "pattern": "lost-in-translation",
+          "description": "A builder writes the request in a second language and leaves out a condition that has no simple word there. The result handles every case except that one."
         }
       ],
       "evidence": [
@@ -34,9 +51,21 @@
         },
         {
           "claimId": "vibe_coding-38",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People who cannot program lacked the words that the model needed. It supports the advice to describe the behavior by a case."
+        },
+        {
+          "claimId": "vibe_coding-69",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The language of the request changed the accuracy, and less with current commercial models."
+        },
+        {
+          "claimId": "vibe_coding-93",
           "role": "background",
           "basis": "observed",
-          "note": "People who cannot program also lack the words that the model can act on. This is a different barrier from a detail that is left out."
+          "note": "Blind and low-vision programmers had more trouble to convey what they wanted."
         }
       ]
     },
@@ -45,7 +74,10 @@
       "category": "Builders & Skills",
       "action": "Split an app idea into parts that each have a result the builder can check",
       "principle": "When each part has its own visible result, a wrong result points to one part",
-      "prerequisites": ["What the finished app must do", "Which part needs the output of another part"],
+      "prerequisites": [
+        "What the finished app must do",
+        "Which part needs the output of another part"
+      ],
       "misconception": "One large request is faster, because the AI sees the whole idea at the same time",
       "limits": [
         "A small tool with one input and one output does not need a split",
@@ -62,6 +94,21 @@
           "id": "vibe_coding.split-the-app-into-checkable-parts.club-report",
           "pattern": "diagnosis",
           "description": "One request made a whole club report. The final total is wrong, and no page shows the imported rows or the total for each member."
+        },
+        {
+          "id": "vibe_coding.split-the-app-into-checkable-parts.shared-first-step",
+          "pattern": "order-by-dependency",
+          "description": "A booking tool needs a price, a calendar and a receipt. The receipt uses the price, and nobody checked the price."
+        },
+        {
+          "id": "vibe_coding.split-the-app-into-checkable-parts.too-small-to-split",
+          "pattern": "is-a-split-worth-it",
+          "description": "A teacher wants a page that turns a list of names into random pairs. A friend plans six separate requests for it."
+        },
+        {
+          "id": "vibe_coding.split-the-app-into-checkable-parts.parts-pass-whole-fails",
+          "pattern": "joined-parts",
+          "description": "The import and the chart of a sales page each passed a check alone. Together, the chart shows the months in the wrong order."
         }
       ],
       "evidence": [
@@ -73,9 +120,15 @@
         },
         {
           "claimId": "vibe_coding-85",
-          "role": "background",
+          "role": "supports",
           "basis": "observed",
-          "note": "High-resilience students planned more before they prompted. This is a pattern in students, not proof that a plan causes success."
+          "note": "Students who planned before they prompted were those who did well. The row does not prove that the plan was the cause."
+        },
+        {
+          "claimId": "vibe_coding-99",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Results got worse when a spreadsheet model chained more than a few calculations. The split is our step."
         }
       ]
     },
@@ -84,7 +137,10 @@
       "category": "Builders & Skills",
       "action": "Choose who gives the next instruction from the facts that each side has about the goal",
       "principle": "The side that knows the goal can say what is wrong with the result. The other side can only guess it",
-      "prerequisites": ["The goal of the app", "What the last result did, and how it differs from the goal"],
+      "prerequisites": [
+        "The goal of the app",
+        "What the last result did, and how it differs from the goal"
+      ],
       "misconception": "The side that writes the code faster must also decide what to change next",
       "limits": [
         "If the goal is written down completely, either side can compare the result with it",
@@ -101,6 +157,21 @@
           "id": "vibe_coding.give-direction-to-the-one-with-the-facts.map-colors",
           "pattern": "compare-two-results",
           "description": "Two short trials recreate the same map. In the trial that the AI directed, each round moved further from the picture. In the trial that the person directed, each round fixed one named difference."
+        },
+        {
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.team-with-roles",
+          "pattern": "divide-the-roles",
+          "description": "Three people build an event app together. One knows the visitors, one knows the old system, and one writes the requests."
+        },
+        {
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.written-goal",
+          "pattern": "who-can-compare",
+          "description": "A written list says exactly how a price label must look. The result can be compared with the list by a person or by the AI."
+        },
+        {
+          "id": "vibe_coding.give-direction-to-the-one-with-the-facts.silent-member",
+          "pattern": "missing-voice",
+          "description": "A team chooses the next feature from its chat with the AI. The person who will use the tool each day did not see the chat."
         }
       ],
       "evidence": [
@@ -124,9 +195,126 @@
         },
         {
           "claimId": "vibe_coding-39",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Experienced developers kept control of the design. The row does not measure a better result."
+        },
+        {
+          "claimId": "vibe_coding-94",
+          "role": "supports",
+          "basis": "observed",
+          "note": "How a team worked counted more than its technical knowledge in these experiments."
+        },
+        {
+          "claimId": "vibe_coding-70",
+          "role": "supports",
+          "basis": "observed",
+          "note": "In one hackathon, women used the tools less for the technical building. The advice to give each member a part is our step."
+        },
+        {
+          "claimId": "vibe_coding-03",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Groups of users came with different aims, so a team member can hold an aim that the others do not know."
+        }
+      ]
+    },
+    {
+      "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "category": "Builders & Skills",
+      "action": "Choose which part of a build a person can own from what that person can judge",
+      "principle": "A person can only accept a result safely if the person can see when it is wrong",
+      "prerequisites": [
+        "What the part must do",
+        "What the person knows about the subject and about software"
+      ],
+      "misconception": "A tool that writes the code makes the skills of the person unimportant",
+      "limits": [
+        "A part with a cheap and visible fault needs less knowledge",
+        "Knowledge of the subject and knowledge of software find different faults, so one does not replace the other"
+      ],
+      "takeaway": "For each part of the app, name the person who can notice a wrong result, and get a second person for the parts with no name",
+      "situations": [
+        {
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.nurse-and-developer",
+          "pattern": "divide-the-work",
+          "description": "A nurse and a developer build a ward list together. One part orders patients by risk, and another part stores the names safely."
+        },
+        {
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.confident-beginner",
+          "pattern": "confidence-or-evidence",
+          "description": "Two builders rate their own apps as good. One followed an order through the app and found two faults, and the other looked at the start page."
+        },
+        {
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.first-project",
+          "pattern": "choose-a-first-project",
+          "description": "A person with no programming knowledge can build a card of opening hours or a page that calculates wages. Nobody can help this month."
+        },
+        {
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.expert-of-the-subject",
+          "pattern": "what-expertise-covers",
+          "description": "A chemist builds a tool that converts lab units. The results are correct for each sample, and everybody on the internet can open the page."
+        },
+        {
+          "id": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.how-much-to-read",
+          "pattern": "how-closely-to-check",
+          "description": "A developer uses one AI tool for a throwaway chart and for a payment rule. The developer reads every line of one of them and none of the other."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-04",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Programming knowledge predicted the result of vibe coding. The row does not say which part of a build needs it."
+        },
+        {
+          "claimId": "vibe_coding-95",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Programming knowledge counted more than writing skill. Both counted, and the row measures students."
+        },
+        {
+          "claimId": "vibe_coding-02",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Groups rated quality alike, and their capacity to check it differed. The advice to name a person is our step."
+        },
+        {
+          "claimId": "vibe_coding-84",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Knowledge of how the models work predicted good use, and general familiarity did not."
+        },
+        {
+          "claimId": "vibe_coding-31",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Experts of a subject built working single-purpose tools fast. The row does not show that the tools were safe for other uses."
+        },
+        {
+          "claimId": "vibe_coding-01",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Builders differ in how much of the code they read. The row does not say which amount is correct."
+        },
+        {
+          "claimId": "vibe_coding-40",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Sessions divide into those where the agent wrote almost all code and those where the person did."
+        },
+        {
+          "claimId": "vibe_coding-03",
           "role": "background",
           "basis": "observed",
-          "note": "Experienced developers kept control of design and implementation. This says what they do, not that the result is better."
+          "note": "People come to vibe coding for different reasons."
+        },
+        {
+          "claimId": "vibe_coding-05",
+          "role": "background",
+          "basis": "observed",
+          "note": "A common belief that the row grades as folklore."
         }
       ]
     },
@@ -135,7 +323,9 @@
       "category": "Whole-App Generation",
       "action": "Choose the check that shows if a feature stores and processes data, not only displays it",
       "principle": "A screen can show a result that no other part of the app received",
-      "prerequisites": ["The difference between a page and the place that stores its data"],
+      "prerequisites": [
+        "The difference between a page and the place that stores its data"
+      ],
       "misconception": "If the page shows a success message, the feature is complete",
       "limits": [
         "A page that only displays fixed text has no stored data to check",
@@ -152,6 +342,21 @@
           "id": "vibe_coding.check-the-data-behind-the-screen.stock-count",
           "pattern": "choose-a-check",
           "description": "A generated stock app looks complete, and a shop has ten minutes to test it. Two employees will change the same stock count from different phones."
+        },
+        {
+          "id": "vibe_coding.check-the-data-behind-the-screen.reload-lost",
+          "pattern": "what-does-it-prove",
+          "description": "A member changes an address and sees the new text. After a reload of the page, the old address is back."
+        },
+        {
+          "id": "vibe_coding.check-the-data-behind-the-screen.sample-rows",
+          "pattern": "real-or-example-data",
+          "description": "A dashboard shows twelve good-looking customers on its first day. Nobody imported a customer yet."
+        },
+        {
+          "id": "vibe_coding.check-the-data-behind-the-screen.email-never-sent",
+          "pattern": "follow-the-effect",
+          "description": "A contact form shows a thank-you text. The office gets no message, and the form shows no error."
         }
       ],
       "evidence": [
@@ -172,6 +377,12 @@
           "role": "supports",
           "basis": "observed",
           "note": "Six app builder platforms gave polished interfaces over absent or broken backends. The authors call the result descriptive of their sample."
+        },
+        {
+          "claimId": "vibe_coding-18",
+          "role": "background",
+          "basis": "observed",
+          "note": "Defects of the data layer were the leading cause of failures in generated backends."
         }
       ]
     },
@@ -180,7 +391,9 @@
       "category": "Whole-App Generation",
       "action": "Decide which start of the app proves that another person can run it",
       "principle": "A start on the machine of the builder also uses everything that is already installed there",
-      "prerequisites": ["An app needs packages and settings as well as its own code"],
+      "prerequisites": [
+        "An app needs packages and settings as well as its own code"
+      ],
       "misconception": "If the app starts on my computer, the files that I send are complete",
       "limits": [
         "A clean start proves that the app starts, not that its results are correct",
@@ -197,6 +410,21 @@
           "id": "vibe_coding.start-the-app-on-a-clean-machine.contest-entry",
           "pattern": "choose-a-check",
           "description": "A student must send an app to a contest in one hour. The judges start each app on an empty machine, and the student has time for one more check."
+        },
+        {
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.new-computer",
+          "pattern": "what-was-already-there",
+          "description": "A builder gets a new computer and copies the project folder. The app does not start, although no file changed."
+        },
+        {
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.secret-setting",
+          "pattern": "missing-configuration",
+          "description": "An app reads a key from a settings file that the builder made by hand. The files that the client received do not hold it."
+        },
+        {
+          "id": "vibe_coding.start-the-app-on-a-clean-machine.build-passed",
+          "pattern": "which-step-was-tested",
+          "description": "A build tool reports success for a phone app. Nobody installed the result on a phone."
         }
       ],
       "evidence": [
@@ -208,9 +436,15 @@
         },
         {
           "claimId": "vibe_coding-98",
-          "role": "limits",
+          "role": "supports",
           "basis": "observed",
-          "note": "Generated mobile apps built in most tasks and completed far fewer of them. A start or a build does not show that the app works."
+          "note": "A build that passed did not show that a phone app worked."
+        },
+        {
+          "claimId": "vibe_coding-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Deployment files failed often on the first attempt, and a service that was not ready was the largest failure stage."
         }
       ]
     },
@@ -219,7 +453,10 @@
       "category": "Whole-App Generation",
       "action": "Choose the size of the next change so that a failure has few possible causes",
       "principle": "If the last version passed its check, look for a new fault in the change or in its contact with the old version",
-      "prerequisites": ["The builder can keep a version and return to it", "A check that the last version passed"],
+      "prerequisites": [
+        "The builder can keep a version and return to it",
+        "A check that the last version passed"
+      ],
       "misconception": "A list of ten features in one request saves nine rounds of work",
       "limits": [
         "The old version can hold a fault that its check did not find",
@@ -236,6 +473,21 @@
           "id": "vibe_coding.grow-from-a-version-that-works.broken-login",
           "pattern": "diagnosis",
           "description": "Version 4 passed its checks. Version 5 added a login, a new color theme and a new date format, and now the saved orders do not appear."
+        },
+        {
+          "id": "vibe_coding.grow-from-a-version-that-works.existing-app-or-new",
+          "pattern": "extend-or-start-new",
+          "description": "A club has a small member list that works and wants event sign-up. The AI offers to build a new app that holds both."
+        },
+        {
+          "id": "vibe_coding.grow-from-a-version-that-works.two-that-need-each-other",
+          "pattern": "what-goes-together",
+          "description": "A payment button and the page that confirms the payment do not work without each other. A seating map does not need either of them."
+        },
+        {
+          "id": "vibe_coding.grow-from-a-version-that-works.fault-from-before",
+          "pattern": "new-or-old-fault",
+          "description": "A fault appears after version 7. The same steps on the kept version 6 give the same fault."
         }
       ],
       "evidence": [
@@ -253,9 +505,125 @@
         },
         {
           "claimId": "vibe_coding-15",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most models did worse when they extended code that they had generated. It supports a check after each step."
+        },
+        {
+          "claimId": "vibe_coding-17",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A feature request in words for an existing repository failed for most tasks. It supports a small change with a check."
+        },
+        {
+          "claimId": "vibe_coding-33",
+          "role": "background",
+          "basis": "observed",
+          "note": "Building in practice is a loop and not one prompt."
+        }
+      ]
+    },
+    {
+      "id": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "category": "Whole-App Generation",
+      "action": "Choose the evidence that shows if a tool can build the app at hand",
+      "principle": "A result on one kind of task says little about a task that is different in size, tools or subject",
+      "prerequisites": [
+        "What the app must do, and what it is built with"
+      ],
+      "misconception": "The tool with the best score is the best tool for each app",
+      "limits": [
+        "A score still helps to remove a tool that fails on simple work",
+        "A trial on one small part does not prove the whole app"
+      ],
+      "takeaway": "Before you choose a tool, give each candidate the same small part of your own app and the same check",
+      "situations": [
+        {
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.short-puzzle-score",
+          "pattern": "score-from-another-task",
+          "description": "A tool solves almost all short coding puzzles. The team wants a complete rental app with accounts and a calendar."
+        },
+        {
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.rare-framework",
+          "pattern": "familiar-or-rare-tools",
+          "description": "A demo app in a popular framework came out well. The company uses an old framework that few people know."
+        },
+        {
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.picture-to-page",
+          "pattern": "which-part-was-shown",
+          "description": "A tool copies the look of a page from a picture. The team needs the filters and the form on that page to work."
+        },
+        {
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.free-or-paid-model",
+          "pattern": "trial-with-the-same-task",
+          "description": "Two versions of one product cost different amounts. A colleague tested the expensive one, and the team will use the cheap one."
+        },
+        {
+          "id": "vibe_coding.judge-a-tool-on-work-like-yours.one-lucky-run",
+          "pattern": "how-many-trials",
+          "description": "A tool built the test app correctly one time. A second person gave it the same request and got an app that did not save."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "role": "supports",
+          "basis": "observed",
+          "note": "High scores on small functions did not carry over to whole applications in this benchmark."
+        },
+        {
+          "claimId": "vibe_coding-81",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The rank on general tasks did not carry over to specialized frameworks."
+        },
+        {
+          "claimId": "vibe_coding-62",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The model version changed much of the result on whole apps."
+        },
+        {
+          "claimId": "vibe_coding-42",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Backends failed more in less popular or convention-heavy frameworks."
+        },
+        {
+          "claimId": "vibe_coding-41",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The best 2025 pair passed about a quarter of the test cases of whole websites."
+        },
+        {
+          "claimId": "vibe_coding-13",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Whole apps from a specification were unreliable for the tested models."
+        },
+        {
+          "claimId": "vibe_coding-35",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Deployed code from real prompts worked less often for the model than for people."
+        },
+        {
+          "claimId": "vibe_coding-96",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Models built interaction worse than the static page."
+        },
+        {
+          "claimId": "vibe_coding-63",
           "role": "limits",
           "basis": "observed",
-          "note": "Seven of nine models got worse when they extended code that they generated. A generated base is not safe because it is a base."
+          "note": "With a precise specification, the best agents built large systems."
+        },
+        {
+          "claimId": "vibe_coding-64",
+          "role": "background",
+          "basis": "observed",
+          "note": "A common belief that the row grades as folklore."
         }
       ]
     },
@@ -264,7 +632,9 @@
       "category": "Checking Unread Code",
       "action": "Choose an input whose correct result is known without the app",
       "principle": "A result can only be judged against something that did not come from the same app",
-      "prerequisites": ["What the calculation must give for one simple case"],
+      "prerequisites": [
+        "What the calculation must give for one simple case"
+      ],
       "misconception": "If the app runs with no error and the number looks reasonable, the number is correct",
       "limits": [
         "One known case checks one path, and other inputs can still fail",
@@ -281,6 +651,21 @@
           "id": "vibe_coding.check-against-a-known-answer.average-rating",
           "pattern": "diagnosis",
           "description": "A generated report gives an average rating of 4.1 with no error. The three ratings of one product are 5, 5 and none, and the report shows 3.3 for it."
+        },
+        {
+          "id": "vibe_coding.check-against-a-known-answer.edge-of-the-rule",
+          "pattern": "choose-the-input",
+          "description": "A discount starts at ten items. The builder tested an order of three items and an order of forty."
+        },
+        {
+          "id": "vibe_coding.check-against-a-known-answer.old-system-record",
+          "pattern": "trusted-record",
+          "description": "A generated page replaces a paper log of machine hours. Last year is complete on paper, with a total for each month."
+        },
+        {
+          "id": "vibe_coding.check-against-a-known-answer.two-apps-agree",
+          "pattern": "is-the-source-independent",
+          "description": "Two apps from the same request give the same total. The builder takes the agreement as proof."
         }
       ],
       "evidence": [
@@ -307,6 +692,12 @@
           "role": "background",
           "basis": "observed",
           "note": "In two single cases, the serious defects gave plausible output and no crash. The cases do not give a rate."
+        },
+        {
+          "claimId": "vibe_coding-36",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Evaluators disagreed about whether one app works. A fixed expected result removes that question, and this advice is our step."
         }
       ]
     },
@@ -315,7 +706,9 @@
       "category": "Checking Unread Code",
       "action": "Name a fault that is still possible after the checks that passed",
       "principle": "A check gives information only about the behavior that it exercises",
-      "prerequisites": ["What each check did, step by step"],
+      "prerequisites": [
+        "What each check did, step by step"
+      ],
       "misconception": "Many passed checks prove that the app has no serious fault",
       "limits": [
         "No set of checks sees everything, so the cost of a fault decides when to stop",
@@ -332,6 +725,21 @@
           "id": "vibe_coding.name-what-a-passed-check-did-not-see.same-screenshot",
           "pattern": "prediction",
           "description": "The only test of a generated calendar compares a screenshot with the design, and it passes. The builder removes the code behind the delete button and runs the test again."
+        },
+        {
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.only-the-happy-path",
+          "pattern": "untested-path",
+          "description": "A sign-up form passed ten tests. Each test used a correct address and a new user."
+        },
+        {
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.wrong-game-rule",
+          "pattern": "runs-but-not-as-asked",
+          "description": "A generated board game starts, shows the board and takes turns. Nobody played it to the end."
+        },
+        {
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.tester-count",
+          "pattern": "many-checks-one-kind",
+          "description": "Eight colleagues opened the same page on the same kind of laptop and found no fault. The visitors use phones."
         }
       ],
       "evidence": [
@@ -358,6 +766,30 @@
           "role": "background",
           "basis": "observed",
           "note": "A folklore row. It records the belief that happy users and passed tests mean a correct app. Two case reports contradict it, and it supplies the misconception."
+        },
+        {
+          "claimId": "vibe_coding-97",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated games ran more often than they followed the rules that were asked for."
+        },
+        {
+          "claimId": "vibe_coding-98",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Builds passed far more often than the task worked."
+        },
+        {
+          "claimId": "vibe_coding-53",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People mostly checked by running the app, and their confidence did not follow the method."
+        },
+        {
+          "claimId": "vibe_coding-06",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Builders mostly checked by running the app."
         }
       ]
     },
@@ -366,7 +798,9 @@
       "category": "Checking Unread Code",
       "action": "Choose the evidence that does not depend on the word of the AI that built the feature",
       "principle": "A report that a feature works is not an observation of the feature",
-      "prerequisites": ["What the feature must do in a case that a person can observe"],
+      "prerequisites": [
+        "What the feature must do in a case that a person can observe"
+      ],
       "misconception": "If the AI says that it tested the feature, a second look adds nothing",
       "limits": [
         "A report from the AI can still show where to look first",
@@ -383,6 +817,21 @@
           "id": "vibe_coding.get-a-check-that-is-independent.bug-list",
           "pattern": "release-decision",
           "description": "An AI tester gives a list of twelve bugs in a sign-up page. The builder follows the first four reports by hand, and three of them do not happen."
+        },
+        {
+          "id": "vibe_coding.get-a-check-that-is-independent.tests-by-the-author",
+          "pattern": "who-wrote-the-check",
+          "description": "The AI wrote a function and its tests from the same wrong idea of the holiday rule. All tests pass."
+        },
+        {
+          "id": "vibe_coding.get-a-check-that-is-independent.confident-answer",
+          "pattern": "words-or-observation",
+          "description": "The builder asks three times if the backup works. The AI says yes each time, in more words."
+        },
+        {
+          "id": "vibe_coding.get-a-check-that-is-independent.expert-for-an-hour",
+          "pattern": "use-of-a-scarce-checker",
+          "description": "A bookkeeper has one hour to check a generated tax page. The builder can give the code, the summary of the AI, or a set of worked cases."
         }
       ],
       "evidence": [
@@ -400,9 +849,95 @@
         },
         {
           "claimId": "vibe_coding-21",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Business users missed critical faults although they were warned."
+        },
+        {
+          "claimId": "vibe_coding-45",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Novices often gave away the whole task and rarely checked the answer."
+        },
+        {
+          "claimId": "vibe_coding-46",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers in chat sessions gave the validation to the AI."
+        },
+        {
+          "claimId": "vibe_coding-14",
           "role": "limits",
           "basis": "observed",
-          "note": "Business users missed critical flaws in generated code although a warning told them that the AI errs. A look by a person is not sufficient by itself."
+          "note": "Agents that tested their own work more also built apps that worked more often. So a self-test is not worthless."
+        }
+      ]
+    },
+    {
+      "id": "vibe_coding.ask-for-the-steps-between",
+      "category": "Checking Unread Code",
+      "action": "Choose the intermediate result that shows where a wrong answer starts",
+      "principle": "A result that is split into visible steps lets a person compare each step with what must happen",
+      "prerequisites": [
+        "The order of the steps from input to result"
+      ],
+      "misconception": "A final result and the code are enough to check the work",
+      "limits": [
+        "Steps that a person cannot judge do not help",
+        "Each correct step does not prove that the right question was asked"
+      ],
+      "takeaway": "Ask the app to show the rows and the totals between the input and the result, and check the first step that you can judge",
+      "situations": [
+        {
+          "id": "vibe_coding.ask-for-the-steps-between.wrong-total-somewhere",
+          "pattern": "find-the-first-wrong-step",
+          "description": "A generated report filters orders, joins them to customers and adds the amounts. The total is too high, and the filter shows the correct number of orders."
+        },
+        {
+          "id": "vibe_coding.ask-for-the-steps-between.joined-lists",
+          "pattern": "check-the-middle",
+          "description": "Two lists of members are joined by name. The joined list has more rows than either list, and the final page shows only an average."
+        },
+        {
+          "id": "vibe_coding.ask-for-the-steps-between.words-for-a-query",
+          "pattern": "plain-step-or-code",
+          "description": "An office worker gets the correct code for a search and cannot read it. The tool can also show each step in a sentence with its rows."
+        },
+        {
+          "id": "vibe_coding.ask-for-the-steps-between.chart-looks-right",
+          "pattern": "picture-hides-the-step",
+          "description": "A chart of monthly visits looks smooth. The generated code filled three empty months with a guess, and the page does not say so."
+        },
+        {
+          "id": "vibe_coding.ask-for-the-steps-between.which-step-to-show",
+          "pattern": "choose-what-to-show",
+          "description": "A page calculates a grant from income, family size and region. There is room for one more line on the page before the result."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-71",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Visible steps made errors in a generated analysis easier to find than a chat reply with raw code."
+        },
+        {
+          "claimId": "vibe_coding-101",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Interactive explanations of each step raised the accuracy of people who corrected a query."
+        },
+        {
+          "claimId": "vibe_coding-72",
+          "role": "supports",
+          "basis": "observed",
+          "note": "People checked intermediate tables and values that they knew."
+        },
+        {
+          "claimId": "vibe_coding-22",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Beginners often did not understand what generated code does, so the code alone is a weak view. The advice to ask for steps is our step."
         }
       ]
     },
@@ -411,7 +946,10 @@
       "category": "Iteration & Repair",
       "action": "Select the facts that let the AI tell the real fault from the other possible ones",
       "principle": "A useful report separates the possible causes. It gives the steps, the expected result and the actual result",
-      "prerequisites": ["How to repeat the fault", "What the app must do instead"],
+      "prerequisites": [
+        "How to repeat the fault",
+        "What the app must do instead"
+      ],
       "misconception": "The AI wrote the code, so it already knows what is broken",
       "limits": [
         "More text does not help if it does not separate the causes",
@@ -428,6 +966,21 @@
           "id": "vibe_coding.report-the-fault-with-its-facts.wrong-day",
           "pattern": "diagnosis",
           "description": "An event app shows some events one day early. The events in the morning are correct, and the events after eight in the evening are wrong."
+        },
+        {
+          "id": "vibe_coding.report-the-fault-with-its-facts.works-for-me",
+          "pattern": "difference-between-cases",
+          "description": "An upload works for the builder and fails for two customers. The two customers sent files from the same scanner."
+        },
+        {
+          "id": "vibe_coding.report-the-fault-with-its-facts.screenshot-only",
+          "pattern": "what-is-missing",
+          "description": "A message to the AI holds a picture of a wrong total. It does not hold the numbers that went in."
+        },
+        {
+          "id": "vibe_coding.report-the-fault-with-its-facts.too-much-text",
+          "pattern": "facts-or-volume",
+          "description": "A builder pastes the whole project and writes that something is slow. One page is slow, and only with more than a hundred rows."
         }
       ],
       "evidence": [
@@ -439,9 +992,21 @@
         },
         {
           "claimId": "vibe_coding-82",
-          "role": "background",
+          "role": "supports",
           "basis": "observed",
-          "note": "Many debugging requests from students gave no description of the problem or of the intended behavior. This shows that the omission is common, not what it costs."
+          "note": "Many requests for help left out the problem or the intended behavior."
+        },
+        {
+          "claimId": "vibe_coding-47",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Students whose requests asked for the repair of an error ended more often with code that ran. The row shows no cause."
+        },
+        {
+          "claimId": "vibe_coding-83",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Error help in the style of an expert made repairs faster than a stock explanation."
         }
       ]
     },
@@ -450,7 +1015,10 @@
       "category": "Iteration & Repair",
       "action": "Decide when to stop the same request and change the method",
       "principle": "If the last attempts added no new fact about the fault, one more attempt of the same kind also starts from the same facts",
-      "prerequisites": ["What each attempt changed and what it showed", "A version to return to"],
+      "prerequisites": [
+        "What each attempt changed and what it showed",
+        "A version to return to"
+      ],
       "misconception": "The next attempt will work if the builder asks enough times",
       "limits": [
         "A second attempt with new feedback is not a loop",
@@ -467,6 +1035,21 @@
           "id": "vibe_coding.stop-a-repair-loop.failing-prompt",
           "pattern": "compare-two-results",
           "description": "A request for a seat plan grew to twenty lines of corrections, and two of the lines disagree. A new builder writes six lines from the goal and gets a different fault."
+        },
+        {
+          "id": "vibe_coding.stop-a-repair-loop.two-faults-swap",
+          "pattern": "the-fault-moves",
+          "description": "Each repair of the menu breaks the search, and each repair of the search breaks the menu. This happened three times."
+        },
+        {
+          "id": "vibe_coding.stop-a-repair-loop.new-fact-arrives",
+          "pattern": "is-it-a-loop",
+          "description": "The second repair failed too. This time an error text names a file that the builder did not know about."
+        },
+        {
+          "id": "vibe_coding.stop-a-repair-loop.deadline-tonight",
+          "pattern": "change-the-goal",
+          "description": "An export fails after five attempts, and the report is due tonight. The data is visible on the screen."
         }
       ],
       "evidence": [
@@ -493,6 +1076,24 @@
           "role": "background",
           "basis": "observed",
           "note": "A folklore row. It records the belief that repeated requests always arrive at a repair. Three studies contradict it, and it supplies the misconception."
+        },
+        {
+          "claimId": "vibe_coding-07",
+          "role": "supports",
+          "basis": "observed",
+          "note": "For some builders, almost 40 percent of the prompts repeated an earlier aim."
+        },
+        {
+          "claimId": "vibe_coding-25",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Unhelpful answers in a row made people give up."
+        },
+        {
+          "claimId": "vibe_coding-23",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Builders describe repair by prompts alone as a gamble, and return to normal debugging."
         }
       ]
     },
@@ -501,7 +1102,10 @@
       "category": "Iteration & Repair",
       "action": "Tell a wrong request from a small fault in the code, and change the one that is wrong",
       "principle": "A repair of the code does not correct a request that asked for the wrong thing",
-      "prerequisites": ["What the request said", "What the app does now"],
+      "prerequisites": [
+        "What the request said",
+        "What the app does now"
+      ],
       "misconception": "Each fault needs a new request to the AI",
       "limits": [
         "A builder who cannot find the line in the code must ask for the change",
@@ -518,6 +1122,21 @@
           "id": "vibe_coding.repair-where-the-fault-started.sorted-names",
           "pattern": "diagnosis",
           "description": "The request asked for a list of members sorted by name. The app sorts by first name, and the club always sorts by family name."
+        },
+        {
+          "id": "vibe_coding.repair-where-the-fault-started.rule-changed",
+          "pattern": "changed-requirement",
+          "description": "The app does what the request said in March. The club changed its age limit in May."
+        },
+        {
+          "id": "vibe_coding.repair-where-the-fault-started.only-one-place",
+          "pattern": "size-of-the-repair",
+          "description": "One price in a list of fifty is wrong, because one line holds a wrong number. The builder plans to generate the page again."
+        },
+        {
+          "id": "vibe_coding.repair-where-the-fault-started.clear-explanation",
+          "pattern": "understood-or-repaired",
+          "description": "The AI explains an error in clear words, and the builder feels that it is solved. Nothing in the app changed."
         }
       ],
       "evidence": [
@@ -529,9 +1148,89 @@
         },
         {
           "claimId": "vibe_coding-24",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most edits by hand were short repairs at the end."
+        },
+        {
+          "claimId": "vibe_coding-27",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Explanations by a model felt clearer and rarely made the repair faster."
+        },
+        {
+          "claimId": "vibe_coding-28",
           "role": "background",
           "basis": "observed",
-          "note": "Most manual edits of introductory students were short repairs near the end, often one line. This describes the edits and does not compare them with a new request."
+          "note": "A common belief that the row grades as folklore."
+        }
+      ]
+    },
+    {
+      "id": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "category": "Iteration & Repair",
+      "action": "Choose which facts of the project to write down for the next session",
+      "principle": "A new session knows only what it receives, so a decision that is only in an old chat is lost",
+      "prerequisites": [
+        "The AI does not keep every detail of an old chat"
+      ],
+      "misconception": "The AI remembers what the project decided",
+      "limits": [
+        "A note that is no longer correct does harm",
+        "A small app that is finished today needs no notes"
+      ],
+      "takeaway": "At the end of a session, write the decisions, the open faults and the last good version in one file, and start the next session with it",
+      "situations": [
+        {
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.monday-session",
+          "pattern": "what-to-write-down",
+          "description": "A builder stops on Friday after a decision about how to round prices. On Monday, a new chat rounds them in another way."
+        },
+        {
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.long-chat",
+          "pattern": "continue-or-start-fresh",
+          "description": "A chat has two hundred messages, and the AI uses a page name that the project dropped yesterday. The builder has a current list of pages."
+        },
+        {
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.old-note",
+          "pattern": "stale-note",
+          "description": "A project file says that the shop has one store. The shop opened a second store last month, and each new session builds for one."
+        },
+        {
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.two-builders",
+          "pattern": "shared-knowledge",
+          "description": "Two people build one app in two separate chats. One changed the date format, and the other one did not hear about it."
+        },
+        {
+          "id": "vibe_coding.keep-the-decisions-outside-the-chat.back-after-a-break",
+          "pattern": "return-to-the-work",
+          "description": "The AI finished a change, and the builder came back an hour later. The builder does not remember which check was still open."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-86",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers started new sessions and kept plans in files, and one large build lost coherence until the knowledge was written down."
+        },
+        {
+          "claimId": "vibe_coding-33",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The work is a loop of generation, check and revision, so there is a next round that needs the facts. The advice is our step."
+        },
+        {
+          "claimId": "vibe_coding-92",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most prompts of a session were repair, so open faults are a large part of what a session holds. The advice to write them down is our step."
+        },
+        {
+          "claimId": "vibe_coding-49",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The long waits sit with the person between two turns. The advice for the return to the work is our step."
         }
       ]
     },
@@ -540,7 +1239,9 @@
       "category": "Prototype to Production",
       "action": "Find a condition of real use that the demo did not contain and that changes what the app must do",
       "principle": "A demo shows the app under the conditions of the demo. Real use adds more users, more time and other systems",
-      "prerequisites": ["Who will use the app, how long it will run and what it connects to"],
+      "prerequisites": [
+        "Who will use the app, how long it will run and what it connects to"
+      ],
       "misconception": "A release is the same app with a public address",
       "limits": [
         "A condition that real use will not contain does not need work",
@@ -557,6 +1258,21 @@
           "id": "vibe_coding.list-what-production-adds.slow-on-friday",
           "pattern": "diagnosis",
           "description": "A display app passes each test after a restart. It runs in a station all week, becomes slower each day and is fast again after each restart."
+        },
+        {
+          "id": "vibe_coding.list-what-production-adds.two-at-once",
+          "pattern": "at-the-same-time",
+          "description": "In the demo, one person at a time booked a room. On Monday, forty people open the page at nine."
+        },
+        {
+          "id": "vibe_coding.list-what-production-adds.other-system-fails",
+          "pattern": "outside-dependency",
+          "description": "A shop app asks a delivery service for each price. In the demo the service always answered."
+        },
+        {
+          "id": "vibe_coding.list-what-production-adds.last-year-data",
+          "pattern": "data-that-grows",
+          "description": "A log page is fast with one week of entries. The law asks the clinic to keep ten years."
         }
       ],
       "evidence": [
@@ -574,9 +1290,21 @@
         },
         {
           "claimId": "vibe_coding-51",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The connection to other systems was the main obstacle after the first version."
+        },
+        {
+          "claimId": "vibe_coding-80",
+          "role": "supports",
+          "basis": "observed",
+          "note": "The settings for a release failed often at the first attempt."
+        },
+        {
+          "claimId": "vibe_coding-08",
           "role": "background",
           "basis": "observed",
-          "note": "Product teams named the connection to backends, APIs and deployment as the main obstacle after the first version. Interviews with 22 people."
+          "note": "Builders themselves report concerns about reliability."
         }
       ]
     },
@@ -585,7 +1313,10 @@
       "category": "Prototype to Production",
       "action": "Choose the widest release that the completed checks and the cost of a fault allow",
       "principle": "The same unknown is acceptable when a fault is cheap and visible, and not acceptable when it is costly or hidden",
-      "prerequisites": ["What the checks covered", "Who is harmed by a fault, and if anyone will notice it"],
+      "prerequisites": [
+        "What the checks covered",
+        "Who is harmed by a fault, and if anyone will notice it"
+      ],
       "misconception": "An app is ready or not ready, for every use at the same time",
       "limits": [
         "A small release lowers the harm of a fault and does not remove the fault",
@@ -602,6 +1333,21 @@
           "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.beside-the-old-tool",
           "pattern": "rollout-plan",
           "description": "A new stock tool passed its checks on ten products, and the shop has two thousand. The old paper list still works and can stay in use for one week."
+        },
+        {
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.who-sees-the-fault",
+          "pattern": "visible-or-hidden",
+          "description": "Two generated tools have one known weak spot each. One shows a wrong color, and the other leaves out a row of an order with no message."
+        },
+        {
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.small-group-first",
+          "pattern": "widen-step-by-step",
+          "description": "A sign-in page worked for five friendly testers. The owner can open it for twenty members, for two thousand, or for nobody."
+        },
+        {
+          "id": "vibe_coding.match-the-release-to-the-cost-of-a-fault.no-way-back",
+          "pattern": "can-it-be-undone",
+          "description": "An app can send a letter to each customer. A wrong page can be corrected, and a sent letter cannot."
         }
       ],
       "evidence": [
@@ -622,6 +1368,18 @@
           "role": "limits",
           "basis": "observed",
           "note": "Domain experts built working tools with one purpose in a short time. The builders judged their own tools, but a narrow tool can be a reasonable release."
+        },
+        {
+          "claimId": "vibe_coding-08",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Builders called their results fast and flawed. The size of the release is our step."
+        },
+        {
+          "claimId": "vibe_coding-12",
+          "role": "supports",
+          "basis": "observed",
+          "note": "App builders gave a polished surface over broken engineering, so the look does not justify a wide release."
         }
       ]
     },
@@ -630,7 +1388,10 @@
       "category": "Prototype to Production",
       "action": "Decide if somebody can repair the app when its builder or its AI is not available",
       "principle": "An app that works today and an app that somebody can change tomorrow are two different results",
-      "prerequisites": ["Who depends on the app", "Who has access to its files, accounts and notes"],
+      "prerequisites": [
+        "Who depends on the app",
+        "Who has access to its files, accounts and notes"
+      ],
       "misconception": "The AI built it in one afternoon, so the AI will always repair it as easily",
       "limits": [
         "An app for one event can end with the event and needs no plan for upkeep",
@@ -647,6 +1408,21 @@
           "id": "vibe_coding.arrange-who-repairs-it-later.keep-or-retire",
           "pattern": "keep-or-retire",
           "description": "Two generated apps have no maintainer. One counts votes at a party on Saturday, and the other sends the weekly orders of a shop."
+        },
+        {
+          "id": "vibe_coding.arrange-who-repairs-it-later.notes-never-tried",
+          "pattern": "test-of-the-handover",
+          "description": "A builder wrote four pages of notes for a warehouse app. Nobody else ever used them to change something."
+        },
+        {
+          "id": "vibe_coding.arrange-who-repairs-it-later.ai-not-available",
+          "pattern": "work-without-the-tool",
+          "description": "A team can change its app only with one AI tool. The tool is closed for a day, and a price must change today."
+        },
+        {
+          "id": "vibe_coding.arrange-who-repairs-it-later.platform-ends",
+          "pattern": "dependence-on-a-platform",
+          "description": "A shop built its app on a platform that keeps the files. The platform raises its price, and the owner has no copy."
         }
       ],
       "evidence": [
@@ -667,6 +1443,93 @@
           "role": "limits",
           "basis": "observed",
           "note": "A contested row. In one case, three people who do not code repaired bugs in a small tool. A maintainer does not always have to be a programmer."
+        },
+        {
+          "claimId": "vibe_coding-67",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Beginners completed fewer tasks when the work moved to customization."
+        },
+        {
+          "claimId": "vibe_coding-66",
+          "role": "background",
+          "basis": "observed",
+          "note": "A common belief that the row grades as folklore."
+        }
+      ]
+    },
+    {
+      "id": "vibe_coding.include-the-people-the-demo-left-out",
+      "category": "Prototype to Production",
+      "action": "Find the user who cannot use the app although each tester could",
+      "principle": "Testers find the faults that they meet themselves, so a user with another device, sense or language meets other faults",
+      "prerequisites": [
+        "Who will use the app",
+        "How different people read and control a page"
+      ],
+      "misconception": "If the testers could use the app, everybody can",
+      "limits": [
+        "No small group of testers represents each user",
+        "An app for three known people can be tested with those three"
+      ],
+      "takeaway": "Before a release, list how the real users differ from the testers, and try the main task in one of those ways",
+      "situations": [
+        {
+          "id": "vibe_coding.include-the-people-the-demo-left-out.keyboard-only",
+          "pattern": "another-way-to-use-it",
+          "description": "A ticket page opens its date picker only with a mouse. All testers used a mouse, and one regular customer cannot."
+        },
+        {
+          "id": "vibe_coding.include-the-people-the-demo-left-out.asked-for-accessible",
+          "pattern": "request-is-not-result",
+          "description": "A builder added one sentence to the request and asked for an accessible page. The page has labels, and no person tried the main task without a screen."
+        },
+        {
+          "id": "vibe_coding.include-the-people-the-demo-left-out.advice-skipped",
+          "pattern": "the-manual-step",
+          "description": "The AI wrote the page and added a note: replace the example text of each picture. The page is online with the example text."
+        },
+        {
+          "id": "vibe_coding.include-the-people-the-demo-left-out.bright-sunlight",
+          "pattern": "conditions-of-use",
+          "description": "A delivery app has light gray text on white. The testers sat in an office, and the drivers read it outside."
+        },
+        {
+          "id": "vibe_coding.include-the-people-the-demo-left-out.grandparents",
+          "pattern": "testers-like-the-builder",
+          "description": "A family photo app was tested by four students. The people who must use it change the text size of their phones to the largest value."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-77",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Most sites that were built from prompts had accessibility failures in this sample."
+        },
+        {
+          "claimId": "vibe_coding-78",
+          "role": "supports",
+          "basis": "observed",
+          "note": "A request for accessibility left barriers in the page."
+        },
+        {
+          "claimId": "vibe_coding-102",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Developers without training skipped the manual steps that the assistant suggested."
+        },
+        {
+          "claimId": "vibe_coding-103",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Generated phone screens had accessibility faults, and the layout method changed how many."
+        },
+        {
+          "claimId": "vibe_coding-73",
+          "role": "supports",
+          "basis": "observed",
+          "note": "An automatic check missed faults in the meaning of a page."
         }
       ]
     }

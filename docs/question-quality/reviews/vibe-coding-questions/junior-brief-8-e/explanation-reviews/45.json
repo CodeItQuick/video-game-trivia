@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bllILopgG3fR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Expose only as many people to an unproven thing as you can help when it fails, then widen the group with what you learn.",
+    "situation": "You wrote a guide with which staff move their own mailbox to a new system. Two teammates followed it with you in the room. A failed move takes you an hour to repair by hand, and you have four free hours tomorrow. The company has 300 staff.",
+    "action": "Let a group of a few people move tomorrow, so that you can repair each failure, and correct the guide before the next group.",
+    "difference": "The task is a migration that people do themselves from a guide. The deciding fact is the repair time for each failure, and not a number of phone calls about a page.",
+    "stopsWhere": "It gives the wrong advice when one failure cannot be repaired, such as a leak of private data. Help after the event is then no protection, also for a small group.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'With twenty members, you can still help when half of them fail' supports the release to twenty members.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten calls, the five friends, the 2,000 members and the calendar are displayed. The rate of one in 100 is clearly an example.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the possible failures in a group with the ten calls, which is why twenty fits and 2,000 does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the phone help sees that one failure in 100 'already gives twenty calls', which is more than ten.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so no advice can pass for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'open a page to as many people as you can help, learn from them, and then open it to more'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The limit on calls, the presence beside the friends and the low stakes of the calendar are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the fact of ten calls to the idea that the number of possible failures at one time 'sets the limit'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match between group size and capacity to help also sets the size of the first group in a mailbox move.", "suggestedFix": "" }
+  ]
+}

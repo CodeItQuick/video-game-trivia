@@ -1,0 +1,46 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "explanationKey": "IWNI6zOf32MO",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check in a clean place is clean only until something from the first check stays behind. What stays can hide the same fault in each later check, so reset the place between checks.",
+        "situation": "A tester checks five sign-up forms of a web shop one after the other in the same browser. The first form sets a login cookie. The four later forms must work for a visitor who has no login, and all four pass.",
+        "action": "Do not trust the four later passes. Clear the browser data or open a new profile before each form, and run the four checks again.",
+        "difference": "The task is to decide if test passes are trustworthy, and not to compare the lengths of two lists of apps. The deciding fact is a login cookie that a form leaves, and not a package that a person installs as a repair.",
+        "stopsWhere": "It gives the wrong advice when the leftover state is the thing under test, such as an upgrade that must work on a computer with the old version. An empty place then hides the fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "explanationKey": "h4bJEj0LNu8u",
+      "promptVersion": "explanation-brief-2",
+      "status": "blocked",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Another attempt is worth its cost when it carries a fact that the earlier attempts did not have. Count the attempts that brought nothing new, and not all attempts.",
+        "situation": "Two engineers searched for the cause of a payment outage for two hours, and the team rule says to hand the case to the vendor after two hours. A colleague now finds a log of the exact minute when the first payment failed. Nobody looked at that log before.",
+        "action": "Continue for one more round with the new log, and hand the case over if that round brings no new fact.",
+        "difference": "The task is a search for a cause by people and a decision to escalate, and not a repair request to an AI. The deciding fact is a newly found log, and not an error text that a repair produced.",
+        "stopsWhere": "It gives the wrong advice when each attempt brings a new fact but costs too much, such as customers who lose money during the search. The principle counts new facts and does not weigh the cost.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "adds-no-cause",
+          "reason": "\"The number of requests alone is not the reason for these successes, because each study attempt came with feedback\" makes a statement about the cause of the result. Feedback in each attempt means that the study cannot separate the two causes. The claim does not say that repetition had no part.",
+          "suggestedFix": "Replace the sentence with the limit: the study does not show that repetition alone helps, because each later attempt came with feedback."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "/Y8qqTVeu30Z",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a slip in the code from a fault in the request and ask where to correct each one. The answers are sets of corrections, so practical application fits. The player must compare the quoted request with the two faults and account for the present form and the nine later ones.",
+  "flags": []
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "BofIsq8EYmyf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI agents that built websites in a 2026 test, and a clinic dashboard that an AI agent built.",
+      "inEvidence": "\"Agents asked to build a website\", on FullStack-Bench and six app builder platforms.",
+      "standing": "match",
+      "explanation": "A web dashboard from an agent is one of the artifacts that the claim is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A new dashboard shows clients and smooth charts before the clinic entered anything, and nobody tested it.",
+      "inEvidence": "Generated sites where visual effects cover missing processing and storage.",
+      "standing": "match",
+      "explanation": "An attractive page with unknown storage is the situation that the finding describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Storage was missing behind the visible pages.",
+      "inEvidence": "\"Missing data processing and storage\" behind a frontend.",
+      "standing": "match",
+      "explanation": "The setup and the answer are both about the presence of storage, which the study tested with backend and database tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fancy effects hid the missing storage.",
+      "inEvidence": "\"Fancy visual effects mask missing data processing and storage\".",
+      "standing": "match",
+      "explanation": "The appearance conceals the gap in both, and the question does not say that effects produce the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result is dated to 2026 and described as \"often\".",
+      "inEvidence": "Models of 2026 on one benchmark and six platforms.",
+      "standing": "match",
+      "explanation": "The date is present, and the lesson is that the result does not settle a single dashboard, which respects the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The statement that this dashboard has no storage \"goes further than these facts\".",
+      "inEvidence": "Agents \"tend to\" generate the frontend only, at moderate grade.",
+      "standing": "match",
+      "explanation": "A tendency does not prove one case, and the correct answer tests exactly this difference.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Effects \"hid\" that storage was missing.",
+      "inEvidence": "Effects \"mask\" missing storage.",
+      "severity": "none",
+      "explanation": "\"Hid\" has the same meaning as \"mask\", and no further cause is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The certain statement about one dashboard is marked as the one that goes too far.",
+      "inEvidence": "A tendency across many generated sites.",
+      "severity": "none",
+      "explanation": "The question warns against the move from the group to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agents \"often\" wrote only the visible pages.",
+      "inEvidence": "Agents \"tend to\" generate the frontend only.",
+      "severity": "none",
+      "explanation": "\"Often\" and \"tend to\" give a similar frequency, and neither says always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The missing storage is not accepted as a fact about the clinic dashboard.",
+      "inEvidence": "The gap was measured across benchmark sites.",
+      "severity": "none",
+      "explanation": "The correct answer identifies the premature diagnosis and does not make one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result belongs to agents \"in a 2026 test\".",
+      "inEvidence": "One benchmark and six platforms with models of 2026.",
+      "severity": "none",
+      "explanation": "The question does not extend the tendency to every agent, and it denies that the clinic agent must share it.",
+      "suggestedFix": ""
+    }
+  ]
+}

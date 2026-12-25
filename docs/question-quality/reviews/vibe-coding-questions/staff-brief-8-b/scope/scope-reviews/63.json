@@ -1,0 +1,100 @@
+{
+  "questionKey": "UnarA34HAGFV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Bakery staff without technical training who built apps with an AI.",
+      "inEvidence": "\"Non-technical users\" who build by vibe coding.",
+      "standing": "match",
+      "explanation": "The setup says that the people in the study had no technical training, \"like this staff\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two apps in real use that need changes each season for the next year.",
+      "inEvidence": "\"Deployment and long-term maintenance\".",
+      "standing": "match",
+      "explanation": "Seasonal changes over a year are long-term maintenance of deployed apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who can look after an app over time.",
+      "inEvidence": "Maintenance stays \"dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "The finding rules out the plans in which the staff repair an app. The free order page and the lack of a product for the ovens then decide which app gets the developer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Without technical training, people need an expert for upkeep.",
+      "inEvidence": "The same dependence.",
+      "standing": "match",
+      "explanation": "\"Still depended on technical experts\" repeats the relation of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Small business apps of a bakery, with the study dated 2026.",
+      "inEvidence": "Survey, interviews, a hackathon and one first-person account, in cloud tools of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "None of these limits turns the recommendation around, and the year in the setup keeps the finding in its time.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A recommendation for one year, based on what people in a study depended on.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks what \"you recommend\", and it does not say that a repair by the staff must fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "People without training \"still depended on technical experts\".",
+      "inEvidence": "Maintenance stays \"dependent on technical expertise\".",
+      "severity": "none",
+      "explanation": "The setup reports the dependence in the past tense as a result of the study, with no added cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for one staff.",
+      "inEvidence": "A result about users as a group.",
+      "severity": "none",
+      "explanation": "The group result guides a recommendation, and no text calls the failure of this staff certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The costs of a mistake are given, but no chance of one.",
+      "inEvidence": "No failure rate.",
+      "severity": "none",
+      "explanation": "The question does not say how often staff repairs go wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of an app is explained.",
+      "inEvidence": "Reports of users about upkeep.",
+      "severity": "none",
+      "explanation": "The question plans ahead and does not look back for a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Non-technical staff at a small company.",
+      "inEvidence": "Non-technical users across a survey, a hackathon and an account.",
+      "severity": "none",
+      "explanation": "The finding stays with the kind of user that was studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

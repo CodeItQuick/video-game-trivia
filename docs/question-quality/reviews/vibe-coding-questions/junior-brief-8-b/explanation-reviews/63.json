@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5rUD3OLP1KE3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Spend effort on upkeep in proportion to how long people depend on the software and how much changes around it. A good result today says nothing about a later month.",
+    "situation": "A team has one afternoon to write automated tests. One script moves old addresses to a new system once, and a person compares the result and deletes the script. Another script calculates the payroll each month, and the tax rates change each year.",
+    "action": "Write the automated tests for the payroll script, and do only the one comparison for the address script.",
+    "difference": "The task is where to put test work and not whether to find a developer. The deciding fact is a calculation that must survive new tax rates, and the team can repair both scripts itself.",
+    "stopsWhere": "It gives the wrong advice for short-lived software with a very costly failure and no replacement, such as a one-time transfer of all savings accounts.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The shop app runs each week\" and \"only one of them needs repairs later\" both lead to the shop app.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The weekly orders, the form of the supplier, Saturday, the paper votes and the tests of today are all in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins repeated use with a form that changes: \"somebody must be able to change the app\". The survey only supports this reason.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who wants a developer for both, it says \"Both apps have code that you cannot repair, but only one of them needs repairs later\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The words \"A 2026 survey of 85 users, with 39 interviews, fits this difference\" mark the finding, which stays within the claim about prototypes and maintenance. The advice comes after it as an instruction.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 85 users and the 39 interviews. The other sources in the boundary do not change which app needs a developer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before you arrange upkeep, ask how long people will depend on the app\" is a question to use at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The end of the party app on Saturday, the paper and the changes of the form come from the setup. No new scenario fact carries the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that maintenance \"still depended on technical experts\" and gives no story about why the survey found this.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the weekly use with a changing form, and the idea that \"a test that passes today does not cover the orders of a later month\". The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of how long people depend on software, with changes around it, also decides where scarce test work goes.", "suggestedFix": "" }
+  ]
+}

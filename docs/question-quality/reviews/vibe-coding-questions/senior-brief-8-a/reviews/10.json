@@ -1,0 +1,46 @@
+{
+  "questionKey": "M004a9/MgvNm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two pages from one request agree on two trips and differ on a trip of two days and 160 km. Which cause accounts for $100 on one page and $160 on the other?",
+  "inferredObjective": "The player can work back from two different outputs to the point that a request leaves open.",
+  "givenInformation": [
+    "A day costs $50, the first 100 km are free, and each further km costs $1.",
+    "Both pages ask for the number of days and the total distance.",
+    "One day and 150 km cost $100 on both pages.",
+    "Three days and 80 km cost $150 on both pages.",
+    "Two days and 160 km cost $100 on one page and $160 on the other."
+  ],
+  "explanationOnly": [
+    "The second person is Ravi.",
+    "The business rents out vans."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "With 100 free km for each day, 160 km are free and the price is $100. With 100 free km for the whole trip, 60 km cost $60 and the price is $160. Both follow the request.",
+  "confidence": 0.99,
+  "inferredConcept": "An ambiguous scope in a requirement permits two valid implementations that differ only for some inputs.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The first 100 km are free",
+    "For two days and 160 km, your page shows $100, and his page shows $160"
+  ],
+  "assumedKnowledge": [
+    "An AI tool can interpret the same request in two ways."
+  ],
+  "assumptions": [
+    { "text": "Each page applies one consistent rule to all three trips.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two different prices for one trip suggest that one page calculated incorrectly.", "assumptions": ["One of the prices does not follow from the request"], "contradictsScenario": true, "standing": "wrong", "reason": "$100 plus $0 and $100 plus $60 are both correct sums under a valid reading of the free distance.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The free distance for each day or for the whole trip gives exactly the two prices.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It gives $100 and $160 for the last trip, and equal prices for the other two trips.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The difference appears at a trip of two days, and the request does not define a day.", "assumptions": ["The pages count the days themselves"], "contradictsScenario": true, "standing": "wrong", "reason": "The user enters the number of days, and another day changes the price by $50 and not by $60.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The difference is in the distance part of the price, so the $1 rule is a candidate.", "assumptions": ["The request leaves the price of the first 100 km open"], "contradictsScenario": true, "standing": "wrong", "reason": "The request says that the first 100 km are free. A charge for them gives $260 for this trip.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

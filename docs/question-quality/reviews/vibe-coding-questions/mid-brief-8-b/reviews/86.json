@@ -1,0 +1,35 @@
+{
+  "questionKey": "hu3aX47EzmZM",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A page made from a picture gave the right rooms for the filter values in the picture, but gave the same rooms for all other values. What fault explains both facts?",
+  "inferredObjective": "The player can recognize hardcoded example data, and sees that a test with the example values cannot reveal it.",
+  "givenInformation": ["The tool had one picture with two beds, 4 May and three rooms", "The trial used the same two values and passed", "Some guests changed only the beds", "Some guests changed only the date", "Each guest saw the same three rooms"],
+  "explanationOnly": ["There were ten guests"],
+  "selectedAnswer": "B",
+  "selectedReason": "Neither the beds nor the date changes the result, so the page uses no input. The trial used the picture's own values, for which the fixed rooms are right.",
+  "confidence": 0.97,
+  "inferredConcept": "A test that repeats the example input cannot tell fixed output from working logic.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Some changed only the beds, and some changed only the date", "Each guest saw the same three rooms", "The picture shows the filter \"two beds\", the date 4 May and three rooms"],
+  "assumedKnowledge": ["A tool can copy example content into a page as fixed content"],
+  "assumptions": [
+    { "text": "The changed filters have other correct rooms", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An AI tool can put the content of a picture into the page as fixed text", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The trial had one date only, so a date that has no effect stays hidden.", "assumptions": ["The guests who changed only the beds saw other rooms"], "contradictsScenario": true, "standing": "wrong", "reason": "Guests who changed only the beds also saw the same rooms, so the page ignores the beds too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rooms from the picture are built in, and the trial entered the filter of that picture.", "assumptions": ["The tool copied the picture"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the pass and the identical rooms for both kinds of change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A difference between test data and real data is a common reason for a pass before release and a failure after it.", "assumptions": ["The filters work on the real rooms"], "contradictsScenario": true, "standing": "wrong", "reason": "Working filters on real rooms give different results for different choices.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One visitor cannot reveal a value that visitors share, and the guests came after the colleague.", "assumptions": ["The choice of the colleague stays and later choices do not replace it"], "contradictsScenario": true, "standing": "wrong", "reason": "If the page keeps the last choice, the rooms change after each guest with another choice. They never changed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which cause explains both the pass and the same rooms for each guest", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

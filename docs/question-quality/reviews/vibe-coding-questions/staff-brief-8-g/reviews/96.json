@@ -1,0 +1,120 @@
+{
+  "questionKey": "A/ehGmyy5Rf9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "People learn which check a change needs when the agent finishes, and they forget it during the long idle pause that follows. At which moment does a single prompt that records the check help most?",
+  "inferredObjective": "The player can place a prompt at the moment when the person has the necessary knowledge and before the delay that destroys it.",
+  "givenInformation": [
+    "The turns of the agent end quickly",
+    "The long waits are idle pauses between turns",
+    "People see the change, and know the check that it needs, only when the turn ends",
+    "They often forget the check after a long wait",
+    "The one reminder asks for the open check and saves the answer"
+  ],
+  "explanationOnly": [
+    "The year and the source of the records"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "At the end of the turn the person knows the check, and the long pause did not start yet. A saved answer then survives the pause. An earlier prompt has no answer, and a later one comes after the memory is lost.",
+  "confidence": 0.88,
+  "inferredConcept": "Capture an intention at the moment it becomes known and before the interruption that causes a person to forget it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "only then do they know which check it needs",
+    "After a long wait, they often forget this check",
+    "saves the answer"
+  ],
+  "assumedKnowledge": [
+    "A written record of an open task helps a person to continue after an interruption"
+  ],
+  "assumptions": [
+    {
+      "text": "The long wait starts after the end of the turn",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person is still present when the turn ends, because the turn is short",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person sees the saved answer again after the pause",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The reminder tells people to do a check that they forgot, so it must appear when they come back from the pause",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"saves the answer\" and \"After a long wait, they often forget this check\" show that the reminder must collect the check before the wait"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The person waits with free attention while the agent works, so the prompt does not interrupt anything.",
+      "assumptions": ["The person already knows which check the change needs"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "People know the check only when the turn ends, and the turn is short.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The next message proves that the person is back, so the prompt is certain to be seen before new work covers the old change.",
+      "assumptions": ["The person can still name the check after the pause"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The next message comes after the long wait, and the setup says that the check is often forgotten by then.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "This is the first moment when the person knows the check and the last one before the pause, so the answer is saved in time.",
+      "assumptions": ["The person is present at the end of a short turn"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only offered moment that has the knowledge and precedes the forgetting.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A fixed daily moment is calm and catches the checks that stayed open from the day before.",
+      "assumptions": ["People remember the checks of the day before"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Pauses of minutes already cause forgotten checks, so a wait until morning is too long.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "The number of checks that are recorded before the long wait makes people forget them",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "asks for the open check"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"one reminder that asks for the open check and saves the answer\" needs a second read. \"Open check\" is not defined, and \"asks for\" can mean that the reminder tells the person to do the check or that it asks which check is still to do. The first sense draws a player to answer B, until \"saves the answer\" corrects it.",
+      "recommendation": "Write \"one reminder that asks the person which check is still to do, and that saves the answer and shows it later\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,33 @@
+{
+  "questionKey": "YQSO+PO7kWZz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A manager says she has no rules, but she corrected the plan by hand. Which single message brings out the unspoken rules behind those corrections?",
+  "inferredObjective": "The player can draw out tacit requirements with a question about specific past corrections.",
+  "givenInformation": ["The manager says that she has no rules", "She moved three people by hand and did not give her reasons", "You have the plan from before and after the changes", "You want fewer corrections each week", "She answers one message"],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "It asks for the reason behind each real correction. Those reasons are the missing rules, and she can recall them from concrete cases although she sees no general rules.",
+  "confidence": 0.95,
+  "inferredConcept": "People state tacit requirements more easily when they explain a concrete decision than when they are asked for general rules.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["says that she has no rules for the plan", "for reasons that she did not mention", "she answers one message"],
+  "assumedKnowledge": ["A person often applies rules that she does not recognize as rules"],
+  "assumptions": [
+    { "text": "The reasons for the moves apply again in later weeks", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The manager moved people because something about the old station did not suit", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The direct question gets the complete list in one message if she can write it.", "assumptions": ["She knows her rules and can list them"], "contradictsScenario": true, "standing": "wrong", "reason": "She already says that she has no rules, so this question brings the same reply.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The three moves are evidence of rules, and this message asks for the cause of each one.", "assumptions": ["She remembers why she made last week's changes"], "contradictsScenario": false, "standing": "defensible", "reason": "It turns known corrections into reasons that a later request can state.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Her choices for next week put the same three people in the correct place.", "assumptions": ["The same three people are the only future problem"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives stations for one week and no reason, so the rules stay unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Marks on a new plan give fresh examples of what she dislikes.", "assumptions": ["You can infer the reason from a mark"], "contradictsScenario": false, "standing": "wrong", "reason": "The marks show which stations are wrong and not why. The before and after plans already give that type of data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "explanationKey": "W1uHG9lKBSCc",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "correctAnswer": "About 12 prompts",
+      "wrongAnswers": {
+        "a": "About 4 prompts",
+        "b": "About 8 prompts",
+        "e": "About 16 prompts"
+      },
+      "explanation": "A plan must first cover the work that takes the largest share of the prompts, and your note leaves that work out. The share of faults was 61 percent, and 61 percent of 20 prompts is about 12. A guess of 4 treats faults as a small extra. The number 8 is the other part, the prompts that are not debugging. A guess of 16 leaves almost no room for other work, and the study did not find that. The rounding rule is still useful, because a new chat does not know it. The study had only 19 students, so use the number as a rough plan. Next time, write the decisions and also the open faults in the note for the next session. That advice is our step, and the study did not test it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "explanationKey": "95kK8oNp9TYx",
+      "setup": "Rosa runs a cafe and cannot program. She wants to build one page with an AI tool and use it this month. She sets the opening hours herself. Her accountant works out the wages and is away all month. New rules for overtime pay start this month.",
+      "question": "Which first project do you advise for Rosa?",
+      "correctAnswer": "A card of opening hours, which she reads against her own plan",
+      "wrongAnswers": {
+        "a": "A page for wages, which she tests with the wages of last month",
+        "b": "A page for wages, which the AI tool explains to her line by line",
+        "e": "A card of opening hours, which the AI tool approves for her"
+      },
+      "explanation": "A good first page is one whose mistakes the builder can see without help. Rosa sets the opening hours, so she sees a wrong hour at once. The accountant is the person who knows the wages, and the accountant is away all month. The wages of last month look like a good test, but they follow the old overtime rules. An explanation of each line still leaves Rosa with no way to know if a rule is right. An approval by the AI tool is weaker than her own look, because the tool does not know her plan better than she does. Next time, ask first who can see a wrong result, and start where that person is you.",
+      "evidence": []
+    }
+  ]
+}

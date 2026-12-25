@@ -1,0 +1,46 @@
+{
+  "questionKey": "1ahKiqNkBNyR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After you add a shade plant, the shade filter stays at five and the sun filter shows every plant. Which single explanation covers both?",
+  "inferredObjective": "The player can recognize from behavior that an AI tool copied the example of a mockup and did not build the rule behind it.",
+  "givenInformation": [
+    "The tool had a picture of all 20 plants and a picture of the shade filter with five plants",
+    "It had no picture of the sun filter",
+    "Before the change, shade shows the five plants of the picture and sun shows all 20",
+    "After a new shade plant, the full list shows 21, shade five and sun 21"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Shade ignores a new plant with its own label, so it is a fixed copy of the pictured five. Sun shows everything, so it has no rule, which fits a filter that no picture showed.",
+  "confidence": 0.95,
+  "inferredConcept": "A generator that sees only examples can reproduce the examples without the rule, and a new input reveals this.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["The other shows the filter \"shade\" with five plants", "\"Shade\" still shows five, and \"sun\" shows 21"],
+  "assumedKnowledge": ["A page can have a fixed result in its code where a working filter belongs"],
+  "assumptions": [
+    { "text": "The new plant is saved with the correct label", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Not all of the 20 plants are sun plants", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Shade showed the right five plants at first, and sun clearly filters nothing.", "assumptions": ["Shade reads the label"], "contradictsScenario": true, "standing": "wrong", "reason": "A filter that reads labels shows six plants after the new shade plant.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The new shade plant is absent from the shade filter.", "assumptions": ["Sun also skips the new plant"], "contradictsScenario": true, "standing": "wrong", "reason": "Sun went from 20 to 21, so it did not skip the plant.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Shade gives exactly the pictured five forever, and sun, with no example, gives the full list.", "assumptions": ["The tool copied the picture as a fixed result"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that fits all counts before and after the new plant.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An old copy of the list explains why shade stays at five.", "assumptions": ["Sun uses the same old copy"], "contradictsScenario": true, "standing": "wrong", "reason": "With an old copy, sun stays at 20.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["repeats its picture"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Shade\" repeats its picture is figurative. On the first read it can mean that the page shows an image two times, and not that the filter always gives the five plants of the picture.",
+      "recommendation": "Say that \"shade\" always shows the five plants of its picture."
+    }
+  ],
+  "verdict": "keep"
+}

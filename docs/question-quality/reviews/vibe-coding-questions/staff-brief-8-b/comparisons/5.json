@@ -1,0 +1,7 @@
+{
+  "questionKey": "d1JB0l6Su2M/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective estimates the setup work of a release to many customers. The reviewer turns a published success rate into a repair budget for a rollout, which is a narrower statement of the same estimate. The setup gives the share of 21 to 30%, and the player turns it into an amount of days, so research calibration fits and no memory of the study is needed. The player must change the success share into failures and then into time.",
+  "flags": []
+}

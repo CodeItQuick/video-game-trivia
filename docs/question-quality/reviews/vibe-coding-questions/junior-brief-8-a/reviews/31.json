@@ -1,0 +1,36 @@
+{
+  "questionKey": "spUc6iMa+GIU",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A plan of six small checked requests is too much for a very small random-pairs page. Which change to the page adds enough separate work that the six steps pay off?",
+  "inferredObjective": "The player can tell when a build has enough separate parts that a split into checked steps is worth the effort.",
+  "givenInformation": ["The page turns 24 names into random pairs", "The names and the pairs are on one screen", "The friend plans six requests with a check after each one", "The purpose of the checks is that a mistake points to one part"],
+  "explanationOnly": ["The exact count of 24 names"],
+  "selectedAnswer": "C",
+  "selectedReason": "Pairs by average of past marks need stored marks, a calculation and a matching rule. Each is a part that can be wrong on its own, so a check after each step locates a mistake. The other changes leave one small part.",
+  "confidence": 0.93,
+  "inferredConcept": "Match the number of steps in a plan to the number of parts that can fail separately.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["so that a mistake points to one part", "The names and the pairs are on one screen"],
+  "assumedKnowledge": ["A calculation on stored data adds more parts to a page than a display change or a longer list"],
+  "assumptions": [
+    { "text": "The checks exist to locate a mistake in one of several parts", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Pairs by marks need data entry, an average and a new pairing rule", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A simple web page opens on other phones with little added logic", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Use by all teachers means that the page must be published and must fit many phones, so there is more to check.", "assumptions": ["The page needs accounts or separate data for each teacher"], "contradictsScenario": false, "standing": "edge-case", "reason": "The answer says only that the page opens on the phones. One publishing step does that, and the page keeps its single function.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A projector view is a new display that somebody must check.", "assumptions": ["Large text is a separate part"], "contradictsScenario": false, "standing": "wrong", "reason": "Larger text is one style change and adds no part that can hide a mistake.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The page now needs marks for each student, a correct average and a pairing rule. An incorrect pair can come from any of them, so stepwise checks show which one.", "assumptions": ["Marks are not in the page yet"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that adds several dependent parts, which is what the plan needs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More names give more pairs, so a mistake is harder to see.", "assumptions": ["The size of the list makes the work more complex"], "contradictsScenario": false, "standing": "wrong", "reason": "The same code handles 24 and 30 names, and both numbers are even.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["makes the plan of your friend useful"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"makes the plan of your friend useful\" implies that the plan is not useful for the present page, but the setup never says so. The setup also says \"A friend\" after \"A teacher\", so the friend first reads as the friend of the teacher.", "recommendation": "Say in the question that six requests are too many for the present page, and write \"Your friend\" in the setup." }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "DAUGrqBr1M9I",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 beginners in a course, each with a website from an AI.",
+      "inEvidence": "'Twelve novices with Wix ADI'.",
+      "standing": "match",
+      "explanation": "Beginners who use an AI to generate a full site are the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The owners of 15 sites must customize them, and the other 15 sites need no change.",
+      "inEvidence": "Failure grows 'as the work moves to customization'.",
+      "standing": "match",
+      "explanation": "The rate goes only to the sites with customization work, which is where the study saw the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "33 percent of the last tasks were completed, so two thirds of 15 owners need help.",
+      "inEvidence": "'task completion fell to 67 and then 33 percent'.",
+      "standing": "match",
+      "explanation": "An owner who does not complete the customization is a reasonable case for a helper, and 67 percent of 15 is about 10.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Completion falls from the start to the customization.",
+      "inEvidence": "Novices 'finish onboarding but fail more as the work moves to customization'.",
+      "standing": "match",
+      "explanation": "The order of the steps and the fall are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says 'twelve beginners', 'an AI site generator' and '2025'.",
+      "inEvidence": "Twelve novices, one product, 2025.",
+      "standing": "match",
+      "explanation": "The small sample and the single generator are visible to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'If next month's changes go like the last tasks of the study', and 'About 10 sites'.",
+      "inEvidence": "Moderate grade, small study.",
+      "standing": "match",
+      "explanation": "The transfer is a stated condition, and the answer is a planning number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study'. No assigned conditions are named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Completion fell 'as the work moved to customization'.",
+      "inEvidence": "Novices 'fail more as the work moves to customization'.",
+      "severity": "none",
+      "explanation": "The setup repeats the observed pattern and adds no reason for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A number of sites, and no named owner.",
+      "inEvidence": "A completion rate of a group.",
+      "severity": "none",
+      "explanation": "The rate applies to a group of 15 and does not say which owner fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 10 sites' of 15.",
+      "inEvidence": "33 percent completion in the last tasks.",
+      "severity": "none",
+      "explanation": "The answer leaves about five owners who succeed alone, as the rate implies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no cause for a failed change.",
+      "inEvidence": "Completion rates only.",
+      "severity": "none",
+      "explanation": "No failure occurred yet in the scenario, so there is nothing to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate of one generator is used for sites of beginners in a course.",
+      "inEvidence": "Wix ADI with twelve novices.",
+      "severity": "none",
+      "explanation": "The group stays novices, and the 'If' condition limits the transfer to the case that it goes like the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

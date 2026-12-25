@@ -1,0 +1,7 @@
+{
+  "questionKey": "3lI3P8EGGWrD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern a rule of the old request that is lost in a fresh one. The reviewer states it as knowledge and the author states it as a diagnosis, but the player does the same thing: trace the shared kennel to the rule from line 9. The question asks for the most likely reason of a symptom, so diagnosis fits. The count of 12 dogs and 15 kennels and the content of the six lines rule out other causes by substance.",
+  "flags": []
+}

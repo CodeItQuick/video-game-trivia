@@ -1,0 +1,102 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app passed all the requirements of one nurse in one clinic. Which fact explains why that pass is weaker evidence for the five other clinics than for her own?",
+  "inferredObjective": "The player can see that a requirements check is only as general as the source of its requirements, and can tell this apart from general doubts about the app.",
+  "givenInformation": [
+    "The nurse built the app for her own clinic in 13 hours and cannot write code.",
+    "The eight requirements come from the daily work of her clinic.",
+    "She tried each requirement on the real stock, and the app met all eight.",
+    "The manager wants the app in six clinics because it met every requirement."
+  ],
+  "explanationOnly": [
+    "The start on Monday."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The requirements describe the work of her clinic, so a pass shows a fit with that clinic. The other three facts weaken the check equally for all six clinics.",
+  "confidence": 0.94,
+  "inferredConcept": "A validation holds for the context that its criteria came from, and it does not carry over to other contexts by itself.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "from the daily work of her clinic",
+    "say less about the other five clinics than about hers"
+  ],
+  "assumedKnowledge": [
+    "Clinics can differ in how they work with their stock."
+  ],
+  "assumptions": [
+    {
+      "text": "The daily work and the stock can differ between clinics.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "Work practice differs between sites. Without a difference, no answer separates the clinics better."
+    },
+    {
+      "text": "The requirements came from one clinic only.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says \"from the daily work of her clinic\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the largest general weakness of the check.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"less about the other five clinics than about hers\" ask for a difference between the clinics."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Criteria from her own work cannot contain a need that exists only in another clinic, so the pass is silent about such needs.",
+      "assumptions": ["Other clinics can have other needs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fact in the answers that treats her clinic and the others differently.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A fast build leaves little time for unusual cases, and six clinics produce more of these than one.",
+      "assumptions": ["A short build time harms the other clinics more than hers."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The length of the build is the same for each clinic and says nothing about what the check covered.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person without code knowledge cannot see hidden faults, and these faults can appear at other sites.",
+      "assumptions": ["Knowledge of code decides how far the result of a trial carries."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Her lack of code knowledge limits the check for her own clinic in the same way.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Eight requirements are few, and a longer list has a better chance to include the needs of other clinics.",
+      "assumptions": ["More requirements from the same clinic cover the needs of the others."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A small number is a gap for all six clinics. The source of the requirements, and not their number, makes the difference.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "less",
+      "decidedBy": "How much the pass of the eight requirements tells about each clinic.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "3ZrYGa4IM/y4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A homework app that a person built with an AI tool.",
+      "inEvidence": "Vibe-coded software: two systems of one full-stack team, and product teams in interviews.",
+      "standing": "match",
+      "explanation": "The app is vibe-coded software on its way from a demo to real use, which is the subject of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The demo had one school. A second school joins in the same database, and the prompts only said \"the school\".",
+      "inEvidence": "\"Taking vibe-coded software toward production\", with constraints that \"the generator leaves out, such as tenant isolation\".",
+      "standing": "match",
+      "explanation": "Two schools in one database are two tenants, and no prompt stated their separation. That is the situation of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A test must examine if a teacher sees a class of the other school.",
+      "inEvidence": "The effort moves to \"stating and auditing constraints\", and tenant isolation is the first example.",
+      "standing": "match",
+      "explanation": "The test is an audit of tenant isolation, which the claim names directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The step from one school to two makes the unstated constraint important.",
+      "inEvidence": "The step toward production makes the omitted constraints the main work.",
+      "standing": "match",
+      "explanation": "In both, growth past the demo exposes what the generator was not told.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question is about separation between schools and not about an attack or a broken sign-in.",
+      "inEvidence": "Small samples, and \"access control as a vulnerability belongs to `security`\".",
+      "standing": "match",
+      "explanation": "The correct answer stays with isolation between tenants. The options about a wrong password and no sign-in, which are nearer to general access control, are wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The second school \"adds\" a risk, and one test covers it.",
+      "inEvidence": "Moderate grade from an experience report and interviews.",
+      "standing": "match",
+      "explanation": "The question calls it a risk and does not say that the app has the defect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A second school adds a risk.",
+      "inEvidence": "Teams reported that isolation is a constraint that the generator leaves out.",
+      "severity": "none",
+      "explanation": "The new risk comes from the described facts, two schools in one database, and not from a measured association.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This app needs a test for the other school.",
+      "inEvidence": "Experience on two systems and interviews.",
+      "severity": "none",
+      "explanation": "The question asks for a test because the state of this app is unknown. It does not say that the app fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"the risk that the second school adds\"",
+      "inEvidence": "Generators leave out constraints such as tenant isolation.",
+      "severity": "none",
+      "explanation": "The word \"risk\" keeps the result open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is reported in the setup.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question looks forward to a test, so there is no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One app from an AI tool that takes a second customer.",
+      "inEvidence": "Small samples of teams and systems.",
+      "severity": "none",
+      "explanation": "The scenario is one case of the studied step, and it states no rule for all tools or all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

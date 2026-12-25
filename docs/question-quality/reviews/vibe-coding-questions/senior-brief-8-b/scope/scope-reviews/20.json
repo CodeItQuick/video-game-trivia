@@ -1,0 +1,100 @@
+{
+  "questionKey": "3MRa2y2VTuBO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Analysts in a small study, and a colleague who needs an income figure from AI tools.",
+      "inEvidence": "22 analysts with Code Interpreter output, and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The setup names the analysts correctly, and the colleague is a person who checks a result that an AI calculated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI-built app calculates the ticket income from a sales file, and the colleague wants to check it.",
+      "inEvidence": "People who check an AI-generated data analysis.",
+      "standing": "match",
+      "explanation": "A sum over a sales file is a data analysis. The two apps instead of one analysis are a detail that shows what her check lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way in which analysts checked: they compared results with values that they already knew.",
+      "inEvidence": "'They compare results with values they already know and inspect intermediate tables'.",
+      "standing": "match",
+      "explanation": "The question asks what that check contains. It does not claim that the check finds a measured number of errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The known value comes first, and the AI result is held against it.",
+      "inEvidence": "The analysts compared results with values that they already knew.",
+      "standing": "match",
+      "explanation": "An amount from outside the apps has the same role as the value that the analysts already knew.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'In a small study', with one of the observed ways to check.",
+      "inEvidence": "'Small qualitative samples', and also the inspection of intermediate tables.",
+      "standing": "match",
+      "explanation": "The setup says that the study is small. It leaves out the intermediate tables, but the question asks only about the check that the colleague says she copied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The colleague 'still needs' an outside amount to do the same check.",
+      "inEvidence": "Moderate grade for how analysts check.",
+      "standing": "match",
+      "explanation": "The need follows from the description of the check. The question does not promise that the amount of 48,200 euros is right or wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Describes what analysts did, and what is missing in a copy of it.",
+      "inEvidence": "Qualitative description of checks.",
+      "severity": "none",
+      "explanation": "The question predicts no effect of the check on the quality of the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One colleague lacks a known value.",
+      "inEvidence": "Behavior of analysts in small samples.",
+      "severity": "none",
+      "explanation": "The gap is visible in the setup: both amounts come from the apps. No group rate is applied to her.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'They compared its results with values that they already knew.'",
+      "inEvidence": "'They compare results with values they already know'.",
+      "severity": "none",
+      "explanation": "The sentence repeats the finding for the study and adds no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "No benchmark or corpus result.",
+      "severity": "none",
+      "explanation": "The question is about a missing part of a check, not about why a tool made an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The check of the analysts is used for the output of two unnamed AI tools.",
+      "inEvidence": "Code Interpreter and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "A comparison with a known value does not depend on the tool, and the setup keeps the finding with the analysts of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

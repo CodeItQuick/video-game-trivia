@@ -1,0 +1,100 @@
+{
+  "questionKey": "UmTuzi7FS6eL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A travel agency where nobody writes code, with a paid and a free version of an AI product",
+      "inEvidence": "A 2025 non-technical prompting study that compared paid and free models",
+      "standing": "match",
+      "explanation": "Both the requesters without code skills and the paid and free tiers are in the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A free version with a weaker model must build a whole app with 16 functions",
+      "inEvidence": "Whole-app outcomes by model tier, with 16 requested functions",
+      "standing": "match",
+      "explanation": "The plan of the agency has the size and the tier of the studied case. The success with one function is a scenario detail that shows the untested gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of the 16 functions that work",
+      "inEvidence": "\"11 to 14 of 16 requested functions where free ones built 0 to 4\"",
+      "standing": "match",
+      "explanation": "The trial counts the same thing that the study counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Free models built fewer functions, so the paid result does not carry over to the free version",
+      "inEvidence": "\"The model tier decides much of a whole-app outcome\"",
+      "standing": "match",
+      "explanation": "The paid tier is stronger in both, and this is why the trial must use the free version.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The figures are those of \"a 2025 study\"",
+      "inEvidence": "One 2025 prompting study with Gemini Pro and GPT-5, plus two 2026 benchmarks",
+      "standing": "match",
+      "explanation": "The year is in the setup, and the answer tells the player to test the actual product instead of a transfer of the old figures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan needs a trial, and its result is open",
+      "inEvidence": "Moderate grade",
+      "standing": "match",
+      "explanation": "The question does not predict that the free version fails. It asks only which trial tests the plan.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"E2E-SWE with 13 models in 2026, ViBench in 2026\", and a prompting study that counted how many of 16 requested functions each model built"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The study result is reported as counts for paid and free models",
+      "inEvidence": "Models of different tiers were scored on the same requests",
+      "severity": "none",
+      "explanation": "The setup gives the counts and does not say why the free models built less.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The outcome for this agency is not stated",
+      "inEvidence": "Ranges across models",
+      "severity": "none",
+      "explanation": "The correct answer finds out the result for this one case with a trial.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Ranges of 11 to 14 and 0 to 4",
+      "inEvidence": "The same ranges",
+      "severity": "none",
+      "explanation": "The ranges are copied exactly, and no fixed result is promised.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No cause is given for the three functions that did not work",
+      "inEvidence": "Scores across models",
+      "severity": "none",
+      "explanation": "The question looks forward to a test and does not explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"paid models built 11 to 14 ... free models built 0 to 4\" in one study",
+      "inEvidence": "A small set of models of 2025",
+      "severity": "none",
+      "explanation": "The past tense and \"in a 2025 study\" keep the figures with the tested models, and the agency tests its own product.",
+      "suggestedFix": ""
+    }
+  ]
+}

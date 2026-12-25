@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "explanationKey": "iIPf+pw18Od2",
+      "setup": "A shop owner who cannot program asks an AI tool for a list of late rentals. His shop closes at 6 pm, and he gives people one more hour. The app calls a rental late from midnight, so a missing drill appears the next day.",
+      "question": "Which sentence tells the AI tool when his shop calls a rental late?",
+      "correctAnswer": "A drill due Monday is late on Monday at 7 pm",
+      "wrongAnswers": {
+        "a": "Show a rental when it is at least one hour late",
+        "b": "Show a rental one hour earlier than the list does now",
+        "e": "Use the word late in the way that rental shops use it"
+      },
+      "explanation": "An app keeps its own meaning of a word until the request states yours. The owner and the app use the word \"late\" for two different moments. The shop closes at 6 pm and gives one more hour, so a drill due Monday is late on Monday at 7 pm. That sentence gives a day and an hour, so it leaves one meaning. \"One hour late\" still uses the meaning of the app, so the drill appears at 1 am. One hour earlier than now is 11 pm, because the list starts at midnight. \"The way that rental shops use it\" does not tell the AI about the extra hour of this shop. The answer follows from the two rules in the case, and no study is behind it. Next time, look for a word that can have two meanings, and write down what it means for you.",
+      "evidence": []
+    }
+  ]
+}

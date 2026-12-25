@@ -1,0 +1,119 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "score": 88,
+      "verdict": "keep",
+      "why": "The score is 88 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: The phrase \"the rules that its builder never saw at work\" has two senses. \"At work\" first reads as the workplace, and the reader must go back to see that it means a rule in operation during play. This sentence holds the goal that decides the answer."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: question: Answer A gives a form of the same length and safety as answer D. Only the effort for \"2,000 trees\" separates them, and the text does not name effort as a criterion.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"have no say about the coding feature in these chats\" is an idiom that normally means no power over a decision. Here it means that the chats hold nothing from them about coding, so a player can read it twice."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

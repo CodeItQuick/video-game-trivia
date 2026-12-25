@@ -1,0 +1,51 @@
+{
+  "questionKey": "Zg9h/qZlM3JS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An assistant now fills each hidden picture text with a placeholder that a developer must replace. If the developers skip that step, how do the checker count and the number of useful texts change?",
+  "inferredObjective": "The player can predict that a placeholder satisfies an automatic check while the real quality falls.",
+  "givenInformation": [
+    "Before, 70 of 100 pictures had a useful text and 30 had none.",
+    "Now each picture gets the text \"Describe this picture\" and a note to replace it.",
+    "The checker counts pictures without hidden text.",
+    "Novices in a study skipped manual steps that an assistant suggested."
+  ],
+  "explanationOnly": ["The study is from 2025.", "The pages are for a zoo."],
+  "selectedAnswer": "D",
+  "selectedReason": "Each picture now has some text, so the checker count falls from 30 to about zero. The developers leave the placeholder in place, so fewer than 70 texts are useful.",
+  "confidence": 0.93,
+  "inferredConcept": "A check for presence passes on filler content, so its result can improve while the real quality falls.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Your checker counts the pictures without hidden text", "gives each picture the text \"Describe this picture\"", "novice developers skipped manual steps that an assistant suggested"],
+  "assumedKnowledge": ["A placeholder counts as text for an automatic checker"],
+  "assumptions": [
+    { "text": "The developers leave the placeholder on more than 30 of 100 pictures.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say how often the novices skipped the suggested steps, for example \"most of the time\"." },
+    { "text": "The checker accepts the placeholder as hidden text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Describe this picture\" is not a useful text for a visitor.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The novices skipped only some steps, and the note on each picture reminds the developers, so more than 70 pictures get a real text.", "answer": "C", "removedByText": false, "resolvedBy": "State that the novices skipped most of the suggested steps." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same developers do the same work, so nothing changes.", "assumptions": ["The placeholder has no effect on the checker"], "contradictsScenario": true, "standing": "wrong", "reason": "Each picture now has a text, so the count of pictures without one falls.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Developers who rely on the assistant write less, so the checker finds more faults.", "assumptions": ["The checker sees a placeholder as no text"], "contradictsScenario": true, "standing": "wrong", "reason": "The checker counts only pictures without hidden text, and the placeholder is a text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The note reminds the developers about each picture, also about the 30 that they forgot before.", "assumptions": ["The developers replace more than 70 of the 100 placeholders"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a low skip rate, and the setup suggests that skipping is the usual behavior.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The placeholder hides the gap from the checker, and the skipped replacement leaves visitors with an empty phrase.", "assumptions": ["Skipping is the usual behavior"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the rule of the checker and from the behavior that the question tells the player to assume.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "fewer / more (answers)", "decidedBy": "The numbers of the 100 earlier pictures: 30 without a text and 70 with a useful text.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"novice developers skipped manual steps\" gives no frequency. The useful texts fall below 70 only if the developers skip more than 30 of 100 replacements. With a lower rate, answer C is correct.",
+      "recommendation": "Add the frequency to the study sentence, for example \"skipped most of the manual steps\", if the study supports it."
+    }
+  ],
+  "verdict": "reword"
+}

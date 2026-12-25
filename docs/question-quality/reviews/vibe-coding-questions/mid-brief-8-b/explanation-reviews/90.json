@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1v5Il51E1NMy",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A check that a result follows its instruction cannot show that the instruction is right. The instruction needs its own comparison with the original need.",
+    "situation": "An AI writes tests from a ticket that says that a password reset link is valid for 24 hours. The code passes all the tests. The security policy of the company allows one hour, and nobody compared the ticket with the policy.",
+    "action": "Do not take the green tests as proof. Compare the 24 hours in the ticket with the policy, correct the ticket, and then change the tests and the code.",
+    "difference": "The task is the acceptance of code with tests, not a review of a filtered list. The deciding fact is a wrong value in a specification, not a step that drops a group of people.",
+    "stopsWhere": "The principle gives no advice when the instruction is the only statement of the need. Then there is nothing to compare it with, and a person must first ask the owner what is wanted.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Sentence 1 drops each member who joined this year, and these members owe the fee too\" leads directly to missing new members.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the two displayed sentences, the kept and removed rows and the comparison of the worker. \"Sentence 1\" is a step in the setup and not the label of an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the fault survives: the worker \"did not compare the sentences with her own question\", so a wrong sentence and its rows still agree.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A new member on the list is a wrong row in step 1\", and her check finds wrong rows. A player who mixed up the direction of the fault learns this.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and no sentence claims a study as its source.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an order of work: \"compare each sentence with your question first, and then compare the rows\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That new members owe the fee follows from \"Each member of a rowing club owes a fee this year\". The view of the removed rows is in the setup too.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no research finding, so it cannot give an unsupported cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the limit of a check against an instruction. The next sentence gives the fact that the worker compared only the rows with the sentences.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea tells a developer to compare a ticket with the policy although all tests pass.", "suggestedFix": "" }
+  ]
+}

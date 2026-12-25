@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Cidq6o322mIN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If a bad item can pass a check, a pass proves little, but a failure is conclusive.",
+    "situation": "A team restores backups. A script compares the size of each backup file with the size of the database. One file has zero bytes. The other six have the expected size, and nobody restored one of them.",
+    "action": "Discard the empty file now, and restore the six others on a test server before the team relies on them.",
+    "difference": "The task is to decide which backups a team can trust, and not to judge versions of an app. The deciding fact is that a damaged file can have the correct size, and not that an app can build and still fail.",
+    "stopsWhere": "It gives wrong advice for a check that also fails on good items, such as an unstable test. A failure then does not settle the matter.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the error \"does settle one version\" and that the 19 others \"stay open\", which gives exactly the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The stopped version, the 19 builds and the 2026 test are displayed. It refers to an answer by its word, \"None\", and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is concrete: the stopped version \"left no app, so no passenger can buy a ticket with it today\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose none reads that this \"goes too far in the other direction, because the error does settle one version\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is introduced with \"In the 2026 test\", and the conclusion with \"This means that\". The figures \"nearly all\" and \"about half\" agree with 95 to 100 and 48 to 58 percent in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and says \"The test covered eight models and one phone system\". The other two benchmarks in the boundary are not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a procedure: drop the versions that fail the build, and install the others on a phone to buy a ticket.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the stopped version \"left no app to install\", which is the fact that the explanation uses.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why half of the apps in the test failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A check that a bad app can pass says something only when it fails\", and then with the version that left no app. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a pass and a failure of a weak check also decides what to do with backup files of the correct size.", "suggestedFix": "" }
+  ]
+}

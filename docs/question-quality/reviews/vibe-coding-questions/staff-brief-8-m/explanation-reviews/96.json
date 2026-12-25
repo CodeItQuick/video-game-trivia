@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OfzRjNk/KSjD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Record what a person plans to do at the point where the person knows it and the long break has not started yet. Find the break first.",
+    "situation": "An engineer on call works on an incident until the shift ends, and the next shift starts eight hours later with the same engineer. A form asks for the open steps of the incident. The manager can show the form at the start of the next shift or at the end of the present one.",
+    "action": "Show the form at the end of the present shift, when the engineer knows the open steps and the eight hours have not passed.",
+    "difference": "The task is a note about an incident between two shifts, with no coding agent and no turn. The deciding fact is the end of a shift, and not the moment when an agent finishes a change.",
+    "stopsWhere": "It gives no advice when the break comes without a warning, such as a sudden outage of the laptop. Nobody can then ask just before the break, so the person must save the plan all the time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The long break starts at the end of a turn\" and \"at that moment the change is on the screen\" both point to the report that the agent is done.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the turn, the idle person, the forgotten check and the three other moments, and all of them are displayed. It names no answer by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons for the moment: the person now \"knows which check it needs\", and the person is idle after it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a reminder during the work of the agent, it says that \"the person cannot see the change yet\", so the check is not known at that time.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The records \"show short turns and pauses of minutes at the user\". The text then says that they \"did not measure forgotten checks, so that part comes from your own team\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the Copilot users of June 2026 and the 4,300 agent sessions from 2026, and it says what the records did not measure.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"find out where the long wait is before you decide when a tool asks for something\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the quick turns, the idle pauses, the moment when the check becomes known and the forgetting. That pauses return during the day follows from the pauses between turns.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports where the waits are and gives no reason why users are idle.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"Save a plan just before the long break\", and the next sentence says where that break starts in these sessions.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea places a form at the end of a shift, in work that has no agent, so it decides a different problem.", "suggestedFix": "" }
+  ]
+}

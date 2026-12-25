@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2MhBakCwtpVG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A person can see that a result is wrong and still not state the rule. More force on the same word does not help. The fact that separates a yes from a no does.",
+    "situation": "Two support workers sort the same tickets, and they disagree on which ones are urgent. The team lead writes a new instruction: \"Mark only the truly urgent tickets.\" The workers still disagree.",
+    "action": "Take one ticket that the lead calls urgent and one that she does not. Ask which fact separates them, for example that a customer cannot pay, and write that fact as the rule.",
+    "difference": "The task is to make two people sort in the same way, not to correct the output of an AI tool. The deciding fact is the disagreement between the workers, not a list that shows unpaid repairs.",
+    "stopsWhere": "When the rule is already clear and the tool ignores it, a better definition changes nothing. The principle then gives no advice, because the fault is not in the words.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the \"really finished\" request shows the mistake but does \"not tell the tool that payment decides\", and it calls this the barrier of the study.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each owner that it describes matches a displayed request by its content: the forgotten rule, the open bills, and the two lists. It uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the owner knows what is wrong but her words leave out the deciding rule, which is payment.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The request about open bills looks like a frustrated second try. The text says that this owner \"is clear too, so her words are not the problem\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the barrier and the 67 people are given to the study. The reading of each owner is a judgment about the scenario, and the closing advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the study used \"chat tools of that time\" and does not show that each such person meets the barrier. The year and the number of people are also there.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask \"which fact makes one case a yes and another case a no\" when a request only repeats a word with more force.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that finished means paid for this owner, and that the list shows unpaid repairs. No other fact of the workshop is used.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Missing words as the source of the barrier is in the claim itself, which names the lack of vocabulary and understanding. No other cause is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of a known mistake without words for its rule. Sentence two gives the deciding words, \"really finished\", and the rule that they omit.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the fact that separates a yes from a no also settles a disagreement between two people who sort tickets.", "suggestedFix": "" }
+  ]
+}

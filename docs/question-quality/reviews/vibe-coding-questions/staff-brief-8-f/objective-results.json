@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "sameConcept": true,
+      "reason": "The written objective separates a test that copies the place from one that also copies what the reader knows. The reviewer describes the same gap: testers who entered the data already know what the screen says. The text tests this, because the street, the hour, the phones and the eyes match, and only the prior knowledge of the ten addresses differs. The player finds the limit of a realistic test in a case, so conceptual-understanding fits. The key is not stated: the player must connect \"In the morning, the team types ten addresses\" with a reader who already knows the text. The other three answers fall to stated facts, which is sound elimination.",
+      "flags": []
+    }
+  ]
+}

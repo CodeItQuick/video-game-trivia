@@ -1,0 +1,51 @@
+{
+  "questionKey": "BpdHVjrjQ0YW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four notes give a level of confidence and a description of a check. Which note describes the check that proves least about correct results?",
+  "inferredObjective": "The player can judge a check by what it compares, and ignore how sure the author feels.",
+  "givenInformation": [
+    "Confidence went with trust in the tool and in oneself, and not with the kind of check",
+    "A wrong result does the same harm in each script",
+    "There is time to test one script",
+    "The target is the script with the weakest check"
+  ],
+  "explanationOnly": [
+    "The survey is from 2025"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A run with no error shows only that the script did not crash. The other three notes compare results with an independent source.",
+  "confidence": 0.95,
+  "inferredConcept": "A run without an error is weaker evidence of correctness than a comparison with an independent expected result",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "you want the one with the weakest check",
+    "The confidence went with their trust in the tool and in themselves, and not with the kind of check",
+    "Eight files ran with no error"
+  ],
+  "assumedKnowledge": [
+    "A program can run without an error and still give a wrong result"
+  ],
+  "assumptions": [
+    { "text": "Stated confidence is not evidence about the strength of the check", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A script that does not crash can still give wrong results", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The paper log, the own calculation and the printed manual are independent of the script", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Test the script whose author has the most doubt and the fewest compared results", "answer": "D", "removedByText": true, "resolvedBy": "The words \"you want the one with the weakest check\" and the statement that confidence did not go with the kind of check" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No result was compared with anything, so nothing in the note shows that a result is right.", "assumptions": ["A silent wrong result is possible"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check with no expected result, so it is the weakest.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An old log can hold errors, and a very sure author can be too confident.", "assumptions": ["Last year's log is not reliable"], "contradictsScenario": false, "standing": "wrong", "reason": "Six matches with an outside record are still stronger evidence than a run with no comparison.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The author has doubt, and the same person can make one error in the script and in the calculation.", "assumptions": ["Doubt signals a weak check"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup separates confidence from the check, and ten compared results are a strong check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only four results were compared, and the author is not sure.", "assumptions": ["The number of cases decides more than the kind of check"], "contradictsScenario": false, "standing": "wrong", "reason": "Four comparisons with a printed source test correctness, and eight runs without an error do not.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "weakest", "decidedBy": "How much the check shows about the correctness of the results", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

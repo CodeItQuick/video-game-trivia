@@ -1,0 +1,142 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The request already gives a discount to any visitor with a valid card number, but the page does not apply it to Mia. The AI blames a missing rule for members. What action makes her price correct?",
+  "inferredObjective": "The player can test a clear explanation from an AI against the known facts, see that the request is complete and the code is wrong, and repair the code instead of the request.",
+  "givenInformation": [
+    "I can edit the code of the page by hand.",
+    "The request says that a visitor with a valid card number pays 10 percent less.",
+    "The card number is all that the page knows about a visitor.",
+    "Mia is a member, enters a valid number and is charged the full price.",
+    "The AI says that the cause is a missing rule for members.",
+    "Studies found that repair by prompts alone was unreliable and that faults led builders back to the code."
+  ],
+  "explanationOnly": [
+    "The 2025 studies about repair by prompts and the return to the code"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The existing rule covers Mia, because she entered a valid number. The page cannot know that she is a member, so membership cannot be the cause. The code breaks a correct request, and the code is the thing to repair.",
+  "confidence": 0.94,
+  "inferredConcept": "When the specification already covers the failing case, the defect is in the implementation, and a fluent explanation must be checked against the facts before it is acted on.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "A visitor with a valid card number pays 10 percent less.",
+    "The number is all that the page knows about a visitor.",
+    "She enters a valid number, and the page still charges the full price.",
+    "You can edit the code of a museum ticket page by hand."
+  ],
+  "assumedKnowledge": [
+    "A program cannot treat a case differently on the basis of a fact that it does not have."
+  ],
+  "assumptions": [
+    {
+      "text": "Mia is a visitor with a valid number, so the rule in the request applies to her.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"She enters a valid number\""
+    },
+    {
+      "text": "The page cannot separate members from other visitors.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"The number is all that the page knows about a visitor.\""
+    },
+    {
+      "text": "The rule in the request states the price policy that the museum wants.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Members have a price policy of their own, which the request forgot, so the right price of Mia is not yet known.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The request gives the discount to any visitor with a valid card number, and the page knows only that number."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The first explanation can be wrong, and the exact number gives the AI a concrete case to trace.",
+      "assumptions": [
+        "A better explanation is enough to change the price."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Another explanation changes neither the request nor the code, so Mia still pays the full price.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The price policy belongs to the museum, and a question to the owner is safer than a guess about members.",
+      "assumptions": [
+        "The policy for members is open and differs from the rule for visitors with a valid number."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request already settles the price for a valid number. More text about members does not repair code that ignores the present rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The rule is right, the input is valid and the output is wrong. I can edit the code, so I repair the step between them.",
+      "assumptions": [
+        "The request states the wanted policy."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It repairs the only element that disagrees with the facts, and it does not add a rule that the page cannot apply.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The AI named a specific gap, and a more explicit request often gives a better build.",
+      "assumptions": [
+        "The explanation of the AI is true.",
+        "The page can recognize a member."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page knows only the card number, so it cannot apply a rule for members, and the present rule already covers Mia.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "next",
+      "decidedBy": "The outcome that Mia pays the right price",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [
+    {
+      "kind": "leaked-key",
+      "explanation": "The setup ends with \"repair by prompts alone was a roll of the dice, and faults led builders back to the code\". Only answer C goes to the code, and the others return to the AI or to the request. A player can match the words and never test the explanation of the AI.",
+      "resolvedBy": "Remove the sentence about the 2025 studies from the setup."
+    }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The last sentence says that repair by prompts was \"a roll of the dice\" and that \"faults led builders back to the code\". Answer C is the only answer that changes the code, so the setup names the marked action. The player does not need to see that the request already covers Mia.",
+      "recommendation": "Move the sentence about the 2025 studies to the explanation. The other facts of the setup still decide the answer."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A valid card number\" does not say which card it is. On a ticket page it can be a payment card or a discount card. The answer stays the same.",
+      "recommendation": "Name the card, for example \"discount card number\"."
+    }
+  ],
+  "verdict": "reword"
+}

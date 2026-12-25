@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OjLu0L0g75IW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A row count after a step, compared with a number that you know, shows a data fault that a final summary number hides.",
+    "situation": "A script imports 500 orders from a file into a new system. The report shows an average order value that looks normal. The new table has 480 rows.",
+    "action": "Stop and find the 20 orders that did not arrive before anybody uses the report, although the average looks normal.",
+    "difference": "The task is the acceptance of an import, not the reading of a join. The deciding fact is a count that is too low because rows were lost, not a count that is too high because names repeat.",
+    "stopsWhere": "It fails when two faults cancel, for example five lost rows and five double rows. The count is then correct and the data is wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The code then also joins the age of one person with the fee of the other\" is the marked answer about rows that mix two members.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 100 members, the 104 rows, the join by name and the average fee all come from the setup, and the rejected ideas are the displayed ones.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It goes from the extra rows to a shared name, and from a shared name to a wrong match of age and fee.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked missing members reads \"No member is missing, because each list has a row for each member\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. Each statement is about how the join works.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two usable habits: compare the number of rows after a join with a known number, and \"join by a member number, and not by a name\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That members share a name follows from 104 rows in a join by name. The member number appears only in the advice and is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is how a join makes extra rows, which is knowledge of the subject and not a cause of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact, 100 members against 104 rows. Sentence two gives the idea: \"extra rows appear only when two members share a name\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The habit of a row count against a known number decides the import case, where rows are lost and no join exists.", "suggestedFix": "" }
+  ]
+}

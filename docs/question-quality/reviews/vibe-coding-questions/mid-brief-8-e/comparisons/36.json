@@ -1,0 +1,7 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to predict which faults a picture comparison catches. The reviewer adds that faults of behavior pass through, which is the other half of the same concept. The text tests it: the player applies \"opens the page and compares one picture with the design\" to three changed copies. The type is prediction, because the player works out the result of a test run from stated changes. The setup says how each copy looks or acts, but it does not say what the test does with it, so the player must still reason.",
+  "flags": []
+}

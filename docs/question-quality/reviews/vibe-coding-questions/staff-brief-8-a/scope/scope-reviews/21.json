@@ -1,0 +1,97 @@
+{
+  "questionKey": "095JA9mXCpWO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The setup speaks of 22 analysts, but the option 'Analysts who check an AI look at more than its final number' speaks of analysts in general and counts as a sentence that the study can show.",
+      "inEvidence": "'A 2024 qualitative study of 22 analysts', with 'small qualitative samples'.",
+      "standing": "wider",
+      "explanation": "The question asks which sentence goes past the study, and this general sentence also goes past 22 people. The boundary gives a player a reason to choose it.",
+      "suggestedFix": "Change that option to: 'The analysts in the study looked at more than the final number.'"
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team checks a total that AI tools computed from donation data.",
+      "inEvidence": "People checked an AI-generated data analysis, with Code Interpreter output of 2023.",
+      "standing": "match",
+      "explanation": "The total weight of donations is a result of an AI-generated data analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study shows which checks analysts made, and not how many wrong results a check finds.",
+      "inEvidence": "'they compare results with values they already know and inspect intermediate tables'.",
+      "standing": "match",
+      "explanation": "The claim describes behavior and gives no detection rate, so the comparison in the correct answer is outside it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A ranking of a known total above a second app is not shown.",
+      "inEvidence": "No comparison between two kinds of check is reported.",
+      "standing": "match",
+      "explanation": "The question correctly treats the ranking as unsupported.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The point of the question is that a small descriptive study cannot prove which check works better.",
+      "inEvidence": "'Small qualitative samples'.",
+      "standing": "match",
+      "explanation": "The question teaches the most important limit of the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The strongest sentence, 'finds more wrong results', is marked as too strong.",
+      "inEvidence": "Moderate grade for a description of checking behavior.",
+      "standing": "match",
+      "explanation": "The question asks the player to reject certainty that the study does not give.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2024 qualitative study of 22 analysts'; 'a 2024 formative study of 8 users'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports what the analysts compared and looked at.",
+      "inEvidence": "A qualitative description of checks.",
+      "severity": "none",
+      "explanation": "The only sentence about an effect of a check is the one that the question marks as unsupported.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The team can copy a check of the analysts.",
+      "inEvidence": "Analysts compared results with known values.",
+      "severity": "none",
+      "explanation": "'We can copy a check' promises no result for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of errors or of checks is stated.",
+      "inEvidence": "No frequency is given.",
+      "severity": "none",
+      "explanation": "The question turns no tendency into a rule about how often a check succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges sentences in a plan and explains no failure.",
+      "inEvidence": "No benchmark is involved.",
+      "severity": "none",
+      "explanation": "No system failure is present in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Analysts who check an AI look at more than its final number' passes as a sentence within the study.",
+      "inEvidence": "22 analysts, and 8 users in a second small study.",
+      "severity": "minor",
+      "explanation": "The option extends a small sample to all analysts. A player would still do the same thing, which is to look past the final number, and the unsupported comparison stays the larger overstatement.",
+      "suggestedFix": "Change that option to: 'The analysts in the study looked at more than the final number.'"
+    }
+  ]
+}

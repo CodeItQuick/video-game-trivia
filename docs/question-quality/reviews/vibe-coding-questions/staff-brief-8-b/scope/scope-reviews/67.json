@@ -1,0 +1,100 @@
+{
+  "questionKey": "ITtx5m+xzuxF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men who use an AI tool, with a large hackathon as the source.",
+      "inEvidence": "Women and men at \"one of the largest hackathons\", and Norwegian students.",
+      "standing": "match",
+      "explanation": "The setup ties the numbers to the hackathon. The users of the tool are a specific case, and the setup itself says that many women speak in the brainstorming chats.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Separate chats for coding and for brainstorming.",
+      "inEvidence": "Use compared by task: coding, prototyping and API integration against brainstorming and market research.",
+      "standing": "match",
+      "explanation": "The two chat subjects are two of the tasks that were compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who uses the tool for which task, and so who is heard in which chats.",
+      "inEvidence": "\"Self-reported use, not build outcomes\".",
+      "standing": "match",
+      "explanation": "The question stays with use. The step from no coding use to no say about coding follows from the setup, because \"no chat mixes the two subjects\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Women used AI less for coding, with a small or reversed gap for brainstorming.",
+      "inEvidence": "\"Used it less than men for coding\", with \"minimal or reversed gaps for brainstorming\".",
+      "standing": "match",
+      "explanation": "Both gaps have the same direction as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"At a large hackathon\".",
+      "inEvidence": "One hackathon, models not named, self-reported use.",
+      "standing": "match",
+      "explanation": "The lesson is to look for users who are missing from the data, and that lesson does not need the exact size of the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The finding is one sentence in the past tense about one event.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The sure part of the answer is logic from the setup and not a stronger version of the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\", with \"self-reported use\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason is given for the lower use.",
+      "inEvidence": "A difference in reported use.",
+      "severity": "none",
+      "explanation": "The setup states the difference and does not say what drives it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A subgroup: women who use the tool for brainstorming and not for coding.",
+      "inEvidence": "An average difference between women and men.",
+      "severity": "none",
+      "explanation": "The subgroup is defined by its use, so the question does not say that each woman avoids coding. Two wrong answers name women who code with the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Women used AI \"less than men\".",
+      "inEvidence": "\"Used it less than men\".",
+      "severity": "none",
+      "explanation": "\"Less\" is not turned into \"never\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task appears.",
+      "inEvidence": "Reported use by task.",
+      "severity": "none",
+      "explanation": "The question is about missing voices and not about a failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The hackathon result warns a product team about its own users.",
+      "inEvidence": "One hackathon and one student survey.",
+      "severity": "none",
+      "explanation": "The result is only the reason to look, and the setup supplies the facts about the team's own chats that the answer needs.",
+      "suggestedFix": ""
+    }
+  ]
+}

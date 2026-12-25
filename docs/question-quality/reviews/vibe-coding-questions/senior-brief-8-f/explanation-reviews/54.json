@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AhXjcqZgDAEo",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "More passes of one kind of check add no knowledge about a property that this check never looks at, so the estimate for that property stays at its known rate.",
+    "situation": "A team restores customer records from a backup. Five engineers each confirm that the backup file has the correct checksum. Nobody has loaded it into a database. In earlier drills, one of three files with a correct checksum did not load. A manager wants to cancel the spare day in the migration plan.",
+    "action": "Keep the spare day and load the file one time, because five checksum passes are one kind of check and say nothing about the load.",
+    "difference": "The task is a decision about reserve time in a data migration, not a count of app repairs. The deciding fact is that a checksum does not show that a file loads, not that a build does not show app behavior.",
+    "stopsWhere": "It gives no advice when the repeated check is itself unreliable, such as a test that fails at random. There, more runs of the same check do add information.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes \"plan a repair for a little under half of your 20 apps, which is about nine\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 apps, the eight colleagues, the clean builds and the values one, four and eighteen are all displayed. The eight models belong to the cited test and not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a build \"shows that the code becomes an app, and no more\", and then applies the share of working apps from the test to the 20 apps.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who lowered the estimate to four because of the repeated builds reads that the colleagues \"all repeated the build and nobody used an app\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the test only about half of the tasks\" marks the finding, and \"So plan a repair\" marks the conclusion. About half agrees with the 48 to 58 percent in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names OpenHarmony Bench, 2026 and eight models, and it says that \"other systems and models can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"count the kinds of checks that passed, and not the people who ran them\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rates, the repeated builds and the missing phone use are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the apps in the test failed. The sentence on what a build shows is knowledge of how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a repeated check sees only what it looks at. The second gives the deciding facts: nobody used an app, and about half worked in the test.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about repeated checks of one kind decides the backup case, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

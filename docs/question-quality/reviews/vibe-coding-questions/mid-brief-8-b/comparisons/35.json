@@ -1,0 +1,7 @@
+{
+  "questionKey": "R2VYAVz+S3Mu",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to limit the conclusion from a passed check to the conditions that it tests. The reviewer states it for any check, and the author states it for a label check. The text asks what the second pass proves, so it tests this limit. The answers are possible conclusions about what the check covers, which fits conceptual-understanding.",
+  "flags": []
+}

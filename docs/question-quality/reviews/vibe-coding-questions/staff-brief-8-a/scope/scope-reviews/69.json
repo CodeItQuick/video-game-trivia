@@ -1,0 +1,100 @@
+{
+  "questionKey": "JI6umpFs6RhP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four students who will write requests to an AI tool, and \"small studies with students\".",
+      "inEvidence": "45 students with ChatGPT, 36 non-major students and 33 master's students.",
+      "standing": "match",
+      "explanation": "The setup is about students, and it names the studied group as students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students write requests to an AI tool for a data report.",
+      "inEvidence": "Non-coding tasks with ChatGPT, data analysis with an LLM, and a pilot in data analytics.",
+      "standing": "match",
+      "explanation": "A data report is a case of the data analysis work that two of the three studies used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Knowledge of how the models work predicted \"good results\" with the tools.",
+      "inEvidence": "Knowledge of AI technology predicted prompt quality, and the students who best understood the models scored highest.",
+      "standing": "match",
+      "explanation": "\"Good results\" is a fair short form of prompt quality and scores. The claim does not list examples of such knowledge, but a sentence about how a model fills a gap is about how models work, and the other three sentences are about use, news and society.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge of how the models work predicts good results, and general familiarity does not.",
+      "inEvidence": "\"General AI familiarity does not predict success with LLM tools, but knowing how the models work does\".",
+      "standing": "match",
+      "explanation": "Both halves of the contrast go the same way as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the studies were small and that they studied students.",
+      "inEvidence": "\"Three small studies\" with 45, 36 and 33 students, one of them a preprint.",
+      "standing": "match",
+      "explanation": "The two limits that matter most for use, size and population, are in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which sentence shows the kind of knowledge that predicted good results \"in these studies\".",
+      "inEvidence": "Grade moderate, from three small studies.",
+      "standing": "match",
+      "explanation": "The words stay with what the studies found, and they promise no result for the student who says the sentence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"knowledge of AI technology predicted prompt quality\" is a correlation, and the boundary also names \"a 2026 randomized pilot of 33 master's students\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Knowledge of how the models work \"predicted\" good results.",
+      "inEvidence": "\"predicted prompt quality\".",
+      "severity": "none",
+      "explanation": "The question uses the same word as the claim, \"predicted\", and it does not say that the knowledge caused the results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player compares one sentence from each of four students.",
+      "inEvidence": "Results across groups of students.",
+      "severity": "none",
+      "explanation": "The question asks which sentence shows the kind of knowledge. It does not say that this student will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Familiarity \"did not predict\" good results, and knowledge of the models did.",
+      "inEvidence": "The same contrast between predictors.",
+      "severity": "none",
+      "explanation": "No word such as \"always\" turns the predictor into a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain a failure.",
+      "inEvidence": "The claim compares predictors across students, not causes of one failure.",
+      "severity": "none",
+      "explanation": "No failed task is in the setup, so there is no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to students and is named as \"small studies with students\".",
+      "inEvidence": "Three studies of students with ChatGPT or an LLM.",
+      "severity": "none",
+      "explanation": "The question keeps the finding with students and does not extend it to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

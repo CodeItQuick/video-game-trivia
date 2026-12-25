@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dhz7o+L4S1ca",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a tool fills gaps with content that has no value, a measure of presence improves although the result for people does not, or becomes worse.",
+    "situation": "A team wants to rewrite its invoice code and relies on its tests to catch mistakes. Last month, a tool generated tests that run each function but compare no result. The coverage report rose from 60 to 92 percent, and the manager calls the rewrite safe.",
+    "action": "Do not use the 92 percent as proof. Search the generated tests for ones that compare no result, and add real comparisons for the invoice code before the rewrite.",
+    "difference": "The task is to decide if a risky rewrite can start, not to predict two numbers for a website. The deciding fact is that the tests compare no result, not that people skip a replacement step.",
+    "stopsWhere": "It gives the wrong warning when presence is itself the goal, such as a file that must exist for a program to start. Then a generated default is a real improvement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the count falls, and blind visitors hear fewer useful texts\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The checker, the 70 useful texts and the skipped replacement are in the displayed text. Each other result is discussed by its content, such as \"A higher count does not fit\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the first half from the text that each picture now has, and the second half from a comparison of fewer than 50 with 70.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who read the lower count as a better result for visitors learns that \"More useful texts need the step that the developers skip\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is reported only for the skipped steps. The text says that the share is \"an assumption of the question\", so the prediction does not read as a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 20 novices, the missing training and GitHub Copilot, and says that the study \"does not say how often they skip a step\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"search the finished pages for the example text of your tool\" is a check that a player can run on a real site.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The fewer than 50 follows from \"most pictures\" of 100 in the question, and the 70 is in the setup. No new fact of the zoo appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the novices skipped the steps and does not say why they did.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states how filled gaps improve a report and harm the result. The second gives the deciding fact, a text in each picture. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between presence and value also decides whether a coverage number permits a rewrite, which has no pictures and no visitors.", "suggestedFix": "" }
+  ]
+}

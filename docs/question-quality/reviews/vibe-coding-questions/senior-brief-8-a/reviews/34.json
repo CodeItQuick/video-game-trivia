@@ -1,0 +1,40 @@
+{
+  "questionKey": "EZfPgLrFE0OC",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With the failure rate and the causes of the study, how many of 30 programs stay broken after all missing packages and settings are added?",
+  "inferredObjective": "The player can apply a published failure rate to a local case and see that one type of repair removes only part of the failures.",
+  "givenInformation": [
+    "About 68 percent of the programs in the study ran as delivered.",
+    "Half of the failures came from missing packages or settings, and half had other causes.",
+    "The owner has 30 programs and adds each missing package and setting today.",
+    "The question tells the player to assume the rates of the study."
+  ],
+  "explanationOnly": ["The study had 300 programs", "The year of the study", "The first program does not start"],
+  "selectedAnswer": "D",
+  "selectedReason": "About 32 percent of 30 is about 10 failures. The work today repairs half of them, so about 5 stay broken.",
+  "confidence": 0.97,
+  "inferredConcept": "A repair that targets one cause leaves the failures with other causes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["About 68 percent ran as delivered", "Half of the failures came from missing packages or settings", "still fail after his work today"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "His work repairs every failure that comes from a missing package or setting, and no other failure.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "His programs have the rates of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how many programs fail before the repair.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"still fail after his work today\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The study says that half have other causes, and half of 30 is 15.", "assumptions": ["The half refers to all programs"], "contradictsScenario": true, "standing": "wrong", "reason": "The text says half of the failures, not half of the programs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new computer mostly lacks packages, so almost everything works when they are present.", "assumptions": ["Other causes are rare"], "contradictsScenario": true, "standing": "wrong", "reason": "The text gives half of the failures to other causes, which is far more than one program.", "resolvedBy": "" },
+    { "answer": "C", "argument": "32 percent of 30 programs fail, which is about 10.", "assumptions": ["The work today repairs nothing"], "contradictsScenario": true, "standing": "wrong", "reason": "This is the count before the repair. The owner removes the cause of half of these failures.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten failures, less the five that packages and settings repair, leaves five.", "assumptions": ["The rates of the study apply"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses both given rates and the effect of the planned work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

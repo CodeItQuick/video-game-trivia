@@ -1,0 +1,49 @@
+{
+  "questionKey": "d9bRiID9WIQN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A site runs as two copies. A confirmed booking appears in some page loads and not in others. Which fault produces that alternation?",
+  "inferredObjective": "The player can trace a result that changes from load to load to data that each server copy holds separately.",
+  "givenInformation": [
+    "Two copies of the site run, and each page load can reach either one.",
+    "Ana booked on Monday and saw a green confirmation.",
+    "The owner loaded the list ten times on another computer on Tuesday.",
+    "The booking is present in some loads and missing in others.",
+    "Nobody changed a booking since Monday."
+  ],
+  "explanationOnly": [
+    "The site belongs to a pottery studio.",
+    "An AI tool built the site."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If each copy has its own storage, only the copy that took the booking has it. Loads that reach that copy show the booking, and the other loads do not.",
+  "confidence": 0.98,
+  "inferredConcept": "State that is local to one instance gives inconsistent reads when requests are spread over several instances.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "each page load can reach either copy",
+    "The booking of Ana is there in some loads and missing in others"
+  ],
+  "assumedKnowledge": [
+    "A site can save data inside its own running copy or in a store that all copies share."
+  ],
+  "assumptions": [
+    { "text": "The ten loads were spread over both copies.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two copies do not synchronize their bookings with each other.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The booking went to one copy only, so its presence depends on which copy answers the load.", "assumptions": ["The loads reached both copies"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that gives both results with no change to the data.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A store that loses data explains a booking that is missing after a confirmation.", "assumptions": ["The loss shows in some loads only"], "contradictsScenario": true, "standing": "wrong", "reason": "A booking that one shared store lost is missing in every load, but some loads show it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An early confirmation is a common fault, and it makes a green message unreliable.", "assumptions": ["The save failed or came late"], "contradictsScenario": true, "standing": "wrong", "reason": "The booking was saved somewhere, because some loads show it a day later. The order of message and save does not explain the alternation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A browser cache can show an old list without the booking.", "assumptions": ["The owner loaded the list before Monday's booking on this computer", "The browser uses the old list in some loads only"], "contradictsScenario": false, "standing": "wrong", "reason": "A kept list gives the same old result until it is refreshed, and then the new one. It does not explain a mix as well as the two copies do.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fault that accounts for both the loads with the booking and the loads without it.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

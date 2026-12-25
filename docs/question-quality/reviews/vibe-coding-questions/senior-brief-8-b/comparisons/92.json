@@ -1,0 +1,7 @@
+{
+  "questionKey": "oEqvxQUX7+af",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two objectives are almost the same: pick the intermediate value that carries the fault and that the reader can compare with something known. The text tests both conditions, because the entered pay is known but has no fault, and the income after the child amounts has the fault but cannot be judged. The player chooses one line under the limit \"One more line fits\", so practical-application fits. The tax letter in the setup is a clue that still needs a step of thought.",
+  "flags": []
+}

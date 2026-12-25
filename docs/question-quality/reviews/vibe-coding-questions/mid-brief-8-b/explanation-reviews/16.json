@@ -1,0 +1,26 @@
+{
+  "explanationKey": "migVWXwHzekZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Normal operation tells nothing about the reaction to a failure. Cause the exact failure in a safe place and watch the reaction.",
+    "situation": "A team has a nightly backup job and an alert that must reach the phone of the engineer on duty when the job fails. The job succeeded for three months, so nobody ever saw the alert. A test environment has the same job and alert.",
+    "action": "In the test environment, take away the write access of the job to its disk, run it, and see whether the phone gets the alert.",
+    "difference": "The task is to prove an alert for operations staff that never fired, and not to verify a repaired form for visitors. The deciding fact is three months without a failure, and not a corrected password.",
+    "stopsWhere": "It gives no safe advice when no copy exists and the failure does damage, such as real data loss. Then a simulated error or a review of the code must replace the real failure.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A wrong password in the copy causes a refusal, and the page then shows either an error or the old 'Thank you'\" describes the marked check and its two outcomes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks about the password, the copy, the mailbox, the ten messages and the empty name, and the player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a normal message \"no longer meets a refusal\", so the refusal must be caused again before the page can show its reaction.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who looked in the mailbox reads that this shows \"that the mail works today\" and not \"what a visitor sees when it fails again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to test two things after a silent failure: the feature works, and the page tells the truth when it does not.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The past refusal, the correct password and the test copy come from the setup. That a wrong password causes a refusal is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, and the statements about passwords and form fields are about how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"you must make that failure happen\", then gives the deciding fact that the new password ends the refusals.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to cause the failure on purpose decides how to prove a backup alert that never fired.", "suggestedFix": "" }
+  ]
+}

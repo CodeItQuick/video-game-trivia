@@ -1,0 +1,26 @@
+{
+  "explanationKey": "P5MXMa3eC2GD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A result is evidence for a part only if the result could not appear without that part.",
+    "situation": "A shop adds an AI model that sorts support mails by urgency. In the trial week, all urgent mails were at the top. A fixed rule that was there before already moves each mail with the word 'urgent' to the top, and each urgent mail of that week had this word.",
+    "action": "Do not count the trial week as proof for the model. Send urgent mails without that word, and see if they reach the top.",
+    "difference": "Nothing is saved or read back. The deciding fact is an older rule that produces the same order as the model, and the task is to judge a trial of a sorting feature.",
+    "stopsWhere": "It gives no advice on how much evidence is enough. One result that needed the part shows that it worked once, not that it works under load or for each record.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that an imported member 'was not in the code, so the app must save it and read it again', which supports the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twelve members, the restart, the other computer and the filter are displayed. System design and the use of resources are named only as findings of the test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that a member from outside the code can come back only through a save and a read, which is the data layer.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the twelve members after a restart, it says that they can be fixed text and that 'fixed text also survives a restart'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result of the 2026 test stands in its own sentences and matches the claim, and 'It does not prove that this dashboard fails' separates it from the case.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the six coding agents, and it says that the test does not settle the state of this dashboard.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'follow a record of your own through the app' and to ignore the example rows.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that nobody entered or imported a member. The text says that they 'can be' fixed text, so this is an inference and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what the projects failed on and gives no reason for these failures.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says when a result counts as evidence for a part. The second gives the deciding fact, 'Nobody entered the twelve members'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about evidence also decides whether a trial week proves a mail-sorting model, where storage plays no role.", "suggestedFix": "" }
+  ]
+}

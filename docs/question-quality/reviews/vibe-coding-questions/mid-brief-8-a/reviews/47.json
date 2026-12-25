@@ -1,0 +1,34 @@
+{
+  "questionKey": "pQhkepNgGyVD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Import and chart each work alone, but together they move or lose dates. What mismatch between them explains the pattern?",
+  "inferredObjective": "The player can diagnose a mismatch of data format between two parts that each passed their own check.",
+  "givenInformation": ["The import list matches the paper book", "The chart placed ten dates from a calendar correctly", "4 March appears at 3 April, and 5 March at 3 May", "Visits on 20 March are missing", "The fault appears after the connection"],
+  "explanationOnly": ["The kind of practice", "That an AI tool built the parts"],
+  "selectedAnswer": "C",
+  "selectedReason": "Day and month change places: 4/3 becomes 3 April and 5/3 becomes 3 May. For 20 March, 20 has no month, so the visit disappears. One part puts the day first, and the other puts the month first.",
+  "confidence": 0.97,
+  "inferredConcept": "Parts that work alone can fail together when they disagree on the format of the data between them.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Visits on 4 March appear at 3 April", "visits on 5 March appear at 3 May", "visits on 20 March are missing"],
+  "assumedKnowledge": ["Some date formats put the day first, and others put the month first"],
+  "assumptions": [
+    { "text": "The import passes dates to the chart as numbers in text form.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Order\" means the sequence of the visits in the list.", "answer": "A", "removedByText": true, "resolvedBy": "Answer C speaks of how the parts \"write a date\", and the setup shows changed dates and not a changed sequence." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Dates as text sort wrongly, and this is a common chart fault.", "assumptions": ["The fault is in the sequence of points"], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong sort changes the sequence. It does not turn 4 March into 3 April or remove a visit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chart passed its check, so the wrong dates must come from its new source.", "assumptions": ["The import is wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The import list shows the same dates as the paper book.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A swap of day and month explains both moved dates and the missing one.", "assumptions": ["A date with month 20 is dropped"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains all three symptoms and why each part passed alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Different time zones often move dates between systems.", "assumptions": ["The shift is caused by hours"], "contradictsScenario": true, "standing": "wrong", "reason": "A clock difference moves a date by a day at most, not by a month.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

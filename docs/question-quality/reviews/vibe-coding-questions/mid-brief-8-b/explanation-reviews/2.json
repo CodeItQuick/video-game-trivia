@@ -1,0 +1,26 @@
+{
+  "explanationKey": "lf+fdHItSXZo",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault in shared data shows itself only when the test repeats the order of steps that causes it.",
+    "situation": "A nightly import replaces the price list of a web shop at 2 am and takes ten minutes. Some orders from the night have a price of zero. The team tests by placing an order after the import ends, and all orders are correct.",
+    "action": "Start the import in a test copy and place an order while it still runs, because that is the order of events at night.",
+    "difference": "The conflict is between an automatic import and a customer, not two people with an old page. The deciding fact is that the write is half finished, not that a screen holds an old number.",
+    "stopsWhere": "It gives little help when the fault depends on a difference of milliseconds, because a person cannot repeat that order by hand.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It prescribes the marked check: 'open the item on both phones first, and then sell on each'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The phones, the page that stays open, the list of rules and the 2026 test are all displayed. The 100 tasks and eight frameworks are details of the study, not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: 'the second sale can start from a count that is already old', and a count that drops by only one shows the lost sale.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The near miss is the check that opens the second phone late. The text says that this phone then 'loads the new count, and this fault stays hidden'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentences, which report fewer passed checks and data-layer defects as the leading cause. The advice on the order of steps is not presented as its result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 100 tasks and the eight web frameworks. The difference between minimal and convention-heavy frameworks does not change which check the player makes.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Copy the real order of the work when you test shared data' is a thing to do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that two employees sell the same items and keep the item page open all day. The old count follows from how pages work.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given for the study result is data-layer defects as the leading cause, and the claim states it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea about the order of steps, and sentence two gives the pages that stay open all day. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the causing order also decides how to test an import that overlaps with an order, which is a different conflict.", "suggestedFix": "" }
+  ]
+}

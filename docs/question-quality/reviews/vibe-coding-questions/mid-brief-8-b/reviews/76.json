@@ -1,0 +1,47 @@
+{
+  "questionKey": "GxFr0smFIhQ8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "My colleague says that beginners edit by hand because most of the code is wrong. Which observation from the course speaks against that explanation?",
+  "inferredObjective": "The player can tell evidence that contradicts a proposed cause from evidence that agrees with it or does not touch it.",
+  "givenInformation": [
+    "Beginners edit code by hand more often on harder tasks.",
+    "The colleague says that they do so when most of the code is wrong.",
+    "The colleague generates a page again for one wrong price among fifty."
+  ],
+  "explanationOnly": ["The beginners build web pages in a course"],
+  "selectedAnswer": "C",
+  "selectedReason": "If most of the code was wrong, the repairs by hand would be large. Repairs of one or two lines point to code that was mostly right.",
+  "confidence": 0.96,
+  "inferredConcept": "An explanation is contradicted by an observation that it predicts will not occur.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["They edit by hand when most of the code is wrong"],
+  "assumedKnowledge": ["The size of a repair indicates how much of the code was wrong."],
+  "assumptions": [
+    { "text": "The reason of the colleague is that most of the code is wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A beginner makes only a few edits by hand on one page, so small edits mean a small repair.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A record of the total number of lines that a beginner changed by hand on one page." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which record supports the reason of the colleague.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"contradicts the reason\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fewer requests show that beginners left the AI early, perhaps before the code was mostly wrong.", "assumptions": ["Fewer requests mean that the code was good."], "contradictsScenario": false, "standing": "wrong", "reason": "Fewer requests go together with more edits by hand under any reason, so the record does not test this one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Longer work shows that hand edits come from the effort of the task and not from bad code.", "assumptions": ["Time on a page is independent of the amount of wrong code."], "contradictsScenario": false, "standing": "wrong", "reason": "Longer work also fits a page with mostly wrong code, so nothing is contradicted.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tiny repairs show that people edit by hand when little is wrong, the reverse of the claim.", "assumptions": ["The edits on a page are few."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only record that disagrees with what the claim predicts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It speaks directly about faults in the code, which is the subject of the claim.", "assumptions": ["More faults speak against the reason."], "contradictsScenario": true, "standing": "wrong", "reason": "More faults on hard tasks agree with the colleague.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Most edits by hand changed one or two lines\" counts single edits. A beginner who makes forty small edits on one page repairs mostly wrong code, and the record still holds. The answer stays the best one, but the contradiction is weaker than the question says.",
+      "recommendation": "Count for each page: \"On hard tasks, most beginners changed only one or two lines of a page by hand\"."
+    }
+  ],
+  "verdict": "keep"
+}

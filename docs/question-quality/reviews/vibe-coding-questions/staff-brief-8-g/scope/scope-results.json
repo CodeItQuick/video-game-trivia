@@ -1,0 +1,101 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', with '68.3 percent of artifacts ran out of the box in a clean environment'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "claimIds": [
+        "vibe_coding-90"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Systems scored on fixed sets: 'Copilot solved about half of 166 CS1 problems first time' and 'ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 87,
+      "questionKey": "C4dqu80fSCLF",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "A/ehGmyy5Rf9",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The number of forgotten checks that a reminder prevents.",
+          "inEvidence": "The length of agent turns and of the gaps between them.",
+          "standing": "wider",
+          "explanation": "The traces measured time. They did not measure forgotten checks or the effect of a reminder. The setup supplies the forgetting as a fact of the team, so the finding supports only where the long wait starts and not what 'prevents the most forgotten checks'.",
+          "suggestedFix": "Ask for the placement and not for a measured effect: 'At which moment does the reminder come before the long wait, when people already know the check?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Predicts that a reminder at the end of the turn 'prevents the most forgotten checks'.",
+          "inEvidence": "Traces of turn and gap lengths, with no reminder and no measure of forgetting.",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a change that nobody tested. The premises that make the answer follow are given as facts of the team, and a player with the exact finding also puts the reminder before the idle gap, so the belief and the action stay the same.",
+          "suggestedFix": "Replace 'When does this reminder prevent the most forgotten checks?' with 'When is the best moment to show this reminder, before the long wait?'"
+        }
+      ]
+    }
+  ]
+}

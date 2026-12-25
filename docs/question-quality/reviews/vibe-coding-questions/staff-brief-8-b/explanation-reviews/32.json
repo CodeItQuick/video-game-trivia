@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dS6786nwQJCI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Spend limited checks where a wrong result looks the same as a correct one, and spend few where a mistake shows itself.",
+    "situation": "An administrator has one free afternoon. The office printer sometimes prints pale pages. The nightly backup reports \"success\" each day, but nobody has ever restored a file from it.",
+    "action": "Use the afternoon to restore some files from the backup and compare them with the originals. Leave the printer, because users see and report pale pages.",
+    "difference": "The task is the choice of a maintenance check on existing systems, and not the split of a build into requests. The deciding fact is a success message that nobody has tested, and not a chain of calculation steps.",
+    "stopsWhere": "A visible mistake that does great damage before a person can react, such as a wrong payment to all customers. It needs checks before the event, although everybody can see it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One request and one look are enough\" for the pairs, and the places are built \"step by step\", which is the marked division.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the two displayed pages and the three displayed plans, and it identifies each plan by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the difference in visibility: names and pairs appear together, but \"a wrong place is a normal number like any other\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To keep requests for later repairs sounds economical. The explanation says that this plan fails \"because nothing on the page shows that a place is wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text makes no claim about a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask if a wrong result is visible, and to \"spend your checks where you cannot\" see it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one screen with names and pairs, the six steps, the output of places only and the calculation by hand are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The reasons concern how the two pages work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening sentence ties small steps to wrong results that look correct. The next one gives the visible pairs and the single step of that page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The visibility of a mistake decides between the printer and the untested backup.", "suggestedFix": "" }
+  ]
+}

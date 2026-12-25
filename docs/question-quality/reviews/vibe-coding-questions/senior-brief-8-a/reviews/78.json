@@ -1,0 +1,103 @@
+{
+  "questionKey": "b8/iOiKCLk/u",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You compare two halves of a class to see if AI explanations shorten the labs. Which time do you record?",
+  "inferredObjective": "The player picks an outcome measure that matches the goal and not an earlier step or a feeling.",
+  "givenInformation": [
+    "AI explanations felt clearer than compiler messages",
+    "They made the repair faster in only one of six programs",
+    "Labs end late because each student must hand in a repaired program",
+    "Half of the class gets AI explanations, and half gets compiler messages"
+  ],
+  "explanationOnly": [
+    "Why a clear explanation does not always lead to a faster repair"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The lab ends when the programs are repaired. A program that passes its tests is the sign of a finished repair, so this time is the one that holds the labs back.",
+  "confidence": 0.96,
+  "inferredConcept": "Measure the outcome that you want to change, and not a proxy that comes before it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Your labs end late, because each student must hand in a repaired program",
+    "let your labs end earlier",
+    "felt clearer"
+  ],
+  "assumedKnowledge": [
+    "Passed tests are the usual sign that a program is repaired"
+  ],
+  "assumptions": [
+    {
+      "text": "The time to a repaired program decides when the lab ends.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The programs of the course have tests that show a correct repair.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "Answer A itself names the tests of the programs."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The explanation affects only the search for the error, so measure that step.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words 'to learn if the explanations let your labs end earlier' ask for the effect on the end of the lab."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It includes the full path from the error to a working program, which is what each student must hand in.",
+      "assumptions": [
+        "Passed tests mean a finished repair"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the event that the setup names as the cause of the late end.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "To find the line is often the slowest part for a beginner, and an explanation helps most there.",
+      "assumptions": [
+        "The repair takes the same time after the line is found"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A student who knows the line can still need a long time for the repair, so the lab does not have to end earlier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Understanding comes before the repair, and the students can report it easily.",
+      "assumptions": [
+        "A feeling of understanding leads to a fast repair"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "In the study the explanations felt clearer, but the repair was faster in only one of six programs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An early change shows that a student is no longer stuck.",
+      "assumptions": [
+        "The first change is usually correct"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A first change can be wrong, and more attempts can follow it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

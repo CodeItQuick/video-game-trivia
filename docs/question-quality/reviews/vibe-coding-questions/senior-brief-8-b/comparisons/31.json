@@ -1,0 +1,7 @@
+{
+  "questionKey": "uI2OPCTwzX0e",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the shared part behind two wrong results and to correct it there. The reviewer adds the check of all prices, which is a wider statement of the same concept. The answers are actions under the limit \"to change no correct part\", so practical-application fits. The player must calculate that both results contain a price of $60.",
+  "flags": []
+}

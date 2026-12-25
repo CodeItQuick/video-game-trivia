@@ -1,0 +1,7 @@
+{
+  "questionKey": "d9bRiID9WIQN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to go from a record that appears in some loads and not in others to its cause, which is data held separately by each copy. The four answers are causes, so diagnosis fits. The player needs the mixed loads and the two copies from the setup, and must reject the other causes because each of them gives the same result in every load.",
+  "flags": []
+}

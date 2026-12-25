@@ -1,0 +1,124 @@
+{
+  "questionKey": "iDuxOlKKwXMP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A domain expert and a developer each check a risk list from their own side. Which defect does neither of them catch?",
+  "inferredObjective": "The player can find a defect that sits between two reviewers, because one knows what a blank value means and the other knows how the code treats it.",
+  "givenInformation": [
+    "The bridge with the highest risk stands on top.",
+    "The inspector compared 20 bridges from wide to narrow cracks, and the order matched.",
+    "The developer tested the login and the saving.",
+    "The code counts an empty crack size as zero, and the developer finds this normal.",
+    "Inspectors leave the size empty when ice hides a crack.",
+    "The two never talk about empty sizes."
+  ],
+  "explanationOnly": [
+    "The exact number of 20 bridges"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Ice leads to an empty size, the code turns the empty size into zero, and zero sorts to the bottom. The developer saw the rule but not its meaning, and the inspector knows the meaning but not the rule.",
+  "confidence": 0.97,
+  "inferredConcept": "A defect survives separate reviews when its discovery needs knowledge from two people who do not share it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the code counts an empty crack size as zero, and this looks normal to him",
+    "Inspectors leave the size empty when ice hides a crack",
+    "The two never talk about empty sizes"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The list ranks risk by crack size, so a zero goes to the bottom.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 20 bridges of the inspector all had a crack size, because she sorted them from wide to narrow.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The login test also covers a visit to the list without a login.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup that the developer tried to open the list without a login"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer B also covers a wide crack that ice hides, because that bridge stands below one with a measured narrow crack.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"from wide to narrow cracks, and the app gives the same order\" show that B names the order that the inspector checked"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A test of the login often tries only a correct and a wrong password. A direct visit to the page can still be open.",
+      "assumptions": [
+        "The developer did not try the list without a login"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says that the login was tested and gives no sign of a gap there, but it does show the cause of the fault in C.",
+      "resolvedBy": "A statement that the developer tried the list without a login"
+    },
+    {
+      "answer": "B",
+      "argument": "If the wide crack is under ice, its size is empty and the bridge falls below a narrow one.",
+      "assumptions": [
+        "The wide crack has no recorded size"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "For recorded sizes, the comparison of the inspector catches this. It passes only in the ice case, which C names directly.",
+      "resolvedBy": "The word \"measured\" before the cracks in B"
+    },
+    {
+      "answer": "C",
+      "argument": "The setup gives each link: ice, an empty field, a zero, a low rank, and two people who never compare what they know.",
+      "assumptions": [
+        "A zero sorts to the bottom"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault whose cause is in the code of the setup and that both checks demonstrably miss.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A save can lose data in a rare case that a short test does not reach.",
+      "assumptions": [
+        "The test of the saving missed the case"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developer tested the saving, and nothing in the setup points to a loss of data.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "\"A bridge with a wide crack stands below one with a narrow crack\" is also literally true when ice hides the wide crack, so B overlaps with C. C stays better because it names the unchecked case.",
+      "recommendation": "Say in B that both cracks are measured."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The developer tests the login\" does not say that he tried the list without a login. The question asks what \"can\" pass, and an experienced player knows that such a gap is common, so A keeps a weak argument.",
+      "recommendation": "Say that the developer tests that the list opens only after a login."
+    }
+  ],
+  "verdict": "keep"
+}

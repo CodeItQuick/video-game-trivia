@@ -1,0 +1,70 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [
+    44,
+    54
+  ],
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "setup": "An AI tool built a booking page. Its only test opens the page and compares one picture with the design. You change three copies. In copy A, the Cancel button looks the same, but a press on it does nothing. In copy B, this button moves below the calendar. In copy C, a press on Book saves the wrong day.",
+      "question": "Which copies does the test reject?",
+      "correctAnswer": "Copy B, and no other",
+      "wrongAnswers": [
+        "Copy A and copy B",
+        "Copy A and copy C",
+        "Copy A, copy B and copy C"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "setup": "A nurse who cannot write code built a stock app for her clinic with an AI tool. It took her 13 hours. She wrote eight requirements from the daily work of her clinic. She tried each one on the real stock, and the app met all eight. Now a manager wants the app in six clinics on Monday. He says: \"It met every requirement, so it is ready for all of them.\"",
+      "question": "Which fact makes her check say less about the other five clinics than about hers?",
+      "correctAnswer": "The nurse took the requirements from her daily work",
+      "wrongAnswers": [
+        "The build of the app took only 13 hours",
+        "The nurse who tried the app cannot write code",
+        "The check covered only eight requirements"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-31",
+          "claim": "Domain experts with little or no coding experience can build working single-purpose tools quickly: an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app meeting all eight requirements in about 13 hours",
+          "grade": "moderate",
+          "boundary": "2026 case reports written by the builders, one with Claude Code on Claude Sonnet 4.6. Self-evaluated, narrow scope, and silent on long-term upkeep"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI tool redraws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "correctAnswer": "The tool lists the differences, and you write the instructions",
+      "wrongAnswers": [
+        "You list the differences, and the tool writes the instructions",
+        "You list the differences, and you write shorter instructions",
+        "The tool does both jobs, and it starts from your last map"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    }
+  ]
+}

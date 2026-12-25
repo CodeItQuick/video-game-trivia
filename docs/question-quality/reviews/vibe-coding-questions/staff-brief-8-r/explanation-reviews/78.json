@@ -1,0 +1,81 @@
+{
+  "explanationKey": "k8q1xeNBrzPu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An AI's account of a fault is a claim. Compare it with what you asked for, find out whether the request or the code is wrong, and change only that part.",
+    "situation": "A warehouse lead asked an AI for a weekly file with the text \"List each order that we shipped this week.\" The lead now misses the orders that customers sent back unshipped at the door. The AI says that the export code has a bug and offers to rewrite it. The file holds every shipped order and no other order.",
+    "action": "Read the request against the file. The code does what the request says, so reject the offered rewrite and add the refused orders to the request.",
+    "difference": "The task is to judge a proposed code rewrite for a report, and the deciding fact is that the output already matches the request. The request is therefore the part to change, which is the opposite repair from the ticket page.",
+    "stopsWhere": "It gives no advice when the request is silent or ambiguous about the case, because the comparison then shows no wrong part. A person who owns the rule must first decide what is wanted.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The code breaks a request that is already right\" supports both halves of the marked answer: correct the code and leave the request.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The valid card number, the membership, the rule for members, the question to the museum and the second explanation are all in the displayed text. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the chain of reasons: the request covers \"each visitor with a valid card number\", Mia \"entered one\", so the fault is in the code.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who wanted a rule for members reads that it \"does not help, because the page knows only the card number and cannot see who is a member\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In the 2025 studies\" marks the finding, and it stays within the claim that repair by prompts alone is unreliable and that debugging leads back to manual work. The advice comes after \"Next time\" and does not read as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year and says \"small studies of a few builders, so your request and your page decide here\". The unnamed models and the 3D simulator do not change how a player uses this answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence is a usable habit: \"read your request again, and then change the part that is wrong\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the number is all that the page knows, that the number of Mia is valid, and that the request gives the discount for a valid number. The explanation uses no other scenario fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The sentence on the studies reports what happened to the builders and gives no cause for it. The causes in the other sentences are about the ticket page, not about a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the idea that an explanation is \"a claim that you check against your request\". The second gives the deciding fact, that the request covers each visitor with a valid card number.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The comparison of the explanation with the request also decides the warehouse export, where it leads to a change of the request and not of the code.",
+      "suggestedFix": ""
+    }
+  ]
+}

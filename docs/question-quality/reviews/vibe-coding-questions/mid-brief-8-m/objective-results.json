@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to divide the jobs of a loop between the tool and the person from the results of two trials. The text tests this, because the correct lists and the worse map in trial 1 separate the two jobs, and trial 2 shows which job costs the time. The answers are plans for trial 3 under a goal of quality and time, so practical-application fits. The setup gives all the data, so no study result is necessary.",
+      "flags": []
+    }
+  ]
+}

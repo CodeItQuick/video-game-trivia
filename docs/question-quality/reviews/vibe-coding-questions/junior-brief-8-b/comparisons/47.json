@@ -1,0 +1,7 @@
+{
+  "questionKey": "MEJqVnYCYmMP",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements say that two parts can pass alone and fail together. The reviewer names the reason more narrowly, as test input in another format than the real input, and the marked answer says the same. The question asks what \"the two passed checks and the new chart show together\", so evidence-interpretation fits. A diagnosis is also possible, but the written type is one of the two.",
+  "flags": []
+}

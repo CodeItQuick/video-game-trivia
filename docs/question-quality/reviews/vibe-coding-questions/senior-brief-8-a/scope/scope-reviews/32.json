@@ -1,0 +1,100 @@
+{
+  "questionKey": "lY/ea8E4PoYM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A spreadsheet for a swim coach, compared with a test of AI agents on finance spreadsheets.",
+      "inEvidence": "Agents that build a whole spreadsheet model from a request, on end-to-end finance tasks, plus GPT models on small problem statements.",
+      "standing": "match",
+      "explanation": "The setup says 'finance spreadsheets', so the player sees what was tested. The swim spreadsheet is one specific case of a spreadsheet built from a request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The results got worse when a spreadsheet chained more than a few calculations. The swim spreadsheet has a chain of 2.",
+      "inEvidence": "'the result degrades once the model chains more than a few calculations'",
+      "standing": "match",
+      "explanation": "The condition is the length of the chain in both. A best time followed by one sum is a chain of 2, which is not 'more than a few'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The length of the chain is used 'to judge if the swim spreadsheet needs the split' into six requests.",
+      "inEvidence": "The claim reports the quality of the result against the length of the chain. It reports nothing about a split into separate requests.",
+      "standing": "wider",
+      "explanation": "The question takes for granted that a split is the remedy for a long chain. The claim does not give the fact that separate requests improve the result.",
+      "suggestedFix": "End the question with 'to judge if the swim spreadsheet is in the range where the results got worse?'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Longer chains go with worse results.",
+      "inEvidence": "The result 'degrades' as the model chains more calculations.",
+      "standing": "match",
+      "explanation": "Both say that quality goes down when the chain gets longer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names finance spreadsheets and gives the limit only as 'more than a few'.",
+      "inEvidence": "Finance tasks with 18 agents, and a study with inconsistent models. No exact threshold is given.",
+      "standing": "match",
+      "explanation": "The setup keeps the vague threshold of the claim and invents no number. The answer 2 is below any reading of 'more than a few'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player picks a length to compare with the test. The question does not promise a correct spreadsheet.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "'compare with the test' asks for the right input to a judgment, and does not state a sure result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks', with evaluations of GPT models on small problem statements and modeling assessments"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A long chain is a reason to split the work into separate requests.",
+      "inEvidence": "Results were worse on models with longer chains. No split was tested.",
+      "severity": "minor",
+      "explanation": "'needs the split' implies that the split helps. The correct answer is only the length of the chain, and here it speaks against the split, so the answer does not depend on that effect.",
+      "suggestedFix": "Replace 'needs the split' with 'is in the range where the results got worse'."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One swim spreadsheet is compared with the test.",
+      "inEvidence": "A result across many tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a length to compare, and predicts no result for this spreadsheet.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The results 'got worse' above a few chained calculations.",
+      "inEvidence": "The result 'degrades' above a few chained calculations.",
+      "severity": "none",
+      "explanation": "The setup reports the trend in the same strength as the claim, and does not say that each long chain fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "Scores across tasks.",
+      "severity": "none",
+      "explanation": "The spreadsheet does not exist yet, so the question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding on finance spreadsheets guides a sports spreadsheet.",
+      "inEvidence": "Finance tasks, and also small problem statements and modeling assessments.",
+      "severity": "none",
+      "explanation": "The setup names the finance source, and the claim itself speaks of spreadsheet models in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

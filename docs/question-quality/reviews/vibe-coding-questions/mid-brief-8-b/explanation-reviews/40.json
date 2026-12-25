@@ -1,0 +1,26 @@
+{
+  "explanationKey": "n/UbdAWbKJwT",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When two parts need different things from one shared source, a change of the source moves the fault from one to the other. The way out is to separate what they share.",
+    "situation": "Two teams use one shared test database. The billing team needs it empty before each run, and the reporting team needs a year of sample orders in it. Each week one team resets it and the runs of the other team fail. The billing team proposes a rule that nobody edits the reporting code.",
+    "action": "Reject the rule as a solution, because the reporting runs depend on the data and not only on their code. Give each team its own database.",
+    "difference": "The task is to choose an arrangement between two teams, not to predict the result of one edit. The deciding fact is the opposite need for data in a database, and no value in a file changes.",
+    "stopsWhere": "It gives wrong advice when one shared value can satisfy both parts, for example when one part accepts any wait. There a single better value is simpler than a split.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The long wait is correct for the menu and wrong for the search\" gives exactly the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the shared file in another folder, the limit on the search folder and the long wait from the setup. \"The fourth time\" is the three earlier repairs plus this one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the search breaks although its folder is untouched: it \"also depends on a value outside that folder\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that an unchanged folder keeps the search safe is met by \"Unchanged search files do not help when the value that they read changes\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text contains no study and no measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look for what two parts share when a fault moves between them, and to consider a separate value for each.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The opposite needs, the shared file, its location and the new long wait are all in the setup. The separate wait times are a proposal and not a fact of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes that it names concern how the menu and the search read a value, and no research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states the conflict over one shared place. The second gives the deciding fact, a value outside the protected folder.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The conflict over a shared source, with separation as the way out, decides the case of the two teams and their database.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NKfDrf+Lvbu9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A better result proves the effect of a method only if the groups were alike before the method started. If a choice formed the groups, the result also shows that choice.",
+    "situation": "A support desk has a new chat bot. The dispatcher sends it the tickets that look simple and gives the rest to people. The bot closes its tickets in half the time, and the manager wants to give it all tickets.",
+    "action": "Do not credit the bot with the speed yet. Send tickets to the bot and to people by a draw for some weeks, and compare the times then.",
+    "difference": "The task is to decide about the extension of a tool. The deciding fact is that a dispatcher sorted the work by difficulty, and not that people chose a habit for themselves.",
+    "stopsWhere": "With a draw among only four people, chance can put the two strongest in one group. The groups are then not alike, and the result proves little in spite of the draw.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A draw makes the two groups alike on average before the work starts\" supports the result with the draw.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the free choice, the detailed plans, the class of last year and the study of 50 students, and all of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that after a draw \"the plan is the main thing that differs\", so a difference in the apps points to the plan.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The result with a free choice fails because \"Students who choose a plan can already be stronger\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result is given as an association that \"does not prove that the plan was the cause\". The advice to keep a plan has its own reason and is not given to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 50 senior students and the missing proof of a cause. The other studies in the boundary are not used, so their limits change nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask who chose the habit before you credit the habit with the result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Stronger students and \"possibly another AI tool\" are named as possibilities and not as facts of the course. The answers already say how each group was formed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no cause for the link between planning and setbacks, and it says that the link does not prove one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the problem of a habit that people choose, and the second says what the draw changes. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for groups that are alike at the start also decides how to judge a bot that received only simple tickets.", "suggestedFix": "" }
+  ]
+}

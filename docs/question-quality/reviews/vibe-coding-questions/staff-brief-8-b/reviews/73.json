@@ -1,0 +1,40 @@
+{
+  "questionKey": "ZGlTdgjuyfZv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A developer trusts the word of the AI that a backup works. Which direct check proves that documents can be recovered, and does no harm?",
+  "inferredObjective": "The player can choose a safe restore test in place of a statement from an AI.",
+  "givenInformation": [
+    "An AI built the nightly backup",
+    "The developer asked the AI three times and then closed the ticket",
+    "The habit is to hand checks to the AI and not look at the output",
+    "A restore replaces each document on the server with the copy from last night",
+    "The lawyers change documents all day"
+  ],
+  "explanationOnly": ["A study found the habit", "The third yes was longer"],
+  "selectedAnswer": "D",
+  "selectedReason": "A person opens restored documents, which proves recovery. The empty server protects the work that the lawyers did today.",
+  "confidence": 0.97,
+  "inferredConcept": "Verify a recovery process by an actual recovery in an isolated place.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["A restore replaces each document on the server with the copy from last night", "The lawyers change documents all day", "rather than look at the output themselves"],
+  "assumedKnowledge": ["A backup is proven only when a restore works"],
+  "assumptions": [
+    { "text": "A restore on the live server deletes the changes of the day.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A test must not destroy the current work of the firm.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ten opened documents are a reasonable sample of the backup.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An independent reader can find an error that the first AI missed.", "assumptions": ["Correct code is proof of a usable backup"], "contradictsScenario": true, "standing": "wrong", "reason": "It hands the check to an AI again, and no document is recovered.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It tests the real server and the real restore, and a person opens the results.", "assumptions": ["Loss of the morning work is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "At noon the restore overwrites each document that the lawyers changed since last night.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person checks real output, and a very small backup is a quick sign of failure.", "assumptions": ["Equal size means readable files"], "contradictsScenario": false, "standing": "wrong", "reason": "A file of the correct size can be damaged, so size does not show that a document comes back.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It does the actual recovery, a person looks at the result, and the live documents stay untouched.", "assumptions": ["An empty server is available for the test"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both parts of the question and avoids the damage that the setup describes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

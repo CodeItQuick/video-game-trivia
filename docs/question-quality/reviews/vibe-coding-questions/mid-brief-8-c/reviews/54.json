@@ -1,0 +1,96 @@
+{
+  "questionKey": "zqskfsV4AqgJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The colleague knows that additions work less often on the code of the model than on the code of a developer. From this he concludes that the club must build a new app. Which comparison that nobody made does this conclusion depend on?",
+  "inferredObjective": "The player can see that evidence about one pair of options does not support a choice between a different pair, and can name the comparison that fits the decision.",
+  "givenInformation": [
+    "The model built the present member list, and the list works.",
+    "The club now wants event sign-up too.",
+    "The same ten small additions worked nine times on the list of a developer and six times on the list of the model.",
+    "The colleague wants one new app for both parts."
+  ],
+  "explanationOnly": [
+    "The type of club."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The real choice is to extend the present list, which the model wrote, or to build a new app. The trial never tried a new app, so the comparison of these two options is absent.",
+  "confidence": 0.95,
+  "inferredConcept": "A decision between two options needs evidence that compares those same two options.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "An AI model built the member list of a garden club",
+    "tried",
+    "one new app for both parts is the better plan",
+    "to support this plan"
+  ],
+  "assumedKnowledge": [
+    "A weak result for one option does not show that an untested option is better."
+  ],
+  "assumptions": [
+    {
+      "text": "The alternative to the new app is an addition to the present list of the model.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the model built the list of the club, that it works, and that the club wants sign-up too."
+    },
+    {
+      "text": "The trial has no result for a new app.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup describes additions to two existing lists only."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how to make the claim \"the model does worse on its own code\" more certain.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for support of \"this plan\", and the plan is the new app."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Nine against six out of ten is a small sample, so more additions make the first half of the argument firm.",
+      "assumptions": ["A firm gap between the two lists is enough to justify a new app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A certain gap between the two lists still says nothing about how well a new app works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the club builds a new app, the size of the requests can decide if the build succeeds.",
+      "assumptions": ["The choice of a new app is already made."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It compares two ways to carry out the plan, and the plan itself is still in question.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "These are the two real options of the club, and only one of them has a result.",
+      "assumptions": ["The club extends its present list if it does not build a new app."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only comparison that sets the plan against the present list of the club.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The list of the developer gave the best result, so a new app must beat the strongest known case.",
+      "assumptions": ["The club can extend the list of the developer."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list of the club is the one that the model built, so the list of the developer is not the option that the plan replaces.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

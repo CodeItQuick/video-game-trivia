@@ -1,0 +1,7 @@
+{
+  "questionKey": "w+H6JTsqurR1",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a visible intermediate result from a description of the work, and the reviewer names the source data beside the derived output. Both ask the player to recognize what lets a reader see the filled months, and the answer \"The steps in words\" tests the difference directly. The choice of an addition for one reader also fits practical-application, but \"Which addition gives this reader the visible step\" asks what counts as a visible step, so conceptual-understanding fits as well. The study result is given and is not necessary for the answer.",
+  "flags": []
+}

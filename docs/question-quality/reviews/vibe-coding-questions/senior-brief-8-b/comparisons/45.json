@@ -1,0 +1,7 @@
+{
+  "questionKey": "p76mAKuwLFqm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks why a small first release missed a fault, and the reviewer names the reason: the trial group lacked a kind of user that the full release has. The reviewer states the lesson and the author states the task, for the same concept. The answers are causes of a known outcome, so `diagnosis` fits. The failures at night, the first try and the share of 300 in 2,000 rule out the other causes by reasoning.",
+  "flags": []
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "dPTgCGzLUPZf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four in ten generated apps have a fault that nobody can see. If a designer picks the best-looking of three for each museum, does the count of broken deliveries change against one try each?",
+  "inferredObjective": "The player can see that several attempts help only when the selection can detect the fault.",
+  "givenInformation": [
+    "Six of ten apps were correct, and four lost entries after a restart",
+    "Nobody could tell them apart on the screen",
+    "50 museums each get one app, picked from three by its look",
+    "Nobody restarts an app before the pick"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The look says nothing about the fault, so the pick is random for this fault. Each museum keeps a chance of about four in ten, the same as with one try.",
+  "confidence": 0.96,
+  "inferredConcept": "More candidates improve the outcome only if the selection criterion relates to the quality that you want.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["On the screen, nobody could tell the four from the six", "a designer will pick the one that looks best", "Nobody will restart an app first"],
+  "assumedKnowledge": ["A choice that is unrelated to a property leaves the rate of that property unchanged"],
+  "assumptions": [
+    { "text": "The good look of an app has no relation to the hidden fault", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool keeps about the same fault rate for the museums", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Count all broken apps that the tool produces, and not the museums that receive one", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for \"the number of museums with a broken app\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The best of three beats a typical one on what the designer judges.", "assumptions": ["A better look means fewer faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The screen does not separate correct apps from broken ones, so the pick is above average only in look.", "resolvedBy": "" },
+    { "answer": "B", "argument": "150 apps contain about 60 broken ones, against 20 of 50.", "assumptions": ["Each broken app reaches a museum"], "contradictsScenario": true, "standing": "wrong", "reason": "Each museum still gets one app, with the same chance of a fault.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Three broken in a row happen in about 6 of 100 cases, so nearly every museum has a good candidate.", "assumptions": ["The designer picks the good candidate"], "contradictsScenario": true, "standing": "wrong", "reason": "The designer cannot see which candidate is good, so its presence does not help.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A pick by look is a random pick for a fault that nobody sees.", "assumptions": ["Look and fault are unrelated"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the stated invisibility of the fault and the missing restart.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

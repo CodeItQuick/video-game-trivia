@@ -1,0 +1,81 @@
+{
+  "explanationKey": "2/c0ETVNSQAx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A written copy of the present names or counts goes stale when the world changes, and a rule that does not name them stays true.",
+    "situation": "A team writes the on-call guide for a payment service. One draft line says \"Call Ana or Tom at night\". Another says \"Call the person that the duty calendar shows\". Tom leaves next month, and nobody owns the guide.",
+    "action": "Use the line that points to the duty calendar, or name a person who corrects the line with the names when the team changes.",
+    "difference": "The task is to write a procedure for people in an incident, not to find a bad line in a file for AI sessions. The deciding fact is that a person leaves and the guide has no owner, not that a location is added.",
+    "stopsWhere": "It gives the wrong advice when the present list is a deliberate limit, such as \"Only Ana and Tom can approve refunds\". There a general rule would let in people who must stay out.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"North and South\" is a list of the stations of today and that a session in spring \"leaves West out of the home page\". This supports the marked sentence, and the three others are described as still true.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": false,
+      "reason": "The words \"'One station' in the first answer\" name an answer by its position. The player sees the answers in a random order, so the first answer on the screen can be a different one.",
+      "suggestedFix": "Replace \"in the first answer\" with words from that answer, such as \"in the sentence on the start of a rental\"."
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: the sentence lists the present stations, so a session that follows it after the opening omits the new one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The words \"one station\" attract a player because they resemble the old faulty line. The explanation says that they \"look like the old mistake\" but are \"a rule for one rental\" that \"stays true with three stations\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The explanation reports no research. It reasons from the station scenario only.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence list is empty, so there is no boundary to repeat.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells the player to \"look for names and counts that can change\" in a project file, and to write the rule or plan who corrects the line.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The third station, the same rules and the file that nobody edits are all in the setup. That the database \"can hold West too\" is knowledge about databases, not a new fact of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "There is no research finding, so no cause is attached to one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence contrasts a note of the present state with a note that gives a rule. The second applies it to the decisive words \"North and South\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The contrast between a present list and a rule decides which line to keep in an on-call guide, which is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "questionKey": "xGRvG6FjD5wb",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A tool did well on a blog in a well-known framework. With one afternoon, which small experiment best shows if it helps with our stock code in a rare framework?",
+  "inferredObjective": "The player designs a small trial of an AI tool that keeps both the real task and the real technology.",
+  "givenInformation": [
+    "The demo was a photo blog in a popular framework, and it worked.",
+    "The team writes server code for warehouse stock in an old framework that few people know.",
+    "The framework cannot change.",
+    "The trial has one afternoon."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only trial with the real framework, the real subject and the real activity of code writing, and it fits in an afternoon.",
+  "confidence": 0.95,
+  "inferredConcept": "A trial predicts real use best when it is a small sample of the real work under its real constraints.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Your team writes the server code for warehouse stock in an old framework that few people know",
+    "one afternoon for a trial",
+    "in your warehouse work"
+  ],
+  "assumedKnowledge": [
+    "AI tools often do worse with technology that has little public code.",
+    "A good trial resembles the work that it must predict."
+  ],
+  "assumptions": [
+    {
+      "text": "The work for the tool is to write stock code in the old framework.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "One stock function is small enough to build and check in an afternoon.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It covers all the stock rules, so it shows if the tool understands the business.",
+      "assumptions": [
+        "The result in the popular framework carries over to the old one."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The team cannot use the popular framework, and the trial leaves out the main risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Known answers make the score exact, and ten questions sample more of the framework than one function does.",
+      "assumptions": [
+        "Correct answers to questions predict correct code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The work is to write code. Facts about a framework do not show that the tool can build working stock code with it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It tests the actual job at a small size, and the team can judge the result.",
+      "assumptions": [
+        "The function is typical of the stock code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "No other trial keeps the framework, the subject and the activity together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Only the framework changes from the demo, so the comparison isolates its effect.",
+      "assumptions": [
+        "The effect of the framework is the only unknown."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A blog has no stock rules, so it says less about warehouse work than a stock function in the same framework.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the trial predicts the use of the tool in the warehouse work",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

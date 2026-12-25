@@ -1,0 +1,41 @@
+{
+  "questionKey": "WLhAudS2KPp+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The theater runs the app without the settings file that holds the payment key. What happens to the card and the money at the first sale?",
+  "inferredObjective": "The player can trace a missing setting through a silent fallback to its effect on a real sale.",
+  "givenInformation": [
+    "The payment key is in a hand-made settings file.",
+    "Without a key, the app uses test mode.",
+    "Test mode accepts each card and moves no money.",
+    "The theater does not get the settings file.",
+    "A visitor buys a ticket for 20 euros."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "No settings file means no key, no key means test mode, and test mode accepts the card but moves no money.",
+  "confidence": 0.98,
+  "inferredConcept": "A silent default for a missing setting turns a configuration gap into a failure that looks like success.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["With no key, the app uses the test mode", "accepts each card and moves no money", "gets all files except your settings file"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The theater does not add a key of its own before the first sale.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app treats an absent settings file in the same way as an absent key.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The app cannot run at all when its settings file is absent.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says \"With no key, the app uses the test mode\", and that the theater starts the app and a visitor buys a ticket." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The fallback mode says yes to the card and takes nothing, so the visitor keeps the money.", "assumptions": ["No key reached the theater"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows link by link from the described fallback.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A payment service normally rejects a request that has no valid key.", "assumptions": ["The app contacts the live service"], "contradictsScenario": true, "standing": "wrong", "reason": "The app goes to test mode, which accepts each card.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many apps stop with an error when a required setting is absent, and that is the safer design.", "assumptions": ["The app checks for the key at the start"], "contradictsScenario": true, "standing": "wrong", "reason": "This app has a fallback in place of a stop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "You made the app with your own payment key, so sales at the theater can land in your account.", "assumptions": ["Your key travels with the files"], "contradictsScenario": true, "standing": "wrong", "reason": "The key is in the one file that the theater did not get.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

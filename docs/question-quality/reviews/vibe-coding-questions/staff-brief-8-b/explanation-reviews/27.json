@@ -1,0 +1,26 @@
+{
+  "explanationKey": "G+YuwirSWeyv",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Experience with one kind of work supports a statement only about that kind. Work of an untried kind needs a small trial before you commit to it.",
+    "situation": "A support team tested an AI assistant on 200 questions about opening hours, and nearly all replies were correct. The manager wants to switch it on for opening hours and for refund disputes. No refund dispute was in the test.",
+    "action": "Switch it on for opening hours now. Run a test with refund disputes before a decision about them.",
+    "difference": "The task is the release of an assistant by topic, and not a promise of dates. The deciding fact is which topics the test covered, and not which parts have a known duration.",
+    "stopsWhere": "Work where a trial costs as much as the work itself, such as a one-time move of an office. The principle then gives no way to commit before the work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You can promise the four screens tomorrow\" and \"a trial of each one comes before its date\" are the two halves of the marked promise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four screens, the links, the release, the fee and the three rejected promises are all displayed. The study sizes support the finding that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: a similar screen has a known duration, and the links and the release \"depend on systems that the first eight screens never touched\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The date after the trials is the careful choice that attracts a player. The explanation says that it \"leaves the shop with nothing tomorrow, although you know how long the screens take\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice comes from the scenario. \"The finding comes from\" opens the part about research, which claims only the main bottleneck after the first version, as the evidence does. \"Next time\" returns to advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 22 members of product teams, the 85 surveyed users and the years 2025 and 2026. The missing model names change nothing for the promise.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to list the systems that invented data replaced, and to give each one a trial and a date.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The invented data, the untried parts, the separate dates, the payment for late parts and the start of the plan tomorrow are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that connections and the release were the bottleneck, and gives no reason why the teams met it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that the speed of one kind of work says little about an untried kind. Sentence two applies the known duration of a similar screen.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between tried and untried kinds of work decides which topics an assistant can handle now.", "suggestedFix": "" }
+  ]
+}

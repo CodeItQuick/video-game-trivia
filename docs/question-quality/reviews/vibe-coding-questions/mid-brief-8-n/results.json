@@ -1,0 +1,42 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202371940",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:46:35.870Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recompute a small result by hand to discover a silent rule for missing data.",
+      "inferredConcept": "A plausible total can hide a silent substitution for missing data, and a few small cases with a known answer expose it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The bread class has the ratings 5, 5 and none, and the report shows 4.3",
+        "The soup class has 1, 1 and none, and the report shows 1.7"
+      ],
+      "assumedKnowledge": [
+        "How to compute an average"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

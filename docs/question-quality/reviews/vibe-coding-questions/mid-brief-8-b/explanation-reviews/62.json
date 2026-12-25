@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sBhI8CMFNa+R",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A return to the old version repairs only what you still control. So find the effects that you cannot take back, and check them before they happen.",
+    "situation": "A team plans a database change with two steps. One step turns on a new search screen, which a switch can turn off again. The other step deletes a column of old customer notes, and no backup of the column exists. The team must choose the order of the steps.",
+    "action": "Turn on the search screen first. Hold the deletion until somebody has checked that nothing needs the notes.",
+    "difference": "The task is to order the steps before a release, and not to count the damage after one. The deciding fact is a deletion with no backup, and not a departure time.",
+    "stopsWhere": "It gives no advice when every effect is out of reach at once, such as a live payment, because then no output can go first as a safe trial.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the web pages \"show the correct amounts again\" and that no app can change the letters of Monday and Tuesday. This is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The web pages, the driver, the time of six and the discovery at noon on Wednesday are all displayed facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It divides the bills by control: the pages \"belong to the company\", and the letters of two days \"left at six on those days\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who also counted Wednesday learns that those letters \"are still in the building at noon, so the old app corrects them before the driver comes\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly \"No study is behind this answer\", so the advice cannot pass for a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to mark each output that cannot be taken back before a release and to hold it for a check.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the Wednesday letters are still in the building follows from the daily trip at six and the discovery at noon. It is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported. The reasons come from the timeline of the scenario.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening gives the limit of a switch back, and the next sentence says what the company still controls at noon on Wednesday.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The division between effects that can and cannot be taken back decides the order of two steps in a database change, which is a planning task.", "suggestedFix": "" }
+  ]
+}

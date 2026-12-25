@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IyHpd9351FqI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Put the strongest relevant skill where a mistake stays hidden, and not where everybody sees the mistake at once.",
+    "situation": "A senior engineer has one free hour before a release and can review one of two changes. One change moves the menu, and each tester opens the menu daily. The other change alters how old backups are deleted, and nobody looks at the backups until a restore is necessary.",
+    "action": "Review the change to the backup deletion, and let the testers find the faults of the menu.",
+    "difference": "The task is to spend one expert's limited review time, not to divide building work between two people. No comparison of skill decides it. The fact that decides is which fault the daily testers cannot meet.",
+    "stopsWhere": "It gives weak advice when the visible mistake is the severe one, such as a public page that shows private data. Everybody can see that fault, but the harm is done before somebody corrects it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the fee page needs the better builder\" together with the unequal computer science results leads to Ines, and the study result supports the same direction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed December check, the equal scores and the visible card. Writing skill as a second predictor is a research finding, not an invented part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two reasons: a wrong fee \"stays unseen until December\", and computer science is the only score that separates the two students.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the tool to remove the need for skill reads that \"a tool that writes the code does not make these results unimportant\", directly after the finding that shows it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is limited to what predicted success. The assignment rule is in the voice of the author, and \"a better chance, and not a guarantee\" prevents an overclaim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 study of 100 students. The players of the scenario are students too, so the population needs no further warning.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"match the strongest skill to the mistake that nobody else can see\" and \"compare some fees by hand\" are both usable at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Who checks what, and the scores, are in the setup. That a wrong fee costs more than a wrong opening hour is ordinary knowledge, and the answer does not depend on it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the effect \"stayed after the study took general thinking skills into account\", which the claim says, and it does not say why computer science helps.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule about hidden mistakes, and the second gives the fact that makes the fee page the hidden one.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about unseen mistakes also decides where one reviewer spends a single hour, without two builders to compare.", "suggestedFix": "" }
+  ]
+}

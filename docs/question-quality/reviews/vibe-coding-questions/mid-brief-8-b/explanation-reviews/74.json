@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EhmVSxdBdtmP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check gives evidence only about the behavior that its cases exercise, and only when it observes the program itself against an independent result.",
+    "situation": "A team must sign off a backup tool before a release. The nightly log says \"backup complete\" each day. The tool has separate paths for small files, large files and locked files, and the log covers only small files. The team has one afternoon.",
+    "action": "Do not read more logs. Restore one small, one large and one locked file, and compare each with the original.",
+    "difference": "The task is the sign-off of a recovery tool, with no expert and no calculation by hand. The deciding fact is that a success message is a statement by the tool and not a restored file.",
+    "stopsWhere": "It gives no advice when the paths of the program are unknown, because nobody can then choose a case for each path. A random sample of real cases is better there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Choose them to use each of the five rules\" and \"Her amounts come from her own knowledge\" both support ten orders across the rules, worked out by hand.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The hour, the ten orders, the orders of last week, the thirty orders with steps and the wrong last summary are all displayed. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: \"only a case that uses a rule tests that rule\", and her amounts are independent and are compared with the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the orders of last week reads that they \"are real, but almost all of them test the first rule again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It also calls the ten orders \"strong evidence and no proof\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"spend expert time on hand-made results for the cases that differ\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Ten orders in an hour follows from six minutes for each order. The setup gives the use of the first rule and the wrong summary.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that only a case that uses a rule tests it. Sentence two applies it to the hour, the ten orders and the five rules.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides how to sign off a backup tool, where the task and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

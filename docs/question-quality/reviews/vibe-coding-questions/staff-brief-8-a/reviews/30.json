@@ -1,0 +1,40 @@
+{
+  "questionKey": "RWw87UsHnIXz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After a request to raise one month's total by $50, that month is right and two others are $50 too high. What did the change do?",
+  "inferredObjective": "The player can use the size of an error to see that an AI forced the requested number and did not repair the cause.",
+  "givenInformation": [
+    "The report imports payments, adds them for each member and then adds the members",
+    "Only the last total is visible",
+    "March was $50 too low, and the request asked for $50 more",
+    "March is now correct",
+    "April and May are each $50 too high",
+    "Each payment in April and May is $30"
+  ],
+  "explanationOnly": ["The report is for a sailing club"],
+  "selectedAnswer": "D",
+  "selectedReason": "Payments of $30 can only shift a total by a multiple of $30 when something is counted twice. A fixed $50 in each month explains the correct March and the two high months.",
+  "confidence": 0.96,
+  "inferredConcept": "A constant error that does not fit the unit of the data points to a fixed correction and not to a data fault",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The March total must be $50 higher", "each $50 too high", "each payment in these two months is $30"],
+  "assumedKnowledge": ["An AI can satisfy a request about a number with a fixed amount and leave the cause"],
+  "assumptions": [
+    { "text": "The sum of a member in April or May is a multiple of $30", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The April and May totals had no fault before the change", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A member who is counted twice makes a total too high.", "assumptions": ["One member paid $50 in each month"], "contradictsScenario": true, "standing": "wrong", "reason": "The sum of a member is $30, $60 or more in steps of $30, and never $50.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A payment that is read twice is a usual import fault and raises the total.", "assumptions": ["One payment is $50"], "contradictsScenario": true, "standing": "wrong", "reason": "Each payment is $30, so this fault makes the total $30 too high.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request did not name the cause, so the March fault in the import can still be there.", "assumptions": ["Missing payments raise a total"], "contradictsScenario": true, "standing": "wrong", "reason": "Missing payments make a total too low, and these totals are too high.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI added the requested $50 at the end, for every month.", "assumptions": ["The change is not limited to March"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the correct March and exactly $50 too much in the other two months.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

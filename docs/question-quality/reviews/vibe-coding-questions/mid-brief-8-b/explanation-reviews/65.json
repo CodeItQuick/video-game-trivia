@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RMLFS3JFvZEL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Written criteria can decide if a result is acceptable. They cannot decide what to give up when the criteria no longer fit reality, so that choice goes to the owner of the goal.",
+    "situation": "A service must answer in 200 milliseconds, and an automatic test enforces it. A new law requires a check of each caller at an outside registry, and the registry alone takes 250 milliseconds. An engineer can continue to tune the code or go to the product owner.",
+    "action": "Stop the tuning and ask the product owner which part of the goal can change, because no code can meet the time limit together with the law.",
+    "difference": "The task is a choice between more technical work and a talk with the owner, and not a choice between four events. The deciding fact is a conflict between a time limit and a legal duty, and not a physical size.",
+    "stopsWhere": "It gives no advice when nobody can say who owns the goal, or when a harmful result meets every criterion and nobody notices a conflict.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It chooses the narrow bottles: \"A label with the listed width does not fit the new bottles. Only the brewer knows\" what must change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each event that it discusses, which are the wide label, the two different labels, the other red and the new bottles, is a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the limits \"do not say what to give up when the limits themselves no longer fit\", so the list cannot settle this event.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the higher rating for another red learns that it \"changes nothing, because the listed red is accepted\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"No study decides this question\" makes clear that the rule is reasoning and not a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Without a claim in the evidence, there is no limit that the player must know.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to let the tool check against a written goal and to keep personal time \"for the moment when the goal must change\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the list gives no reasons, that the tool corrects labels and that the brewer accepts each label on the list. The narrow bottles are in the answer itself.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no finding, only why each event does or does not need the brewer.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The limit of written criteria comes first, and the label that does not fit the new bottles comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a failed criterion and a criterion that no longer fits tells an engineer when to stop tuning and ask the owner.", "suggestedFix": "" }
+  ]
+}

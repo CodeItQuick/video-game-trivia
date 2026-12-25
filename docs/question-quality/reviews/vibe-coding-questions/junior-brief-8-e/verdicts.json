@@ -1,0 +1,340 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 13,
+      "questionKey": "kXFvn8LN3hAt",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 19,
+      "questionKey": "aHnRD4gH9tE8",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: Only answer D can attract a person who read the setup. Answer A (\"cannot make the program read the labels\") is against the sentence that says the program reads each label aloud. Answer C (\"cannot notice that the page has pictures\") is against the label itself, which is the word \"image\". A reader sees both at once."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: In \"It uses the screen size and the entries of Mia\", the word \"It\" comes after a sentence that ends with the design. A reader can briefly take the design as the referent, although the test is meant."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 37,
+      "questionKey": "7ruQwYh5jNko",
+      "score": 84,
+      "verdict": "keep",
+      "why": "The score is 84 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: Answers A, B and C all open with \"A new person\", and only D opens with \"A customer\". The repeated opening makes D stand apart, although the difference is also the content that the player must judge."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 54,
+      "questionKey": "B8crCP/IeGe5",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: \"Now the list shows new orders\" does not say whose orders these are. If the list shows the new orders of many customers, answer B, \"the orders of one person\", does not fit exactly. It stays the best answer, because no other one survives the facts.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Your customers use phones\" does not help to interpret the nine reports. It tells how much the fault matters, which the question does not ask.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "UO1Phfc3Hx5D",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"You learn to program\" does not affect the choice. An experienced developer makes the same repair.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "djFFoS6xGamk",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer A: In \"It can find wrong labels, because the list defines them\", the word \"them\" points to wrong labels. The list describes correct labels, so the reader must turn the statement around.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "hlA2xeZiUTbe",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The setup says that the colleague \"gave the paid version of an AI product a small part of your swim school app\". It does not say that the product had to build this part. The player learns that there was a task only from answer A.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "I9iO2EC+xrV5",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

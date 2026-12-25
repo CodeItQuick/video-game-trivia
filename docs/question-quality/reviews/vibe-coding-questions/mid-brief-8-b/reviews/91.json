@@ -1,0 +1,104 @@
+{
+  "questionKey": "XyMI5aH1yQUD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Monthly visit totals hide several weeks with no counter data. Which extra display on the page shows the months that those gaps affected?",
+  "inferredObjective": "The player can ask for a view of data coverage that exposes gaps which a total or a smooth chart hides.",
+  "givenInformation": [
+    "The page adds daily door counts into one number for each month.",
+    "The counter sent nothing for a few full weeks this year.",
+    "Nobody recorded the dates of the failure.",
+    "The chart shows a smooth line through all twelve months.",
+    "The city needs to know which months it cannot trust."
+  ],
+  "explanationOnly": [
+    "The fact that an AI built the page."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The broken counter sent nothing, so its weeks are days with no record. A count of the days with data for each month falls well below the length of the month exactly where the gap is.",
+  "confidence": 0.96,
+  "inferredConcept": "Check the completeness of the input behind an aggregate before you trust the aggregate.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "sent nothing for a few full weeks",
+    "adds up the daily counts from the door into one number for each month",
+    "Nobody wrote down when"
+  ],
+  "assumedKnowledge": [
+    "A sum gives no sign that some of its inputs are absent."
+  ],
+  "assumptions": [
+    {
+      "text": "A day in the failure has no count in the data, so it is distinct from a day with a count.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"sent nothing\"."
+    },
+    {
+      "text": "The page still has access to the daily counts that it adds.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"adds up the daily counts\"."
+    },
+    {
+      "text": "Visits to a pool change with the season, so an unusual month is not proof of a fault.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A smooth line hides detail, and the exact totals let the city see a month that is too low.",
+      "assumptions": [
+        "A low total is recognizable as a fault with no reference value."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The exact total is the same sum that already omits the lost weeks. It does not say how many days went into it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The failure is an absence of daily records, and this display counts the records in each month.",
+      "assumptions": [
+        "The failure left days without a count."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the fault itself, and a month with lost weeks shows far fewer days than its length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Lost weeks lower a monthly sum, so a month that drops against its neighbors is a suspect.",
+      "assumptions": [
+        "Real visits are steady from month to month.",
+        "The gap is not spread over neighboring months."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The line is smooth, so the gap does not stand out, and seasons also cause differences. The display gives suspects and not evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The code can show whether the page fills or smooths absent values, which explains the unbroken line.",
+      "assumptions": [
+        "The method of the line identifies the affected dates."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Code tells how the page treats a gap, but the dates of the gap are in the data.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

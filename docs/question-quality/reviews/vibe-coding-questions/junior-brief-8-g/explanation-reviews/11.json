@@ -1,0 +1,81 @@
+{
+  "explanationKey": "BaG2A5YdF95O",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A word in a request can mean one thing to you and another thing to the software. Find that word and state your own meaning in exact terms.",
+    "situation": "A gym manager asks an AI tool to email all active members. The app marks an account as active when its password was used in the last year. The manager means people who paid this month's fee.",
+    "action": "The manager finds the word \"active\" and writes what it means for the gym: a member is active when the fee for this month is paid.",
+    "difference": "The task is to select people for an email, not to set the moment when an item becomes overdue. The deciding fact is which record defines the status, a payment or a login, and not a closing time plus an extra hour.",
+    "stopsWhere": "It gives no advice when the word already has one agreed meaning and the defect is elsewhere, for example when the app compares times in the wrong time zone. A new definition of the word does not repair that calculation.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It derives the marked answer directly: \"The shop closes at 6 pm and gives one more hour, so a drill due Monday is late on Monday at 7 pm.\" No sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 6 pm closing time, the extra hour, the midnight rule and the quoted answers are all in the displayed text. The times 1 am and 11 pm are calculations from them. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the calculation from 6 pm plus one hour, and it says that the sentence \"gives a day and an hour, so it leaves one meaning\". That is a reason and not a repetition.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer mentions one hour, which looks like the extra hour of the shop. The explanation says that it \"still uses the meaning of the app, so the drill appears at 1 am\", which shows the error and its result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research and says so: \"no study is behind it\". The advice at the end does not read as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "`evidence` is empty, so no research limit is owed to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"look for a word that can have two meanings, and write down what it means for you.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the closing time, the one more hour and the midnight rule. The explanation adds only arithmetic on these facts.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It has no research finding, so it gives no cause for one. The reasons are about how the app reads the word \"late\" in this case.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": false,
+      "reason": "The first two sentences give the deciding facts: the owner and the app use \"late\" for two moments, and the shop's moment is 7 pm. Both sentences are about this shop only. The general idea, that a word can have two meanings and that you must write yours down, comes only in the last sentence.",
+      "suggestedFix": "Move the general idea to the start, for example as a short first sentence that says that an app keeps its own meaning of a word until the request states yours."
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The kind is `new-situation`. The advice to find a word with two meanings and to write down your own decides what the gym manager does with \"active\", where no clock time is involved.",
+      "suggestedFix": ""
+    }
+  ]
+}

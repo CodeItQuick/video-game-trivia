@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Aw1zQrMBOSam",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To size support, first keep only the cases that reach the hard step. Then multiply them by the share that fails there, not by the share that succeeds.",
+    "situation": "A bank adds an automatic identity check. It gets 2,000 payments a day, and only the 300 foreign payments go through the check. In a trial, the check decided 80 percent of its cases alone, and a person had to decide the others. The bank must staff the desk for manual decisions.",
+    "action": "Plan the desk for about 60 payments a day, which is 20 percent of 300. Do not use the 2,000 payments or the 80 percent.",
+    "difference": "The task is to staff a daily desk behind an automatic check, and not to help beginners change websites. The deciding fact is the route of a payment, and not the end date of a site.",
+    "stopsWhere": "It misleads when the measured group is very different from the planned group, because the share that fails can then be far from the measured one.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So about two thirds of the 15 owners need help, which is about 10 sites\" gives the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 15 lasting sites, the fair sites, 67 percent and 33 percent are displayed, and the plans for 20, 5 and 1 are displayed answers. Wix ADI is a detail of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both steps: only 15 sites need a change, and a completion of 33 percent leaves about two thirds without success.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose 5 learns that this number \"uses the share that succeeds, or the earlier and higher completion of 67 percent\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The completion number is given as the result \"in the study\", and the plan is called \"a rough start for a plan and not a forecast for each course\". The numbers match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the small group, the single product and the year: \"twelve beginners with Wix ADI in 2025\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to remove the apps that end soon and to plan help for the changes, which is more than the study number.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says which sites close on Sunday with no change and which owners must customize.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that few of the last tasks were completed and does not say why the beginners failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general calculation, and the second starts with the deciding fact that only 15 sites need a change.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same two steps, exposed cases and then the failing share, size a desk for manual payment decisions.", "suggestedFix": "" }
+  ]
+}

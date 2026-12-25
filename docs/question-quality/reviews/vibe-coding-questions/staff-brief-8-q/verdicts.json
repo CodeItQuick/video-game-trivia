@@ -1,0 +1,30 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The last sentence, \"In a 2026 survey, non-coders and professional developers rated such software alike, but their capacity to check it differed\", adds no fact that the answer needs. The story of the vet and the developer already removes the three other causes."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

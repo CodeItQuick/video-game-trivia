@@ -1,0 +1,48 @@
+{
+  "questionKey": "5lbc8v1g22bw",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "New sessions keep building for one store although the project file was updated. The problem disappears when only the old pages are removed. Which source gave the sessions the outdated idea?",
+  "inferredObjective": "The player can read an experiment that changes one thing and name the source of outdated context.",
+  "givenInformation": [
+    "Each new session reads the project file and the code of the twenty old pages.",
+    "The store section of the project file was rewritten last week.",
+    "New sessions still build for one store.",
+    "With only the old pages removed, a new session builds for two stores."
+  ],
+  "explanationOnly": ["The shop sells flowers.", "The second store opened last month."],
+  "selectedAnswer": "B",
+  "selectedReason": "The old pages are the only thing that changed in the test, and the behavior changed with them. The project file, the AI and any memory stayed the same.",
+  "confidence": 0.97,
+  "inferredConcept": "When you change one factor and the fault disappears, that factor is the source of the fault.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["you move the twenty pages out of the project for an hour, and you change nothing else", "A new session in the project now builds a page for two stores"],
+  "assumedKnowledge": ["An AI imitates the existing code that it reads"],
+  "assumptions": [
+    { "text": "Only the pages changed between the two results.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The result of the one test session is not chance.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rewrite of the project file missed a sentence, and the sessions follow that sentence.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"you change nothing else\" show that the file was the same in the test that gave two stores." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model can fall back on a typical small shop with one store.", "assumptions": ["The default of the AI is stronger than the project file"], "contradictsScenario": true, "standing": "wrong", "reason": "The same AI built for two stores when the pages were gone.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The old code shows one store twenty times, and new code copies it until the code is removed.", "assumptions": ["Sessions imitate the code that they read"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed source that the test removed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Only the store section was rewritten, so another section can still name one store.", "assumptions": ["The old sentence loses its effect when the pages are gone"], "contradictsScenario": true, "standing": "wrong", "reason": "The file stayed in place during the test, and the fault still disappeared.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some tools keep a memory across chats, and last year there was one store.", "assumptions": ["The tool has such a memory"], "contradictsScenario": true, "standing": "wrong", "reason": "A removal of project files does not clear a memory of chats, but the fault disappeared.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"reads as a model\", the word \"model\" means an example to copy, but in a text about AI it usually means the AI model.",
+      "recommendation": "Replace \"a model\" with \"an example\"."
+    }
+  ],
+  "verdict": "keep"
+}

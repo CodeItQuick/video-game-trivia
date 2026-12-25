@@ -1,0 +1,104 @@
+{
+  "questionKey": "JKxL2JTqlPIS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Office tests of a pale text design went well, but the real users read it in bright sun. Which one extra test best shows if they can read it there?",
+  "inferredObjective": "The player finds the condition that differs between the test and the real use, and chooses the test that reproduces it.",
+  "givenInformation": [
+    "The list has light gray text on white.",
+    "Testers read each line without a problem in the office.",
+    "The rangers have the same phones and equally good eyes.",
+    "The rangers read at noon on open grass in full sun.",
+    "One sunny lunch break is available for one more test."
+  ],
+  "explanationOnly": [
+    "The fact that an AI tool made the design"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Phones and eyes are the same, so the sunlight is the only difference that matters. Only the test on the lawn puts the screen in that light.",
+  "confidence": 0.97,
+  "inferredConcept": "A test predicts real use only if it reproduces the condition that differs from the earlier test.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the same phones and equally good eyes",
+    "at noon, on open grass in full sun",
+    "one sunny lunch break"
+  ],
+  "assumedKnowledge": [
+    "Bright sunlight reduces the contrast that a person sees on a screen"
+  ],
+  "assumptions": [
+    {
+      "text": "The light is the important difference between the office and the work of the rangers.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup makes the phones and the eyes equal and names the full sun."
+    },
+    {
+      "text": "The lawn is in the sun during the lunch break.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best test always uses a real user, wherever the test takes place.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"the same phones and equally good eyes\" remove the person as a cause, and the question says \"at work\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A dark screen setting makes the text harder to see, so it imitates a difficult condition without a trip outside.",
+      "assumptions": ["A dim screen in a room acts as a bright screen in the sun"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A dim screen has no glare and no bright surroundings, so the result does not carry over well to full sun. A direct test is available.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It puts the same design and an equal phone in the light that the rangers have.",
+      "assumptions": ["A colleague sees as well as a ranger"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It changes the one condition that the earlier tests did not cover, and the setup makes the reader equal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The ranger is the true user, and a test with true users normally tells more than a test with colleagues.",
+      "assumptions": ["Rangers read differently from the testers"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the eyes and phones are equal, and the desk keeps the light that already gave good results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More readers make the result more reliable and can show a problem that a few testers missed.",
+      "assumptions": ["The earlier group was too small"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More people under the same office light repeat the earlier test and tell nothing about the sun.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How well the test shows that the rangers can read the list at work, in full sun.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

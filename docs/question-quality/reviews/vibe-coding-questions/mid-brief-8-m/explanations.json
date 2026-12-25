@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "explanationKey": "ZDm8DMLXJjFE",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "correctAnswer": "The tool lists the differences, and you write the instructions",
+      "wrongAnswers": {
+        "a": "You list the differences, and the tool writes the instructions",
+        "b": "You list the differences, and you write shorter instructions",
+        "e": "The tool does both jobs, and it starts from your last map"
+      },
+      "explanation": "A loop with an AI has two jobs, a comparison and a new instruction, and each job can go to a different side. The lists of the tool were correct in trial 1, and the map still moved away. So the instructions were the weak part, and not the comparison. In trial 2 your instructions worked, and the lists took most of your time. The two results together suggest that the tool can take over the lists, and that you keep the instructions. The opposite split keeps your slow job and gives the tool the job that failed. Shorter instructions save little, because they were only 10 of the 50 minutes. A better first map does not repair instructions that lead away from the photo. In 20 experiments with 737 people, published in 2026, instructions from people beat instructions from an AI. Mixed teams did best when people instructed and the AI evaluated. Next time a loop with an AI goes wrong, find out which of the two jobs failed before you take back both.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    }
+  ]
+}

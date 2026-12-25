@@ -1,0 +1,103 @@
+{
+  "questionKey": "EUS1cNmCUpxi",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Given only the build results of 20 app versions, for which versions is it already settled, yes or no, that a passenger can buy a ticket?",
+  "inferredObjective": "The player can see that a failed build settles that an app does not work, while a successful build does not settle that it works.",
+  "givenInformation": [
+    "19 versions built and one stopped with an error",
+    "The version that stopped left no app to install",
+    "Nobody put a version on a phone",
+    "In a test, 95 to 100 percent of apps built and 48 to 58 percent completed their task"
+  ],
+  "explanationOnly": [
+    "The year of the test and the number of models"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "With no app to install, nobody can buy a ticket with that version, so the build settles the matter with a no. For the 19 others, a successful build leaves the matter open, as the gap between built and completed shows.",
+  "confidence": 0.88,
+  "inferredConcept": "A failed necessary check proves failure, but a passed necessary check does not prove success.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "that version left no app to install",
+    "whether a passenger can buy a ticket",
+    "95 to 100 percent of the apps built, and 48 to 58 percent completed their task"
+  ],
+  "assumedKnowledge": [
+    "A build does not exercise the ticket purchase"
+  ],
+  "assumptions": [
+    {
+      "text": "The version that stopped cannot be installed, so no purchase is possible with it",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "that version left no app to install"
+    },
+    {
+      "text": "A successful build does not test the purchase",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for which versions the build proves that a purchase works",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The word \"whether\" covers a negative result as well as a positive one"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A build never runs a purchase, and nobody tried a version on a phone, so there is no evidence of behavior for any version.",
+      "assumptions": ["Only a positive result counts as shown"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One version left no app, so its result is known: no purchase is possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The build tool reports success, so the code of these versions is complete enough to run.",
+      "assumptions": ["A successful build implies a working purchase"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test figures show that many apps that build do not complete their task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The build gave a result for every version: success means yes and an error means no.",
+      "assumptions": ["Build success equals a working purchase"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is right about the version with the error, but success leaves the 19 others open.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No app exists for this version, so a purchase with it is impossible, and the build alone shows that.",
+      "assumptions": ["No installable app means no purchase"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only version whose result follows from the build.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["today"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"already show whether a passenger can buy a ticket today\", the word \"today\" can belong to the build evidence or to the purchase. The answer stays the same, but the sentence needs a second look.",
+      "recommendation": "Delete \"today\", because \"already\" gives the time."
+    }
+  ],
+  "verdict": "keep"
+}

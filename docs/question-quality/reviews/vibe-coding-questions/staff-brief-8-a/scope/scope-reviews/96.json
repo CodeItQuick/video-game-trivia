@@ -1,0 +1,100 @@
+{
+  "questionKey": "bE79VM64f//J",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that works with coding agents.",
+      "inEvidence": "Production users of GitHub Copilot, and Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The team uses the kind of tool that was traced, and its sessions 'have the same pattern'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Quick turns, pauses of minutes, and an agent that starts only after a message.",
+      "inEvidence": "Turns that 'complete quickly' and gaps that are 'user idle periods of minutes'.",
+      "standing": "match",
+      "explanation": "The time pattern of the team is the recorded one. The project notes are an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "People lose track of planned checks in the pauses.",
+      "inEvidence": "Only the time of turns and of idle gaps.",
+      "standing": "wider",
+      "explanation": "The claim says where time passes. It does not say that users forget plans in a gap. The missing fact is a measure of what people remember after a pause. The setup gives only a hint, the message that asks 'Which check did I still want to do?'.",
+      "suggestedFix": "Ask 'Where does your team most probably lose track of its open checks?', so that the answer is an inference from the case and not a finding."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The gap sits with the user and not with the working agent.",
+      "inEvidence": "'the long waits sit at the user'.",
+      "standing": "match",
+      "explanation": "The correct answer picks the pauses, and the claim contradicts the wrong answer about a long wait for the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Dates the records to 2026 and says that the team has the same pattern.",
+      "inEvidence": "2026 workloads, different from the 2025 streamed chat sessions.",
+      "standing": "match",
+      "explanation": "The limit that can reverse the answer, a session with long waits for the model, is excluded by the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Where does your team lose track', answered with a firm 'because'.",
+      "inEvidence": "Moderate grade, for a time pattern only.",
+      "standing": "match",
+      "explanation": "The pattern itself has the support that the setup gives it. The firm reason rests on the stated facts that nobody writes the checks in the notes or in the chat.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Production GitHub Copilot traces' and '4,300 Claude Code and Codex sessions in 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Checks are lost in the pauses 'because the notes hold changes and no planned checks'.",
+      "inEvidence": "Logs of time, with no result about lost plans or about notes.",
+      "severity": "minor",
+      "explanation": "The traces do not show that pauses or missing notes cause lost checks. The setup facts make this reason plausible for the team, and a player would only write down open checks, which is a harmless act with the exact finding too.",
+      "suggestedFix": "Add 'most probably' to the question."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Describes the pauses of one team.",
+      "inEvidence": "A pattern over millions of users.",
+      "severity": "none",
+      "explanation": "The setup states that the sessions of the team have this pattern, so it is not derived from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The next message 'often' asks for the lost check.",
+      "inEvidence": "No rate for lost checks.",
+      "severity": "none",
+      "explanation": "The word 'often' is an observation in the case, and the question does not say that each pause loses a check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains a problem of people and notes.",
+      "inEvidence": "Production traces, not scores over tasks.",
+      "severity": "none",
+      "explanation": "No system fails a task here, and no difference between systems is used as the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the pattern to one team with coding agents.",
+      "inEvidence": "Three coding agents in real use.",
+      "severity": "none",
+      "explanation": "The question keeps to coding agents of the same year and does not extend the pattern to other software.",
+      "suggestedFix": ""
+    }
+  ]
+}

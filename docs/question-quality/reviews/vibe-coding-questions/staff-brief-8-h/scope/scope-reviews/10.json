@@ -1,0 +1,97 @@
+{
+  "questionKey": "Mjkenuanq7kZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A contact form that one of the six tested AI app builders made.",
+      "inEvidence": "Six AI app builder platforms, three domains and 18 evaluation cells in 2026.",
+      "standing": "match",
+      "explanation": "The setup says 'One of the six built your contact form', so the builder is inside the studied group. The form is one example of its output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page says 'Thank you', but the office gets no message.",
+      "inEvidence": "Polished user interfaces over absent or broken backends.",
+      "standing": "match",
+      "explanation": "A form that confirms and delivers nothing is a direct case of a good page over a broken backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "At most 60 percent of ten equal checks pass, and three of the ten are page checks.",
+      "inEvidence": "No platform scored above 60 percent on engineering quality.",
+      "standing": "match",
+      "explanation": "The claim does not say which checks make up the engineering score, or if the page counts in it. The question does not present the transfer to ten checks as a result: it says 'As a guess for your repair plan, you assume'. The answer follows from that stated assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The page checks pass, and the failures are in the work behind the page.",
+      "inEvidence": "The interface is polished, and the backend is absent or broken.",
+      "standing": "match",
+      "explanation": "Both put the strength in the visible part and the weakness behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The study 'describes only the apps that it tested'.",
+      "inEvidence": "The authors call it descriptive of the sample.",
+      "standing": "match",
+      "explanation": "The setup gives the main limit of the boundary in plain words before it asks for the guess.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Under these assumptions, at least how many checks behind the page will fail?'",
+      "inEvidence": "Moderate grade, one descriptive study.",
+      "standing": "match",
+      "explanation": "The word 'will' depends on 'Under these assumptions', and the setup calls the ceiling a guess. The number is arithmetic and not a forecast from the study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'none scored above 60 percent on engineering quality' and 'Six platforms, three domains and 18 evaluation cells'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is given for the failed checks.",
+      "inEvidence": "The study describes scores and broken backends.",
+      "severity": "none",
+      "explanation": "The question asks for a count, and it does not say what produces the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The 60 percent ceiling is used for one form.",
+      "inEvidence": "The ceiling is a score of each platform and not of each app.",
+      "severity": "none",
+      "explanation": "The setup marks the use for one form as 'a guess' that 'you assume', so a player does not learn that each form obeys the ceiling.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "At least four checks fail if the assumptions hold.",
+      "inEvidence": "Scores up to 60 percent in the sample.",
+      "severity": "none",
+      "explanation": "The minimum of four is certain only inside the assumed ceiling, and the question says so.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The missing message is an observed fact of the form.",
+      "inEvidence": "Scores across 18 evaluation cells.",
+      "severity": "none",
+      "explanation": "The question does not use the scores to explain why the message is lost.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The form comes from one of the six tested builders.",
+      "inEvidence": "Six platforms, descriptive of the sample.",
+      "severity": "none",
+      "explanation": "The question stays with the tested platforms and says that the study covers only the tested apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "questionKey": "qc7mDhiqL7zx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "200 correct repairs go into step 2, and 200 rows come out with only 194 different repair numbers. What happened to the repairs?",
+  "inferredObjective": "The player combines a row count with a count of distinct keys to diagnose a join that both drops and duplicates records.",
+  "givenInformation": [
+    "Step 1 gives 200 repair numbers that match the paper list",
+    "Step 2 adds the customer and gives 200 rows",
+    "The rows hold 194 different repair numbers",
+    "Step 3 adds up the amounts",
+    "The total is higher than on paper"
+  ],
+  "explanationOnly": [
+    "The mechanism: a join drops repairs without a matching customer and repeats repairs with two matching customer records"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "194 different numbers from 200 means that six repairs are gone. The output still has 200 rows, so six rows are repeats of other repairs.",
+  "confidence": 0.97,
+  "inferredConcept": "An equal row count can hide losses and duplicates that cancel, so also count the distinct keys.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "its 200 repair numbers match the paper list",
+    "it gives 200 rows",
+    "These rows hold 194 different repair numbers"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The 200 repair numbers of step 1 are all different.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Step 2 does not invent new repair numbers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The setup says that step 2 only adds the customer to each repair."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The six missing numbers are only duplicates, and no repair is lost.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words 'it gives 200 rows' remove it, because six repeats with no loss give 206 rows."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Six numbers are absent and the row count is unchanged, so repeats fill the six places. The repeated repairs cost more than the lost ones, so the total rises.",
+      "assumptions": [
+        "The input numbers are unique"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with 200 rows, 194 numbers and a changed total.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The step attaches customers, so a wrong match is a natural fault, and it keeps 200 rows.",
+      "assumptions": [
+        "A wrong customer changes the count of repair numbers"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A wrong customer leaves 200 different repair numbers and the same total.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Repeated rows explain a total that is too high, and the difference of 200 and 194 is six.",
+      "assumptions": [
+        "The output has more rows than the input"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "With all repairs kept, there are 200 different numbers and 206 rows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Only 194 of the 200 repairs are present, so six are lost.",
+      "assumptions": [
+        "The output has 194 rows"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without repeats the output has 194 rows, and the total is not higher.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The agreement of the answer with the row count, the count of different numbers and the total",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "/00xqpQeM2jR",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates the gain of the builders from a gain of the app or of other people. The reviewer says the same in more general words: claim only the measured outcome, for the people who did the step. The four answers differ in exactly these two points.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup shows a published result with \"77 percent failed, and in the other group 39 percent\", and the question asks \"Which benefit of the explaining step does this experiment suggest\". The player says what the shown data supports and what it does not, which is evidence interpretation. The written type is conceptual-understanding.",
+      "suggestedFix": "Change the written type to evidence-interpretation, and start the objective with the verb \"Interpret\"."
+    }
+  ]
+}

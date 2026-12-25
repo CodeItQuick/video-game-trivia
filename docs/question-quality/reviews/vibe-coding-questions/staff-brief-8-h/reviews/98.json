@@ -1,0 +1,114 @@
+{
+  "questionKey": "HNXyeXjJ1Ar4",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An assistant puts placeholder text on every picture, and developers mostly leave it there. How do the count of the checker and the number of useful texts change against the old handwritten process?",
+  "inferredObjective": "The player can predict that a placeholder satisfies an automatic check while the real result for users gets worse.",
+  "givenInformation": [
+    "Before, 70 of 100 pictures got a useful text and 30 got none.",
+    "Now each picture gets the text \"Describe this picture\" and a note to replace it.",
+    "The checker counts the pictures without hidden text.",
+    "The question supposes that most pictures keep the placeholder."
+  ],
+  "explanationOnly": [
+    "A 2025 study found that novice developers skipped manual steps that an assistant suggested.",
+    "The developers have no accessibility training."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each picture now has some text, so the count of the checker falls from 30 to about zero. Most pictures keep the placeholder, so fewer than 50 have a useful text, against 70 before.",
+  "confidence": 0.97,
+  "inferredConcept": "A check that measures presence and not quality can improve while the real outcome gets worse.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "70 got a useful text and 30 got none",
+    "gives each picture the text \"Describe this picture\"",
+    "Your checker counts the pictures without hidden text",
+    "skip the replacement for most pictures"
+  ],
+  "assumedKnowledge": [
+    "The words \"Describe this picture\" do not help a blind visitor."
+  ],
+  "assumptions": [
+    {
+      "text": "The checker accepts the placeholder as hidden text.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the checker counts pictures without hidden text."
+    },
+    {
+      "text": "Most means more than half, so at most 49 pictures get a useful text.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The same developers do the same work, and a tool that adds only a placeholder changes nothing real.",
+      "assumptions": [
+        "The placeholder has no effect on the checker or on the developers."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each picture now has text, so the count of the checker cannot stay at 30.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The assistant reminds the developers at each picture, so fewer pictures stay empty and more get a text.",
+      "assumptions": [
+        "The developers follow the note."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that they skip most replacements, so useful texts fall below 70.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The placeholder fills the empty field that the checker looks for, but it replaces the handwritten texts of before.",
+      "assumptions": [
+        "The checker tests presence only."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both parts follow from the numbers and from the definition of the checker.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The pages get worse for blind visitors, and an accessibility checker reports worse pages.",
+      "assumptions": [
+        "The checker judges the quality of the text."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The checker counts only missing text, and no picture misses it now.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "fewer / more / as many",
+      "decidedBy": "The comparison with the earlier 100 pictures: 70 useful texts and 30 pictures without text.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2025 study, novice developers skipped manual steps that an assistant suggested\" adds no fact that the answer needs. The question already supposes that the developers \"skip the replacement for most pictures\".",
+      "recommendation": "Move the study sentence to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

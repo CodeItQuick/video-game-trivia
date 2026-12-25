@@ -1,0 +1,100 @@
+{
+  "questionKey": "YwdTl4gi8BCE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two members of a student club, Ines and Paul.",
+      "inEvidence": "100 tertiary students.",
+      "standing": "match",
+      "explanation": "The question stays with students, and it cites \"a study of 100 students\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student builds one page alone with an AI tool, with equal scores in reasoning and writing.",
+      "inEvidence": "A vibe coding environment that mirrors commercial tools, with a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "Equal reasoning scores mirror the statistical control. The claim does not say that writing skill was controlled too, but equal writing only removes a second predictor from the comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The chance that the fee page is correct.",
+      "inEvidence": "Performance, or \"vibe coding success\".",
+      "standing": "match",
+      "explanation": "A correct page is a concrete case of success at the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Better computer science results go with a better chance.",
+      "inEvidence": "Computer-science achievement predicted performance and \"stayed significant after controlling for general cognitive skills\".",
+      "standing": "match",
+      "explanation": "The words \"still count\" express that the predictor holds between students with equal reasoning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The study is given with its size and its group.",
+      "inEvidence": "One preregistered study of tertiary students in 2026, plus a case study on debugging.",
+      "standing": "match",
+      "explanation": "The scenario does not go outside students who build with an AI tool, so the limits do not affect the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The best chance to be correct\".",
+      "inEvidence": "Moderate grade, a significant predictor.",
+      "standing": "match",
+      "explanation": "The question asks for the better chance and does not promise that Ines succeeds or that Paul fails.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Both writing skill and computer-science achievement predicted performance\" in \"a preregistered 2026 study of 100 tertiary students\". No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ines builds the page \"because her computer science results still count\".",
+      "inEvidence": "Achievement predicts performance.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the reason for a selection between two people. A selection needs only a predictor, and the setup says \"predicted\". The question does not claim that more study would improve a page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The page goes to one named student.",
+      "inEvidence": "A pattern across 100 students.",
+      "severity": "none",
+      "explanation": "The question asks for \"the best chance\", which is what a group pattern can support for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A better chance for the fee page.",
+      "inEvidence": "A significant prediction of performance.",
+      "severity": "none",
+      "explanation": "Chance is not turned into certainty in the question or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No page failed yet.",
+      "inEvidence": "Performance of students, not of systems.",
+      "severity": "none",
+      "explanation": "The question looks forward and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a club use an AI tool.",
+      "inEvidence": "Students in an environment \"that mirrors commercial tools\".",
+      "severity": "none",
+      "explanation": "The result about students is applied to students, and not to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

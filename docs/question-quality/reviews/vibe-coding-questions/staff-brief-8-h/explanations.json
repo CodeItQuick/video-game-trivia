@@ -1,0 +1,352 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "Mjkenuanq7kZ",
+      "explanationKey": "aJ7QuYoJ+Cmy",
+      "setup": "In a 2026 study, six AI app builders made polished pages over missing or broken server parts. None scored above 60 percent for engineering quality, and the study describes only the apps that it tested. One of the six built your contact form. It says \"Thank you\", but the office gets no message. You have ten checks of equal weight: three for the page, and seven for the work behind it. As a guess for your repair plan, you assume that the form passes all three page checks, and at most 60 percent of the ten.",
+      "question": "Under these assumptions, at least how many checks behind the page will fail?",
+      "correctAnswer": "4 of the 7",
+      "wrongAnswers": {
+        "a": "1 of the 7",
+        "b": "3 of the 7",
+        "e": "7 of the 7"
+      },
+      "explanation": "A total score hides where the faults are, and a perfect surface pushes them all into the part that nobody sees. At most 60 percent of ten checks is six. The page takes three of these six, so at most three checks behind the page pass, and at least four of the seven fail. The missing message is one fault that you know, and it does not set the limit. Three failures come from 60 percent of the seven, but the page and the work behind it do not share the faults equally here. All seven can fail, but the assumptions do not demand it. The 2026 study scored six platforms in three domains, and its authors call the result descriptive of that sample. So 60 percent is no ceiling for your form. It is a guess for a first plan, and the results of your own checks replace it. Next time, count the checks of the page and the checks behind it apart from each other.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-12",
+          "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+          "grade": "moderate",
+          "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "explanationKey": "2MhBakCwtpVG",
+      "setup": "In a 2024 study, 67 people who cannot program asked an AI model for code. They met a barrier: they lacked the vocabulary and the technical understanding to say what they wanted in terms that the model can act on. The owner of a bicycle workshop cannot program either. An AI tool made her a list of finished repairs. For her, a repair is finished when the customer has paid, and the list also shows unpaid ones. She sees that the list is wrong, and she types her next request to the tool.",
+      "question": "Which next request of the owner fits the barrier of the 2024 study?",
+      "correctAnswer": "\"Six of these repairs are not finished. Show only the really finished ones.\"",
+      "wrongAnswers": {
+        "a": "\"List only the repairs that the customer has paid. I forgot to write that.\"",
+        "b": "\"I already asked for paid repairs only. Remove each repair with an open bill.\"",
+        "e": "\"List the paid repairs for me, and each repaired bicycle for my partner.\""
+      },
+      "explanation": "A person can know exactly what is wrong and still have no words for the rule behind it. The owner who asks for the \"really finished\" repairs sees the mistake, but these words do not tell the tool that payment decides. That is the barrier of the 2024 study, in which 67 people who cannot program worked with a code model. The owner who asks for paid repairs has the words, and she only forgot them the first time. The owner who repeats her rule and names the open bills is clear too, so her words are not the problem. The owner who asks for two lists states a rule for each reader. The study used chat tools of that time, and it does not say that each such person meets the barrier. Next time a request repeats a word with more force, ask which fact makes one case a yes and another case a no.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-38",
+          "claim": "People who cannot program hit a communication barrier when they prompt a code model: they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers editing an app through GPT-4 Turbo. Pre-agent chat tools"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "explanationKey": "YTn3tVS+uazs",
+      "setup": "In a 2026 test, eight AI models wrote scripts for a molecule simulation. The simulator read about 91 of 100 scripts with no error. For the most complex prompt, 1 of 80 scripts was fully correct. Your lab sends the same models 40 prompts that are just as complex. The simulator reads all 40 scripts with no error. Suppose that the share of fully correct scripts is the same as for that prompt. A chemist compares each script with last year's correct one on paper, and repairs each faulty script in one hour.",
+      "question": "How much repair time do you plan for the chemist?",
+      "correctAnswer": "About 40 hours",
+      "wrongAnswers": {
+        "a": "About 4 hours",
+        "b": "About 1 hour",
+        "e": "About 20 hours"
+      },
+      "explanation": "A program that starts with no error can still give a wrong result. So the rate of clean starts is not the rate of correct results. In the 2026 test, eight models wrote scripts for simulations of molecules. The simulator read 91 percent of them, but only 1 of 80 for the most complex prompt was fully correct. If the same share of your 40 scripts is correct, they contain about one correct script or none, so nearly each one needs its hour. A plan of 4 hours uses the 9 percent that the simulator rejected, and this rate says nothing about a wrong script that it reads. A plan of 1 hour reads the 1 of 80 as the faulty share. A plan of 20 hours splits the difference, and no number in the test supports that. The test measured this rate for one prompt in one scientific field, so other prompts and other software can have another rate. Next time, plan from the rate of correct results, and compare with a record that did not come from the tool.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-74",
+          "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+          "grade": "moderate",
+          "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "zUNy8CbPzP55",
+      "explanationKey": "aZXEOwGhwtJ5",
+      "setup": "A 2024 study recorded how 22 analysts checked data analysis that an AI had made. The analysts compared its results with values that they already knew. They also looked at the tables between the steps. Your food bank sends one request to two AI tools, and both apps show the same total weight of donations. Your team now writes a plan for checking this total, and it cites the study.",
+      "question": "Which sentence in the plan says more than the study can show?",
+      "correctAnswer": "\"A known total finds more wrong results than a second app does.\"",
+      "wrongAnswers": {
+        "a": "\"Two apps that agree are not the check that these analysts made.\"",
+        "b": "\"The analysts in the study looked at more than the final number.\"",
+        "e": "\"If we weigh one delivery ourselves, we can copy a check of the analysts.\""
+      },
+      "explanation": "A record of what people do does not measure how well it works. The study recorded how the analysts checked, so it cannot say which check finds more wrong results. It also did not compare a known value with a second app. The advice to use a known total is still good, but its reason is that such a total does not come from the apps. The sentence on two apps is supported, because the analysts used values that they already knew, and a second app gives a new value. The sentence on the final number is supported, because the analysts also looked at the tables between the steps. Your own weight of one delivery is a value that you know without the apps, so it permits the same comparison. The 2024 study had 22 analysts, which is a small sample. Next time, ask if a source counted successes or only described a habit, before you cite it for a result.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-72",
+          "claim": "People checking an AI-generated data analysis check the data as much as the code: they compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically",
+          "grade": "moderate",
+          "boundary": "A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users of ChatGPT data analysis. Small qualitative samples"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "swxX/HLBSFhV",
+      "explanationKey": "LYyUjLOI1XhS",
+      "setup": "A fire service must keep the repair log of its trucks for ten years. An AI tool built the log page, and it was fast with one week of repairs. For the release, the app moves each repair older than one year to an archive. The page stays fast, but the archive needs twelve hours to return a repair.",
+      "question": "Which person does this archive fail to serve?",
+      "correctAnswer": "A mechanic beside a stopped truck who needs a repair from 2 years ago",
+      "wrongAnswers": {
+        "a": "A driver who needs the repair that a colleague logged an hour ago",
+        "b": "A manager who must count the last six months of repairs by lunch",
+        "e": "A lawyer who needs a repair from 8 years ago for next week"
+      },
+      "explanation": "Data that you keep is useful only if it arrives before the person needs it. The archive hurts only somebody who needs an old repair soon. The mechanic needs a repair from 2 years ago, and the truck is stopped now, so twelve hours is too long. The driver and the manager are in a hurry too, but their repairs are less than one year old and still on the fast page. The lawyer wants the oldest repair of all, but next week leaves enough time for the archive. The demo held one week of repairs, so nobody met this case there. Next time, ask two questions about each use of old data: how old is it, and how soon does the person need it?",
+      "evidence": []
+    },
+    {
+      "position": 34,
+      "questionKey": "jl51MJzBtM4T",
+      "explanationKey": "klGQhKpPsW7d",
+      "setup": "Your chess festival app runs one board. Saturday's festival cannot start without pairings for all boards. A clock and a photo page are welcome extras. You have time for four tries. If any part of a try fails, you go back to the last version that worked. In FeatBench, a 2025 benchmark, the best AI agent and model succeeded on about 30 percent of the feature requests for existing code. Suppose that each addition has this chance in each try.",
+      "question": "Which plan gives the chess festival the best chance to start?",
+      "correctAnswer": "Ask for the pairings alone in each try, until they pass",
+      "wrongAnswers": {
+        "a": "Ask for all three additions in each try, until one try passes",
+        "b": "Ask for the clock in one try as practice, then for the pairings alone",
+        "e": "Try the pairings, the clock and the photos in turn, then repeat what failed"
+      },
+      "explanation": "When each try often fails, put the tries on the one change that you cannot do without. The festival needs only the pairings, and four tries at 30 percent give them a chance of about three in four. The plan that takes the additions in turn leaves the pairings two tries at most, which is about one in two. A request for all three passes only if all three work in the same try, so a pass is rare. It also leaves three suspects after a failure. A practice try on the clock looks careful, but it leaves the pairings three tries, which is about two in three. FeatBench tested two agent frameworks with four leading models of 2025, and the best pair succeeded on 29.94 percent of the tasks. Your own rate can differ, so measure it. Next time, count your tries, and ask for the necessary addition alone before the extras.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-17",
+          "claim": "Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks",
+          "grade": "moderate",
+          "boundary": "FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "+sjjf7kxyi6h",
+      "explanationKey": "Pd1eJRzpZYVW",
+      "setup": "In a study of live sessions, builders waited for the AI for over 20% of the time. For some of them, nearly 40% of the prompts repeated an earlier aim. Your session on a label app shows about the same two shares. Four prompts in a row asked for a label that fits the paper, and nobody checked the paper size in the settings. A colleague says: \"The repeats cost us twice as much time as the wait, so we change our method first.\"",
+      "question": "Which missing number do you need to check the claim of your colleague about time?",
+      "correctAnswer": "How much of the session time the repeats took",
+      "wrongAnswers": {
+        "a": "How many prompts the whole session had",
+        "b": "How often other sessions on label apps repeat an aim",
+        "e": "How many minutes the wait for the AI took"
+      },
+      "explanation": "Two shares can be compared only when they are shares of the same thing. The 20% is a part of the session time, and the 40% is a part of the prompts. A repeated prompt can be quick or slow, so 40% of the prompts can take much less or much more than 40% of the time. The time of the repeats is the missing number. The number of prompts tells you how many repeats there were, and not how long they took. Other sessions tell you how usual the repeats are, and not what they cost you today. The minutes of the wait give the known side of the comparison in another unit. The two shares come from a 2025 study of seven live-streamed sessions with 254 prompts, which is a small sample. The advice to change the method can still be good, because four prompts passed and nobody checked the paper size. Next time, ask what each percentage is a part of before you use it to choose what to change.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-07",
+          "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
+          "grade": "moderate",
+          "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "Sr5V2J00LcZf",
+      "explanationKey": "qC0wieB8qmP5",
+      "setup": "A toy shop has a new stock tool. The tool repeated every sale of December, the busiest month, and each stock number was right. Nobody has tried a delivery or the closing of a month in it. Deliveries come on 3, 17 and 31 March, and the shop closes the month on 31 March. The staff can keep the old paper list beside the tool for one week only, between 2 March and 5 April. After that week, a wrong number stays hidden until the yearly count.",
+      "question": "Which week beside the paper list leaves the fewest kinds of work untested?",
+      "correctAnswer": "From 30 March, the last possible week",
+      "wrongAnswers": {
+        "a": "From 2 March, the first possible week",
+        "b": "From 16 March, the week with the most sales",
+        "e": "From 9 March, the week with the fewest sales"
+      },
+      "explanation": "A short comparison with the old way protects you only against faults in the work that happens during it. The sales already passed with a full month of real numbers, but a delivery and the closing of a month are still unknown. Only the week from 30 March holds both. The week from 2 March starts early and holds a delivery, but no closing of a month. The week from 16 March holds a delivery and many sales, but the sales are the part that you already checked. The week from 9 March holds only sales. The week from 30 March ends on 5 April, so the shop can still use it. Next time, list the kinds of work that your checks did not cover. Then choose days for the comparison that hold each kind.",
+      "evidence": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9QUWMa7UjwNq",
+      "explanationKey": "6O0gRC8uK4kK",
+      "setup": "Two colleagues each built a program for your paint shop with an AI tool. In published reports, most people who build this way call their results fast but flawed. Your manager asks both builders if they worry about their program. The first one does, because his program shows some colors wrong. The second one does not, so the manager releases only his program. It orders paint from the supplier. Weeks later, empty shelves lead to a fault: it leaves out some rows of an order, with no message.",
+      "question": "Why did the question about worries lead the manager to the more harmful program?",
+      "correctAnswer": "The answers were opinions and no measure of the faults",
+      "wrongAnswers": {
+        "a": "Most builders trust their own programs too much",
+        "b": "Builders fear a wrong color more than a missing order",
+        "e": "The two builders judged the same fault in different ways"
+      },
+      "explanation": "An opinion about software is not a measurement of it, so a builder with no worries can still have a harmful fault. The manager asked for a feeling and used it as a test result. The program with no worry behind it left out rows with no message, and nobody saw this for weeks. Too much trust does not explain it, because most builders in the reports do call their results flawed. A greater fear of wrong colors needs a builder who knew both faults, and the missing rows came to light only weeks later. The two builders also did not judge one fault, because each program had its own. The reports are accounts of builders from 2025 and a review of 47 sources up to October 2025. They hold opinions, and they did not measure the software. Next time, ask who notices a fault of each program and how, and compare some orders with the goods before you trust a calm builder.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-08",
+          "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+          "grade": "moderate",
+          "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "BpdHVjrjQ0YW",
+      "explanationKey": "ZrvUNvSlpF96",
+      "setup": "In a 2025 survey, researchers who code with AI described how they checked the code, and how confident they were in this check. The confidence went with their trust in the tool and in themselves, and not with the kind of check. A script can run with no error and still give a wrong result. Four researchers in your lab each built a script with AI, and each one sends you a note. A wrong result does the same harm in each script. You have time to test one script again, and you want the one with the weakest check.",
+      "question": "Which note comes with the script that you test again?",
+      "correctAnswer": "\"I am very sure. Eight files ran with no error.\"",
+      "wrongAnswers": {
+        "a": "\"I am not sure. Ten results match my own calculation.\"",
+        "b": "\"I am very sure. Six results match last year's paper log.\"",
+        "e": "\"I am not sure. Four results match the printed manual.\""
+      },
+      "explanation": "How sure a person feels does not tell you what the check was able to see. Eight files with no error are eight checks of one kind. They show that the script runs, and each of the eight results can still be wrong. The other three researchers compared results with something that did not come from the script. In a 2025 survey with 527 accounts from researchers who write code, most people checked AI code by running it. Their confidence followed their trust in the tool and in themselves, and not their kind of check. So the two notes with \"not sure\" are no sign of a weak check. The note with the paper log is as confident as the note with eight files, but it has six compared results behind it. Four matches are few, and they still test the results. Next time, ignore the feeling in a report, and read what the person compared.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-53",
+          "claim": "People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used",
+          "grade": "moderate",
+          "boundary": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "F3eAn584KO3a",
+      "explanationKey": "WX2spkYjuvjE",
+      "setup": "In a 2024 study with a complex web task, 17 of 26 people stopped using ChatGPT. Unhelpful answers made this much more likely. You lead an evening course for people who never wrote code, and each group builds a club app with ChatGPT. At 8 pm, each group must hand in a report with the 30 members that its app shows on the screen. At 7 pm, most exports still fail after five attempts. Your plan must also work for groups that stop using AI.",
+      "question": "Which plan do you give the groups for the last hour before the report?",
+      "correctAnswer": "Each group types the members from the screen into the report",
+      "wrongAnswers": {
+        "a": "Each group writes a simple export by hand, with your notes",
+        "b": "Each group asks for an export of only the names",
+        "e": "Each group moves the app to a newer AI and tries again"
+      },
+      "explanation": "When a method keeps failing before a deadline, go back to the goal and look for a way that does not need the method. The goal is a report with 30 members, and the export is only one way to get it. The members are on the screen, so a person can type them within the hour, with or without the AI. Export code by hand is too much for people who never wrote code. A smaller export and a newer AI both need a helpful answer tonight, and a group that gave up does not ask for one. In one 2024 study with the ChatGPT of that year, 17 of 26 participants gave up on it in a complex web task. Unhelpful answers raised the likelihood by a factor of 11. The study did not test other AI tools. Next time, prepare a way to finish without the AI before the people in your team lose patience.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-25",
+          "claim": "Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11",
+          "grade": "moderate",
+          "boundary": "One 2024 study with ChatGPT of that year"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "explanationKey": "QI40G8vTJG6J",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "correctAnswer": "The tool writes it at table 1, and the people write it at table 2",
+      "wrongAnswers": {
+        "a": "The tool writes it at table 1 and also at table 2",
+        "b": "The people write it at table 1 and also at table 2",
+        "e": "The people write it at table 1, and the tool writes it at table 2"
+      },
+      "explanation": "A complete list tells you when the product is correct, but it does not tell you why a person is building it. At table 1, the product is the aim. The customer accepts each label that meets the rules, so the tool can correct it alone before the deadline. At table 2, the aim is to practice code repair, and a broken rule is a chance to do that. A tool that corrects everything takes that chance away. People at both tables cost the professionals time and give the customer nothing extra. The last answer helps the novices finish fast, which is not their aim. The 2026 survey asked 162 vibe coders why they use such tools, and the two aims fit its groups. It did not measure who learns more, and a novice can also want to learn how to direct the tool. So ask your own novices too. Next time, ask what each person wants from the work before you let the tool run alone.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "e5gHXzsN5Q38",
+      "explanationKey": "WsDOSjcHK76C",
+      "setup": "A music school runs its booking app on an AI platform that keeps the files. The platform raises its price, and the owner has no copy. She exports the code and the bookings. In two days, a developer starts the app at another company and books a lesson there. He writes down each step. Then the owner accepts the new price and stays on the platform. She deletes the app at the other company. Her accountant calls the two days wasted.",
+      "question": "What does the music school still have from these two days of work?",
+      "correctAnswer": "A way to leave with a known cost if the price rises again",
+      "wrongAnswers": {
+        "a": "A spare app that takes over on a day when the platform fails",
+        "b": "An app that no longer depends on what the platform does",
+        "e": "A safe copy of the new bookings that students make next month"
+      },
+      "explanation": "A rehearsed exit has value also when you stay, because it turns an unknown risk into a known amount of work. The school now knows that the app runs at another company, that the move takes about two days, and which steps it needs. At the next price increase, the owner can compare the price with that cost. She has no spare app, because she deleted the app at the other company. The school still depends on the platform, because the app runs there. The export holds the bookings of that day, and not the new ones that students make later. Next time, rehearse the move one time while nothing is urgent, and then decide if you stay.",
+      "evidence": []
+    },
+    {
+      "position": 83,
+      "questionKey": "YwdTl4gi8BCE",
+      "explanationKey": "IyHpd9351FqI",
+      "setup": "A student club needs two pages this month: a card of opening hours and a page that calculates fees. Each member can see a mistake on the card. Nobody else checks the fees before December. Ines and Paul each build one page with an AI tool, and nobody can help them. They have the same scores in general reasoning and in writing. Ines has the better results in computer science. In a study of 100 students, achievement in computer science predicted success at such work, also between students with equal general reasoning.",
+      "question": "How do you divide the two pages, so that the fees have the best chance to be correct?",
+      "correctAnswer": "Ines builds the fee page, because her computer science results still count",
+      "wrongAnswers": {
+        "a": "Paul builds the fee page, because the tool writes the code for him",
+        "b": "Draw lots for the fee page, because both students reason equally well",
+        "e": "Paul builds the fee page, because Ines can improve the card more"
+      },
+      "explanation": "Give the part with the hidden and costly mistakes to the person who is better prepared to get it right. A wrong fee stays unseen until December, and each member sees a wrong opening hour. So the fee page needs the better builder. Reasoning and writing are equal here, but the results in computer science are not. In a 2026 study of 100 students, both writing skill and computer science achievement predicted success in vibe coding. The effect of computer science stayed after the study took general thinking skills into account. So a draw throws away useful information, and a tool that writes the code does not make these results unimportant. More care for the card helps the page with the cheap mistakes. Better results mean a better chance, and not a guarantee, so compare some fees by hand too. Next time, match the strongest skill to the mistake that nobody else can see.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "dPJXi2wazjFT",
+      "explanationKey": "dLBifGyRAUTk",
+      "setup": "In a trial, an AI agent gave your old museum page the look of a picture. The filters and the form passed nine of ten tests. Then the agent built a new page from a second picture, with no old code. It passes three of the ten tests. Both pictures show the same filters and form, and each page matches its picture. In 2025, WebGen-Bench tested this agent and others on websites from zero. The best one passed 28 percent of the benchmark tests.",
+      "question": "What best explains why the museum trial promised too much?",
+      "correctAnswer": "The trial never asked the agent to build the filters and the form",
+      "wrongAnswers": {
+        "a": "The second picture told the agent less about the filters and the form",
+        "b": "The second build was an unlucky run, and the trial shows the usual level",
+        "e": "The ten tests give points for the look, and not for the use"
+      },
+      "explanation": "A trial says nothing about a part that was already there when the tool started. The old page came with its filters and its form, and the agent only had to change the look. The new page had no old code, so the agent had to write them for the first time. Three of ten is close to what the 2025 benchmark leads you to expect, so an unlucky run is a poor explanation. Both pictures show the same parts, so the second one did not hide more. Both pages match their pictures, and only one passes, so the tests do not reward the look. In WebGen-Bench, the best pair of 2025, Bolt.diy with DeepSeek-R1, passed 27.8 percent of the test cases. That is no limit for later tools. Next time, list what the tool started with in the trial, and remove what your real job does not have.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-41",
+          "claim": "Building a working website from scratch failed most functional tests for the leading 2025 pairings: the best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time",
+          "grade": "moderate",
+          "boundary": "WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each, both 2025. `-13` holds the 2026 frontier rates"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "nJxy+Tut1MTR",
+      "explanationKey": "e+ewLoDw/n3T",
+      "setup": "Your chat for a travel site has 200 messages. It still uses the page Offers, which the team dropped yesterday. You move to a new chat, which sees only what you paste. The old chat writes a summary for it, and the summary lists the page Offers. It also says \"Never show a price without tax\", and you do not remember this decision. You can still search the old chat. You have the current page list. Your last new chat got two different page lists, and it built pages from both.",
+      "question": "What do you paste so that the new chat builds the right pages and keeps each valid decision?",
+      "correctAnswer": "The summary with the current page list instead of its own, after you look up the tax decision",
+      "wrongAnswers": {
+        "a": "The summary as the old chat wrote it, and the current page list after it",
+        "b": "The current page list, and only the lines of the summary that you remember",
+        "e": "The current page list alone, because a summary with one wrong page is not reliable"
+      },
+      "explanation": "A summary from an old chat is a draft, and a person must check it before a new chat depends on it. The summary has one line that is wrong and one line that you cannot judge from memory. You put the current page list in place of the old one, and you look up the tax line where it came from. If you paste the summary unchanged and add the current list, the new chat gets two page lists, and your last chat built pages from both. If you delete what you do not remember, a real decision about tax can disappear. The page list alone loses each other decision, and one old page name does not make them all wrong. No study is behind this answer. Next time, compare a summary with the current facts, and trace each line that surprises you to its source.",
+      "evidence": []
+    },
+    {
+      "position": 98,
+      "questionKey": "HNXyeXjJ1Ar4",
+      "explanationKey": "dhz7o+L4S1ca",
+      "setup": "New developers without accessibility training build pages for a zoo. Blind visitors hear the hidden text of each picture. Until now, the developers wrote this text by hand. Of 100 pictures, 70 got a useful text and 30 got none. From Monday, an AI assistant gives each picture the text \"Describe this picture\", with a note to replace it. Your checker counts the pictures without hidden text. In a 2025 study, novice developers skipped manual steps that an assistant suggested.",
+      "question": "If the zoo developers skip the replacement for most pictures, what do you expect for the next 100 pictures?",
+      "correctAnswer": "The checker reports fewer pictures, and visitors hear fewer useful texts",
+      "wrongAnswers": {
+        "a": "The checker reports fewer pictures, and visitors hear more useful texts",
+        "b": "The checker reports more pictures, and visitors hear fewer useful texts",
+        "e": "The checker reports as many pictures, and visitors hear as many useful texts"
+      },
+      "explanation": "A tool that fills a gap with example text can improve the number in a report while the result for people becomes worse. The assistant puts a text into each picture, so the checker finds almost no picture without one. If the developers skip the step for most pictures, fewer than 50 of 100 get a useful text, and by hand it was 70. So the count falls, and blind visitors hear fewer useful texts. More useful texts need the step that the developers skip. A higher count does not fit, because no picture is empty now. An equal result ignores that the way of working changed. A 2025 study watched 20 novice developers without accessibility training, who used GitHub Copilot. They skipped manual steps that it suggested, such as the replacement of example text. This does not say how often they skip a step, so \"most pictures\" is an assumption of the question. Next time, search the finished pages for the example text of your tool.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-102",
+          "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
+          "grade": "moderate",
+          "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`"
+        }
+      ]
+    }
+  ]
+}

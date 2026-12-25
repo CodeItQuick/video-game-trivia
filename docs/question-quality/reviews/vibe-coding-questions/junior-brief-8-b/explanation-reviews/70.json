@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GY0MMsTO/AvO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If the same fault occurs where the newest change is absent, the newest change did not cause it. Test this before you search the change.",
+    "situation": "A web shop moved to a new hosting company yesterday, and today its search page is slow. The old server still runs with the same shop. The same search on the old server is slow too.",
+    "action": "Do not move the shop back and do not tune the new server first. Search for a cause that both servers share, such as the search query.",
+    "difference": "The task is a slow page after a move between servers, with no new feature and no lost data. The deciding fact is the speed on the old server, and the decision is whether to go back.",
+    "stopsWhere": "It misleads when both versions use one outside service that broke today. Then the fault appears in the old version too, but it is not an old fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the fault is older than version 7\" says the same as a delete step that was wrong before the photos.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses versions 6 and 7, the photos and the separate data from the setup. \"no earlier check found it\" is only a consequence of an old fault that nobody reported.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Version 6 \"has no photos and has its own data, and it shows the same fault\". This removes the new version as the cause.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames a rewrite by the AI learns that such a step \"is not in version 6\", where the fault also occurs.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study appears. \"often that is a good start\" is a remark of the author and not a reported result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence, there is no population, year or size to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"repeat the steps on the last version before you search the newest change\" is a quick test that a player can do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The own copy of the data and the repeated steps, which decide the answer, are both in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It excludes causes of a software fault and gives no cause for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the fault in version 6. The second draws the idea that a fault in the earlier version is older than the change.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison with a place that lacks the change also decides if the shop must leave its new server.", "suggestedFix": "" }
+  ]
+}

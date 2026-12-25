@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9SsH+GzIIuLv",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An equal count shows only that two sets have the same size. It does not show that they hold the same items.",
+    "situation": "A company moves its staff accounts to a new login system. The old system has 80 administrators and the new one also shows 80. Two people complain that they lost their administrator rights.",
+    "action": "Do not accept the equal number as proof. Compare the names in both lists, because two other people can now have rights that they must not have.",
+    "difference": "The task is a check of access rights after a move, not the search for a faulty step in a sum. The deciding fact is a complaint about membership, and there is no total that differs.",
+    "stopsWhere": "It gives no advice when the counts differ, or when only the size matters, such as the number of paid seats in a license.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It ends the search with \"the wrong amounts are already in the rows, and step 1 chose these rows\", which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 300 orders, the 9,600 sum by hand and the unique order numbers are displayed, and the 600 euros is the difference of two displayed totals.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: step 1 leaves out some paid orders and picks \"the same number of wrong ones with higher amounts\", so the count stays and the total goes up.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Repeated orders are the natural guess for a total that is too high. The text rejects them \"because no order number appears two times\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. Each conclusion comes from the numbers of the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare a few order numbers of the first step with the paper list, and not only the count\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The swap of orders is given as a possibility (\"can leave out\"), and not as a new fact. The setup has all the numbers that the elimination uses.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so none receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A correct count does not prove that the right items were counted\", then gives the equal count and the higher total.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between an equal count and equal members decides a check of administrator rights, which is a different task.", "suggestedFix": "" }
+  ]
+}

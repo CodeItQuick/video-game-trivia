@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "explanationKey": "i2N5/PfRdrQF",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Judge another attempt by the new information that it carries, and not by the number of attempts before it.",
+        "situation": "A support engineer asked a vendor twice to look at a failed import, and the vendor closed both tickets with no cause found. Today the engineer found the one customer record that makes each import fail. The manager wants to stop the tickets and to buy another product.",
+        "action": "Send one more ticket with the record, because it gives the vendor a fact that the first two tickets did not have.",
+        "difference": "The task is a decision about a support ticket to people, and not a repair by an AI. The deciding fact is a record that reproduces the failure, and not an error text after a repair.",
+        "stopsWhere": "It gives the wrong advice when each attempt is costly or dangerous, for example a third try of a migration on live data. A new fact is then not enough reason, because the harm of one more failure decides.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

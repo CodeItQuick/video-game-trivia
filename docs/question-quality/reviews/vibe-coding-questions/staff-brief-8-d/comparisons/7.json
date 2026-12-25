@@ -1,0 +1,7 @@
+{
+  "questionKey": "oyEd7kg/02OL",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to work back from displayed averages to the hidden rule for a missing value. The blind objective is a wider statement of the same task. The text tests it: 3.5 over four places needs a 4 in the gap. The answers are candidate faults behind a symptom, so diagnosis fits. The player needs only an average, which the written knowledge names, and each wrong answer falls to a calculation.",
+  "flags": []
+}

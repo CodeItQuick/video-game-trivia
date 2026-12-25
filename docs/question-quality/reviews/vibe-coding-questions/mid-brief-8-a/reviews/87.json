@@ -1,0 +1,41 @@
+{
+  "questionKey": "qJmvtdAKHxEy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One version was scored after three correction rounds and the other after its first answer. Which further measurement puts them on equal terms?",
+  "inferredObjective": "The player can find the uncontrolled difference in a comparison of two tools and name the result that removes it.",
+  "givenInformation": ["The team takes the cheap version if it does about as well", "The expensive version passed nine of ten checks after three rounds of corrections", "The cheap version got the same first request", "Its first answer passed six of the same checks"],
+  "explanationOnly": ["A different model writes the code in each version", "The page is the order page of a farm shop"],
+  "selectedAnswer": "B",
+  "selectedReason": "The request and the checks are equal, and only the number of correction rounds differs. Three rounds for the cheap version remove that difference.",
+  "confidence": 0.97,
+  "inferredConcept": "A fair comparison gives each candidate the same conditions and the same effort.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["After three rounds of corrections, it passed nine of ten checks", "Its first answer passed six of the same checks"],
+  "assumedKnowledge": ["A comparison is fair when the conditions are equal"],
+  "assumptions": [
+    { "text": "Correction rounds usually raise the score", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The corrections for the cheap version get similar care", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One page is a small sample, and a second page tells more about the cheap version.", "assumptions": ["The sample size is the main problem"], "contradictsScenario": false, "standing": "wrong", "reason": "It adds a score for one version only, and the unequal correction rounds stay.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both versions then have the same request, the same checks and the same number of rounds.", "assumptions": ["The rounds are similar in quality"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one stated difference in the treatment of the versions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Ten checks are few, and more checks make a score more exact.", "assumptions": ["The precision of one score is the problem"], "contradictsScenario": false, "standing": "wrong", "reason": "The cheap version gets no such checks, so the comparison becomes less equal.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A public ranking tests both versions under one method and has no interest in the result.", "assumptions": ["The ranking tasks are like the order page"], "contradictsScenario": false, "standing": "wrong", "reason": "It is another measurement on other tasks, and it does not repair the team's own unequal trial.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"and a different model writes the code in each one\" add no fact that the answer needs. The setup already says that there are two versions with different prices.",
+      "recommendation": "Delete that clause."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "N/i7c/aBqqpu",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "My bug report to the AI is vague. Which one of my observations tells it the most about where the cart fault comes from?",
+  "inferredObjective": "The player can select the observation that separates the failing case from the working case, and put it in a bug report.",
+  "givenInformation": [
+    "The cart survives a reload while the user is signed in",
+    "The cart is empty after a reload while the user is signed out",
+    "The signed-out failure occurs with a lamp and with a chair",
+    "The signed-out failure occurs in two browsers",
+    "The present message says only that the cart loses items"
+  ],
+  "explanationOnly": ["The shop belongs to the player"],
+  "selectedAnswer": "D",
+  "selectedReason": "The sign-in state is the one condition that changes the outcome. The product and the browser make no difference, so they do not point to the cause.",
+  "confidence": 0.95,
+  "inferredConcept": "The condition that differs between a success and a failure narrows the search for a cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Signed in, you add a lamp and reload the page, and the lamp stays", "Signed out, you do the same", "The cart is empty each time"],
+  "assumedKnowledge": ["A bug report helps most when it says when the fault occurs and when it does not"],
+  "assumptions": [
+    { "text": "The cart works while the user is signed in", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A contrast between a working and a failing case helps more than one more failing case", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It tells the AI that the fault is not special to one browser, which removes a group of causes.", "assumptions": ["The AI suspects a browser fault first"], "contradictsScenario": false, "standing": "wrong", "reason": "It omits that the cart survives a reload when signed in, so the AI still does not know which path fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A cart that lives only in page memory does vanish on reload, so the sentence gives the AI a direction.", "assumptions": ["The cause is already known"], "contradictsScenario": false, "standing": "wrong", "reason": "The tests did not show a cause. It is a guess that also fails to explain the signed-in result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It shows that the fault does not depend on one product record.", "assumptions": ["The product data is a serious suspect"], "contradictsScenario": true, "standing": "wrong", "reason": "The lamp stayed while signed in, so the sentence is too broad and hides the condition that matters.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It names the exact condition, so the AI can compare how the cart is saved for guests and for signed-in users.", "assumptions": ["The signed-in test is reliable"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this sentence reports the difference between the test that worked and the tests that failed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

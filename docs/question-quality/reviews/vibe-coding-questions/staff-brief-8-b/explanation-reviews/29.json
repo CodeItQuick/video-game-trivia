@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6gI0r1TCW0AN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A document that somebody made after the work is no evidence of how the work began, even when the document looks good.",
+    "situation": "An auditor asks if a team compared options before it chose a database. The team shows a tidy decision record with three options. Its first version is dated two weeks after the database went live.",
+    "action": "Do not accept the record as proof of a comparison before the choice. Ask for messages or notes from the time before the release.",
+    "difference": "The task is to judge proof for an audit, and not to choose whom to help. The deciding fact is the date of a record against a release, and no reported link between planning and coping is involved.",
+    "stopsWhere": "A case where only the quality of the present plan counts, such as a handover to a new team. The time when somebody wrote the plan then decides nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"She wrote it after five requests, so she is the one without a plan at the start\" supports Caro, in the direction of the study.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the four displayed students by name and their displayed actions. \"The neatest plan\" is a little stronger than \"a neat plan\", but it does not change the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the measured sign, planning before the prompts, with the order of Caro's work: five requests first and the plan second.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Dov attracts a player because his result is the worst. The explanation says that he put something on paper first, and that many wrong amounts \"look like bad signs, but the result in the study is not about them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the study\" and \"It shows that the plan and the way to cope go together\" mark the finding. \"So the plan tells you where to look first\" and \"Next time\" mark the conclusion and the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 50 senior students, the year 2025 and the limit that a link is not a cause. The other studies in the boundary are not used here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look at the order of plan and requests when choosing whom to help, and to write the parts and their proof before the first request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Who planned before the requests and who planned after them is in the answers, and the link to coping is in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explicitly refuses a cause: \"not that the plan is the cause\". It offers no story for the link.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the general idea, but the second one reports the study. The deciding fact, that Caro wrote her plan after five requests, comes only in the third sentence.", "suggestedFix": "Move the sentence about Caro to the second position, before \"In the study\"." },
+    { "check": "transfers", "passes": true, "reason": "The idea that a later plan does not show the start decides how an auditor treats a decision record with a late date.", "suggestedFix": "" }
+  ]
+}

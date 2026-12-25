@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pH1W+OXeLdLk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Split work into checked steps when hidden intermediate steps can cause a wrong result. When one look at input and output is the full check, a split adds nothing.",
+    "situation": "An analyst must send a monthly figure. The figure comes from an import of bank rows, a removal of duplicates, a currency conversion and a sum. Only the sum is visible.",
+    "action": "Check the result after the import, after the removal of duplicates and after the conversion, so that a wrong sum points to one step.",
+    "difference": "The task is the check of a data report and not the plan for a small web page. The deciding fact is a chain of existing steps with only its end visible, not a proposed change to a tool.",
+    "stopsWhere": "It gives poor advice when a single step is risky for another reason, for example one request that deletes customer data. The count of hidden steps is low, but a separate check is still necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with past marks \"a check after each one points to the fault\", which supports pairs by average marks.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The single screen, the names and pairs, the class of 30, the phones and the larger text all occur in the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the steps that the change adds: \"read the marks, calculate an average and then make the pairs\". It says that a strange pair can come from any of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": false, "reason": "The strongest wrong answer is the page on the phones of all teachers. A player picks it because a page for other people must be put online and can fail on a phone that you do not hold. The reply is \"you still see a mistake directly\", which is not true for the phone of another teacher, so this player does not learn why the answer is wrong.", "suggestedFix": "Replace the claim for the phones with a true reason, for example that the pairs still come from one step, so a check after each of six requests finds no more. If that is not convincing, change the wrong answer to a display change that the teacher sees on one screen." },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is given, so there is no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can \"count the hidden steps between the input and the result\" before a split.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one screen is in the setup. The three steps for past marks follow from the marked answer and from knowledge of how an average is made.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the general idea, \"A split helps when a wrong result can come from a step that you do not see\". The scenario fact of one input and one output on one screen follows.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of hidden steps decides where to check a monthly figure that passes through several transformations.", "suggestedFix": "" }
+  ]
+}

@@ -327,7 +327,7 @@ export function numberIssues(question, claims, settings) {
 }
 
 const base = {
-    source: 'domain/src/vibe-coding-questions/staff.ts#57',
+    intent: { evidenceClaimIds: ['vibe_coding-92'] },
     setup: 'A 2025 study counted the prompts of students who built apps on Replit.',
     question: 'What share of the student prompts were debugging?',
     a: 'About 5 percent',

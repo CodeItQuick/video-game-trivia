@@ -1,0 +1,97 @@
+{
+  "questionKey": "ynmEPp5mQb4N",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginning coders in a study, and two beginners in a course.",
+      "inEvidence": "\"120 beginning coders\" and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "The people in the scenario are the kind of people that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A beginner adds line after line to a request whose program is still wrong, while a new request exists.",
+      "inEvidence": "Beginners \"kept extending a failing prompt even when a fresh one would have worked better\".",
+      "standing": "match",
+      "explanation": "The request of 20 lines that still leaves six wrong seats is a case of a failing prompt that grows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The choice between the extended request and the new one, judged by the wrong seats that each leaves.",
+      "inEvidence": "The behavior of extending a prompt, against how well a fresh prompt would have worked.",
+      "standing": "match",
+      "explanation": "The claim rests on how well each of the two prompts works. The count of wrong seats is the scenario's form of that comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A new request can be better than the extended one, so she needs its result.",
+      "inEvidence": "A fresh prompt would sometimes have worked better than the extended one.",
+      "standing": "match",
+      "explanation": "The question does not say that the new request wins. It asks for the number that decides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not name the code model of 2023.",
+      "inEvidence": "\"a code model of 2023\", and CS1 students with GPT-4o mini in 2026.",
+      "standing": "match",
+      "explanation": "The need to compare the two results does not depend on the model, so the missing limit does not mislead the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In a study, beginning coders kept adding\", then a question about a missing fact.",
+      "inEvidence": "Moderate grade, with the same behavior reported.",
+      "standing": "match",
+      "explanation": "The setup reports what one study saw, and the answer leaves the choice open until the count is known.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\" describe behavior, and the boundary names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Beginners kept adding to a failing request.",
+      "inEvidence": "The same behavior, as observed.",
+      "severity": "none",
+      "explanation": "The setup gives the behavior with no cause, and the answer predicts no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This beginner continues with her own request.",
+      "inEvidence": "A pattern in a group of novices.",
+      "severity": "none",
+      "explanation": "Her choice is a fact of the scenario. The question does not conclude from the group that her request is worse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"even when a new request worked better\".",
+      "inEvidence": "\"even when a fresh one would have worked better\".",
+      "severity": "none",
+      "explanation": "Both speak of the cases in which a new request is better, and not of all cases.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for the wrong seats.",
+      "inEvidence": "No reason for one failure is given.",
+      "severity": "none",
+      "explanation": "The answer is a count that she must get, and not an explanation of the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The case stays with beginners in a course.",
+      "inEvidence": "Beginning coders and CS1 students.",
+      "severity": "none",
+      "explanation": "The question does not extend the behavior to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

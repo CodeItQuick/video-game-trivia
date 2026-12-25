@@ -1,0 +1,7 @@
+{
+  "questionKey": "HNXyeXjJ1Ar4",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives predict that example text lowers the fault count while blind visitors get less. The player starts from a stated change and works out two results, so prediction fits. The player must see that the checker counts only missing text and that most of 100 skipped leaves fewer than 50 useful texts, against 70 before. The study only makes the condition credible, and the question states that condition itself, so no knowledge of the study is necessary.",
+  "flags": []
+}

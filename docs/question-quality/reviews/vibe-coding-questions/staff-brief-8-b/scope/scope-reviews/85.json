@@ -1,0 +1,100 @@
+{
+  "questionKey": "5SIHkBT/M1nd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two developers who build with an AI tool and use the words 'vibe coded' differently.",
+      "inEvidence": "Builders in three qualitative studies of sessions, videos, interviews and forum posts.",
+      "standing": "match",
+      "explanation": "Kim and Lou are examples of the two kinds of builder that the claim names: 'others read and adapt' and 'without inspecting code'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team triggers a second reading by an undefined label, while one member reads all AI code and the other reads none.",
+      "inEvidence": "Practice ranges from almost total reliance without inspection to reading and adapting the output.",
+      "standing": "match",
+      "explanation": "The review trigger is an added detail of the case. The studied condition, different practices under one name, is present in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which file goes into use with no person who read its code.",
+      "inEvidence": "Whether builders inspect the generated code.",
+      "standing": "match",
+      "explanation": "Both concern the inspection of code. The effect of the label follows from the team rule that the setup states, not from an unmeasured result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The same words cover opposite habits, so the label misses unread code.",
+      "inEvidence": "'Vibe coding is a spectrum of practice, not one practice'.",
+      "standing": "match",
+      "explanation": "An undefined label that hides who read the code is a direct use of the finding that the term covers different practices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Studies 'found two ways of working'. No count or share is given.",
+      "inEvidence": "Qualitative 2025 studies, with a spectrum between the two ways.",
+      "standing": "match",
+      "explanation": "The setup names the two ends and leaves out the range between them. This does not change the answer, and the question claims no frequency that qualitative work cannot give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks 'Which file do you predict', from habits that the setup states as facts.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The certainty of the answer comes from the stated habits of Lou and the team rule. The research is used only for the existence of both ways.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Three qualitative studies of 2025 sessions, videos, interviews and forum posts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The payment rule is unread because Lou does not read it and does not label it.",
+      "inEvidence": "A description of practices, with no causal result.",
+      "severity": "none",
+      "explanation": "The causal chain is the stated team rule, and it is not credited to the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Predicts the path of one file from Lou.",
+      "inEvidence": "Some builders do not inspect code.",
+      "severity": "none",
+      "explanation": "The setup says that Lou 'accepts all code unread', so no group result is applied to him.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Says that both ways exist and asks for a prediction.",
+      "inEvidence": "'some builders' and 'others', without rates.",
+      "severity": "none",
+      "explanation": "The question gives no frequency for either way of working.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "No benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The question asks about a review gap in a team, not about why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses the finding for one mixed team with an unnamed AI tool.",
+      "inEvidence": "Builders in three studies, with models not named in the abstracts.",
+      "severity": "none",
+      "explanation": "The team is defined as one that has both ways. The question does not say that all teams or tools show them.",
+      "suggestedFix": ""
+    }
+  ]
+}

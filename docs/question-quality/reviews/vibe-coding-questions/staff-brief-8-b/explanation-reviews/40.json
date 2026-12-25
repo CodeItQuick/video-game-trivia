@@ -1,0 +1,26 @@
+{
+  "explanationKey": "rZw7FqzCBwkk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A comparison supports a conclusion only about the thing that was different between its groups.",
+    "situation": "A team adds a cache and moves to a larger server on the same day. The pages then load in half the time. The team wants to cancel the larger server to save money, because \"the cache made it fast\".",
+    "action": "Do not credit the cache alone, because the two measurements differ in two things. Measure the pages with the cache on the old server before the team cancels anything.",
+    "difference": "The task is to plan a measurement for a decision about cost, and not to find the gap in a published study. The deciding fact is that two things changed together, while in the question the thing in the claim did not change at all.",
+    "stopsWhere": "It gives no advice when the groups differ in the right thing but the result comes from few cases or from chance. The varied thing is then correct, and the conclusion is still weak.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a comparison of messages with and without the facts can test it\" is the marked comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed style of the AI, the claim of the colleague and the message \"Something is slow\". The size of the study is research detail and is not treated as a displayed fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates what the study varied, the style of the AI, from what the colleague claims, the facts that a student must send.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a group with no AI help teaches more about the expert style, and then says that it does not show if the short message is enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It describes the design of the study and claims no result beyond the evidence. The advice comes after \"Next time\", so it does not read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 80 students of a first course, the six tasks, the year and GPT-4o. The effect of the task on reruns does not change which comparison is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask what a study changed between its groups, and to send the page, the number of rows and the times.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two styles, the vague message and the claim of the colleague are in the setup. The count of students is a research detail that the answer does not need.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It never says why the expert style made the students faster.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is a general rule about conclusions. The second gives the fact that decides this case: the study varied the style of the explanation. That is a displayed fact here, and not background.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the varied thing shows that a measurement with two changes cannot credit the cache alone.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "questionKey": "LiUIF1tPy/He",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Laptop users always get the right seat, upright phones often give the neighbor seat, and sideways phones work. What fault explains all of this?",
+  "inferredObjective": "The player can find the condition that differs between the good and the bad cases and name a fault that depends on it.",
+  "givenInformation": [
+    "Visitors press a seat on a map",
+    "Eight colleagues on the same kind of laptop get the right seat",
+    "Many phone visitors get the seat beside the one they want",
+    "The same phone turned sideways gives the right seat"
+  ],
+  "explanationOnly": ["An AI tool built the page"],
+  "selectedAnswer": "B",
+  "selectedReason": "The width of the screen is the only thing that changes when the phone turns. Small seats on a narrow map make a finger hit the neighbor, and a laptop has no such problem.",
+  "confidence": 0.97,
+  "inferredConcept": "Tests in one environment do not show a fault that depends on a condition outside it, and the condition that removes the fault points to the cause",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the seat beside the one they want", "When they turn the same phone sideways, they get the right seat", "the same kind of laptop"],
+  "assumedKnowledge": ["A web page shrinks or packs its content on a narrow screen"],
+  "assumptions": [
+    { "text": "A phone is wider when it is sideways, so the seats get more space", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The phone and the connection stay the same when the phone turns", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "After a launch many people book at once, and eight colleagues do not give the same load.", "assumptions": ["The mix of bookings stops when a phone turns"], "contradictsScenario": true, "standing": "wrong", "reason": "The turn of a phone does not change how many people book, but it removes the fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Upright phones give each seat little width, so a finger lands on the next seat.", "assumptions": ["The map fits the width of the screen"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the neighbor seat, the good result sideways and the good laptops.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Phone browsers differ from laptop browsers, and nobody tested one.", "assumptions": ["The failure is specific to the browser"], "contradictsScenario": true, "standing": "wrong", "reason": "The same phone books the right seat sideways, so the code runs there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "On a slow connection the map can move while it loads, and a press then hits another seat.", "assumptions": ["The map moves during the load", "The turn happens only after the load ends"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a map that moves, which the text does not suggest. The width explains the turn directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

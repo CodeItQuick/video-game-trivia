@@ -1,0 +1,114 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "explanationKey": "cw3CHPZKMZQI",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A recovery step acts on everything that its stored copy holds, so it also reverts the good work of others who share that store. What each person sees on a page does not limit it.",
+        "situation": "Three teams keep their feature switches in one shared configuration file. Team X publishes a bad switch at noon. The release tool can only return the whole file to its version of the morning. Team Y turned off a broken payment method in the same file at eleven.",
+        "action": "Do not return the whole file. Change only the switch of team X, or put the change of team Y back immediately after the return.",
+        "difference": "The task is to choose a rollback method for a configuration file, not to predict the records after a database repair. The deciding fact is a safety change by another team that the rollback turns on again, not a set of customer rows and a separate payment system.",
+        "stopsWhere": "It gives no advice when each customer has a separate database, because a copy of one then holds nothing of the others. It also does not say what to do when the shared data is so damaged that a full return is the only choice.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "explanationKey": "vcYH6e3xwoTH",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Get one concrete expected result and compare it with each step between the wish and the outcome. The first step that does not agree with it is where the fault started.",
+        "situation": "A finance team says that the monthly revenue report is wrong. The number passes from an order export to a currency conversion and then to a chart. An engineer can open the output of each stage, but does not know which stage to repair.",
+        "action": "Ask for one order with the amount that finance expects. Follow this order through the export, the conversion and the chart, and repair the first stage that shows a different amount.",
+        "difference": "The task is to find a faulty stage in a data pipeline, not to choose an interview question about an accessibility barrier. The deciding fact is the first stage output that differs, not whether a request names a rule or a person misread a view.",
+        "stopsWhere": "It gives no advice when nobody can say what the correct result is, for example for a forecast. It also does not help when the steps between are not visible.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "explanationKey": "IoftnOrKC7Lm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "If software reads an old record through a setting of today, a change of that setting changes what the old record says. Keep the value that applied at the time, and test with a changed setting.",
+        "situation": "An online shop stores only the product number and the quantity of each order. A customer can download an invoice again at any time, and the program takes the price from the present catalog. The shop plans a price increase for next week.",
+        "action": "Before the increase, store the price of the sale with each order. Then change one price in a test and make sure that an old invoice keeps its total.",
+        "difference": "The task is to prepare a data model for a planned price change, not to pick the event that damages a log. The deciding fact is an amount that a customer already paid, not a legal limit that classifies a measurement.",
+        "stopsWhere": "It gives the wrong advice when an old record must follow the present value, for example a contact list that must show the present telephone number of a person.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "explanationKey": "69+NOHTjyWSb",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A comparison supports a claim about one cause only when that cause is the single difference between the two sides. More repetitions do not repair a comparison with several differences.",
+        "situation": "A web service became slow after a release. The release contained a new database driver, a new cache size and a new server type. A team member blames the driver and wants to return to the old driver for good.",
+        "action": "Run the present release with the old driver, and keep the new cache size and server type. Compare its response time with the present release before the team decides.",
+        "difference": "The task is to find the cause of a slow release, not to test a line of a request for an AI. The deciding fact is three infrastructure changes in one release, not two texts from two writers.",
+        "stopsWhere": "It gives incomplete advice when two factors cause a fault only together, or when each of two factors is enough alone. The removal of one then does not show the full cause.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "explanationKey": "tYz6KEsp+LmG",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A tool that finds something odd cannot know if it is a mistake or a wish. Without a stated goal it can remove a feature that the owner wants, so name the intended oddities first.",
+        "situation": "A team lets an AI agent clean up an old billing service. The agent can open changes without a person. One function rounds each invoice down, which looks like a bug, but a contract with a large customer requires it. The contract is not in the repository.",
+        "action": "Before the agent starts, write down that the rounding is intended and must stay. Do the same for each other odd rule that the team knows.",
+        "difference": "The task is to prepare an agent for a code cleanup, not to explain why a drawing moved away from a photo. The deciding fact is a contract rule outside the repository, not a visible shape in a source image.",
+        "stopsWhere": "It gives no advice when the owner does not know which odd details are intended, for example in old code whose authors left. Then somebody must first find the reason for each detail.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "Sentence one gives the idea that the goal says which side is wrong. Sentence two, \"The instruction in trial 1 names the crooked wall, so the tool saw it\", only removes a wrong answer. The deciding fact, that \"Draw this plan\" did not say that the crooked walls must stay, comes only in sentence five.",
+          "suggestedFix": "Move the fact that the request \"Draw this plan\" did not say that the owner wanted the crooked walls to the second sentence."
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "explanationKey": "JPARNnC5walA",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A person who knows that errors exist does not find them because of that knowledge. Replace a general caution with a step whose result shows the error.",
+        "situation": "Support staff paste customer messages into a public form, and some messages contain card numbers. The security team plans a yearly email that says: \"Be careful with private data.\" Staff already know the rule, but they do not notice the numbers in long messages.",
+        "action": "Do not rely on the email. Add a step to the form that marks each possible card number and makes the person remove it before the message goes out.",
+        "difference": "The task is to prevent a leak of private data by staff, not to read what a study contradicts about AI code. The deciding fact is that people overlook numbers in long texts, not that warned people missed flaws in a study.",
+        "stopsWhere": "It gives weak advice when the person can already see the fault easily and only does not know that it matters. Then the information alone can be enough.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

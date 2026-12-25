@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OZ7BxgqRm6ma",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "You repeat yourself when the step has the same purpose as before, even with a new tool. A step is new when its result can tell you something about the cause.",
+    "situation": "A nightly report job stops halfway. The operator restarted it twice, and it stopped both times. The last log line names a full disk. One proposal is to start the job on a larger server. Another is to look at which files fill the disk.",
+    "action": "Look at the files that fill the disk, because the answer says something about the cause. A start on another server is a third restart, unless somebody uses it to test a specific idea.",
+    "difference": "The task is the operation of a scheduled job, with no code repair and no AI. The deciding fact is the disk message, which one proposal uses and the other ignores.",
+    "stopsWhere": "It gives weak advice when a random outside failure is known, such as a short network outage. A plain retry is then right, although it teaches nothing about the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Cem changes the tool, but he takes the same step as before\" places the marked student in the loop, and the three others are placed outside it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each named student does in the explanation what the answers say. The student names are words of the answers and not letters or positions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It maps his action to the loop: \"wrong code goes in, and a better version must come out\", with no use of the file name to look for the cause.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Dana looks repetitive because of her third message. The text says that she \"asks about the fact that the error text added\", and that the number of messages does not define the loop.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The judgments of the students stand apart from \"The study watched 37 students\", and the closing advice is not attributed to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 37 students, ChatGPT, 2025 and beginners, and adds \"It does not show that each student does this.\" The setup already says that the tool could not solve the task directly.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask what your next step can tell you about the cause, and change the step when the answer is nothing\" is usable in any repair session.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The failed repairs, the new file name and each student's step come from the setup and the answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that other studies \"saw the same habit in beginners\" and gives no reason for the habit.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence defines a loop by the repeated step, and the second applies it to Cem's change of tool. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of what a step can reveal separates a third restart from an investigation of a full disk.", "suggestedFix": "" }
+  ]
+}

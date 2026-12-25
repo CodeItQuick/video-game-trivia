@@ -1,0 +1,7 @@
+{
+  "questionKey": "It6TryjS/5kc",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the note that shows which checks are still valid, and the reviewer wants a record of review state that survives later changes. This is one concept: tie the check to a version. The player must combine each note with a log that has \"no time\" and see which one reveals a later change, so the text tests the objective. The answers are notes to keep under stated limits, so practical application fits. The key is the longest answer, but the player still has to work out why the shorter notes fail.",
+  "flags": []
+}

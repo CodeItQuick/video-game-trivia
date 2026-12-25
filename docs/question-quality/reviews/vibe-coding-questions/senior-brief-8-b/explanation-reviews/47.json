@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NyCpCldoBl74",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A check proves behavior only for the inputs that it used. Before you join two parts, give the second one every kind of output that the first can produce.",
+    "situation": "A team replaces the supplier of its address lookup. The billing service was tested with addresses that all had a postal code. The new supplier's documentation says that it returns some foreign addresses with no postal code. The switch is planned for tomorrow.",
+    "action": "Before the switch, run billing with an address that has no postal code, and then run the two together. The earlier billing tests do not cover this case.",
+    "difference": "The task is to prepare the replacement of an outside supplier, and not to find which fault survived two finished checks. The deciding fact is a documented change in the supplier's output.",
+    "stopsWhere": "It gives no advice about faults that depend on time or volume, such as two parts that work with each value but fail when many values arrive together.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The chart received 24 weights and no empty hour\" leaves the drawing of an empty hour open, and \"It can draw zero there\" is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 24 typed weights, the empty hours and the comparison with the sensor match the setup. No answer is named by its place.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It identifies the untested input: the import gives empty hours, so \"the chart gets something new when you connect the parts\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The repeated weight is excluded because \"You compared each hour of the import with the sensor\", which exposes a value where the sensor has none.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the text is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty `evidence` list, this check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to use \"everything that the first part can give\" as test input for the second part, and then to check the joined app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the off hours are empty in the import and that the chart got typed weights. The apparent loss of weight is a consequence and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how the two parts exchange data, which is subject knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one limits a check to the inputs received, and sentence two says that the chart got no empty hour.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about untested inputs shows what billing must receive before a supplier change.", "suggestedFix": "" }
+  ]
+}

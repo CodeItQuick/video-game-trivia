@@ -1,0 +1,7 @@
+{
+  "questionKey": "aXKjV9Pn9tcm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to place a reminder where the person knows the check and the long pause has not started. The written one starts from the place of the wait, and the reviewer starts from the moment of the knowledge, but the decision is the same. The answers are moments for an action under two stated limits, so practical application fits. The setup gives the finding about the waits. The player must still connect the end of the turn with the report of the agent and reject the moments that are too early or too late, so the text does not simply state the key.",
+  "flags": []
+}

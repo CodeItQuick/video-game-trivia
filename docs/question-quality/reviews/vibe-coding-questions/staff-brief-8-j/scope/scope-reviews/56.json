@@ -1,0 +1,100 @@
+{
+  "questionKey": "xGgO2aH1klt7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A course teacher who asks ChatGPT for a small program 'of the same kind' as the study exercises.",
+      "inEvidence": "ChatGPT in 2023 on 184 bioinformatics exercises, with researchers and not novices as the authors of the feedback.",
+      "standing": "match",
+      "explanation": "The tool and the exercise type are the same. A teacher is nearer to the researchers than to the novices that the boundary excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two repairs failed, and the teacher now has an error text that names an unknown file.",
+      "inEvidence": "Small, well-specified exercises with feedback after failures, up to seven attempts.",
+      "standing": "match",
+      "explanation": "A third repair is inside the seven attempts, and a new error text is a form of feedback. The claim does not say what the feedback contained, so the use of an error text is an example that the claim permits but does not name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether another attempt with feedback is worth it to get a solved exercise.",
+      "inEvidence": "The share of exercises solved: 75.5 percent at first and 97.3 percent within seven attempts.",
+      "standing": "match",
+      "explanation": "Both concern a solved exercise after more attempts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "New feedback on a small exercise is a reason to continue.",
+      "inEvidence": "A person who 'rewords the request or gives feedback recovers most first-attempt failures'.",
+      "standing": "match",
+      "explanation": "The answer goes the same way as the claim. The claim does not support the option to repeat the request without a change, because it speaks of a reworded request or feedback.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says 'small exercises' and 'the researchers gave it feedback', and the answer repeats 'on a small exercise'.",
+      "inEvidence": "The gain holds for small exercises, not for whole apps or complex web tasks, and researchers wrote the feedback.",
+      "standing": "match",
+      "explanation": "The two limits that matter for use are both visible to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Recommends one more request and does not promise that it will work.",
+      "inEvidence": "Moderate grade, with 97.3 percent solved within seven attempts.",
+      "standing": "match",
+      "explanation": "The answer gives a reason to try again. The guide in the setup still suggests a stop and only 'permits exceptions', so the advice stays a judgment for this case.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Systems scored on fixed sets: 'Copilot solved about half of 166 CS1 problems first time' and 'ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ask again 'because it is new feedback on a small exercise'.",
+      "inEvidence": "The claim says that feedback or a reworded request 'recovers most first-attempt failures'. No comparison with plain repeats is given.",
+      "severity": "none",
+      "explanation": "The 'because' gives the reason for a decision, and the setup only reports that the feedback came before the higher score. The question does not claim more effect than the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Uses the rates to choose an action for one exercise.",
+      "inEvidence": "Rates across 184 exercises.",
+      "severity": "none",
+      "explanation": "The answer says to try again. It does not say that this exercise will be solved.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup gives 'about 75%' and '97% within seven attempts'.",
+      "inEvidence": "75.5 and 97.3 percent.",
+      "severity": "none",
+      "explanation": "The rates stay rates, and the option that the AI 'gets there if you repeat the request often enough' is marked wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the next step and names no reason for the two failures.",
+      "inEvidence": "Aggregate success rates on exercise sets.",
+      "severity": "none",
+      "explanation": "The option that infers a lack of ability from two failures is a wrong answer, so the question avoids this kind of conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the result to ChatGPT and 'a small program of the same kind'.",
+      "inEvidence": "ChatGPT in 2023, and Copilot in 2022, on small exercises.",
+      "severity": "none",
+      "explanation": "The tool and the task size are kept, and no claim is made about other tools or larger software.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "zWpC2VRMno5H",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who build software from prompts, and two programs that an AI tool built for a museum.",
+      "inEvidence": "Vibe coders who judge the result of their own work.",
+      "standing": "match",
+      "explanation": "The setup describes vibe coders in plain words, and both programs are software of the kind that they judge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both programs passed one short test, and the decision to start them is open.",
+      "inEvidence": "Practitioner accounts about software that was built fast with prompts.",
+      "standing": "match",
+      "explanation": "The accounts give a reason to expect faults in such software. The rooms, the visitors and the paintings are details of the case that show the cost of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The builders 'mostly called their results fast but flawed'.",
+      "inEvidence": "They 'mostly judge the result fast but flawed', with reliability and maintainability concerns.",
+      "standing": "match",
+      "explanation": "The setup uses the finding as a judgment of the builders. The cost and the visibility of a fault come from the setup and are not presented as research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Doubt about the software leads to caution where a fault is expensive and hidden.",
+      "inEvidence": "Builders have concerns about the reliability of what they built.",
+      "standing": "match",
+      "explanation": "Concern about reliability points to caution, and the correct answer applies it to the program with the hidden fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'The reports hold opinions about such software in general.'",
+      "inEvidence": "'Self-report, not measurement'.",
+      "standing": "match",
+      "explanation": "The setup states the main limit. The first wrong answer uses the same limit, but opinions without measured faults do not support a start of the humidity program.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which decision 'these facts support'.",
+      "inEvidence": "Moderate grade, with accounts up to October 2025.",
+      "standing": "match",
+      "explanation": "The answer speaks of a fault that can occur and what it costs. It does not say that one of the programs has a fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources', with 'Self-report, not measurement'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Because a fault there is cheap and soon seen' is the reason for a decision.",
+      "inEvidence": "Opinions of builders about their results.",
+      "severity": "none",
+      "explanation": "The word 'because' connects the decision to facts in the setup. It does not say that prompts cause faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two specific programs are weighed.",
+      "inEvidence": "General judgments of builders.",
+      "severity": "none",
+      "explanation": "The setup says that the opinions are about the software 'in general', and the answer does not call either program faulty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Builders 'mostly' called their results flawed.",
+      "inEvidence": "Builders 'mostly judge the result fast but flawed'.",
+      "severity": "none",
+      "explanation": "The word 'mostly' is kept from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Neither program failed.",
+      "inEvidence": "Reviews of accounts, with no benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for a decision before the start, so no failure is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Opinions about prompt-built software are used for a museum.",
+      "inEvidence": "47 sources and grey literature, not one tool or one model.",
+      "severity": "none",
+      "explanation": "The accounts are not tied to one tool, and the setup limits them to reports up to 2025.",
+      "suggestedFix": ""
+    }
+  ]
+}

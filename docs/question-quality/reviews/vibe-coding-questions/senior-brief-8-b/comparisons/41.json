@@ -1,0 +1,7 @@
+{
+  "questionKey": "/5TWHqqoAhsE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to diagnose lost changes, and both reach a stale starting copy. The written objective names the clue, the third change that disappears, and the reviewer names the cause. The answers are causes, so `diagnosis` fits, and the opening hour and the immediate view of each repair separate them.",
+  "flags": []
+}

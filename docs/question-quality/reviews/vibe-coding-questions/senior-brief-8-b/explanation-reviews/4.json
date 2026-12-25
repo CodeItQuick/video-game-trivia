@@ -1,0 +1,26 @@
+{
+  "explanationKey": "lJ3D6/xyoDEK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A fault can need two conditions at once, and a case that works with only one of them shows that this condition alone is not sufficient.",
+    "situation": "A team wants to upgrade a PDF library and the server system. Invoices break when both are new. They print correctly with the new library on the old system, and also with the old library on the new system. A security fix in the library must go live today.",
+    "action": "Release the new library today on the old system, and hold the system upgrade until the combination is repaired.",
+    "difference": "The task is a release decision and not a fault report. The deciding fact is that one of two planned changes is safe alone, and no user state or cart content is involved.",
+    "stopsWhere": "It misleads when the fault is random. One success with a condition then does not show that the condition is harmless, so each test needs several runs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It rejects each single condition and keeps \"both conditions\", a signed-out visitor and a sled, as the marked description does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each cited result, such as \"the two passes stay\" and \"Signed in, the sled stays\", is one of the four displayed tests.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the carts that stayed to show that neither condition is sufficient alone, and this leaves the pair.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Someone who blamed every signed-out cart learns that the two passes stay when signed out, \"so a signed-out visit alone is not enough\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The only results in it are the tests of the scenario, and no research is claimed.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It passes because the question has no research evidence with a boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to change one thing in each test and to report \"the smallest set of conditions that fits every result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "All four test results come from the setup, and the explanation adds no fifth result.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding. It only says where the AI can look in the code.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with \"A fault can need two conditions together\", and the second sentence applies the signed-out results that decide the case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of two joint conditions also decides which of two upgrades can go live alone.", "suggestedFix": "" }
+  ]
+}

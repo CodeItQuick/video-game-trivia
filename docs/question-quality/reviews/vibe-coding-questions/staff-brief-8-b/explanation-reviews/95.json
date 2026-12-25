@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cIS8FcvzxbwN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A change to shared information has an effect only when the consumer reads it again. To predict the effect, compare the moment of the change with the moments of the reads.",
+    "situation": "A web service reads its settings file only when it starts, and it restarts each Sunday night. On Tuesday an operator lowers the upload limit in the file, because large uploads fill the disk now.",
+    "action": "Do not expect the new limit to work on Tuesday. Restart the service now, because the next planned read is five days away.",
+    "difference": "The task is to decide on an action for a running service, not to predict where a random edit lands. The deciding fact is a rare read at the start, and no comparison of long and short periods is necessary.",
+    "stopsWhere": "It gives no advice when the consumer reads the change but does not obey it, for example when a different instruction in the chat has priority.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the change \"most probably arrives in a pause\" and that the next turn \"has the new format\", which are the two halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The nine minutes of ten, Mia, the date format and the read at the start of a turn are in the setup. The user counts belong to the research finding that supports it.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for the pause, nine of each ten minutes and a moment picked without a view of the chat, and a reason for the next turn, the read at its start.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected the old format until a new chat reads \"A new chat is not necessary, because the agent reads the file for each turn\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The records are credited only with \"short turns and pauses of minutes at the user\", and \"They did not measure shared notes\" separates the conclusion about the file.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the Copilot population, June 2026, the 4,300 sessions of 2026 and what the records did not measure. The names of the other two agents change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Learn when your tool reads the notes, and put a shared decision there\" is a practical step that does not depend on the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The turn and pause lengths, the time of the read and the fact that Mia cannot see the agent are all given before the answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the short turns and the user pauses without a story about why they occur.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A shared note reaches an agent at the next read\", and the second sentence gives the nine minutes of pause and the unseen moment. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that a change waits for the next read decides that the service with the settings file needs a restart.", "suggestedFix": "" }
+  ]
+}

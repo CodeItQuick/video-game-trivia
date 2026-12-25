@@ -1,0 +1,57 @@
+{
+  "questionKey": "ITtx5m+xzuxF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A team reads coding chats and brainstorming chats to choose a coding feature. Which group of users still says nothing about coding in what the team reads?",
+  "inferredObjective": "The player can see that more voices in a sample do not help when those voices speak about another subject than the decision.",
+  "givenInformation": [
+    "The decision is about a coding feature for women and men",
+    "The team reads coding chats and brainstorming chats",
+    "Many women speak in the brainstorming chats",
+    "No chat mixes the two subjects",
+    "Women used AI less than men for coding at a hackathon"
+  ],
+  "explanationOnly": [
+    "The gap for brainstorming was small or reversed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Women who only brainstorm appear in the chats, but no brainstorming chat speaks of coding. The other three groups have coding chats, which the team reads.",
+  "confidence": 0.94,
+  "inferredConcept": "To be present in the data is not the same as to give evidence on the question that the data must answer.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "No chat mixes the two subjects",
+    "about the coding feature in these chats",
+    "Your team first read only the coding chats"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "A brainstorming chat holds nothing about coding", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team still uses the coding chats that it read first", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which group is not present in any chat that the team reads", "answer": "C", "removedByText": true, "resolvedBy": "The words \"about the coding feature\" ask for the subject, and \"Now it also reads\" shows that the coding chats of women are included." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new chats bring in brainstorming users, so men who only code gain nothing from the change.", "assumptions": ["Only the new chats count"], "contradictsScenario": true, "standing": "wrong", "reason": "Their coding chats were the first that the team read.", "resolvedBy": "" },
+    { "answer": "B", "argument": "They seem to be heard now, but each of their chats is about another subject than coding.", "assumptions": ["No chat mixes the subjects"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed group with no coding chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Women code less with AI, so the women who do are few and easy to miss.", "assumptions": ["A small group counts as an absent group"], "contradictsScenario": true, "standing": "wrong", "reason": "Few chats are still chats about coding, and the team reads them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Their brainstorming chats can hide that they also code.", "assumptions": ["The team does not read their coding chats"], "contradictsScenario": true, "standing": "wrong", "reason": "Their coding chats are part of the first set.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "have no say"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"have no say about the coding feature in these chats\" is an idiom that normally means no power over a decision. Here it means that the chats hold nothing from them about coding, so a player can read it twice.",
+      "recommendation": "Use literal words, for example \"say nothing about coding in these chats\"."
+    }
+  ],
+  "verdict": "keep"
+}

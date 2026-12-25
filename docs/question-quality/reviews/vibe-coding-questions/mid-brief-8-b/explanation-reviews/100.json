@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XlE2Pm6MGSCO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Use general evidence to select the option to start with, and then test that option under your own conditions, because the evidence does not cover them.",
+    "situation": "A published benchmark shows that one database answers search queries faster than its rival. Your product writes thousands of sensor values each second and seldom searches. You must select a database this week, and you have one day for a trial.",
+    "action": "Start with the database that did better, and spend the day on a trial with your own stream of writes. Do not repeat the search queries of the benchmark.",
+    "difference": "The task is to select a data store for a heavy write load, not to select a screen version and a tester. The deciding fact is the type of load, and no person or phone setting is part of the trial.",
+    "stopsWhere": "It gives weak advice when the evidence measures something that has no relation to your need, because then its winner is not a better starting point.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The study favors Compose, and the text size of the grandparents favors a test on one of their phones\" gives both halves of the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two versions, the students, the largest text size and the enlarged pictures are all displayed. The four studies and seven screen types are research support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a separate job to each part: the study helps to pick a version, and it \"does not say that your screens have no fault, so the test is still necessary\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It explains why enlarged pictures fail: everything grows together, and the picture \"does not show what moves or disappears when only the text grows\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result is only the comparison of layout methods. The text says what the study does not show, and the need for a test reads as the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 paper, four studies, seven types of phone screen and tools such as ChatGPT. The point about explicit accessibility requests does not affect this choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to \"ask the future users for their phone settings before you choose your testers\", which is an action and not a ranking.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the study result, the normal text size of the students and the largest text size of the grandparents. The behavior of enlarged text is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the older layout \"did worse in the study\" and does not say why Compose did better.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about a starting point and a test. The second applies it to Compose and to the text size, which are the deciding facts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two roles of evidence and test decide a database trial for a write load, which shares no task or deciding fact with the photo app.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "DP65BFW5QaVE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to judge two ratings by the check and by the person who did it. The text needs both parts: an order by Omar makes the steps equal but not the tester, and only an order by Lena makes both equal. The answers are missing facts for a comparison of shown results, which fits evidence-interpretation.",
+  "flags": []
+}

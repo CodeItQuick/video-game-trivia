@@ -1,0 +1,87 @@
+{
+  "questionKey": "W/CVrUmP6Hk7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A sorted list puts one actor too early. Is the cause the request, the data or the code?",
+  "inferredObjective": "The player can trace a wrong result to a false assumption in the specification when the code follows that specification.",
+  "givenInformation": [
+    "The request sorts by family name and defines it as the last word of the name",
+    "The app shows Bella Archer, Wang Fang, Carl Moss, Adam Young",
+    "The theater keeps each name as the actor writes it",
+    "Wang Fang writes her family name, Wang, first",
+    "The theater expects her after Carl Moss"
+  ],
+  "explanationOnly": [
+    "The list is for a theater"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The shown order is Archer, Fang, Moss, Young, so the code used the last word as told. For Wang Fang the last word is not the family name, so the rule itself is wrong for her.",
+  "confidence": 0.96,
+  "inferredConcept": "Code can obey a specification exactly and still be wrong, because the specification generalizes a case that does not hold for all data.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The family name is the last word of the name",
+    "Wang Fang writes her family name first, and it is Wang",
+    "The theater writes each name as the actor writes it"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The app sorted her under Fang",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The shown order places her between Archer and Moss"
+    },
+    {
+      "text": "The way that an actor writes the name is the correct way to store it",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The theater writes each name as the actor writes it"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The request speaks of a family name, and that is not clear for each culture.",
+      "assumptions": ["The request leaves the part of the name open"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request names the part exactly: the last word.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rule expects the family name at the end, and hers is at the start.",
+      "assumptions": ["The code applied the rule"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains her place under F and agrees with the correct code and data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the list held Fang Wang, the app would place her after Moss, so the data looks like the cause.",
+      "assumptions": ["The family name must stand last in the list"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list holds the name as she writes it, so the order of its parts is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request asks for an order by family name, and the code did not order her by Wang.",
+      "assumptions": ["The first sentence of the request overrides the definition in the second"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request defines the family name as the last word, and the code used Fang as told.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tOh4eWvTKkSS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault that goes away when either of two conditions is removed needs both conditions, so neither one is sufficient.",
+    "situation": "A nightly report crashes only when detailed logging is on and the archive job runs at the same hour. An auditor needs the detailed logs this week. The archive job can move to another hour at no cost.",
+    "action": "Move the archive job and keep the detailed logs, because the removal of one condition is enough to stop the crash.",
+    "difference": "The task is to choose a temporary remedy, and not to explain test results. The deciding fact is which of two necessary conditions is cheap to remove, and not the outcome of three copies.",
+    "stopsWhere": "It gives no advice when no single removal helps. Two separate causes can then hide each other, and the person must remove both at once to see it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that neither the login alone nor the date format alone hides the visits, so \"the fault needs both of them\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each copy that it describes is one of the three in the setup, with the same result.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the answer from what each copy still contains: the copy without the login \"still has the new date format, and it shows the visits\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that each one hides the visits alone, it says that \"one removal would leave the other fault in place, and both copies would stay empty\", which contradicts the setup.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It presents the answer as logic from the three copies, and it says that no study supports the key.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim with a boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a way to debug: take out one change at a time, and \"read the code where those two changes meet\" when two removals help.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That a copy keeps the other two additions follows from \"take one addition out of each\". No other scenario fact appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding of a study is mentioned, and it does not invent a mechanism for the clash of login and date format.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the rule about a fault that disappears after either removal, and then gives the copy without the login that shows the visits.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that both conditions are necessary also tells a team that it can stop a crash with the cheaper of two removals.", "suggestedFix": "" }
+  ]
+}

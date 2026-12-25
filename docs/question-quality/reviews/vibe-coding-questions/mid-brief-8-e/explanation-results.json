@@ -1,0 +1,80 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "explanationKey": "uqTSylvyFMJP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A test finds only the faults that change the thing it observes. A test that observes looks passes over faults in behavior.",
+        "situation": "A nightly job exports invoices to a file. Its only check confirms that the file exists and has the correct column names. A developer changes the tax calculation, and the check still passes.",
+        "action": "Do not take the pass as support for the tax amounts. Put a wrong tax rate in the code on purpose, see that the check still passes, and add a check that compares a calculated amount with a known one.",
+        "difference": "The task is to decide if a pass supports a change to a calculation, not to predict which page copies fail. The deciding fact is that the check reads column names and no amounts. There is no page, picture or button.",
+        "stopsWhere": "It gives no advice when the test does observe the faulty property but its tolerance is too loose, for example a picture comparison that ignores small shifts. The test then looks at the right thing and still misses the fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "explanationKey": "idCRrIhnKcEO",
+      "promptVersion": "explanation-brief-2",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check supports a tool only for the kinds of cases in the check, so the trusted method must take the unchecked kinds first.",
+        "situation": "A support team tried an automatic ticket router on 300 past tickets, all in English, and it chose the right team each time. The company opens in Brazil next week, and tickets in Portuguese will arrive in the same queue. One person can route tickets by hand.",
+        "action": "Let the router handle the English tickets, and send the Portuguese tickets to the person until a check with Portuguese tickets exists.",
+        "difference": "The task is to classify text and not to add up orders. The deciding fact is the language of the input, and the unchecked kind arrives with a new market. There is no paper limit for one evening and no deadline before baking.",
+        "stopsWhere": "It gives no advice when nobody can tell the kind of a case before the tool handles it, because then the unchecked kind cannot go to the trusted method. It also does not say how many checked cases of one kind are enough.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "adds-no-premise",
+          "reason": "\"The app does the 180 loaf orders, the kind that you saw it add up correctly\" is the first place that says what the other 180 orders are. The setup says only that the ten checked orders were for whole loaves and that 20 of tonight's orders are for cake. The explanation uses the new fact as the reason that the app can do the rest.",
+          "suggestedFix": "The setup is the defective part. Say there that the other 180 orders tonight are for whole loaves."
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "explanationKey": "urMJdZRftAXV",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Success against a list of needs speaks for the people whose needs are in the list. It leaves the needs of other people open.",
+        "situation": "A platform team writes the acceptance list for a new deployment tool together with the web teams. The tool passes the full list. The head of engineering now wants to remove the old tool, which the mobile teams also use for releases to the app stores.",
+        "action": "Keep the old tool for the mobile teams, ask one mobile team for its needs, and let that team try the new tool before the old one goes away.",
+        "difference": "The decision is to remove an existing tool, not to find the weak fact in a claim about a wider release. The deciding fact is that a present group of users had no part in the acceptance list.",
+        "stopsWhere": "It gives little help when a requirement is the same for everybody, such as a legal rule or a file format. A pass then does carry over to other groups, whoever wrote the requirement.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "explanationKey": "ELYQg22Na2RR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Evidence that ranks two options does not rank an option that was not in the trial. A choice needs a comparison of the options that are really open.",
+        "situation": "A team measures its page load time with two image formats, and the present format is the slower one. A manager uses this result to ask for a move to a new hosting company. Nobody measured the site at that company.",
+        "action": "Do not approve the move on this result. Load the present site at the present host and at the new host, and compare those two times.",
+        "difference": "The choice is about hosting and speed, not about an extension or a new build of an app. The deciding fact is that the measurement changed the image format while the plan changes the host.",
+        "stopsWhere": "It gives no advice when a direct comparison is not possible or costs more than a wrong choice. A person must then decide from indirect evidence, and the principle does not say how much weight that evidence gets.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

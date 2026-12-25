@@ -1,0 +1,7 @@
+{
+  "questionKey": "PneuTIdJONWv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the one difference that agrees with each failed and each accepted upload. The reviewer adds the control tests, which is a wider statement of the same idea. The answers name what the error follows, so diagnosis fits. The two new uploads remove the size and the customer by sound elimination.",
+  "flags": []
+}

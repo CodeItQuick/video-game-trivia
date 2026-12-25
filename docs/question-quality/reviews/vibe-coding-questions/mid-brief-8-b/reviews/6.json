@@ -1,0 +1,97 @@
+{
+  "questionKey": "CmOrRJxWuk2n",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The pages of a shared app now filter repairs by company. Which event still bypasses that filter and leaks repairs between companies?",
+  "inferredObjective": "The player can find a data path outside the user interface that a new access rule does not cover.",
+  "givenInformation": [
+    "A nightly job mails the managers one list of open repairs",
+    "A second company joins in the same database",
+    "Each repair, old or new, holds a company number",
+    "Each page compares that number with the company of the signed-in manager",
+    "Nothing else changed"
+  ],
+  "explanationOnly": [
+    "The instruction that the user gave to the AI tool"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The filter is in the pages. The nightly job is not a page and did not change, so it still puts all open repairs in one list for all managers.",
+  "confidence": 0.96,
+  "inferredConcept": "An access rule protects only the paths that apply it, so background jobs and exports need the rule too.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a nightly job mails the managers one list of open repairs",
+    "Each page now compares that number",
+    "Nothing else in the app changed"
+  ],
+  "assumedKnowledge": [
+    "A scheduled job reads the database without the pages"
+  ],
+  "assumptions": [
+    {
+      "text": "The nightly job did not get a company filter",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Managers of the second company also receive the mail, or their repairs enter the list",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The job builds one list from the shared database, and nobody changed it, so repairs of both companies go in one mail.",
+      "assumptions": [
+        "The job reads all open repairs"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only event that does not go through a page with the comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Direct links are a common way around a filter that only hides items in a list.",
+      "assumptions": [
+        "The linked page does not check the company"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each page makes the comparison with the manager who is signed in, so the linked page also blocks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Simultaneous use can mix the data of two users if the app shares state.",
+      "assumptions": [
+        "The app keeps the current company in shared memory"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The comparison uses the signed-in manager for each page, so the moment has no effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Old records often lack a new field, so a filter can treat them wrongly.",
+      "assumptions": [
+        "Old repairs have no company number"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that old repairs also hold the number.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

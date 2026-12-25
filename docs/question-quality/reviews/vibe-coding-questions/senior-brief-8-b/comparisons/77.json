@@ -1,0 +1,7 @@
+{
+  "questionKey": "LT5X0cGu8+dm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates a code fault from a prompt fault by one fact, and the reviewer traces a wrong output to the instruction or the code. These are the same task. The question asks which fact makes the difference between two cases and not for the cause itself, so conceptual understanding fits. The setup describes both cases but does not name the separating fact, and the study result is given.",
+  "flags": []
+}

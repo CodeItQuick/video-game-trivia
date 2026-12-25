@@ -1,0 +1,34 @@
+{
+  "questionKey": "WY51G2Wmkzqd",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test ignores broken delete behavior but reacts to a color change. What must the test be checking?",
+  "inferredObjective": "The player can work out what a test really checks from the changes that do and do not make it fail.",
+  "givenInformation": ["The test passes on the original calendar", "It passes when the code behind the delete button is gone and the button is still visible", "It fails when the code is back and the button is red"],
+  "explanationOnly": ["An AI tool built the calendar and the test"],
+  "selectedAnswer": "C",
+  "selectedReason": "The result changes only when the look of the page changes. A comparison with a stored picture does exactly that.",
+  "confidence": 0.97,
+  "inferredConcept": "Break something on purpose to learn what a check protects and what it misses.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the button stays on the page. The test still passes", "make the button red. Now the test fails"],
+  "assumedKnowledge": ["A test can compare a page with a saved image of it"],
+  "assumptions": [
+    { "text": "The removed code changed nothing visible", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The red color is the only difference from the original in the last run", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A color change of a button does not cause an error or stop its function", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The red color is a change in the code, and the test failed after it.", "assumptions": ["The test reads the code files"], "contradictsScenario": true, "standing": "wrong", "reason": "The removal of the delete code is also a code change, and the test passed then.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A useful test of a calendar with a delete button presses it and looks if the entry is gone.", "assumptions": ["The test uses the button"], "contradictsScenario": true, "standing": "wrong", "reason": "Without the code, the entry stays after a click, so this test fails in the run that passed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The picture was the same without the code and different with a red button, which matches both results.", "assumptions": ["The picture was stored with the original color"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed behavior that gives a pass, a pass and a fail in this order.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Missing code behind a button often gives no error until somebody clicks, so a test that only opens the page passes.", "assumptions": ["The red button causes an error message"], "contradictsScenario": true, "standing": "wrong", "reason": "It explains the second pass, but a new color gives no error, so it does not explain the failure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

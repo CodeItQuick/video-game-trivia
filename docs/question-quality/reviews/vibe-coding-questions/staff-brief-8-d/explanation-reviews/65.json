@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8EQ38JP4I6u/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Before you blame skill or tools for a weak result, find out if a needed fact failed to reach the person who had to use it.",
+    "situation": "Two squads of one company each built an export to the same accounting product in the same month. A director wants to buy a planning tool and a course on estimates. The first squad announced its export only in a private channel, and the second squad cannot read that channel.",
+    "action": "Put the purchase on hold, and first make the plans of each squad visible to the other. Then see if double work still occurs.",
+    "difference": "The task is a decision about a purchase after double work between two squads, not the search for the cause of a last place in one team. The deciding fact is a closed channel between groups that both did competent work, not a file that one author of requests missed.",
+    "stopsWhere": "It gives the wrong first step when all people had the fact and nobody could act on it, for example when a whole team read a security warning and nobody knew how to fix the fault. Then skill is the lead.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that Raj's facts \"never reached Tess, who wrote the requests\" and calls this \"a problem of communication\", which is the marked fact.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The slow search for a fault, the missing course and the daily limit are all displayed answers, and each is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the unseen file to the results: a fact did not travel to the person who needed it, and communication \"is what the results point to\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The three days that Tess needed are sorted as \"about computing skill\", which the results make \"a weaker first lead\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies have their own sentences, starting at \"The evidence is\". The conclusion is held to \"a weaker first lead\", and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the four-week event, the year, the 47 students and \"It covers teams of students, and it does not prove the cause for one team\". The other parts of the boundary do not change the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask who had a fact that the writer of the requests did not get\" is a question that a player can use in a real review.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the knowledge of Raj, the role of Tess and both results. The gap between them comes from the marked answer, which the player sees.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It never says why teamwork beat skill or access in the studies. It only applies the finding to the three students.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"Look at how facts travel through a team before you blame its skills or its tools\", then gives the facts that did not reach Tess. The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order \"facts first, then skills or tools\" also decides whether a director buys a tool after two squads did the same work.", "suggestedFix": "" }
+  ]
+}

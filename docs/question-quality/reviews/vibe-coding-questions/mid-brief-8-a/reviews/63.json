@@ -1,0 +1,41 @@
+{
+  "questionKey": "NqdoAsl2xafG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Luis deployed a changed copy of the app from his own hosting account and sees the change at his link. Why do the users not see it a day later?",
+  "inferredObjective": "The player diagnoses that a deployment to a new account makes a second copy, while the address that users open still points to the first one.",
+  "givenInformation": [
+    "Rania built the app and leaves in two weeks",
+    "Luis changed a time and deployed with his own account at the same company",
+    "The deployment succeeded, and his link shows the new time",
+    "After one day the walkers see the old time, also on phones that never opened the app"
+  ],
+  "explanationOnly": ["Forty walkers use the schedule each day"],
+  "selectedAnswer": "A",
+  "selectedReason": "The new copy works at the link of Luis. New phones also get the old time, so the walkers reach a different copy, which is the one in Rania's account.",
+  "confidence": 0.95,
+  "inferredConcept": "A successful deployment does not move users: the public address decides which copy they get.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["with his own account", "gives him a link, and there he sees the new time", "also on phones that never opened the app before"],
+  "assumedKnowledge": ["A deployment from another account gets its own address", "A browser cache exists only on a device that opened the page before"],
+  "assumptions": [
+    { "text": "The live app of the walkers runs in Rania's account", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody moved the address of the walkers to the new copy", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The link of Luis shows the new time", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Luis made a second copy in a second account. The walkers use the address that they always used, and it serves Rania's copy.", "assumptions": ["The address was not moved"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the new time at one link and the old time on every phone of the walkers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Stored pages are a common cause of old content after a deployment.", "assumptions": ["Every phone opened the app before"], "contradictsScenario": true, "standing": "wrong", "reason": "Phones that never opened the app have no stored page, and they show the old time too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some hosts need time to spread a new version to all their servers.", "assumptions": ["The new version replaces the old one", "The delay is longer than one day"], "contradictsScenario": true, "standing": "wrong", "reason": "The company reports success, the new version is already visible at the link, and a deployment in another account replaces nothing in Rania's.", "resolvedBy": "" },
+    { "answer": "D", "argument": "At a handover, a person often gets files that are behind the live version.", "assumptions": ["Old files lead to the old time on the walkers' phones"], "contradictsScenario": true, "standing": "wrong", "reason": "Luis sees his changed time online. The age of his other files does not explain why the walkers do not get his copy.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits all the observations: the new time at the link, and the old time on new phones after one day", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

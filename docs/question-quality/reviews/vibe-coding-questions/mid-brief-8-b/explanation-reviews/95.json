@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QtVHLD7u+MjW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A correction at the source does not reach a reader that took its copy before the correction. That reader needs a separate message or a new read.",
+    "situation": "A company patches a security hole in its base container image on Tuesday. Six services copy the base image at build time. Four were last built on Monday, and two were built on Wednesday. The security lead must decide where to spend the afternoon.",
+    "action": "Rebuild the four services from Monday, because their copy is older than the patch. Leave the two services from Wednesday.",
+    "difference": "The task is to select which deployed software to rebuild for a security patch, not to predict the format that a chat writes. The deciding fact is the build date of each artifact, and no person can repair an old copy with a message.",
+    "stopsWhere": "It gives the wrong advice when readers fetch the source at each use, because then an old reader also gets the correction.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives day first to the chat of Leo and to the second chat of Ana, and says that her first chat \"still writes the month first\". That is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The times 9:00, 10:00 and 11:00, the two formats and the three chats all match the setup. It names the chats by owner and time, not by the position of an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces how each chat got its format: a read \"after the correction\", a read at 9:00, and a direct message at 10:00.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who gave the new format to both chats of Ana reads that \"an open chat does not read the file again\" and that nobody told her first chat.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. The text says that the answer \"follows from the times in the story\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim behind the question, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to write a changed rule in the notes and to \"tell the people who have a chat open\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The single read at the start, the correction of the notes and the silence toward Ana are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes in the text explain the story and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"reaches only the readers who open the source after the correction\", and then gives the fact that each chat reads the notes one time.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about readers before and after a correction selects the services to rebuild after a patch, which is a different task.", "suggestedFix": "" }
+  ]
+}

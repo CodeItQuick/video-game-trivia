@@ -1,0 +1,33 @@
+{
+  "questionKey": "42gruT5ND2bX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The ticket app built with no error, but no person tried it. Is that build good evidence that a purchase works, and why?",
+  "inferredObjective": "The player can use the two rates of a test to judge how weakly a clean build predicts working behavior.",
+  "givenInformation": ["Nearly all apps in the test built without an error", "About half of the apps completed their task", "One of the tested models wrote the ticket app for the same system", "The ticket app built without an error", "Nobody installed the ticket app on a phone"],
+  "explanationOnly": ["The year of the test", "The number of models"],
+  "selectedAnswer": "B",
+  "selectedReason": "If nearly all apps built and only half did their task, many apps built and still failed. A clean build thus separates good apps from bad ones very poorly.",
+  "confidence": 0.95,
+  "inferredConcept": "A check that good and bad cases both pass gives little evidence about which case you have.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Nearly all of the apps built without an error, and about half completed their task", "nobody installed it on a phone"],
+  "assumedKnowledge": ["A build turns code into an app and does not perform the tasks of a user"],
+  "assumptions": [
+    { "text": "Many of the apps that built did not complete their task", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "To buy a ticket is the kind of task that the test measured, and not a property of the build", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The build finds many code faults, so a purchase with bad code can fail there.", "assumptions": ["Each purchase fault is a build fault"], "contradictsScenario": true, "standing": "wrong", "reason": "The test had many apps that built and then failed their task, so a broken function does not always stop a build.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rates show a large group of apps with a good build and a failed task, and this app can belong to it.", "assumptions": ["The test apps are a fair comparison for this app"], "contradictsScenario": false, "standing": "defensible", "reason": "The reason follows directly from the two rates and applies to the purchase.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Half of the apps worked, so there is a real chance that this one works too.", "assumptions": ["A chance of one half counts as strong evidence"], "contradictsScenario": true, "standing": "wrong", "reason": "A success rate of about half leaves the result open, so it does not support \"a lot\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "The level is correct, and a report with hidden warnings is less reliable.", "assumptions": ["A full list of warnings can show if a purchase works"], "contradictsScenario": false, "standing": "wrong", "reason": "Even a complete report does not try a purchase. The scenario says nothing about warnings, and the test rates give a better reason.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vet who does not code and a developer who build an app with an AI tool.",
+      "inEvidence": "Non-coders, novices and professional developers; a survey of 162 vibe coders and a think-aloud study with students.",
+      "standing": "match",
+      "explanation": "The vet is an example of a non-coder and the developer is an example of a professional developer. Both build software with an AI tool, as the vibe coders in the survey did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two mismatches: the vet checks the storage of phone numbers, and the developer checks an order that needs medical judgment.",
+      "inEvidence": "The capacity to evaluate, debug and verify vibe-coded software 'differs with experience', across non-coders, novices and professional developers.",
+      "standing": "wider",
+      "explanation": "The finding covers the vet who misses a fault in the storage. It does not cover the developer who misses a fault because of missing knowledge of animals. The setup supplies that half as a fact ('Only the vet can judge how sick an animal is') and says that the survey 'did not study knowledge of animals'. The answer still treats both halves as one pattern.",
+      "suggestedFix": "Ask only about the storage fault that the vet rated nine of ten, and let the answer say that the vet had less capacity to check that part."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "High ratings of quality, and the ability to recognize a fault.",
+      "inEvidence": "Perceived quality, and the capacity to evaluate, debug and verify the software.",
+      "standing": "match",
+      "explanation": "The two scores of nine are perceived quality. To recognize a fault is part of the capacity to evaluate and verify. The question keeps the two measures apart, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Similar ratings can hide a difference in the ability to check the part.",
+      "inEvidence": "The groups 'perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience'.",
+      "standing": "match",
+      "explanation": "Equal ratings together with unequal capacity to check is the same contrast as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a 2026 survey and says that it did not study knowledge of animals.",
+      "inEvidence": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The limit that matters most for this case, knowledge of the subject of the app, is stated in the setup. The size of the survey does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What best explains' the two ratings and the two faults.",
+      "inEvidence": "Grade moderate, from one survey and one think-aloud study.",
+      "standing": "match",
+      "explanation": "The words 'best explains' ask for the strongest of four explanations. The setup reports the finding as the result of one survey.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The division of the test work explains why high ratings came with serious faults.",
+      "inEvidence": "An observational difference in the capacity to verify, by experience.",
+      "severity": "none",
+      "explanation": "The explanation rests on facts of the case: only the vet can judge the sickness, both had a full day, and the faults were present all day. The survey itself is reported as 'differed', without a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This vet and this developer did not recognize the fault in the part that they tested.",
+      "inEvidence": "A difference between groups with different experience.",
+      "severity": "none",
+      "explanation": "The question asks what 'best explains' the result, and does not say that each non-coder misses such a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One case in which both testers missed a fault.",
+      "inEvidence": "Capacity to verify differs with experience, with no rate given.",
+      "severity": "none",
+      "explanation": "The setup tells what happened once. It gives no frequency and no rule that it always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of two missed faults in one app.",
+      "inEvidence": "A survey and a think-aloud study of people, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question explains why people missed the faults, not why the AI tool made them. It asks for the best explanation, and the facts of the case support it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI tool', a vet and a developer.",
+      "inEvidence": "162 vibe coders in the survey, and students on Replit in the think-aloud study.",
+      "severity": "none",
+      "explanation": "The setup uses the survey result about non-coders and professional developers for one non-coder and one developer. It does not carry the student result over to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

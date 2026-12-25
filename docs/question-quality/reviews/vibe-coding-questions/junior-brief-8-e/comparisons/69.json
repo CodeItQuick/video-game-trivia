@@ -1,0 +1,13 @@
+{
+  "questionKey": "dvYc4AEtMFd7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates the smallest change that can pass a check from the smallest item. The reviewer inferred a division into the smallest parts that work and can be checked alone, which is the same idea. The dependency between the button and the confirmation page decides the answer in both.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question is 'How do you divide the three items', and each answer is a way to act, such as 'Into two changes, with the two payment items together'. The player chooses an action under the limits of a case, and does not say where an idea applies or stops.",
+      "suggestedFix": "Change the assessment type to practical-application, and start the objective with 'Choose'."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "PoJHK7GqCabW",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks which order gives different prices under two rules, and the reviewer describes the same thing as an input that separates the intended rule from the built rule. The player applies both rules forward to four orders, so prediction fits. The setup states the rules but not which order separates them, so the player must do the work.",
+  "flags": []
+}

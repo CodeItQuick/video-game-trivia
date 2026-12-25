@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QI40G8vTJG6J",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A complete specification says when a product is correct, but not why a person wants it. Learn the aim of each person before you decide how the work is done.",
+    "situation": "Two founders hand a developer the same complete feature list for a booking site. The first founder has signed customers who start on Monday. The second founder wants to show the idea to ten strangers this week and then discard the code. The developer must decide how much payment and login code to build for each.",
+    "action": "Build real payment and login for the first founder. For the second founder, build a clickable demo with invented data, because the aim is the reaction of the strangers and not a working product.",
+    "difference": "The task is to set the depth of a build, not to decide whether a person or a tool writes a repair. The deciding fact is that one product is discarded after a demo, not that a person wants to practice.",
+    "stopsWhere": "It gives no advice when one person has two aims that conflict, such as a novice who wants to learn and also must deliver tonight. The explanation does not say which aim comes first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives the correction to the tool at table 1 (\"the tool can correct it alone before the deadline\") and to the people at table 2 (\"a broken rule is a chance to do that\"). Both halves match the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": false, "reason": "\"The last answer helps the novices finish fast\" names an answer by its position. The player sees the answers in a random order, so the last answer on the screen can be a different one, even the correct one.", "suggestedFix": "Replace \"The last answer\" with the content of that answer, for example \"People at table 1 and the tool at table 2\"." },
+    { "check": "explains-key", "passes": true, "reason": "It derives each half from an aim: the customer accepts any label that meets the rules, so speed counts at table 1, and practice is the aim at table 2.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who gave the tool both tables reads \"A tool that corrects everything takes that chance away\", which says what the novices lose.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey is reported only as reasons for use, and \"It did not measure who learns more\" keeps the advice about practice apart from the finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 162 respondents and the fact that the survey asked for motives. It also warns that a novice can want something else: \"ask your own novices too\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask what each person wants from the work before you let the tool run alone\" is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The deadline, the acceptance rule, the ability of the tool and the wish to practice are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the aims \"fit its groups\" and gives no cause for the difference between the groups.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates a correct product from the reason to build it, and the second applies it: \"At table 1, the product is the aim\". The survey comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a rule list does not show the aim also decides how deep to build a demo or a real product, which is a different task.", "suggestedFix": "" }
+  ]
+}

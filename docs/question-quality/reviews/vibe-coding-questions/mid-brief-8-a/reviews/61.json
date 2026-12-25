@@ -1,0 +1,43 @@
+{
+  "questionKey": "EKaWADZCPVDe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You fixed the age limit in the code of one page. The AI now builds another page from the old request text. Why does the earlier code fix not make the new page right?",
+  "inferredObjective": "The player sees that a fix made only in generated code leaves the source request stale, so new output from that request repeats the old rule.",
+  "givenInformation": [
+    "The March request says that children under 6 travel free",
+    "In May the limit became 8 and only the number in the code was changed",
+    "The existing page passes its tests",
+    "The group page is separate, and the AI gets the March request and no code"
+  ],
+  "explanationOnly": ["The ferry page passes each test"],
+  "selectedAnswer": "B",
+  "selectedReason": "The AI sees only the March request, which still says 6. The May change exists only in code that the AI does not get.",
+  "confidence": 0.94,
+  "inferredConcept": "A change to a derived artifact does not flow back to its source, so the source must change too.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You changed the number in the code", "You give it the March request again, and no code"],
+  "assumedKnowledge": ["An AI builds from the input that it receives"],
+  "assumptions": [
+    { "text": "The request text still says 6", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI does not see the corrected code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI does not know the new limit from elsewhere", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI works again on the corrected page and overwrites the manual fix", "answer": "A", "removedByText": true, "resolvedBy": "The words \"a separate page for groups\" and \"no code\" show that the old page is not touched" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Manual edits to generated code are often lost at the next generation, and the AI works again tomorrow.", "assumptions": ["The AI regenerates the corrected page"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI builds a separate page, so the correction on the ticket page stays in place. The trouble is the old request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The May correction touched only the code. The request that feeds the group page still carries the limit of 6.", "assumptions": ["The AI follows the request"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between what was corrected and what the AI receives.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rule changed in May, so the March request no longer gives a right result.", "assumptions": ["\"Stops working\" means that it gives an outdated result"], "contradictsScenario": false, "standing": "wrong", "reason": "The request still works and produces the old limit without any sign of a fault. It also does not say why the May correction is not enough.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Tests can encode an old limit, so a pass proves little.", "assumptions": ["The tests do not check the current limit"], "contradictsScenario": false, "standing": "wrong", "reason": "The statement is true in general, but the limit on the tested page is already corrected, and the group page does not come from it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "more than", "decidedBy": "What the group page receives compared with what the May correction changed", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

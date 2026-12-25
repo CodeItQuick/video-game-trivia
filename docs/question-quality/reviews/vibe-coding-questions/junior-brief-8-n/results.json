@@ -1,0 +1,86 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:26:33.902Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the pattern in all the reports, and not for the result of my own test",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"your own test with the scan\" limit it to the last result."
+        }
+      ],
+      "inferredObjective": "The player can draw the correct and limited conclusion from a reproduction that changes the computer and keeps the file.",
+      "inferredConcept": "Change one factor and keep the other to isolate the cause of a fault.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "On your computer, your app accepts a photo from your phone",
+        "your app gives the same error"
+      ],
+      "assumedKnowledge": [
+        "A reproduction on a second computer separates the file from the computer"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player finds that a part was tested with input in a different format from the input that its real neighbor sends.",
+      "inferredConcept": "Two parts that pass alone can fail together when a check uses other data than the real interface carries.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "it lists January to December in order",
+        "you typed the months as 01 to 12",
+        "change neither",
+        "starts with April, August and December"
+      ],
+      "assumedKnowledge": [
+        "A program that sorts names as text puts them in alphabetical order."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

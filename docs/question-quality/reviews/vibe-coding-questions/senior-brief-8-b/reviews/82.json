@@ -1,0 +1,42 @@
+{
+  "questionKey": "nSaUKIVptgj5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A guest without a mouse can pick a date but then never reaches Send. Which cause fits what she and the mouse testers experienced?",
+  "inferredObjective": "The player can diagnose a keyboard trap by a comparison of the path of mouse users with the path of a keyboard user.",
+  "givenInformation": [
+    "All testers used a mouse and clicked beside the calendar before they sent the booking",
+    "The testers clicked only the day of arrival",
+    "The guest uses only the keyboard",
+    "The date field shows 4 July after she picks it",
+    "Tab then circles through the days of July",
+    "With the calendar closed, Tab reaches the Send button"
+  ],
+  "explanationOnly": ["The guest is a regular guest"],
+  "selectedAnswer": "D",
+  "selectedReason": "The open calendar holds the keyboard focus. Mouse users left it with a click beside it, and she has no such exit. The other three causes each conflict with an observation.",
+  "confidence": 0.95,
+  "inferredConcept": "Each step that a user can enter must have an exit for every input method, and tests with one method do not show a missing exit for another.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["clicked beside the calendar", "the date field shows it", "after 31 July back to 1 July", "she leaves the calendar closed, and Tab takes her to the Send button"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "No other key, such as Escape, closes the calendar", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "One day is enough for a booking", "kind": "stated", "changesAnswer": true, "resolvedBy": "The testers clicked only the day of arrival and sent the booking" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Booking calendars often stay open until the guest picks a day of departure.", "assumptions": ["The page needs a second day"], "contradictsScenario": true, "standing": "wrong", "reason": "The testers sent bookings after they picked only the day of arrival.", "resolvedBy": "" },
+    { "answer": "B", "argument": "She never reaches Send after she picks a day, and some buttons are not in the Tab order.", "assumptions": ["Send is outside the Tab order"], "contradictsScenario": true, "standing": "wrong", "reason": "On another visit Tab took her to Send.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A keyboard pick can fail to register where a click does.", "assumptions": ["The pick was not stored"], "contradictsScenario": true, "standing": "wrong", "reason": "The date field shows 4 July, and a rejected day does not explain the circle through the days.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Every person who left the calendar used a click, and the person without a mouse goes round inside it.", "assumptions": ["No key closes the calendar"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the circle of days, the success of the testers and the free path when the calendar stays closed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits all observations of the testers and both visits of the guest", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

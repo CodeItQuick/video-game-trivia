@@ -1,0 +1,97 @@
+{
+  "questionKey": "puc9gaCy+5Ew",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three colleagues who judge a page that an AI tool built.",
+      "inEvidence": "\"Evaluators\" of generated web applications, compared in pairs and with human experts.",
+      "standing": "match",
+      "explanation": "The claim speaks of \"who checks\" a generated app, and the colleagues are the checkers here. The claim does not say if the paired evaluators were people or programs, but the disagreement of the colleagues is given in the setup and does not depend on that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each colleague sees the same 182 hours and judges it from memory.",
+      "inEvidence": "Several evaluators judged the same steps in end-to-end web application benchmarks.",
+      "standing": "match",
+      "explanation": "Different judges with the same behavior before them is the studied comparison. Judgment from memory is a detail that explains one way in which testers differ.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Two verdicts accept the total and one rejects it.",
+      "inEvidence": "Pairwise agreement about whether an app works.",
+      "standing": "match",
+      "explanation": "Both are about agreement between verdicts, and the question does not turn disagreement into a measure of the quality of the page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "\"The verdict depends on the tester\".",
+      "inEvidence": "Whether an app counts as working \"depends on who checks\".",
+      "standing": "match",
+      "explanation": "The answer repeats the relation of the claim in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer sends the player to the monthly log of the mechanic as a reference.",
+      "inEvidence": "Agreement ranged from 31.8 to 93.6 percent, and one purpose-built evaluator reached 99 percent with experts.",
+      "standing": "match",
+      "explanation": "The range shows that some evaluators do agree, and the answer does not deny this. The log is a scenario detail, and the advice to use a reference outside the opinions does not go against the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion \"fits the three verdicts\", and the page is neither accepted nor rejected.",
+      "inEvidence": "Moderate grade from two benchmarks.",
+      "standing": "match",
+      "explanation": "The dependence on the tester is visible in the three verdicts, so the certainty comes from the case and stays modest.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The verdict depends on the tester.",
+      "inEvidence": "The verdict \"depends on who checks\".",
+      "severity": "none",
+      "explanation": "The same total got different verdicts from different people, so the dependence is no stronger than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The dependence is stated for one page with three testers.",
+      "inEvidence": "Agreement rates across benchmark steps.",
+      "severity": "none",
+      "explanation": "The split verdict is an observed fact of this case and is not predicted from the rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The answer interprets three verdicts that already exist.",
+      "inEvidence": "Agreement from 31.8 to 93.6 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that testers always disagree.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page can be right or wrong until the total is compared with the log.",
+      "inEvidence": "The benchmarks measured evaluator agreement.",
+      "severity": "none",
+      "explanation": "The option that says the page loses hours is wrong, so the question refuses a diagnosis without a reference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Colleagues judge a small internal page.",
+      "inEvidence": "Evaluators judged web applications in two benchmarks.",
+      "severity": "none",
+      "explanation": "The conclusion is about these three verdicts only, and it makes no statement about all testers or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

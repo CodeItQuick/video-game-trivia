@@ -1,0 +1,26 @@
+{
+  "explanationKey": "v3nIM8zIpw0N",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A wrong rule shows itself only on an input where it and the correct rule give different results. Take the expected result from the correct rule.",
+    "situation": "An import reads dates from a supplier who writes the day before the month. You fear that the import reads the month first. Your sample file has the dates 03/03 and 07/07, and you can add one more line.",
+    "action": "Add 05/04 and expect 5 April from the format of the supplier. The two dates in the sample give the same day under both readings, so they prove nothing.",
+    "difference": "The task is to select data for an import, and the rule has no limit. The deciding fact is an order of day and month that symmetric dates hide, not the edge of a range.",
+    "stopsWhere": "It does not help when the correct rule is unknown, because then no expected result exists to compare with.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The two rules differ for one order size only, which is ten\" selects the marked order.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two rules, the four order sizes and the two earlier tests as the player saw them. It names each answer by its number of posters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works out both results for ten posters: the shop gives the discount, and the page gives none.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the order of eleven, it says that both rules give the discount, so the price is correct.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study appears in the paragraph, so nothing can be confused with a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"test the exact number of the limit\" and to take the expected result from the rule.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states both the shop rule and the misread rule. The explanation only applies them to the four sizes.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here, and the reason for the misread rule is not discussed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one sets \"ten or more\" against \"more than ten\". Sentence two gives the decisive idea that the rules differ at one size only.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an input where two rules disagree also selects a useful date for an import that can swap day and month.", "suggestedFix": "" }
+  ]
+}

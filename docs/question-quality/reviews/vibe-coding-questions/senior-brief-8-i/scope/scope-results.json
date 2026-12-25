@@ -1,0 +1,30 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "results": [
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

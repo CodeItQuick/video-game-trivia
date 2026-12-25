@@ -1,0 +1,33 @@
+{
+  "questionKey": "nD3dCdM0bHEw",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The client's copy of the app lacks the settings file that holds a paid map key. What do I hand over so that the app runs with maps that the client pays for?",
+  "inferredObjective": "The player can hand over an app that depends on a secret, without giving away the secret itself.",
+  "givenInformation": ["The app reads a secret map key from a handmade settings file", "The client received all the other files", "The app stops with \"map key not found\"", "The service bills the owner of the key", "The client pays for its own maps"],
+  "explanationOnly": ["The app is a delivery app"],
+  "selectedAnswer": "D",
+  "selectedReason": "The client needs a settings file in the correct shape and a key of its own. The sample file shows the shape, and the note leads to a key that bills the client.",
+  "confidence": 0.96,
+  "inferredConcept": "Share the shape of a configuration, and let each user supply its own secret.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The service bills the owner of a key, and the client pays for its own maps", "use the app and its maps", "map key not found"],
+  "assumedKnowledge": ["A sample settings file has the setting names and a blank or a dummy value in place of the secret"],
+  "assumptions": [
+    { "text": "The client pays for its own maps, so it needs its own key", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A client can open its own account at the paid map service", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app stops because the key is absent, so a version that tolerates this lets the client start it at once.", "assumptions": ["Maps are not necessary for the client"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the app and its maps, and a paid service shows no maps without a key.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A program on a new computer frequently fails because a package is absent, and an install note repairs that.", "assumptions": ["The failure comes from an absent package"], "contradictsScenario": true, "standing": "wrong", "reason": "The error names the map key and not a package.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This is the exact file that is absent, so the app and the maps work immediately.", "assumptions": ["It is acceptable that the developer pays for the maps and shares the secret"], "contradictsScenario": true, "standing": "wrong", "reason": "The bill goes to the developer, but the client must pay. It also exposes a secret key.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The client learns which file to make and where the value comes from, and then its own key works and bills the client.", "assumptions": ["The client follows the note and gets a key"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that removes the error, gives maps and bills the correct party.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

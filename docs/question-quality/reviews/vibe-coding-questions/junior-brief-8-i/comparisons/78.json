@@ -1,0 +1,7 @@
+{
+  "questionKey": "X5gwbn8YRXJo",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the step from a clear error to a quick repair inside a plan. The quote of Mia contains that step, and the result of one faster program shows that it is false. The answers are beliefs that can cause the plan, so diagnosis fits. The setup supplies the study result, and the player must still connect it to her words.",
+  "flags": []
+}

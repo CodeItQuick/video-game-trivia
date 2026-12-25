@@ -1,0 +1,47 @@
+{
+  "questionKey": "Hyxi8+VO1V+v",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After the time difference grew from four to five hours, only games from 7 to 8 pm have the wrong day for viewers. Which fault gives exactly that pattern?",
+  "inferredObjective": "The player can infer from the boundaries of a failure that a repair fixed one value in place of a calculation.",
+  "givenInformation": [
+    "Viewers were four hours ahead of the organizers.",
+    "Before the repair in May, games from 8 pm organizer time appeared one day early.",
+    "A clock change now puts viewers five hours ahead.",
+    "Only games between 7 and 8 pm organizer time appear one day early now."
+  ],
+  "explanationOnly": [
+    "The games are chess games.",
+    "The clocks changed in one of the two cities."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "With five hours of difference, midnight for the viewers is 7 pm for the organizers. A fixed limit of 8 pm moves the later games correctly and misses exactly the hour from 7 to 8 pm.",
+  "confidence": 0.98,
+  "inferredConcept": "A hard-coded limit that came from a variable offset fails in the gap when the offset changes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Games from 8 pm organizer time appeared one day early for them, until an AI repair in May",
+    "the viewers are now five hours ahead",
+    "Every other game has the correct day"
+  ],
+  "assumedKnowledge": [
+    "The calendar day changes at local midnight."
+  ],
+  "assumptions": [
+    { "text": "The correct day for a viewer is the date at the viewer's place.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Games at 8 pm and later exist this week and show the correct day.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The repair fixed the limit that was right in May, and the limit is now 7 pm.", "assumptions": ["The rule does not use the current time difference"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the wrong day from 7 to 8 pm only, and the correct day before and after.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A doubled time difference is a known fault and it moves games to a wrong day.", "assumptions": ["The error appears in one hour only"], "contradictsScenario": true, "standing": "wrong", "reason": "Ten added hours put games from 2 to 7 pm one day late, and the games from 7 to 8 pm on the correct day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The organizers' day is one day early for games after the viewers' midnight, which fits the direction of the error.", "assumptions": ["Games after 8 pm are not affected"], "contradictsScenario": true, "standing": "wrong", "reason": "This fault makes each game from 7 pm to midnight wrong, but games from 8 pm have the correct day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong sign moves games to an earlier day.", "assumptions": ["Only one hour of games is affected"], "contradictsScenario": true, "standing": "wrong", "reason": "It also gives a wrong day to games after 8 pm and to games in the first five hours of the day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,102 @@
+{
+  "questionKey": "7onX4nFo0I3i",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A farmer who cannot read code wants evidence that a feed calculator is right. The question asks which of four checks gives her the strongest evidence.",
+  "inferredObjective": "The player can choose a check that compares program output with known answers that did not come from the program.",
+  "givenInformation": [
+    "The page turns a goat's weight into a daily amount of feed",
+    "The farmer cannot read code",
+    "Ten new goats arrived today",
+    "She has a paper table for last month's goats",
+    "The vet worked out the table by hand with the same feeding rule"
+  ],
+  "explanationOnly": [
+    "A repeated run shows only that the page is consistent",
+    "The tool that wrote the page can repeat its own mistake when it confirms a result"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The vet's table holds amounts for the same rule that a person worked out without the page. A match or a mismatch on each goat is direct evidence about the calculation.",
+  "confidence": 0.98,
+  "inferredConcept": "Verify output against an independent source of correct results",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "she has a paper table, which the vet worked out by hand with the same feeding rule"
+  ],
+  "assumedKnowledge": [
+    "A check needs an expected result that does not come from the thing under test"
+  ],
+  "assumptions": [
+    {
+      "text": "The table uses the same rule as the page is meant to use",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The vet's hand calculation is trustworthy enough to act as the reference",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The table or the farmer still has the weights of last month's goats",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the two sets differ, the page is certainly unreliable, and the farmer needs no code to see it.",
+      "assumptions": ["The fault of the page is random and not systematic"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong formula gives the same wrong amount each time, so two equal sets say nothing about correctness.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each amount in the table is a known correct result for the same rule, so each goat is a real test of the page.",
+      "assumptions": ["The table is correct"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that compares exact amounts with a reference from outside the page.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The new goats are the real use today, and the AI tool can recalculate each amount faster than the farmer.",
+      "assumptions": ["The AI tool recalculates without the mistake that it put in the page"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The confirmation comes from the source of the page, and the farmer has no way to judge it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Feed that does not rise with weight shows a clear fault, and the farmer can see that at once.",
+      "assumptions": ["A fault of the page breaks the order of the amounts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page that gives twice the right amount passes this check. The exact comparison finds that fault and also each fault of order.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How much evidence the check gives on whether the feed amounts are correct",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

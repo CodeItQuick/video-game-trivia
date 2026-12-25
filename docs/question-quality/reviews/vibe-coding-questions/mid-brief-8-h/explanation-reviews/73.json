@@ -1,0 +1,26 @@
+{
+  "explanationKey": "99FsoUM+fNCg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A process can succeed on the wrong input, and its success message does not show that. Look at the content of the output for something recent that you know.",
+    "situation": "A sales dashboard shows \"Refresh complete\" each morning with a green mark. A manager closed a large sale yesterday, and the total did not change. The dashboard has a setting that names the database to read.",
+    "action": "Do not trust the green mark. Search the dashboard for yesterday's sale, and when it is absent, examine which database the setting names.",
+    "difference": "The task is to judge a live report, not to find the fault of a backup. The deciding fact is one known sale that is absent, not a file size and a date on a copy.",
+    "stopsWhere": "It does not help when the source is correct and the fault is in a later calculation. The recent record is then present, and the result is still wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It copies a whole file, and that file gets no new visits\" describes a job that copies a file that the clinic left in March.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 40 of 40 MB, the date of last night, the March visits and the three answers are displayed. The other faults are named by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It combines the clues: a complete copy, a new date and old data leave a full copy of a file that is no longer in use.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the job that stopped, it says that such a job \"cannot make a copy with the date of last night\". It also rejects the other two faults with one clue each.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text contains no research claim. Its reasoning uses only the log and the copy.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete test of a backup: \"open the copy and look for something that you added yesterday\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The clinic writes its visits to another place now\" follows from the setup, which says that visits are added each day and that the copied file ends in March. It is the diagnosis, not a new clue.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the fault in the scenario. No study result needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A job can finish with no error and still work on the wrong source\", and then gives the complete, dated copy with data that ends in March.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea finds a dashboard that reads the wrong database behind a green mark, which is a different task with another deciding clue.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "n6+EzQmFkCw7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the results between the steps to find the faulty step. The text tests this: the correct total clears the first step, and nine rows for eight villages point to the second. The answers are causes of a low average, so diagnosis fits. The necessary division is simple, and the setup gives each number.",
+  "flags": []
+}

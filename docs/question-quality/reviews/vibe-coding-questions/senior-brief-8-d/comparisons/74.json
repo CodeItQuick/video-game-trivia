@@ -1,0 +1,13 @@
+{
+  "questionKey": "4KedSUosUBFG",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a warning about mistakes from a check that finds them, and the reviewer says that awareness of a risk is not detection. This is one concept, and the text tests it through the belief that a warned manager notices the flaws. The setup gives the study result, so no research trivia is necessary. The player must separate what the result contradicts from what it does not measure, such as trust, and that is sound reasoning from the stated facts.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"Which belief of your colleague about the warning does this study contradict?\" asks what a shown result says about four beliefs. The setup gives the result, \"They still missed critical flaws in its code\", and the player judges each belief against it. That is evidence-interpretation, and not the limit of an idea in a case.",
+      "suggestedFix": "Change the written type to evidence-interpretation, and state the objective as: interpret what a result about warned people says about the value of a warning."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "VFVqHTfr7FZo",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Drivers misread pale gray addresses in the noon sun, but an office team that repeats the reading on the drivers' phones makes no mistake. The question asks which part of the drivers' real situation the office team did not reproduce.",
+  "inferredObjective": "The player can compare a usability test with the real use, and can see that testers who entered the test data already know what the screen says.",
+  "givenInformation": [
+    "The app shows addresses in light gray on white.",
+    "Drivers often misread an address in the street at noon, and read each address correctly in the office.",
+    "The drivers and the office team have equally good eyes.",
+    "The office team uses the drivers' own phones.",
+    "The office team types the ten addresses into the app in the morning.",
+    "The office team reads the ten addresses at noon in the same sunny street, without a mistake."
+  ],
+  "explanationOnly": [
+    "The app is a delivery app.",
+    "The number of addresses is ten."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The test matches the drivers' eyes, phones, street and hour. The team typed the addresses a few hours before, so they can recall or guess a text that they cannot see well. A driver meets an address with no such help.",
+  "confidence": 0.96,
+  "inferredConcept": "A test of whether people can read or understand something is not valid when the testers already know the content, because prior knowledge hides the defect.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "In the morning, the team types ten addresses into the app",
+    "The drivers and the office team have equally good eyes",
+    "borrows the phones of the drivers",
+    "At noon, they stand in the same sunny street"
+  ],
+  "assumedKnowledge": [
+    "A person reads a hard-to-see text more easily when the person already knows what it says."
+  ],
+  "assumptions": [
+    {
+      "text": "The people who read the addresses at noon are the people who typed them in the morning.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the team types the addresses and that they read all ten aloud."
+    },
+    {
+      "text": "Recent contact with a text helps a person to read it in poor contrast.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An address is usually new to a driver who reads it during a delivery.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The light and the screens are the same in the test and in the work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names noon, the same sunny street and the drivers' phones."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The team did its work in the morning, so the test did not have the strong light of noon.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"At noon, they stand in the same sunny street\" place the reading in the drivers' light. Only the typing was in the morning."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Two groups got different results from the same screen, so a difference between the people, such as eyesight, is a natural cause to suspect.",
+      "assumptions": ["The drivers see less well than the office team."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that both groups have equally good eyes, and the drivers read correctly in the office.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Bright sun is what makes pale gray text fail for the drivers, so a test with no mistakes suggests that the test had less light.",
+      "assumptions": ["The light during the test was weaker than the light during the drivers' work."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The team read at noon in the same sunny street, so the test includes the strong light.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The team entered the addresses that morning and knew what to expect. A driver has only the faint text on the screen.",
+      "assumptions": ["Familiar text is easier to read than new text.", "The typists are also the readers."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed difference that the setup leaves open, and the morning typing directly shows it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Screens differ in brightness and contrast, and a paler screen makes light gray on white harder to read.",
+      "assumptions": ["The test phones show a stronger picture than the phones at work."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The team borrowed the drivers' own phones, and nothing suggests that a display setting changed.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

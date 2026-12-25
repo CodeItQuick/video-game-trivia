@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DBMNT+8VzFI+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When everything that you compare is equal except one thing, search for the cause in that one thing.",
+    "situation": "A report script works each time that you start it by hand on the server. The scheduler starts the same script on the same server at night, and it fails. The scheduler uses a different user account.",
+    "action": "Compare the rights and settings of the two accounts before you change the script.",
+    "difference": "There is one computer, no notes and no second person. The deciding fact is the account that starts the script, and not a program that is absent from a new laptop.",
+    "stopsWhere": "It gives weak advice when several things differ at once, or when the fault occurs at random, because then one comparison does not isolate a cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It directs the player to \"a program that you installed long ago\", which is the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The same files, the same steps, the new laptop and the observation of the colleague are all displayed facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The files and the steps are the same, and only the laptop is different\" gives the reason to look for something that one laptop lacks.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the missing file, it says that such a gap \"also stops the app on your laptop, because you use the same files\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text is a diagnosis from the scenario and mentions no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"let a second person use the notes on another computer before other people depend on the app\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The installed program is the diagnosis, with \"such as\" before it, and not a new fact that serves as proof. The proof uses only the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is the cause of the fault in the scenario. There is no finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one isolates the laptop as the only difference. Sentence two gives the idea to look for what one laptop has and the other lacks.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the one difference leads to the account in the scheduler case, where the computer itself is the same.", "suggestedFix": "" }
+  ]
+}

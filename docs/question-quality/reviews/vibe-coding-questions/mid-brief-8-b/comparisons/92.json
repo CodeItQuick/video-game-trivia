@@ -1,0 +1,7 @@
+{
+  "questionKey": "pVOWvEk3y5Ap",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives have the same two conditions: the value comes from the faulty step, and the reader can judge it. The player chooses one line for the page under a limit of space, which is practical application. Each wrong answer meets at most one condition, so the player must reason from the steps.",
+  "flags": []
+}

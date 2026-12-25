@@ -1,0 +1,114 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish what one test with a failing file shows from what it leaves open.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "two files can differ in size and in type"
+        ],
+        "essentialContext": [
+          "Decisive clue: the scan gives the same error on your computer, which accepts your photo",
+          "the scan opens normally",
+          "both scans come from one model of scanner"
+        ],
+        "misconceptionTested": "the thing that two failures share is the thing that is broken",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The thing that both failures share is broken.",
+            "whyPlausible": "The scanner is the one thing that both customers have in common.",
+            "whyIncorrect": "The scan opens normally, so your app can be the part that handles it wrongly.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One failing scan stands for all scans.",
+            "whyPlausible": "Files from different scanners do have a lot in common.",
+            "whyIncorrect": "Both scans come from one model, and nobody tried a scan from another one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A failing test also names the property of the file that matters.",
+            "whyPlausible": "Many apps do refuse a file that is too large.",
+            "whyIncorrect": "The test compared a photo with a scan, and the two can differ in size and in type at the same time.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why two joined parts give a wrong result after each one passed its own check.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "the order of the alphabet",
+          "a program can sort words by the alphabet"
+        ],
+        "essentialContext": [
+          "Decisive clue: the chart check used 01 to 12, and the import lists month names",
+          "the joined chart starts with April, August and December",
+          "the import lists the months in order, and neither part changed"
+        ],
+        "misconceptionTested": "parts that pass alone also work together, so a failure means that a check was wrong",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong order in the output comes from a wrong order in the input.",
+            "whyPlausible": "The chart was correct before it received the data of the import.",
+            "whyIncorrect": "The import lists January to December, and the new order follows the alphabet.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A part that passed and now fails is a part that changed.",
+            "whyPlausible": "A change does often break a part that worked.",
+            "whyIncorrect": "You changed neither part. Only the form of the months that reach the chart is different.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "If the whole fails, one of the checks of its parts was wrong.",
+            "whyPlausible": "Both parts passed, and the page is still wrong.",
+            "whyIncorrect": "The import did list the months in order, and the chart did sort 01 to 12 correctly.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

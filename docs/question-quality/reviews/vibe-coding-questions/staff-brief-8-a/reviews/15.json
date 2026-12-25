@@ -1,0 +1,97 @@
+{
+  "questionKey": "yw3N7bnP0Uvd",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The same app and the same commands work on Mia's laptop and fail on Leo's with a missing package. What is the probable cause on Leo's laptop?",
+  "inferredObjective": "The player can use a working machine as a control and find the environment difference that explains a missing package after a clean install.",
+  "givenInformation": [
+    "Leo and Mia have the same files and run the same two commands.",
+    "Both installs end without an error.",
+    "The app starts on the new laptop of Mia, which has only Python 3.12.",
+    "Leo has Python 3.12 and an older version.",
+    "Each version keeps its own packages.",
+    "Leo sees \"chart-kit is missing\"."
+  ],
+  "explanationOnly": [
+    "An AI tool built the app."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The only stated difference is the second Python version of Leo. If the install used one version and the start used the other, the package is installed but not visible to the app.",
+  "confidence": 0.97,
+  "inferredConcept": "A dependency is available only in the runtime environment that received it, so install and run must use the same one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Mia has only Python 3.12",
+    "Leo has 3.12 and an older version, and each version keeps its own packages"
+  ],
+  "assumedKnowledge": [
+    "Two commands on one computer can call different installed versions of Python."
+  ],
+  "assumptions": [
+    {
+      "text": "The install command and the start command can resolve to different Python versions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new laptop of Mia did not have chart-kit before the install.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An install that skips an unlisted package ends without an error, and the app then reports it as missing.",
+      "assumptions": ["Mia had chart-kit from another source."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "With the same list, the app starts on the new laptop of Mia, so the install supplies chart-kit there.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Leo has two separate package stores, and the package went into the one that the start command does not read.",
+      "assumptions": ["The commands are not tied to one version."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the clean install, the missing package and the success of Mia together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Generated code often holds a fixed path of the machine on which it was built.",
+      "assumptions": ["The path exists on the laptop of Mia."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Mia does not have the folder of the builder either, and her app starts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A package that does not support a new Python version is a frequent cause of trouble.",
+      "assumptions": ["The app of Mia does not use chart-kit."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Mia runs the same files on Python 3.12 with success.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence: which cause fits the failure of Leo and the success of Mia with the same files.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

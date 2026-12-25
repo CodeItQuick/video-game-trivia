@@ -1,0 +1,26 @@
+{
+  "explanationKey": "W0Nj++6bAygW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Give a checker the material in the form that the checker can judge from their own knowledge.",
+    "situation": "An AI translated the safety text of a machine into Polish. The only available checker is a mechanic who knows the machine well and reads Polish, but not the English original. The project lead wants to send him both texts side by side.",
+    "action": "Do not ask him to compare the two texts. Give him the Polish steps at the machine, and ask him to do each one and to mark each step that is wrong or dangerous.",
+    "difference": "The task is the check of a translation, with no query and no intermediate data. The deciding fact is that the checker cannot read one of the two texts, but he can judge an action at the machine.",
+    "stopsWhere": "It gives no solution when no available person can judge the result in any form, for example a new forecast with no known correct value. Then a different checker or an independent measurement is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the view of the households: when one \"stays after a rule that must remove it, they see the wrong rule at once\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each view that it discusses, the code in small parts, the number, the AI sentence and the rows, is an answer on the screen. The study is also in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects what the helpers know, the households and the rules, with what the view shows after each rule, so a wrong household points to its rule.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the count for each rule reads that a number \"does not say if they are the correct ones\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It draws the line in words: \"The study measured how well they understood code, and the view of the rows is our advice.\" The 32.5 percent agrees with the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 32 students, the first programming course and the 160 cases, so the player can see the size and the population of the study.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what your checker knows well, and show each step in that form\" is an action that does not depend on the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the helpers know each household and the three rules, that they come from a first course and that the rules run in order. The explanation needs no other fact of the food bank.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the low understanding and gives no reason for it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a step helps only when it shows something \"that this person can judge\". The second gives the deciding fact about what the helpers know.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match between the material and the knowledge of the checker decides how the mechanic must check a translation.", "suggestedFix": "" }
+  ]
+}

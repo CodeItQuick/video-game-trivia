@@ -1,0 +1,81 @@
+{
+  "explanationKey": "urMJdZRftAXV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Success against a list of needs speaks for the people whose needs are in the list. It leaves the needs of other people open.",
+    "situation": "A platform team writes the acceptance list for a new deployment tool together with the web teams. The tool passes the full list. The head of engineering now wants to remove the old tool, which the mobile teams also use for releases to the app stores.",
+    "action": "Keep the old tool for the mobile teams, ask one mobile team for its needs, and let that team try the new tool before the old one goes away.",
+    "difference": "The decision is to remove an existing tool, not to find the weak fact in a claim about a wider release. The deciding fact is that a present group of users had no part in the acceptance list.",
+    "stopsWhere": "It gives little help when a requirement is the same for everybody, such as a legal rule or a file format. A pass then does carry over to other groups, whoever wrote the requirement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The nurse took all eight from the daily work of her own clinic\" is the marked fact, and the text says that this leaves the needs of the other five clinics open.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It uses the eight requirements, the six clinics, the short build and the missing code skill, and the player sees all of them. \"The other three facts\" points to the wrong answers without a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It connects the source of the requirements with the reach of the check: a check \"says most about the people whose work the requirements describe\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the small number of requirements learns that it can be \"a reason for more checks\", but that it does not separate her clinic from the others, which is what the question asks.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The explanation mentions no study and gives its general rule as reasoning from the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "No research claim is attached to the question, so no limit is due.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells the player to \"ask whose needs the requirements describe\" and to open the app to one more group before all of them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the requirements came \"from the daily work of her clinic\". The explanation does not claim that the other clinics work differently. It says only that their needs are open.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports no finding from research, so it cannot give an unsupported cause for one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "It opens with the general idea about requirements and the people they describe, and the next sentence gives the source of the eight requirements.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The same idea tells a platform team not to remove a tool while the mobile teams are absent from the acceptance list. That is a different decision.",
+      "suggestedFix": ""
+    }
+  ]
+}

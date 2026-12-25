@@ -1,0 +1,37 @@
+{
+  "questionKey": "3XdcWq7J80Oj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four people say how they start a booking tool. Which statement is an example of splitting the problem into parts that are solved one by one?",
+  "inferredObjective": "The player recognizes decomposition, with an order that follows a dependency, in what a person says about the start of a build.",
+  "givenInformation": [
+    "Computational thinking predicted who was able to develop software with ChatGPT",
+    "It includes the skill to break a problem into parts that you can solve one by one",
+    "The tool has a price, a calendar and a receipt",
+    "The receipt takes its amount from the price"
+  ],
+  "explanationOnly": ["The year of the experiment and the name ChatGPT"],
+  "selectedAnswer": "A",
+  "selectedReason": "Only this volunteer names separate parts and solves one before the other, in the order that the dependency sets.",
+  "confidence": 0.95,
+  "inferredConcept": "Decompose a problem and order the parts by their dependencies",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["break a problem into parts that you can solve one by one", "The receipt takes its amount from the price"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The thinking that predicted success is computational thinking, with decomposition as the described skill", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The volunteer isolates the price, finishes it, and then builds the receipt that depends on it.", "assumptions": ["A start on one part shows the split"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the given description of the skill and uses the given dependency.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clear description removes wrong guesses by the AI, and clear thought is part of good problem solving.", "assumptions": ["A complete description counts as the skill"], "contradictsScenario": false, "standing": "wrong", "reason": "It treats the finished tool as one whole and has no parts, so it does not show the described skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The work is split into parts, and the AI has seen many such tools.", "assumptions": ["A split by the AI shows the skill of the volunteer"], "contradictsScenario": false, "standing": "wrong", "reason": "The skill belongs to the person, and this person gives the split away.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person who knows the habits of a tool loses less time and sees its errors sooner.", "assumptions": ["Tool experience is the predictor"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names computational thinking as the predictor, not experience with a tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

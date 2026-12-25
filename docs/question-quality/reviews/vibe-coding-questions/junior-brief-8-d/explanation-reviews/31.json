@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WbVhmUIhMVjZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Checks between steps are useful when a wrong result can come from several steps that you cannot see. When one look at the result covers everything, they find no more.",
+    "situation": "A finished night job reads orders, removes the canceled ones, converts the currencies and mails one sum. The sum was wrong twice this month, and nobody could say which part failed. A colleague asks where to add output to the job.",
+    "action": "Write out the result after each of the hidden steps, so that the next wrong sum points to one of them.",
+    "difference": "The job exists already, and nobody plans requests for a new page. The deciding fact is that only a final sum leaves the job, and the decision is where to record results.",
+    "stopsWhere": "It gives the wrong advice for one visible step that cannot be undone, such as the deletion of old accounts. A check before that step is useful although no step is hidden.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with past marks \"a check after each one points to the fault\", which makes the plan useful.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the one screen, the past marks, the 30 names, the phones, the large text and the six requests, and each one is displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the added steps, \"read the marks, calculate an average and then make the pairs\", and says that a strange pair can come from any of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the phones it says that \"the pairs still come from one step, so a check after each of six requests finds no more\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation presents its rule as reasoning and names no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can \"count the hidden steps between the input and the result\" before a split of a small tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The single screen and the purpose of the checks are in the setup. That an average needs marks and a calculation is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how the page works and gives no cause for a measured result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A split helps when a wrong result can come from a step that you do not see\", and the second sentence gives the one input and one output on one screen.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The count of hidden steps also decides where a night job must write its results, which is not a plan for requests.", "suggestedFix": "" }
+  ]
+}

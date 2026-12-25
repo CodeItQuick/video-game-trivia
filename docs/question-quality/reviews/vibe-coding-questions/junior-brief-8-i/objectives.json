@@ -1,0 +1,462 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "setup": "In a sleep study, people rate each night from 1 to 5. An AI tool wrote the script that analyzes the ratings. It runs with no error, and its average of 4.1 for all people looks normal. You check one person. Two nights have a 5, and the third has no rating. The script shows 3.3 for this person.",
+      "question": "What does the script do with the missing rating of this person?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It fills the gap with the average of 4.1"
+        },
+        {
+          "label": "B",
+          "text": "It counts the missing rating as a 1"
+        },
+        {
+          "label": "C",
+          "text": "It counts the missing rating as a 0"
+        },
+        {
+          "label": "D",
+          "text": "It leaves the missing rating out of the average"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a wrong average with one small case that a person can work out without the script.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how to calculate an average"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can work back from one small hand-checked case to the way a script handles missing data.",
+        "inferredConcept": "A small case with a known input exposes silent mistreatment of missing data",
+        "selectedReason": "Two ratings of 5 give 10, and 10 divided by three nights is 3.3. The gap adds nothing to the sum but counts as a night, so it acts as a 0.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Two nights have a 5, and the third has no rating",
+          "The script shows 3.3 for this person"
+        ],
+        "assumedKnowledge": [
+          "How to calculate an average"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "setup": "A cook who cannot program wants an app for large dinners. She takes a photo of a recipe and enters the number of guests. The app reads the amounts from the photo, changes them for the guests, and prints a shopping list.",
+      "question": "Which first request asks for one part whose result she can compare with the recipe?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Read the photo, and print the shopping list for ten guests"
+        },
+        {
+          "label": "B",
+          "text": "Read the photo, and show each ingredient with its amount"
+        },
+        {
+          "label": "C",
+          "text": "Read the photo, and confirm that all amounts are correct"
+        },
+        {
+          "label": "D",
+          "text": "Print a shopping list, and use invented amounts for now"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a request that takes one part out of an app idea and gives a result that the builder can check.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a statement of the AI about its own work can be wrong",
+          "the amounts for ten guests can differ from the amounts in a recipe"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can cut an app into a first small piece whose output a person without code knowledge can verify.",
+        "inferredConcept": "Build in small steps that each have an observable, checkable result",
+        "selectedReason": "It stops after the reading step and shows the ingredients and amounts. The recipe has the same items, so she can compare them line by line.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "one part whose result she can compare with the recipe",
+          "The app reads the amounts from the photo, changes them for the guests, and prints a shopping list"
+        ],
+        "assumedKnowledge": [
+          "A statement by the tool that a result is correct is not a result to compare"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "setup": "One request to an AI tool made a spreadsheet for your club. It imports the payments, adds them for each member, and then adds all members. It shows one total of $840. You add the payments in the file by hand and get $900.",
+      "question": "What keeps you from seeing which step lost the $60?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first two steps give no result that you can see"
+        },
+        {
+          "label": "B",
+          "text": "You have no second spreadsheet to compare this one with"
+        },
+        {
+          "label": "C",
+          "text": "Your request did not include the correct total of $900"
+        },
+        {
+          "label": "D",
+          "text": "The spreadsheet has too many steps for one AI request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a wrong final number does not point to the step that caused it.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a mistake in an early step changes the results of the later steps"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a chain of steps with only a final output hides the place of an error, and that visible intermediate results are what locate it.",
+        "inferredConcept": "Intermediate results must be observable to locate a fault in a multi-step process",
+        "selectedReason": "The only visible output is the last total. The import and the sums for each member are not shown, so the $60 could be lost in any step and nothing tells them apart.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "It shows one total of $840",
+          "It imports the payments, adds them for each member, and then adds all members"
+        ],
+        "assumedKnowledge": [
+          "A fault is located by a check of the result after each step"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "setup": "Your club has 2,000 members and a new sign-in page. Five friends tested the page while you sat beside them, and all five got in. Behind the page is only the training calendar. A member who cannot sign in phones you, and you can take ten calls in an evening.",
+      "question": "After this test, to whom do you open the page tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Twenty members, because you can help the ones who fail"
+        },
+        {
+          "label": "B",
+          "text": "The five testers alone, because five friends are too few"
+        },
+        {
+          "label": "C",
+          "text": "The 2,000 members, because a member who fails can phone you"
+        },
+        {
+          "label": "D",
+          "text": "The 2,000 members, because each of the five testers got in"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a release that is as wide as the help that you can give after a small friendly test.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a small share of 2,000 people is still many people",
+          "friends with help beside them can succeed where strangers fail"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can size the first release so that the likely failures stay within the support capacity, and does not read a small assisted test as proof for all users.",
+        "inferredConcept": "Staged release: limit the exposed group to the number of failures that you can handle",
+        "selectedReason": "Twenty members give new evidence, and the expected failures fit in ten calls. With 2,000 members, a failure rate of 1 percent already gives 20 calls. The low stakes make a wait with the five testers unnecessary.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "2,000 members",
+          "you can take ten calls in an evening",
+          "Behind the page is only the training calendar",
+          "while you sat beside them"
+        ],
+        "assumedKnowledge": [
+          "Five successes do not show a failure rate near zero",
+          "A release can go to a small group first"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "setup": "An AI tool redraws a printed map as a web page. Two trials started from the same first version. In trial 1, the tool wrote each instruction in a second, and each round moved further from the print. In trial 2, you wrote each in five minutes, and each round came closer. An hour is left for trial 3.",
+      "question": "Who writes the instructions in trial 3 to bring the map closer to the print?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool, because it finishes many more rounds in the hour"
+        },
+        {
+          "label": "B",
+          "text": "Both in turns, because two sides notice more differences"
+        },
+        {
+          "label": "C",
+          "text": "The tool at first, because you can correct its map later"
+        },
+        {
+          "label": "D",
+          "text": "You, because your slow rounds go the correct way"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose who writes the next instructions from the results of two trials.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an hour is enough for several instructions of five minutes"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can put the direction of progress above the speed of the rounds when choosing who guides an iterative AI task.",
+        "inferredConcept": "Fast iteration helps only when the feedback points toward the goal",
+        "selectedReason": "Your rounds improve the map, and an hour gives time for up to about twelve of them. More rounds from the tool only increase the distance from the print.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "each round moved further from the print",
+          "each round came closer",
+          "An hour is left for trial 3"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "setup": "Lena, a developer, and Omar, a beginner, each built a shop app with AI. Both rate their own app eight out of ten. Lena placed an order in hers and found two faults. Omar saw only his start page and found none. In a survey, the capacity to check such apps differed with the experience of the builder.",
+      "question": "Which missing fact do you need to compare how well the two apps work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How a third person rates the two start pages"
+        },
+        {
+          "label": "B",
+          "text": "What Omar finds when he places an order in his app"
+        },
+        {
+          "label": "C",
+          "text": "How sure Omar is that his app deserves an eight"
+        },
+        {
+          "label": "D",
+          "text": "What Lena finds when she places an order in his app"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret two equal ratings by the check, and by the person who did the check.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a start page does not show if an order works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a fair comparison needs the same test by an equally able tester on both apps.",
+        "inferredConcept": "Hold the measurement method and the observer constant when you compare two things.",
+        "selectedReason": "Lena's order in Omar's app holds the test and the tester constant. An order by Omar changes the tester, and a beginner can miss faults that Lena sees.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Lena placed an order in hers and found two faults",
+          "Omar saw only his start page",
+          "the capacity to check such apps differed with the experience of the builder"
+        ],
+        "assumedKnowledge": [
+          "A comparison is fair only when both sides get the same check."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "setup": "You add three items to a theater site: a payment button, a page that confirms the payment, and a seating map. The button and the map go on the ticket page. The button and the confirmation page do not work without each other. After each change, you run a check.",
+      "question": "How do you divide the three items, so that a failed check leaves few possible causes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Into two changes, with the two payment items together"
+        },
+        {
+          "label": "B",
+          "text": "Into one change, with all three items together"
+        },
+        {
+          "label": "C",
+          "text": "Into two changes, with the two ticket page items together"
+        },
+        {
+          "label": "D",
+          "text": "Into three changes, with each item on its own"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the smallest change that a check can pass, and not the smallest item on a list.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a check passes only if the part that it uses works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player divides work into the smallest parts that can work and be checked alone.",
+        "inferredConcept": "Split work along dependencies, not along location, so that each part is testable.",
+        "selectedReason": "The two payment items work only as a pair, so they form one change. The map is independent, so it gets its own change and its own check.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "do not work without each other",
+          "After each change, you run a check"
+        ],
+        "assumedKnowledge": [
+          "A check of an incomplete feature fails even when its code is correct."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "setup": "Students repair six small programs, with a compiler message or with an AI explanation. The explanations make the errors clearer to them, but the repair is faster in only one program. Mia is one of the students. She plans her next repairs with AI explanations: \"I understand each error at once, so I need half the time.\"",
+      "question": "Which false belief is behind the plan that Mia makes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An AI explanation of an error also changes the code"
+        },
+        {
+          "label": "B",
+          "text": "An AI explanation is clearer than a message of the compiler"
+        },
+        {
+          "label": "C",
+          "text": "An error that is easy to understand is quick to repair"
+        },
+        {
+          "label": "D",
+          "text": "Practice with the first programs makes later repairs quicker"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a plan that takes a clear explanation of an error for a quick repair.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a compiler message reports an error in the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a clearer explanation of an error does not by itself make the repair faster, and can find that hidden step in a plan.",
+        "inferredConcept": "Better comprehension of a problem is not the same as faster completion of the work",
+        "selectedReason": "Mia says that she understands each error at once, \"so\" she needs half the time. That step is valid only if easy understanding gives a quick repair, and the result of one faster program in six speaks against it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The explanations make the errors clearer to them, but the repair is faster in only one program",
+          "I understand each error at once, so I need half the time"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "setup": "A chemist builds a web page with an AI tool. The page converts lab units and saves each sample. She gave the tool only the formulas. She worked out 50 samples by hand, and all results match. A month later, a stranger emails her a correct list of her saved samples.",
+      "question": "Which gap in her check explains the email from the stranger?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She did not check how long the page keeps each sample"
+        },
+        {
+          "label": "B",
+          "text": "She did not check what other people can open on the page"
+        },
+        {
+          "label": "C",
+          "text": "She did not check what the AI tool learned about her samples"
+        },
+        {
+          "label": "D",
+          "text": "She did not check if the page saves each sample correctly"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that lies outside the subject that the builder can judge.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a web page can show saved data to anybody when nothing limits the access"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a test of correct results from a test of access to stored data, and can match the symptom to the missing access check.",
+        "inferredConcept": "Correct output does not show that data is protected, so access needs its own check",
+        "selectedReason": "The stranger has the saved samples, so a person without permission can reach them. Her check covered only the numbers and not the access of other people.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "saves each sample",
+          "a stranger emails her a correct list of her saved samples",
+          "She gave the tool only the formulas"
+        ],
+        "assumedKnowledge": [
+          "Data that a web page saves can be open to other people when nobody sets a limit on access"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "setup": "An AI design tool made the screen of a delivery app. On white, it shows the order number in black and the address in light gray. Both are plain text in the same size. The testers read both. Some drivers can make out the order number but not the address.",
+      "question": "Which problem of this generated screen do these drivers meet?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The address stands too close to the order number"
+        },
+        {
+          "label": "B",
+          "text": "The address and its background are too similar in color"
+        },
+        {
+          "label": "C",
+          "text": "The letters of the address are too small to read"
+        },
+        {
+          "label": "D",
+          "text": "The address has no label that a screen reader can speak aloud"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a contrast problem that some users meet and the testers did not.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a text is difficult to see when its color is close to the color behind it",
+          "a screen reader speaks the text of a screen"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize low color contrast as the reason that some people cannot read a text that the testers can read.",
+        "inferredConcept": "Text needs enough contrast with its background for all of its users",
+        "selectedReason": "The color is the only stated difference between the two texts. Light gray on white has little contrast, so people with weaker sight or in bright light cannot read it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "On white, it shows the order number in black and the address in light gray",
+          "Both are plain text in the same size"
+        ],
+        "assumedKnowledge": [
+          "Light gray text on white is hard to read for some people"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,116 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202547280",
+  "questions": [
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "intent": {
+        "learningObjective": "Choose how much work a new tool does alone, by the kinds of cases that its check covered.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a sum of weights is a different calculation from a count of whole things",
+          "a pick by chance takes about the same share of each kind"
+        ],
+        "essentialContext": [
+          "Decisive clue: all ten checked orders were for whole loaves, and 20 orders tonight are for cake by weight",
+          "the staff has time for 40 orders on paper before the baking",
+          "the baking starts at two, and a wrong sum gives a cafe the wrong goods"
+        ],
+        "misconceptionTested": "a tool that passed its check is ready for each type of case",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The largest cases always carry the largest risk.",
+            "whyPlausible": "A mistake in a large order does cost more goods.",
+            "whyIncorrect": "The size of an order does not show if it is for cake by weight, the kind that nobody checked.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A pick by chance covers each kind of case.",
+            "whyPlausible": "A pick by chance is a fair way to judge the whole group.",
+            "whyIncorrect": "About four of the 20 cake orders land in the pick, and the app does the others without a check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A later comparison protects as well as an earlier one.",
+            "whyPlausible": "The comparison looks at the right orders, and it does show the faults of the app.",
+            "whyIncorrect": "The baking starts at two, so a fault that shows tomorrow already reached a cafe.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Skill or Proof"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish what the skill of a builder predicts from what only a test of the app can show.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a tendency in a group does not decide each single case"
+        ],
+        "essentialContext": [
+          "Decisive clue: nobody tested the apps, and the study shows a tendency across 100 students",
+          "Mara has the higher grade, and the two write equally well",
+          "both students gave their own app the same rating"
+        ],
+        "misconceptionTested": "a skilled builder is proof of a good app",
+        "evidenceClaimIds": [
+          "vibe_coding-04"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A skill that predicts good results shows which single app is better.",
+            "whyPlausible": "The study does make it more likely that Mara did better.",
+            "whyIncorrect": "The study shows a tendency across 100 students, and nobody tested these two apps.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The app of a skilled builder needs no test.",
+            "whyPlausible": "Teams do often check the work of a trusted colleague less.",
+            "whyIncorrect": "The grade says nothing about the faults in this app, and nobody looked for them yet.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person with more knowledge also gives a correct rating of the own work.",
+            "whyPlausible": "More knowledge does help a person to see faults.",
+            "whyIncorrect": "The study links grades with results and not with ratings, and no test exists to compare the ratings with.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

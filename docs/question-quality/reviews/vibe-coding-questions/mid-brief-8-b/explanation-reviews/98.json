@@ -1,0 +1,26 @@
+{
+  "explanationKey": "A35Qmh/2ci3l",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A temporary value stays in the product until a person replaces it. A reminder does not replace it, so search for the value before release.",
+    "situation": "A setup script creates an admin account with the password \"changeme\" and prints a line that asks the operator to change it. The operator installed twelve servers in one evening. The servers go on the public network tomorrow.",
+    "action": "Do not trust the printed line. Try the default password on all twelve servers, and block the release of each server that accepts it.",
+    "difference": "The task is to find a security hole before servers go public, not to predict what a visitor hears. The deciding fact is a default password that still works, and an attacker is the person who meets it.",
+    "stopsWhere": "It gives the wrong advice when the system refuses to start with the temporary value, because then the value cannot reach a user.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the screen reader \"finds \\\"Describe this picture here\\\" six times\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The example sentence, the six pictures, the message of the assistant and the hidden text are in the setup. The numbers of developers belong to the research support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the two steps: the developers skip the replacement, so the sentence stays, and the screen reader \"says the text that it finds\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It tells a player who expected file names that people expect them \"when a picture has no text at all, but these pictures have one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is that developers seldom asked for accessible code and skipped steps. The words \"so here\" mark the use on this page, and the advice to search the page is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives two small studies, GitHub Copilot, 16 developers in 2024 and 20 novices in 2025. That one group did both does not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a concrete step: \"search the page for the example text before it goes online\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The question itself tells the player to assume that the developers act like those in the study, and the setup gives the text that the assistant filled in.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the developers skipped the steps and gives no reason for that behavior. The hidden text explains only why sighted people notice nothing here.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that an example text stays until somebody replaces it. The second sentence gives the skipped step, and the study details come late.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a reminder replaces nothing leads to a test of default passwords on new servers, which is a security task.", "suggestedFix": "" }
+  ]
+}

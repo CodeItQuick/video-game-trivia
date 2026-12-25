@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bllILopgG3fR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Expose only as many people to an unproven change as you can help if it fails, then make the group larger as you learn.",
+    "situation": "A company moves its 600 employees to a new laptop image. Three technicians tried it on their own laptops. A broken laptop needs a two-hour repair at the desk, and the support team can do six repairs in a day.",
+    "action": "Move about a dozen employees on the first day, repair the laptops that break, and choose the size of the next group from the share that failed.",
+    "difference": "The task is a hardware migration with a costly repair for each failure, not access to a page. The limit comes from repair hours, and a failure stops a person's work.",
+    "stopsWhere": "It gives the wrong advice when one failure cannot be repaired, such as a leak of private data. The capacity to help does not make even a small group safe there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With twenty members, you can still help when half of them fail\" agrees with the ten calls and supports the marked group.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten calls, the 2,000 members, the friends and the calendar are in the setup. \"One in 100\" is a sample calculation and not a stated failure rate.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares possible failures with the ten calls: twenty calls from 2,000 members at one in 100, against ten at most when half of twenty fail.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who relied on the phone for all members learns that one failure in 100 \"already gives twenty calls\", double the number that you can take.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, and the numbers are arithmetic on the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no research limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"open a page to as many people as you can help, learn from them, and then open it to more\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"Friends with help beside them\" restates \"while you sat beside them\", and the low cost of a failure follows from \"only the training calendar\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation contains no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, ten calls in an evening, to the idea that the number of possible failures sets the limit.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match between group size and capacity to help sets the first group of a laptop migration, where the work and the cost of failure are different.", "suggestedFix": "" }
+  ]
+}

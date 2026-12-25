@@ -1,0 +1,38 @@
+{
+  "questionKey": "DKzVXP4ZM7x8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A screen app slows down a little more each day, and a restart always cures it. What sort of fault behaves like that?",
+  "inferredObjective": "The player can recognize a build-up in memory from a slow decline that a restart removes.",
+  "givenInformation": [
+    "The app passes each test after a restart",
+    "It runs all week in the station",
+    "It becomes slower each day",
+    "A restart on any day makes it fast again"
+  ],
+  "explanationOnly": ["An AI tool built the app", "The screen shows train departures"],
+  "selectedAnswer": "B",
+  "selectedReason": "Data that collects in memory slows the app over days, and a restart empties the memory. The other causes continue after a restart.",
+  "confidence": 0.97,
+  "inferredConcept": "A fault that a restart cures lives in the state of the running process, not in stored data or hardware.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["it becomes slower each day", "A restart on any day makes it fast again"],
+  "assumedKnowledge": ["A restart clears the memory of an app but not its saved files"],
+  "assumptions": [
+    { "text": "A restart clears memory and keeps saved files", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A restart works on each day of the week", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A file that grows each day takes more time to read each day, which matches the slow decline.", "assumptions": ["The file becomes small again at a restart"], "contradictsScenario": true, "standing": "wrong", "reason": "A saved file has the same size after a restart, so the app stays slow, but the screen becomes fast.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Departures that already left stay in the running app, and the list grows until a restart removes it.", "assumptions": ["The app never deletes the old entries"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the daily decline and the cure by a restart together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tests can run on a faster computer, so weak hardware can appear only in the station.", "assumptions": ["The load on the hardware grows with the days"], "contradictsScenario": true, "standing": "wrong", "reason": "Weak hardware is equally weak just after a restart, when this app is fast.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More trains give the app more work toward the weekend, so it slows as the week advances.", "assumptions": ["The number of trains rises each day"], "contradictsScenario": true, "standing": "wrong", "reason": "A restart late in the week does not reduce the number of trains, but it restores the speed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

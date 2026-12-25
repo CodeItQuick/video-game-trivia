@@ -1,0 +1,651 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "setup": "You built a homework app with an AI tool. Each prompt talked about \"the school\", and one school used the demo. Next month a second school joins, in the same database. Teachers sign in and see a list of classes with the names of pupils.",
+      "question": "Which test covers the risk that the second school adds?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Sign in with a wrong password, and look for any class"
+        },
+        {
+          "label": "B",
+          "text": "Open the list with no sign-in, and look for any class"
+        },
+        {
+          "label": "C",
+          "text": "Sign in as a teacher, and look for a class of the other school"
+        },
+        {
+          "label": "D",
+          "text": "Sign in as a teacher, and look for each class that this teacher has"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test for a condition that a second customer adds and the demo did not contain.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a database can hold the data of several customers",
+          "a generated app can lack a rule that no prompt named"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize that shared storage for two customers needs a test for data that crosses between them.",
+        "inferredConcept": "When a second customer shares a system, test that each customer sees only its own data.",
+        "selectedReason": "With one school, a list of all classes can look correct. When two schools share a database, the same list can show pupils of the other school to a valid teacher. Only this test looks for that.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Each prompt talked about \"the school\"",
+          "in the same database",
+          "the risk that the second school adds"
+        ],
+        "assumedKnowledge": [
+          "An app that was built for one customer often has no filter by customer"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "setup": "You and Omar send the same request to an AI tool: \"Make an invoice page with 10% tax.\" You both enter three lines of $1.16. Your page adds $0.12 tax to each line. His page adds $0.35 tax below the last line.",
+      "question": "Why does your page show a total of $3.84 and his page $3.83?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "His page leaves out the tax of one line"
+        },
+        {
+          "label": "B",
+          "text": "The request does not say when to round the tax"
+        },
+        {
+          "label": "C",
+          "text": "The AI tool adds decimal numbers inexactly on your page"
+        },
+        {
+          "label": "D",
+          "text": "Your page uses a tax rate above 10%"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose two different results of one request as a choice that the request left open.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how to round an amount to whole cents",
+          "how to calculate 10% of an amount"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a one-cent difference to a rounding rule that the request did not state.",
+        "inferredConcept": "An unstated rounding rule lets two correct implementations give different totals.",
+        "selectedReason": "The tax of a line is $0.116, which rounds to $0.12, and three of them make $0.36. The tax of the sum $3.48 is $0.348, which rounds to $0.35. Both pages round correctly but at different points, and the request does not choose one.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Your page adds $0.12 tax to each line",
+          "His page adds $0.35 tax below the last line",
+          "the same request"
+        ],
+        "assumedKnowledge": [
+          "Money is rounded to whole cents, and rounding before a sum can differ from rounding after it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fault comes with the file, and not with their computers"
+        },
+        {
+          "label": "B",
+          "text": "The fault is in the scanner, and not in your app"
+        },
+        {
+          "label": "C",
+          "text": "The fault depends on the file size, and not on the file type"
+        },
+        {
+          "label": "D",
+          "text": "The fault affects each scan, and not only this model"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret what one test with a failing file shows from what it leaves open.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "two files can differ in size and in type"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can draw the correct and limited conclusion from a reproduction that changes the computer and keeps the file.",
+        "inferredConcept": "Change one factor and keep the other to isolate the cause of a fault.",
+        "selectedReason": "The error followed the file to a different computer on which the app accepts another photo. That removes the customers' computers as the cause.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "On your computer, your app accepts a photo from your phone",
+          "your app gives the same error"
+        ],
+        "assumedKnowledge": [
+          "A reproduction on a second computer separates the file from the computer"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "setup": "You fill in a form to rent out a boat, and the invoice shows 90 euros. By hand, you get 100 euros. You send the AI a picture of the 90 euros and write that it must be 100. The picture shows no other part of the invoice. The AI can read the code.",
+      "question": "What do you add so that the AI can follow how the code reached 90 euros?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The browser, the screen size and the time of the picture"
+        },
+        {
+          "label": "B",
+          "text": "The part of the code that you suspect, with your reason"
+        },
+        {
+          "label": "C",
+          "text": "The pictures of two more invoices with a wrong total"
+        },
+        {
+          "label": "D",
+          "text": "The daily price, the days and the discount in the form"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the missing fact that lets the AI repeat a wrong calculation.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a program calculates a total from the values that a person enters",
+          "a rental price depends on values such as the days"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a report of a wrong calculation needs the input values, not only the actual and the expected result.",
+        "inferredConcept": "A reproducible report of a wrong result contains the inputs that produced it.",
+        "selectedReason": "To follow a calculation, the AI needs the code and the values that went in. It has the code and lacks the values from the form.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "follow how the code reached 90 euros",
+          "The picture shows no other part of the invoice",
+          "The AI can read the code"
+        ],
+        "assumedKnowledge": [
+          "The result of a calculation depends on its inputs, so a trace needs them"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "setup": "A teacher wants a page that turns a list of 24 names into random pairs. The names and the pairs are on one screen. A friend plans six requests with a check after each one, so that a mistake points to one part.",
+      "question": "Which change to the page makes the plan of your friend useful?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It opens on the phones of all teachers in the school"
+        },
+        {
+          "label": "B",
+          "text": "It shows the random pairs in large text on a projector"
+        },
+        {
+          "label": "C",
+          "text": "It pairs students by the average of their past marks"
+        },
+        {
+          "label": "D",
+          "text": "It makes the random pairs for a class of 30 names"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a tool that gains from a split from a tool that one look can check.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "an average is calculated from several marks before a page can use it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell when a build has enough separate parts that a split into checked steps is worth the effort.",
+        "inferredConcept": "Match the number of steps in a plan to the number of parts that can fail separately.",
+        "selectedReason": "Pairs by average of past marks need stored marks, a calculation and a matching rule. Each is a part that can be wrong on its own, so a check after each step locates a mistake. The other changes leave one small part.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "so that a mistake points to one part",
+          "The names and the pairs are on one screen"
+        ],
+        "assumedKnowledge": [
+          "A calculation on stored data adds more parts to a page than a display change or a longer list"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The chart check did not use months as the import writes them"
+        },
+        {
+          "label": "B",
+          "text": "One of the two checks reported a pass for a wrong result"
+        },
+        {
+          "label": "C",
+          "text": "The connection changed a part that had passed its check"
+        },
+        {
+          "label": "D",
+          "text": "The import sends the months to the chart in a mixed order"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret two passed checks of separate parts when the joined parts give a wrong result.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "the order of the alphabet",
+          "a program can sort words by the alphabet"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds that a part was tested with input in a different format from the input that its real neighbor sends.",
+        "inferredConcept": "Two parts that pass alone can fail together when a check uses other data than the real interface carries.",
+        "selectedReason": "The import writes month names, and the chart check used numbers. April, August, December is alphabetical order, so the chart sorts names as text, which its check never tried.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "it lists January to December in order",
+          "you typed the months as 01 to 12",
+          "change neither",
+          "starts with April, August and December"
+        ],
+        "assumedKnowledge": [
+          "A program that sorts names as text puts them in alphabetical order."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "setup": "A 2026 test let eight AI models write apps for one phone system. Nearly all of the apps built without an error, and about half completed their task. One of these models wrote your ticket app for the same system. It built without an error, and nobody installed it on a phone.",
+      "question": "How much does the good build tell you about buying a ticket in the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A lot, because a broken purchase stops the build with an error"
+        },
+        {
+          "label": "B",
+          "text": "Little, because apps that failed their task also built well"
+        },
+        {
+          "label": "C",
+          "text": "A lot, because about half of the apps completed their task"
+        },
+        {
+          "label": "D",
+          "text": "Little, because the build report can leave out some warnings"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a successful build of an app that nobody started on a phone.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a build turns code into an app that a phone can install",
+          "a build does not use the functions of the app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use the two rates of a test to judge how weakly a clean build predicts working behavior.",
+        "inferredConcept": "A check that good and bad cases both pass gives little evidence about which case you have.",
+        "selectedReason": "If nearly all apps built and only half did their task, many apps built and still failed. A clean build thus separates good apps from bad ones very poorly.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Nearly all of the apps built without an error, and about half completed their task",
+          "nobody installed it on a phone"
+        ],
+        "assumedKnowledge": [
+          "A build turns code into an app and does not perform the tasks of a user"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "setup": "An AI tester lists twelve bugs on your new sign-up page. You follow the first four reports by hand. One bug is real, and you repair it. The other three do not happen. A colleague now deletes the last eight reports, and wants to release today.",
+      "question": "What is the mistake in the plan of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Four checks are too few to know that the tester can be wrong"
+        },
+        {
+          "label": "B",
+          "text": "The AI tester did not confirm the last eight reports"
+        },
+        {
+          "label": "C",
+          "text": "The last eight reports can still contain a real bug"
+        },
+        {
+          "label": "D",
+          "text": "After three false reports, the last eight are probably all real"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a list of checked reports to judge a release plan that drops unchecked reports of an AI tester.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a bug report can be false",
+          "one report does not change if another report is true"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a source with many false alarms still needs each unchecked report examined.",
+        "inferredConcept": "An unreliable source of warnings is not proof that its remaining warnings are false.",
+        "selectedReason": "The tester found one real bug in four, so its unchecked reports can include another. To delete them unread is to release with that risk unknown.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "One bug is real, and you repair it",
+          "deletes the last eight reports",
+          "wants to release today"
+        ],
+        "assumedKnowledge": [
+          "False reports in one part of a list do not decide the truth of the other reports"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "setup": "Your AI tool solves 99 percent of a set of short coding puzzles. In RAL-Bench, a 2026 benchmark, 16 models each built whole apps from one request. The model in your tool was the best, with no more than 45 percent on tests of what the apps do. You want a complete rental app.",
+      "question": "If your app goes as in RAL-Bench, how many of these tests fail after the first request?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About a quarter of them"
+        },
+        {
+          "label": "B",
+          "text": "About one in a hundred"
+        },
+        {
+          "label": "C",
+          "text": "Slightly more than half"
+        },
+        {
+          "label": "D",
+          "text": "Nearly all of them"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the repair work of a whole app from a score on whole apps, and not from a puzzle score.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "a benchmark gives each tool the same tasks and a score",
+          "a short coding puzzle is much smaller than a whole app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player bases an expectation for a whole app on the whole-app result, not on the puzzle score, and turns a pass rate into a failure rate.",
+        "inferredConcept": "Predict performance from evidence on tasks of the same size and kind, not from evidence on easier tasks.",
+        "selectedReason": "A whole app matches the benchmark, not the puzzles. At most 45 percent pass, so about 55 percent fail, which is slightly more than half.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "with no more than 45 percent on tests of what the apps do",
+          "If your app goes as in RAL-Bench"
+        ],
+        "assumedKnowledge": [
+          "A test that does not pass is a failed test."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 12 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 4 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 16 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 8 prompts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how much of a session goes to faults, to see what a note for the next session lacks.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 20"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "It appears to teach that a handover note for a new chat must list the open faults, but the player only calculates 61 percent of 20.",
+        "inferredConcept": "Apply a known share to a planned amount of work to estimate where the effort goes.",
+        "selectedReason": "61 percent of 20 is 12.2, so about 12 prompts.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "61 percent of their prompts were debugging requests",
+          "If Monday follows that share",
+          "your 20 prompts"
+        ],
+        "assumedKnowledge": [
+          "A debugging request is a prompt about a fault."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "setup": "Rosa runs a cafe and cannot program. She wants to build one page with an AI tool and use it this month. She sets the opening hours herself. Her accountant works out the wages and is away all month. New rules for overtime pay start this month.",
+      "question": "Which first project do you advise for Rosa?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A page for wages, which she tests with the wages of last month"
+        },
+        {
+          "label": "B",
+          "text": "A card of opening hours, which the AI tool approves for her"
+        },
+        {
+          "label": "C",
+          "text": "A page for wages, which the AI tool explains to her line by line"
+        },
+        {
+          "label": "D",
+          "text": "A card of opening hours, which she reads against her own plan"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a first project whose wrong results the builder can see without help.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page for wages must follow the rules for overtime pay"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a first AI-built project whose result the owner can judge with her own knowledge.",
+        "inferredConcept": "Delegate to AI first the work whose output you can verify yourself against a source that you trust.",
+        "selectedReason": "Rosa is the authority on the opening hours, so she can see each error on the card. Nobody is available to judge the wages, and last month had other overtime rules.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "She sets the opening hours herself",
+          "is away all month",
+          "New rules for overtime pay start this month"
+        ],
+        "assumedKnowledge": [
+          "An AI tool is not an independent check of its own output."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "setup": "Your office worker cannot read query code. A new tool explains each step of an AI query in a sentence, and the worker can correct a step. In a 2024 study of such a tool, people got 85 percent of the queries right, up from 48 percent. You expect the same result for 200 queries a month.",
+      "question": "How many wrong queries does your plan still expect each month?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30 of the 200 queries"
+        },
+        {
+          "label": "B",
+          "text": "About 5 of the 200 queries"
+        },
+        {
+          "label": "C",
+          "text": "About 100 of the 200 queries"
+        },
+        {
+          "label": "D",
+          "text": "About 170 of the 200 queries"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how many wrong queries remain when a person checks explained steps.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 200"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can turn a reported success rate into the number of errors that remain at the planned volume.",
+        "inferredConcept": "An improved success rate still leaves a number of errors that grows with the volume.",
+        "selectedReason": "If 85 percent are right, 15 percent are wrong, and 15 percent of 200 is 30.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "85 percent of the queries right",
+          "You expect the same result for 200 queries a month",
+          "wrong queries"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "setup": "You and Mia build one app in two chats. A chat sees its own messages and the shared notes file, and nothing else. Mia told her chat to write the day first in each date. Your pages still show the month first. Tomorrow two more builders start, each with a new chat.",
+      "question": "Which single step brings the date rule to all four chats?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Mia writes the rule in the shared notes file"
+        },
+        {
+          "label": "B",
+          "text": "You tell your own chat to write the day first"
+        },
+        {
+          "label": "C",
+          "text": "Mia sends the rule to the other three builders"
+        },
+        {
+          "label": "D",
+          "text": "You correct the dates on the pages that you built"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the place for a decision that every chat can see, and not only one chat or one person.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a shared file is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player puts a team rule in the place that every AI chat reads, and not in one chat or in messages between people.",
+        "inferredConcept": "A shared rule belongs in the shared source that every participant reads.",
+        "selectedReason": "The shared notes file is the only source that all chats see, so one entry there reaches the present chats and the new ones.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "A chat sees its own messages and the shared notes file, and nothing else",
+          "single step",
+          "all four chats"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "setup": "An AI built your 20 web pages and told you to replace the example text of each picture. You skipped that step. An automatic checker reports no faults. A study of 300 AI-built pages found 541 faults that such checkers cannot see, such as meaningless picture text.",
+      "question": "If your pages are like those in the study, for how many hidden faults do you plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 35"
+        },
+        {
+          "label": "B",
+          "text": "About 2"
+        },
+        {
+          "label": "C",
+          "text": "About 540"
+        },
+        {
+          "label": "D",
+          "text": "None"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how many faults a clean report of an automatic checker can hide.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to turn a total into an average for each page"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player scales a fault rate to a smaller set of pages, and does not take a clean checker report as proof of zero faults.",
+        "inferredConcept": "A rate from a sample gives an expected count for a set of another size.",
+        "selectedReason": "541 divided by 300 is about 1.8 for each page. For 20 pages that gives about 36.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "your 20 web pages",
+          "300 AI-built pages found 541 faults",
+          "If your pages are like those in the study"
+        ],
+        "assumedKnowledge": [
+          "Proportional calculation"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

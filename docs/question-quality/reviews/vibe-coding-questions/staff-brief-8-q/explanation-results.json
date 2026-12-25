@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "explanationKey": "+T3GIn3SBW/b",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A report supports only the period that it observed, so find where it ends and give the work after that point to a named person.",
+        "situation": "A team reads a post about a database migration that finished in one weekend with no lost rows. The post was published on the Monday after. The team must decide if the post supports their plan to remove the old database the next week, although their month-end jobs run only once a month.",
+        "action": "Note that the post ends before any month-end job ran, so it does not support the removal. Keep the old database until those jobs ran, and name the person who checks them.",
+        "difference": "The task is the time to remove a fallback after a migration, and not the choice to build an app. The deciding fact is a monthly job that the post did not observe, and not a builder who leaves.",
+        "stopsWhere": "It gives no advice when the report covers the full period but describes a very different group or system. Then the end of the report is not the gap.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "explanationKey": "vJ/RtTYhIzoz",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "An approval says something about quality only when the person who gives it can notice the faults that matter.",
+        "situation": "A team lead who reads no German approves the German text of a contract page, because the layout looks clean. A German-speaking colleague is free for one hour. The page goes live tomorrow.",
+        "action": "Do not count the approval of the lead as a check of the text. Give the text to the colleague, and keep the lead's approval for the layout only.",
+        "difference": "The task is to assign a review before a release, and not to explain a rating after a fault. The deciding fact is the language that the reviewer cannot read, and not access to stored data.",
+        "stopsWhere": "It gives no advice when no available person can recognize the faults, or when a skilled rater misses a fault from haste. Then the ability of the rater is not the thing to change.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

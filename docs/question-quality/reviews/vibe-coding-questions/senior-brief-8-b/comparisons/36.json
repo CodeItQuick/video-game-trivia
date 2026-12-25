@@ -1,0 +1,7 @@
+{
+  "questionKey": "BEoANcgm8067",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to put first the repair with the largest effect on the user after a label check that sees only presence. \"Highest cost\" and \"blocks the main task\" name the same priority here. The player chooses an action with time for only a few labels, so practical-application fits. The setup defines a screen reader, and the player must compare pictures that have text near them with buttons that have none.",
+  "flags": []
+}

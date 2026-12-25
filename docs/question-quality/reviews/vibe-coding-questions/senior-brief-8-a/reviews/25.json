@@ -1,0 +1,56 @@
+{
+  "questionKey": "VWj/EYPp/a/k",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Under load, some orders arrive twice, always five seconds apart. What creates the second request?",
+  "inferredObjective": "The player recognizes an automatic retry after a timeout from the exact, equal delay between two requests.",
+  "givenInformation": [
+    "With one buyer at a time, a reply took one second.",
+    "With 400 buyers, a reply takes eight seconds.",
+    "60 buyers have two equal orders.",
+    "The server received two requests for each pair, exactly five seconds apart.",
+    "When replies are fast again, no new pairs appear."
+  ],
+  "explanationOnly": [
+    "An order needs a unique key so that the server can drop a repeat.",
+    "A demo with one buyer does not show faults that need slow replies."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "People do not act exactly five seconds apart 60 times, but a timer does. Five seconds is shorter than the reply of eight seconds and longer than the normal one second, so a timer explains when the pairs start and stop.",
+  "confidence": 0.96,
+  "inferredConcept": "A constant interval between repeated events points to a machine and not to people.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the server received two requests, exactly five seconds apart",
+    "a reply takes eight seconds"
+  ],
+  "assumedKnowledge": [
+    "Apps can send a request again after a fixed wait."
+  ],
+  "assumptions": [
+    { "text": "Human repeats have different delays.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app sends an order again only one time, so there are pairs and no triples.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Only some replies took longer than the limit of the app, because 340 buyers have no pair.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that only some replies took more than five seconds" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With eight seconds of silence, many people press the button again.", "assumptions": ["Sixty people press after the same delay"], "contradictsScenario": true, "standing": "wrong", "reason": "Human delays vary, and each pair is exactly five seconds apart.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A limit of five seconds in the app passes before the slow reply comes, so the app repeats the order.", "assumptions": ["The app has a fixed limit of five seconds"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the two requests, the equal delay and the end of the pairs after ten.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A reload of a page after an order can send the order again.", "assumptions": ["All reloads come after the same delay"], "contradictsScenario": true, "standing": "wrong", "reason": "A reload is also a human act, so its delay is not the same 60 times.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Under load, faults in the server can write one order two times.", "assumptions": ["The server got one request for each pair"], "contradictsScenario": true, "standing": "wrong", "reason": "The server received two requests for each pair.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"400 people order, and a reply takes eight seconds\" says that each reply is slower than five seconds. A resend after five seconds then gives a pair to all 400 buyers, but only 60 have one. The answer stays the same, but a careful player stops at this gap.",
+      "recommendation": "Write that some replies take eight seconds."
+    }
+  ],
+  "verdict": "keep"
+}

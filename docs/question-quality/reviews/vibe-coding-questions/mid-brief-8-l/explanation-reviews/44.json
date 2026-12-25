@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Kw3fhN/ljJhl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check gives support only for the kinds of cases that it contained, so the kinds that it left out stay with the proven method first.",
+    "situation": "A team tested an AI-written import script on customer files from its American offices, and each file loaded correctly. Next week the script must also load files from the German office, which write dates and decimals in a different form. A colleague can still load files by hand.",
+    "action": "Let the script load the American files, and load the German files by hand until a check includes some of them.",
+    "difference": "The task is a data import and not the sum of orders. The deciding fact is the regional format of the input, and not a product that is sold by weight.",
+    "stopsWhere": "It gives no advice when nobody can see which kinds of cases exist, or when the old method cannot handle the unchecked kind. Then there is no safe place to send those cases.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It sends the 20 cake orders to paper, because they 'fit into the paper time', and says 'The app does the 180 loaf orders'. That is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten checked orders, the 20 cake orders, the 180 loaf orders and the 40 paper orders all match the setup. Each rejected plan is a displayed answer, and none is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the checked orders 'were all for whole loaves, so the check says nothing about cake by weight', and the paper time is enough for all the cake orders.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked orders by chance learns that such a pick holds 'about four of the 20 cake orders, so the app adds up the others with no check behind them'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: 'No study is behind this answer, because the limits of the check decide it.'", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a practical step: 'ask which kinds of cases your check left out, and keep the old way for those kinds first'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the kinds of orders, the paper capacity and the baking time. The figure of about four cake orders is a calculation from 40, 20 and 200.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no research finding, so it gives no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, 'A check supports only the kinds of cases that it contained'. The second gives the deciding fact, that the ten orders were all for whole loaves.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle decides which files an import script loads alone when its test covered one regional format only. That is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

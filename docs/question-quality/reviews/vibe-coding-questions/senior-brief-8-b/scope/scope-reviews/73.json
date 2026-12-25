@@ -1,0 +1,100 @@
+{
+  "questionKey": "HntYmA5GeiWr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two coding tools in a general ranking, and a study of ten AI models.",
+      "inEvidence": "DomainCodeBench with ten LLMs, and KOCO-BENCH, which includes the coding agent Claude Code.",
+      "standing": "match",
+      "explanation": "The evidence covers models and a coding agent, so two coding tools are a fair example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Insurance code on an old framework that few people know.",
+      "inEvidence": "\"Specialized frameworks\" and \"12 application domains\".",
+      "standing": "match",
+      "explanation": "A rare framework in one business field is a specific case of specialized work. The claim does not name old frameworks, but the correct answer does not depend on the age.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The place in a general coding ranking against results on the code of the company.",
+      "inEvidence": "\"General coding rank\" against results in application domains.",
+      "standing": "match",
+      "explanation": "Both compare a general rank with success on domain-specific tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The general leaders \"did not consistently lead\" on specialized frameworks.",
+      "inEvidence": "\"Top general-domain models did not consistently lead across 12 application domains\".",
+      "standing": "match",
+      "explanation": "The words are almost the same. The opposite idea, that a lower general place is better, is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The number of general tasks does not make them tasks of the needed kind.",
+      "inEvidence": "The general rank \"does not carry over\" to specialized frameworks.",
+      "standing": "match",
+      "explanation": "The question does not say that the ten tasks settle the choice. It rejects the word \"prove\" in a wrong answer, so the small trial keeps its limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The 2,000 tasks \"are of another kind\".",
+      "inEvidence": "Moderate grade, two benchmarks.",
+      "standing": "match",
+      "explanation": "The reply says only what the ranking measures. It does not name a sure winner.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH in 2026\", with \"34.2 percent on domain-specific project tasks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The task kinds differ, and the count does not change that.",
+      "inEvidence": "Ranks differ between general and domain tasks.",
+      "severity": "none",
+      "explanation": "The reply describes the tasks and does not say what causes the lower result of tool A.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice on how to read a ranking for one team.",
+      "inEvidence": "A result across ten models and 12 domains.",
+      "severity": "none",
+      "explanation": "The answer does not conclude that tool B is certainly better for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Did not consistently lead\".",
+      "inEvidence": "\"Did not consistently lead\".",
+      "severity": "none",
+      "explanation": "The word \"consistently\" is kept, so the player does not learn that the general leaders always lose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Tool A passed four of ten tasks.",
+      "inEvidence": "Benchmark differences across domains.",
+      "severity": "none",
+      "explanation": "The correct reply is about the value of the ranking as a guide and gives no reason for one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A study of ten AI models, applied to a choice between two tools.",
+      "inEvidence": "Ten LLMs, and a second benchmark with coding agents.",
+      "severity": "none",
+      "explanation": "The finding covers several models and domains, and the question names the number of models.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Qe3brgILtnVw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An error in an early step reaches every later step that uses its result, so show and correct that result before the next step starts.",
+    "situation": "A script matches 400 old product codes to new ones before a database migration. A sample shows that a few matches are wrong. The next steps rewrite orders and invoices with the new codes. The warehouse lead knows both sets of codes.",
+    "action": "Stop after the match step, give the warehouse lead the table of matches to correct, and start the rewrite only with the corrected table.",
+    "difference": "The task is a data migration, and the deciding fact is that later steps rewrite stored records from the match table. It has no photo, no new prompt and no list for a purchase.",
+    "stopsWhere": "It gives no practical advice when the intermediate result has millions of rows or when nobody knows the true values. Then a person cannot correct it before the next step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports a correction by the dyer directly after the photo result, so that \"the second part starts with correct amounts\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the three displayed parts, the wrong 7, the two earlier prompts and the purchase tomorrow. Each rejected option is a displayed answer, described by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two reasons: the later parts use the amounts of the first part, and the dyer has the card, so she can see and correct a wrong 7.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that a third prompt \"can help\", then says that \"two better prompts changed nothing, and the dyer buys tomorrow\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation uses only the scenario and cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The practice is clear: \"make the result of each part visible, and correct it there before another part uses it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The cards beside the dyer, the known reading fault, the failed prompts and the deadline are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not explain any research result, and it does not guess why the first part confuses a 1 and a 7.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a mistake passes into later steps. Sentence two says that the first part \"still makes a known mistake, and the two later parts use its amounts\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule decides where to stop a migration for a correction of matched codes, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

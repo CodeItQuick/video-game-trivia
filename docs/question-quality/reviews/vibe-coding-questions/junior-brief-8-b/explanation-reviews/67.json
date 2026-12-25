@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Re4rej5UfyWd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A tester notices only the faults that the tester has the knowledge to recognize. Give each part to the person who can see that its result is wrong.",
+    "situation": "An AI translates the screens of an app into Japanese. The developer sees that each text fits on its button and that no screen crashes. Nobody in the team reads Japanese, and the release is on Monday.",
+    "action": "Let a person who reads Japanese accept the texts before the release, and let the developer accept the layout.",
+    "difference": "The task is the approval of a translation and not of a sort order. The deciding fact is a language that the tester cannot read, and not a rule of care that the AI chose.",
+    "stopsWhere": "It gives no advice when nobody yet knows what a correct result is, or when a fault does not appear in a review at all.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the developer \"needs the nurse to know if it is right for the patients\", which fits a wrong order of two patients.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The rule of the AI tool, the request, the nurse and the three other faults are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The order \"follows the code\", and only knowledge of care shows that it is wrong. This tells why the fault looks correct, although the text does not discuss fever and breath in detail.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The changed order after a restart is also about order. The text says that \"an order that changes by itself\" looks wrong to a person who knows software.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no research in the explanation, so nothing mixes a finding with advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"name for each part the person who can notice a wrong result, and wait for that person\" is a working rule for acceptance.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the AI tool chose the rule and that the nurse is absent. The explanation adds no other fact of the ward.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains who can see a fault, and it gives no cause for a measured result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the unstated rule for risk, and then says that a person who sees only agreement with the code needs the nurse to judge it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match between a part and the person who can notice a wrong result decides who accepts the Japanese texts.", "suggestedFix": "" }
+  ]
+}

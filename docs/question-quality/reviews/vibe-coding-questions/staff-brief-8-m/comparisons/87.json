@@ -1,0 +1,7 @@
+{
+  "questionKey": "jOjnnBRaaoek",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that a score on isolated functions does not show how a whole app works. The written one asks for the cause of the missing warning, and the reviewer states the same limit in general words. The text tests it: the functions are correct alone, the app fails nine checks, and the player explains why the short tasks did not show this. The answers are causes, so diagnosis fits. The setup gives each number that the player needs.",
+  "flags": []
+}

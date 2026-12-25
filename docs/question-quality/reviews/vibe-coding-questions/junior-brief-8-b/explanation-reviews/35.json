@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3CTWRqDaxv/8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When equal content works in one place and fails in another, the cause is in the place and not in the content. Each other place without the same addition fails too.",
+    "situation": "Two employees run the same saved database query with the same text. One gets rows and the other gets a refusal. The team wants to rewrite the query before a third employee, who joined today, uses it.",
+    "action": "Leave the query as it is. Compare the accounts of the two employees, and expect that the new employee needs the same access right.",
+    "difference": "The decision is whether to rewrite a query, and the hidden addition is a right of an account. No folder is copied and no app is moved to a computer.",
+    "stopsWhere": "It gives no advice when the content is not equal, for example when a file was lost in the copy, because then the content itself can be the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the laptop of a client \"probably does not have it either, so the same start fails there\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each case that it discusses, the client, the copy back, the restart at noon and the changed text, is an answer on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It finds the cause outside the folder, in \"an installed package or a setting\", and then applies that to the laptop that gets only the folder.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the copy back, it says that \"the copy lost nothing and the old computer still has the missing part\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing is presented as research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary can be missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"List what the app needs outside its folder, and test the list on a computer that never ran the app\" is direct work advice.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal folders and the one working computer are in the setup. The package or setting is only an example of a possible cause.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the app in the scenario and not to a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the two deciding facts, equal folders and one working computer, and draws the general conclusion \"the difference is outside the folder\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea sends a team to the account rights when one query gives two results, instead of to the text of the query.", "suggestedFix": "" }
+  ]
+}

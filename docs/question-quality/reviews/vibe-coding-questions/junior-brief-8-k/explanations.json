@@ -1,0 +1,72 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "explanationKey": "KgwOEF6VCqjw",
+      "setup": "An AI agent built a booking site for rental boats. A customer books on a phone and sees a green confirmation. The next day, the owner opens the list of all bookings on another computer, and it is empty. The customer opens \"My bookings\" on the same phone, and it is empty too.",
+      "question": "What most likely happened to the booking of the boat?",
+      "correctAnswer": "The page showed a green text, and nothing saved the booking",
+      "wrongAnswers": {
+        "a": "The phone kept it in its browser, and did not send it",
+        "b": "The server saved it, and the owner sees an old copy of the list",
+        "e": "The server saved it, but under the name of another customer"
+      },
+      "explanation": "The booking is missing in both places that show stored bookings: the list of the owner and the phone of the customer. A page can show a success text while no other part of the app has the data. So most likely, nothing saved the booking. A booking in the browser of the phone still appears under \"My bookings\" on that phone. An old copy of the list explains the screen of the owner, but not the empty page of the customer. A booking under a wrong name is still in the list of all bookings. In 2026 tests, AI agents that built websites tended to generate only the part that people see. Fancy visual effects hid missing data processing and storage. Next time an AI tool builds a site for you, save something, open the app in a new browser, and look for it before you count the feature as built.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-44",
+          "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+          "grade": "moderate",
+          "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "explanationKey": "EUturPP/sMAS",
+      "setup": "A developer built a member list for your rowing club, and it is stable. Now the club wants one app with the list and event sign-up. The AI offers to build a new app with both parts. In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero.",
+      "question": "Which request is likely to give the AI the easier way to the app that the club wants?",
+      "correctAnswer": "Add the sign-up to the member list that we have",
+      "wrongAnswers": {
+        "a": "Build a new app with both parts, in small steps",
+        "b": "Build a new app, and copy the member names into it",
+        "e": "Build the sign-up first, and then move the list into it"
+      },
+      "explanation": "The member list is stable, so it is a base that the AI can extend. That is the easier way in the benchmark. ViBench, a 2026 study, compared the two ways to the same app. Models found it easier to extend a stable reference codebase than to build the app from zero. Small steps are a good habit, but here they build the list a second time. A copy of the names moves the data, and the code around the names is still new. If the sign-up comes first, the AI starts from zero, and the list then moves into code that nobody used before. The base in the study was a reference, and not code that the model wrote. So the result fits an app that is stable, and not each old app. Next time, keep the part that works, and ask for the one part that is missing.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "explanationKey": "Q3Ed1F1Poh5Q",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "correctAnswer": "From 10:00 to 11:34, the tool waited for most of the time",
+      "wrongAnswers": {
+        "a": "The long break made you forget which page to test",
+        "b": "From 10:00 to 11:34, the tool worked for most of the time",
+        "e": "The longer chat made each turn slower than the turn before"
+      },
+      "explanation": "The three turns take two, three and four minutes, so the AI worked for nine of the 94 minutes. In the other 85 minutes, the tool had no message to work on. The log shows that you forgot the page after a break, but times alone do not show why. Each turn was a little longer than the one before. But each turn made a different change, so the length of the chat is only one possible reason. Records of GitHub Copilot from June 2026, with 3.2 million users, show the same pattern. The agent turns were quick, and the users were idle for minutes between the turns. The records do not show why people were away. Next time you wait for a result, look at the times first. As practical advice, write down the open test before you leave, and read that line first when you return.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    }
+  ]
+}

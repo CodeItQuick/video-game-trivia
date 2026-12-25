@@ -1,0 +1,7 @@
+{
+  "questionKey": "k7P5orJwJuE2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a reproduction that changed the failing case and so points at a wrong cause. The question asks what the changed test leads the AI to believe, which goes forward from stated conditions, so prediction fits. The player must see that the new name obeys the rule and that the content stays the same, and the setup does not say either conclusion.",
+  "flags": []
+}

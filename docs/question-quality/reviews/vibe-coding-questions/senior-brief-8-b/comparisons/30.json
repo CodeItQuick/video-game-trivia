@@ -1,0 +1,7 @@
+{
+  "questionKey": "Ookj9TKfP4mi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use two inputs that differ in one thing to find the defective step of a hidden calculation. The player tests each fault against $360 and $270, and only one fault gives both amounts. The answers are causes, so diagnosis fits.",
+  "flags": []
+}

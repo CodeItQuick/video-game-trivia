@@ -1,0 +1,36 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "explanationKey": "BI8DMznSIv5D",
+      "setup": "An AI tool must build a new recipe app for each cooking school, always from the same request. You tried the request one time, and the app passed your check. A colleague sent the same request to the same tool. Her app lost each recipe after a restart.",
+      "question": "Which extra evidence best shows how often a school will get a broken app?",
+      "correctAnswer": "The results of ten more runs of this request",
+      "wrongAnswers": {
+        "a": "The score of the tool on a public test of many apps",
+        "b": "The results of ten other requests, with one run for each",
+        "e": "The differences between the code of your two apps"
+      },
+      "explanation": "The same request gave one good app and one broken app, so a single run does not tell you what the next school gets. Each school is one more run of this request. More runs with the same check show how often it fails. A public score covers many apps, and it does not count failures of this request. Ten other requests mix two things: how hard each request is, and how much the result changes from run to run. The code of the two apps can show why one of them lost the recipes, but it does not show how often that happens. Ten runs still give only a rough rate. Next time, repeat the same request several times before you trust a tool that passed once.",
+      "evidence": []
+    },
+    {
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "explanationKey": "RHSnVlEoEmLO",
+      "setup": "A museum page shows a smooth chart of visits. The line climbs evenly from 900 in March to 1,300 in July. The door counter was broken only in April, May and June. The AI code drew a straight line across these months, and the page does not say so.",
+      "question": "Which statement about the visits does the counter support?",
+      "correctAnswer": "The museum had more visits in July than in March",
+      "wrongAnswers": {
+        "a": "The visits rose in each month from March to July",
+        "b": "The spring months had no sudden drop in visits",
+        "e": "The museum had about 1,100 visits in May"
+      },
+      "explanation": "The counter worked in March and in July, so 900 and 1,300 are counted visits. They support that July had more visits than March. The counter was broken in the three months between them, and the code drew the line there. So the steady rise, the missing drop and the 1,100 visits in May are all a guess of the code. The real visits in May can be 300 or 2,000, and the chart looks the same. The picture is smooth because of the guess, and not because of the visitors. Next time, ask the page to show the counted value of each month before the chart, and to mark each month that has none.",
+      "evidence": []
+    }
+  ]
+}

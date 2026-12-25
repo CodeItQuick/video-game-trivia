@@ -1,0 +1,38 @@
+{
+  "questionKey": "ewmouh9wWFfq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI says that its tests pass, and that claim was worthless last month. What must you do in place of trust in the AI before you send the next export?",
+  "inferredObjective": "The player inspects the real output personally and does not accept a report from the tool that made it.",
+  "givenInformation": [
+    "The AI built the export and reports that all tests pass.",
+    "The same report came before a file with no addresses.",
+    "Developers in a study handed checks to the AI instead of checking the output themselves.",
+    "The next file goes to a print shop."
+  ],
+  "explanationOnly": ["The place of the study, chats in code editors"],
+  "selectedAnswer": "D",
+  "selectedReason": "The habit is to let the AI do the check. D is the only step in which a person looks at the content of the file.",
+  "confidence": 0.97,
+  "inferredConcept": "Verify the artifact directly, independent of the claims of its producer.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Last month it wrote the same, and the print shop got a file with no addresses", "handed checks to the AI instead of checking the output themselves"],
+  "assumedKnowledge": ["A success message shows that the export ran, not that its data is complete."],
+  "assumptions": [
+    { "text": "\"This habit\" is the habit to hand checks to the AI.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A few rows are enough to show a column that is empty for everyone.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A list of fields shows at once if the address is absent, which was last month's fault.", "assumptions": ["The AI describes its export correctly."], "contradictsScenario": true, "standing": "wrong", "reason": "It is one more statement from the AI, so the habit continues and the file stays unread.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A fresh run gives a present result, and a person reads the report.", "assumptions": ["The tests cover the addresses."], "contradictsScenario": true, "standing": "wrong", "reason": "Passing tests did not reveal the missing addresses before.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The person uses the real feature and does not rely on the chat.", "assumptions": ["The message appears only for a complete file."], "contradictsScenario": false, "standing": "wrong", "reason": "The message does not show the content, so an export with no addresses can still report success.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person sees the names and addresses that the print shop will get.", "assumptions": ["A person recognizes a missing address."], "contradictsScenario": false, "standing": "defensible", "reason": "It moves the check from the AI to a person and applies it to the output itself.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "puc9gaCy+5Ew",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three people see the same total and disagree about it from memory, while a written log exists. What do their opinions tell you, and what do you do?",
+  "inferredObjective": "The player can replace opinions about a result with a comparison against an independent known value.",
+  "givenInformation": ["Three colleagues entered the same days, and each saw 182 hours", "They judged the total from memory", "Two accept it, and one calls it too low", "The mechanic added up each month of last year by hand in a paper log"],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The page gave the same total each time, so the verdicts differ only because the memories differ. The log has a total for June that does not depend on memory.",
+  "confidence": 0.97,
+  "inferredConcept": "A test needs an expected result from an independent source, not the opinion of the tester.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["each one sees 182 hours", "They judge the total from memory", "the mechanic added up each month by hand in a paper log"],
+  "assumedKnowledge": ["A record made at the time is better evidence than a memory a year later"],
+  "assumptions": [
+    { "text": "The log covers June of last year", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the mechanic added up each month last year." },
+    { "text": "The log is more reliable than the memory of the colleagues", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three opinions are a small sample, and ten more show which verdict is common.", "assumptions": ["More memories give the true total"], "contradictsScenario": false, "standing": "wrong", "reason": "More people who judge from memory add opinions, while the log gives the figure for comparison.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It explains the disagreement over one number and uses the available independent total.", "assumptions": ["The log has the correct hours for June"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the identical totals and the verdicts, and it can settle whether 182 is correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two of three colleagues accept the total, so the third is probably mistaken.", "assumptions": ["The majority remembers correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "All three use memory, so nothing shows which one is mistaken.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One colleague noticed a low total, and a page that loses entries gives such a total.", "assumptions": ["The one critical verdict is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "One memory does not prove a loss, and two others accept the total.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the hours of your saw"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"adds up the hours of your saw\" does not say at first which hours these are. The reader works out later that they are the hours that the saw ran.", "recommendation": "Write \"the hours that your saw runs\"." }
+  ],
+  "verdict": "keep"
+}

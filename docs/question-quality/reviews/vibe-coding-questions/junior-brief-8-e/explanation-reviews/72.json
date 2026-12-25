@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WgePjx6bqGlz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trial answers your question only when it keeps the condition of your real work that makes the tool fail more often.",
+    "situation": "A clinic wants a service that writes down phone calls. The seller shows a perfect text of a studio interview. The calls of the clinic have bad sound and many speakers with strong accents. The clinic has one hour for a test.",
+    "action": "Give the service a few short calls of the clinic, with their bad sound, and compare the text with the speech. Do not use a long studio recording.",
+    "difference": "The task is the purchase of a speech service and not the generation of server code. The deciding fact is the sound quality of the calls, and not the popularity of a framework.",
+    "stopsWhere": "It gives no advice when you do not know which condition of the work matters. The explanation relies on a benchmark that already names that condition.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The trial needs the old one' and 'run the trial with the framework of your own work' both support a small service in the old framework.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed trials by their content. BaxBench is the source of the benchmark that the setup mentions, so it is support and not a new part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the framework decides: models fail more in rare ones, so a success elsewhere 'does not answer your question'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The ten questions keep the old framework, and the player reads that they show 'what the tool can say about the framework, and not whether its server code works'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark result has its own sentences with the name BaxBench. The choice of the trial and the 'Next time' advice are clearly conclusions of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 392 server tasks and the year 2025, and it warns that 'One small service does not prove the whole system'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is to test with the framework of the real work, which is more than a benchmark score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rare framework, the demo and the benchmark direction are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that models failed more in less popular frameworks and does not say why, for example through training data.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the rare framework of the team to the higher failure rate. The second gives the idea that a success under the other condition does not answer the question.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a trial under the difficult condition of the real work decides the test of the phone calls.", "suggestedFix": "" }
+  ]
+}

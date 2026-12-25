@@ -1,0 +1,41 @@
+{
+  "questionKey": "FtNs5gBiKtOi",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The tests contain the AI's wrong pay rule. Which payment is wrong for the care home and also differs from what the tests expect?",
+  "inferredObjective": "The player can predict which errors a test suite catches when the tests share a wrong idea with the code.",
+  "givenInformation": [
+    "The home pays double on each public holiday and single on other days",
+    "The AI believed that a weekend holiday gets single pay",
+    "Code and thirty tests come from this belief",
+    "The tests cover holidays and normal days from Monday to Sunday",
+    "The code changes, and the tests do not"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The tests expect double pay for a Monday holiday, so single pay there breaks a test. It also breaks the rule of the home.",
+  "confidence": 0.96,
+  "inferredConcept": "Tests protect the expectation of their author, so they catch a departure from it and accept an error that it contains",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["single pay when the holiday falls on a weekend", "From this idea it wrote the pay code and thirty tests", "wrong payment", "the tests stay the same"],
+  "assumedKnowledge": ["A test fails when the result differs from its expected value"],
+  "assumptions": [
+    { "text": "One of the tests covers a holiday on Monday", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Wrong means against the rule of the care home", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any payment that makes a test fail counts, also one that the home wants", "answer": "A", "removedByText": true, "resolvedBy": "The words \"wrong payment\" together with \"pays double for work on each public holiday\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tests expect single pay on a Sunday holiday, so double pay makes one fail.", "assumptions": ["The payment is wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "A test does fail, but double pay on a holiday is the right payment of the home.", "resolvedBy": "" },
+    { "answer": "B", "argument": "This is the wrong payment that the home fears, and the tests cover Sundays.", "assumptions": ["The Sunday test expects double pay"], "contradictsScenario": true, "standing": "wrong", "reason": "The Sunday test came from the wrong idea and expects single pay, so it passes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The wrong idea touches weekends only, so the Monday test holds the right value and catches this.", "assumptions": ["The tests include a Monday holiday"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed payment that is wrong and also differs from a test.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A changed Monday payment touches a covered day.", "assumptions": ["The tests expect single pay on a Monday holiday"], "contradictsScenario": true, "standing": "wrong", "reason": "Double pay is right on that day, and the tests expect it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

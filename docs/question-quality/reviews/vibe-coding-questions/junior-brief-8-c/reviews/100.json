@@ -1,0 +1,51 @@
+{
+  "questionKey": "I9iO2EC+xrV5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A layout fault appears only with a large text size. The question asks why ten more testers with the normal size can fail to find another fault like it.",
+  "inferredObjective": "The player knows that more testers with the same settings do not extend what a test covers.",
+  "givenInformation": [
+    "Four students with the normal text size found no fault",
+    "The Share button is outside the screen on the phone of the grandmother",
+    "The grandmother uses the largest text size",
+    "The ten proposed testers also use the normal size"
+  ],
+  "explanationOnly": [
+    "Rules about how many testers a usability test needs",
+    "The type of app"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The fault comes with the largest text size. Testers with the normal size get the layout that already looked correct, so their number does not help.",
+  "confidence": 0.97,
+  "inferredConcept": "The variety of conditions in a test decides what it can find, and the number of similar testers does not",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "She uses the largest text size, and the students use the normal size",
+    "ten more students, who also use the normal size"
+  ],
+  "assumedKnowledge": [
+    "A larger text size changes the layout of a screen"
+  ],
+  "assumptions": [
+    { "text": "The text size moves the button outside the screen", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new testers use the normal text size", "kind": "stated", "changesAnswer": true, "resolvedBy": "The words \"who also use the normal size\"" },
+    { "text": "The phones of the new students do not differ much from the phones of the first four", "kind": "missing", "changesAnswer": false, "resolvedBy": "The phone models of both groups. The text size stays the relevant condition in each case" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is a matter of chance, so a larger group is the correct direction but ten is too small", "answer": "C", "removedByText": true, "resolvedBy": "The setup connects the fault to the largest text size, and all ten testers use the normal size" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Testers without a list can skip a screen, and a fault on that screen then stays hidden.", "assumptions": ["The new testers skip screens"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says nothing about a list, and with a list these testers still do not see the large-text layout.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short session can end before a tester opens the screen with the fault.", "assumptions": ["The session is short"], "contradictsScenario": false, "standing": "wrong", "reason": "No time limit is given, and more time with the normal size does not move the button.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One of five people met the fault, and small groups often miss a problem that few users have.", "assumptions": ["Each tester has some chance to meet the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "A tester with the normal size does not meet a fault of the largest size, so a hundred such testers miss it too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The new group has the same text size as the first group, so it repeats a test that already found nothing.", "assumptions": ["The text size decides the layout that matters here"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the condition that stays the same and that hides this kind of fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The number of testers, ten more students after the first four", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "jwzFXjw2k0/k",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two trials start from the same request. The tool steers itself in one, and the owner steers in the other. Why did the self-steered drawing end up unlike the photo?",
+  "inferredObjective": "The player can see that a tool that directs its own rounds follows its own idea of a good result when nobody states the intent, here that the irregular walls are wanted.",
+  "givenInformation": [
+    "The only request in both trials is \"Draw this plan.\"",
+    "In trial 1 the tool writes the instruction for each round.",
+    "The tool notes that the wall is crooked in the photo and orders a straight wall.",
+    "The next page has the straight wall.",
+    "In trial 2 the owner asks for the bend of the photo.",
+    "After ten rounds only trial 2 looks like the photo."
+  ],
+  "explanationOnly": [
+    "The number of rounds is ten."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The tool saw the crooked wall and treated it as an error to repair. The short request never said that the crooked shape was part of the goal, so each round corrected the drawing away from the photo.",
+  "confidence": 0.96,
+  "inferredConcept": "Unstated intent: an agent that directs itself optimizes for its own default idea of quality unless a person supplies the real goal.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The left wall is crooked in the photo. Straighten it.",
+    "The next page has a straight left wall.",
+    "one instruction for each round",
+    "Draw this plan."
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The tool noticed the crooked wall in the photo.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page followed the instruction of the tool.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The owner wants the crooked shape kept, as the instructions of trial 2 show.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A drawing with straight walls is what a tool makes when it misreads the photo.",
+      "assumptions": [
+        "The tool did not detect the crooked walls"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool itself writes that the left wall is crooked in the photo.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many changes in one round make it hard to notice a drift, and small steps are a known remedy.",
+      "assumptions": [
+        "Trial 1 put several changes in one round"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Trial 1 has one instruction for each round, the same as trial 2, so the step size does not separate the trials.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tool saw the shape, called it something to straighten, and had only a three-word request to tell it otherwise.",
+      "assumptions": [
+        "The request did not say that the irregular walls matter"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the quoted instruction, the obedient page and the difference between the two trials.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Image and page tools often fail to carry out a layout instruction, and such errors add up over ten rounds.",
+      "assumptions": [
+        "The page did not match the instruction"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool asked for a straight wall, and the next page has one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "The explanation that agrees with the quoted instruction, the resulting page and the difference between the trials",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

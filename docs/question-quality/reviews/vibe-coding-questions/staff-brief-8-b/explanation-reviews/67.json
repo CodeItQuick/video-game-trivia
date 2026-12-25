@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yzMYyub835u5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A person who appears in a data set gives no input on a decision unless that person spoke about the subject of the decision.",
+    "situation": "A team must decide if it moves the nightly maintenance window. It has 400 support tickets from all regions. The tickets from Asia are all about invoices, and the maintenance runs during office hours in Asia.",
+    "action": "Do not count the Asian tickets as consent to the window. Ask the Asian customers about the maintenance time before the decision.",
+    "difference": "The task is the time of an operation and not the design of a feature. The deciding fact is the subject of the tickets from one region, and no usage gap between groups is involved.",
+    "stopsWhere": "It gives no advice when the data records behavior and not speech. A log of failed logins informs a decision on the login page, although nobody spoke about it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Women who only brainstorm with the tool do speak in the chats, but never about coding\" names the group of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": false, "reason": "\"The women who code with the tool are few\" is stated as a fact about this tool. The setup gives only a hackathon where women used AI less than men for coding, and it gives no count of women in the coding chats of the tool.", "suggestedFix": "Delete \"are few, but\" so that the sentence says only that the coding chats of these women are in the pile." },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: these women are present in the chats, but they never speak about coding, so \"their reasons not to use it for coding stay invisible\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the women who only code learns that \"their coding chats are in the pile\", so the team already reads them.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result starts with \"In a 2025 study of a large hackathon, women reported\", and the advice stands apart after \"Next time\". The reported gaps match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single hackathon, the self-report (\"women reported\") and \"The study did not measure the finished apps\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask who spoke about this decision, and not only who spoke\" is a step that a player can do with any feedback.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer needs the two sets of chats and the fact that no chat mixes the subjects, and the setup gives both. The remark that few women code is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the gap at the hackathon and gives no cause for it. It says that the reasons of the women are invisible.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a present person can say nothing about the decision. Sentence two gives the deciding fact about the women who only brainstorm.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle decides how to read support tickets for a maintenance window, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

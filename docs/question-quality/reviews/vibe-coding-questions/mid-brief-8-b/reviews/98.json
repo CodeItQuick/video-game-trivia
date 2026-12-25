@@ -1,0 +1,97 @@
+{
+  "questionKey": "GGBtQhS4895R",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An assistant left placeholder picture descriptions and asked novices to replace them. If they skip that step, as novices in a study did, what does the screen reader say at the pictures?",
+  "inferredObjective": "The player can predict what a user gets when a team ships generated placeholder content without the manual step.",
+  "givenInformation": [
+    "Three developers without accessibility training use an AI assistant.",
+    "Each of six pictures has a hidden text that a screen reader says aloud.",
+    "The assistant put \"Describe this picture here\" in each hidden text and told the developers to replace it.",
+    "The page is online and looks finished.",
+    "Novice developers in a 2025 study skipped manual steps like this one."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The number of developers.",
+    "The page is for a museum."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "If the developers skip the replacement, the placeholder stays in all six hidden texts. The screen reader says hidden text aloud, so the visitor hears the placeholder at each picture.",
+  "confidence": 0.97,
+  "inferredConcept": "Placeholder content that nobody replaces goes to the user as if it were real content.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a hidden text, which a screen reader says aloud",
+    "The assistant filled in \"Describe this picture here\" six times",
+    "novice developers skipped manual steps like this one"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The developers did not replace the placeholder.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The condition in the question and the result of the study in the setup."
+    },
+    {
+      "text": "A screen reader does not detect that a text is a placeholder.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The developers skipped the descriptions, and a picture without a description can be silent.",
+      "assumptions": [
+        "The hidden text is empty."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The assistant filled the hidden text, so the screen reader has something to say.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Screen readers often say the file name when a picture has no description, and no real description exists here.",
+      "assumptions": [
+        "The hidden text is absent."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "That behavior needs an absent hidden text, but the placeholder is present in each one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The placeholder is ordinary text to a screen reader, and nobody changed it.",
+      "assumptions": [
+        "The developers skipped the replacement."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the filled text, the skipped step and the function of a screen reader.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The assistant told the developers exactly what to do, and the page looks finished, so they probably wrote descriptions.",
+      "assumptions": [
+        "The developers followed the instruction."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that they act like the novices in the study, who skipped such steps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "+kfQukQjYKCY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requests from people who do not program, given to one AI model, and an office where nobody can set up a server.",
+      "inEvidence": "\"Real prompts from non-technical users\" given to GPT-4o.",
+      "standing": "match",
+      "explanation": "The setup describes the studied requests correctly, and the office staff are the same kind of user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In the study a platform did all the server work. In the office the model must set up the server.",
+      "inEvidence": "\"Even with deployment abstracted away\", on \"a function-as-a-service platform\".",
+      "standing": "match",
+      "explanation": "The office case is outside the studied situation, and the question says so. The task of the player is to find the trial that covers exactly this gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The code worked for 71 percent of the requests, against 89 percent for code by people.",
+      "inEvidence": "Working code for 71.47 percent of the prompts, against 88.99 percent for humans.",
+      "standing": "match",
+      "explanation": "The figures are rounded correctly and describe the same measure, working code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rate of 71 percent does not include server setup by the model.",
+      "inEvidence": "Deployment was taken away from the task.",
+      "standing": "match",
+      "explanation": "The question does not say how much the rate changes with server work. It says only that this work was left out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states the limit of the platform and asks for a trial of the part that is missing.",
+      "inEvidence": "One study, one model, one platform type.",
+      "standing": "match",
+      "explanation": "The limit that matters for the office is the platform, and it is the subject of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The correct answer is a trial and not a predicted success rate.",
+      "inEvidence": "Moderate grade from one 2025 study.",
+      "standing": "match",
+      "explanation": "The advice to try the untested work is as careful as the evidence allows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Working code for \"71.47 percent of real prompts\", \"88.99 percent for humans\", and another platform that \"reached 14.55 percent on the same prompts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports two success rates and what the platform did.",
+      "inEvidence": "Success rates on one set of prompts.",
+      "severity": "none",
+      "explanation": "The question does not say that the platform caused the rate of 71 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The office needs its own trial.",
+      "inEvidence": "A rate across many prompts.",
+      "severity": "none",
+      "explanation": "The rate is not turned into a prediction for the one booking app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The code worked for 71 percent of the requests\".",
+      "inEvidence": "71.47 percent.",
+      "severity": "none",
+      "explanation": "The result stays a percentage and is not presented as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed booking app is described.",
+      "inEvidence": "A gap between a model and people on the prompts.",
+      "severity": "none",
+      "explanation": "The question looks forward to a trial and assigns no reason to a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A 2025 study gave an AI model real requests\".",
+      "inEvidence": "GPT-4o on one platform.",
+      "severity": "none",
+      "explanation": "The setup keeps the result to one study and one model, and the correct answer refuses to extend it to another server.",
+      "suggestedFix": ""
+    }
+  ]
+}

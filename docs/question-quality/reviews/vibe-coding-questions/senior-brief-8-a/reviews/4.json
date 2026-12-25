@@ -1,0 +1,45 @@
+{
+  "questionKey": "+sixviYTAkZ3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four reload tests vary the sign-in state and the cart content. Which bug description agrees with all four results?",
+  "inferredObjective": "The player can narrow a bug to the exact conditions that a set of tests supports, and report those conditions.",
+  "givenInformation": [
+    "Signed out, two lift passes: the cart stays.",
+    "Signed out, a pass and a sled: the cart is empty.",
+    "Signed out, one sled: the cart is empty.",
+    "Signed in, one sled: the cart stays."
+  ],
+  "explanationOnly": [
+    "The shop sells ski items.",
+    "The AI can read the code."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Both failures have a sled and a signed-out user. Each of the two carts that stayed lacks one of these conditions.",
+  "confidence": 0.99,
+  "inferredConcept": "Isolate the combination of conditions that is present in each failure and absent in each success.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Signed out, a cart with two lift passes stays",
+    "Signed out, a cart with one sled is empty too",
+    "Signed in, a cart with one sled stays"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The useful description is the one that agrees with all four tests.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The results repeat when the same test runs again.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each cart that was lost held a sled.", "assumptions": ["The sign-in state has no effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The signed-in cart with one sled stayed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The signed-out cart with a pass and a sled held two items and was lost.", "assumptions": ["The number of items causes the loss"], "contradictsScenario": true, "standing": "wrong", "reason": "Two passes stayed, and a single sled was lost.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Every loss occurred while the user was signed out.", "assumptions": ["The content has no effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The signed-out cart with two lift passes stayed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Signed out plus a sled is true for both losses and for neither success.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only description that no test contradicts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

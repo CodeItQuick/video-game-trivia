@@ -1,0 +1,7 @@
+{
+  "questionKey": "iYmb5yvmS9Vi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives base the expectation for a whole app on the whole-app score and not on the puzzle score. The answers are four sizes on one scale, and the player turns a measured result into an expected amount of failures, so research-calibration fits. The setup gives the 45 percent, so no knowledge of the study is necessary. The words \"If your app goes as in RAL-Bench\" help the player to select the score, but the player must still change a pass rate into a failure rate.",
+  "flags": []
+}

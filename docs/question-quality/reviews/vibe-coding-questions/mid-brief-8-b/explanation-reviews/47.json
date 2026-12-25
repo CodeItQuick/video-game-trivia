@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uFuGoj8OYauU",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Separate checks do not show that two parts give the same meaning to a value that passes between them, so send known values through both.",
+    "situation": "A company will pay wages next week from a new time clock and a new payroll program. Each supplier tested its own product with its own sample data. The clock exports \"7.30\" for a shift. One day is left for a test.",
+    "action": "Use the day to send a few shifts with known pay from the clock through payroll, and compare the wages. Do not repeat the test of each supplier.",
+    "difference": "The task is to choose a test before any fault is visible, not to find a cause from wrong output. The deciding fact is that each supplier used its own samples, and the risk is hours and minutes against decimal hours.",
+    "stopsWhere": "It gives no advice when a joined system fails for another reason, such as too many records at once. A few known values then pass, and the fault stays.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"In each wrong date, the day and the month changed places\" supports a different date order in the two parts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed cases of 4 March, 3 April and 20 March, the paper book and the two parts. The form 04/03 is marked with \"For example\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how one text, 04/03, gets two meanings, and why 20 March disappears: there is no \"month with the number 20\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected time zones reads that another clock \"moves a visit by one day at most\", which cannot give a shift of a month.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a usable step: after you join two parts, \"send a few known values through both and compare the end result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The swap follows from the displayed dates. The numeric form is an illustration, and which part puts the day first does not change the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that two parts can work alone and \"still read the same value in different ways\". Sentence two gives the deciding fact, the swap of day and month.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice on known values through both parts decides how to use the test day for the clock and the payroll program.", "suggestedFix": "" }
+  ]
+}

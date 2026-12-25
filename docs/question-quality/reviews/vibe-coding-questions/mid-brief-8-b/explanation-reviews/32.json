@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1J3hOUKqafpk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check finds something missing only where nothing else supplies it. So test the exact thing that you hand over, in a place that lacks your own additions.",
+    "situation": "You wrote setup instructions for a new colleague. A teammate who has worked on the system for two years offers to follow them. A person from another team, who never used the system, also has an hour.",
+    "action": "Ask the person from the other team to follow the written instructions, because the teammate can fill a missing step from memory.",
+    "difference": "The task is to test a document with a reader and not to start a file on a machine. The deciding fact is what the reader already knows, not which packages are installed.",
+    "stopsWhere": "If the fault is a wrong part and not a missing part, such as a wrong calculation, an empty place gives no advantage, and more tested features find more.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The judges have only the upload file and an empty machine, so the check needs both\" leads only to the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The laptop of Mia, the course kit, the project folder, the empty machine and the number of features are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that a missing part shows only on a machine without that part, and it says why one feature is enough to see if the app starts.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The laptop of Mia feels like a different computer with a fuller test. The text says that its course kit \"can supply the same parts\" and that more features do not repair this.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no study, so no advice can be mistaken for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` has no entry. The text still says that one feature \"leaves other faults open\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use this at the next delivery: \"test the exact file that you hand over, in a place that never ran your app\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The empty machine of the judges, the file made from the folder and the shared course kit are given in the setup. \"The folder can hold a part that the tool left out\" is a possibility and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The effect of parts that are already installed is knowledge of software.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about a machine that lacks the part. Sentence two gives the deciding fact, that the judges have only the file and an empty machine.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea selects the right reader for setup instructions, where knowledge in a head replaces packages on a disk.", "suggestedFix": "" }
+  ]
+}

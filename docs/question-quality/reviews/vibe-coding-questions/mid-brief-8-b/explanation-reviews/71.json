@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pRG0z6abfXoF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A trial predicts real performance best when its subject and its input match those of the real work.",
+    "situation": "A support center wants software that turns phone calls into text. The seller shows good results on studio recordings. The real calls have street noise and strong accents, and the center can test for one day.",
+    "action": "Run the software on a sample of the noisy calls of the center, not on clean recordings.",
+    "difference": "The task is the choice of speech software, not of a coding agent. The deciding fact is the sound quality of the calls, not the absence of exact rules.",
+    "stopsWhere": "It gives no advice when the future input is not known, or when a trial with real input is dangerous or not permitted.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A trial of the bookings has the subject and the input of the real work\" supports the marked trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The page of wishes, the calendar standard, the benchmark task and the puzzles are displayed. The large time budgets are a detail of the research, not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the bookings trial \"shows what the agent does with your page\", which is the unknown part.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that the calendar is a part of the app, and then says that a standard gives \"the exact rules that you will not have\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 19 of 22 tasks are given as the result of SWE-AGI, and \"what is possible with a precise standard\" stays inside the claim. The trial advice is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the one benchmark, the year 2026, the precise standard and the \"large budgets for time\", which matter to a person with one afternoon.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence says to give a tool a small part of the app \"with the same input that the real work will have\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the work must start from one page and that nobody will write exact rules. The explanation adds no scenario fact to this.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It names the conditions of the result, a precise standard and large budgets, and both are in the evidence. It does not say why the agent failed or succeeded.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the principle, but the second is about the benchmark: \"In the benchmark, the agent got a precise official standard\". The fact that decides the answer, \"For your app it gets one page of wishes\", comes only in the third sentence.", "suggestedFix": "Exchange the second and the third sentence, so that the page of wishes comes directly after the principle." },
+    { "check": "transfers", "passes": true, "reason": "The match of subject and input decides a trial of speech software on noisy calls, which is a different task.", "suggestedFix": "" }
+  ]
+}

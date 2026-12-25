@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "From 10:00 to 11:34, the tool worked for most of the time"
+        },
+        {
+          "label": "B",
+          "text": "The longer chat made each turn slower than the turn before"
+        },
+        {
+          "label": "C",
+          "text": "From 10:00 to 11:34, the tool waited for most of the time"
+        },
+        {
+          "label": "D",
+          "text": "The long break made you forget which page to test"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the times of a log to see on which side the work waited.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "how to calculate the minutes between two times"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can add up durations from a log, and can tell a supported conclusion from a cause that the log does not prove.",
+        "inferredConcept": "Timestamps support a conclusion about duration, but a sequence or a coincidence in a log does not prove a cause.",
+        "selectedReason": "The turns take 2, 3 and 4 minutes, which is 9 of 94 minutes. For the other 85 minutes the tool had no turn, so it waited for the user.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "starts with your message and ends when the AI is done",
+          "10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34",
+          "Each turn made a different change"
+        ],
+        "assumedKnowledge": [
+          "A trend in a few different tasks does not prove a cause"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

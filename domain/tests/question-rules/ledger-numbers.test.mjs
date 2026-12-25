@@ -19,7 +19,7 @@ const SHARE = '61 percent of the prompts were debugging';
 describe('QQ033 against the ledger', () => {
     it('passes the Replit fixture, whose key is near the 61 percent of its claim', () => {
         const fixture = {
-            source: 'domain/src/vibe-coding-questions/staff.ts#57',
+            intent: { evidenceClaimIds: ['vibe_coding-92'] },
             setup: 'A 2025 study counted the prompts of 19 students on Replit.',
             question: 'What share of the student prompts were debugging?',
             a: 'About 5 percent', b: 'About 25 percent', c: 'About 60 percent', e: 'About 90 percent',

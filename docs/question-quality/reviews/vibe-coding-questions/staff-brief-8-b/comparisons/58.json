@@ -1,0 +1,7 @@
+{
+  "questionKey": "XlY7MWZ4uQm5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives compare a wrong result with its prompt to find where the fault came in. The written one ends with the choice of who edits the code, and the reviewer states the general step behind that choice. The player decides which student gets a hint under a stated rule, so practical-application fits. The setup gives the study result, and the player must still compare three prompts with three buttons.",
+  "flags": []
+}

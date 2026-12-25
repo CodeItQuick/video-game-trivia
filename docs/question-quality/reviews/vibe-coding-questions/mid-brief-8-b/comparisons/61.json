@@ -1,0 +1,7 @@
+{
+  "questionKey": "EKaWADZCPVDe",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates what a code correction changes from what stays in the request. The reviewer names the same gap as a stale source request behind repaired code. The answers state what a correction, a request or a test does and does not cover, so conceptual understanding fits.",
+  "flags": []
+}

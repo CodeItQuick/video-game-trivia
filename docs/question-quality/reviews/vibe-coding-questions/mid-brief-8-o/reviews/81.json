@@ -1,0 +1,64 @@
+{
+  "questionKey": "v0b59+ZgWTgM",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A school wants to leave the platform that runs its only booking app because of a price rise. At what point must the owner cancel the old account so that the total of fees and lost bookings is smallest?",
+  "inferredObjective": "The player can weigh a small extra subscription fee against the cost of downtime, and keeps the old system until the replacement works in real use.",
+  "givenInformation": [
+    "The app is the only way to book.",
+    "The platform both built and runs the app.",
+    "On Friday the price rises by $40 to $90 a month.",
+    "The owner has no copy yet, but can export the code and the bookings.",
+    "The app never ran anywhere else.",
+    "A developer needs about a week to move it.",
+    "A day without bookings costs about $300."
+  ],
+  "explanationOnly": [
+    "The exact size of the rise is not needed, because the full $90 is already less than one day of lost bookings."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If the old account closes before the new app works, the school loses about $300 a day for up to a week. One more month on the platform costs at most $90. The old account must stay until the moved app takes real bookings, and after that point it only adds cost.",
+  "confidence": 0.97,
+  "inferredConcept": "Keep the old system in service until its replacement is proven in real use, because a short overlap costs less than an outage.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "takes bookings only through an app that an AI platform built and runs",
+    "Nobody ever started the app anywhere else",
+    "a developer needs about a week to move it",
+    "Each day without bookings costs the school about $300",
+    "to $90 a month"
+  ],
+  "assumedKnowledge": [
+    "An app stops when the account that hosts it closes."
+  ],
+  "assumptions": [
+    { "text": "The app stops taking bookings when the old account closes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The setup says that the platform runs the app." },
+    { "text": "A day without bookings costs about $300 and the move takes about a week.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An exported copy that never ran elsewhere does not take bookings until someone sets it up.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the platform fee counts as cost, so the owner must leave before the price rises.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"Each day without bookings costs the school about $300\" put lost bookings into the cost." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The school pays at most one or two months at $90 and loses no booking day. Real bookings at the new host prove that the move worked, so nothing depends on the old account.", "assumptions": ["The old app keeps running while the developer works."], "contradictsScenario": false, "standing": "defensible", "reason": "The overlap costs less than one lost day, and each earlier moment leaves the school with no booking app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A freeze at the start gives the developer one stable set of bookings, so no late change is lost in the transfer.", "assumptions": ["The school can live with no bookings during the move."], "contradictsScenario": true, "standing": "wrong", "reason": "The move takes about a week and the app is the only way to book, so the freeze costs about $2,100.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When the developer can open the export, the school no longer depends on the platform for its data, so the fee buys nothing more.", "assumptions": ["Readable files are close to a running app."], "contradictsScenario": true, "standing": "wrong", "reason": "Files that open are not an app that runs. The app never started elsewhere, and most of the week of work is still ahead.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The export saves the code and the data, and a close before Friday avoids the higher price.", "assumptions": ["The saved fee is larger than the loss from the gap."], "contradictsScenario": true, "standing": "wrong", "reason": "It saves at most $90 a month and starts a gap of about a week at $300 a day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the least", "decidedBy": "The total cost in money to the school: the platform fee plus the lost bookings. The setup gives both amounts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Which moment to close the old account costs"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Which moment to close the old account costs the school the least?\" the subject is long and the verb \"costs\" comes late, so the sentence is awkward on the first read. The meaning stays clear.",
+      "recommendation": "Ask when the owner must close the old account so that the school loses the least money."
+    }
+  ],
+  "verdict": "keep"
+}

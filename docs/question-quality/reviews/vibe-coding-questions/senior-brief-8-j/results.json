@@ -1,0 +1,47 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202793403",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:47:59.505Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The result supports work in steps, so a new first part can become the base for the rest.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The benchmark compares a stable app with a start \"from zero\", and a new member list is itself a start from zero while a working one is on offer."
+        }
+      ],
+      "inferredObjective": "The player can carry a benchmark result over to a real plan, and sees that a working app from someone else can serve as the stable base.",
+      "inferredConcept": "Give an AI model a stable, working base to extend in place of a start from nothing.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "easier to extend a stable reference app than to build the same app from zero",
+        "offers a copy of its member list, which works and which nobody changes now"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

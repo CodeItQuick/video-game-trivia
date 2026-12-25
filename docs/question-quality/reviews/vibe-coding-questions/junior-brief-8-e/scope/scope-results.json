@@ -1,0 +1,232 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    13,
+    19,
+    29,
+    37,
+    45,
+    54,
+    56,
+    59,
+    65,
+    69,
+    84,
+    87,
+    100
+  ],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators\", and a \"study of 18 users in which tests ... shown visually improved detection of issues\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time\", \"evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', with a measured share that 'ran out of the box in a clean environment'. No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web' is a benchmark. 'Audited deliveries' and 'FlowCheck, 23 failures across 4 apps' are observations of delivered apps."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students'. The claim reports what they did, and names no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'20 experiments with 737 participants'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", which compared explanations with compiler messages in six tasks. The boundary does not give the assignment in the 2026 crowdsourced study"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions over 70 days\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\", \"five AI design tools with 50 UIs in 2025\" and \"three generative website builders tested with a screen reader\": the researchers examined generated artifacts"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "8NGSoilyJBGx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A picture comparison test passes, yet a user cannot delete an entry. Which defect stops the deletion and leaves the picture the same as the design?",
+  "inferredObjective": "The player can tell what a visual comparison test proves (appearance) from what it does not touch (behavior after a press).",
+  "givenInformation": [
+    "The one test compares a picture of the page with the design",
+    "The design shows a delete button beside each entry",
+    "The test uses the screen size and the entries of Mia",
+    "The test passes today",
+    "Mia cannot delete an entry"
+  ],
+  "explanationOnly": ["An AI tool built the app and the test"],
+  "selectedAnswer": "A",
+  "selectedReason": "A button without code behind it looks exactly as designed, so the picture matches, and a press does nothing. Each other fault changes the picture.",
+  "confidence": 0.96,
+  "inferredConcept": "A test shows only the property that it observes, so a check of appearance does not prove function",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["takes a picture of the page and compares it with the design", "shows a delete button beside each entry", "the screen size and the entries of Mia"],
+  "assumedKnowledge": ["A button can look right and have no action connected to it"],
+  "assumptions": [
+    { "text": "The picture contains what Mia sees, because the size and the entries are hers", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A missing or hidden button makes the picture comparison fail", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test never presses the button. A dead button gives the right picture and the complaint of Mia.", "assumptions": ["The test does no press"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that leaves the picture unchanged.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Mia cannot find a button that blends into the page, so she cannot delete.", "assumptions": ["The comparison ignores the color"], "contradictsScenario": true, "standing": "wrong", "reason": "The design shows the button, so an invisible one makes the pictures differ and the test fail.", "resolvedBy": "" },
+    { "answer": "C", "argument": "On a small screen a button can fall outside the visible part.", "assumptions": ["The test uses a larger screen than Mia"], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her screen size, so the button is absent from the picture as well.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A long entry can lie over the button and take the press.", "assumptions": ["The test uses shorter entries than Mia has"], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her entries, so the picture shows the covered button and does not match.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["It uses the screen size and the entries of Mia"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"It uses the screen size and the entries of Mia\", the word \"It\" comes after a sentence that ends with the design. A reader can briefly take the design as the referent, although the test is meant.",
+      "recommendation": "Replace \"It uses\" with \"The test uses\"."
+    }
+  ],
+  "verdict": "keep"
+}

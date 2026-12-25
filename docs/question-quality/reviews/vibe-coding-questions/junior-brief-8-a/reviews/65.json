@@ -1,0 +1,100 @@
+{
+  "questionKey": "paNzek/X6pIL",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An owner wrote measurable rules for labels, and an AI tool can read the rules and measure labels. What work can now be done by somebody other than the owner?",
+  "inferredObjective": "The player can see that written, measurable criteria let a tool check work, but do not let it set the criteria or skip the check.",
+  "givenInformation": [
+    "The list has three measurable rules.",
+    "The owner accepts every label that meets the list.",
+    "The list gives no reasons.",
+    "The tool reads the list, makes labels and can measure them.",
+    "One of ten labels is 38 mm wide and not 40 mm."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The list states what a correct label is and the tool can measure, so the tool can detect the label of 38 mm without the owner.",
+  "confidence": 0.95,
+  "inferredConcept": "Explicit, measurable acceptance criteria make a check possible for anyone or anything that can measure, while the choice of criteria stays with their owner.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The owner accepts every label that meets the list",
+    "can measure them",
+    "The list gives no reasons for its rules"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The list is the complete standard of acceptance.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A tool that knows a rule can still produce work that breaks it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks who does the work of label production now, because the tool makes the labels.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The label of 38 mm shows that a check is still necessary, so answer D is false on any reading."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The owner invented the standard and remains the judge of what the shop wants.",
+      "assumptions": ["The owner has criteria that the list does not hold."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The owner accepts every label that meets the list, so the list holds the full standard.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rules are numbers and colors that the tool can compare with each label.",
+      "assumptions": ["The tool measures correctly."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup gives both things that a check needs: a definition and a measurement.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A tool that knows the present rules can propose similar rules for new labels.",
+      "assumptions": ["The rules show what the owner wants to achieve."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list gives no reasons, so the tool does not know what a new rule must achieve.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool had the rules before it started, so its labels follow them.",
+      "assumptions": ["A tool that read a rule obeys it each time."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One label is 38 mm wide although the tool read the list.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["who can do which work on the labels"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"How does the list change who can do which work on the labels?\" puts two question words inside a third question. I read it twice, and I understood what kind of answer it wants only after I read the answers.",
+      "recommendation": "Ask one thing, for example what the tool can do now because the list exists, and adapt the start of the answers to it."
+    }
+  ],
+  "verdict": "reword"
+}

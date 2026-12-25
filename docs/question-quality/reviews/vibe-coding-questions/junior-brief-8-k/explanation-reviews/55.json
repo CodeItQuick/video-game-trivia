@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EUturPP/sMAS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Keep the part that is stable and works, and give the AI only the part that is not there yet, because a rebuild makes the working part a second time in new code.",
+    "situation": "A nightly import has four steps. Three of them ran correctly for a year. The step that reads dates fails since a supplier changed its file format. The AI offers to write the full import again.",
+    "action": "Refuse the full rewrite. Keep the three steps that work, and ask the AI for a new date step only.",
+    "difference": "The task is the repair of a fault, not the addition of a feature. The deciding fact is that the fault is in one step, not that a client wants two functions in one app.",
+    "stopsWhere": "It gives no advice when the existing code is unstable or its structure blocks the change. The explanation itself limits the result to a stable app, and it does not say when a rebuild is better.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the part that works, and ask for the one part that is missing\" is the request to add the sign-up to the present list. The direction of the finding is also correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The small steps, the copied names and the sign-up that comes first are all displayed answers. The benchmark is in the setup, and ViBench is its source.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It does not stop at the study. The stable list is \"a base that the AI can extend\", and the alternatives \"build the list a second time\" or leave its code \"still new\", so the player sees which work the extension avoids.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Small steps are a good habit, but here they build the list a second time\" accepts the attraction of that answer and gives its defect.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Models found it easier\" is attributed to ViBench and matches the claim. The remark that the base was \"a reference, and not code that the model wrote\" explains the words \"reference codebase\". The advice is apart, after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 study and says that the result fits \"an app that is stable, and not each old app\", which is the limit that changes the decision.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a way to write the next request to an AI, and not a score of a model.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The stable list, the wanted sign-up and the benchmark result are all in the setup. \"Code that nobody used before\" follows from an app that starts from zero.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that extension was easier for the models and gives no cause for that result. The extra work in the other requests is a statement about this app, not about the study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the deciding fact, \"The member list is stable\", and the idea that a stable app is a base to extend. The second says that this way is easier. The study by name comes after them.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "\"Keep the part that works\" also decides a repair, where one step of an import fails and the AI offers to write all steps again.", "suggestedFix": "" }
+  ]
+}

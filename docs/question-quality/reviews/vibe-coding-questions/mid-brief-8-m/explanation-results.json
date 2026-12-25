@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "explanationKey": "ZDm8DMLXJjFE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Split a loop into its separate jobs, find the job that failed, and take back only that one. Leave the job that the tool does correctly with the tool.",
+        "situation": "A support team lets an AI sort incoming tickets by topic and also write the replies. A review of last week shows that the topics were correct, but customers complained that the replies promised refunds that the company does not give. The team lead wants to stop the AI and do everything by hand.",
+        "action": "Let the AI continue to sort the tickets, and let people write the replies.",
+        "difference": "The work is customer support, with no rounds that approach a target picture. The deciding fact is a review of topics and complaints about promises, and not two trials with a time split.",
+        "stopsWhere": "It gives no advice when nobody can judge the jobs separately, for example when only the final result is visible. Then the failed job is unknown, and a test of each job must come first.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

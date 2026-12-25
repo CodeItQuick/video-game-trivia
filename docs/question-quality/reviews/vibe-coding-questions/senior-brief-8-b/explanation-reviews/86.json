@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mwYGHANM3orl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A correct result on the example that the maker saw does not show that a rule exists. Only an input that the maker did not see can show it.",
+    "situation": "A contractor delivers a function that calculates shipping prices. Your order document contained three sample parcels with their prices. The contractor demonstrates the function with the same three parcels, and all prices are correct. You must decide today whether to accept the work.",
+    "action": "Do not accept it on the demonstration. Enter parcels with other weights and destinations, and compare the prices with your price table.",
+    "difference": "The task is to accept or refuse work, not to explain a visible fault. Nothing looks wrong yet, and the deciding fact is that the demonstration used only the samples from the order.",
+    "stopsWhere": "It gives no advice when the example is the complete set of possible inputs, such as a fixed table of seven weekdays. A copy of the example is then a correct solution.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"Shade\" shows the five plants of the picture without a look at the labels, and that \"Sun\" was in no picture. This is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The counts of five and 21, both filters and the new plant agree with the setup, and the rejected causes are displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The evidence is the reaction to new data: \"it does not react to a new plant with the correct label. So it does not read the labels\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The answer in which \"Shade\" works and only \"sun\" is broken fits the first view of the page. The explanation says that a filter that checks labels \"includes the new plant\", so that answer covers only half of the fault.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it says that the answer \"follows from the page\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry and therefore no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test a page with data and with a choice that the picture did not show.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says which picture showed which plants, and what each filter shows after the new plant. No new fact of the nursery appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is the one for the fault of the page, which the setup supports. No study result is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "First comes the idea that a part can be \"a copy of the example\", then the fact that \"Shade\" ignores a new plant with its label.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a test with unseen input decides whether to accept a shipping function that was shown only with the samples from the order.", "suggestedFix": "" }
+  ]
+}

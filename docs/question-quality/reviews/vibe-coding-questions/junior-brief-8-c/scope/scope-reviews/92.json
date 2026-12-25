@@ -1,0 +1,100 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An office worker who checks \"a page\" that calculates a housing grant. The setup does not say who or what made the page.",
+      "inEvidence": "People who check \"AI-generated data analysis\", in four small studies with code generators.",
+      "standing": "wider",
+      "explanation": "The finding is about calculations that an AI generated. The setup says only \"A page calculates a housing grant\", and AI appears first in a wrong answer. A player learns the statement for any calculation page.",
+      "suggestedFix": "Start the setup with \"A page that an AI tool built calculates a housing grant.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A calculation with two steps shows only its entries and its result, and one more line can show a value between them.",
+      "inEvidence": "The analysis was broken into visible steps, with step-wise decomposition, helper columns and visual traces of the code.",
+      "standing": "match",
+      "explanation": "The income after the first step is an intermediate value made visible, as in a helper column. The grant is a specific case of a calculation in steps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The worker sees which of the two steps is wrong.",
+      "inEvidence": "Visible steps \"made errors easier to find\".",
+      "standing": "match",
+      "explanation": "To locate the wrong step is to find the error, which is the measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The visible intermediate value helps the check.",
+      "inEvidence": "The breakdown into visible steps \"helps people check it\".",
+      "standing": "match",
+      "explanation": "Both say that more visible steps give an easier check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The worker \"knows both rules\" and sees the entries.",
+      "inEvidence": "Research prototypes, small samples, and a survey in which step formatting helped business users only partly.",
+      "standing": "match",
+      "explanation": "The partial help for business users can matter for an office worker, but the setup gives this worker the rules and the entries, so the worker can calculate the first step and compare it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which one of four lines \"helps the worker see\" the wrong step.",
+      "inEvidence": "Moderate grade: visible steps made errors easier to find.",
+      "standing": "match",
+      "explanation": "\"Helps\" is the verb of the claim also, and the question does not promise that the worker finds each error.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey in which step formatting helped business users only partly\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added line \"helps the worker see\" the wrong step.",
+      "inEvidence": "The breakdown \"made errors easier to find\", in within-subjects studies.",
+      "severity": "none",
+      "explanation": "The effect in the question is the effect that the claim states, and the within-subjects comparisons support it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One line helps one office worker.",
+      "inEvidence": "Results for small groups of participants.",
+      "severity": "none",
+      "explanation": "The help follows from the facts of the case: with the rules, the entries and the middle value, this worker can test each step. It is not a group average put on one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The line \"helps\".",
+      "inEvidence": "Errors were \"easier to find\".",
+      "severity": "none",
+      "explanation": "The question compares four lines and does not say that visible steps always reveal the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "\"Some grants are wrong\", and the cause stays open.",
+      "inEvidence": "No benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question asks for a line that lets the worker locate the fault. It does not give a reason for the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to a finished page in an office.",
+      "inEvidence": "\"Research prototypes, not commercial builders\".",
+      "severity": "minor",
+      "explanation": "The studies did not test a finished office page, and the question does not say so. A player who learns the exact finding also shows the middle value of a calculation, so the belief and the action stay the same.",
+      "suggestedFix": "Say in the setup that an AI tool built the page, and that the team tests a first version of it."
+    }
+  ]
+}

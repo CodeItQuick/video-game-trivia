@@ -1,0 +1,97 @@
+{
+  "questionKey": "27a1exCoVwra",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two versions of a gate service, one from an AI tool and one from a developer.",
+      "inEvidence": "Generated service applications, and human-written implementations in the 2026 study.",
+      "standing": "match",
+      "explanation": "Both kinds of version were studied, and a gate service is an example of a backend service.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both versions pass short functional tests, and then run for 50 hours with normal traffic.",
+      "inEvidence": "Applications that pass functional tests, in \"48- to 50-hour runs\" under sustained load.",
+      "standing": "match",
+      "explanation": "The length of the run and the passed tests are those of the study. Continuous normal traffic is one form of sustained load.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The memory in use \"grew steadily in both\".",
+      "inEvidence": "\"Memory grew steadily in most application and environment combinations\".",
+      "standing": "match",
+      "explanation": "The measure is the same. The full memory later in the week is a possible result of the growth in this case, and the question does not present it as something that was measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A longer run gives more memory in use, although the functional tests pass.",
+      "inEvidence": "Applications that pass their tests \"degrade under sustained load\".",
+      "standing": "match",
+      "explanation": "The state gets worse with time in both, and the tests do not show it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The hand-written version is not cleared either, and the option that blames generated code is wrong.",
+      "inEvidence": "\"The finding is that functional tests miss it, not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The question includes the most important limit of the boundary in its design.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The growth \"can fill the memory later in the week\".",
+      "inEvidence": "Moderate grade, with growth in most combinations and runs of at most 50 hours.",
+      "standing": "match",
+      "explanation": "\"Can\" and the refusal to clear a version claim only that a full week is not shown to be safe.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "The researchers put applications under \"sustained load\" in \"48- to 50-hour runs\" across \"application and environment combinations\", with BaxBench scenarios as the material" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Neither version is cleared \"because the growth can fill the memory\".",
+      "inEvidence": "Memory grew steadily under sustained load.",
+      "severity": "none",
+      "explanation": "\"Because\" gives the reason for a decision about a risk. The growth itself is an observed fact of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Both versions showed growth in their own runs.",
+      "inEvidence": "Growth in most combinations.",
+      "severity": "none",
+      "explanation": "The setup measured each version, so the group result is not used as proof for one service.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The growth \"can\" fill the memory.",
+      "inEvidence": "The studies report growth, and the claim gives no rate of full memory.",
+      "severity": "none",
+      "explanation": "The answer names a possibility and does not say that a stop will occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player decides if a service is cleared, with no origin of the growth.",
+      "inEvidence": "The pattern was found across BaxBench scenarios.",
+      "severity": "none",
+      "explanation": "The only option that gives an origin, generated code, is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The conclusion covers the two versions of this service.",
+      "inEvidence": "Bolt and other platforms, and human-written implementations.",
+      "severity": "none",
+      "explanation": "No statement about all AI tools or all services is made.",
+      "suggestedFix": ""
+    }
+  ]
+}

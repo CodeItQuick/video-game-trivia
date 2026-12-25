@@ -1,0 +1,98 @@
+{
+  "questionKey": "N/GrGlwBnWK3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An automated tester reports a dead button that works for you. What difference between your attempts and its attempts explains this?",
+  "inferredObjective": "The player can compare the conditions of a failed and a successful attempt, and find the timing difference before they dismiss a report.",
+  "givenInformation": [
+    "Three reports say that the Register button does nothing",
+    "In those videos the press comes one second after the page opens",
+    "In the other videos the press comes after 20 seconds and the form opens",
+    "You read the page before you press the button",
+    "The page did not change"
+  ],
+  "explanationOnly": [
+    "The page is for swimming lessons",
+    "The total of twelve reports"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The same tester fails after one second and succeeds after 20 seconds, and you press late too. Time since the page opened is the one condition that separates failure from success.",
+  "confidence": 0.96,
+  "inferredConcept": "To reproduce an intermittent fault, match the condition that differs between the failed and the successful attempts.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "one second after the page opens",
+    "after 20 seconds, and the form opens",
+    "You read the page first, and then you press the button"
+  ],
+  "assumedKnowledge": [
+    "A page can show a button before the code behind it is ready"
+  ],
+  "assumptions": [
+    {
+      "text": "To read the page takes much longer than one second",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tester uses the same browser in all its videos",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Sites often detect automated visitors, and a press after one second looks automated.",
+      "assumptions": ["The page treats the tester differently from a person"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The form opens for the same tester when it presses after 20 seconds.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Every early press fails and every late press works, for the tester and for you.",
+      "assumptions": ["You pressed late because you read the page"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits every attempt in the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "AI testers report false faults, and three of the four reports that you followed did not happen.",
+      "assumptions": ["The videos do not support the reports"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An invented fault does not explain why all three share the early press, and your late press did not repeat that condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A button that works for one visitor and not for another often points to a browser difference.",
+      "assumptions": ["The tester fails at each press in its browser"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tester opens the form in its other videos, so its browser can use the button.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The fit with the timing and result of each attempt",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

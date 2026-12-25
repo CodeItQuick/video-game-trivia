@@ -1,0 +1,26 @@
+{
+  "explanationKey": "p+vSqOCarYyU",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If the same tool succeeds at a part with a different input, the tool has the ability and the first input is the obstacle. A different remaining fault does not cancel that conclusion.",
+    "situation": "A build server fails each time with your project settings file, which grew over two years. The same server builds the same code with a fresh default settings file, but the output then has the wrong icon. A teammate wants to replace the server.",
+    "action": "Keep the server and look for the fault in the old settings file. Treat the wrong icon as a separate fault.",
+    "difference": "The task is to find the source of a build failure, and no request to an AI is involved. The deciding fact is that the server builds with other settings.",
+    "stopsWhere": "It gives weak advice when the tool gives a different result on each run, because one success with a new input can then be chance.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The second sentence reaches the marked conclusion: 'the tool can do this part, and the old request stands in the way'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three runs, the free aisle, the missing seats and the different lengths are displayed. 'Line 21' refers to the answer about one more line after the 20 lines.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the comparison as the reason: the same tool freed the aisle in three runs of the new request and never with the old one.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the claim that the fault only moves, it says that the missing seats 'are a different fault, and they do not show that a correct plan is impossible'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'A study watched' marks the finding, which matches the claim about beginners who extended a failing prompt. The advice comes after it with 'Next time'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 120 beginning coders and 'an AI model of 2023', so a player sees the population and the age of the finding.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'write the goal again in a new request, and compare the two results' when corrections do not help.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The reasons use the results of both requests and the failed corrections, and the setup gives all of them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the beginners kept extending a failed request, and it does not say why they did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the deciding comparison, and the next sentence draws the idea from it: a success of the same tool shows the ability and points at the input. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of one tool with two inputs also decides where to search for a build failure, which is a different task.", "suggestedFix": "" }
+  ]
+}

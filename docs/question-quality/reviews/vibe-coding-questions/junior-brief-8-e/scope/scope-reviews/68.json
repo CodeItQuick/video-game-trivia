@@ -1,0 +1,100 @@
+{
+  "questionKey": "DP65BFW5QaVE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Lena, a developer, and Omar, a beginner, who each built a shop app with AI.",
+      "inEvidence": "Non-coders, novices and professional developers who make vibe-coded software, in a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "\"A developer\" and \"a beginner\" are two of the groups that the claim compares, and an app built with AI is vibe-coded software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder rates and checks the app that the builder made. Lena places an order, and Omar looks only at his start page.",
+      "inEvidence": "Builders with different experience perceive the quality of their software similarly, and differ in how well they can evaluate and verify it.",
+      "standing": "match",
+      "explanation": "The equal ratings and the unequal checks are one specific case of the studied situation. The order and the start page are details that do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The ratings do not settle how well the apps work. The findings of one capable checker in both apps do.",
+      "inEvidence": "Perceived quality is one measure, and the capacity to evaluate, debug and verify is another.",
+      "standing": "match",
+      "explanation": "The question keeps the rating (\"eight out of ten\") apart from the check (\"found two faults\"), as the claim keeps perception apart from capacity.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The check of the developer is the one to rely on for the app of the beginner.",
+      "inEvidence": "The capacity to verify \"differs with experience\". In the think-aloud study, advanced students gave far more codebase context than introductory students.",
+      "standing": "match",
+      "explanation": "The claim ties the capacity to experience, and the boundary shows the more experienced group ahead. The answer uses the same order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a survey\" is the only limit that the setup names.",
+      "inEvidence": "One survey of 162 vibe coders and one think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The sample size and the tool do not change the answer, because the same check by the same person makes the two apps comparable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In a survey, the capacity to check such apps differed with the experience of the builder.\"",
+      "inEvidence": "Moderate grade, from a survey and a think-aloud study.",
+      "standing": "match",
+      "explanation": "The setup reports the finding in the past tense and names its source. The question asks for a missing fact and promises no result of the check.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The capacity to check \"differed with the experience\".",
+      "inEvidence": "The capacity \"differs with experience\", from observational studies.",
+      "severity": "none",
+      "explanation": "\"Differed with\" states an association, and the question does not say that experience produces the capacity.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Lena is the better checker of the two in this case.",
+      "inEvidence": "A difference between groups of builders.",
+      "severity": "none",
+      "explanation": "The setup shows the difference for these two people directly: Lena placed an order and found faults, and Omar saw only his start page. The answer does not rest on the group result alone.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement of how often beginners miss faults.",
+      "inEvidence": "The claim gives a difference in capacity and no rate.",
+      "severity": "none",
+      "explanation": "The question names what fact is missing. It does not say that Lena will find faults in the app of Omar.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for a failure of one app.",
+      "inEvidence": "The evidence has no benchmark or corpus of tasks.",
+      "severity": "none",
+      "explanation": "The question compares two apps and does not explain why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to one developer and one beginner with AI-built apps.",
+      "inEvidence": "The survey covers vibe coders from non-coders to professional developers.",
+      "severity": "none",
+      "explanation": "Both people belong to groups that the survey included, so the result does not move to a new group or product.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "explanationKey": "svevLvpg1S4/",
+      "setup": "An AI tool built your app, and it starts on your laptop. You send the same files to Ana and Ben, who both have new laptops. The project list has two groups of packages: one to run the app, and one only for developers. Ana installs both groups, and the app starts. Ben wants only to run the app, so he installs the first group. The install shows no error, but the app stops with \"chart-kit is missing\".",
+      "question": "Which fault in the project files explains the results of both colleagues?",
+      "correctAnswer": "The list has chart-kit in the group that is only for developers",
+      "wrongAnswers": {
+        "a": "The list does not name chart-kit, and you installed it by hand",
+        "b": "The list names a version of chart-kit that new laptops cannot use",
+        "e": "The files do not name the setting that tells the app where chart-kit is"
+      },
+      "explanation": "When an app works in one place and stops in another, look for the cause in what differs between them. Ana and Ben have the same files and new laptops, and only the groups that they installed differ. Ana got chart-kit from the second group, and Ben did not install that group. The app needs chart-kit to run, so it belongs in the first group. If the list did not name chart-kit, the new laptop of Ana had no way to get it. A version that new laptops cannot use, or a missing setting, also stops the app of Ana. Your own laptop gave no warning, because the app starts there. Next time, before you hand over an app, start it in a new place with only the packages that a user installs.",
+      "evidence": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "explanationKey": "Qr+TMg5gkNEG",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "correctAnswer": "It counts it as 3, the middle of the scale",
+      "wrongAnswers": {
+        "a": "It counts it as 0, the value of all empty cells",
+        "b": "It leaves it out, and divides by two",
+        "e": "It counts it as 3.9, the average of all classes"
+      },
+      "explanation": "To find a hidden rule, try each possible rule on a small case and compare the results. Work out both small classes by hand. The report pulls the bread class down from 5 and the soup class up from 1, so the added value lies between them. With a 3, the bread class gives 13 divided by 3, which is 4.3, and the soup class gives 5 divided by 3, which is 1.7. A 0 gives 3.3 and 0.7. A report that leaves the rating out shows 5.0 and 1.0. The average of 3.9 gives 4.6 and 2.0. The report invents an opinion that no guest gave, and the average of 3.9 for all classes does not show it. Next time, pick two tiny cases with opposite values, work them out on paper, and compare them with the report.",
+      "evidence": []
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "explanationKey": "RNXGQOjVq8OY",
+      "setup": "Your app prints tags for wine bottles on a roll that is 60 mm wide. The right side of each tag is missing. Four repairs by the AI changed the left, right, top and bottom margin. Each repair moved the tag, but the print still stops 50 mm from the left edge.",
+      "question": "Which cause fits a print that stops at the same place after each repair?",
+      "correctAnswer": "A paper setting is narrower than the roll in the printer",
+      "wrongAnswers": {
+        "a": "The right margin in the app is still too large",
+        "b": "The tag in the app is wider than the roll in the printer",
+        "e": "The AI removes the last repair each time that it makes a new one"
+      },
+      "explanation": "If you move one thing and the fault stays in its place, the fault belongs to something else. The tag moved four times, and the place where the print stops did not. So the limit does not belong to the tag or to its margins. A setting that says \"50 mm of paper\" cuts each tag at that place, wherever the tag starts. The right margin already changed in one of the repairs, and the limit stayed at 50 mm. A tag that is too wide runs to the edge of the roll at 60 mm, and not to a line before it. A lost repair explains a tag that moves back, but it does not explain a fixed limit. A fifth change of a margin starts from the same facts, so it is only a new guess. Next time, ask what stayed the same through all the failed repairs, and look there before you send the next request.",
+      "evidence": []
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "explanationKey": "2ySpYdJKDQtE",
+      "setup": "Your ticket app reads a payment key from a settings file that you made by hand. With no key, the app uses the test mode of the payment service. That mode accepts each card and moves no money. A theater gets all files except your settings file. It starts the app, and a visitor buys a ticket for 20 euros.",
+      "question": "What do you predict for the first ticket that the theater sells?",
+      "correctAnswer": "The app accepts the card, and the 20 euros stay with the visitor",
+      "wrongAnswers": {
+        "a": "The app refuses the card, and the visitor gets no ticket",
+        "b": "The app accepts the card, and you get the 20 euros",
+        "e": "The app stops before the sale, and the theater sees an error"
+      },
+      "explanation": "If an app has a second way to continue, a missing setting can cause no error. The theater did not get the settings file, so the app finds no key and uses the test mode. That mode accepts the card and moves no money. The visitor gets a ticket, and the theater gets nothing. No error appears, so the theater gets no sign of the fault. The money does not go to you, because your key is in the file that stayed on your computer. A start without an error shows only that the app starts. It does not show that each setting arrived. This follows from how the app works, and no study is necessary. Next time, start the files that you send in a new place, and follow one real payment to the account. Also let the app stop with a clear message when a key is missing.",
+      "evidence": []
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "explanationKey": "XUJBrg3uTjAi",
+      "setup": "An AI tool plans the kennels of a dog shelter. Your request grew to 20 lines of corrections, and two of them disagree about the kennel at the door. Its plan always puts a dog there. Since your correction in line 9, each dog has its own kennel. A colleague starts again with six lines. They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty. Her plan leaves the door free, but two dogs share a kennel.",
+      "question": "What is the most likely reason that two dogs share a kennel in the new plan?",
+      "correctAnswer": "The new lines lack a rule that one of the old corrections had added",
+      "wrongAnswers": {
+        "a": "The empty kennel at the door leaves too few kennels for all the dogs",
+        "b": "The new lines disagree with each other, as two of the old lines did",
+        "e": "The tool forgets a rule about the dogs when it plans the kennel at the door"
+      },
+      "explanation": "A fresh request also loses the correct rules of the old one, unless somebody takes them over. The dogs got their own kennels only after line 9 of the old request, and the six new lines do not hold that rule. The new request removed the conflict about the door, and it also dropped a correct rule. Space is not the reason, because 14 kennels remain for 12 dogs. The new lines do not disagree: a list of dogs, a list of kennels and one empty kennel fit together. The tool did not forget a rule, because nobody gave it that rule this time. So the new fault is no reason to return to the 20 lines. Add the one missing rule to the short request. Next time you start a request again, first read the old corrections, and take over each one that is still true.",
+      "evidence": []
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "explanationKey": "UHVBppvp6jUT",
+      "setup": "An AI tool built two parts for your physiotherapy practice. You checked the import: its list shows the same dates as your paper book. You checked the chart: you picked ten dates from a calendar, and it placed each one correctly. Now the chart gets its dates from the import. Visits on 4 March appear at 3 April, visits on 5 March appear at 3 May, and visits on 20 March are missing.",
+      "question": "What went wrong when you connected the import and the chart?",
+      "correctAnswer": "The two parts write a date in a different order",
+      "wrongAnswers": {
+        "a": "The import reads wrong dates from the file of visits",
+        "b": "The chart sorts the dates as text and not by time",
+        "e": "The two parts read the clock of a different country"
+      },
+      "explanation": "Two parts can each work alone and still read the same value in different ways. In each wrong date, the day and the month changed places. For example, the import writes 4 March as 04/03, and the chart reads 04/03 as the third day of the fourth month. For 20 March, the chart looks for a month with the number 20, so the visit disappears. The import alone is correct, because its list agrees with the paper book. A chart that sorts dates as text puts them in a wrong order, but it does not turn 4 March into 3 April. A clock of another country moves a visit by one day at most. Each check alone passed, because neither one used a date that the import wrote and the chart read. Next time, after you join two parts, send a few known values through both and compare the end result.",
+      "evidence": []
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "explanationKey": "IoRpBM31uCKa",
+      "setup": "A kayak company wants a shorter booking form tonight, and no guest may miss a tour. An AI tool read 500 old forms and nothing else. It proposes to cut two fields that are usually empty: \"Fax number\" and \"Arrives by ferry\". The company has no fax. The guide reads each form, sets the meeting time, and answers messages tonight.",
+      "question": "What do you do with the two rarely used fields tonight?",
+      "correctAnswer": "Cut the fax field, and ask the guide about the ferry",
+      "wrongAnswers": {
+        "a": "Cut both fields, because almost no guest ever needed them",
+        "b": "Keep both fields, because an empty field can still matter",
+        "e": "Cut the fax field, and ask the tool about the ferry guests"
+      },
+      "explanation": "How often something is used does not show how much it matters to the person who acts on it. The guide reads each form before she sets the meeting time, so she can know what a ferry guest changes in her day. The tool read only the forms. It can count empty fields, but it cannot see what the guide does with a filled one. A question to the tool therefore gives you a guess. A cut of both fields treats \"rare\" as \"useless\", and a guest from a late ferry can then miss the tour. If you keep both fields, the form stays long for a fax that does not exist. No study decides this question. Next time a tool proposes to remove something, ask who acts on it, and ask that person.",
+      "evidence": []
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "explanationKey": "bsBDdbJA5ses",
+      "setup": "An AI built the invoice export of your shop. It tested the export many times, and it writes that all tests pass. You have not opened the file. A benchmark let 16 AI models build whole web apps, and scored each app from the outside. Models that tested their own work more also tended to build more apps that worked.",
+      "question": "Which decision about your work with AI can this benchmark result guide?",
+      "correctAnswer": "Which model to try first, if one tests its own work more",
+      "wrongAnswers": {
+        "a": "Whether to send this export unopened, if all its tests pass",
+        "b": "How many tests to request, if this export has a fault",
+        "e": "Which rows to check first, if you have only ten minutes"
+      },
+      "explanation": "An average over many results helps you choose between their makers, and it does not judge one single result. The benchmark compares models across many whole apps, so it can guide a choice between models. In this 2026 benchmark of 16 models, more self-testing went together with more working apps, with a correlation of 0.72. That gives a reason to try the model that tests its own work more, and it is not a guarantee. The result says nothing about the one file on your disk, because a model with a good score can still build an app that fails. It does not say how many tests repair an export, because a link between two things is not proof that one causes the other. It also does not name the rows where a fault hides. Next time, use such a result to pick a tool, and open the file to judge the file.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-14",
+          "claim": "Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy",
+          "grade": "moderate",
+          "boundary": "Vibe Code Bench, 16 frontier models of 2026. Correlational. RepoZero independently names self-verification through generated tests as the critical direction"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "explanationKey": "XoXFJ89/N6Pp",
+      "setup": "In March you gave the AI this request for a ferry ticket page: \"Children under 6 travel free.\" In May the limit became 8. You changed the number in the code, and the page passes each test. Tomorrow the AI builds a separate page for groups. You give it the March request again, and no code.",
+      "question": "Why does the group page need more than your correction from May?",
+      "correctAnswer": "A correction of the code does not change the request",
+      "wrongAnswers": {
+        "a": "A correction by hand holds only until the AI works again",
+        "b": "A request stops working when the limit behind it changes",
+        "e": "A page that passes its tests can still have a wrong limit"
+      },
+      "explanation": "A repair of a finished result does not reach the instruction behind it, so the next result repeats the old instruction. The AI gets the March request again, and that request still says 6. In May you corrected the code of one page, and the request stayed as it was. So the ticket page is correct, and each new page from the old request starts with the old limit. Your correction by hand is not lost, because the AI builds a separate page. The old request also does not stop working. It still works, and it asks for the old rule. It is true that tests can miss a wrong limit, but the ticket page is not the source of the group page. Next time a rule changes, correct the code that runs today, and correct the request that you plan to use again.",
+      "evidence": []
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "explanationKey": "99FsoUM+fNCg",
+      "setup": "An AI built the nightly backup for a vet clinic. You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes. The log of last night says: \"Visits file: 40 of 40 MB copied.\" In the backup folder, you open the copy with the date of last night. The clinic adds visits each day, and it is June. The newest visit in the copy is from March.",
+      "question": "Which fault fits both the log and the copy that you opened?",
+      "correctAnswer": "The job copies a file that the clinic left in March",
+      "wrongAnswers": {
+        "a": "The job stopped in March and made no new copy after that",
+        "b": "The job breaks off before it reaches the newest visits",
+        "e": "The job saves its new copies in some other folder"
+      },
+      "explanation": "A job can finish with no error and still work on the wrong source. The copy is complete and has the date of last night, but its data ends in March. So the job runs, it copies a whole file, and that file gets no new visits. The clinic writes its visits to another place now. A job that stopped in March cannot make a copy with the date of last night. A job that breaks off does not copy 40 of 40 MB. A job that saves to some other folder does not put the copy of last night in this one. The log was true each time, and so were the facts that the AI repeated from it. Three answers from one log are still one piece of evidence, and the log does not say how old the visits are. Next time, open the copy and look for something that you added yesterday.",
+      "evidence": []
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "explanationKey": "pLLUcL8KcA7Y",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "correctAnswer": "As soon as the app takes real bookings at the new company",
+      "wrongAnswers": {
+        "a": "Before Friday, after she exports the code and the bookings",
+        "b": "As soon as the developer can open the exported code and bookings",
+        "e": "On the day that the move starts, so that no booking changes during the work"
+      },
+      "explanation": "If a gap in service costs more than an overlap, keep the old service until the new one does its work. The move takes about a week, and each day without bookings costs about $300. One more month on the platform costs only $40 extra. So a whole month of overlap costs less than one day without bookings. An export before Friday saves $40 and leaves the school without an app for a week. Files that open are a copy of the text of the app. They do not show that the app runs, because nobody ever started it outside the platform. A stop on the day that the move starts does keep the bookings still, but the school then takes no bookings during the work. The developer can copy the last new bookings at the end. Next time, start a copy of the app in a second place before a higher price or a closed account makes it urgent.",
+      "evidence": []
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "explanationKey": "occs6GCgsoKa",
+      "setup": "An AI tool designed a job list for park rangers, with light gray text on white. Your testers read each line without a problem in the office. The rangers have the same phones and equally good eyes, but they read the list at noon, on open grass in full sun. You have one sunny lunch break for one more test.",
+      "question": "Which test tells you the most about whether the rangers can read the list at work?",
+      "correctAnswer": "An office colleague reads the list on a phone on the lawn outside",
+      "wrongAnswers": {
+        "a": "A ranger reads the list on her phone at a desk in the office",
+        "b": "Ten more colleagues read the list on their phones in the office",
+        "e": "A tester reads the list in the office on the darkest screen setting"
+      },
+      "explanation": "A test tells you the most when it copies the condition that makes real use different. The phones and the eyes are the same, so the light is the difference between the testers and the rangers. The colleague on the lawn has the light of the rangers, and a person with the same phone and equally good eyes can stand in for them. A ranger at a desk is a real user, but she then reads in the light that the testers already had. Ten more people in the office repeat the same condition ten times. A dark screen makes the screen weaker, but it does not put sunlight on the glass. The usual advice to test with real users is good, and it is not enough when the place makes the difference. Next time, list how the real use differs from your test, and change that one thing first.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "TQ/dC6L4hT+P",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "For one week a new stock tool and a trusted paper list can both be used. Which way of work tests the tool on the most products and still leaves you with correct numbers?",
+  "inferredObjective": "The player chooses a parallel run of the old and the new system, with a regular comparison, to test the new one on real work without a loss of correct data.",
+  "givenInformation": [
+    "The tool passed on ten products.",
+    "The shop has 2,000 products and sells about 100 of them a day.",
+    "The paper list is correct and can stay one more week.",
+    "The staff has a free hour each evening."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Both records get about 100 sold products a day, the evening comparison shows the faults of the tool, and the paper list stays correct.",
+  "confidence": 0.97,
+  "inferredConcept": "A parallel run against a trusted source tests a new system at real volume and keeps a safe record.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["sells about 100 of them a day", "The old paper list is correct, and it can stay for one more week", "a free hour each evening", "the most products this week and keeps correct stock numbers"],
+  "assumedKnowledge": ["A comparison with a correct record shows the errors of a new one."],
+  "assumptions": [
+    { "text": "The paper list stays correct when the staff continues to use it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The staff can compare about 100 entries in an hour.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The paper list stays the only record, so no fault of the tool reaches the stock, and the tests still grow each day.", "assumptions": ["Ten products an evening are enough."], "contradictsScenario": false, "standing": "wrong", "reason": "It keeps correct numbers, but it checks about 70 products in the week. A parallel record checks about 100 on the first day.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each sale goes through the tool, so the real use reaches many products.", "assumptions": ["The staff notices each wrong number."], "contradictsScenario": true, "standing": "wrong", "reason": "Without the paper record, there is nothing to compare with, and an unseen fault makes the stock numbers wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Real sales test the tool on about 100 products a day, and the paper gives both the comparison and a safe record.", "assumptions": ["The evening hour is enough for the comparison."], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both criteria of the question, and the setup gives the time and the paper list that it needs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only products that passed go into the tool, so the numbers stay correct.", "assumptions": ["A tool that passed on ten products needs no wider check now."], "contradictsScenario": false, "standing": "wrong", "reason": "It tests no new product, so it fails the first criterion.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The number of products on which the tool is checked in the week, with correct stock numbers as a condition.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

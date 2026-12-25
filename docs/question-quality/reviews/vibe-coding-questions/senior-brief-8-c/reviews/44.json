@@ -1,0 +1,115 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "If the same share of your 240 expected results is wrong as in the published case, how many days does an expert need to correct them at five a day?",
+  "inferredObjective": "The player can carry an error rate from a comparable case to an own test suite and turn it into time in a plan, although all tests pass.",
+  "givenInformation": [
+    "The app has 240 test cases, and all pass",
+    "No expert read the expected results",
+    "In the published case, 17 of 78 expected results needed a correction",
+    "The plan uses the same share",
+    "The expert corrects five cases a day, after she reads all of them"
+  ],
+  "explanationOnly": [
+    "The app suggests exercises for back pain",
+    "A wrong exercise gives no error message",
+    "A clinician built the published app with AI",
+    "Patients get the app after the last correction"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "17 of 78 is about 22 percent. That share of 240 is about 52 cases, and at five a day this is a little more than 10 days.",
+  "confidence": 0.96,
+  "inferredConcept": "Passing tests prove only agreement with their expected results, so plan for corrections with a base rate scaled to the own size.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "All 240 test cases",
+    "passed all 78 of its cases",
+    "corrected the expected results of 17 of them",
+    "the same share",
+    "she can correct five a day"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The share of wrong expected results is 17 of 78",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "You plan with the same share for your app"
+    },
+    {
+      "text": "The time to read the cases is not part of the answer",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The question asks for the corrections, which start after the reading"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Plan for the same number of corrections, 17, and not the same share",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "with the same share"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The share of 17 in 78 gives about 52 corrections for 240 cases, and five a day need about 10 days.",
+      "assumptions": [
+        "The share carries over, as the plan says"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the result of the given numbers, and no other option is near it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The published review led to 17 corrections, and at five a day this takes a little over three days.",
+      "assumptions": [
+        "The number of corrections does not grow with the number of cases"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The plan uses the same share, and the suite has about three times as many cases.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "All 240 cases pass, so nothing needs a correction.",
+      "assumptions": [
+        "A passing case has a right expected result"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The published cases all passed too, and 17 of them still needed a correction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No expert checked any case, so plan work on all 240 at five a day.",
+      "assumptions": [
+        "Each case needs a correction"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rate of five a day is for corrections, and only the given share needs one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Patients get the app after the last correction\" adds no fact that the answer needs, because the question asks only for the time of the corrections.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

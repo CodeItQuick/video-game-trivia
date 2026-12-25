@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1zQETDGC1pc/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Pay for an overlap of the old and the new service when the overlap is cheaper than the gap that an early stop causes.",
+    "situation": "A clinic replaces its telephone line provider. Two contracts for the same two weeks cost $90 together. The number transfer can fail, and a day without calls loses about ten appointments of $60 each.",
+    "action": "Keep the old line under contract until patients reach the clinic through the new one, and pay for both in the meantime.",
+    "difference": "The task is a change of telephone provider with an uncertain number transfer, not the move of an app from its builder platform. The decisive fact is the risk that a transfer fails, and not a known week of developer work.",
+    "stopsWhere": "It gives the wrong advice when two running systems do harm together, for example two payroll systems that both pay the staff. The cost of the overlap is then not only the fee.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the old service until the new one does its work\" is the marked moment, when the app takes real bookings at the new company.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The $40, the $300, the week of work, Friday and the export are all in the setup, and each answer is described by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the two costs: \"a whole month of overlap costs less than one day without bookings\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts the attraction of a stop on the first day of the move, which \"does keep the bookings still\", and then gives the cost: \"the school then takes no bookings during the work\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: start a copy of the app in a second place before a price rise or a closed account makes it urgent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The comparison uses only the price, the daily loss and the length of the move from the setup. The copy of the last bookings at the end is general knowledge of a move.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the rule for a gap against an overlap. Sentence two gives the week of work and the $300 for each day.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule compares the cost of a gap with the cost of an overlap, and it decides the change of a telephone provider too.", "suggestedFix": "" }
+  ]
+}

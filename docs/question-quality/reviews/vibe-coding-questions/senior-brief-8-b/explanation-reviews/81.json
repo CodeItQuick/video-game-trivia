@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vtNQiFgaOdN6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A moved system can still depend on its old source, and a test cannot reveal the dependency while the old source still exists.",
+    "situation": "A team replaces an old login server with a new one. Both run for two weeks, and nobody reports a problem. A nightly report job has the name of the old server in its settings. The team plans to delete the old server tomorrow.",
+    "action": "Do not count the two quiet weeks as proof. Search the settings and jobs for the name of the old server, and change them before the server is deleted.",
+    "difference": "The task is to decide if a server can be removed, not to predict what a page shows. The deciding fact is a setting that calls a live service, and copied files do not solve it.",
+    "stopsWhere": "It gives no advice when the old source stays available for good, such as a public library address that the new app uses on purpose. Then the dependency is a choice and not a hidden fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"When the account closes, the address leads to nothing, and the text stays\" is exactly the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The list, the photo addresses, June and the closed account are displayed facts, and the answers are discussed by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the list \"holds the text of each job, but it holds only the web address of each photo\", so only the text moved.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the four good weeks reads that the app loaded the photos from the platform in June, and that those weeks \"do not prove that the photo moved\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim is behind the question, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to search code and data for addresses of the old platform before an account is closed, and to copy what they lead to.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the list holds a web address on the platform and that the platform deletes everything. That a page loads a photo from its address is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes here are how web addresses work, and no research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A moved app can still use its old home\", and then says that the list has the text but only the address of each photo.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about tests that pass while the old source exists decides whether a server can be removed.", "suggestedFix": "" }
+  ]
+}

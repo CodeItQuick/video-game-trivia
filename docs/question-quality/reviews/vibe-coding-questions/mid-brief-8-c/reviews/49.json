@@ -1,0 +1,121 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two jobs exist in each round: to list the differences and to write the next instruction. From the results of two trials, who must do which job so that the map improves and you spend less time?",
+  "inferredObjective": "The player can use the results of two trials to find which step the tool does well and which step needs a person, and can divide the work on that basis.",
+  "givenInformation": [
+    "In trial 1 the tool did both jobs, its lists were correct, and the map moved away from the photo.",
+    "In trial 2 you did both jobs, and each round came closer.",
+    "In trial 2 the lists took 40 of your 50 minutes."
+  ],
+  "explanationOnly": [
+    "The subject of the drawing, an old trail map."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The lists of the tool were correct, so its instructions are the likely cause of the failure in trial 1. Your instructions worked, and your lists took most of the time. The tool must therefore list, and you must write.",
+  "confidence": 0.96,
+  "inferredConcept": "Give a tool the step that it does reliably, and keep human judgment on the step where the tool fails.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "You checked its lists, and they were correct",
+    "each round moved the map further from the photo",
+    "Each round came closer",
+    "the lists took 40 of your 50 minutes"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The lists of the tool stay correct in trial 3.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The same tool does the same job on the same map, and its earlier lists were correct."
+    },
+    {
+      "text": "To read a list from the tool takes much less time than to make one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "A person who does this work knows that the review of a list is faster than a full comparison by eye."
+    },
+    {
+      "text": "Your instructions, and not only your lists, made trial 2 work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The lists were correct in both trials, so the author of the instructions is the difference that remains."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only the least time matters, and the last map of trial 2 is already a good start.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question also asks for a map that comes closer, and trial 1 shows that the tool alone moves it away."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person sees fine differences on an old map best, and the tool can turn a good list into words quickly.",
+      "assumptions": ["Weak lists caused the failure in trial 1."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The lists in trial 1 were correct, so this plan keeps the step that failed. It also keeps your 40 minutes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It takes almost none of your time, and a better starting map leaves the tool less to correct.",
+      "assumptions": ["The starting map, and not the instructions, caused the drift."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "In trial 1 each round with the instructions of the tool made the map worse, and a better start does not change that step.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It joins the correct lists of trial 1 with the instructions that worked in trial 2, and it removes the 40-minute job.",
+      "assumptions": ["The tool continues to list correctly."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both goals of the question follow from the results that the setup gives.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It keeps the method that worked and still saves a few minutes.",
+      "assumptions": ["Shorter instructions work as well as the earlier ones."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The instructions took at most 10 of the 50 minutes, so the saving is small, and shorter text can lose needed detail.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The results of trial 1 and trial 2 for each of the two jobs.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "closer",
+      "decidedBy": "The likeness of the map to the photo after the rounds.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "less of your time",
+      "decidedBy": "The 50 minutes of trial 2, of which the lists took 40. Trial 1 has no stated time, but it did not bring the map closer.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

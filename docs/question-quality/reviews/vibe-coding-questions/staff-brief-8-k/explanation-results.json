@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "explanationKey": "2MhBakCwtpVG",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A person can see that a result is wrong and still not state the rule. A stronger form of the same word adds no rule, so ask for the fact that separates a yes from a no.",
+        "situation": "A team guide says that risky pull requests need a second reviewer. Two experienced developers sort the same ten pull requests differently. The lead wants to change the guide to \"truly risky\". All the disputed ones change the login code.",
+        "action": "Do not add \"truly\". Ask which fact makes a pull request risky, and write it in the guide, for example a change to the login code.",
+        "difference": "The task is to write a rule for a team of experts, and not to recognize a barrier in a request to an AI tool. The deciding fact is that two readers sort the same cases differently, and not that a payment rule is absent from a request.",
+        "stopsWhere": "It gives no advice when no single fact separates the cases, such as a choice between two logo designs. There, examples help more than a yes-or-no fact.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "explanationKey": "FM33vQUqCftS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Acceptance by a program does not show that the content is right. Plan the work from the rate of correct results, and measure it against a record that the tool did not make.",
+        "situation": "A company imports 2,000 supplier addresses that a tool read from paper forms. The database accepts all of them. A clerk compared 50 with the paper forms and found that 10 have a wrong street. The manager must decide if the parcels can go out now.",
+        "action": "Do not send the parcels because the import had no error. Expect about 400 wrong addresses from the sample, and check the rest against the paper forms first.",
+        "difference": "The task is a decision to release a shipment, and not a plan of repair hours for scripts. The deciding fact is a sample that a person compared with paper forms, and not a published rate for one complex prompt.",
+        "stopsWhere": "It gives no advice when no rate of correct results and no independent record exist, such as a forecast of next year. Then there is nothing to plan from or compare with.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "explanationKey": "QdwPcFYrxqao",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The reason why a person does the work decides how much of it to automate. Automate when only the product counts, and leave the step to the person when the step itself is the aim.",
+        "situation": "A senior developer can write a database migration in ten minutes. A new colleague joined to take over the migrations next month, and she asked to learn them. This migration is not urgent.",
+        "action": "Let the new colleague write the migration, and have the senior developer review it.",
+        "difference": "The task is to divide work between two people, and no AI tool is present. The deciding fact is a planned handover of a duty, and not a wish to practice at an event beside a table with a deadline.",
+        "stopsWhere": "It gives no clear advice when one person has both aims, such as a novice who wants to learn and must deliver tonight. The principle does not say which aim wins.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the idea, but the second gives only the aim of table 1. The fact that decides against a tool at both tables, \"At table 2, the aim is to practice code repair\", comes only in the fourth sentence.",
+          "suggestedFix": "Name both aims in the second sentence: the product at table 1, and the practice of code repair at table 2."
+        }
+      ]
+    }
+  ]
+}

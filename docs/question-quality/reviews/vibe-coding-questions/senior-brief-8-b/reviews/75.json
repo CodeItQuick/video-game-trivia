@@ -1,0 +1,106 @@
+{
+  "questionKey": "Nd9NBARaHbjh",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The four known tax rules are correct and pass your tests. With one hour of an expert, what gives the best chance to find a sale that the page taxes wrongly?",
+  "inferredObjective": "The player spends expert time on cases outside the own specification and not on a repeat of tests that already pass.",
+  "givenInformation": [
+    "You gave the AI four tax rules",
+    "The tax office confirmed each rule",
+    "Hand calculations for each rule matched the page",
+    "The bookkeeper has one hour",
+    "The aim is to find sales with a wrong tax"
+  ],
+  "explanationOnly": [
+    "Examples of a missing rule, such as a different rate for food eaten on the premises"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The rules and their use are already checked. Nobody checked if four rules are all the rules, and the bookkeeper knows sales that you did not think of.",
+  "confidence": 0.95,
+  "inferredConcept": "Tests that come from your own specification cannot show what the specification omits, so use outside knowledge for the omissions.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "You gave it four tax rules",
+    "the tax office confirmed each of them",
+    "You worked out sales for each rule by hand, and the page was right",
+    "You want to find sales with a wrong tax"
+  ],
+  "assumedKnowledge": [
+    "A confirmation of each rule does not confirm that the set of rules is complete",
+    "A bookkeeper knows tax cases that a bakery owner can miss"
+  ],
+  "assumptions": [
+    {
+      "text": "The tax office confirmed that each rule is right, and not that the list is complete.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A bakery can have sales that fall under a rule outside the four.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "General knowledge of sales tax settles it, because rates often depend on the product and the type of sale."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The page can still have a fault inside one of the four rules, so more cases for them are the target.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words 'You worked out sales for each rule by hand, and the page was right' show that this area is already tested."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "You are not a tax expert, so a second calculation can find an error in your expected values.",
+      "assumptions": [
+        "You and the page made the same error"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two independent results already agree on confirmed rules, so a third calculation of the same sales finds little.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The untested risk is a sale that none of the four rules covers. The bookkeeper can name such sales quickly, and you can try them yourself.",
+      "assumptions": [
+        "The list of rules can be incomplete"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only use of the hour that goes outside the rules that you already know.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "New sales from an expert can hit a combination that your own examples missed.",
+      "assumptions": [
+        "The page applies a known rule wrongly in some case"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It stays inside the four rules that already pass, and it cannot show a missing rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Extreme amounts often show faults in rounding or in limits.",
+      "assumptions": [
+        "The tax of a bakery sale changes at large amounts"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the setup suggests a limit by amount or very large bakery sales, and you can try amounts without an expert.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

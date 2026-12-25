@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "sameConcept": true,
+      "reason": "Both objectives are about a business word that the app reads differently from the person, and both ask the player to pick the wording that fixes its meaning. The written one names the conflict of meanings, and the blind one names the concrete example with a day and a time that resolves it. The text tests this: the shop counts from 6 pm plus one hour, the app counts from midnight, and the player chooses the sentence that states the shop's moment. The player chooses an action for a case with stated limits, so `practical-application` fits. The answer comes from the stated facts, and the wrong answers fail on substance: two keep the midnight start of the app, and one leaves the rule of this shop unstated.",
+      "flags": []
+    }
+  ]
+}

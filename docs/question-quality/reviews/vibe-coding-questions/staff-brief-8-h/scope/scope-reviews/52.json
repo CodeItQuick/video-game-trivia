@@ -1,0 +1,97 @@
+{
+  "questionKey": "BpdHVjrjQ0YW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four researchers in a lab who built scripts with AI.",
+      "inEvidence": "527 accounts from a 2025 survey of researchers who write code.",
+      "standing": "match",
+      "explanation": "The scenario uses researchers who code with AI, which is the surveyed group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each researcher describes the check of the script and the confidence in it.",
+      "inEvidence": "Survey accounts of the check strategy and of the confidence in the check.",
+      "standing": "match",
+      "explanation": "Each note holds the same two items that the survey collected: what was done, and how sure the person is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Confidence is no guide to the kind of check, so the player reads the check itself. The weakest check is a run with no error.",
+      "inEvidence": "Confidence tracks trust in the tool and in oneself, 'not the strategy used'.",
+      "standing": "match",
+      "explanation": "The claim supports the first part. It does not rank a plain run below a comparison with known results. The setup supplies that fact as its own premise, 'A script can run with no error and still give a wrong result', and does not credit it to the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Confidence 'went with their trust in the tool and in themselves, and not with the kind of check'.",
+      "inEvidence": "'confidence in the check tracks confidence in the tool and in oneself, not the strategy used'.",
+      "standing": "match",
+      "explanation": "The setup gives the same relation and the same absent relation. The notes also pair 'very sure' with a good check in one case, so high confidence is not shown as a bad sign.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names a 2025 survey of researchers.",
+      "inEvidence": "Tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The year and the group are present, and the choice of note does not depend on a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Picks the script with the weakest check, and does not say that its result is wrong.",
+      "inEvidence": "Moderate grade, survey accounts.",
+      "standing": "match",
+      "explanation": "The words 'can run' and 'the weakest check' express a risk and a priority. They do not express a sure fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The confidence 'went with' the trust.",
+      "inEvidence": "Confidence 'tracks' confidence in the tool and in oneself.",
+      "severity": "none",
+      "explanation": "The phrase 'went with' is an association, as in the claim. Nothing says that trust produces the confidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player judges four single notes.",
+      "inEvidence": "A relation across 527 accounts.",
+      "severity": "none",
+      "explanation": "The choice uses the check that each note describes. It does not derive the trust or the error of a person from the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'A script can run with no error and still give a wrong result.'",
+      "inEvidence": "No rate of wrong results is in the claim.",
+      "severity": "none",
+      "explanation": "The word 'can' states a possibility only, and no frequency is invented.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No script is known to be wrong.",
+      "inEvidence": "Survey accounts and no scores of systems.",
+      "severity": "none",
+      "explanation": "The task is to select a script for a second test, and not to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Researchers in a lab with AI tools.",
+      "inEvidence": "Researchers with tools of 2025.",
+      "severity": "none",
+      "explanation": "The group in the scenario is the surveyed one, and the question does not extend the relation to other developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

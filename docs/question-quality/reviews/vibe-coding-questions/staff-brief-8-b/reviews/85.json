@@ -1,0 +1,105 @@
+{
+  "questionKey": "5SIHkBT/M1nd",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A review starts only when the author uses a label, and two authors use the label differently. Which of their four files does nobody read before use?",
+  "inferredObjective": "The player can trace how a review rule that depends on an undefined label lets the riskiest file through.",
+  "givenInformation": [
+    "A second developer reads each file that its author calls \"vibe coded\".",
+    "Nobody defined the words.",
+    "Kim reads and adapts all AI code and calls all of it vibe coded.",
+    "Lou accepts all code unread and uses the words only for throwaway work.",
+    "Each of them delivers a chart for one meeting and a payment rule for the shop."
+  ],
+  "explanationOnly": [
+    "Studies of vibe coders found two ways of working."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Lou does not read his code. A payment rule for the shop is not throwaway work, so he does not use the label and no second developer reads it. Each other file has at least one reader.",
+  "confidence": 0.97,
+  "inferredConcept": "A control that depends on a self-chosen, undefined label fails where people understand the label differently.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "each file that its author calls \"vibe coded\"",
+    "Lou accepts all code unread, and he uses the words only for throwaway work",
+    "a chart for one meeting and a payment rule for the shop"
+  ],
+  "assumedKnowledge": [
+    "A chart for one meeting is throwaway work, and a payment rule is not."
+  ],
+  "assumptions": [
+    {
+      "text": "Lou sees the chart for one meeting as throwaway work, and the payment rule as lasting work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The second developer reads only files with the label.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Payment work is urgent and Kim already adapted it, so the team can skip the second read.",
+      "assumptions": [
+        "The review is skipped."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Kim reads the file herself, and her label also sends it to a second developer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A chart for one meeting looks harmless, so people use it at once.",
+      "assumptions": [
+        "Nobody spends time on a small chart."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Kim reads all AI code, so a person read the chart before its use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The author accepts it unread, and the missing label keeps the reviewer away.",
+      "assumptions": [
+        "A payment rule for the shop is not throwaway work."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only file that lacks both a reading author and the label.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Lou does not read it, and a throwaway chart seems the least likely file to get a review.",
+      "assumptions": [
+        "The team reviews by importance and not by the label."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Lou calls throwaway work vibe coded, and that label triggers the second developer.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Studies of vibe coders found two ways of working, and your team has both\" adds nothing to the answer, because the next two sentences describe how Kim and Lou work.",
+      "recommendation": "Delete the sentence, or move it to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

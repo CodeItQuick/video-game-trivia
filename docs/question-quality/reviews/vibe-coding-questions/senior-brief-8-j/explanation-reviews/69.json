@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dzLO0M+DgV8p",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test result supports a plan only when the plan starts from the same condition as the test.",
+    "situation": "A vendor test shows that a support chatbot answers well when it reads a complete, current help center. A manager wants to buy it to cut ticket volume next month. The company's help pages are three years old and describe screens that no longer exist.",
+    "action": "Do not expect the result of the test from a purchase now. First bring the help pages to the condition of the test, or run an own trial on the present pages.",
+    "difference": "The task is to judge a purchase from a vendor test, and nobody builds or extends an app. The deciding fact is the bad state of the input documents, and not the offer of a working base.",
+    "stopsWhere": "It gives no advice when no plan can start as the test did, or when the start is the same but another condition differs, such as the size of the task. A matching start alone does not make the result hold.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the copy of the neighbor choir gives you one\" points to the marked plan, and the direction of the finding is kept: a stable app is the easier start.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the copy, the single request for three parts, the new member list and the three models, which are the four displayed plans. The name and the size of the benchmark are given as background to the finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the match of the start: the models began with a stable app, and the copied member list is the only stable app that the choir can begin with.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants the AI to make the member list first reads that this list \"also begins at zero, so the first step is the harder task too\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is one sentence, \"The models did better when they began with a stable app\", which agrees with the claim. The rule on the same starting point is worded as reasoning about benchmarks, and the advice stands apart after \"Next time\". The count of nine models is not in the claim text shown here, but it describes the study and widens no conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the single source and year, \"ViBench of 2026\", and says that the benchmark \"does not say how well the copy fits your choir\". That is the limit that matters for the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look for a working base that you can use\" before a request for a whole app, and to read what the base stores first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The offer of a working, unchanged member list and the empty start of the choir are in the setup. The explanation uses no other fact of the choir.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says which start was easier and gives no story for why the models did better there.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is a general idea about when a benchmark supports a plan, and not a report of the study. The second gives the deciding fact, that only the neighbor's copy is a stable app.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule on the same starting point decides whether a vendor's chatbot test applies to a company with old help pages, which is a different task.", "suggestedFix": "" }
+  ]
+}

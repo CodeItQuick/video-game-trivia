@@ -1,0 +1,117 @@
+{
+  "questionKey": "4iQSWXcsWx/E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One table must deliver a label app tonight, and the other table wants to practice repair. For each table, does the tool or do the people fix a broken rule?",
+  "inferredObjective": "The player sets the share of work of an AI tool by the goal of the people: a result or practice.",
+  "givenInformation": [
+    "Written rules decide if a label is accepted.",
+    "The tool finds and corrects a broken rule without help.",
+    "Professionals at table 1 must deliver tonight.",
+    "Novices at table 2 have no deadline and want to practice code repair themselves."
+  ],
+  "explanationOnly": [
+    "The 2026 survey about the reasons of novices and professionals."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Table 1 needs a fast accepted result, and the tool can give it. Table 2 wants to do the repair, so the people must write it.",
+  "confidence": 0.97,
+  "inferredConcept": "Automate a step when the result is the goal, and keep it manual when practice of that step is the goal.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The tool can find a broken rule and correct it without help",
+    "must deliver tonight",
+    "they want to practice code repair themselves"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The rules fully define an acceptable label, so table 1 needs no correction by hand.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A correction by the tool is faster than one by the professionals.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Professionals are responsible for delivered code, so they write each correction themselves.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The customer 'accepts every label that meets the rules', the tool corrects 'without help', and the deadline is tonight."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Professionals keep control of what they ship, and novices get their practice.",
+      "assumptions": ["The time tonight is enough for corrections by hand."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Work by hand slows table 1 and gives no benefit, because the rules decide acceptance and the tool can meet them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Speed goes to the table with the deadline, and the exercise goes to the table that wants it.",
+      "assumptions": ["The tool corrects reliably against the rules."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It serves the stated goal of each table.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tool is able to do all corrections, so both apps become correct fast.",
+      "assumptions": ["Table 2 wants a finished app."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It takes away the repair that the novices want to practice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Experts can repair code well, and novices need the help of the tool.",
+      "assumptions": ["Skill and not the goal decides who writes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It slows the table with the deadline and removes the practice from the other table.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "'A customer wrote down each rule' for both tables, then 'Novices at table 2 have no customer'"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the novices 'want to practice code repair themselves'. This drops C and D at once, because both give the repair at table 2 to the tool. Only A stays as a wrong answer that a person with some knowledge can pick.",
+      "recommendation": "Give the goal of table 2 less directly, for example as a skill that the novices must show later without the tool, so that the player must work out who writes the correction."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The text first gives one customer and her rules for the app of both tables, and then says that table 2 has 'no customer'. I read this twice to see that she is the customer of table 1 only.",
+      "recommendation": "Say that the customer belongs to table 1 and that table 2 only uses the same rules."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The last sentence, 'This fits a 2026 survey', repeats the goals that the setup already gives for each table. The answer does not need it.",
+      "recommendation": "Move the survey to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

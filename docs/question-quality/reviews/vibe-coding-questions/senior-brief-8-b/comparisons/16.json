@@ -1,0 +1,7 @@
+{
+  "questionKey": "TJGFSfozPbKB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The reviewer calls it an undeclared transitive dependency, and the author calls it a package that an older version of another package brought along. These are the same concept. The player reads the constant list and the two logs and goes back to the cause of the missing package, so diagnosis fits. The question uses no special term that the player must know, and the logs give a reason against each other cause.",
+  "flags": []
+}

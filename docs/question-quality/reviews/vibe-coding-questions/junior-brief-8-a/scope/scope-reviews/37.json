@@ -1,0 +1,100 @@
+{
+  "questionKey": "ynoU5KB8uHVX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The owner of a sign-up form for a bakery. The setup does not mention AI.",
+      "inEvidence": "Vibe coders: practitioners in grey literature, students on Replit and participants of a hackathon.",
+      "standing": "wider",
+      "explanation": "Nothing in the setup says that the form was generated or that the reader is a vibe coder, so the statement applies to any form and any tester.",
+      "suggestedFix": "Say that an AI tool built the sign-up form."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ten tests are done, and one more test must be selected by the cost of a failure.",
+      "inEvidence": "Builders run the app, often skip quality assurance, or give the checks back to the AI.",
+      "standing": "different",
+      "explanation": "The person in the scenario tests with care and weighs costs. The studies describe people who often do not test. The choice of a next test was not studied.",
+      "suggestedFix": "Use a scenario in which the builder only ran the app once, and ask what stays unchecked."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which sign-up case can reveal the most expensive failure.",
+      "inEvidence": "How builders verify, and how rarely they analyze or edit the code.",
+      "standing": "different",
+      "explanation": "The claim reports verification habits. It gives no result about repeated addresses, lost orders or the value of a test case.",
+      "suggestedFix": "Name a claim about risk-based selection of tests or about failures with duplicate records."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A higher cost of failure must lead the choice of the test.",
+      "inEvidence": "A description of what builders do, with no comparison of better and worse checks.",
+      "standing": "different",
+      "explanation": "The claim says what people do and not what they get from a better selection. It supports no order between the four sign-ups.",
+      "suggestedFix": "Name a claim that links the cost or the risk of a failure to the choice of a test."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No study, tool or year is named.",
+      "inEvidence": "Grey literature, students and a hackathon, with models not named.",
+      "standing": "match",
+      "explanation": "The limits concern whose habits were seen. The question reports no habit, so a missing limit does not mislead a player about them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One sign-up is the right last test, because it can put the paid orders in danger.",
+      "inEvidence": "Moderate grade, with no data on the effect of a repeated address.",
+      "standing": "wider",
+      "explanation": "The answer needs the fact that a second sign-up with the same address can replace or damage the existing account. Neither the setup nor the claim gives that fact.",
+      "suggestedFix": "Add to the setup that the form saves each account under its email address, and name a claim that supports the choice."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\", \"hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A repeated address is implied as a way to lose paid orders.",
+      "inEvidence": "No association between a repeated address and a loss.",
+      "severity": "none",
+      "explanation": "The question does not raise an association of the claim to a cause. The link is not in the claim at all, and the outcome and the certainty record this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One bakery and its form.",
+      "inEvidence": "Habits of groups of builders.",
+      "severity": "none",
+      "explanation": "The question does not say that this owner has the habits of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks what to try, and gives no frequency.",
+      "inEvidence": "Quality assurance is \"often skipped\".",
+      "severity": "none",
+      "explanation": "The word \"often\" is not turned into \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The form passed its tests, and no failure is explained.",
+      "inEvidence": "No benchmark or corpus of failures.",
+      "severity": "none",
+      "explanation": "There is neither a failure nor a measured difference to misuse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Any owner of a sign-up form.",
+      "inEvidence": "Practitioner sources, students and hackathon participants.",
+      "severity": "none",
+      "explanation": "The question does not apply the finding about verification habits to a new group, because it does not state that finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

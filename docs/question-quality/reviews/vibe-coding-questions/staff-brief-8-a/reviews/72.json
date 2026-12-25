@@ -1,0 +1,42 @@
+{
+  "questionKey": "kYvqjegDwcqI",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three AI tools look good in a popular framework, but our payroll code uses a rare old one. With one expert hour and a well tested module, which experiment tells us which tool to choose?",
+  "inferredObjective": "The player can design a fair trial that uses the real conditions of the work and a check that covers every candidate.",
+  "givenInformation": [
+    "The demo apps used a popular framework",
+    "The payroll code uses an old framework that few people know",
+    "The one expert has one hour, and one module review takes an hour",
+    "One old module has 60 automatic tests that check each required result",
+    "The module can be removed from a test copy"
+  ],
+  "explanationOnly": ["The demo apps show little about work in the old framework"],
+  "selectedAnswer": "A",
+  "selectedReason": "The trial uses the framework of the real code, and the automatic tests compare all three tools with no expert time.",
+  "confidence": 0.96,
+  "inferredConcept": "Evaluate candidates on a representative task with the same objective check for each one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Your payroll code uses an old framework", "a review of one generated module takes him an hour", "they check each result that it must give"],
+  "assumedKnowledge": ["Skill in a popular framework does not prove skill in a rare one"],
+  "assumptions": [
+    { "text": "The 60 tests check every result that the module must give.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool must later write code in the old framework.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI tools often do worse in a framework with few public examples.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each tool gets the same real job in the real framework, and 60 tests give a comparable score for each.", "assumptions": ["The tests can run on the test copy"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the real work and compares all three tools inside the limits of the setup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tests check the payroll logic of all three tools on a real module.", "assumptions": ["The framework has no effect on the quality of the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "The demos already showed work in the popular framework, and the payroll code does not use it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only expert can score short answers from three tools in an hour, and the topic is the correct framework.", "assumptions": ["Good answers predict good code"], "contradictsScenario": false, "standing": "wrong", "reason": "Answers about a framework are weaker evidence than working code that passes 60 tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An expert sees problems of style and maintenance that tests cannot see, and the framework is correct.", "assumptions": ["One reviewed module says something about the other two tools"], "contradictsScenario": true, "standing": "wrong", "reason": "His hour covers one of the three modules, so the trial cannot compare the tools.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How well the trial compares the three tools on the kind of code that payroll needs", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

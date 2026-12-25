@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202793403",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "intent": {
+        "learningObjective": "Choose a working base to extend before a build from zero, when a stable base is available.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a copy of a working app is a starting point that an AI tool can extend"
+        ],
+        "essentialContext": [
+          "Decisive clue: a member list that works is available as a copy",
+          "nobody changes the copy now, so it is stable",
+          "models extended a stable app more easily than they built the same app"
+        ],
+        "misconceptionTested": "a new app must begin with a new request to the AI",
+        "evidenceClaimIds": [
+          "vibe_coding-16"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An AI model builds best when it sees the whole app in one request.",
+            "whyPlausible": "One request does tell the model how the parts belong together.",
+            "whyIncorrect": "This is a build from zero, which was the harder task in the benchmark.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A build in steps is the same as an extension of a stable app.",
+            "whyPlausible": "The later steps do extend a list that exists by then.",
+            "whyIncorrect": "The list itself is built from zero, although a working one is available.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More models make up for a harder task.",
+            "whyPlausible": "The best of three tries is often better than one try.",
+            "whyIncorrect": "Each of the three models still builds the whole app from zero.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

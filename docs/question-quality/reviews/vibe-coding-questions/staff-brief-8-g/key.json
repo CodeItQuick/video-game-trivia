@@ -1,0 +1,288 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Clean for Each App"
+      ],
+      "intent": {
+        "learningObjective": "Predict which missing packages stay hidden when several apps start on one computer in turn.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an app needs packages as well as its own code",
+          "a package that is installed for a whole computer is there for each app"
+        ],
+        "essentialContext": [
+          "Decisive clue: he installs each missing package for the whole computer before he starts the next app",
+          "many of the apps use the same packages",
+          "in the study, each app got a clean environment of its own",
+          "missing packages or settings caused half of the failures in the study"
+        ],
+        "misconceptionTested": "a computer that was empty at the start is a clean test for each app",
+        "evidenceClaimIds": [
+          "vibe_coding-65"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A new computer stays a clean test for each app.",
+            "whyPlausible": "The computer was as empty as an environment of the study when he began.",
+            "whyIncorrect": "He installs packages on it after each stop, so only the first app surely meets an empty computer.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A careful record of each stop contains each fault.",
+            "whyPlausible": "He does miss no app that stops.",
+            "whyIncorrect": "An app that finds the package of an earlier app does not stop, so he does not list it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Many apps on one computer always cause more missing parts.",
+            "whyPlausible": "Apps on one computer do sometimes disturb each other.",
+            "whyIncorrect": "Many of these apps use the same packages, so an install for one app fills a gap for another.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "New Error Text"
+      ],
+      "intent": {
+        "learningObjective": "Choose between a stop and one more attempt by what the last attempt showed.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an error text can name the file that a program needs",
+          "a program can stop at a later step after a repair"
+        ],
+        "essentialContext": [
+          "Decisive clue: the error text names a file that you did not know about",
+          "in the study, the later attempts came with feedback",
+          "the exercise is small and of the same kind as in the study",
+          "your guide suggests a stop, and it permits exceptions"
+        ],
+        "misconceptionTested": "the number of attempts decides if a request is a loop",
+        "evidenceClaimIds": [
+          "vibe_coding-90"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Two failures prove that the AI is not able to do the task.",
+            "whyPlausible": "A limit of two attempts does stop many useless loops.",
+            "whyIncorrect": "In the study, later attempts with feedback solved exercises of this kind, and you now have new feedback.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Enough attempts always lead to a correct program.",
+            "whyPlausible": "The study does show more solved exercises after up to seven attempts.",
+            "whyIncorrect": "The researchers gave feedback after failures. They did not only repeat the request.",
+            "evidenceClaimId": "vibe_coding-26"
+          },
+          {
+            "optionId": "e",
+            "misconception": "A new error means that the last repair made the program worse.",
+            "whyPlausible": "A repair does sometimes add a new fault.",
+            "whyIncorrect": "The first version fails too, and a return to it throws away the name of the file.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a missed fault as a part that went to a tester who could not recognize it.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a developer can check who can open stored data"
+        ],
+        "essentialContext": [
+          "Decisive clue: the vet tested the storage, and the developer tested the order of the animals",
+          "only the vet can judge how sick an animal is, and she knows it from her work",
+          "both faults were present for the full day",
+          "groups rated such software alike, and their capacity to check it differed"
+        ],
+        "misconceptionTested": "a fresh pair of eyes and an honest high rating show that a part works",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More time shows a fault to any tester.",
+            "whyPlausible": "Longer tests do meet more cases.",
+            "whyIncorrect": "The cow stood last for the full day in front of the developer, and only the vet can judge how sick it is.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Faults that two testers miss lie where the parts meet.",
+            "whyPlausible": "Split tests do often miss the connection between parts.",
+            "whyIncorrect": "The wrong order is inside one part, and the open numbers are inside the other part.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "One shared scale makes the ratings show the faults.",
+            "whyPlausible": "Two people do often mean different things with one number.",
+            "whyIncorrect": "Neither tester recognized the fault, so another scale has nothing new to score.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "C4dqu80fSCLF",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Equal Scores"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why equal scores on single functions did not show a difference on a whole app.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an app consists of functions that pass data to each other"
+        ],
+        "essentialContext": [
+          "Decisive clue: each function of the cheap version gives the correct result when it runs alone",
+          "the short tasks ask for one function",
+          "the app of the cheap version passes one of ten checks, and the app of the expensive version passes four",
+          "both versions got the same request and the same checks"
+        ],
+        "misconceptionTested": "almost equal scores on short tasks mean almost equal whole apps",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A bad app shows that the model writes worse functions than its score says.",
+            "whyPlausible": "A published score can be higher than the result on your own code.",
+            "whyIncorrect": "Each function of this app gives the correct result when it runs alone.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A whole app fails only because small error rates add up.",
+            "whyPlausible": "With hundreds of functions, a rate of two percent does give some wrong ones.",
+            "whyIncorrect": "No function of this app is wrong, so there are no small errors to add.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A different result for the same request is a fault of the request.",
+            "whyPlausible": "The colleague did write the request for the expensive version.",
+            "whyIncorrect": "The functions are correct, so the cheap version understood what each one must do.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "A/ehGmyy5Rf9",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Open Checks"
+      ],
+      "intent": {
+        "learningObjective": "Choose the moment for a reminder from the place of the long waits in a session with an agent.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "a person can forget a plan during a break"
+        ],
+        "essentialContext": [
+          "Decisive clue: turns end quickly, and the long waits are pauses after them in which the user is idle",
+          "people know the check only when they see the change at the end of the turn",
+          "after a long wait, people often forget the check"
+        ],
+        "misconceptionTested": "the long wait in a session is the wait for the agent",
+        "evidenceClaimIds": [
+          "vibe_coding-49"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The long waits of a session are waits for the agent.",
+            "whyPlausible": "A person who waits for a tool does have time for a question.",
+            "whyIncorrect": "The turns end quickly, and the person cannot see the change before the turn ends.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only the long break of a night makes people forget.",
+            "whyPlausible": "A morning list does help many teams to start the day.",
+            "whyIncorrect": "The pauses between turns come back all day, and this reminder covers none of them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A reminder works best when the person is active again.",
+            "whyPlausible": "A person who types does look at the screen.",
+            "whyIncorrect": "The next message comes after the pause, when the check is often forgotten.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EMBbUr/d8JQe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An input reveals a misread rule only if the intended rule and the built rule give different results for it.",
+    "situation": "A calendar tool must send a reminder 24 hours before a meeting. You suspect that it sends the reminder at the same clock time on the day before. You have test meetings in ordinary weeks and one on the day after the clocks change.",
+    "action": "Use the meeting after the clock change, because only there do 24 hours and the same clock time on the day before give different moments.",
+    "difference": "The task is to confirm a suspicion about time and not to find an order with a wrong price. The deciding fact is a change of the clock, and not a mix of items that count together.",
+    "stopsWhere": "When nobody suspects a specific wrong rule, there is no second rule to compare with, so the principle does not name the input. The tip to mix the things that count together helps only for rules that count.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Six red and six blue candles make twelve, so your rule takes 10% off. No color reaches ten, so the page charges the full price\" gives a wrong price for the marked order only.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the four displayed orders and the three red tests of the setup, by their content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It applies both rules to the order and shows that the results differ.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Ten red candles with one blue is tempting because it mixes colors and passes ten. The text says that it gets \"the discount under both rules\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"choose an order that mixes the things that your rule counts together\" and to calculate its price by hand.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both rules, the limit of ten and the one-color tests are in the setup. The explanation adds only sums.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A test shows a misread rule only when the right rule and the wrong rule give different answers\", and then gives the total of twelve that decides the case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an input on which two rules differ selects the test for a reminder tool, where nothing is counted or priced.", "suggestedFix": "" }
+  ]
+}

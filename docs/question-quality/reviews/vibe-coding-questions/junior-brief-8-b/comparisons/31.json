@@ -1,0 +1,7 @@
+{
+  "questionKey": "spUc6iMa+GIU",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask when a build is large enough in separate parts to gain from checked steps. The written one names the opposite case, a tool that one look can check, and the blind one names the parts that can fail separately. The question asks which change makes the plan \"useful\", so the player shows where the idea starts to apply, and conceptual-understanding fits. The player must see that an average of past marks adds steps, which is the written knowledge.",
+  "flags": []
+}

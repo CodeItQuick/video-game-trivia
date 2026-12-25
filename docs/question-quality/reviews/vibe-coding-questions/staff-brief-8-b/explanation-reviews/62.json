@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Pz+vVl6Kp4ef",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A rehearsal gives proof only for the conditions that it copies, so copy the condition that will be different on the real day.",
+    "situation": "A shop tests its payment page before a sale. The test runs at night from the office network with ten orders, and it passes. On the sale day, 5,000 customers come from phones within one hour.",
+    "action": "Do not accept the night test as proof for the sale. Run a test with the expected number of orders in one hour, from phones outside the office network.",
+    "difference": "The task is a load test before a sale, not a handover between two people. The deciding fact is the number and origin of the customers, not a login code that goes to a person who leaves.",
+    "stopsWhere": "When the future condition is unknown or too dangerous to copy, such as a real fire in a data center, the principle does not say which partial rehearsal is sufficient.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"A borrowed laptop asks for the code now\", which is the reason to choose the exercise on a borrowed laptop.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks about Lena, Pavel, the login code, the new laptop and the three displayed alternatives. It uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the future state, \"a new laptop and no Pavel\", with the code at a first login, and shows that only another laptop meets that login again.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Her laptop \"is past that login, so each exercise on it hides the problem\", and the next sentence applies this to \"a larger repair\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so no advice can read as a result of one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list `evidence` is empty, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable step: rehearse \"on a device that never touched the app, and let the builder stay silent\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The code at the first login, the phone, the help of Pavel, his departure and the new laptops are in the setup. The move of the account to another phone is a proposed repair, not a hidden fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text explains how a login behaves on a device, which is subject knowledge. It gives no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A rehearsal only proves something about the conditions that it copies\", and the second sentence gives the new laptop and the absence of Pavel.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of copied conditions decides that a small night test is not proof for a sale day, which has no handover and no login in it.", "suggestedFix": "" }
+  ]
+}

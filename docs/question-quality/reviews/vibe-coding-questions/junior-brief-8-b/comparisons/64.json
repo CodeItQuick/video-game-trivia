@@ -1,0 +1,7 @@
+{
+  "questionKey": "DcPmKFT79KWf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks why notes work for the builder and fail for another person. The reviewer names the same cause, a dependency that the notes omit. The answers are four causes, and the same files, the same steps and the new laptop separate them, so diagnosis fits. The elimination uses facts and not style.",
+  "flags": []
+}

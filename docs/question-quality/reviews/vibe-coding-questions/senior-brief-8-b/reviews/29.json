@@ -1,0 +1,55 @@
+{
+  "questionKey": "/CajSFLAn7fp",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The colleague claims that a written plan causes more correct apps. Which course result is the strongest evidence for cause, and not only for a link?",
+  "inferredObjective": "The player tells a random assignment from comparisons in which better students, more effort or another year explain the result.",
+  "givenInformation": [
+    "In the study, students who coped better with setbacks also planned more.",
+    "Each student in the course builds the same kind of app with three parts.",
+    "The colleague says that the plan itself leads to more correct apps."
+  ],
+  "explanationOnly": [
+    "The study is from 2025 and watched 50 senior students.",
+    "The study shows a link between two traits and no cause."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A random choice spreads skill and persistence over both groups, so the plan is the remaining difference. In the other results, the students or the years also differ.",
+  "confidence": 0.97,
+  "inferredConcept": "Random assignment separates a cause from a trait that comes with it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "the plan itself leads to more correct apps",
+    "The students who coped better with setbacks also planned more"
+  ],
+  "assumedKnowledge": [
+    "A random assignment makes groups comparable, and a free choice does not."
+  ],
+  "assumptions": [
+    { "text": "The groups are large enough that chance does not explain the difference.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Students without a plan in the draw build the same app under the same conditions.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More plan goes with more correct apps, which looks like an effect that grows with the dose.", "assumptions": ["Detail in a plan does not depend on skill"], "contradictsScenario": false, "standing": "wrong", "reason": "Stronger students can write both better plans and better apps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Chance decides who plans, so the students with a plan are not better from the start.", "assumptions": ["The draw is fair and students follow it"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result that removes the traits of the students as an explanation.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same course with plans did better than the course without them.", "assumptions": ["Nothing else changed since last year"], "contradictsScenario": false, "standing": "wrong", "reason": "The students and the AI tools also change from year to year.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It compares students with and without a plan in the same course and the same year.", "assumptions": ["Students who choose a plan are like the others"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup already links planning to students who cope better, so a free choice mixes the two.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the result shows that the plan itself is the cause", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["A draw decides"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A draw decides who writes a plan\" uses \"draw\" for a random choice. The word also means a tie or a sketch, so some players need a moment to find the sense.",
+      "recommendation": "Write \"A random draw decides who writes a plan\"."
+    }
+  ],
+  "verdict": "keep"
+}

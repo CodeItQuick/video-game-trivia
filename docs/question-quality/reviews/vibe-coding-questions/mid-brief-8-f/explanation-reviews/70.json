@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DoMA8e2fE4f0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test is useful only if each possible cause predicts a different result. Before you run it, say what each cause predicts.",
+    "situation": "Emails from a web shop do not arrive at one customer. Either the shop does not send them, or the mail filter of the customer removes them. A colleague wants to send a second email to the same address and see if it arrives.",
+    "action": "Reject that test, because both causes predict that nothing arrives. Send the email to an address without a filter. It arrives only if the shop does send.",
+    "difference": "The task is a missing delivery with no versions and no import. The deciding fact is a filter on the side of the receiver, not data that an earlier run changed.",
+    "stopsWhere": "It gives no help when the list of causes is incomplete. A third cause can give the same result as one of the two, and then the test names the wrong one.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with data from before the import \"the two causes give different results\", and it reads both outcomes for version 6.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The laptop, the switched-off import and version 5 are the displayed tests, and the shared server is in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains that version 6 now \"can show doubles that version 7 made\", so only the older data separates the causes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To switch off the import \"changes nothing now, because it ran yesterday and its data stays\" corrects the player who chose that test.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning comes from the scenario and from logic. No research is cited.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence entry, there is no population or year to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It recommends to \"keep a copy of the data with each version that passed its check\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one import of yesterday and the shared singer data are given. The older data is named in the marked answer and is not a hidden fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That imported data stays is how software works. No study result receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the condition for a test that separates two causes. The next sentence says that both versions read data that the import already changed.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The demand for different predictions also rejects a second email to a filtered address, a task without versions.", "suggestedFix": "" }
+  ]
+}

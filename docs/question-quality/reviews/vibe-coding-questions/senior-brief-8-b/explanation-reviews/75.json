@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WX9bMtAopUqN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Checks that come from your own knowledge cannot show what you do not know. Let an expert supply the cases, and do not only let the expert confirm yours.",
+    "situation": "A team wrote a recovery plan for its database with five failure types. It rehearsed all five with success. An experienced operations engineer from another team can join for one afternoon.",
+    "action": "Ask the engineer to name failures that the plan does not list, and rehearse one of them. Do not ask for a repeat of the five rehearsals.",
+    "difference": "The task is the preparation for outages and not the check of a calculation. The deciding fact is that the list of failure types came from the team alone, and no rules or worked sales are involved.",
+    "stopsWhere": "It gives the wrong advice when the known rules are not yet confirmed or the known cases still fail. Then the time of the expert is better spent on those rules.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The bookkeeper can name a sale that needs such a rule\" describes the marked use of the hour.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the four confirmed rules, the hand-made sales, the bookkeeper and the larger amounts, and all of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains that the rules and the sales \"both come from you, so a rule that you do not know is in neither of them\". Only an outside source can reach it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Larger amounts look like a good edge test, and the text says that they \"test the arithmetic of rules that already work\". The player sees that they do not reach a missing rule.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a usable instruction: \"let the expert choose the cases, and do not only let her confirm yours\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that you gave the rules and worked out the sales. The missing rule is a possibility in the explanation and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the value of an expert for \"the thing that you cannot know is missing\". Then it says that the four rules are confirmed and followed, which leaves only the unknown rule.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea tells a team how to use an outside engineer for a recovery plan, where no calculation exists.", "suggestedFix": "" }
+  ]
+}

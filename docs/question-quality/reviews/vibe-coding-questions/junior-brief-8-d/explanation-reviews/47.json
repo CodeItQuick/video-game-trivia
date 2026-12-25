@@ -1,0 +1,26 @@
+{
+  "explanationKey": "7/8MbYrnbVZ1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A passed check proves a part only for the data that the check used. Test the receiving part with real output of the part before it.",
+    "situation": "A generated sign-up form passed its check with the name \"Anna Smith\". A label printer program passed with short names that its author typed. Next week the form will feed the printer, and customers from many countries sign up.",
+    "action": "Before the launch, sign up with real long names and names with accents, and print the labels from the stored result.",
+    "difference": "Nothing has failed yet, so the task is to choose a check and not to explain a wrong chart. The deciding fact is the length and the characters of real names, not a sort order.",
+    "stopsWhere": "It does not help when the data has the correct form and the parts fail for another reason, such as a receiver that is too slow for the number of records. A single real result passes there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"No check gave the chart a month name\" says the same as the marked answer about the months that the import writes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 01 to 12, the order of the import and the three first months of the chart. It names no answer by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the clue to the cause: April, August and December \"are the first names in the alphabet, so the chart sorts the names as words\", which a check with numbers cannot show.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It rejects a mixed order from the import directly: \"The import is not the source of the order, because it lists January first\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It mentions no study, and its conclusions come from the two checks and the chart.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Without a claim in `evidence`, no research boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Give the second part a real result of the first part, and check the joined app too\" is a clear action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the import sends names follows from \"it lists January to December\" and from the names in the new chart. The setup also says that neither part changed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is that of the chart order in the scenario, and it is a fact of sorting and not of a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that checks prove parts \"with their own test data\". The second gives the deciding contrast between 01 to 12 and names such as April.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea chooses a check for a form and a label printer before a failure, with a different property of the data.", "suggestedFix": "" }
+  ]
+}

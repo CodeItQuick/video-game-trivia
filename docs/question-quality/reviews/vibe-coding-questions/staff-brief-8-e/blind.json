@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202734351",
+  "questions": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "setup": "A delivery app shows each address in light gray on white. In the street at noon, the drivers often misread an address. In the office, they read each address correctly. The drivers and the office team have equally good eyes. For a test, your office team borrows the phones of the drivers. In the morning, the team types ten addresses into the app. At noon, they stand in the same sunny street and read all ten aloud from the screen, without a mistake.",
+      "question": "Which condition of the drivers' work is missing from this street test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The drivers read the address with weaker eyes"
+        },
+        {
+          "label": "B",
+          "text": "The drivers read the address in stronger light"
+        },
+        {
+          "label": "C",
+          "text": "The drivers read the address for the first time"
+        },
+        {
+          "label": "D",
+          "text": "The drivers read the address on a paler screen"
+        }
+      ]
+    }
+  ]
+}

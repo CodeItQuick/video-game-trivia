@@ -1,0 +1,7 @@
+{
+  "questionKey": "RWw87UsHnIXz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives describe a correction that forced the final number and left the real fault. The review adds the method, a comparison of the $50 error with the $30 payments, and this method leads to the same diagnosis. The answers are faults that explain a symptom, so the written type fits. The amounts in the setup rule out a double count, and the direction of the error rules out missing payments, so the player reaches the answer by reasoning.",
+  "flags": []
+}

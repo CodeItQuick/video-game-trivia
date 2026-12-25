@@ -1,0 +1,7 @@
+{
+  "questionKey": "4D39hQiKPFhP",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The reviewer states the idea more widely: a self-check finds only conflicts with the information that it has. The author applies it to a daily user who is not in the chat. The player does the same thing, which is to find the problem that the check misses. The mechanism in the setup decides a result, so prediction fits. The player must connect each problem to a subject of the chat, which is reasoning from stated facts.",
+  "flags": []
+}

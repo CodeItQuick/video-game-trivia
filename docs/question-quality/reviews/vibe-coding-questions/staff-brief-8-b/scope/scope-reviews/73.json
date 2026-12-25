@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZGlTdgjuyfZv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer who uses an AI chat in the code editor.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "The person is a developer with an editor chat. The law firm is a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "He asks the AI three times if the backup works, and closes the ticket after the last yes.",
+      "inEvidence": "\"Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI\".",
+      "standing": "match",
+      "explanation": "The three questions to the AI are a case of delegated validation in an IDE chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit is to hand checks to the AI and not to look at the output.",
+      "inEvidence": "Delegation \"rather than checking code and outputs themselves\".",
+      "standing": "match",
+      "explanation": "The reported habit is the measured behavior. The study did not measure if a restore proves a backup. The question does not credit that to the study, and the setup explains what a restore does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Developers hand checks to the AI in place of their own look at the output.",
+      "inEvidence": "Developers delegate to the AI rather than check themselves.",
+      "standing": "match",
+      "explanation": "The correct answer replaces delegation with a look at real restored documents, which is the opposite of the studied habit as the question asks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A study of such chats found this habit\".",
+      "inEvidence": "Sessions that were committed to public repositories, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The source of the sessions is absent, but the setup shows the habit in this developer directly, so the answer does not need a transfer from public repositories.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The study \"found this habit\".",
+      "inEvidence": "Grade moderate, 11,579 sessions and a grey literature review.",
+      "standing": "match",
+      "explanation": "The words report a found habit and give no rate that the claim does not hold.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2025 grey literature review\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The study found a habit.",
+      "inEvidence": "Logged sessions that show delegation.",
+      "severity": "none",
+      "explanation": "The setup describes behavior and does not say what the habit causes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This developer asked three times and closed the ticket.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The behavior of this person is a fact of the setup, not a conclusion from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"developers hand checks to the AI\".",
+      "inEvidence": "\"Developers in real IDE chat sessions delegate ... validation to the AI\".",
+      "severity": "none",
+      "explanation": "The sentence is as general as the claim, and it has no \"always\" or \"all\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say that the backup failed.",
+      "inEvidence": "The claim is about behavior in sessions.",
+      "severity": "none",
+      "explanation": "The question asks for a check, not for the cause of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is tied to \"such chats\" in a code editor.",
+      "inEvidence": "Two IDE tools, Cursor and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The question keeps to editor chats of developers, which is the studied type of tool and user.",
+      "suggestedFix": ""
+    }
+  ]
+}

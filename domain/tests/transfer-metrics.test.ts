@@ -56,6 +56,12 @@ describe('transferReport after a miss', () => {
         });
     });
 
+    it('counts a right answer on another question of the same scenario', () => {
+        const { transferAfterMiss } = measuresOf(wrong(NOON, DEMO), right(ONE_MINUTE_LATER, SAME_SCENARIO));
+        expect(transferAfterMiss.accuracy).toEqual({ value: 1, sample: 1, isEnough: false });
+        expect(transferAfterMiss.exclusions).toEqual({ 'no-earlier-miss': 1 });
+    });
+
     it('reads a history in any order', () => {
         const { transferAfterMiss } = measuresOf(right(ONE_MINUTE_LATER, RELEASE), wrong(NOON, DEMO));
         expect(transferAfterMiss.accuracy.sample).toBe(1);
@@ -64,7 +70,6 @@ describe('transferReport after a miss', () => {
     it.each([
         { name: 'the same question', next: DEMO, exclusions: { 'no-earlier-miss': 1, repeat: 1 } },
         { name: 'the same key with other words', next: REWORDED_DEMO, exclusions: { 'no-earlier-miss': 1, 'cosmetic-duplicate': 1 } },
-        { name: 'another question on the same scenario', next: SAME_SCENARIO, exclusions: { 'no-earlier-miss': 1, 'cosmetic-duplicate': 1 } },
         { name: 'a different objective', next: RECIPE, exclusions: { 'no-earlier-miss': 2 } },
         { name: 'words that the mapping does not hold', next: { ...RELEASE, questionText: 'Old words?' }, exclusions: { 'no-earlier-miss': 1, 'incompatible-revision': 1 } },
         { name: 'a question with no mapping', next: { questionKey: 'other' }, exclusions: { 'no-earlier-miss': 1, unmapped: 1 } },
@@ -120,15 +125,15 @@ describe('transferReport on delayed answers', () => {
         { name: 'one day', answeredAt: '2026-01-02T12:00:00.000Z', sample: 1 },
         { name: 'one millisecond less', answeredAt: '2026-01-02T11:59:59.999Z', sample: 0 },
     ])('starts at one day: $name', ({ answeredAt, sample }) => {
-        const { delayedOnNewScenario } = measuresOf(right(NOON, DEMO), right(answeredAt, RELEASE));
-        expect(delayedOnNewScenario.accuracy.sample).toBe(sample);
+        const { delayedOnNewQuestion } = measuresOf(right(NOON, DEMO), right(answeredAt, RELEASE));
+        expect(delayedOnNewQuestion.accuracy.sample).toBe(sample);
     });
 
-    it('keeps a new scenario apart from the same question', () => {
-        const { delayedOnNewScenario, delayedOnSameQuestion } = measuresOf(right(NOON, DEMO), wrong(ONE_DAY_LATER, RELEASE), right(TWO_DAYS_LATER, DEMO));
+    it('keeps a new question apart from the same question', () => {
+        const { delayedOnNewQuestion, delayedOnSameQuestion } = measuresOf(right(NOON, DEMO), wrong(ONE_DAY_LATER, RELEASE), right(TWO_DAYS_LATER, DEMO));
 
-        expect(delayedOnNewScenario.accuracy).toEqual({ value: 0, sample: 1, isEnough: false });
-        expect(delayedOnNewScenario.exclusions).toEqual({ 'no-earlier-answer': 1, repeat: 1 });
+        expect(delayedOnNewQuestion.accuracy).toEqual({ value: 0, sample: 1, isEnough: false });
+        expect(delayedOnNewQuestion.exclusions).toEqual({ 'no-earlier-answer': 1, repeat: 1 });
         expect(delayedOnSameQuestion.accuracy).toEqual({ value: 1, sample: 1, isEnough: false });
         expect(delayedOnSameQuestion.elapsed.medianMs).toBe(86_400_000);
     });

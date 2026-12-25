@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "setup": "A vet and a developer build an app with an AI tool. One part puts the sickest animals first. The other part stores the phone numbers of the owners. Only the vet can judge how sick an animal is. The vet tests the storage and the developer tests the order, each for a full day. Both give nine of ten. All that day, a dying cow stood last, and strangers could open the numbers. In a 2026 survey, non-coders and professional developers rated such software alike, but their capacity to check it differed. It did not study knowledge of animals.",
+      "question": "What best explains why two high ratings came with two serious faults?",
+      "correctAnswer": "Each tester got the part whose faults the other one can recognize",
+      "wrongAnswers": [
+        "Each tester had too little time to meet the fault in the part",
+        "Each tester saw one part, and the faults lay between the parts",
+        "Each tester scored by a different standard, so a nine meant two things"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "setup": "On short tasks that ask for one function, an expensive AI version scores 99 percent and the cheap version 98. A colleague let the expensive one build your kayak rental app, and it passed four of ten checks. The team took the cheap version because of the small gap. From the same request, its app passes one of the ten checks. You run each of its functions alone, and each one gives the correct result.",
+      "question": "Why did the short tasks give no warning about the kayak rental app?",
+      "correctAnswer": "They never test a whole app with all its functions together",
+      "wrongAnswers": [
+        "They hide how often the cheap version writes a wrong function",
+        "They hide that one lost point adds up over many functions",
+        "They never test a request that was written for another version"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "setup": "In 2026 records of coding agents, a turn of the agent ended quickly. The long waits were pauses of minutes between turns, when the user was idle. The sessions of your team have the same pattern. People see a change when the turn ends, and only then do they know which check it needs. After a long wait, they often forget this check. You can add one reminder. It asks the person which check is still to do, and it saves the answer for later.",
+      "question": "At which moment does the reminder come before the long wait, when people already know the check?",
+      "correctAnswer": "As soon as the agent reports that it is done",
+      "wrongAnswers": [
+        "While the agent still works on the change",
+        "When a person opens the project in the morning",
+        "When a person types the next message to the agent"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    }
+  ]
+}

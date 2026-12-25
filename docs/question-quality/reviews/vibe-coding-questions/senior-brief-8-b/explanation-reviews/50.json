@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DBbfXsad/DVh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The person who notices a wrong value often cannot correct it. Follow the value to its source, and ask the person who knows that source.",
+    "situation": "A sales manager sees that the sign-up chart fell by half on Tuesday, although the number of new contracts did not change. The chart reads events from the mobile app. The mobile developer released a new version of the app on Tuesday, and the chart team changed nothing.",
+    "action": "Ask the mobile developer what the app now sends as a sign-up event, before anybody changes the chart.",
+    "difference": "The task is to find the cause of a sudden drop in a chart, and not to convert stock numbers. The deciding fact is a release on the day of the drop, and not an unknown unit behind each number.",
+    "stopsWhere": "It gives no advice when nobody knows the source, for example an old system with no owner. Then the team must learn the meaning from samples.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It ends its argument at the marked person: \"Karl knows the system that the numbers come from\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The factors 10 and 12 follow from 4 and 40, and from 5 and 60. The \"20 of the 30 products\" follows from the ten that are not on the shelf.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the old system \"seems to count something larger than one loaf or one bottle\", so the missing fact is the meaning of the old number, which Karl knows.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked Ines reads that her counts \"show that a fault exists, but they cover only 20 of the 30 products\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. The idea about crates is marked as a guess with \"seems to\" and \"such as\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"follow a wrong number back to its source, and ask the person who knows that source\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The crate is an example of how stock systems count, and not a new fact. The origin of the numbers is in the setup: \"It copies its numbers from the old system\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no study finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the idea, but sentence two gives only the factors: \"Bread is wrong by a factor of 10 and milk by a factor of 12\". Those factors reject the multiplication by ten. The fact that decides for Karl, that the numbers come from the system that he knows, first appears near the end.", "suggestedFix": "Move \"Karl knows the system that the numbers come from\" to the second sentence." },
+    { "check": "transfers", "passes": true, "reason": "The advice to go to the source of a wrong value also tells a team whom to ask about a sudden drop in a chart.", "suggestedFix": "" }
+  ]
+}

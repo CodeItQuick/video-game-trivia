@@ -1,0 +1,51 @@
+{
+  "questionKey": "B8crCP/IeGe5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After an update with three additions, old orders disappear from the list while new ones show. Old and new differ only in that the new ones name a customer. Which part of the update causes this?",
+  "inferredObjective": "The player can match a symptom to one of several changes by the property that separates the affected records from the unaffected ones.",
+  "givenInformation": [
+    "Version 4 passed its checks",
+    "Version 5 added a login, a color theme and a date format",
+    "The list shows new orders and no old ones",
+    "Both kinds are in the same storage file",
+    "Their dates are written in the same way",
+    "Only the new orders name a customer"
+  ],
+  "explanationOnly": ["The app is for a bakery"],
+  "selectedAnswer": "B",
+  "selectedReason": "The customer name is the one difference between the visible and the missing orders. A login that selects orders by person drops each order that names nobody.",
+  "confidence": 0.96,
+  "inferredConcept": "Find a cause by the difference between the cases that fail and the cases that work",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["Only the new orders name a customer", "in the same storage file", "their dates are written in the same way"],
+  "assumedKnowledge": ["A login often filters a list to the records of the person who is signed in"],
+  "assumptions": [
+    { "text": "The login filters by the customer name on the order", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new orders in the list belong to the person who is signed in", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of whose new orders the list shows" },
+    { "text": "A theme colors old and new orders alike", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An update that reads from a new location typically shows only data written after it.", "assumptions": ["Old and new orders are in different places"], "contradictsScenario": true, "standing": "wrong", "reason": "Both kinds are in the same storage file, so the app that finds one finds the other.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Old orders have no customer, so a list for one person cannot include them.", "assumptions": ["The login selects by customer"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the only stated difference between the two groups and explains why all old orders disappear.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A changed format often breaks records from before the change.", "assumptions": ["Old dates are written in the old format"], "contradictsScenario": true, "standing": "wrong", "reason": "The dates of both kinds are written in the same way, so both are readable or neither is.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Text in the color of the page looks like a missing order.", "assumptions": ["The theme gives old orders a color of their own"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing suggests that a theme separates orders by age, and the customer difference then has no role.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with all stated facts about the old and the new orders", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Now the list shows new orders\" does not say whose orders these are. If the list shows the new orders of many customers, answer B, \"the orders of one person\", does not fit exactly. It stays the best answer, because no other one survives the facts.",
+      "recommendation": "Say that the list shows the new orders of the customer who is signed in, or test with one customer."
+    }
+  ],
+  "verdict": "keep"
+}

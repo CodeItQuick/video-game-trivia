@@ -1,0 +1,33 @@
+{
+  "questionKey": "PvOJrczbNBjV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI has the code, the wrong total and the expected total. Which extra information lets it trace the calculation to 90 euros?",
+  "inferredObjective": "The player knows that a report of a wrong calculation needs the input values, not only the actual and the expected result.",
+  "givenInformation": ["The invoice shows 90 euros and the hand calculation gives 100", "The AI has a picture of the 90 euros and the expected 100", "The picture shows no other part of the invoice", "The AI can read the code"],
+  "explanationOnly": ["The actual cause of the difference of 10 euros"],
+  "selectedAnswer": "D",
+  "selectedReason": "To follow a calculation, the AI needs the code and the values that went in. It has the code and lacks the values from the form.",
+  "confidence": 0.97,
+  "inferredConcept": "A reproducible report of a wrong result contains the inputs that produced it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["follow how the code reached 90 euros", "The picture shows no other part of the invoice", "The AI can read the code"],
+  "assumedKnowledge": ["The result of a calculation depends on its inputs, so a trace needs them"],
+  "assumptions": [
+    { "text": "The invoice total comes from the values in the form", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The browser and the screen do not change the sum", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Bug reports often ask for the browser and the screen size.", "assumptions": ["The fault is one of display"], "contradictsScenario": false, "standing": "wrong", "reason": "These details do not enter the price calculation, so the AI still cannot trace the number.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A pointer to the suspect code shortens the search.", "assumptions": ["The suspicion is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The AI already reads the code. Without the values it cannot follow the steps to 90, and a wrong suspicion can mislead it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More wrong results can show a pattern, such as a constant difference.", "assumptions": ["The pictures also show the inputs"], "contradictsScenario": false, "standing": "wrong", "reason": "More totals with no inputs repeat the gap of the first picture, and they do not explain this 90.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With these three values the AI can run the calculation step by step.", "assumptions": ["The form values feed the total"], "contradictsScenario": false, "standing": "defensible", "reason": "These are the inputs of the calculation, and nothing sent so far contains them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

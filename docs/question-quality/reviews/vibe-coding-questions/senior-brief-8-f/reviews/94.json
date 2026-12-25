@@ -1,0 +1,45 @@
+{
+  "questionKey": "H9pjwQQagecg",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "AI sessions obey a project file that nobody will update. Which sentence becomes untrue when a third station opens?",
+  "inferredObjective": "The player can find the instruction that goes stale after a known future change.",
+  "givenInformation": [
+    "Each new session follows the project file exactly",
+    "An old sentence about one station misled the sessions after a second station opened",
+    "The stations are North and South, and West opens in spring",
+    "West has the same rules as the other two",
+    "Nobody plans to edit the file at that time"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The sentence lists the two current stations by name, so sessions that follow it exactly leave West off the home page.",
+  "confidence": 0.96,
+  "inferredConcept": "Lasting instructions state rules and point to the source of a changing list, and do not copy the current values",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "follows the project file exactly",
+    "a third station, West, opens with the same rules as the other two",
+    "Nobody plans to edit the file then"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The home page must also show the bikes at West", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new station gets a row in the database", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"one station\" in answer C repeats the old fault and means that only one station exists", "answer": "C", "removedByText": true, "resolvedBy": "The words \"Each rental starts at\" limit the count to a rental, which stays true with three stations" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The file gives no names, so a session can miss that West exists.", "assumptions": ["The database is not updated"], "contradictsScenario": false, "standing": "edge-case", "reason": "It misleads only if someone opens a station without a database entry, which nothing suggests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new station sometimes starts without returns.", "assumptions": ["West has different return rules"], "contradictsScenario": true, "standing": "wrong", "reason": "West has the same rules, so \"any station\" covers it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It has the same words \"one station\" that caused the first fault.", "assumptions": ["Sessions read it as a count of all stations"], "contradictsScenario": false, "standing": "wrong", "reason": "It describes one rental, and that fact does not change with the number of stations.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two fixed names become an incomplete list on the day that West opens.", "assumptions": ["The home page covers all stations"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sentence whose truth depends on the current set of stations.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "PBUjjaWznFaB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a fault of old code from an effect that the new version left in shared data. The reviewer adds the method, old code on old data, which is the same concept in a more specific form.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Which test shows if the import or an older fault in the list page doubles the singers?\", and each answer is a test to run, such as \"Version 7, with the import switched off\". The player chooses an action in one case and does not state what an idea covers.",
+      "suggestedFix": "Change the assessment type to practical-application, and start the objective with \"Choose the test that separates\"."
+    }
+  ]
+}

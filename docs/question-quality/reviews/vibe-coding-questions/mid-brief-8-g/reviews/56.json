@@ -1,0 +1,96 @@
+{
+  "questionKey": "5PY1ZDHYSOuG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A benchmark shows that AI models which test themselves more tend to build more working apps. For which of four choices does that pattern give useful guidance?",
+  "inferredObjective": "The player can match a tendency across AI models to a decision of the same kind, and does not use it as proof about one unchecked file.",
+  "givenInformation": [
+    "An AI built the invoice export, tested it many times and reports that all tests pass.",
+    "The user did not open the exported file.",
+    "The benchmark compared 16 AI models on whole web apps and scored the apps from the outside.",
+    "Models that tested their own work more tended to build more working apps."
+  ],
+  "explanationOnly": [
+    "The exact number of models",
+    "The fact that the benchmark scored whole web apps"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The result compares models, so it can guide a choice between models. It is a tendency, so it supports a first try and says nothing certain about one export, its rows or a number of tests.",
+  "confidence": 0.95,
+  "inferredConcept": "A correlation across a group guides a choice between members of the group, but it does not verify a single result.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Models that tested their own work more also tended to build more apps that worked.",
+    "let 16 AI models build whole web apps",
+    "You have not opened the file."
+  ],
+  "assumedKnowledge": [
+    "A tendency across many cases does not prove a single case"
+  ],
+  "assumptions": [
+    {
+      "text": "The benchmark compares models with each other.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that models that tested more also tended to build more working apps."
+    },
+    {
+      "text": "A tendency is enough to choose what to try first, but not enough to skip a check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what to do with the present export, because the setup starts with it.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"this benchmark result\" and \"your work with AI\" ask for the use of the result, and the result covers models."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Limited time needs a priority, and evidence about AI quality can show where faults are.",
+      "assumptions": ["The benchmark tells which parts of an output fail"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The result scores whole apps for each model and holds nothing about rows of a file.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "This AI tested many times, and more self-testing went with more working apps, so the export is probably good.",
+      "assumptions": ["A tendency across models is enough proof for one file"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tendency allows failures, and the tests are the AI's own report. The unopened file can still be wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The result links a trait of a model to its success rate, which is the input that a choice of a first model needs.",
+      "assumptions": ["The user can choose between models"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The unit of the evidence and the unit of the decision are the same, and \"try first\" claims no more than a tendency.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More testing went with better apps, so a request for more tests can repair a faulty export.",
+      "assumptions": ["More requested tests cause better output, and the result gives a useful number"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The result shows a difference between models. It gives no number of tests and does not show that extra requested tests repair a fault.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

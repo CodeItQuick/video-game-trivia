@@ -1,0 +1,49 @@
+{
+  "questionKey": "F6oU374zY+ZT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Published evidence covers prototypes and screens well, and production use poorly. Which of four uses of the sign-in page falls in the poorly covered group?",
+  "inferredObjective": "The player can tell real daily use from a demonstration or a trial, whatever the number of people.",
+  "givenInformation": [
+    "The page worked for five testers",
+    "The most evidence was about prototypes and screens",
+    "The least evidence was about production use, work with much data, and uses where a fault can injure people"
+  ],
+  "explanationOnly": [
+    "The evidence comes from a review of published work"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Twenty members depend on the page each day for a real task, which is production use. The other three uses judge a design or show a plan.",
+  "confidence": 0.95,
+  "inferredConcept": "Real dependence on software makes a use production, and the size of the audience does not",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The most evidence was about prototypes and screens",
+    "The least was about production use",
+    "Twenty members sign in with it each day to book their training"
+  ],
+  "assumedKnowledge": [
+    "Production use means that real users depend on the software for real work"
+  ],
+  "assumptions": [
+    { "text": "Daily sign-in for real bookings is production use", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A set of 2,000 invented names is a trial of a screen and not work with much data", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The use with the most people is work with much data", "answer": "B", "removedByText": true, "resolvedBy": "The words \"with invented names, and vote on its look\", which make it a trial of a screen" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five people are a very small group for a comparison of designs.", "assumptions": ["Evidence means the number of testers"], "contradictsScenario": true, "standing": "wrong", "reason": "A comparison of designs is about prototypes and screens, where the review found the most evidence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A step from five testers to 2,000 members is a large change of scale.", "assumptions": ["2,000 invented names are much data"], "contradictsScenario": true, "standing": "wrong", "reason": "The members only judge the look with invented names, so it stays a trial of a screen.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Three hundred guests see a page that only five people tested.", "assumptions": ["A large audience makes a use production"], "contradictsScenario": true, "standing": "wrong", "reason": "The page is shown as a plan, which is a prototype.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Members need the page each day, so a fault stops real bookings.", "assumptions": ["Real daily use is production"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only use from a group with the least evidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "least", "decidedBy": "The groups of the review with the most and the least evidence", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

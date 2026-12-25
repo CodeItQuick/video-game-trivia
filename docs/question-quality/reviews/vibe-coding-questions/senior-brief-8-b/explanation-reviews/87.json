@@ -1,0 +1,26 @@
+{
+  "explanationKey": "grlteSHIdq+/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A trial is evidence for a plan only when it matches the plan in who or what does the work and in how much work there is.",
+    "situation": "A clinic plans to let its two evening receptionists scan 900 old paper files in one week on the small office scanner. The day team scanned 900 files on a rented large scanner without a problem. One evening receptionist scanned 10 files on the small scanner without a problem. There is one evening left for a trial.",
+    "action": "Let the evening receptionists scan a full evening's share of the 900 files on the small scanner, instead of 10 more files or a new run on the large scanner.",
+    "difference": "The task is a staffing and equipment load over time, not the choice of an AI model for an app. The deciding fact is the sustained rate of a small device and its operators, not the ability of a weaker model to build many functions together.",
+    "stopsWhere": "It gives no usable advice when a full-size trial costs as much as the plan or cannot be undone, such as a one-time data deletion. A smaller trial with a known limit is then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The same tool and the same size of work as the plan\" describes the free version with all 16 functions, and each other trial is rejected for one missing half.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 13 functions, the single function in the free version and the paid rerun all appear in the setup or the answers. Gemini Pro and GPT-5 are details of the study, not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: a trial must match the plan in tool and size, and \"Neither earlier result does both\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Three more single functions repeat that small size\" tells the player why more single successes with the right tool are not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is used only for \"free models can be far behind on such an app\", which 0 to 4 against 11 to 14 supports. The matching rule stands as the author's own reasoning, and the text says that the study \"does not say how your free version will do\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year 2025, the products Gemini Pro and GPT-5 and the non-technical requests, and it refuses a forecast for this free version.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Write down which model will do the work and how much of it, and match both in the trial\" is an action for the next trial.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already states the plan, the tool of each earlier attempt and its size. The explanation adds no scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that free models were behind and offers no story for the gap.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the matching rule, and sentence two applies it to the facts: \"Neither earlier result does both\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about tool and size decides a scanning trial in a clinic, where no AI model is involved.", "suggestedFix": "" }
+  ]
+}

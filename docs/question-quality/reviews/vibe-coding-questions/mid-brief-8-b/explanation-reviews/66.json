@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/PXGsxmKfSJc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Records from one group do not speak for a group that comes for other reasons, also when the two groups look alike or use the same tool.",
+    "situation": "A company wants to delete the nightly stock report from its system. The usage log covers only office staff, and they never open the report. Warehouse staff use the system to plan their shelves, and their devices do not write to the log.",
+    "action": "Do not delete the report from this log. Ask some warehouse workers first if they use it.",
+    "difference": "The task is to remove an existing feature on the basis of a usage log, and not to choose a first feature from chats. The deciding fact is a group that the log does not record.",
+    "stopsWhere": "It gives the wrong advice when the need is the same for all groups, such as a page that must load. Then the record of one group is good evidence for another.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the owners \"belong to the one that wrote no chat\" and that the reasons of the groups differ, so none of the ten chats counts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten chats, the two students, the professionals and the three survey groups are displayed. The detail of each reason is a research finding that supports the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It places the owners with the non-developers, the students with the novices and the others with the professionals, and then shows that each group came for another reason.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It speaks directly to the choice of the students: they \"are not a small sample of the owners, although both groups are new to code\", because novices came to learn.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasons are marked with \"In the 2026 survey\" and match the claim. The text then says that the survey \"does not say which feature an owner needs\", and the advice follows as \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2026 is given, and the text says what the survey cannot decide. The rest of the boundary, a review of 518 accounts on the main motives, does not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to count how many writers of a planning record will use the result, and to ask one of the real users.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the owners are non-developers follows from \"shop owners who never programmed\" in the setup. The added reasons come from the survey, not from the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Accessibility, learning and work are the finding itself in the claim. The text does not say why the groups have these different reasons.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea that \"one group cannot speak for another\". The second gives the deciding fact that the group of the owners wrote no chat.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a record speaks only for its own group stops a deletion that rests on the log of the wrong staff.", "suggestedFix": "" }
+  ]
+}

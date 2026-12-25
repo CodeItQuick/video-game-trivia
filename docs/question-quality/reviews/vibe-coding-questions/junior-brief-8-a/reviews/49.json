@@ -1,0 +1,48 @@
+{
+  "questionKey": "ya53xv8u6sPC",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A tool that instructed itself did not get closer to a printed map, but a person who instructed it did. What did the tool lack?",
+  "inferredObjective": "The player understands that an AI loop without access to the target cannot correct itself toward it, and that a person who sees the target supplies the direction.",
+  "givenInformation": [
+    "You have the printed map.",
+    "The tool works from your one-line description.",
+    "Each trial has six rounds.",
+    "In trial 1 the tool wrote the instructions, for example \"Make the lake a deeper purple.\"",
+    "In trial 2 you wrote them, for example \"Make the purple lake light blue.\"",
+    "Only trial 2 came closer to the print."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The tool had only a one-line description, so it could not compare its picture with the print. Its instruction made a wrong color stronger, while you saw the print and corrected the color.",
+  "confidence": 0.95,
+  "inferredConcept": "Iteration improves a result only when the one who directs it can compare the result with the goal.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You have a printed map", "from your one-line description", "Make the lake a deeper purple", "Make the purple lake light blue"],
+  "assumedKnowledge": ["A tool knows only what it gets as input."],
+  "assumptions": [
+    { "text": "The tool did not see the print and had only the one-line description.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The lake on the print is light blue.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool perhaps works in smaller steps and gets to the same colors later.", "assumptions": ["The changes of trial 1 went in the right direction."], "contradictsScenario": true, "standing": "wrong", "reason": "A deeper purple goes away from light blue, so more rounds do not repair the direction.", "resolvedBy": "" },
+    { "answer": "B", "argument": "\"Deeper\" gives no exact color, so the instruction looks less precise than yours.", "assumptions": ["The tool could not carry out its own instruction."], "contradictsScenario": false, "standing": "wrong", "reason": "The example names an object, a color and a direction. The tool can carry it out, but the change is the wrong one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool never had the print, so it chose a change that made the picture stronger and not more like the map.", "assumptions": ["Only you could look at the print."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the one-line input and explains the difference between the two example instructions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI tools can lose earlier context, and then a loop makes no progress.", "assumptions": ["The tool lost its context in trial 1 and kept it in trial 2."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup shows no loss of context. \"Deeper purple\" builds on the present picture, and both trials had the same number of rounds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question says that trial 1 did \"move away from the printed map\", but the setup says only that \"Only trial 2 came closer to the print.\" Trial 1 can also have stayed at the same distance. The answer does not change.",
+      "recommendation": "Ask why trial 1 did not come closer to the printed map, or say in the setup that trial 1 moved away from it."
+    }
+  ],
+  "verdict": "keep"
+}

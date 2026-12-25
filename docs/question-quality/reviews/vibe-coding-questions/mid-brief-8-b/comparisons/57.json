@@ -1,0 +1,7 @@
+{
+  "questionKey": "rXZTKmoCuppT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the checking time for each real bug, and the reviewer asks to turn a false report rate into the cost of one true finding. That is one calculation with one purpose. The setup supplies the 85 percent and the 15 minutes, so the answer needs no memory of the study. The player turns the size of a measured result into an amount for a plan, which is research calibration, and each wrong amount comes from a plausible wrong input.",
+  "flags": []
+}

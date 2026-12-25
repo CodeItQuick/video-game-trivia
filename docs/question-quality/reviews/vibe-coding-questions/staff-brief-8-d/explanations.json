@@ -1,0 +1,176 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "explanationKey": "HyOszMKohyZy",
+      "setup": "An AI tool built a report on boat tours. A missing rating must not change an average. The report lists the ratings of each tour in the order of arrival. The harbor tour has 5, 5 and none, and the report shows 5.0. The island tour has 1, 4, none and 5, and it shows 3.5.",
+      "question": "What does the report use in the place of a missing rating?",
+      "correctAnswer": "The rating just before the missing one",
+      "wrongAnswers": {
+        "a": "The middle of the scale from 1 to 5",
+        "b": "The highest rating of the same tour",
+        "e": "Nothing, because it leaves the rating out"
+      },
+      "explanation": "A known case can give the correct result although the calculation is wrong. The island tour has different ratings, and its 3.5 fits only one value in the empty place. With 4 there, the sum is 14, and 14 divided by four is 3.5. The 4 is the rating just before the gap. The highest rating is 5, and it gives 3.75. The middle of the scale is 3, and it gives 3.25. A report that leaves the rating out divides 10 by three and shows 3.3. The harbor tour has only fives, so a copied 5 does not change its average. The highest rating and the skipped rating both fit that tour too, so one simple case was not enough. Next time, choose a small case with different values, where each likely mistake gives another number, and work out the correct result first.",
+      "evidence": []
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "explanationKey": "HatUCvGgOOEO",
+      "setup": "You and Kofi send the same request to an AI tool: \"Make a checkout page for my bookshop. Members get 10% off. A voucher takes $10 off. Shipping costs $5, and it is free from $50.\" For a member with $40 of books, both pages show $41. For a voucher and $40 of books, both show $35. For a member with a voucher and $62 of books, your page shows $50.80, and his shows $51.80.",
+      "question": "What explains the two prices for the member with a voucher?",
+      "correctAnswer": "The request does not say which of the two discounts comes first",
+      "wrongAnswers": {
+        "a": "The request does not say if free shipping looks at the price before the discounts",
+        "b": "The request does not say if a member can also use a voucher",
+        "e": "The request does not say if the 10% also applies to the shipping"
+      },
+      "explanation": "The size of a difference shows which open choice made it. The two prices differ by $1, and that is 10% of the voucher. Your page takes 10% off $62 and then $10, which gives $45.80. His page takes $10 off first and then 10%, which gives $46.80. Both add $5 for shipping. So both pages use the same rules, and they apply them in another order. Free shipping is also open in the request, but that choice changes a price by $5. A page that refuses one of the discounts shows $55.80 or $52. A 10% discount on the shipping already changes the price of the first member. Next time, when two rules change the same number, write which one comes first and add one example with its result.",
+      "evidence": []
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "explanationKey": "JP6YUwA77HDr",
+      "setup": "An AI tool built a booking app for a driving school. A visitor types a name, and then picks an hour. In the demo, one person at a time booked. Now Ana types her name, and then Ben types his. Ben picks ten o'clock. After that, Ana picks eleven. The list shows Ben at ten and at eleven.",
+      "question": "Which fault in the booking app explains this list?",
+      "correctAnswer": "It remembers one typed name for all visitors",
+      "wrongAnswers": {
+        "a": "It gives the typed names to the hours in order",
+        "b": "It saved the booking of Ben a second time",
+        "e": "It swapped the names of two close bookings"
+      },
+      "explanation": "An app that keeps the data of the current visitor in one shared place works only while people take turns. Ben typed his name after Ana, so his name replaced hers. Each hour that somebody picked after that went to Ben, also the hour that Ana picked. If the app gave out the names in order, the list would show Ana at ten. If it saved the booking of Ben again, the list would show ten o'clock two times, and Ana at eleven. If it swapped two names, Ana would still be in the list. In the demo, no second person typed a name between the two steps, so the fault stayed hidden. Next time, let two people go through the steps at the same time, and mix the order of their steps.",
+      "evidence": []
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "explanationKey": "LUAnwxf7WudP",
+      "setup": "A 2025 study watched 50 senior students with an AI coding assistant. The students who coped better with setbacks also planned more before they prompted. In your course, senior students build an app with such an assistant. It reads a recipe, changes the portions and prints a shopping list. Four students now see a wrong list. You want to sit with the one who possibly copes least well with this setback.",
+      "question": "Whom do you sit with first, if you go by this study?",
+      "correctAnswer": "Caro, who sent five requests and then wrote a neat plan of the three parts",
+      "wrongAnswers": {
+        "a": "Ada, who wrote down three parts and then requested the whole app at one time",
+        "b": "Ben, who drew each screen on paper and then sent 30 short requests",
+        "e": "Dov, who listed the steps for an hour and then got the most wrong amounts"
+      },
+      "explanation": "A plan that comes after the work does not show how a person started it. Caro has the neatest plan, but she wrote it after five requests, so she is the one without a plan at the start. In the study, the students who coped better planned more before they prompted. Ada, Ben and Dov each put something on paper first. One large request, many short requests and many wrong amounts look like bad signs, but the result in the study is not about them. The study watched 50 senior students in 2025. It shows that the plan and the way to cope go together, and not that the plan is the cause. So the plan tells you where to look first, and it is no judgment of Caro. Next time, write the parts and the result that proves each one before the first request.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-85",
+          "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+          "grade": "moderate",
+          "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "explanationKey": "vc21H7H3Ogeu",
+      "setup": "A 2025 review of 101 sources looked at people who build apps from prompts. They mostly checked an app by running it. They often skipped other tests, or asked the AI to check its own work. The members of your club now build board games from prompts, and you expect the same habits. Each game that you get starts and lets the players take turns. You want to find the rules that its builder never saw at work, and each builder answers one question.",
+      "question": "Which question do you send to the builders about their game?",
+      "correctAnswer": "\"How far did you get in your longest game?\"",
+      "wrongAnswers": {
+        "a": "\"Did you test the game before you sent it?\"",
+        "b": "\"Did the AI compare the game with your rules?\"",
+        "e": "\"How many people tried the game with you?\""
+      },
+      "explanation": "A report that something was tested is useful only if it says which part ran. The point that a builder reached tells you which rules had their turn, and the rules after it stay open. The 2025 review covered 101 sources from practice. It found that people who build from prompts mostly check by running the app. They often skip other tests or give the check back to the AI. So a builder who says \"yes, I tested it\" possibly only started the game and took a few turns. A comparison by the AI is an opinion of the tool, and it does not say which rules the builder saw at work. Many people can all stop after the same five turns, so their number does not show the untested part. The review describes habits, and it does not prove that a late rule is wrong. Next time, ask where the test stopped, and start your own test there.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "explanationKey": "KH++GOkqRNnm",
+      "setup": "A tree nursery wants the shortest order form that still keeps its deliveries safe. An AI tool read 900 old orders. It proposes to cut the field \"Power line above the garden\", because 870 buyers left it empty. The driver writes: \"I need the answer only for trees that can grow into a line.\" She knows how high the lines hang in this town. The tool has the final height of each of the 2,000 trees in the shop.",
+      "question": "What do you arrange before the tool changes the power line field?",
+      "correctAnswer": "The driver names a height, and the tool keeps the field for taller trees",
+      "wrongAnswers": {
+        "a": "The tool studies the 30 filled fields, and it decides which trees keep the field",
+        "b": "The driver goes through the shop, and she decides which trees keep the field",
+        "e": "The driver keeps the field on each order, and the buyers decide when to fill it in"
+      },
+      "explanation": "When two sides each hold one half of a decision, let each side supply its own half. The driver knows how high the lines hang, and the tool knows how tall each tree grows. One number from the driver lets the tool sort all 2,000 trees. The 30 filled fields show who answered, and they do not show the height of a line. The tool already has all the heights, so the driver does not have to go through the shop. A field on each order is safe, but the form is then longer than necessary for most buyers. Next time, write down the facts of each side first. Then decide who gives the instruction. No study is behind this answer.",
+      "evidence": []
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "explanationKey": "8EQ38JP4I6u/",
+      "setup": "Three students came last in a four-week contest for apps built with AI. Ola knows the visitors of the event, Raj knows the old ticket system, and Tess writes the requests to the AI tool. Their teacher looks for the cause. She reads about another four-week student hackathon with AI. Success there depended on how the teams were organized and how they communicated, and not on computing skill. In other tests with student teams, strong teamwork beat access to AI.",
+      "question": "Which fact about the three students does the teacher follow up first, if she relies on these results?",
+      "correctAnswer": "Raj wrote down the ticket codes in a file that Tess never saw",
+      "wrongAnswers": {
+        "a": "Tess needed three days to find a fault in the ticket code",
+        "b": "The free AI tool stopped each afternoon at its daily limit",
+        "e": "None of the three students took the course on databases"
+      },
+      "explanation": "Look at how facts travel through a team before you blame its skills or its tools. Raj knew facts about the ticket system, and they never reached Tess, who wrote the requests. That is a problem of communication, which is what the results point to. The slow search for a fault and the missing course are about computing skill. The daily limit is about access to AI. Each of them can hurt a team, but these results make them a weaker first lead. The evidence is a four-week student hackathon in 2025 and team experiments with 47 students, published in 2026. It covers teams of students, and it does not prove the cause for one team. Next time, ask who had a fact that the writer of the requests did not get.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "explanationKey": "D06X5yG3I/qk",
+      "setup": "You choose the next coding feature of an AI tool, and it must suit women and men. At a large hackathon, women used AI less than men for coding. For brainstorming, the gap was small or reversed. Your team first read only the coding chats from your tool. Now it also reads the brainstorming chats, and many women speak there. No chat mixes the two subjects. A colleague says: \"Now we heard everybody who uses the tool.\"",
+      "question": "Which users of the tool still have no say about the coding feature in these chats?",
+      "correctAnswer": "Women who use the tool for brainstorming and not for coding",
+      "wrongAnswers": {
+        "a": "Women who use the tool for coding and for brainstorming",
+        "b": "Women who use the tool for coding and not for brainstorming",
+        "e": "Men who use the tool for coding and not for brainstorming"
+      },
+      "explanation": "A person can be present in your data and still say nothing about the decision that you make. Women who only brainstorm with the tool do speak in the chats, but never about coding. Their reasons not to use it for coding stay invisible, and the coding feature is for them too. The coding chats of the women who code with the tool are in the pile. The men who only code are there for the same reason. In a 2025 study of a large hackathon, women reported less use of AI for coding, prototypes and the connection of services. The gap was minimal or reversed for brainstorming and market research. The study did not measure the finished apps. Next time, ask who spoke about this decision, and not only who spoke.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-70",
+          "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
+          "grade": "moderate",
+          "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "explanationKey": "z53Rv1brAWza",
+      "setup": "In a 2025 study of a first programming course, students moved from prompts to edits by hand as the tasks got harder. Most of these edits were short repairs near the end, often of one line. You teach such a course. Your hardest task is a page with fifty prices. Your colleague counts the lines of the finished pages, and students typed 2 percent of them by hand. He says: \"They almost never repair code by hand here. We can drop the lesson on how to correct one wrong price.\"",
+      "question": "Which weakness in the reasoning of your colleague does the study point to?",
+      "correctAnswer": "The count shows how much students type, and one repair often changes one line",
+      "wrongAnswers": {
+        "a": "The count mixes wrong prompts with wrong code, and only wrong code needs an edit",
+        "b": "The count covers a single task, and harder tasks often lead to longer edits",
+        "e": "The count covers finished pages, and later prompts replace the early edits by hand"
+      },
+      "explanation": "The size of a repair says nothing about how often people make one or how much it matters. If one repair changes one line, each student can repair the page by hand, and the count still stays near zero. The 2 percent therefore do not show that the lesson has no use. In the study, students moved to edits by hand on harder tasks, and most of those edits stayed short. The edits came near the end, so the study does not suggest that later prompts replaced them. The study as described here does not separate wrong prompts from wrong code. It analyzed 13,305 interactions of 355 students in a first programming course in 2025, so it does not describe professional teams. Next time, count how many people make a repair, and do not count only the lines that they change.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-24",
+          "claim": "Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line",
+          "grade": "moderate",
+          "boundary": "13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis naming the decision of when to edit by hand as a core vibe coding skill"
+        }
+      ]
+    }
+  ]
+}

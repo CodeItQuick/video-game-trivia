@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Jv2LpepyyUYE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A score warns only about the property that it measures, so list what the result must do and measure that.",
+    "situation": "A support team rates a new help bot by how polite its replies sound. The ratings are high. The team must decide if the bot can answer billing questions alone, where a wrong amount costs money.",
+    "action": "Do not use the politeness rating for this decision. Compare the amounts in the replies with the real invoices, and score that.",
+    "difference": "The task is a release decision before a fault appears, not the search for the reason of a missed fault. The deciding fact is that nobody scored the correctness of amounts, and no picture or click is involved.",
+    "stopsWhere": "It gives no advice when the trial did score the correct property but had too few cases to show a rare fault. Then more cases are the answer, not another score.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The score was the match with a picture, and a picture does not show what happens after a click\" supports the answer that the trial scored the look and the fault is in the use.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The picture score, the five pages, the filters and the forms are all in the setup. Interaction2Code appears as a supporting finding and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"A page with dead filters can get the same high score as a page that works\", so the score could not change because of this fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames simple pages reads \"The five pages had filters and forms too, so the kind of page is not the gap\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to its source with \"in Interaction2Code, a 2025 test on 127 pages\" and matches the claim. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year 2025 and the 127 pages of the one test that it uses. The answer itself rests on the trial and not on the study, so no other limit changes its use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"write down what the page must do, and score the trial on that\" is a step that a team can do in its next trial.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the trial pages had filters and forms and that the score was the match with the picture. No new scenario fact carries the reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that models built interactive behavior worse than the static page, and it does not say why the models did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact, the score was a picture match, and the idea that a picture does not show a click. Sentence two draws the result.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a score is silent about what it does not measure decides the help bot case, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

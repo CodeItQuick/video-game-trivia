@@ -1,0 +1,271 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "setup": "An AI tool built an app for one gym. Each night it copies its whole database, and you can put that copy back. Now a second gym uses the app, in the same database. Each page shows a gym only its own members. On Tuesday, gym A signs up 40 people. They pay at a card machine that has no link to the app. At five, gym B deletes its members by mistake. You put back the copy of Monday night.",
+      "question": "What does gym A find in its member list and in the records of its card machine after this repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No new members, and no payments"
+        },
+        {
+          "label": "B",
+          "text": "The 40 new members, and the 40 payments"
+        },
+        {
+          "label": "C",
+          "text": "The 40 new members, but no payments"
+        },
+        {
+          "label": "D",
+          "text": "No new members, but the 40 payments"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "setup": "A blind developer asked an AI coding assistant for a script that makes the table plan of a wedding. She tells you that the plan is wrong. Studies from 2025 describe barriers of blind programmers with such assistants. Two of them are to tell the assistant what they want, and to follow the result across several views. You have her request and the finished plan in front of you. She has time for one question.",
+      "question": "What do you ask her, to find out if one of these two barriers is behind her complaint?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which view of the plan was hard to follow, and for what reason?"
+        },
+        {
+          "label": "B",
+          "text": "Which part of the request was hard to put into words?"
+        },
+        {
+          "label": "C",
+          "text": "Which guest is at the wrong table, and which table is right?"
+        },
+        {
+          "label": "D",
+          "text": "Does the assistant make the same plan if you ask again?"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "setup": "By law, a food store must show for each fridge check of the last ten years if the temperature was allowed on that day. An AI tool built the log page. Each check stores the date, the fridge, the temperature and a staff number. When the page opens, it reads the highest allowed temperature and the staff names from the settings of today. You loaded ten years of invented checks. The page was fast, and each line was correct.",
+      "question": "Which event in the next ten years can make an old line of the fridge log wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new law lowers the highest allowed temperature"
+        },
+        {
+          "label": "B",
+          "text": "Ten new employees get staff numbers that nobody had before"
+        },
+        {
+          "label": "C",
+          "text": "A move gives one fridge a new place in the settings"
+        },
+        {
+          "label": "D",
+          "text": "A new rule asks the staff for a check every hour"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "setup": "In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before. A swim coach wants a spreadsheet for 40 swimmers. He types three lap times for each swimmer. One formula for each swimmer picks the best time, and one last formula adds the 40 best times. A friend plans six separate requests for it.",
+      "question": "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A chain of 41 calculations"
+        },
+        {
+          "label": "B",
+          "text": "A chain of 4 calculations"
+        },
+        {
+          "label": "C",
+          "text": "A chain of 161 calculations"
+        },
+        {
+          "label": "D",
+          "text": "A chain of 2 calculations"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "setup": "A request for a bus seat plan grew to 20 lines. Line 4 keeps the wheelchair space free. Line 15 says that no space stays empty. The AI fills the wheelchair space in five of five runs. A new builder writes six other lines from the goal. Her plan keeps the space free in five of five runs, but it separates two families. A colleague says: \"Line 15 caused the fault with the wheelchair space.\"",
+      "question": "Which comparison tests what the colleague says about line 15?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The old request and the new request in more runs"
+        },
+        {
+          "label": "B",
+          "text": "The old request with and without line 15"
+        },
+        {
+          "label": "C",
+          "text": "The old request with and without line 4"
+        },
+        {
+          "label": "D",
+          "text": "The old request without line 15 and the new request"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "setup": "An AI tool built your app that suggests exercises for back pain. A wrong exercise gives no error message. All 240 test cases pass, but no expert ever read their expected results. In a published case, an app that a clinician built with AI passed all 78 of its cases. A reviewer then corrected the expected results of 17 of them. You plan with the same share for your app. After an expert reads all your cases, she can correct five a day. Patients get the app after the last correction.",
+      "question": "How long do the corrections of the expert take in your plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 days"
+        },
+        {
+          "label": "B",
+          "text": "About 3 days"
+        },
+        {
+          "label": "C",
+          "text": "No time at all"
+        },
+        {
+          "label": "D",
+          "text": "About 48 days"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool did not see that the walls in the photo are crooked"
+        },
+        {
+          "label": "B",
+          "text": "The tool did not limit each round to one change"
+        },
+        {
+          "label": "C",
+          "text": "The tool did not know that the crooked walls had to stay"
+        },
+        {
+          "label": "D",
+          "text": "The tool did not draw the walls in the way that its instructions asked"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "iDuxOlKKwXMP",
+      "setup": "A bridge inspector and a developer build a list with an AI tool. The bridge with the highest risk stands on top. The inspector sorts 20 bridges by hand, from wide to narrow cracks, and the app gives the same order. The developer tests the login and the saving. He also reads that the code counts an empty crack size as zero, and this looks normal to him. Inspectors leave the size empty when ice hides a crack. The two never talk about empty sizes.",
+      "question": "Which fault can pass the check of the inspector and the check of the developer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A stranger opens the list of bridges without a password"
+        },
+        {
+          "label": "B",
+          "text": "A bridge with a wide crack stands below one with a narrow crack"
+        },
+        {
+          "label": "C",
+          "text": "A bridge with a crack under ice stands near the bottom"
+        },
+        {
+          "label": "D",
+          "text": "A bridge disappears from the list after somebody saves it"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "setup": "In a benchmark, AI models found it easier to extend a stable reference app than to build the same app from zero. Four clubs each have a member list that works. Each club wants the same AI model to add event sign-up to its list.",
+      "question": "Which club gets the most support from this result for a plan to extend its list?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The club with the newest list, where the last page was finished this morning"
+        },
+        {
+          "label": "B",
+          "text": "The club with the largest list, where two people add pages each week"
+        },
+        {
+          "label": "C",
+          "text": "The club with the oldest list, where nobody changed anything for a year"
+        },
+        {
+          "label": "D",
+          "text": "The club with the smallest list, where a developer changes the storage this month"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A manager who reads the warning trusts the AI less"
+        },
+        {
+          "label": "B",
+          "text": "A manager who ignores the warning misses critical flaws"
+        },
+        {
+          "label": "C",
+          "text": "A manager who learns to program needs no warning"
+        },
+        {
+          "label": "D",
+          "text": "A manager who gets the warning notices the critical flaws"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "G8XtRBUCZlcm",
+      "setup": "A sailing teacher in Boston builds a web page with an AI tool. It converts feet to meters. She works out 80 depths by hand, some of them with half feet, and each result of the page matches. A student in Berlin converts two and a half feet. The page shows 7.62 meters each time that he tries, and 0.76 is correct. His photo of the page shows \"2,5\" in the box. His results for 2 feet and 3 feet are correct.",
+      "question": "Which part did the 80 checks leave out, so that they missed the fault of the student?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The result when two people use the page at once"
+        },
+        {
+          "label": "B",
+          "text": "The formula for depths between two whole numbers"
+        },
+        {
+          "label": "C",
+          "text": "The rounding of a long result to two decimals"
+        },
+        {
+          "label": "D",
+          "text": "The way that the page reads a typed number"
+        }
+      ]
+    }
+  ]
+}

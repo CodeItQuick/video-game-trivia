@@ -1,0 +1,116 @@
+{
+  "questionKey": "XyMI5aH1yQUD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A monthly visits chart looks complete although the door counter sent no data for some weeks. The question asks which extra display reveals the months that have missing days behind their total.",
+  "inferredObjective": "The player can ask for the coverage of the source data behind a summary, because the summary itself does not show that data is missing.",
+  "givenInformation": [
+    "The page adds up daily door counts into one number for each month.",
+    "The counter sent nothing for a few full weeks this year.",
+    "Nobody wrote down when that happened.",
+    "Each of the twelve months still shows a normal number.",
+    "The line of the chart is smooth.",
+    "The city must learn which months it cannot trust."
+  ],
+  "explanationOnly": [
+    "An AI built the page.",
+    "The place is a swimming pool."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The broken weeks left days with no door count. A count of the days that have data, set against the length of the month, points directly at the months with a gap. The totals and the line look normal, so they cannot show it.",
+  "confidence": 0.96,
+  "inferredConcept": "An aggregate can hide missing input, so show how many source records stand behind each value.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "sent nothing for a few full weeks",
+    "The chart still has a normal number for each of the twelve months, and its line is smooth",
+    "adds up the daily counts from the door"
+  ],
+  "assumedKnowledge": [
+    "A summary number does not show how much data is behind it."
+  ],
+  "assumptions": [
+    {
+      "text": "The counter sent no record on the broken days, so those days have no door count.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the counter sent nothing."
+    },
+    {
+      "text": "The page still has the raw daily counts and can tell a real door count from a value that the page filled in.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page put some value in place of the missing days, which is why the totals look normal.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A sentence in the setup that says what the page did with the days that have no count."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A chart hides small dips, and the exact totals let a reader see a month that is lower than it must be.",
+      "assumptions": [
+        "The missing weeks lowered the total in a visible way."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each month already has a normal number. More digits of the same total do not show how many days are behind it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A month with a broken week has fewer days with a door count than it has days, so the gap is visible with no guess.",
+      "assumptions": [
+        "The broken days have no door count in the source data."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the exact thing that went wrong, which is absent daily data, and it gives the result for each month.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The smooth line is suspicious, and the code shows if the page fills gaps or smooths the values.",
+      "assumptions": [
+        "The rule in the code is enough to name the months."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The code can explain how a gap was hidden. It does not say which months had the gap, and that is what the city needs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A few lost weeks must make a month lower than the months beside it, so an outlier list finds the broken months.",
+      "assumptions": [
+        "The gap made a visible drop.",
+        "Season does not cause the large differences."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The numbers are normal and the line is smooth, so the broken months do not stand out. A real season change can stand out instead.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "The chart still has a normal number for each of the twelve months"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the page \"adds up the daily counts\", and that weeks of counts are absent, but each month has \"a normal number\". A plain sum with absent weeks is low, so a reader stops to ask how the number can be normal. The answer stays the same.",
+      "recommendation": "Add a few words that say that the page filled the days with no count, or that nobody knows how it treated them."
+    }
+  ],
+  "verdict": "keep"
+}

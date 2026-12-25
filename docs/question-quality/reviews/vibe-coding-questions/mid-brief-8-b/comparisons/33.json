@@ -1,0 +1,7 @@
+{
+  "questionKey": "fTrY1Kd09APS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives diagnose a start that comes too early, which a service that always ran on the old computer hid. The player goes from the failed start, the later ready message and the good second start back to the missing wait. The answers are causes, so diagnosis fits. The setup gives the order of events but does not name the fault, and the second start excludes the other causes on substance.",
+  "flags": []
+}

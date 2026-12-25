@@ -1,0 +1,116 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Compare Two Trials"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which fact about the goal was missing when a tool directed its own rounds.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "an AI tool knows only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: the tool names the crooked wall in the photo and asks to straighten it",
+          "the next page has a straight left wall",
+          "the only request is \"Draw this plan\"",
+          "both trials use one instruction for each round"
+        ],
+        "misconceptionTested": "a tool that moves away from the goal did not see the difference",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong correction comes from a difference that the tool overlooked.",
+            "whyPlausible": "AI tools do miss details in photos.",
+            "whyIncorrect": "The instruction of the tool says that the left wall is crooked in the photo.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A bad result means that the tool failed to follow the instruction.",
+            "whyPlausible": "AI tools do sometimes ignore a part of an instruction.",
+            "whyIncorrect": "The instruction asks for a straight wall, and the next page has one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A trial that drifts changed too many things in one round.",
+            "whyPlausible": "Many changes in one round do make a drift hard to stop.",
+            "whyIncorrect": "The tool and the owner both write one instruction for each round, about one wall in each example.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Warnings"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a result on a warning as proof that a warning does not replace a check.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what a backup is"
+        ],
+        "essentialContext": [
+          "Decisive clue: the people were warned that the AI makes mistakes, and they still missed critical flaws",
+          "many of the flaws needed no technical knowledge to see",
+          "the colleague expects that a warning solves the problem"
+        ],
+        "misconceptionTested": "a person who knows that the AI makes mistakes also finds them",
+        "evidenceClaimIds": [
+          "vibe_coding-21"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "People who still miss flaws did not lose any trust.",
+            "whyPlausible": "A warning that did not help looks like a warning that nobody believed.",
+            "whyIncorrect": "The study result is about missed flaws, and a person with less trust can still miss a flaw.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The result shows that attention to the warning makes no difference.",
+            "whyPlausible": "The warned people missed flaws, so the warning looks useless in each case.",
+            "whyIncorrect": "The setup describes people who were warned and missed flaws, and that fits this belief.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The result covers people with technical knowledge too.",
+            "whyPlausible": "Many of the flaws needed no technical knowledge, so programming looks unimportant.",
+            "whyIncorrect": "The people in the study worked in marketing and sales, and the result says nothing on people who learned to program.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

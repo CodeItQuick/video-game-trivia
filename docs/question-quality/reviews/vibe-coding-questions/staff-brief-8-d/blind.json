@@ -1,0 +1,223 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202207399",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "setup": "An AI tool built a report on boat tours. A missing rating must not change an average. The report lists the ratings of each tour in the order of arrival. The harbor tour has 5, 5 and none, and the report shows 5.0. The island tour has 1, 4, none and 5, and it shows 3.5.",
+      "question": "What does the report use in the place of a missing rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The rating just before the missing one"
+        },
+        {
+          "label": "B",
+          "text": "The highest rating of the same tour"
+        },
+        {
+          "label": "C",
+          "text": "The middle of the scale from 1 to 5"
+        },
+        {
+          "label": "D",
+          "text": "Nothing, because it leaves the rating out"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "setup": "You and Kofi send the same request to an AI tool: \"Make a checkout page for my bookshop. Members get 10% off. A voucher takes $10 off. Shipping costs $5, and it is free from $50.\" For a member with $40 of books, both pages show $41. For a voucher and $40 of books, both show $35. For a member with a voucher and $62 of books, your page shows $50.80, and his shows $51.80.",
+      "question": "What explains the two prices for the member with a voucher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request does not say which of the two discounts comes first"
+        },
+        {
+          "label": "B",
+          "text": "The request does not say if the 10% also applies to the shipping"
+        },
+        {
+          "label": "C",
+          "text": "The request does not say if a member can also use a voucher"
+        },
+        {
+          "label": "D",
+          "text": "The request does not say if free shipping looks at the price before the discounts"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "setup": "An AI tool built a booking app for a driving school. A visitor types a name, and then picks an hour. In the demo, one person at a time booked. Now Ana types her name, and then Ben types his. Ben picks ten o'clock. After that, Ana picks eleven. The list shows Ben at ten and at eleven.",
+      "question": "Which fault in the booking app explains this list?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It remembers one typed name for all visitors"
+        },
+        {
+          "label": "B",
+          "text": "It swapped the names of two close bookings"
+        },
+        {
+          "label": "C",
+          "text": "It gives the typed names to the hours in order"
+        },
+        {
+          "label": "D",
+          "text": "It saved the booking of Ben a second time"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "setup": "A 2025 study watched 50 senior students with an AI coding assistant. The students who coped better with setbacks also planned more before they prompted. In your course, senior students build an app with such an assistant. It reads a recipe, changes the portions and prints a shopping list. Four students now see a wrong list. You want to sit with the one who possibly copes least well with this setback.",
+      "question": "Whom do you sit with first, if you go by this study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Dov, who listed the steps for an hour and then got the most wrong amounts"
+        },
+        {
+          "label": "B",
+          "text": "Ada, who wrote down three parts and then requested the whole app at one time"
+        },
+        {
+          "label": "C",
+          "text": "Caro, who sent five requests and then wrote a neat plan of the three parts"
+        },
+        {
+          "label": "D",
+          "text": "Ben, who drew each screen on paper and then sent 30 short requests"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "setup": "A 2025 review of 101 sources looked at people who build apps from prompts. They mostly checked an app by running it. They often skipped other tests, or asked the AI to check its own work. The members of your club now build board games from prompts, and you expect the same habits. Each game that you get starts and lets the players take turns. You want to find the rules that its builder never saw at work, and each builder answers one question.",
+      "question": "Which question do you send to the builders about their game?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"Did the AI compare the game with your rules?\""
+        },
+        {
+          "label": "B",
+          "text": "\"Did you test the game before you sent it?\""
+        },
+        {
+          "label": "C",
+          "text": "\"How far did you get in your longest game?\""
+        },
+        {
+          "label": "D",
+          "text": "\"How many people tried the game with you?\""
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "setup": "A tree nursery wants the shortest order form that still keeps its deliveries safe. An AI tool read 900 old orders. It proposes to cut the field \"Power line above the garden\", because 870 buyers left it empty. The driver writes: \"I need the answer only for trees that can grow into a line.\" She knows how high the lines hang in this town. The tool has the final height of each of the 2,000 trees in the shop.",
+      "question": "What do you arrange before the tool changes the power line field?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The driver goes through the shop, and she decides which trees keep the field"
+        },
+        {
+          "label": "B",
+          "text": "The tool studies the 30 filled fields, and it decides which trees keep the field"
+        },
+        {
+          "label": "C",
+          "text": "The driver keeps the field on each order, and the buyers decide when to fill it in"
+        },
+        {
+          "label": "D",
+          "text": "The driver names a height, and the tool keeps the field for taller trees"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "setup": "Three students came last in a four-week contest for apps built with AI. Ola knows the visitors of the event, Raj knows the old ticket system, and Tess writes the requests to the AI tool. Their teacher looks for the cause. She reads about another four-week student hackathon with AI. Success there depended on how the teams were organized and how they communicated, and not on computing skill. In other tests with student teams, strong teamwork beat access to AI.",
+      "question": "Which fact about the three students does the teacher follow up first, if she relies on these results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The free AI tool stopped each afternoon at its daily limit"
+        },
+        {
+          "label": "B",
+          "text": "Tess needed three days to find a fault in the ticket code"
+        },
+        {
+          "label": "C",
+          "text": "Raj wrote down the ticket codes in a file that Tess never saw"
+        },
+        {
+          "label": "D",
+          "text": "None of the three students took the course on databases"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "setup": "You choose the next coding feature of an AI tool, and it must suit women and men. At a large hackathon, women used AI less than men for coding. For brainstorming, the gap was small or reversed. Your team first read only the coding chats from your tool. Now it also reads the brainstorming chats, and many women speak there. No chat mixes the two subjects. A colleague says: \"Now we heard everybody who uses the tool.\"",
+      "question": "Which users of the tool still have no say about the coding feature in these chats?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Men who use the tool for coding and not for brainstorming"
+        },
+        {
+          "label": "B",
+          "text": "Women who use the tool for brainstorming and not for coding"
+        },
+        {
+          "label": "C",
+          "text": "Women who use the tool for coding and not for brainstorming"
+        },
+        {
+          "label": "D",
+          "text": "Women who use the tool for coding and for brainstorming"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "setup": "In a 2025 study of a first programming course, students moved from prompts to edits by hand as the tasks got harder. Most of these edits were short repairs near the end, often of one line. You teach such a course. Your hardest task is a page with fifty prices. Your colleague counts the lines of the finished pages, and students typed 2 percent of them by hand. He says: \"They almost never repair code by hand here. We can drop the lesson on how to correct one wrong price.\"",
+      "question": "Which weakness in the reasoning of your colleague does the study point to?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The count shows how much students type, and one repair often changes one line"
+        },
+        {
+          "label": "B",
+          "text": "The count covers a single task, and harder tasks often lead to longer edits"
+        },
+        {
+          "label": "C",
+          "text": "The count mixes wrong prompts with wrong code, and only wrong code needs an edit"
+        },
+        {
+          "label": "D",
+          "text": "The count covers finished pages, and later prompts replace the early edits by hand"
+        }
+      ]
+    }
+  ]
+}

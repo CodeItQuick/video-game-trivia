@@ -1,0 +1,100 @@
+{
+  "questionKey": "+Y7QZxw9RsBl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who learns to program and asks an AI for a sorted list.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "\"You learn to program, and you asked the AI\" is one such learner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs, but the order is not the expected one, because the request said only \"sorted by name\".",
+      "inEvidence": "One of the two studied cases is \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "An incomplete request that gives the wrong order is an example of a wrong program that the prompt caused.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Where the fault comes from: the request and not the code.",
+      "inEvidence": "What learners do after each type of fault (edit the code or refine the prompt), and how often the next attempt succeeds.",
+      "standing": "different",
+      "explanation": "The claim takes the type of the fault as given and measures the reaction of the learner. The question stops at the type of the fault and never reaches the reaction. A player learns how to read a sort order, which the study did not measure.",
+      "suggestedFix": "Keep the setup, and ask for the next step: \"What do you change first?\" with the correct answer \"The request, so that it names the family name\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The gap in the prompt leads to the wrong order.",
+      "inEvidence": "\"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "In both, the prompt is the source and the wrong program is the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small list app of a learner.",
+      "inEvidence": "One course, injected bugs, models not named.",
+      "standing": "match",
+      "explanation": "None of these limits changes which fault explains the order that the setup shows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One definite fault for one case.",
+      "inEvidence": "Moderate grade, \"tend to\".",
+      "standing": "match",
+      "explanation": "The three names, the join date of Adam and the quoted request fix the answer inside the setup, so the certainty does not come from the tendency in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\". The boundary does not say that students were assigned to conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing detail in the request is the fault behind the order.",
+      "inEvidence": "The claim itself has the case of a wrong program \"caused by the prompt\".",
+      "severity": "none",
+      "explanation": "The cause is visible in the quoted request and the shown order. It is not taken from an association in the sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One learner and one list.",
+      "inEvidence": "Tendencies of a group of students.",
+      "severity": "none",
+      "explanation": "No group rate is applied to this learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated.",
+      "inEvidence": "Learners \"tend to\" react in two ways.",
+      "severity": "none",
+      "explanation": "The question does not turn the tendency into a rule, because it does not use the tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "One wrong order is explained by the text of its own request.",
+      "inEvidence": "No difference across benchmark tasks is given.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the facts of the case and not a measured difference across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A learner with an unnamed AI.",
+      "inEvidence": "Introductory students, models not named.",
+      "severity": "none",
+      "explanation": "The question does not go to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

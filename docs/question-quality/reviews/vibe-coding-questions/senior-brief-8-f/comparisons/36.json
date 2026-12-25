@@ -1,0 +1,7 @@
+{
+  "questionKey": "BEoANcgm8067",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Each objective asks for the first repair among label faults that a passed check missed, by the harm to the user. The player compares the tea pictures, which have text below them, with the basket buttons, which have none. The answers are actions under a time limit, so practical application fits, and the setup explains the screen reader.",
+  "flags": []
+}

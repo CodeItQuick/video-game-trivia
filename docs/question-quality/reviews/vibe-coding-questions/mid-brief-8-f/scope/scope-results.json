@@ -1,0 +1,117 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    1,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23,
+    24,
+    26,
+    28,
+    29,
+    30,
+    32,
+    34,
+    37,
+    39,
+    40,
+    41,
+    42,
+    44,
+    47,
+    48,
+    50,
+    53,
+    55,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    65,
+    67,
+    69,
+    70,
+    73,
+    74,
+    75,
+    79,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    99
+  ],
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'The same 2026 survey' and 'a 2025 grey literature review of 518 first-hand accounts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "claimIds": [
+        "vibe_coding-63"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'the best solved 19 of 22 standards-driven tasks' and 'SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "questionKey": "FBxVXzEF1hy/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Users of a coding agent often forget which check they planned. At which point of the work does the plan get lost, and why?",
+  "inferredObjective": "The player can find the point in agent work where an intention of a person disappears because no record holds it.",
+  "givenInformation": [
+    "Turns of the agent are short, and pauses of minutes lie between them.",
+    "The team has the same pattern.",
+    "The agent starts a turn only after a message.",
+    "The agent writes its changes in the notes, and nobody else writes there.",
+    "Nobody types a planned check into the chat.",
+    "The next message often asks which check the user still wanted to do."
+  ],
+  "explanationOnly": [
+    "The pattern comes from 2026 records of coding agents."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The question about the forgotten check comes directly after a pause. Neither the notes nor the chat holds the plan, so it exists only in the memory of the user during the pause.",
+  "confidence": 0.96,
+  "inferredConcept": "An intention that no record holds gets lost during an interruption.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The long waits were pauses of minutes between turns, when the user was idle",
+    "it writes what it changed in the project notes, and nobody else writes there",
+    "Nobody types a planned check into the chat either",
+    "An agent starts a turn only after a message"
+  ],
+  "assumedKnowledge": [
+    "People forget intentions during an interruption."
+  ],
+  "assumptions": [
+    {
+      "text": "The team keeps no other record of planned checks, such as a ticket or a paper list.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A person forgets an unwritten plan during a pause of minutes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The repeated message of the users shows it."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents lose earlier context in long sessions, and the user asks the agent about the check in the chat.",
+      "assumptions": [
+        "The check was in an earlier message."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody types a planned check into the chat, so the agent has nothing to forget.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "People who wait for an agent turn to other work and lose the thread.",
+      "assumptions": [
+        "The turns are long."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The turns end quickly, and the long waits are between them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "During the pause, only the memory of the user holds the plan. The notes show what changed and not what remains to be checked.",
+      "assumptions": [
+        "No other record exists."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the place of the long waits, the content of the notes and the question after the pause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "While the user is away, an autonomous agent goes ahead, and the work passes the point where the check belonged.",
+      "assumptions": [
+        "The agent works during the pause."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The agent starts a turn only after a message, so it does nothing in a pause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most probably",
+      "decidedBy": "The place that agrees with the content of the notes and the chat and with the time of the forgotten check.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "planned check",
+    "a turn of the agent"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The term \"planned check\" appears with no explanation in \"Nobody types a planned check into the chat either\". Only the quoted message at the end shows that it is a check that a user still wants to do. The question then uses a third term, \"open checks\".",
+      "recommendation": "Say at the first use that a user plans to check something in the result, and use one term in the setup, the question and the answers."
+    }
+  ],
+  "verdict": "keep"
+}

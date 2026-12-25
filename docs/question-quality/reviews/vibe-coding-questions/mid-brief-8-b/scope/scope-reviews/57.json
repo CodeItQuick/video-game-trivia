@@ -1,0 +1,97 @@
+{
+  "questionKey": "rXZTKmoCuppT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sign-up page of a university course that a colleague wrote by hand.",
+      "inEvidence": "'a 2025 agent-based tester on 120 human-built academic websites'.",
+      "standing": "match",
+      "explanation": "The page is written by a person and is academic, so it fits the sites of the 2025 test and not the AI-generated apps of the other benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tester sends bug reports, and a person tries each report.",
+      "inEvidence": "An agent tester produced bug reports on websites.",
+      "standing": "match",
+      "explanation": "The scenario uses the same type of tester on the same type of site. The 15 minutes per report is a given detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "85 percent of the bug reports were false.",
+      "inEvidence": "'bug reports on 120 websites were 85 percent false positives'.",
+      "standing": "match",
+      "explanation": "The measure is the share of false reports in both. With 15 percent real reports, 15 minutes divided by 0.15 gives 100 minutes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many false reports increase the checking time for each real bug.",
+      "inEvidence": "The high false positive share makes the delegated check 'not yet reliable'.",
+      "standing": "match",
+      "explanation": "The checking cost follows from the false share by arithmetic.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year, the 120 academic websites and one AI tester.",
+      "inEvidence": "One 2025 tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "The limits that decide where the share applies are in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'With the share from the 2025 test' and 'About 100 minutes'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a plan value under a named share, and the small sample of four reports does not replace that share.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'A 2026 benchmark of 102 AI-generated web applications' and 'a 2025 agent-based tester on 120 human-built academic websites'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question calculates a time from a share.",
+      "inEvidence": "A measured false positive share.",
+      "severity": "none",
+      "explanation": "No sentence gives a reason for the false reports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The time for one page comes from an average share.",
+      "inEvidence": "A share across 120 websites.",
+      "severity": "none",
+      "explanation": "The question asks what to 'plan', and it names the share as an assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "About 100 minutes for each real bug.",
+      "inEvidence": "85 percent false positives.",
+      "severity": "none",
+      "explanation": "The answer is an expected value, and 'About' shows that the real time can differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single report gets an explanation.",
+      "inEvidence": "A share across all reports.",
+      "severity": "none",
+      "explanation": "The question does not say why a report was false.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The share applies to an AI tester on a hand-written university page.",
+      "inEvidence": "One agent tester on academic websites that people built.",
+      "severity": "none",
+      "explanation": "The scenario stays with the studied type of site, and the setup credits the share to one test.",
+      "suggestedFix": ""
+    }
+  ]
+}

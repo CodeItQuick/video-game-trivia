@@ -1,0 +1,112 @@
+{
+  "questionKey": "zxZJh1oNZqtD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I checked all prices on a generated page and found one error. If the AI writes the whole page again, which prices on the result are unchecked?",
+  "inferredObjective": "The player knows that a check of generated code does not carry over to a newly generated version, so a small manual repair can be cheaper.",
+  "givenInformation": [
+    "The AI copied fifty prices from a list into the code.",
+    "The player compared all fifty with the list, and only the mug is wrong.",
+    "A colleague wants to generate the page again.",
+    "The AI then writes every line anew."
+  ],
+  "explanationOnly": [
+    "The mug shows 8 and not 18."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The check was of the old lines. Each line on the new page is new, so each of the fifty prices can hold a new copy error.",
+  "confidence": 0.95,
+  "inferredConcept": "A verification applies to the version that was checked, and a full rewrite cancels it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The AI then writes every line anew",
+    "on the new page"
+  ],
+  "assumedKnowledge": [
+    "An AI can make a different copy error each time that it generates text."
+  ],
+  "assumptions": [
+    {
+      "text": "All price lines are written again.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody compares the new page with the list before the question is asked.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The earlier comparison still counts for the 49 correct prices.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"writes every line anew\" show that the checked lines are gone."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An error often affects its neighbors, so the area around the mug needs a second look.",
+      "assumptions": [
+        "The rewrite touches only the lines near the mug."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI writes every line again, and not only an area.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Fifty new lines exist, and no person compared any of them with the list.",
+      "assumptions": [
+        "The comparison was only of the old page."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The old check covers none of the new lines.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The mug was the only error, so a page with the right mug price is a correct page.",
+      "assumptions": [
+        "The other 49 prices stay the same in the rewrite."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The other lines are also new, and one right price says nothing about them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The other 49 prices passed the comparison, so only the mug is open.",
+      "assumptions": [
+        "The 49 checked lines stay in place."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Those lines do not survive the new generation.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "Which prices on the new page has nobody checked yet?"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Which prices on the new page has nobody checked yet?\" the plural \"prices\" stands before the singular \"has\", so the sentence looks wrong until the reader finds the subject \"nobody\".",
+      "recommendation": "Write \"Which prices on the new page are still unchecked?\""
+    }
+  ],
+  "verdict": "keep"
+}

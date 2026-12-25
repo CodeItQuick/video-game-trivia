@@ -1,0 +1,100 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two beginners who ask an AI tool for a small program.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "The setup says 'a beginner', and the claim is about novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A beginner 'adds a correction after each failure' until the request has 20 lines, and a second request starts new.",
+      "inEvidence": "Beginners 'kept extending a failing prompt even when a fresh one would have worked better'.",
+      "standing": "match",
+      "explanation": "The extended request and the fresh request are the two options that the claim compares. The two lines that disagree are a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the program keeps the aisle free with the old and with the new request.",
+      "inEvidence": "Mainly what novices do after a failure, and also that a fresh prompt 'would have worked better'.",
+      "standing": "match",
+      "explanation": "The answer rests on the second part of the claim, which is about the result of a fresh prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The new request removes the fault that the extended request keeps.",
+      "inEvidence": "The fresh prompt is the better one, and the extension of the failing prompt is the worse one.",
+      "standing": "match",
+      "explanation": "Both favor the fresh request on the fault that repeats.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The new request is not perfect, because two guests have no seat.",
+      "inEvidence": "A code model of 2023 in one study and GPT-4o mini in the other. A different claim covers the choice between an edit and a new prompt.",
+      "standing": "match",
+      "explanation": "The question limits its conclusion to this tool and these two requests, and it shows that a new request can bring its own fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks which conclusion the results of the two requests 'support'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The conclusion covers only the aisle fault, and the setup gives three equal runs of each request as its support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students'. The claim reports what they did, and names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'The old request gets in the way' of a free aisle.",
+      "inEvidence": "A fresh prompt would have worked better in some of the observed cases.",
+      "severity": "none",
+      "explanation": "The causal words rest on the comparison in the setup, with the same tool and three equal runs for each request. They are not presented as a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about one tool and one seat plan.",
+      "inEvidence": "A pattern across groups of novices.",
+      "severity": "none",
+      "explanation": "The results of this case are given, so no group result is turned into a prediction for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The old request failed and the new one freed the aisle in three runs.",
+      "inEvidence": "'Even when a fresh one would have worked better', which is not each time.",
+      "severity": "none",
+      "explanation": "The question does not say that a fresh request always wins, and the missing seats show that it does not solve everything.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The old request is the obstacle to the free aisle.",
+      "inEvidence": "No benchmark difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The explanation comes from a direct comparison of two requests in the same case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with one unnamed AI tool.",
+      "inEvidence": "Beginners and CS1 students with two models.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and speaks only of 'the tool' in the case.",
+      "suggestedFix": ""
+    }
+  ]
+}

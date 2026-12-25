@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LkBOP5ocuPB+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Replacing the maker of a thing does not remove a fault that the acceptance check never looks for, so change the check to cover the conditions in which the fault appears.",
+    "situation": "A company gets nightly database backups from a vendor. The acceptance check only confirms that a backup file exists. Last month a restore failed because the files were cut off. A manager wants to switch to another vendor and keep the same check.",
+    "action": "Add a trial restore to the check before the switch, and apply it to both vendors, because a new vendor can deliver cut-off files that the present check accepts.",
+    "difference": "The task is the choice of a backup vendor, not a rewrite of an app. The deciding fact is that the check looks at the existence of a file and not at its content, and no slow growth or running time is involved.",
+    "stopsWhere": "It gives no help when the fault is known to come from one maker only, for example a vendor whose tool has a documented defect that others do not have. There, the change of maker does remove the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports both halves of the marked answer: \"a version written by hand can bring the growth back\" and \"the same tests can miss the growth again\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed rewrite, the functional tests and the long runs. It identifies answers by their content, such as \"the answer that trusts the tests\", and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: human-written services also grew, and the services had passed functional tests before the growth showed in the long runs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that handwritten code avoids the growth reads that this view puts \"the blame on the AI tool, and the result for human code does not support that\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are marked with \"In the studies\" and \"They ran\", while the conclusions use \"can bring\" and \"can miss\". The advice starts with \"Next time\", so it does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the two studies are from one group, in 2025 and 2026, and that they covered server programs for 48 to 50 hours. A player can see that a screen app is a different kind of program.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to find the real running time of the app and to \"add a long run with normal traffic to the checks, whoever wrote the code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The growth in human-written services, the passed tests and the reuse of the same tests are all in the setup. The added years, group and environments are research details.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It never says why memory grew. It only says that functional tests did not show the growth, which the claim also says.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, \"A new author does not remove a fault that a check never looks for\". The second gives the deciding fact of the setup, that human-written services grew too.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about a new author and a blind check also decides a change of backup vendor, where the check looks only for a file.", "suggestedFix": "" }
+  ]
+}

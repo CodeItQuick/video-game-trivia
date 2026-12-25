@@ -1,0 +1,100 @@
+{
+  "questionKey": "z0NPXVpcuB3m",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Fifteen beginners in programming who use ChatGPT.",
+      "inEvidence": "\"15 CS1 students with ChatGPT in 2024\", and students in a Replit study.",
+      "standing": "match",
+      "explanation": "Beginners in a class with ChatGPT are the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner lets ChatGPT build a page for the same sales tax.",
+      "inEvidence": "Novices with an AI assistant who hand it the whole task.",
+      "standing": "match",
+      "explanation": "The class task is a normal case of a novice who gives a task to an assistant. The tax subject and the Friday date are details.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit has two parts: the whole task goes to ChatGPT, and the answer is rarely checked.",
+      "inEvidence": "Novices \"often hand it the whole task and rarely verify the solution it returns\".",
+      "standing": "match",
+      "explanation": "The correct answer is aimed at the second part, because the students do the comparison. The study tested no remedy, and the question does not say that it did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners delegate much and verify little.",
+      "inEvidence": "Often the whole task, rarely a check.",
+      "standing": "match",
+      "explanation": "\"Often\" and \"rarely\" sit on the same behaviors in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A study of such beginners\", with no size of the study.",
+      "inEvidence": "15 students, and \"about a third of cases pasting the full task\".",
+      "standing": "match",
+      "explanation": "The use stays with beginners in a class. The small sample does not change which use of the hour makes the students check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The study found that they \"often\" gave the whole task and \"rarely\" checked.",
+      "inEvidence": "Grade moderate, with the same two adverbs in the claim.",
+      "standing": "match",
+      "explanation": "The question repeats the strength of the claim, and \"addresses this habit\" does not promise that the habit ends.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Hand-worked sales address the habit.",
+      "inEvidence": "The study describes the habit and tests no intervention.",
+      "severity": "none",
+      "explanation": "The question asks which use is aimed at the habit. It does not state a measured effect of the ten sales.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habit is told about beginners as a group.",
+      "inEvidence": "A pattern in small groups of students.",
+      "severity": "none",
+      "explanation": "No single student in the class is said to skip the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"often\" and \"rarely\".",
+      "inEvidence": "\"often\" and \"rarely\".",
+      "severity": "none",
+      "explanation": "The frequency words are those of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No page is said to be wrong because of the habit.",
+      "inEvidence": "The claim is about behavior across cases.",
+      "severity": "none",
+      "explanation": "The question plans an hour of help and explains no fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with ChatGPT in a class.",
+      "inEvidence": "CS1 students with ChatGPT.",
+      "severity": "none",
+      "explanation": "The tool and the type of learner are the studied ones, and professionals are not mentioned in the finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

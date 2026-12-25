@@ -1,0 +1,7 @@
+{
+  "questionKey": "cZ9edxDj4STG",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a choice between a repair by hand and a request, based on what each one changes in tested code. The reviewer asks for the edit with the smallest effect and a retest that matches it, which is the same concept with the retest stated. The answers are actions, and the ten minutes, the hour of tests and the full rewrite are the limits, so practical application fits. The player combines these facts, and the setup does not state the action.",
+  "flags": []
+}

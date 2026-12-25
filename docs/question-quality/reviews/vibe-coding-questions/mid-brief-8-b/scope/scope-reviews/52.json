@@ -1,0 +1,97 @@
+{
+  "questionKey": "PMrzE3UQHTBv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI adds 24 features to a working swim club app.",
+      "inEvidence": "Two agent frameworks with four leading models of 2025 implemented features in existing repositories.",
+      "standing": "match",
+      "explanation": "The app is one case of existing code that receives features, and the setup names 'the best pair of AI agent and model' as the source of the rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each addition is one request for existing code, with a check, and the additions do not need each other.",
+      "inEvidence": "Implementation in an existing repository from a pure natural-language request, with pass-to-pass tests.",
+      "standing": "match",
+      "explanation": "Separate feature requests for a working app fit the separate tasks of the benchmark. The hours for a request and a repair are given details of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "About 30 percent of the feature requests succeed at the first request.",
+      "inEvidence": "The best pairing succeeded on 29.94 percent of tasks.",
+      "standing": "match",
+      "explanation": "Both use the share of feature tasks that succeed. With 70 percent repairs, an addition costs 1 + 0.7 x 2 = 2.4 hours on average, and 24 hours give 10 additions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most requests fail and need a repair, so the plan holds fewer additions than one per hour.",
+      "inEvidence": "The task 'is hard', and most tasks did not succeed.",
+      "standing": "match",
+      "explanation": "The low success rate leads to the lower count in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names FeatBench, the year 2025 and the best pair.",
+      "inEvidence": "FeatBench, two agent frameworks, four leading models of 2025.",
+      "standing": "match",
+      "explanation": "The limits that change the use of the rate are in the setup: the benchmark, its year, and that the rate belongs to the best pair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'If your work goes as in FeatBench', and 'About 10 additions'.",
+      "inEvidence": "Moderate grade, one benchmark.",
+      "standing": "match",
+      "explanation": "The condition and the word 'About' make the answer an estimate and not a promise.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'FeatBench, two agent frameworks with four leading models of 2025' and 'succeeded on 29.94 percent of tasks'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A rate feeds a time estimate.",
+      "inEvidence": "A success rate on fixed tasks.",
+      "severity": "none",
+      "explanation": "The question states no cause for the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder plans 24 additions with the benchmark rate.",
+      "inEvidence": "A rate across many tasks.",
+      "severity": "none",
+      "explanation": "The words 'If your work goes as in FeatBench' make the transfer to one builder a condition.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 10 additions'.",
+      "inEvidence": "29.94 percent success.",
+      "severity": "none",
+      "explanation": "The answer is an expected count that keeps both successes and failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed addition gets an explanation.",
+      "inEvidence": "Only a total success rate.",
+      "severity": "none",
+      "explanation": "The question does not say why a specific addition fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate is that of 'the best pair of AI agent and model' in a 2025 benchmark.",
+      "inEvidence": "Two frameworks and four models of 2025.",
+      "severity": "none",
+      "explanation": "The setup ties the number to its benchmark and does not give it to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

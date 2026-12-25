@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZWV8TphJenjH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Begin AI work with a piece whose mistakes you can recognize from what you already know.",
+    "situation": "A developer uses an AI tool to move 40 tables to a new database. She can move all of them in one run, or start with one table. She knows the correct row count and total of the orders table from a signed report, and she has no such numbers for the other tables.",
+    "action": "Move the orders table first and compare it with the signed report, before the other tables follow.",
+    "difference": "The task is to divide one technical job of a skilled person into steps, not to pick a product for a beginner. The deciding fact is a trusted total for one table, not who has the authority over the content.",
+    "stopsWhere": "It gives no advice when the urgent work is work that you cannot judge. Then you need a person who can judge it, not another first piece.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Rosa sets the opening hours, so she sees a wrong hour at once\" supports the card that she reads herself.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The accountant, the overtime rules, the explanation of each line and the approval by the tool are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: she is the source of the hours, so an error is visible to her with no help.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The old wages \"look like a good test, but they follow the old overtime rules\", which tells the player why that test proves nothing for this month.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it does not suggest that a study is behind the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"start with a page whose mistakes you can see yourself\" is a rule that a player can use for a first project.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the owner of the hours, the absent accountant and the new overtime rules. \"Old overtime rules\" follows from the new ones that start this month.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give only facts about Rosa and her accountant. The general idea that makes them decisive, a first project \"whose mistakes you can see yourself\", appears only in the last sentence.", "suggestedFix": "Move the idea of the last sentence to the start: a first page must be one whose mistakes the builder can see." },
+    { "check": "transfers", "passes": true, "reason": "The rule about visible mistakes also tells a developer which table to move first, although she can program and has no choice of product.", "suggestedFix": "" }
+  ]
+}

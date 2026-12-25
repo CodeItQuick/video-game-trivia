@@ -1,0 +1,26 @@
+{
+  "explanationKey": "69+NOHTjyWSb",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A comparison supports a claim about one cause only when that cause is the single difference between the two sides. More repetitions do not repair a comparison with several differences.",
+    "situation": "A web service became slow after a release. The release contained a new database driver, a new cache size and a new server type. A team member blames the driver and wants to return to the old driver for good.",
+    "action": "Run the present release with the old driver, and keep the new cache size and server type. Compare its response time with the present release before the team decides.",
+    "difference": "The task is to find the cause of a slow release, not to test a line of a request for an AI. The deciding fact is three infrastructure changes in one release, not two texts from two writers.",
+    "stopsWhere": "It gives incomplete advice when two factors cause a fault only together, or when each of two factors is enough alone. The removal of one then does not show the full cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the old request with and without line 15 \"differs in that line alone\", which is the reason to choose the marked comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Lines 4 and 15, the old and new requests and the colleague are all in the question. The line numbers belong to the scenario and are not labels of answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The rule \"only if nothing else differs between its two sides\" gives the reason, and the text says which result supports the colleague.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer also removes line 15. The text says that its two sides \"still differ in all their other lines, so each of them can be the reason\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation uses logic about comparisons and reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so the explanation owes the player no limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"remove one suspect from the old request before you name the cause\" when a fresh request removes a fault.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The different builder, the other lines and the role of line 4 are in the setup. The different length follows from 20 lines against six.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding. It also does not claim that line 15 is the cause, only what result supports that.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule of one difference. The second says that the marked comparison differs in line 15 alone.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The rule of one difference tells a team how to test the driver in a release with three changes.", "suggestedFix": "" }
+  ]
+}

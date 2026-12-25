@@ -1,0 +1,79 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202710976",
+  "questions": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "setup": "In a 2024 study, 67 people who cannot program asked an AI model for code. They met a barrier: they lacked the vocabulary and the technical understanding to say what they wanted in terms that the model can act on. The owner of a bicycle workshop cannot program either. An AI tool made her a list of finished repairs. For her, a repair is finished when the customer has paid, and the list also shows unpaid ones. She sees that the list is wrong, and she types her next request to the tool.",
+      "question": "Which next request of the owner fits the barrier of the 2024 study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"I already asked for paid repairs only. Remove each repair with an open bill.\""
+        },
+        {
+          "label": "B",
+          "text": "\"List the paid repairs for me, and each repaired bicycle for my partner.\""
+        },
+        {
+          "label": "C",
+          "text": "\"Six of these repairs are not finished. Show only the really finished ones.\""
+        },
+        {
+          "label": "D",
+          "text": "\"List only the repairs that the customer has paid. I forgot to write that.\""
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "setup": "In a 2026 test, eight AI models wrote scripts for a molecule simulation. The simulator read about 91 of 100 scripts with no error. For the most complex prompt, 1 of 80 scripts was fully correct. Your lab sends the same models 40 prompts that are just as complex. The simulator reads all 40 scripts with no error. Suppose that the share of fully correct scripts is the same as for that prompt. A chemist compares each script with last year's correct one on paper, and repairs each faulty script in one hour.",
+      "question": "How much repair time do you plan for the chemist?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 4 hours"
+        },
+        {
+          "label": "B",
+          "text": "About 1 hour"
+        },
+        {
+          "label": "C",
+          "text": "About 20 hours"
+        },
+        {
+          "label": "D",
+          "text": "About 40 hours"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The people write it at table 1 and also at table 2"
+        },
+        {
+          "label": "B",
+          "text": "The tool writes it at table 1, and the people write it at table 2"
+        },
+        {
+          "label": "C",
+          "text": "The tool writes it at table 1 and also at table 2"
+        },
+        {
+          "label": "D",
+          "text": "The people write it at table 1, and the tool writes it at table 2"
+        }
+      ]
+    }
+  ]
+}

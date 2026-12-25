@@ -1,0 +1,29 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [
+    91
+  ],
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "correctAnswer": "The tool lists the differences, and you write the instructions",
+      "wrongAnswers": [
+        "You list the differences, and the tool writes the instructions",
+        "You list the differences, and you write shorter instructions",
+        "The tool does both jobs, and it starts from your last map"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    }
+  ]
+}

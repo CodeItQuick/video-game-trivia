@@ -1,0 +1,33 @@
+{
+  "questionKey": "C0xIeeopqAOT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI wants to remove two form fields because they are mostly empty. For each field, do you cut it, keep it or ask someone first, given the deadline and the risk that a guest misses a tour?",
+  "inferredObjective": "The player can separate a field that is safe to remove from one with an unknown purpose, and ask the person who knows the purpose.",
+  "givenInformation": ["The form must become shorter tonight", "No guest may miss a tour", "The tool read only 500 old forms", "Both fields are usually empty", "The company has no fax", "The guide reads the forms, sets the meeting time and answers messages tonight"],
+  "explanationOnly": ["The number of old forms"],
+  "selectedAnswer": "D",
+  "selectedReason": "Without a fax, the fax field has no use. The ferry field can affect the meeting time, and the guide sets that time and can answer tonight. The tool saw only forms, so it cannot know.",
+  "confidence": 0.97,
+  "inferredConcept": "Rare use does not prove that something is useless. Ask the person who depends on it before you remove it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The company has no fax", "read 500 old forms and nothing else", "The guide reads each form, sets the meeting time, and answers messages tonight"],
+  "assumedKnowledge": ["An arrival by ferry can affect when a guest is able to start"],
+  "assumptions": [
+    { "text": "The guide knows if the ferry field affects the meeting time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The guide can reply before the change is due.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the guide answers messages tonight." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool analyzed the forms and proposed the cut, so it can explain what the ferry field does.", "assumptions": ["The tool knows how the field is used"], "contradictsScenario": true, "standing": "wrong", "reason": "It read the forms and nothing else, so it can only guess about the meeting time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It gives the shortest form, and hardly any guest fills in these fields.", "assumptions": ["Rare use means no value"], "contradictsScenario": true, "standing": "wrong", "reason": "One guest who arrives by ferry can miss the tour, and the company rules that out.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It carries no risk for the guests, and the form can be cut later.", "assumptions": ["The shorter form can wait"], "contradictsScenario": true, "standing": "wrong", "reason": "The company wants a shorter form tonight, and the fax field is safe to remove.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It shortens the form now and asks the one person who uses the uncertain field.", "assumptions": ["The guide replies tonight"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both the wish for a shorter form and the limit on missed tours.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

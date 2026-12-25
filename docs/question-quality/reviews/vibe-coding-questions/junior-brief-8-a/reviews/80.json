@@ -1,0 +1,103 @@
+{
+  "questionKey": "8DdAnd/MvkSQ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Students must change a ticket price by hand in a shop that an AI wrote. They find the old price in nine places and do not know which ones matter. Why?",
+  "inferredObjective": "The player sees that a team that lets an AI write all the code, and does not learn it, cannot maintain it safely without the AI.",
+  "givenInformation": [
+    "Three students let an AI tool write the shop, which sells tickets each day.",
+    "The tool is closed today, and the price must change.",
+    "The students can edit the files and put them online without the tool.",
+    "They find the old price in nine places and guess which ones to change."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "They have access to the files and can see all nine places. They lack only the knowledge of what each place does, because the tool wrote the code.",
+  "confidence": 0.95,
+  "inferredConcept": "A team that owns a system without an understanding of it depends on the one who built it for each change.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "let an AI tool write their ticket shop",
+    "can edit the files and put them online without the tool",
+    "they guess which ones to change"
+  ],
+  "assumedKnowledge": [
+    "The same number can have different roles in different parts of the code.",
+    "A person who knows the code can tell which places set the price."
+  ],
+  "assumptions": [
+    {
+      "text": "The students did not study the code that the tool wrote.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The closed tool does not block a manual change.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The trouble starts on the day that the tool is closed, so the shop seems to depend on it.",
+      "assumptions": [
+        "A change needs the tool."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The students can edit the files and put them online without the tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One price in nine places is poor design, and that repetition makes the change hard.",
+      "assumptions": [
+        "The repetition counts as a fault in the prices."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The shop sells each day and no wrong price is reported. A person who knows the code can still tell the nine places apart.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "To guess is to lack knowledge, and the missing knowledge here is the role of each place in the code.",
+      "assumptions": [
+        "No student read and understood the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that explains why they see the places but cannot choose.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Tests before the start could show the team how the shop behaves and catch a wrong change.",
+      "assumptions": [
+        "Earlier tests explain what each place does."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A test of the shop shows that it sells tickets, and not which of nine code lines sets the price.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which cause best explains that the students see the nine places but cannot choose",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

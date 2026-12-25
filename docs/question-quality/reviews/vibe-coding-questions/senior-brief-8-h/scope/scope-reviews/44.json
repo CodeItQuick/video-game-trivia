@@ -1,0 +1,100 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-built app that suggests back pain exercises to patients, next to a published app that a clinician built with AI.",
+      "inEvidence": "Deployed AI-built tools, with a report on a 'clinician-built app'.",
+      "standing": "match",
+      "explanation": "The app of the player is another AI-built health tool with automated cases, so it is a specific example of the tools in the claim. The published case is described as the boundary describes it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 240 cases pass, a wrong exercise gives no error message, and no expert read the expected results.",
+      "inEvidence": "The app 'passed all 78 automated cases', and then an independent review corrected 17 expected results. The defects are silent, not crashes.",
+      "standing": "match",
+      "explanation": "The situation is the one in the report before its review: a full pass, with expected results that nobody independent had checked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of expected results that an expert will correct, turned into working days.",
+      "inEvidence": "'Independent review corrected 17 expected results' in an app with 78 cases.",
+      "standing": "match",
+      "explanation": "The measure is the same, corrected expected results. The rate of five a day is a detail of the scenario, and 17 of 78 applied to 240 cases gives about 52 corrections, or about 10 days.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A full pass does not mean that there is nothing to correct.",
+      "inEvidence": "The app passed all cases, 'yet' the review corrected 17 expected results.",
+      "standing": "match",
+      "explanation": "The answer rejects 'No time at all' for the same reason that the report gives: passed cases can still have wrong expected results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'One case gives no usual share, but you use its share as a first guess for your app.'",
+      "inEvidence": "'Two 2026 single-case reports', with only one that gives the 17 corrections.",
+      "standing": "match",
+      "explanation": "The most important limit is that one case cannot give a rate. The setup says this in plain words before it asks for the calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 10 days' in 'your plan', from a 'first guess'.",
+      "inEvidence": "Moderate grade, from single-case reports.",
+      "standing": "match",
+      "explanation": "The words 'about', 'plan' and 'first guess' present the number as an estimate that rests on an assumption, not as a forecast from the research.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Two 2026 single-case reports', in which an 'independent review corrected 17 expected results'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports that the app passed its cases and that a reviewer then corrected 17 expected results.",
+      "inEvidence": "The same sequence of events in a case report.",
+      "severity": "none",
+      "explanation": "The question gives no reason why the expected results were wrong and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share from the published app is applied to the app of the player.",
+      "inEvidence": "17 corrections for one app with 78 cases.",
+      "severity": "none",
+      "explanation": "The transfer from one app to another is stated as a planning assumption ('you use its share as a first guess'), so the player does not learn it as a certain result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A plan for about 10 days of corrections.",
+      "inEvidence": "One report of 17 corrections, with no frequency across tools.",
+      "severity": "none",
+      "explanation": "The setup denies that the share is usual, with 'One case gives no usual share'. It does not present wrong expected results as something that always occurs at this rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a duration, not for the reason of a failure.",
+      "inEvidence": "Case reports, with no benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "No failure of the app is explained, and no measured difference across tasks is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A number from one clinician-built app is a starting value for one other AI-built health app.",
+      "inEvidence": "One app, with the models not named.",
+      "severity": "none",
+      "explanation": "The question extends the number to a single similar app only, and labels it as a guess. It makes no statement about all AI-built apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "ehlVV1fakbLl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each try is correct with a chance of 46 percent, and the check lets half of the broken apps pass. If you retry until an app passes, how many of 100 delivered apps are broken?",
+  "inferredObjective": "The player can calculate the share of defects that remains after a retry loop with an imperfect check.",
+  "givenInformation": [
+    "Each of 100 clubs gets one app.",
+    "You repeat the request until an app passes the check.",
+    "Each correct app passes, and half of the broken apps pass.",
+    "Each try is correct with a chance of 46 percent."
+  ],
+  "explanationOnly": [
+    "The name and year of the benchmark and the name of the AI version.",
+    "The first success and the failed app of the colleague."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Of 100 tries, 46 are correct and pass, and 27 of the 54 broken ones pass. The sent apps are the ones that pass, so 27 of 73 are broken, which is about 37 percent.",
+  "confidence": 0.97,
+  "inferredConcept": "After a filter, the error rate must be calculated over the items that pass, not over all items.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "you repeat the request until an app passes your check",
+    "Each correct app passes, and half of the broken apps pass too",
+    "46 percent",
+    "Suppose that each try has this chance"
+  ],
+  "assumedKnowledge": [
+    "Conditional probability: divide by the share that passes."
+  ],
+  "assumptions": [
+    {
+      "text": "Each try has the same chance of 46 percent, independent of earlier tries.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each club gets the first app that passes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "54 percent of the tries are broken and half of those pass, which gives 27.",
+      "assumptions": [
+        "Each club gets exactly one try."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "27 counts broken passes per 100 tries. Rejected tries are repeated, so 100 passing apps contain more than 27 broken ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Only passing apps go out, and the broken share of them is 27 of 73.",
+      "assumptions": [
+        "The tries are independent."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the stated rates and the stated repeat rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second pass through the check halves 27 again and gives about 14.",
+      "assumptions": [
+        "Each app must pass two independent checks."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup has one check, and a repeat makes a new app and does not check the same app again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "46 percent are correct, so 54 of 100 apps are broken.",
+      "assumptions": [
+        "The check removes nothing."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The check stops half of the broken apps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The first two sentences, on the app that worked one time and the app of the colleague that did not save, add no number or rule that the calculation uses.",
+      "recommendation": "Delete the two sentences and start with the 100 clubs."
+    }
+  ],
+  "verdict": "keep"
+}

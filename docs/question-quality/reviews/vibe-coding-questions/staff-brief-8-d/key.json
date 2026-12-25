@@ -1,0 +1,500 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202207399",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Repeated Rating"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose how a report treats a missing value from two results that you can calculate by hand.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "how to calculate an average"
+        ],
+        "essentialContext": [
+          "Decisive clue: the island tour has 1, 4, none and 5, and the report shows 3.5",
+          "the harbor tour has 5, 5 and none, and the report shows 5.0",
+          "the ratings stand in the order of arrival"
+        ],
+        "misconceptionTested": "a correct number for one simple case shows that the calculation is correct",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A tool fills a gap with a neutral value.",
+            "whyPlausible": "The middle of a scale looks fair, and the 3.5 is close to it.",
+            "whyIncorrect": "With a 3, the island tour shows 3.25, and the harbor tour shows 4.3.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An average that is too high comes from the highest value.",
+            "whyPlausible": "It fits the harbor tour, and the island average is higher than the correct one.",
+            "whyIncorrect": "With a second 5, the island tour shows 3.75 and not 3.5.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The correct harbor average proves that the report skips each missing rating.",
+            "whyPlausible": "The harbor tour shows exactly the number that a correct report shows.",
+            "whyIncorrect": "Without the missing rating, the island tour has 10 divided by three, which is 3.3 and not 3.5.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Order of Steps"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which open choice in a request explains the difference between two results.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "how to take a percentage off a price",
+          "the AI sees only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: with both discounts and $62 of books, the pages show $50.80 and $51.80",
+          "the request gives 10% off for members and $10 off for a voucher",
+          "shipping costs $5, and it is free from $50",
+          "with only one discount, both pages show the same price"
+        ],
+        "misconceptionTested": "a request that names each rule is complete",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The open choice that is easiest to see in the request is the cause.",
+            "whyPlausible": "The request does leave this open, and $62 is above $50 only before the discounts.",
+            "whyIncorrect": "Shipping costs $5, so this choice makes a difference of $5, and the prices differ by $1.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two prices for two discounts mean that one page refused a discount.",
+            "whyPlausible": "Many shops do not let a customer combine two discounts.",
+            "whyIncorrect": "With one discount, $62 becomes $55.80 or $52 with free shipping, and neither page shows that.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Any open point about the 10% can explain a small difference.",
+            "whyPlausible": "The request does not say which amounts the 10% covers, and 10% of $5 is a small amount.",
+            "whyIncorrect": "This choice changes the price of the member with $40 of books too, and both pages show $41 there.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Shared Data"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that appears only when two people go through the steps of an app at the same time.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "one server handles the requests of all visitors",
+          "a new value can replace an old value"
+        ],
+        "essentialContext": [
+          "Decisive clue: Ben typed his name after Ana, and both hours carry the name of Ben",
+          "Ben picked ten, and Ana picked eleven after him",
+          "in the demo, one person at a time booked"
+        ],
+        "misconceptionTested": "steps that work for one person also work when two people mix them",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The app keeps both names and only connects them to the wrong hours.",
+            "whyPlausible": "The order of the names does differ from the order of the hours.",
+            "whyIncorrect": "Ana typed first, so her name would stand at ten. Her name is not in the list at all.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two bookings with one name are one booking that the app saved again.",
+            "whyPlausible": "Apps do sometimes send a request two times, and Ben does stand in the list two times.",
+            "whyIncorrect": "A second copy would hold ten o'clock again, and the list holds the hour that Ana picked.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Two people at once make the app exchange their data.",
+            "whyPlausible": "The booking of Ana does carry the name of the other person.",
+            "whyIncorrect": "After an exchange, Ana would stand at ten. The list shows Ben at both hours.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Plan Before Prompt"
+      ],
+      "intent": {
+        "learningObjective": "Choose whom to help first by who planned the parts before the first prompt.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "a sign can help to choose where to look, also when it is not the cause"
+        ],
+        "essentialContext": [
+          "Decisive clue: the students who coped better planned more before they prompted",
+          "all four students see a wrong list",
+          "the answers say what each student did first"
+        ],
+        "misconceptionTested": "a neat plan shows a planned start, whenever the person wrote it",
+        "evidenceClaimIds": [
+          "vibe_coding-85"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "One large request shows that a person did not plan.",
+            "whyPlausible": "A large request does make a wrong result harder to trace.",
+            "whyIncorrect": "Ada wrote down the parts before her request, and the study compared the plans before the prompts.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Many short requests show that a person is lost.",
+            "whyPlausible": "A person without a direction does often try one thing after another.",
+            "whyIncorrect": "Ben drew each screen before he prompted, and the setup gives no result about the number of requests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The worst result shows who copes least well.",
+            "whyPlausible": "Dov does have the most to repair.",
+            "whyIncorrect": "The study links the plan with the way to cope, and Dov planned before his first request.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Unfinished Game"
+      ],
+      "intent": {
+        "learningObjective": "Choose the question to a builder that shows which part of an app no person has run.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "some rules of a board game apply only late in a game"
+        ],
+        "essentialContext": [
+          "Decisive clue: people who build from prompts mostly check an app by running it, so a test covers only the part that ran",
+          "you want to find the rules that the builder never saw at work",
+          "they often skip other tests or ask the AI to check",
+          "each game starts and lets the players take turns"
+        ],
+        "misconceptionTested": "a builder who says that the app is tested saw all of it at work",
+        "evidenceClaimIds": [
+          "vibe_coding-06"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The word \"tested\" means the same thing to each builder.",
+            "whyPlausible": "A \"no\" does show a game that needs your time first.",
+            "whyIncorrect": "These builders mostly test by running the game, so a \"yes\" does not say which rules came up.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A check by the AI replaces a rule that a person sees at work.",
+            "whyPlausible": "The AI has the rules, and it can compare all of them quickly.",
+            "whyIncorrect": "You look for the rules that the builder never saw at work, and an answer of the AI shows none of them in a game.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More testers always cover more of the app.",
+            "whyPlausible": "Different people do often try different moves.",
+            "whyIncorrect": "All of them can stop after the first turns, so the number does not say which rules came up.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Split Facts"
+      ],
+      "intent": {
+        "learningObjective": "Choose who supplies each part of the next instruction when two sides hold different facts.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a form can show a field for some products only",
+          "a tree is a danger to a line when it grows as high as the line"
+        ],
+        "essentialContext": [
+          "Decisive clue: the driver knows the height of the lines, and the tool has the final height of each tree",
+          "the nursery wants the shortest form that keeps deliveries safe",
+          "the driver needs the answer only for trees that can grow into a line"
+        ],
+        "misconceptionTested": "one side must make the whole decision, either the side with the data or the side with the experience",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Old orders hold each fact that the decision needs.",
+            "whyPlausible": "The filled fields do come from buyers who thought about a line.",
+            "whyIncorrect": "The height of the lines decides which trees are a danger, and the driver has that fact.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The person who knows the purpose of a field also has each fact for the decision.",
+            "whyPlausible": "The driver is the one who uses the answer.",
+            "whyIncorrect": "The tool has the final heights of the 2,000 trees, and the driver knows only the height of the lines.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A field that matters for some orders must be on all of them.",
+            "whyPlausible": "It loses no answer that the driver needs.",
+            "whyIncorrect": "The nursery wants the shortest safe form, and the driver needs the answer only for some trees.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Team Facts"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a weak team result by separating a fact that did not travel from a lack of skill or tools.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "knowledge of databases and code is computing skill"
+        ],
+        "essentialContext": [
+          "Decisive clue: success depended on organization and communication, and not on computing skill",
+          "strong teamwork beat access to AI",
+          "Raj knows the old ticket system, and Tess writes the requests"
+        ],
+        "misconceptionTested": "a team that builds with AI fails because of weak technical skill or a weak tool",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The speed of the most technical member decides the result of the team.",
+            "whyPlausible": "Three of 28 days is a visible loss.",
+            "whyIncorrect": "A slow search for a fault is about computing skill, and success did not depend on that in the hackathon.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The team with the most access to AI wins.",
+            "whyPlausible": "A tool that stops each afternoon does cost building time.",
+            "whyIncorrect": "The limit is about access to AI, and strong teamwork beat that access in the tests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A missing technical course explains a weak app.",
+            "whyPlausible": "A ticket app does store its data in a database.",
+            "whyIncorrect": "A course on databases gives computing skill, and success did not depend on that in the hackathon.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Silent Users"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish people who appear in the data from people who gave facts about the decision.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a chat shows only what its writer talked about"
+        ],
+        "essentialContext": [
+          "Decisive clue: no chat mixes coding and brainstorming, so a person who only brainstorms says nothing about coding",
+          "women used AI less for coding, and the gap for brainstorming was small or reversed",
+          "the team reads the coding chats and the brainstorming chats"
+        ],
+        "misconceptionTested": "a group that appears in the data has a voice in each decision that uses the data",
+        "evidenceClaimIds": [
+          "vibe_coding-70"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Women who code are missing, because women code less with AI.",
+            "whyPlausible": "The hackathon did show less use for coding.",
+            "whyIncorrect": "These women have coding chats, and the team read the coding chats.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A small group in the data is the same as a missing group.",
+            "whyPlausible": "Few of the coding chats come from women, so their voice is weak.",
+            "whyIncorrect": "Their chats are about coding, and the team read them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The new chats push out the people who are not in them.",
+            "whyPlausible": "The men who only code are absent from the brainstorming chats.",
+            "whyIncorrect": "The team also read the coding chats, and these men speak there.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Small Edits"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a small share of lines typed by hand when most repairs are one line long.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "a share of lines and a number of repairs are different measures"
+        ],
+        "essentialContext": [
+          "Decisive clue: most edits by hand were short repairs, often of one line",
+          "the colleague counts lines, and he concludes how often students repair",
+          "students moved to edits by hand as the tasks got harder",
+          "the edits came near the end"
+        ],
+        "misconceptionTested": "a small amount of code typed by hand means that people rarely repair by hand",
+        "evidenceClaimIds": [
+          "vibe_coding-24"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The study says which faults come from the prompt and which come from the code.",
+            "whyPlausible": "A wrong prompt and wrong code do need different repairs.",
+            "whyIncorrect": "The study in the setup reports when students edit and how long the edits are. It does not report where the faults start.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More edits by hand on harder tasks means longer edits.",
+            "whyPlausible": "A harder task does look like more work for each repair.",
+            "whyIncorrect": "Students moved to edits by hand on harder tasks, and most of these edits stayed short.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Students edit first and then return to prompts, so the finished page loses the edits.",
+            "whyPlausible": "A new version from the AI can replace a line that a person typed.",
+            "whyIncorrect": "The edits were repairs near the end, after the move away from prompts.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

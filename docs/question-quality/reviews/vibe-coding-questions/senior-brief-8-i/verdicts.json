@@ -1,0 +1,34 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"She asks three times if the backup works, and she accepts the third yes\" adds a detail that no answer uses. The question needs only the proposed warning and the finding."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

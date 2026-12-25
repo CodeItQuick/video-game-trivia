@@ -1,0 +1,26 @@
+{
+  "explanationKey": "owayBV6Mr7h3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Choose a check whose possible failures each give a result that differs from success and from the other failures.",
+    "situation": "An operator must confirm that a new alarm sends a text message to the night team and an email to the manager. For the trial, both contacts are set to her own account, and both messages have the same text 'Alarm'. Her phone shows one notification, and she cannot see which channel sent it.",
+    "action": "Give each channel its own text before the trial, so that a missing text message and a missing email leave different traces.",
+    "difference": "Nothing is counted or added. The deciding fact is that two channels produce the same visible message, and the task is to make a trial of alerts readable, not to select amounts for a shared count.",
+    "stopsWhere": "It gives no advice when a failure appears only sometimes, such as a race between two saves, because one check with distinct results can still pass by luck.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with 5 added and 2 sold 'a correct app shows 23', and it gives a different number for each loss.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Eva, Tom, the amounts and the start count of 20 are what the player sees. The results 18 and 25 follow from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The values 18, 25 and 20 show why each of the three losses is visible next to the correct 23.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The check with both changes by Eva has the same numbers as the key, and the text rejects it because it does 'not test two phones that change the same count'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study, only the calculation for this shop.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Pick two different numbers, so that no lost change can look like a correct result' is an action for the next check.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two phones, the two roles and the count are in the setup, and the text brings no other fact about the shop.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence asks for 'a different result for each way that the app can fail'. The second applies it to the add of 5 and the sale of 2, whose correct result is 23.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The demand for a different result for each failure also decides how to set up a trial of two alert channels, where no amounts exist.", "suggestedFix": "" }
+  ]
+}

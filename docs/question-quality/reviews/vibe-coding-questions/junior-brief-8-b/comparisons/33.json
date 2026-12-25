@@ -1,0 +1,7 @@
+{
+  "questionKey": "BBOzI4X4oBSz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The undeclared dependency of the blind objective is the package that is on the machine of the builder and not in the files of the app. Both objectives use the verb diagnose. The four answers are causes, and the symptoms separate them: the install had no error, nine packages load and one is missing. So diagnosis fits. The setup explains the install command, so no term decides the answer.",
+  "flags": []
+}

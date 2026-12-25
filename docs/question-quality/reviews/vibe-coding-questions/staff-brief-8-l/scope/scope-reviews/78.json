@@ -1,0 +1,100 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder of a museum ticket page who works with an AI and can edit the code by hand.",
+      "inEvidence": "Builders of vibe-coded apps, from a grounded-theory study, an analysis of sessions and a case of a non-programmer.",
+      "standing": "match",
+      "explanation": "The player is a builder who repairs an AI-built page. The claim speaks of \"the builder\" in general, and only one of its three sources is about a non-programmer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The request is right, the page charges the wrong price, and the builder can repair by a new prompt or in the code.",
+      "inEvidence": "The repair of a vibe-coded app, by prompts alone or with manual practice.",
+      "standing": "match",
+      "explanation": "The builder debugs an AI-built app and chooses between the two ways of repair that the claim describes. The misleading answer of the AI is a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The next step that gets the right price for Mia is a correction of the code.",
+      "inEvidence": "Prompt-only repair is \"a roll of the dice\", and debugging leads to \"programming concepts and manual practice\".",
+      "standing": "match",
+      "explanation": "The finding is about the repair of faults and supports a step that does not depend on prompts alone. It gives no success rate for repair by hand, and the question does not state one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Go from the prompt to the code when the fault is in the code.",
+      "inEvidence": "Debugging \"pulls the builder back into programming concepts and manual practice\".",
+      "standing": "match",
+      "explanation": "Both go from prompts back to the code. The three wrong answers all stay with prompts, which the claim calls unreliable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In 2025 studies\", with no model or tool named.",
+      "inEvidence": "Small qualitative studies of 2025, with \"Models not named\".",
+      "standing": "match",
+      "explanation": "The year is given, so the player can place the finding in time. The unnamed models do not change the answer, because the fault and the correct request are given in the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"repair by prompts alone was a roll of the dice, and faults led builders back to the code\".",
+      "inEvidence": "Moderate grade, with the same wording in the claim.",
+      "standing": "match",
+      "explanation": "The setup uses the past tense and names the studies as the source. It calls prompt repair a matter of chance, not a sure failure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Faults led builders back to the code, and a code correction gives Mia the right price.",
+      "inEvidence": "The claim itself says that debugging \"pulls the builder back\" into manual practice.",
+      "severity": "none",
+      "explanation": "The first part repeats the finding as a result of the studies. The second part follows from the case, where the request already covers Mia and only the page is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder must choose the next step for one fault.",
+      "inEvidence": "A pattern across the observed builders and sessions.",
+      "severity": "none",
+      "explanation": "The question does not promise that a new prompt fails for this builder. The choice rests on where the fault is in this case, and the finding supports it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Repair by prompts alone \"was a roll of the dice\".",
+      "inEvidence": "\"a roll of the dice\".",
+      "severity": "none",
+      "explanation": "The words keep the uncertainty. The setup does not say that prompts never repair a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page treats a valid card number wrongly, and the player sees this from the request and the price.",
+      "inEvidence": "No benchmark or corpus is part of the evidence.",
+      "severity": "none",
+      "explanation": "The fault is found from the facts of the case, not from a difference measured across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI and a builder who can edit code.",
+      "inEvidence": "Three qualitative sources, one of them with Cursor and a non-programmer.",
+      "severity": "none",
+      "explanation": "The finding rests on more than the Cursor case, and the question makes no statement about all tools or all professionals. It reports what \"2025 studies\" found.",
+      "suggestedFix": ""
+    }
+  ]
+}

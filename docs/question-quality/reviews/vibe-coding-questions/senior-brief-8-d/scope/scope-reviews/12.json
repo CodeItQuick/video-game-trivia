@@ -1,0 +1,100 @@
+{
+  "questionKey": "BeISptYSfCSQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind developer who uses an AI coding assistant.",
+      "inEvidence": "Blind and low-vision programmers, screen reader programmers with GitHub Copilot, and blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "\"A blind developer\" is one member of the group \"blind and low-vision programmers\" that all three studies covered.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She asked the assistant for a script that makes a wedding table plan, and she says that the finished plan is wrong.",
+      "inEvidence": "Developers used an AI coding assistant for tasks and for two weeks of work, and had to convey intent and interpret output across views.",
+      "standing": "match",
+      "explanation": "The wedding plan is a specific example of a request to a coding assistant and a result that she must interpret. The claim says \"interpret output across views\" and does not limit the output to source code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Two barriers: to tell the assistant what they want, and to follow the result across several views.",
+      "inEvidence": "\"they struggle to convey intent and to interpret output across views\"",
+      "standing": "match",
+      "explanation": "The setup names the same two barriers in plainer words. It adds no other measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Either barrier can lie behind a complaint about a wrong result, and the correct question collects the fact that shows if one does.",
+      "inEvidence": "The programmers meet these barriers when they work with AI code assistants.",
+      "standing": "match",
+      "explanation": "The named guest and table can be compared with the request and with the plan. A detail that is absent from the request points to intent, and a plan that is already right points to interpretation. Both follow the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"Two of them\", so it signals that more barriers exist, and it does not mention the gains in speed and access.",
+      "inEvidence": "The claim also reports gains, a flood of suggestions and more exposure to hallucinations. The interview and field samples are small.",
+      "standing": "match",
+      "explanation": "The omitted parts do not change the answer. The question still lets the player find that neither barrier applies, for example when the assistant ignored a clear request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"to find out if one of these two barriers is behind her complaint\"",
+      "inEvidence": "Moderate grade, from a task study, a two-week study and interviews.",
+      "standing": "match",
+      "explanation": "The word \"if\" keeps the cause open. The setup says only that studies \"describe\" barriers, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A barrier is a possible reason for the complaint, and the player must check it.",
+      "inEvidence": "Observed and reported barriers in work with assistants.",
+      "severity": "none",
+      "explanation": "The question does not say that a barrier caused the wrong plan. It asks how to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer has a complaint that one of the barriers can explain.",
+      "inEvidence": "Barriers reported across groups of programmers.",
+      "severity": "none",
+      "explanation": "The group result only supplies two candidates. The player asks her for facts and does not assume that the result applies to her.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup gives no frequency for the barriers.",
+      "inEvidence": "The claim gives no rate either.",
+      "severity": "none",
+      "explanation": "\"Studies from 2025 describe barriers\" does not say that each blind programmer always meets them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player looks for the reason of one wrong plan.",
+      "inEvidence": "Studies of people, with no benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from her answer, the request and the plan, and not from a score across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"such assistants\" for a blind developer.",
+      "inEvidence": "An AI coding assistant, GitHub Copilot, and software professionals in interviews.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one source and includes professionals. The question stays with coding assistants and with the same group of users.",
+      "suggestedFix": ""
+    }
+  ]
+}

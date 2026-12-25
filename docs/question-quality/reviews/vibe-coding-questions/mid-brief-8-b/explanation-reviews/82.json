@@ -1,0 +1,26 @@
+{
+  "explanationKey": "TI6Hw4muaVTd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test finds only the faults on the route that the tester takes, so a user on another route can meet a fault that no tester saw.",
+    "situation": "Each tester of a shop app installed it fresh on an empty phone. Customers who update from the previous version report that their saved basket is gone.",
+    "action": "Install the previous version, fill a basket, update the app and look at the basket, because no tester took that route.",
+    "difference": "The task is to choose a test for an update of stored data. The fact that decides it is the earlier version on the phone, and not the control that receives the key presses.",
+    "stopsWhere": "It does not say which fault is on the route that nobody tested. It also gives no advice when the testers took the same route as the user and overlooked the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So Tab passes the calendar, and she never gets to it\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The one press of Tab, the position of the calendar, the letters in the email field and the mouse of the testers are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the order of the page: Tab went from the name to the email, \"and the calendar is between them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the unseen focus reads that with \"an invisible focus, her letters do not appear in the email field\", which contradicts what happened.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can pass for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim in `evidence`, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Put the mouse away and do the main task of the page one time with the keyboard alone\" is a check that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fact in the argument is in the setup. The Enter key is mentioned only as a possibility that she never reaches.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the behavior of a page and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The second sentence gives the decisive key press, but the first one, \"A tester meets only the faults on the path that the tester takes\", does not make it decisive. That idea tells why the testers missed the fault. The question asks what stops the customer, and the idea that decides this is that typed letters go to the control that has the focus. The text only implies it later.", "suggestedFix": "Start with the idea that typed letters show which control has the focus, and move the sentence about the path of the tester next to the sentence about the mouse." },
+    { "check": "transfers", "passes": true, "reason": "The idea about the route of the tester selects a useful test for an app update, which has no keyboard and no focus in it.", "suggestedFix": "" }
+  ]
+}

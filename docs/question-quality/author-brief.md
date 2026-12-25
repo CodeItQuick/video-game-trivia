@@ -1,14 +1,13 @@
 # The brief for an agent that writes replacement questions
 
-QUIZ-1304 wrote this brief, and QUIZ-1326 changed it for E105. An agent gets it with about nine positions. After the last
-heading, each position has its objective, its situation, the old question and the ledger rows behind the objective. Replace `<TIER>`, `<LIST>`, `<ROOT>` and `<DRAFT>`. The
+QUIZ-1304 wrote this brief, and QUIZ-1326 and QUIZ-1333 changed it for E105. An agent gets it with two objectives of five positions each. After the last
+heading, each objective has its five situations, its five assessment types, the ledger rows that it can use and the questions of the earlier tiers. Replace `<TIER>`, `<LIST>`, `<ROOT>` and `<DRAFT>`. The
 examples and the file names are from the Vibe Coding bank, so change them for another bank. It is for each tier:
 no question of any tier needs the finding of a study that the setup does not give.
 
-You write one new multiple-choice question for each position below, in the tier `<TIER>`: <LIST>. A blind
-review found serious defects in the old questions. Write a question that practices the objective of the position in its
-situation. The claim of the old question is not the subject: it supports the objective, limits it, or is not
-used at all. Reuse old words only when they are good. The players are software people, and the quiz tests practical
+You write one new multiple-choice question for each position below, in the tier `<TIER>`: <LIST>. Write a question
+that practices the objective of the position in its situation. A claim is not the subject: it supports the
+objective, limits it, or is not used at all. The players are software people, and the quiz tests practical
 judgement about software that is built from prompts.
 
 Read these files first, and no other file of the repository:
@@ -16,18 +15,23 @@ Read these files first, and no other file of the repository:
 - `<ROOT>/.claude/skills/sharpening-quiz-questions/references/`: `drafting-a-puzzle.md` first, then `assessment-types.md`, `distractor-rules.md`,
   `context-checklist.md`, `language-rules.md`, `structure-rules.md`, `scenario-and-calibration-rules.md`
 - `<ROOT>/.claude/skills/sharpening-quiz-questions/examples/decisive-clue.ts`, the models of a good question
-- `<ROOT>/domain/src/vibe-coding-questions/mid.ts`, one question with an `intent`, and only for the layout of the file
+- `<ROOT>/domain/src/vibe-coding-questions/junior.ts`, one question with an `intent`, and only for the layout of the file
 
 ## The order of the work
 
 Do steps 1 to 3 before you read the ledger rows of the position. An author who reads a study first writes a question
 about the study.
 
-1. Read the objective, the constraints of the situation and the misconception. If the position has no objective, write
-   one action and one misconception, and say so in your answer.
+1. Read the objective, the constraints of the situation and the misconception. Give each of the five assessment types of the
+   objective to the situation that fits it best. The situation fixes the shape of the exercise and the fact that decides it. Add
+   the details that the question needs. If the objective shows questions of an earlier tier, move the situation to another trade with other
+   facts, and let another clue decide it.
 2. Write the decisive clue: the fact that makes the key better than each other answer.
 3. Write the setup, the question and the four answers. For each wrong answer, write what that player misunderstands.
-4. Read the ledger rows. Correct each part that goes past a claim. Add a number or a date only if the answer needs it.
+4. Read the ledger rows. Give each row to the one question that it supports best, and use it one time at most. The
+   lessons show the questions of a row, so aim at a row for half of your questions. The way that passes most often: put the finding, or a case that is a
+   plain example of it, in the setup, and ask what it shows, what to expect, or which conclusion goes too far. A question without a row is
+   better than a question with a row that only comes near. Correct each part that goes past a claim. Add a number or a date only if the answer needs it.
 
 ## What decides a pass
 
@@ -77,6 +81,15 @@ Others compare the key, the explanation and the objective with the ledger row.
    - The thing that separates the key from the wrong answers is in the setup. It can be a fact of the situation, a
      mechanism that the setup describes, or a result that the setup states. A question that rests only on such facts needs no claim:
      write an empty `evidenceClaimIds`, and do not name a claim that only comes near.
+   - **A claim that only comes near failed 26 of 44 drafts (the junior file of QUIZ-1333).** Before you name a claim, cover the
+     setup and read the row alone. The row itself must show that the key is right, for these people, this artifact and this
+     outcome. Examples of what a row does not show:
+     - The row says how often a fault occurs. It supports "expect this fault", "look for it" and "which known fault is this?". It does
+       not support how to find the fault, why it occurs or that a remedy works.
+     - The row says what people do. It does not say that the habit helps or harms.
+     - The row is about apps that an AI built. Then the setup says that an AI built this app.
+     - The row compares two things. The two things are in the setup or in the answers, and nothing else decides the key.
+     If the row fails this test, change the question so that the row decides it, or keep the question and name no claim.
    - Keep the limits that change the advice: a success that the builder reported is not a proven success, an early
      prototype is not a product, a 2023 model is not each model.
    - **These five causes failed 13 of the last 18 drafts:**
@@ -144,20 +157,24 @@ Others compare the key, the explanation and the objective with the ledger row.
   `'scenario'` (setup at most 100, each answer at most 25, at most 180 in total). Use standard if it fits.
 - `question` is one sentence and differs from each other question of the bank.
 - `c` is the correct answer. Keep `mmr` and the first tag. Exactly two tags. Write no `id`.
-- `explanation`: one paragraph. It starts with the decisive fact and the principle. It says why `c` is correct, why the other
+- `explanation`: one paragraph. **The first sentence is the general idea, in words that hold with no name or number of this case.** A sentence such as
+  "A result that good and bad apps share does not separate them" passes. A calculation, a fact of the setup or a study result as the first
+  sentence failed one of four explanations. Then comes the decisive fact. A study gets its year, its size and the kind of tool or people. It says why `c` is correct, why the other
   answers are wrong, and what the player does next time. If a claim supports the key, it says what the study found and measured. It adds no fact that the player needed.
 - `intent` with `learningObjective`, `assessmentType`, `intendedAudience`, `requiredKnowledge`,
   `essentialContext`, `misconceptionTested`, `evidenceClaimIds` (the claims behind the key, word for word their ids, or an
   empty list) and `distractors` for `a`, `b` and `e`. The first entry of `essentialContext` starts with `Decisive clue:`.
   In a distractor, `misconception` says what the player misunderstands, and `whyIncorrect` names the fact of the setup. In a distractor, use `evidenceClaimId` only for a ledger row below that
   documents the belief. If none does, write `isInvented: true`.
+- The assessment type follows the answers. If each answer is something that the player does, the type is `practical-application`, also when the
+  choice needs a distinction. If the player says what a result supports, the type is `evidence-interpretation`.
 - The objective names what the question really asks. It is one verb: choose, diagnose, distinguish, predict,
   interpret or estimate.
 
 ## Output
 
 Write `<DRAFT>`: `const questions = [ ... ]; export default questions;` with the questions in the order of the
-positions, in the style of `mid.ts`. Put the comment `// position N` before each one. Then run this in
+positions, in the style of `junior.ts`. Put the comment `// position N` before each one. Then run this in
 `<ROOT>` and correct each Error and each Warning that is about your words:
 
 `node domain/scripts/question-rules.mjs <DRAFT>`

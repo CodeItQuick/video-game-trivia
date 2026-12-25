@@ -1,0 +1,100 @@
+{
+  "questionKey": "+qKy5PGZkvZQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A script from an AI tool that analyzes the ratings of a sleep study.",
+      "inEvidence": "LLM-written LAMMPS scripts, scientific analysis code from open-source LLMs, and charts.",
+      "standing": "match",
+      "explanation": "The boundary covers \"scientific analysis code\" and \"Domain-specific scientific code\". A script that analyzes study data is an example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The script \"runs with no error\", its total looks normal, and a check of one person shows a wrong value.",
+      "inEvidence": "Scripts passed the parser or ran, and were still wrong or gave misleading results.",
+      "standing": "match",
+      "explanation": "The state \"runs, but the result is wrong\" is the state that was studied. The missing rating is a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The value for the person is wrong, because a gap counts as a 0.",
+      "inEvidence": "Correctness of the scripts, and \"frequent failures and misleading results\".",
+      "standing": "match",
+      "explanation": "Both concern the correctness of the result and not only a run without an error. The claim does not name missing values, but the setup proves this error: 5 + 5 + 0, divided by 3, is 3.3.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A run with no error does not show that the result is right.",
+      "inEvidence": "\"Generated code that runs can still be scientifically wrong\".",
+      "standing": "match",
+      "explanation": "The lesson of the question and the claim point the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One script in one study, with no statement about how often this occurs.",
+      "inEvidence": "Domain-specific scientific code, and the low rate of 1 of 80 holds for the most complex prompt.",
+      "standing": "match",
+      "explanation": "The question stays with scientific data and gives no rate, so the limit of the complex prompt does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer is stated as a fact about this script.",
+      "inEvidence": "Moderate grade, and the claim says that code \"can\" be wrong.",
+      "standing": "match",
+      "explanation": "The certainty comes from the numbers in the setup. Only a 0 for the gap gives 3.3, so the answer does not lean on the strength of the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time\", \"evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The 0 for the missing rating gives the low average.",
+      "inEvidence": "The benchmarks count wrong scripts and do not explain this error.",
+      "severity": "none",
+      "explanation": "The link between the 0 and 3.3 is arithmetic in the setup. It is not a causal reading of a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This one script is wrong.",
+      "inEvidence": "Rates over many scripts.",
+      "severity": "none",
+      "explanation": "The setup shows the wrong value directly, so no rate is applied to this script as a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question does not say how often scripts make this error.",
+      "inEvidence": "Failures were frequent in the studied tasks.",
+      "severity": "none",
+      "explanation": "No word such as \"always\" or \"usually\" occurs in the setup or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The answer names what the script did with the gap.",
+      "inEvidence": "Differences across many scripts and models.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the ratings 5 and 5 and on the result 3.3, and not on a benchmark score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" wrote one analysis script.",
+      "inEvidence": "Eight models in one domain, plus open-source LLMs on scientific analysis code.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools, and the case is inside scientific analysis.",
+      "suggestedFix": ""
+    }
+  ]
+}

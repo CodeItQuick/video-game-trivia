@@ -1,0 +1,100 @@
+{
+  "questionKey": "uBSkqh5d+Akd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A farmer who cannot read code and a page that an AI tool built.",
+      "inEvidence": "Non-programmers who judged candidate SQL programs, and 18 users who checked LLM data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "\"The farmer cannot read code\" agrees with \"programs they cannot read\". The feed page is one example of a generated calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The farmer enters known goats and compares the output with amounts that the vet worked out by hand.",
+      "inEvidence": "People judged programs by their outputs on chosen concrete inputs, or with tests that were shown visually.",
+      "standing": "match",
+      "explanation": "The SQL study used a choice between candidates and the scenario has one page with a reference table. In both, a person looks at behavior on concrete inputs and not at code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check shows if the calculation of the page is correct.",
+      "inEvidence": "Accuracy of the judgment against expert annotators, and detection of issues in scripts.",
+      "standing": "match",
+      "explanation": "Both measures are about how well a person can judge if generated code is correct, which is the purpose of the check of the farmer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check on concrete inputs helps the farmer to judge the page.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\".",
+      "standing": "match",
+      "explanation": "The direction is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small feed calculation with trusted expected amounts.",
+      "inEvidence": "Text-to-SQL with Codex candidates, and data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "The limits are about the type of program and the age of the model. They do not make another option better for the farmer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How does the farmer find out if the page calculates the feed correctly?\" sounds as if one comparison settles the matter.",
+      "inEvidence": "75 percent accuracy in one study and \"improved detection\" in the other, with a moderate grade.",
+      "standing": "wider",
+      "explanation": "The evidence shows a useful check that still misses some errors. The words \"find out if\" give no sign that a page can agree with last month's table and be wrong for another weight.",
+      "suggestedFix": "Change the question to \"Which check tells the farmer the most about whether the page calculates the feed correctly?\""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"choosing between the outputs of candidate SQL programs on chosen inputs\" and \"a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues\". The words imply assigned tasks and a comparison, but they do not name a randomized design."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A comparison on known inputs lets the farmer judge the page.",
+      "inEvidence": "Checks on concrete inputs \"lets people judge\", and tests \"improved detection\".",
+      "severity": "none",
+      "explanation": "The claim itself states the effect in causal words, and the question goes no further.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One farmer does the check that has the best support.",
+      "inEvidence": "Results for groups of users.",
+      "severity": "none",
+      "explanation": "The question picks a method for one person. It does not say that this farmer reaches the accuracy of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The comparison shows if the page is correct, with no reservation.",
+      "inEvidence": "Judgments on concrete inputs were right in 75 percent of the cases.",
+      "severity": "minor",
+      "explanation": "\"Find out if\" presents a good check as a complete one. The player still learns the same action, a comparison with known answers, and that action has the support of the claim.",
+      "suggestedFix": "Ask which check tells the farmer the most, and not how she finds out."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the page is described.",
+      "inEvidence": "Accuracy across many judgments.",
+      "severity": "none",
+      "explanation": "The question asks for a check and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One feed page from an unnamed AI tool.",
+      "inEvidence": "SQL candidates from Codex, and data-wrangling scripts from an LLM.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools. The page is a specific case of generated code that its user cannot read.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GtFdE9Ol/Dwn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When only items that pass a check go out, count the bad items among those that passed. More tries do not lower that share, but a better check does.",
+    "situation": "A team lets an automatic job rerun a failed test suite until it is green, and then it releases the build. Some builds have a real race condition, and the suite catches it only in some runs. A manager wants to permit ten reruns in place of three to make releases safer.",
+    "action": "Refuse the extra reruns as a safety measure. Make the test detect the race condition each time, and judge safety by the share of bad builds among the green ones.",
+    "difference": "The task is a decision on a release policy and not a count of broken apps. The deciding fact is that reruns test the same build again, so a bad build gets more chances to pass, while the question has a new app at each try.",
+    "stopsWhere": "The principle is incomplete when the check cannot improve but the maker can. The share of bad items that pass also depends on how often a try is correct, so a better model or a smaller request can then help more.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The calculation gives 46 correct and 27 broken apps that pass, and 27 of 73 is about 37 of 100 clubs, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The rates and the club count are displayed, and \"The answer 27\", \"The answer 54\" and \"The answer 14\" name answers by their value and not by a position. The saved data refers to the app that did not save.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows each step and the reason for the total of 73: \"the clubs only get apps that passed\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that 27 \"counts the broken apps among all tries\", which is the exact error behind the most attractive wrong number.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the 46 percent is given to ViBench. The 73 and the 37 are shown as a calculation, and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The 46 percent came from one model on the tasks of the benchmark, so your own rate will differ\" gives the limit that changes the use of the number. The setup gives the year and the model.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an order of work: \"improve the check before you plan more tries\", with a restart and a look at the saved data as the first improvement.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup supplies the repeat until a pass, the rate of 46 percent and the half of the broken apps that pass. The restart is advice and not a reason for the number.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the model reached 46 percent. It only says where the number came from.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, \"repeat until a check passes\", with the idea that the check decides the quality of what is sent. The numbers come after it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that more tries do not replace a better check decides the rerun policy, where the player has to make a policy decision and not a calculation.", "suggestedFix": "" }
+  ]
+}

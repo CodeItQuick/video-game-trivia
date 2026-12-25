@@ -1,0 +1,38 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A generated spreadsheet does three steps and shows only a final sum, which is $60 too low. Why can you not tell which of the three steps caused the error?",
+  "inferredObjective": "The player can see that a chain of steps with only a final output hides the place of an error, and that visible intermediate results are what locate it.",
+  "givenInformation": [
+    "One request made the whole spreadsheet",
+    "It imports payments, adds them for each member, then adds all members",
+    "It shows one total of $840",
+    "The payments in the file add up to $900 by hand"
+  ],
+  "explanationOnly": ["The spreadsheet is for a club"],
+  "selectedAnswer": "A",
+  "selectedReason": "The only visible output is the last total. The import and the sums for each member are not shown, so the $60 could be lost in any step and nothing tells them apart.",
+  "confidence": 0.96,
+  "inferredConcept": "Intermediate results must be observable to locate a fault in a multi-step process",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["It shows one total of $840", "It imports the payments, adds them for each member, and then adds all members"],
+  "assumedKnowledge": ["A fault is located by a check of the result after each step"],
+  "assumptions": [
+    { "text": "The spreadsheet shows no result of the import or of the member sums", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hand total of $900 is right", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With the imported rows and the member sums in view, you compare each with the file and see where $60 disappears. Only the end total is in view.", "assumptions": ["Only the final total is visible"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between what the sheet does and what it shows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second spreadsheet gives a reference, and a difference between the two points at an error.", "assumptions": ["The second sheet shows its steps"], "contradictsScenario": false, "standing": "wrong", "reason": "You already have a reference, the $900. A second sheet with one total only repeats that the total is wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the expected total in the request, the tool can check its own work.", "assumptions": ["The tool uses the total as a check"], "contradictsScenario": false, "standing": "wrong", "reason": "The expected total can show that an error exists, which you know already. It does not show the step.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A smaller request for each step gives a chance to check each one.", "assumptions": ["The number of steps is what hides the fault"], "contradictsScenario": false, "standing": "wrong", "reason": "Three steps are few, and one request can show the result of each. The hidden results are the obstacle, not the count.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

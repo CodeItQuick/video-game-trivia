@@ -1,0 +1,105 @@
+{
+  "questionKey": "PSZFifG2CceN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The same prompt and the same scores give two averages for a diver who missed a dive. Why do the two pages differ?",
+  "inferredObjective": "The player can trace two different outputs to a case that the request leaves open, and not to a calculation fault.",
+  "givenInformation": [
+    "Both people sent the same request and the same score sheet",
+    "The contest has four dives",
+    "Mia did all four, and both pages show 7.5 for her",
+    "Leo got 8 for each of three dives and missed the last",
+    "One page shows 8.0 for him and the other 6.0"
+  ],
+  "explanationOnly": [
+    "The name of the other user"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "24 points over three dives is 8.0, and over four dives is 6.0. Both follow the request, which does not say if a missed dive is skipped or counts as zero.",
+  "confidence": 0.92,
+  "inferredConcept": "When a request leaves a case open, each generated solution fills the gap with its own choice.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Show the average score of each diver.",
+    "he missed the last one",
+    "Your page shows 8.0 for him, and her page shows 6.0"
+  ],
+  "assumedKnowledge": [
+    "An average can skip an absent value or count it as zero"
+  ],
+  "assumptions": [
+    {
+      "text": "The request gives no rule for a missed dive",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The sheet has an empty cell, and not a zero, for the missed dive",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what the sheet holds for the missed dive"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "8.0 and 6.0 are round numbers, and the request gives no rule for decimals.",
+      "assumptions": [
+        "Rounding can move an average by two points"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both averages are exact, and no normal rounding makes a difference of 2.0.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One page divides by three and the other by four. In contests a missed dive usually scores zero, so three is the wrong number.",
+      "assumptions": [
+        "A rule of the contest makes one divisor wrong"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if a rule for missed dives applies. The text gives none, so neither divisor is wrong, and the open request explains why the pages chose differently.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The two results are exactly the two possible treatments of the missed dive, and the request chooses neither.",
+      "assumptions": [
+        "The request is the only instruction"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both numbers and the equal result for Mia, with no rule that the text does not give.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A wrong read of one score changes the average of one diver only.",
+      "assumptions": [
+        "One page misreads a score of Leo"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both numbers follow from three correct scores of 8, and both pages use the same sheet.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"he missed the last one\" does not say what the sheet holds. With a zero in the sheet, 8.0 looks like a plain error, and that supports answer B. The request stays silent in both cases, so the answer does not change.",
+      "recommendation": "Say that the cell for his last dive is empty."
+    }
+  ],
+  "verdict": "keep"
+}

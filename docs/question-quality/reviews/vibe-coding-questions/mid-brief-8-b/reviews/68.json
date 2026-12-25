@@ -1,0 +1,40 @@
+{
+  "questionKey": "/jJ2nSKOS6wG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The teacher has two untested apps and knows only that one student has a higher grade, which goes with better results on average. Which decision is sound on that weak evidence?",
+  "inferredObjective": "The player uses a group tendency to set the order of checks, and not as proof about one specific product.",
+  "givenInformation": [
+    "Both students rate their app eight out of ten and write equally well",
+    "Mara has the higher grade in computer science",
+    "In a study of 100 students, a higher grade went with better results in such work",
+    "Nobody tested the two apps"
+  ],
+  "explanationOnly": ["The study is from 2026 and had 100 students"],
+  "selectedAnswer": "D",
+  "selectedReason": "A tendency can set the order of tests, because both apps can still get a test and a wrong guess costs little. The other decisions need facts about the apps themselves.",
+  "confidence": 0.92,
+  "inferredConcept": "A correlation across a group can guide priority, but it does not verify an individual case.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["base on the grades alone", "went with better results", "Nobody tested the two apps yet"],
+  "assumedKnowledge": ["A correlation in a group does not decide a single case", "The order of tests is a low-risk choice"],
+  "assumptions": [
+    { "text": "The grades relate to results only as a tendency", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app that is not first can still get a test later", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the grades make more probable, and not what they can decide", "answer": "C", "removedByText": true, "resolvedBy": "The words \"base on the grades alone\" together with \"Nobody tested the two apps yet\" ask for a decision that needs no test result" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The student with the higher grade probably made the better app, so it is the safer one to publish.", "assumptions": ["A tendency can replace a test"], "contradictsScenario": false, "standing": "wrong", "reason": "A grade does not show that this app has no fault, and the cost of an error falls on customers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The stronger student probably judges her own work better.", "assumptions": ["The grade goes with accurate self-rating"], "contradictsScenario": false, "standing": "wrong", "reason": "The study speaks of results and not of self-ratings, and only a test shows if a rating is right.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The study links higher grades with better results, and Mara has the higher grade.", "assumptions": ["The average holds for this pair"], "contradictsScenario": false, "standing": "wrong", "reason": "A tendency among 100 students does not settle one pair. The quality of an app shows only in a test.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The grades hint at where faults are more probable, which is enough to pick a starting point.", "assumptions": ["A test follows and corrects a wrong guess"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only decision that asks for a priority and not for a fact about an app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

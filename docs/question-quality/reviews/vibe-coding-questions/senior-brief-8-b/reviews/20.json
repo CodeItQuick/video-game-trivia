@@ -1,0 +1,46 @@
+{
+  "questionKey": "3MRa2y2VTuBO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Analysts checked AI results against values that they knew. A colleague only compared two AI apps with each other. What is missing from her check?",
+  "inferredObjective": "The player distinguishes agreement between two generated results from a check against an independent known value.",
+  "givenInformation": [
+    "The analysts compared the AI results with values that they already knew",
+    "The colleague sent one request to two AI tools",
+    "Both apps show 48,200 euros for the same sales file",
+    "She says that her check is the same as that of the analysts"
+  ],
+  "explanationOnly": ["The study was small", "The amount is the ticket income of a festival"],
+  "selectedAnswer": "A",
+  "selectedReason": "The analysts had known values that did not come from the AI. The colleague has two outputs of apps and no value from another source.",
+  "confidence": 0.97,
+  "inferredConcept": "Agreement between two systems with the same input is not a verification. A verification needs an independent reference value.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["They compared its results with values that they already knew", "What did the analysts have"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The known values of the analysts did not come from the AI that they checked", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The colleague has no known amount for the income", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A reference from outside the apps is what turns a comparison into a check.", "assumptions": ["The outside amount is reliable, as the values of the analysts were"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that names something that the setup gives to the analysts and not to the colleague.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More input data tests the apps in more cases.", "assumptions": ["The analysts had a second file"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives the analysts no second file, and two apps can also agree on a wrong total for it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A third independent result makes a shared error less probable.", "assumptions": ["The analysts compared several AI results"], "contradictsScenario": true, "standing": "wrong", "reason": "The analysts compared with known values, not with more AI results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both apps came from one request, so a fault in its words affects both, and a second author removes that.", "assumptions": ["The analysts had a second request"], "contradictsScenario": false, "standing": "wrong", "reason": "It attacks a real weakness of her check, but the analysts had known values and no second request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks \"What did the analysts have\", and the setup gives them one thing only: \"values that they already knew\". A second sales file, a third app and a second request are never connected with the analysts. A person who read the setup drops all three with a look at that sentence, and does not have to judge if agreement between two apps is a check. Fewer than two wrong answers stay tempting.",
+      "recommendation": "Remove the analysts from the question and ask what her check still needs to show that 48,200 euros is right. The third app and the second request are then real temptations."
+    }
+  ],
+  "verdict": "reword"
+}

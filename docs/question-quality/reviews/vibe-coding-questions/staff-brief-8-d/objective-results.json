@@ -1,0 +1,70 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to work back from displayed averages to the hidden rule for a missing value. The blind objective is a wider statement of the same task. The text tests it: 3.5 over four places needs a 4 in the gap. The answers are candidate faults behind a symptom, so diagnosis fits. The player needs only an average, which the written knowledge names, and each wrong answer falls to a calculation.",
+      "flags": []
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "sameConcept": true,
+      "reason": "The written objective and the blind one both trace a difference between two outputs to the one choice that the request left open. The blind concept names the order of operations, which is the specific case of that idea. The four answers are possible causes of $50.80 and $51.80, so diagnosis fits. Each answer names a gap in the request in the same style, and the player must recalculate the prices to separate them.",
+      "flags": []
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "sameConcept": true,
+      "reason": "The author asks for a fault that appears only when two people use the steps together, and the reviewer names state that two users wrongly share. Both describe the same fault and the same task, which is to trace the mixed steps of Ana and Ben. The question asks \"Which fault\" and offers four faults, so diagnosis fits. The setup does not state the shared name, and each other fault predicts a different list, so the player must reason.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "sameConcept": true,
+      "reason": "Both objectives use the order of the plan and the first prompt to select a student, and not the more visible bad signs. The blind one is a wider statement of this. The player chooses whom to sit with, so practical application fits. The setup gives the finding, so no knowledge of the study is needed. The key does not repeat the setup: Caro has a \"neat plan\", and the player must notice that it came after five requests, while the other three have tempting symptoms.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "sameConcept": true,
+      "reason": "The author wants the question that shows which part no person ran, and the reviewer wants evidence of how far a manual run went. Both ask for the coverage of a test and not for its existence. The player picks a question to send for a stated goal, so practical application fits. The setup gives the review result, and the only outside knowledge is that some rules apply late in a game, which the author lists. The other three questions are plausible and fail on substance, because their replies do not locate the unseen rules.",
+      "flags": []
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to divide one instruction between the side that knows the line height and the side that has the tree heights. The reviewer states it more narrowly, as an expert who sets a rule and a tool that applies it. The text tests this division, because each answer gives the decision to a different side. The player chooses an arrangement under stated limits, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick out knowledge that stayed with one member from facts about skill and tool access. The reviewer adds the use of a research result, which is the way the text reaches the same diagnosis. The teacher looks for the cause of a last place and the answers are candidate leads, so diagnosis fits. The setup gives the results, and the player must still classify each fact, so no study knowledge is necessary.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "sameConcept": true,
+      "reason": "Both objectives separate presence in the data from evidence on the decision. The text tests this, because the women who only brainstorm are in the chats and no chat of theirs is about coding. The player shows where the idea of being heard stops, so conceptual understanding fits. Evidence interpretation also fits, but the written type is one of the two. The player finds the group from the stated facts about the two piles of chats.",
+      "flags": []
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that a share of typed lines measures volume and not the number of repairs. The reviewer states the general form, and the author states the case of one-line repairs. The player judges what the 2 percent supports, so evidence interpretation fits. The setup gives the length of the repairs, but the player must still connect it to the count of the colleague. The setup also gives the facts against longer edits and against early edits, so elimination is on substance.",
+      "flags": []
+    }
+  ]
+}

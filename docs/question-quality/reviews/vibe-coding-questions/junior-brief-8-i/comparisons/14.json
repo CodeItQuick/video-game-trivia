@@ -1,0 +1,7 @@
+{
+  "questionKey": "3DTRh3WipM/R",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective and the inferred one both ask the player to cut one part out of an app and to pick a part with a result that the builder can check. The answers are requests that the cook can send, so practical application fits. The question names the two conditions, but the player must still test each request against them: the list for ten guests uses all three parts, the confirmation shows no amounts, and invented amounts have no link to the recipe.",
+  "flags": []
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "TBX/oMmmR04f",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague uses a benchmark result about stable apps to justify a return to version 6. Why does that result not apply to this app?",
+  "inferredObjective": "The player can check if the condition of a research result holds in the own case, and sees that no reported fault is not proof that an app works.",
+  "givenInformation": [
+    "Nobody reported a fault in version 6 for a year",
+    "Version 7 with photos puts two swapped children on one bus",
+    "The same swap does this in version 6 too",
+    "The ViBench result is about a stable app that others wrote",
+    "Stable means that the app works"
+  ],
+  "explanationOnly": [
+    "The name of the benchmark"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The result needs an app that works. Version 6 has the same fault, so it does not meet the condition. The quiet year only means that nobody reported the fault.",
+  "confidence": 0.95,
+  "inferredConcept": "A finding applies only where its conditions hold, and the absence of reports is not evidence of correctness.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The same swap in version 6 does this too",
+    "extend a stable app that others wrote",
+    "\"stable\" means that the app works"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Two swapped children on one bus is a fault", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The apps of ViBench were not all written by AI models", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of who wrote the starting apps in ViBench" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A return to version 6 throws work away, and the photos must be built again.", "assumptions": ["To rebuild one feature is to build from zero"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI still extends an existing app, version 6, so it does not start from zero.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The fault was noticed after the photos came, so the last change is the natural suspect.", "assumptions": ["Version 6 does not have the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "The same swap fails in version 6, which has no photos.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A result on code by AI models does not have to hold for code by a person.", "assumptions": ["The starting apps in ViBench were written by AI models"], "contradictsScenario": false, "standing": "wrong", "reason": "The quoted result says only \"that others wrote\", which covers a developer. The text gives no support for the claim, while the failed condition \"stable\" is stated.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The colleague takes a silent year as proof that version 6 works, and the swap test shows that it does not.", "assumptions": ["The swap result is a fault"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one condition of the result that the facts of the setup break.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer C claims that \"ViBench is about code by AI models\". The setup says only \"that others wrote\", so a player cannot check the claim fully. Answer D stays better, because the setup states that version 6 fails.",
+      "recommendation": "Say in the quote who wrote the starting apps, so that the text refutes answer C."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "R2VYAVz+S3Mu",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A check tests that each picture has a label and that the label is not \"image\". When it passes, what do you know for certain about the labels?",
+  "inferredObjective": "The player can limit the conclusion from a passed check to the exact conditions that it tests.",
+  "givenInformation": [
+    "The first check passed when each picture had a label.",
+    "Every old label was the word \"image\".",
+    "The check now also rejects that word.",
+    "The tool wrote new labels, and the check passes."
+  ],
+  "explanationOnly": ["The page shows twenty paintings of a museum", "What a screen reader does"],
+  "selectedAnswer": "C",
+  "selectedReason": "The check has two conditions: a label exists, and it is not \"image\". A pass proves those two and nothing about meaning or uniqueness.",
+  "confidence": 0.98,
+  "inferredConcept": "A passed check proves only the conditions that it encodes, not the goal behind them.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["prove", "passed because each picture had a label", "the check now also rejects that word"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The check has only the two described rules.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the new labels probably achieve, now that the tool wrote better ones.", "answer": "B", "removedByText": true, "resolvedBy": "The word \"prove\" asks for certainty from the check." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With the lazy word forbidden, a tool naturally writes the title of the painting.", "assumptions": ["The tool chose titles and matched them correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "The check would also pass \"picture\" or the title of another painting.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The purpose of the added rule was to get useful labels for blind visitors, and it now passes.", "assumptions": ["Any other word is a useful description"], "contradictsScenario": false, "standing": "wrong", "reason": "The rule bans one word and does not measure whether a label describes the picture.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repeats precisely what the two rules of the check test.", "assumptions": ["The old rule is still active"], "contradictsScenario": false, "standing": "defensible", "reason": "The word \"also\" keeps the first rule, and both rules passed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The old fault was that all labels were the same, so the new rule seems to end the repetition.", "assumptions": ["The check compares labels with each other"], "contradictsScenario": false, "standing": "wrong", "reason": "Twenty labels with the word \"painting\" would pass.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

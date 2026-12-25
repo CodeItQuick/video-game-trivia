@@ -1,0 +1,32 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [
+    28,
+    45,
+    81,
+    93
+  ],
+  "questions": [
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "correctAnswer": "The tool writes it at table 1, and the people write it at table 2",
+      "wrongAnswers": [
+        "The tool writes it at table 1 and also at table 2",
+        "The people write it at table 1 and also at table 2",
+        "The people write it at table 1, and the tool writes it at table 2"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "ypZGVQ0Up56/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two delivered parts carry the same vague label \"vibe coded\". One is harmless when wrong and one is expensive. Each inquiry costs money. How do you treat each part?",
+  "inferredObjective": "The player can match the amount of verification to the cost of a failure, and does not infer from the term \"vibe coded\" whether somebody read the code.",
+  "givenInformation": [
+    "The agency says only that it vibe coded both parts",
+    "Some vibe coders do not read the code and others read and change it",
+    "A wrong bar costs a minute",
+    "A wrong split costs real money and stays unnoticed until the end of the year",
+    "The agency bills for each part that you ask about"
+  ],
+  "explanationOnly": ["The interviews and videos are from 2025"],
+  "selectedAnswer": "D",
+  "selectedReason": "The chart is not worth a bill, because its fault costs a minute. The payment rule is worth one, because its fault is large and hidden and the label does not say if anyone read the code.",
+  "confidence": 0.95,
+  "inferredConcept": "Spend verification effort where a failure is expensive and hidden, and do not take an ambiguous label as evidence.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["some vibe coders accepted the code of the AI tool unread. Others read it and changed it", "costs you a minute", "nobody notices it until the end of the year", "a bill for each part that you ask about"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The bill for one inquiry is small beside a wrong split", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The phrase \"vibe coded\" does not say if the agency read the code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the action counts, and a refused rule causes no loss and no bill", "answer": "B", "removedByText": true, "resolvedBy": "The answer rests on \"nobody read it\", and the setup says that some vibe coders did read the code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A paid agency has a professional duty to read what it delivers, and no question means no bill.", "assumptions": ["This agency read the code"], "contradictsScenario": false, "standing": "wrong", "reason": "The agency says only that it vibe coded both, and that leaves the large hidden loss open.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To refuse the rule removes the risk with no bill.", "assumptions": ["Nobody read the rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives no ground for \"nobody read it\", and the refusal throws away a part that can be good.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The label is equally vague for both parts, so the same caution applies to both.", "assumptions": ["An inquiry about the chart is worth its bill"], "contradictsScenario": true, "standing": "wrong", "reason": "It pays a bill for a chart whose fault costs one minute.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One bill buys the missing fact for the only part that can cost much.", "assumptions": ["The answer of the agency informs the decision"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both stated goals and claims nothing that the setup leaves open.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

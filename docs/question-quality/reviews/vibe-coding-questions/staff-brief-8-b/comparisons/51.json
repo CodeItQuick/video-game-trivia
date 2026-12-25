@@ -1,0 +1,7 @@
+{
+  "questionKey": "fXXWeZW9ffrr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives name separate checks of two dependent parts and one joint release. The reviewer adds the known good counterpart, which is the method that the written objective implies with \"test two dependent parts apart\". The answers are plans of action under stated limits, so practical-application fits. Each wrong plan loses one stated goal, so the player must reason about both.",
+  "flags": []
+}

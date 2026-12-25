@@ -1,0 +1,126 @@
+{
+  "questionKey": "v0b59+ZgWTgM",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The owner wants to leave a platform that becomes $40 a month more expensive. When must she end the old account so that the total loss of money is smallest?",
+  "inferredObjective": "The player compares the small cost of an overlap with the large cost of downtime, and keeps the old service until the new one is proven in use.",
+  "givenInformation": [
+    "All bookings come through an app that the platform runs.",
+    "The price rises by $40 a month on Friday.",
+    "The owner can export the code and the bookings, but has no copy yet.",
+    "The app never ran anywhere else, and the move takes about a week.",
+    "Each day without bookings costs about $300."
+  ],
+  "explanationOnly": [
+    "The fact that an AI built the app"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Closure before the new app works stops all bookings, and one such day costs more than several months of the price rise. The first moment with no lost day is when the new app takes real bookings.",
+  "confidence": 0.96,
+  "inferredConcept": "Keep the old system until its replacement works in real use, when downtime costs more than the overlap.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "raises its price by $40 a month",
+    "a developer needs about a week to move it",
+    "Each day without bookings costs the school about $300.",
+    "takes bookings only through an app that an AI platform built and runs"
+  ],
+  "assumedKnowledge": [
+    "Exported code does not take bookings until somebody runs it"
+  ],
+  "assumptions": [
+    {
+      "text": "The app stops when the old account closes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the platform runs the app."
+    },
+    {
+      "text": "Bookings that arrive during the move can go to the new app before the closure.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The base price of the old account is small in comparison with $300 a day.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how to avoid the price rise.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks what costs the school the least, and the setup gives $300 for each day without bookings."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The school pays a little more for a short overlap and loses no day of bookings.",
+      "assumptions": ["The old app continues until the closure"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The extra cost is at most about $40 for the first month, against about $2,100 for a week without bookings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "With code and bookings exported, she owns all that she needs and never pays the higher price.",
+      "assumptions": ["An export can replace the running app at once"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The move takes about a week, so the school has no booking app in that time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A freeze of the bookings gives the developer stable data and prevents lost changes.",
+      "assumptions": ["A changed booking costs more than a week without bookings"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The freeze lasts for the whole move and costs about $300 each day. A second export at the end solves the same problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A successful opening shows that the export is complete, so the platform is no longer needed as a source.",
+      "assumptions": ["A readable export is the same as a running app"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developer can read the files before the app runs anywhere, so bookings still stop.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "the least",
+      "decidedBy": "The total money that the school loses: the price rise against the days without bookings. The setup gives both amounts.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"the new company\" refer to a company that the setup never mentions. The setup says only that the owner wants to leave and that a developer moves the app.",
+      "recommendation": "Mention in the setup that the app moves to another hosting company, or write \"at its new host\" in the answer."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Only this answer gives a reason, \"so that no booking changes during the work\", and it is clearly longer than the other three.",
+      "recommendation": "Shorten the answer to a moment only, as in the other answers."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "wxOzq0azQ6Kx",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to predict that a test with an expected result from the faulty app rejects the repaired app. The text gives the start state, the repair and the comparison, and it asks for the next result, so prediction fits. Two answers say fail and two say pass, so the player must work out what each picture shows.",
+  "flags": []
+}

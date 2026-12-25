@@ -1,0 +1,41 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:46:34.853Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "tags": [
+        "Builders & Skills",
+        "Splitting the Loop"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can use the results of two trials to find which job the tool does well and which job the person must keep, then divide the work on that basis.",
+      "inferredConcept": "Divide work between a person and a tool by the measured strength of each one at each step, and delegate the costly step that the tool does reliably.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "You checked its lists, and they were correct",
+        "each round moved the map further from the photo",
+        "Each round came closer, but the lists took 40 of your 50 minutes"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

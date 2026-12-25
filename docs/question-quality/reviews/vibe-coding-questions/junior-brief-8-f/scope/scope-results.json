@@ -1,0 +1,143 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"degrade under sustained load: in 48- to 50-hour runs\", with \"application and environment combinations\" that the researchers ran"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "direction",
+          "inQuestion": "The memory grows because the service never releases old departures while it runs.",
+          "inEvidence": "The claim reports that memory grew under sustained load. It names no mechanism inside the applications.",
+          "standing": "wider",
+          "explanation": "The correct answer is a mechanism, retained old data, and the claim stops at the growth. The missing fact is that unreleased data caused the growth, and that a restart clears it. The setup itself gives the restart as a clue, so the answer fits the case, but the ledger does not supply that link.",
+          "suggestedFix": "Add a claim to the question that names unreleased memory as a cause of growth that a restart clears."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Old departures that the service never releases cause the memory growth.",
+          "inEvidence": "The runs support growth under sustained load, but the claim does not identify what held the memory.",
+          "severity": "minor",
+          "explanation": "The mechanism goes past the words of the claim. The player still learns the same practice, to watch the memory of a service in long runs, and the setup supports the mechanism through the daily growth and the restart.",
+          "suggestedFix": "Add a claim about the cause of steady memory growth in a running service."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\", with a comparison of extension from a \"reference codebase\" and a build from zero"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course\". The bugs were injected, but the text names no assignment of students to conditions"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The player identifies what is missing from the request.",
+          "inEvidence": "The study measured what learners do next, a code edit or a refined prompt, and how often the next attempt succeeds.",
+          "standing": "different",
+          "explanation": "The question asks \"Why does the list not have the order\", and the answer is a gap in the request. The claim has no result about how to recognize such a gap, or about how often a missing detail gives a wrong program. It reports the repair action, which the question never asks for.",
+          "suggestedFix": "Ask for the next step, with the correct answer \"Refine the request: sort by family name\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "\"A page that an AI tool built\", in use at an office.",
+          "inEvidence": "\"Research prototypes, not commercial builders\", and step formatting \"helped business users only partly\".",
+          "standing": "wider",
+          "explanation": "A page that an AI tool built for an office reads as the product of a commercial builder, which the boundary excludes. A player would apply the finding to such pages.",
+          "suggestedFix": "Start the setup with \"A prototype of an AI data analysis tool calculates a housing grant.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A page from an unnamed AI tool in office use.",
+          "inEvidence": "Research prototypes with code generators of 2023 to 2025.",
+          "severity": "minor",
+          "explanation": "The step from prototypes to a built page goes past the boundary. The player still learns the same practice, to show the value between two steps, and the correct answer does not depend on the type of tool.",
+          "suggestedFix": "Name the tool as a prototype for data analysis in the setup."
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

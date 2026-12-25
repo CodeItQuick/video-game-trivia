@@ -1,0 +1,79 @@
+{
+  "questionKey": "vBs1aJ9A10Pr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The right rule is 10% off from ten plants. Which of four incorrect rules gives the same price as the right one for 9, 10 and 40 plants at 5 euros each?",
+  "inferredObjective": "The player can find a faulty rule that a set of passing tests does not detect, because the tests never vary one input.",
+  "givenInformation": [
+    "The discount is 10% off the whole order from ten plants.",
+    "The tests use 9, 10 and 40 plants.",
+    "Each plant in the tests costs 5 euros.",
+    "The page shows the three correct prices."
+  ],
+  "explanationOnly": [
+    "An AI tool built the page."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "At 5 euros each, ten plants cost 50 euros. The limit of 50 euros gives 45, 45 and 180 euros, the same as the right rule.",
+  "confidence": 0.99,
+  "inferredConcept": "Tests that hold one variable constant cannot tell a rule about that variable from a rule about a quantity that moves with it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "for 9, 10 and 40 plants at 5 euros each",
+    "10% off the whole order if it has ten or more plants"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The test orders hold only the plants, with no shipping or other goods.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With one price for all plants, 50 euros and ten plants are the same limit.",
+      "assumptions": ["The limit uses the price before the discount."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives all three test prices, and it is wrong for plants at another price.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "10% of 50 euros is 5 euros, so the test at the limit passes.",
+      "assumptions": ["The order of 40 plants is not checked."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "For 40 plants, it gives 195 euros and not 180.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A limit in euros agrees with the tests for 10 and 40 plants.",
+      "assumptions": ["The order of 9 plants is below the limit."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nine plants cost exactly 45 euros, so this rule gives 40.50 euros.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An error of one at the limit is a frequent fault, and it passes for 9 and 40 plants.",
+      "assumptions": ["No test is at the limit."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test with 10 plants gives 50 euros and not 45.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vZ44qlg39bSC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If a restart removes a symptom, the cause exists only while the program runs. If the symptom comes back at once after a restart, the cause is in something that the restart leaves in place.",
+    "situation": "A booking program on a library desk shows its menus in the wrong language. The clerk closes and opens the program three times, and the wrong language is there from the first screen each time. The developer can look first at the values that the program holds while it runs, or at its settings file.",
+    "action": "Look at the settings file first, because the wrong language survives each restart and so does not live only in the running program.",
+    "difference": "The task is to choose where to look for a wrong setting, not to explain growth of memory. The deciding fact is the opposite one: the symptom survives the restart, so the principle points to saved data.",
+    "stopsWhere": "A program can read a damaged saved file only after some hours of work. A restart then removes the symptom for a time, although the cause is on the disk, so the principle points to the wrong place.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The text says that \"old departures that collect while it runs fit\", which is the marked cause, and it rejects the three other causes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The restart on any day, the old departures, the saved file, the timetable, the small computer and the functional tests are all in the displayed words. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"A restart empties the memory of a service\", so data that collects during the run disappears at that moment.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The growing saved file also explains daily growth, so it is the strongest wrong answer. The text answers it directly: the file \"is just as large after the restart, so the service loads all of it again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. Its statements are about how a restart and memory work.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a practical step: \"let a service run under load for days before the release, and watch its memory\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the daily growth and the drop at a restart on any day, and these two facts decide the answer. The remark that each test ran \"a short time after a restart\" only reads the setup words \"passes each functional test after a restart\", and the answer does not depend on it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The causes in the text are knowledge of how a service uses memory.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a thing which a restart removes has a cause that lives only during the run. Sentence two gives the deciding fact, \"A restart on any day brings the memory down\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle separates running state from saved state, and it decides where to look for a wrong language that survives restarts, which is a different task with the opposite deciding fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "explanationKey": "dzLO0M+DgV8p",
+      "setup": "In a benchmark, AI models found it easier to extend a stable reference app than to build the same app from zero. Your choir needs an app with three parts: a member list, event sign-up and a photo page. You have nothing yet. A neighbor choir offers a copy of its member list, which works and which nobody changes now.",
+      "question": "Which plan does the result of the benchmark support?",
+      "correctAnswer": "Take the copy of the member list, then ask the AI for the other parts",
+      "wrongAnswers": {
+        "a": "Ask the AI for all three parts in one request, then repair what fails",
+        "b": "Ask the AI for a new member list first, then build the other parts on it",
+        "e": "Ask three AI models for the whole app, then keep the best of the three"
+      },
+      "explanation": "A benchmark result supports a plan that has the same starting point as the test. The models did better when they began with a stable app, and only the copy of the neighbor choir gives you one. One request for all three parts is a build from zero, and that was the harder task. A new member list from the AI also begins at zero, so the first step is the harder task too. Three models give you more tries, and each try still begins at zero. The benchmark is ViBench of 2026, with nine models. It does not say how well the copy fits your choir, so read what it stores before you take it. Next time, look for a working base that you can use before you ask an AI for a whole app.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    }
+  ]
+}

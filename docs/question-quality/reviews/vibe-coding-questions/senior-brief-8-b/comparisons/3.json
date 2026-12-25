@@ -1,0 +1,7 @@
+{
+  "questionKey": "keZTLP712/4+",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements separate a change that only makes the reload look correct from a change that stores the address on the server. The question asks where a browser copy helps and where it does not, so conceptual understanding fits. The setup does not say that a browser can keep data after a reload, so the player must supply that idea and trace each change to the page and to the labels.",
+  "flags": []
+}

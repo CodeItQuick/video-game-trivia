@@ -1,0 +1,26 @@
+{
+  "explanationKey": "VYPtIqeZs9x7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A list of rules shows which rule is broken and by how much, but only the owner of the goal can say which break does the least harm.",
+    "situation": "A release checklist asks for no open defects, a finished translation and a launch on the first of the month. All three cannot be met. An assistant proposes to ship with two open defects, because two is the smallest number on its report.",
+    "action": "Do not accept the count as the reason. Ask the product owner what the defects, the missing translation and a late launch each do to customers, and then choose.",
+    "difference": "The task is a release decision, not the layout of a printed item. The deciding fact is that a count of defects, a language and a date have no common measure of customer harm.",
+    "stopsWhere": "It gives no advice when the list already ranks its rules or a law fixes one of them. Then the tool can apply the ranking with no new decision from the owner.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"it does not say which rule can break with the least harm\" is the missing knowledge that the marked answer names.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the label, the letters, the percentages, the other labels and the other shops, all of which are displayed. No letter or position is used for an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the percentage is not enough: \"A small percentage can still do much harm\", and \"The list does not rank its rules\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted the count of good labels learns that \"The other labels do not have this conflict, so they do not show it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"let the tool check against the list, and decide yourself when two rules of the list conflict\" divides the work in a usable way.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The customers at the counter come after \"for example if\", so they illustrate a possible harm and are not a new fact. The missing ranking is already in \"The list says nothing more\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea and the gap in the list. The second says what the tool already has, the measurements and the percentages.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a measured break and its harm also decides who must settle a conflict in a release checklist.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "l+j7Kr7Mb9gz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When work stops halfway, the note must hold the decision and the places that do not follow it yet, because the half-changed work shows two versions and not which one is wanted.",
+    "situation": "A support team stops in the middle of a change to its reply templates. Some templates promise an answer in two days and some in five. The colleague who takes over next week was not in the meeting that set the promise, and the author is on leave.",
+    "action": "Write that the promise is two days in every template, and list the templates that still say five days. Do not only list which template says what.",
+    "difference": "The task is a handover of customer texts between people, with no code and no AI chat. The deciding fact is that the decision was made in a meeting that the reader missed, and the author cannot answer questions.",
+    "stopsWhere": "It gives no advice when no decision exists yet. Then the note must give the open choice and its reasons, because a rule in the note would be an invention.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the note with the rule and the open place answers both questions\" describes the marked note, which has the rule and names the export file.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two quoted phrases come from displayed answers, and the two ways of rounding and the Monday chat are in the setup. No letter or position names an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the code \"rounds in two ways, so the new chat cannot see in the code which way you want\". The rule in the note removes that doubt.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The note that lists the state of both places is the tempting one. \"A note that only describes both ways leaves the same doubt\" tells its player what is missing.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a habit for work: \"write what you decided and which places do not follow it yet\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The half-finished change, the hidden Friday chat and the export file that still rounds each call are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea, \"the decision itself and the work that is still open\". Sentence two gives the deciding fact, that the code rounds in two ways.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides what to write in a handover of customer texts, where neither code nor a chat is involved.", "suggestedFix": "" }
+  ]
+}

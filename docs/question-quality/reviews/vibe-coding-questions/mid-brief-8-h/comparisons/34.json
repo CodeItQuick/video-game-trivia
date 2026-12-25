@@ -1,0 +1,7 @@
+{
+  "questionKey": "+1DcNQcUDur/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives follow a missing setting through a silent fallback to the result for the client. The question asks what happens at the first sale, and the player works forward from the stated conditions, so prediction fits. The setup gives the mechanism but not the result: the player must connect the file that was not sent, the absent key, the test mode and the money. That is sound reasoning from stated facts.",
+  "flags": []
+}

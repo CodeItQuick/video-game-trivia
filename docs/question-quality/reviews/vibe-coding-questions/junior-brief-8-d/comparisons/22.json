@@ -1,0 +1,7 @@
+{
+  "questionKey": "SPEXxbS7YrqV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks what one test with a failing file shows and leaves open. The reviewer asks for the correct and limited conclusion from the same reproduction. The answers are conclusions of different reach, on the computers, the scanner, all scans and the file size, so evidence-interpretation fits. The player compares the accepted photo with the rejected scan and needs no special term.",
+  "flags": []
+}

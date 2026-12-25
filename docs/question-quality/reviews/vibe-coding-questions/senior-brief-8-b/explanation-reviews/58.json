@@ -1,0 +1,26 @@
+{
+  "explanationKey": "lK73IUYO0qc3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When repairs of a tool stall, reach the goal without the tool, and check the substitute at the point where it is most likely to fail.",
+    "situation": "The email service of a school is down, and three restarts gave no clue. Parents must know before 7 am that a trip is cancelled. The office has a phone list, but the list is a year old.",
+    "action": "Leave the email service for later and call the parents. Compare the phone list with the present class register first, because new families can be missing from it.",
+    "difference": "The task is to reach people and not to deliver a data file. The deciding weak point is the age of a list, and not rows that a page did not load.",
+    "stopsWhere": "It gives no advice when no other way to the goal exists, for example when only the broken system holds the data. Then the person must continue to look for the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the copy, \"A copy takes minutes\", and the check of \"the number and the sum at the top\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 900 gifts, the three gifts a minute, the first 50 gifts and the sixth request are all displayed. Five hours is a correct calculation from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for both halves: the list is already on the screen, and the totals show gifts \"that the page did not load yet\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the check of 50 gifts it says that they \"load first, so they can be correct while later ones are missing\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph mentions no study, and the advice reads as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty evidence list, no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Stop after two attempts with no new fact, deliver the result another way\" tells the player what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The deadline, the typing speed, the totals and the slow loading are in the setup. That a copy is much faster than typing is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding. The missing gifts come from the behavior of the page.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"separate the goal from the broken tool\" and follows with the fact that \"the list is on the screen\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Goal before tool, plus a check of the weak point, decides the case of the school calls and tells what to check there.", "suggestedFix": "" }
+  ]
+}

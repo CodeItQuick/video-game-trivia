@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "explanationKey": "dmOQm0/dxW5u",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "correctAnswer": "The page has a fault on her phone, which laptops did not show",
+      "wrongAnswers": {
+        "a": "The page is fine, and one report against eight is an accident",
+        "b": "Her phone has a fault, which the eight good orders confirm",
+        "e": "The page has a fault on laptops too, which the eight missed"
+      },
+      "explanation": "Other shop pages work on her phone, so the problem belongs to your page and not to the phone. The eight reports used one kind of laptop, and a check only sees the device that it uses. So they do not speak against the ninth report, and a count of eight to one means nothing here. They do count for the laptop, because each of the eight reached the button and ordered. Next time, ask what differs between the testers, and test first on the device that your customers use.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZSTHgS8Ad4Hp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The size of an action does not show how often people do it or how much it matters. To judge its importance, count the people or the occasions and not the volume.",
+    "situation": "A company wants to close its telephone support line, because calls are 1 percent of all support minutes. Each call takes about two minutes. The records also show that half of the customers called at least one time this year, most of them because they could not log in.",
+    "action": "Do not close the line on the basis of the minutes. Use the share of customers who called and the reason for the calls, which show that many people need it.",
+    "difference": "The task is a decision about a support channel, not about a lesson in a course. The deciding fact is the share of customers who call for a login problem, not the length of a code repair.",
+    "stopsWhere": "When cost depends on volume, such as a bill for each minute, the volume is the correct measure and a count of people gives the wrong answer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If one repair changes one line, each student can repair the page by hand, and the count still stays near zero\" supports the marked weakness in the count.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed 2 percent, the lesson and the short edits near the end. The 13,305 interactions and 355 students are details of the study and not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why the inference breaks: many students can each make one small repair, and the share of typed lines hardly moves.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who thought that later prompts replace the edits, it says \"The edits came near the end\", so few prompts come after them.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": false, "reason": "\"later prompts are not the reason that the study gives for a low count\" reads as if the study found a low count and gave a reason for it. The claim reports only a move to edits by hand and short repairs. The low count belongs to the colleague in the scenario, and its explanation is a conclusion of the author.", "suggestedFix": "Replace the end of that sentence with \"so the study does not suggest that later prompts replaced them\"." },
+    { "check": "states-limits", "passes": true, "reason": "It names the 355 students, the first programming course and the year 2025, and adds that the study \"does not describe professional teams\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a measure to use at work: \"count how many people make a repair, and do not count only the lines that they change\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The short repairs, their place near the end and the 2 percent of lines are all in the setup, and the reasoning uses only these.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why students moved to edits by hand or why the edits were short. It only uses these results.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates the size of a repair from its frequency and value. The second applies this to repairs of one line and a count near zero.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between volume and frequency also decides if a company can close a support line with few minutes and many callers.", "suggestedFix": "" }
+  ]
+}

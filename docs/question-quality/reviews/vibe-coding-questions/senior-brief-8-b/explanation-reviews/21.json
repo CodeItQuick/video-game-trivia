@@ -1,0 +1,26 @@
+{
+  "explanationKey": "z0fAogowcOih",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If a reproduction changes the failing case and nobody notices, its success hides the cause and blames something innocent. Repeat the fault unchanged and report each change.",
+    "situation": "A nightly import job fails on the server. A developer runs the import by hand, with an administrator account in place of the account of the job, and it works. The team wants to replace the scheduler.",
+    "action": "Do not replace the scheduler yet. Run the import with the account of the job, or tell the team that the account was different.",
+    "difference": "The task is to decide on a repair for a scheduled job. The deciding fact is a change of account and permissions, and not a new name for an uploaded file.",
+    "stopsWhere": "When a person changes one condition on purpose and records it, the change is a good experiment that isolates the cause. The advice to use only the untouched case does not help there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The same scan fails for the customers and works for you, and this puts the blame on their computers\" supports the marked wrong cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The small letters, the saved scan, the desk and the customers are in the setup, and the three other causes are the displayed ones.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the chain: the new name satisfies the rule, the upload works, and the only difference that the report shows is the place.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who saw .PDF and chose an unreadable kind of file learns that the content did not change and that \"an unknown kind of file fails at your desk too\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the text is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Repeat the fault with the untouched file, and report each thing that you changed\" is a clear action for a bug report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule for the name and the new name test.pdf are in the setup. That a new name leaves the content the same is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains an upload in the scenario and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about a test that changes the failing case, and the second gives the fact that \"You saved the scan under a name in small letters\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an unnoticed change stops a wrong repair of a scheduler, where the change is an account and not a file name.", "suggestedFix": "" }
+  ]
+}

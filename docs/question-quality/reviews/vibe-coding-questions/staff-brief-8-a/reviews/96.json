@@ -1,0 +1,49 @@
+{
+  "questionKey": "bE79VM64f//J",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "People come back to an agent chat after a pause and no longer know which check they planned. At which point of the work, and for what reason, is that plan lost?",
+  "inferredObjective": "The player can find the gap in a workflow where a human intention is recorded nowhere.",
+  "givenInformation": [
+    "Turns are short, and the user is idle for minutes between them.",
+    "The agent starts a turn only after a message.",
+    "The agent alone writes the project notes, and it writes its changes there.",
+    "Nobody types a planned check into the chat.",
+    "The next message often asks which check was still planned."
+  ],
+  "explanationOnly": ["The pattern comes from 2026 records of coding agents."],
+  "selectedAnswer": "D",
+  "selectedReason": "The people forget the check during the pause, and neither the notes nor the chat holds it. The notes hold only the changes of the agent.",
+  "confidence": 0.95,
+  "inferredConcept": "An intention that nobody writes down is lost at an interruption.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Nobody types a planned check into the chat either", "nobody else writes there", "Which check did I still want to do?"],
+  "assumedKnowledge": ["People forget an open intention during an interruption"],
+  "assumptions": [
+    { "text": "The notes contain only the changes of the agent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team keeps no other list of checks, such as a ticket board.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The agent cannot answer the question about the check, so the memory of the agent is the problem.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that \"Nobody types a planned check into the chat\", so the agent never had it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The user asks the agent about the check, and agents do lose old context.", "assumptions": ["The check was once in the chat"], "contradictsScenario": true, "standing": "wrong", "reason": "The check was never typed, so the agent has nothing to forget.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the agent works on while people are away, people lose the overview.", "assumptions": ["The agent works during a pause"], "contradictsScenario": true, "standing": "wrong", "reason": "An agent starts a turn only after a message, so it does nothing in a pause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A long wait for a result makes people forget their plan.", "assumptions": ["Turns are long"], "contradictsScenario": true, "standing": "wrong", "reason": "The turns end quickly, and the long waits are between them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The user is away for minutes, and no written record brings the plan back.", "assumptions": ["People forget what they do not record"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the timing, with the content of the notes and with the message after the pause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["it writes what it changed in the project notes"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"it writes what it changed in the project notes\" has two readings: the agent writes its changes into the notes, or it reports which notes it changed. The player needs the words \"nobody else writes there\" and a second read to settle it, and the answer depends on what the notes hold.",
+      "recommendation": "Change the order of the words: \"At the end of a turn, it writes its code changes into the project notes\"."
+    }
+  ],
+  "verdict": "reword"
+}

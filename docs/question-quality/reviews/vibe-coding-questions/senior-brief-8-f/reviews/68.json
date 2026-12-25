@@ -1,0 +1,38 @@
+{
+  "questionKey": "ZG9dYalfHJBj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two skill scores explain a small part of the differences in results. What does that say about their use to select the ten best apps?",
+  "inferredObjective": "The player reads a share of explained variation correctly: a real link that is too weak to select individual cases.",
+  "givenInformation": [
+    "Nobody tested the apps, and each student praises the own app",
+    "A programming score and a writing score exist for each student",
+    "About 15 percent of the variation in results went with programming",
+    "About 8 percent went with writing"
+  ],
+  "explanationOnly": ["The study had 100 students"],
+  "selectedAnswer": "C",
+  "selectedReason": "The two shares add to about 23 percent at most, so most of the variation has other causes. The scores say something, but they do not identify the ten best apps.",
+  "confidence": 0.95,
+  "inferredConcept": "A weak predictor shows a tendency in a group and does not replace a direct measurement of each case.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["about 15 percent of the variation in their results went with the programming score", "About 8 percent went with the writing score", "find the ten best apps"],
+  "assumedKnowledge": ["A share of variation says how much of the differences a score accounts for"],
+  "assumptions": [
+    { "text": "The students of the course are similar to those of the study", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The two shares together stay far below the whole variation", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both scores have a link with the results, and together they use all the data that you have.", "assumptions": ["A link is enough for a precise selection"], "contradictsScenario": true, "standing": "wrong", "reason": "More than three quarters of the variation stays unexplained.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Programming has almost twice the share of writing, so it is the better guide.", "assumptions": ["The stronger of two predictors is strong"], "contradictsScenario": true, "standing": "wrong", "reason": "It is the stronger one, but 15 percent leaves most differences open.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With so much variation outside the scores, many of the best apps come from students without top scores.", "assumptions": ["The study applies to the course"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the size of both shares and claims no more than that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small percentages look like noise.", "assumptions": ["15 and 8 percent equal no link"], "contradictsScenario": true, "standing": "wrong", "reason": "The study found a share above zero for both scores, so they tell something.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

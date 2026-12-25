@@ -1,0 +1,41 @@
+{
+  "questionKey": "xta7JE5ZeGuZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A three-step report is 600 euros too high, although its order count is right. Which step fault agrees with every count and sum that I measured?",
+  "inferredObjective": "The player can use measurements between steps to locate a fault, and does not take an equal count as proof of the right records.",
+  "givenInformation": [
+    "The cashier has 300 paid orders and 9,000 euros on paper.",
+    "Step 1 gives 300 orders.",
+    "Step 2 gives 300 rows with no repeated order number.",
+    "The sum of these rows by hand is 9,600 euros, the same as the report."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The hand sum clears step 3, and the unique 300 rows clear a loss or a repeat in step 2. Wrong orders in place of right ones keep the count at 300 and change the total.",
+  "confidence": 0.95,
+  "inferredConcept": "A matching count does not prove matching content, and a check after each stage isolates the fault.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["no order number appears two times", "You add up the amounts in these rows by hand, and you also get 9,600", "300 orders after step 1"],
+  "assumedKnowledge": ["A filter can let in wrong records and miss right ones, so the count stays equal."],
+  "assumptions": [
+    { "text": "The paper of the cashier is correct.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Step 1 also misses as many right orders as it picks wrong ones.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hand sum is correct.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Step 1 is correct because its count equals the count of the cashier, so the fault is later.", "answer": "B", "removedByText": true, "resolvedBy": "The hand sum of the rows before step 3 is already 9,600." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If some unpaid or April orders replace right ones, the count stays 300 and the sum changes.", "assumptions": ["Some right orders are missing too."], "contradictsScenario": false, "standing": "defensible", "reason": "No measurement excludes it, and each other answer meets a measurement that does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The count is right and the total is too high, which is typical for a double addition.", "assumptions": ["The rows before step 3 sum to 9,000."], "contradictsScenario": true, "standing": "wrong", "reason": "The rows sum to 9,600 by hand, so step 3 adds them correctly.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A join often drops records with no match, so the customer step is a usual suspect.", "assumptions": ["Rows disappear in step 2."], "contradictsScenario": true, "standing": "wrong", "reason": "There are 300 orders before step 2 and 300 rows after it, and a loss does not raise the total.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A join with two customer records repeats an order and raises the total.", "assumptions": ["Some order number is repeated."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that no order number appears two times.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

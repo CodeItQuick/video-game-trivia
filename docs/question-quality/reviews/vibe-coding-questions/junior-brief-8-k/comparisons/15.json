@@ -1,0 +1,7 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to go from a success message and missing data to the cause that nothing stored the data. The reviewer adds the method, two observations from different places, which is a wider statement of the same diagnosis. The text tests it: the empty \"My bookings\" page on the phone rules out storage in the browser and an old copy for the owner, and the list of all bookings rules out a wrong name. The answers are causes, so diagnosis fits. The player eliminates on substance, and the setup does not state that the save is missing.",
+  "flags": []
+}

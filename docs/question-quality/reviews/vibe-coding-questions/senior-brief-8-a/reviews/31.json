@@ -1,0 +1,43 @@
+{
+  "questionKey": "uI2OPCTwzX0e",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two outputs that share one price source are both wrong. Which request repairs the real cause for all eight lesson types and leaves the good parts alone?",
+  "inferredObjective": "The player can work back from two wrong outputs to the shared part that causes both, and can choose a check that covers every case.",
+  "givenInformation": [
+    "The price part sets the lesson price, and the receipt and the report use that price.",
+    "The receipt adds 10% tax, and the report adds prices without tax.",
+    "The list price is $50, the receipt shows $66, and ten lessons give $600 in the report.",
+    "There are eight types of lesson, and no part was checked alone."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "$66 without 10% tax is $60, and $600 for ten lessons is also $60 each. Both later parts calculate correctly from a wrong price of $60, so the price part is at fault. A check of all its prices covers the eight types.",
+  "confidence": 0.97,
+  "inferredConcept": "When several outputs share an input and show the same error, correct the shared source and not each output.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The receipt takes this price and adds 10% tax",
+    "the receipt shows $66",
+    "For ten of these lessons, the report shows $600",
+    "to correct all lesson types and to change no correct part"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The price list holds the correct prices.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The receipt and the report use the output of the price part.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The wrong amounts appear in the receipt and the report, so a correction there makes both visible outputs match the list.", "assumptions": ["The two outputs hold the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "Both outputs calculate correctly from $60. This request changes two correct parts and leaves the wrong price in place.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No part was checked alone, so a new joint build with a comparison can remove a fault between the parts.", "assumptions": ["A new build does not matter for the correct parts"], "contradictsScenario": true, "standing": "wrong", "reason": "It replaces two correct parts, and the question forbids that. The receipt includes tax, so a direct comparison with the list also misleads.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both amounts lead back to $60 for a $50 lesson, so the source is wrong. A comparison of every price covers all types.", "assumptions": ["The price list is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It changes only the faulty part, and its check reaches all eight types.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A receipt of $66 for a $50 lesson looks like a tax of 32%, so the tax step looks wrong.", "assumptions": ["The receipt got a price of $50"], "contradictsScenario": true, "standing": "wrong", "reason": "The report has no tax and shows $60 for each lesson, so tax does not explain the error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

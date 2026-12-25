@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FN8f1FaDbobh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To make a change checkable, show the data before it beside the data after it. The name of the change is not enough.",
+    "situation": "An office manager uses an AI to shorten the minutes of a board meeting. The board receives the short version with the note \"edited for length\". One decision lost its condition \"only if the grant arrives\". The board members know the meeting but do not know what was cut.",
+    "action": "Send each original decision beside its shortened form, so that a member can see the lost condition. Do not rely on the note.",
+    "difference": "The task is the review of edited text and not of a number series. The deciding fact is a condition that was removed, while the question has values that were added.",
+    "stopsWhere": "It gives poor advice when the input is too large or too private to show, such as thousands of patient records. A marked sample or a flag on the changed items is then better.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With both numbers for each month, the reader sees three months with a chart value and no count\" describes the marked addition and its effect.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The gate counts, the code, the quoted words \"clean them\" and the total with the average are all in the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says where the guess entered, between the counts and the chart values, and why the pair of numbers exposes it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The words 'clean them' name the step and do not say that it filled three months\" is the precise gap in the steps in words.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies get one sentence, that visible steps made errors easier to find than a chat reply with raw code. The before-and-after rule is not attributed to them, and \"not this kind of page\" marks the gap.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives four small studies, 2023 to 2025, 12 to 24 people and research prototypes. The omitted survey concerns step formatting, which is not the marked addition, so its absence does not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Put the input of a step beside its output\" is a design action for any page that changes data.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The filled empty months and the reader who cannot program are in the setup. The gate is absent from the setup, but the displayed answer names it, so the explanation is not its first place and does not rest on the gate as such.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that errors were easier to find and does not say why this occurred in the studies.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the before-and-after idea, and sentence two places the guess between the counts and the chart values.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Input beside output tells the office manager how to send shortened minutes that the board can check.", "suggestedFix": "" }
+  ]
+}

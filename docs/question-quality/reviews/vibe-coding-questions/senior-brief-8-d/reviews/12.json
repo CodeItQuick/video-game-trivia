@@ -1,0 +1,120 @@
+{
+  "questionKey": "BeISptYSfCSQ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A blind developer says that a generated table plan is wrong. With her request and the plan at hand, which single question shows whether she failed to state what she wanted, or misread the result, or neither?",
+  "inferredObjective": "The player can choose the one question whose answer, compared with the evidence at hand, separates two possible causes and also permits neither.",
+  "givenInformation": [
+    "She says that the plan is wrong",
+    "Two known barriers are to express the intent and to follow the result across several views",
+    "You have her request and the finished plan",
+    "Only one question is possible"
+  ],
+  "explanationOnly": [
+    "The barriers come from studies of 2025",
+    "The plan is for a wedding"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A concrete error can be checked against both documents. If the request never stated the seat, the first barrier is likely. If the plan already has the right seat, she misread it and the second barrier is likely. If the request states it and the plan breaks it, the assistant made the fault.",
+  "confidence": 0.8,
+  "inferredConcept": "Ask for the concrete difference between expected and actual, then compare it with the evidence, and do not ask a question that presumes a cause.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "You have her request and the finished plan in front of you",
+    "one question",
+    "one of these two barriers"
+  ],
+  "assumedKnowledge": [
+    "A specific expected-versus-actual report locates a fault better than a question that presumes a cause"
+  ],
+  "assumptions": [
+    {
+      "text": "You can compare her reply with the request and the plan",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "You have both in front of you"
+    },
+    {
+      "text": "The question must cover both barriers and not only one",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "if one of these two barriers is behind her complaint"
+    },
+    {
+      "text": "Her complaint is about a guest at a wrong table",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "A table plan assigns guests to tables"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Ask her directly about the experience of one barrier",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question covers both barriers, and there is time for one question only"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It asks directly about the barrier of several views, and she knows her own experience best.",
+      "assumptions": [
+        "The view barrier is the likely cause"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It presumes that a view was hard, ignores the barrier of intent, and does not connect a difficulty to the error in the plan.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It asks directly about the barrier of intent, and the reply can be read beside the request.",
+      "assumptions": [
+        "The intent barrier is the likely cause"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It covers one barrier only, and a phrase that was hard to write is not evidence that it caused the error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The reply names the expected and the actual seat, and each document then shows where the difference arose.",
+      "assumptions": [
+        "The request and the plan can be compared with the reply"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only question whose reply tests both barriers and also allows that neither applies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A second run shows if the wrong plan was only random variation of the assistant.",
+      "assumptions": [
+        "The fault lies in the variation of the output"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A same or a different plan says nothing about how she stated the intent or read the result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "follow the result across several views"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"to follow the result across several views\" do not say what a view is. A player reads them twice, because the setup shows only one finished plan and no views. The player needs this barrier to see that she can misread a plan that is right.",
+      "recommendation": "Say the barrier in concrete words, for example that the result is spread over several windows, such as the chat, the code and the output."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,42 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The discount rule is clear, but the page breaks it for one visitor. The AI gives a reason that the page cannot act on. What action corrects the price?",
+  "inferredObjective": "The player can reject a plausible AI explanation that conflicts with the facts and correct the code when the request is already right.",
+  "givenInformation": [
+    "You can edit the code by hand",
+    "The request gives 10 percent off to a visitor with a valid card number",
+    "The page knows only the number",
+    "Mia enters a valid number and pays the full price",
+    "The AI blames a missing rule for members",
+    "The page is unchanged"
+  ],
+  "explanationOnly": ["Mia is a member of the museum"],
+  "selectedAnswer": "A",
+  "selectedReason": "The request already covers each visitor with a valid number. The page cannot know that Mia is a member, so the fault is in how the code treats the number.",
+  "confidence": 0.94,
+  "inferredConcept": "Test an explanation against what the system can know, then correct the part that breaks the specification.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The number is all that the page knows about a visitor", "A visitor with a valid card number pays 10 percent less", "She enters a valid number"],
+  "assumedKnowledge": ["An AI can give a clear explanation that is false"],
+  "assumptions": [
+    { "text": "The rule in the request applies to each visitor, also to a member.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page cannot use membership, because it knows only the number.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The museum can have a separate price rule for members that the request forgot.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"A visitor with a valid card number pays 10 percent less\" cover Mia, and \"The number is all that the page knows\" excludes membership as the cause." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request is right and the behavior is wrong, so the code is the part to correct.", "assumptions": ["The request states the intended rule"], "contradictsScenario": false, "standing": "defensible", "reason": "It repairs the actual conflict between the valid number and the full price.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI names a gap in the request, and an explicit rule removes doubt before a new build.", "assumptions": ["The page can recognize a member"], "contradictsScenario": true, "standing": "wrong", "reason": "The page knows only the number, so a rule for members has no data to act on.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The actual number lets the AI follow the concrete case and perhaps find the fault.", "assumptions": ["A better explanation changes the price"], "contradictsScenario": true, "standing": "wrong", "reason": "Another explanation leaves the page unchanged, so Mia still pays the full price.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The owner of the rule must decide unclear cases, and a developer must not guess the price for members.", "assumptions": ["The request leaves the case of a member open"], "contradictsScenario": true, "standing": "wrong", "reason": "The request already gives the discount for a valid number, and new text in the request does not correct the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

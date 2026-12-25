@@ -1,0 +1,7 @@
+{
+  "questionKey": "VFVqHTfr7FZo",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about testers who already know the text and therefore do not test what a new reader meets. The reviewer states it as a limit of the test, and the author states it as a difference between two tests. The player finds what a realistic test does not cover, so conceptual understanding fits. The player must see the importance of the addresses that the team typed in the morning, and the setup does not explain it.",
+  "flags": []
+}

@@ -1,0 +1,38 @@
+{
+  "questionKey": "fCorSlTfdZnY",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "What extra fact do you learn from a build that succeeds on a clean machine, compared with a build on a laptop full of old packages?",
+  "inferredObjective": "The player knows what a clean build proves about declared dependencies, and what it leaves open about the running app.",
+  "givenInformation": [
+    "The laptop has many packages from earlier projects",
+    "The service uses a new machine with only the build tool and the project files",
+    "Both builds succeed",
+    "Nobody installed the result on a phone"
+  ],
+  "explanationOnly": ["The app sells tram tickets"],
+  "selectedAnswer": "C",
+  "selectedReason": "The clean machine has no leftover packages, so the build gets each package only through the project. The laptop can hide a package that the project does not declare.",
+  "confidence": 0.96,
+  "inferredConcept": "A clean environment exposes undeclared dependencies, and a build proves nothing about runtime",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["which has many packages from earlier projects", "a new machine that has only the build tool", "Nobody installed the result on a phone yet"],
+  "assumedKnowledge": ["A build can use a package that is on the machine although the project does not name it", "A successful build does not run the app"],
+  "assumptions": [
+    { "text": "The build tool downloads the packages that the project names", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The new machine has no other packages", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The service machine has none of the laptop packages, and neither does a phone, so the result does not depend on them.", "assumptions": ["A build without the packages means a start without them"], "contradictsScenario": true, "standing": "wrong", "reason": "The build only produces the app. Nobody opened it on a phone, and it can still crash at the start.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The service had only the project files, so everything that the app needs is in them.", "assumptions": ["The build reads each runtime setting"], "contradictsScenario": false, "standing": "wrong", "reason": "A setting that the app reads at runtime can be absent while the build succeeds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With no leftovers on the machine, the project itself must supply or name everything that the build uses.", "assumptions": ["The machine is clean for each build"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the exact difference between the two machines, limited to the build.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The packages compiled together on a neutral machine, so their versions fit.", "assumptions": ["A build runs the purchase"], "contradictsScenario": false, "standing": "wrong", "reason": "A build does not execute a purchase, so it shows nothing about behavior in use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

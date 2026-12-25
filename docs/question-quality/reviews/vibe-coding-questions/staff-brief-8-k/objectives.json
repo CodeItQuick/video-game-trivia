@@ -1,0 +1,138 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "setup": "In a 2024 study, 67 people who cannot program asked an AI model for code. They met a barrier: they lacked the vocabulary and the technical understanding to say what they wanted in terms that the model can act on. The owner of a bicycle workshop cannot program either. An AI tool made her a list of finished repairs. For her, a repair is finished when the customer has paid, and the list also shows unpaid ones. She sees that the list is wrong, and she types her next request to the tool.",
+      "question": "Which next request of the owner fits the barrier of the 2024 study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"I already asked for paid repairs only. Remove each repair with an open bill.\""
+        },
+        {
+          "label": "B",
+          "text": "\"List the paid repairs for me, and each repaired bicycle for my partner.\""
+        },
+        {
+          "label": "C",
+          "text": "\"Six of these repairs are not finished. Show only the really finished ones.\""
+        },
+        {
+          "label": "D",
+          "text": "\"List only the repairs that the customer has paid. I forgot to write that.\""
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish which request shows that a person lacks the words for a rule, and not only forgot the rule.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the AI sees only the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize a request that depends on a private meaning of a word, and tell it from requests that state a rule.",
+        "inferredConcept": "A correction helps only when it states the hidden definition. A stronger form of the same ambiguous word does not.",
+        "selectedReason": "\"Really finished\" repeats the word that the tool misunderstood and never says that finished means paid. The tool gets a complaint and no rule that it can apply.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "to say what they wanted in terms that the model can act on",
+          "For her, a repair is finished when the customer has paid"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "setup": "In a 2026 test, eight AI models wrote scripts for a molecule simulation. The simulator read about 91 of 100 scripts with no error. For the most complex prompt, 1 of 80 scripts was fully correct. Your lab sends the same models 40 prompts that are just as complex. The simulator reads all 40 scripts with no error. Suppose that the share of fully correct scripts is the same as for that prompt. A chemist compares each script with last year's correct one on paper, and repairs each faulty script in one hour.",
+      "question": "How much repair time do you plan for the chemist?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 4 hours"
+        },
+        {
+          "label": "B",
+          "text": "About 1 hour"
+        },
+        {
+          "label": "C",
+          "text": "About 20 hours"
+        },
+        {
+          "label": "D",
+          "text": "About 40 hours"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the repair work from the rate of correct scripts and not from the rate of scripts that run.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to apply a share to another number"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can select the rate of correct results, not the rate of files that load, to estimate the repair work.",
+        "inferredConcept": "A file that a program accepts is not a file with the right content, so acceptance does not reduce the expected correction work.",
+        "selectedReason": "1 of 80 gives about half a correct script in 40. Almost all 40 are faulty, and each takes one hour, so the plan is about 40 hours.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "1 of 80 scripts was fully correct",
+          "Suppose that the share of fully correct scripts is the same as for that prompt",
+          "repairs each faulty script in one hour"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The people write it at table 1 and also at table 2"
+        },
+        {
+          "label": "B",
+          "text": "The tool writes it at table 1, and the people write it at table 2"
+        },
+        {
+          "label": "C",
+          "text": "The tool writes it at table 1 and also at table 2"
+        },
+        {
+          "label": "D",
+          "text": "The people write it at table 1, and the tool writes it at table 2"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose who writes the next instruction when the written goal is the same and the aims of the people differ.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a person practices a repair by doing it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sets the share of work of an AI tool by the goal of the people: a result or practice.",
+        "inferredConcept": "Automate a step when the result is the goal, and keep it manual when practice of that step is the goal.",
+        "selectedReason": "Table 1 needs a fast accepted result, and the tool can give it. Table 2 wants to do the repair, so the people must write it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The tool can find a broken rule and correct it without help",
+          "must deliver tonight",
+          "they want to practice code repair themselves"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

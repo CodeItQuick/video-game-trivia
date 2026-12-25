@@ -1,0 +1,112 @@
+{
+  "questionKey": "5ZBcbHsEPa3z",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A prototype runs on invented stock data, and the launch needs a wholesaler system that nobody has touched. Which task this week gives the most evidence about the four-week date?",
+  "inferredObjective": "The player can put the largest unknown of a plan first, and does not take fast progress on known work as evidence about the date.",
+  "givenInformation": [
+    "Ten screens exist on an invented stock file.",
+    "Each screen took about an hour, and two similar ones remain.",
+    "The real stock comes from the system of a wholesaler.",
+    "Nobody has connected anything to that system.",
+    "The launch is in four weeks."
+  ],
+  "explanationOnly": [
+    "The shops sell flowers"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The connection to the wholesaler is required and has no estimate at all. One screen on real stock exposes the access, the data format and the effort. The other tasks measure things that are known or that still use invented data.",
+  "confidence": 0.98,
+  "inferredConcept": "A schedule depends most on the required work with the largest uncertainty, and a thin end-to-end slice reduces that uncertainty first.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a stock file that you invented",
+    "Nobody on the team has connected anything to that system yet",
+    "Each screen took about an hour, and two similar screens are left"
+  ],
+  "assumedKnowledge": [
+    "The first connection to an external system can bring unknown delays."
+  ],
+  "assumptions": [
+    {
+      "text": "The launch needs the real stock from the wholesaler.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The effort of a first integration is much less certain than the effort of two more similar screens.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which work completes the most of the plan this week.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks what \"tells you the most about whether the launch date holds\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One real connection shows if access exists, how the data looks and how long the rest will take.",
+      "assumptions": [
+        "The team can start on the connection this week, or learns from the attempt that it cannot."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It examines the only required part for which the team has no evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Real stock can be large, and slow screens can cause late rework.",
+      "assumptions": [
+        "The size of the stock is the main risk."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The larger file is still invented, so the result says nothing about the untested connection.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "External systems do fail or answer late, and the screens must handle this before the launch.",
+      "assumptions": [
+        "The simulated failures are like those of the wholesaler."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It prepares the screens for assumed failures, but the effort and the possibility of the real connection stay unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Measured times for the remaining screens give a solid number for the plan.",
+      "assumptions": [
+        "The screens are the uncertain part of the plan."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten similar screens already gave this number, about an hour each.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How much the result reduces the uncertainty about the launch date",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

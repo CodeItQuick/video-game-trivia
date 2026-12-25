@@ -1,0 +1,41 @@
+{
+  "questionKey": "ohj+2gKMyJ3E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "If the organizer draws ten times as many chats from the same pool, what happens to the part of the votes that comes from women?",
+  "inferredObjective": "The player separates chance error, which a larger sample reduces, from a bias of the pool, which it does not.",
+  "givenInformation": [
+    "Half of the people are women",
+    "Women start far fewer code chats than men",
+    "Chats, not people, are drawn by lot, with one vote each",
+    "A small share of the 200 votes comes from women",
+    "The larger draw uses the same chats"
+  ],
+  "explanationOnly": ["The organizer wants a feature that suits everybody"],
+  "selectedAnswer": "A",
+  "selectedReason": "A random draw of chats reproduces the mix of the chats, not the mix of the people. More chats give a closer estimate of the same low share.",
+  "confidence": 0.98,
+  "inferredConcept": "A larger sample reduces random error but keeps the bias of the population from which it is drawn.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["They start far fewer code chats with the AI tool than the men do", "each chat gives one vote", "Draw 2,000 of the code chats by lot"],
+  "assumedKnowledge": ["A random sample approaches the proportions of the pool that it comes from"],
+  "assumptions": [
+    { "text": "The vote of a chat belongs to the person who started it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The larger draw comes from the same kind of chats", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The low share in the first draw was only chance", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that women start far fewer of the chats" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The pool itself holds few chats from women, so any fair draw from it shows few.", "assumptions": ["The unit of the draw is the chat"], "contradictsScenario": false, "standing": "defensible", "reason": "The expected share equals the share of the chats that women start, whatever the size of the draw.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Larger samples are more accurate, and half of the people are women.", "assumptions": ["The draw picks people"], "contradictsScenario": true, "standing": "wrong", "reason": "The draw picks chats, so it becomes more accurate about chats.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Men send most chats, so more chats add mostly votes of men.", "assumptions": ["The added chats have an even lower share of women than the first ones"], "contradictsScenario": true, "standing": "wrong", "reason": "The added chats have the same mix, so the share stays and does not fall to zero.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A lottery has an uncertain outcome each time.", "assumptions": ["Chance stays large at 2,000 draws"], "contradictsScenario": false, "standing": "wrong", "reason": "At 2,000 draws the random swing of a share is only a few percentage points.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

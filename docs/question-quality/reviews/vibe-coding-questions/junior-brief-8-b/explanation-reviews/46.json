@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Duq7H5T3H0Nt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Do the step that you can correct first, and use what it shows before you take the step that has no way back.",
+    "situation": "An AI script finds 4,000 old photos that look like copies. The team can hide photos from the gallery and show them again with one click, or it can erase them from the disk to save cost. The disk contract ends in three weeks.",
+    "action": "Hide the photos now, let the owners tell you which ones they miss, and erase the rest shortly before the contract ends.",
+    "difference": "The task is a removal of data and not an announcement. The deciding fact is that an erased photo is lost, while the question turns on two channels that carry the same news.",
+    "stopsWhere": "It gives wrong advice when the correctable step does harm before a correction arrives, such as a wrong medicine dose on a web page. A quick edit does not undo what a reader already did.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the prices \"acceptable on a page today and not yet in a letter\", which is the plan with early pages and late letters.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the plans by their days and content, such as \"Both on Friday\", and each fact about pages and letters is displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the difference in repair, plus a second benefit: \"customers can report mistakes until Friday\", before the letters leave.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The careful player who holds everything until Friday learns that this delays the pages \"for no gain\" and that \"nobody reports a mistake before the letters leave\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph has no study in it, only reasoning from the two channels.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence behind the question, no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Release the part that you can correct first, and use the reports before the part that you cannot correct\" is an action for any staged release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The report button, the minute for a correction, the letter that cannot come back and the Friday limit are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the contrast between page and letter. The second draws the idea that the same unchecked data is acceptable only where a correction is possible.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order of correctable before permanent also decides between hiding and erasing photos.", "suggestedFix": "" }
+  ]
+}

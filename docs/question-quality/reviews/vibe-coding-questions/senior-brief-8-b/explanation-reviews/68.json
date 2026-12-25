@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KcugburnpMBw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A sign can be real, and even the best one available, and still leave most of the result open. Use it to order the search, and test the thing itself before a choice.",
+    "situation": "A team knows that large code changes cause somewhat more incidents, and size accounts for a small part of the differences. The lead wants to approve all small changes without a review and to block all large ones.",
+    "action": "Review the large changes first, but do not approve or block a change from its size alone. Run the tests and read the change.",
+    "difference": "The task is to control the risk of code changes, not to pick winners from a group of people. The deciding fact is a weak link between size and incidents, not between the skill of a builder and an app.",
+    "stopsWhere": "It gives little help when a direct test is impossible or costs more than a wrong choice. Then a weak sign can be the best basis that exists.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"more than three quarters of it has other sources\" supports the answer that the two scores are too weak to find the ten best apps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 15 and 8 percent and the two scores. The correlations of .39 and .29 are tied back to those percentages as research support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It adds the shares to \"at most 23 percent\" and says what the rest means: a list from the scores \"can miss many good apps\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted both scores together sees that even the sum is at most 23 percent, and that the list fails \"with one score or with both\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": false, "reason": "The correlations match the claim, but \"in a tool that resembles commercial ones\" is a statement about the study that neither the claim nor the boundary contains. It makes the result look closer to real tools than the evidence given here supports.", "suggestedFix": "Delete \"in a tool that resembles commercial ones\", or add that fact to the evidence claim if the study states it." },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 100 students and the warning that the study \"does not show that a higher score causes a better app\". The scenario is also about students, so the population needs no further warning.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"use a score to decide where to look first, and test the apps before you choose\" is practical and does not depend on the figures.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two scores, the percentages and the untested apps are all in the setup. The explanation adds only study details and arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says only that the rest of the variation \"has other sources\", names none of them, and refuses a causal reading of the scores.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"The stronger of two signs can still be a weak sign\" is the idea, and the second sentence gives the deciding share of at most 23 percent. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to look first with a weak sign and then test also decides how to use the size of a code change in a review.", "suggestedFix": "" }
+  ]
+}

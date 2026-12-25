@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KU3XUiS4mIVC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When only one thing changed since the last good check, a failure points at it. When many things changed, you must first search for the cause.",
+    "situation": "The office Wi-Fi is slow since a weekend on which a technician replaced the router, moved an antenna and changed the channel. The old settings are written down. Each change takes ten minutes to reverse.",
+    "action": "Reverse one change, measure the speed, and continue with the next one only if the speed is still low.",
+    "difference": "The person repairs a system after many changes and does not choose how to build. The deciding fact is that each change can be reversed alone, and not how many requests an AI gets.",
+    "stopsWhere": "It gives wrong advice when two changes work only together, such as a new lock and its new key. A check after only one of them fails without a fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "With one request \"you must first find out which one broke it\", which is the marked extra job.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the two displayed plans and the other three jobs, and it names each job by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts a failure that \"points at the newest addition\" with a failure where \"all three additions are new\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The return to an old version is tempting because of the kept version. The text says that it is possible in either plan, so it is not extra.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes no reference to a study, so the general advice cannot be mistaken for one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence with a boundary for this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a work habit: \"add one thing, run the same check, and keep the version that passed\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three additions, the kept version and the number of rounds in each plan are given in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, and the search work follows from the two plans.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact, a round after each addition. Sentence two gives the idea that a failure then points at the newest change.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The link between one change and one suspect also gives the order of work for a slow network after three changes.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203858175",
+  "questions": [
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "setup": "You can edit the code of a museum ticket page by hand. Your request to the AI says: \"A visitor with a valid card number pays 10 percent less.\" The number is all that the page knows about a visitor. Mia is a member of the museum. She enters a valid number, and the page still charges the full price. You ask the AI why. It answers clearly: \"Mia is a member, and your request has no rule for members.\"",
+      "question": "What do you do next so that Mia pays the right price?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give the AI the card number of Mia, and ask it to explain her price again"
+        },
+        {
+          "label": "B",
+          "text": "Add a rule for members to the request, and let the AI build the page again"
+        },
+        {
+          "label": "C",
+          "text": "Ask the museum if members get the discount, and then add its answer to the request"
+        },
+        {
+          "label": "D",
+          "text": "Correct how the code treats a valid card number, and leave the request as it is"
+        }
+      ]
+    }
+  ]
+}

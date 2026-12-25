@@ -1,0 +1,81 @@
+{
+  "explanationKey": "idCRrIhnKcEO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check supports a tool only for the kinds of cases in the check, so the trusted method must take the unchecked kinds first.",
+    "situation": "A support team tried an automatic ticket router on 300 past tickets, all in English, and it chose the right team each time. The company opens in Brazil next week, and tickets in Portuguese will arrive in the same queue. One person can route tickets by hand.",
+    "action": "Let the router handle the English tickets, and send the Portuguese tickets to the person until a check with Portuguese tickets exists.",
+    "difference": "The task is to classify text and not to add up orders. The deciding fact is the language of the input, and the unchecked kind arrives with a new market. There is no paper limit for one evening and no deadline before baking.",
+    "stopsWhere": "It gives no advice when nobody can tell the kind of a case before the tool handles it, because then the unchecked kind cannot go to the trusted method. It also does not say how many checked cases of one kind are enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It gives the 20 cake orders to paper and the other 180 to the app, which is the marked plan.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the four displayed plans by their content: the largest orders, the orders picked by chance, the paper sums tomorrow and the cake orders on paper. It names no letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It says that the check held only whole loaves, so it \"says nothing about cake by weight\", and that the 20 cake orders fit into the paper time.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "For the pick by chance it calculates that 40 orders \"hold about four of the 20 cake orders\", so the app adds up the others with no check. The share of 40 in 200 gives that number.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research and says so: \"No study is behind this answer\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty, so there is no boundary to state.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to ask \"which kinds of cases your check left out\" and to keep the old way for those kinds first.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": false,
+      "reason": "\"The app does the 180 loaf orders, the kind that you saw it add up correctly\" is the first place that says what the other 180 orders are. The setup says only that the ten checked orders were for whole loaves and that 20 of tonight's orders are for cake. The explanation uses the new fact as the reason that the app can do the rest.",
+      "suggestedFix": "The setup is the defective part. Say there that the other 180 orders tonight are for whole loaves."
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "There is no research finding, so there is no cause for one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence is the general idea, \"A check supports only the kinds of cases that it contained\". The second gives the deciding fact, that all ten checked orders were for whole loaves.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea decides what a ticket router can do alone when a new language arrives, which is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

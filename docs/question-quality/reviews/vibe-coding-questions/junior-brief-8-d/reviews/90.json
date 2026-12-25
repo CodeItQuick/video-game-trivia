@@ -1,0 +1,91 @@
+{
+  "questionKey": "99aWZUdYKhye",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With the tool, 85 percent of queries are right. How many of 200 monthly queries are then still wrong?",
+  "inferredObjective": "The player can turn a reported success rate into the number of errors that remain at the planned volume.",
+  "givenInformation": [
+    "With the tool, people got 85 percent of the queries right.",
+    "Before, the share was 48 percent.",
+    "The plan expects the same result.",
+    "The volume is 200 queries a month."
+  ],
+  "explanationOnly": [
+    "The study is from 2024.",
+    "The worker cannot read query code.",
+    "The tool explains each step in a sentence, and the worker can correct a step.",
+    "The share before the tool was 48 percent."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If 85 percent are right, 15 percent are wrong, and 15 percent of 200 is 30.",
+  "confidence": 0.98,
+  "inferredConcept": "An improved success rate still leaves a number of errors that grows with the volume.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "85 percent of the queries right",
+    "You expect the same result for 200 queries a month",
+    "wrong queries"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The 85 percent rate holds for the queries of this office.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that you expect the same result."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The remaining 15 percent of 200 queries is 30.",
+      "assumptions": ["The rate of the study holds."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the rate and the volume.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The worker can correct steps, so only a few errors remain.",
+      "assumptions": ["Corrections come on top of the 85 percent."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rate of the study already includes people who use the tool and correct steps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "About half of the queries are wrong when people work at the 48 percent rate.",
+      "assumptions": ["The old rate applies."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The plan uses the tool, so the 85 percent rate applies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The calculation of 85 percent of 200 gives 170.",
+      "assumptions": ["The question asks for the right queries."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The number 170 is the count of right queries, and the question asks for the wrong ones.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your office worker cannot read query code\" adds no fact that the answer needs. The calculation uses only the rate and the number of queries.",
+      "recommendation": "Delete the first sentence and name the worker in the sentence about the tool."
+    }
+  ],
+  "verdict": "keep"
+}

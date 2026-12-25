@@ -1,0 +1,103 @@
+{
+  "questionKey": "S2BfngtMTo9m",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague blames one line of a long prompt for a fault. Which pair of prompts do you run to find out if that line is the cause?",
+  "inferredObjective": "The player can design a controlled comparison that changes only the suspected line of a prompt.",
+  "givenInformation": [
+    "The old request has 20 lines",
+    "Line 4 keeps the wheelchair space free, and line 15 says that no space stays empty",
+    "The old request fills the wheelchair space in five of five runs",
+    "A rewritten request of six other lines keeps the space free in five of five runs",
+    "The colleague says that line 15 caused the fault"
+  ],
+  "explanationOnly": [
+    "The new plan separates two families"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The two versions differ only in line 15. If the fault goes away without it, the line caused the fault. The new request differs in every line, so it cannot isolate one.",
+  "confidence": 0.98,
+  "inferredConcept": "To test a claim about one cause, change that factor alone and keep all others the same.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Line 15 caused the fault with the wheelchair space.",
+    "writes six other lines from the goal"
+  ],
+  "assumedKnowledge": [
+    "A causal test changes one factor at a time"
+  ],
+  "assumptions": [
+    {
+      "text": "Each version runs several times",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The setup already uses five runs for each request"
+    },
+    {
+      "text": "The new request differs from the old one in more than line 15",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "six other lines"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Find out which request is the better one to use",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a test of what the colleague says about line 15"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Five runs are few, and more runs make the difference between the requests more certain.",
+      "assumptions": [
+        "The difference between the requests comes from line 15"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The new request has other lines throughout, so more runs do not show which line matters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Only the suspected line differs, so a change of the result points to that line.",
+      "assumptions": [
+        "Both versions get several runs"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair that isolates the line that the colleague names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Line 4 is the rule that the AI breaks, so its effect shows how the conflict works.",
+      "assumptions": [
+        "The effect of line 4 tells something about line 15"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Line 15 is present in both versions, so its effect stays unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It removes the suspect line and checks if the old request then does as well as the good one.",
+      "assumptions": [
+        "The earlier five runs of the unchanged old request serve as the baseline"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The two sides of this comparison differ in many lines and neither has line 15, so the comparison itself does not isolate it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

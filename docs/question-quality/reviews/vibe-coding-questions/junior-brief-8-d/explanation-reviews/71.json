@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uV/GwHOs966V",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Base a plan on a score that was measured on work like yours, and ignore a better score from easier or smaller work.",
+    "situation": "A support team must buy one of two speech-to-text services. Service A makes the fewest errors on studio recordings. Service B makes the fewest errors on noisy phone calls. The team will transcribe only phone calls.",
+    "action": "Buy service B, because its score comes from the kind of audio that the team has.",
+    "difference": "The task is a choice between two products, not a prediction of failed tests. The deciding fact is the noise in the audio, not the size of the program.",
+    "stopsWhere": "It gives no advice when no score exists for work like yours. Then you must run a small trial of your own.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"at least 55 percent fail\" leads directly to \"slightly more than half\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 45 percent, the puzzle score and the four displayed answers in words. The \"accounts and a calendar\" are an illustration of a whole app, not a claimed detail of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the whole-app score applies, and then turns a pass rate of at most 45 percent into a failure rate of at least 55 percent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"One in a hundred uses the puzzle score, but a puzzle is one short function\" tells the player which wrong source gave that number.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is attributed to RAL-Bench, with the correct ceiling \"none scored above 45 percent\". The advice to reserve time is set apart with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 16 models, the year 2026 and \"no repair rounds\", and adds that \"Your own app can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is a step at work: \"find a score for work like yours, and reserve time for repairs from that score\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both scores, the single request and the wish for a complete app. The answer does not depend on the example of accounts and a calendar.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It contrasts a short function with an app to choose the relevant score. It does not claim that this contrast is why the models scored low.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, \"A rental app is a whole app\", with the idea that the matching score \"is the one to plan with\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a score for similar work also decides a purchase of a transcription service, where no failure rate is calculated.", "suggestedFix": "" }
+  ]
+}

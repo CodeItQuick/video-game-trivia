@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9fXYYf0lCMbL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An ambiguous word matters only when the result contains a case on which its meanings disagree.",
+    "situation": "A shop asks for a count of \"active customers\". One meaning includes customers with a paused subscription, and the other excludes them. One report covers a plan that cannot be paused. A second report covers all plans.",
+    "action": "Build the report for the plan without pauses now. Ask for the meaning of \"active\" before you build the report for all plans.",
+    "difference": "The task is to decide which report needs a clarification first, and the deciding fact is whether a plan permits a pause. No hour, night or calendar limit is involved.",
+    "stopsWhere": "It gives no advice when nobody knows the second meaning of the word, because then no one can list the cases that the meanings treat differently.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a sale at 9 pm on Friday is Friday under both meanings, \"So the list from 8 pm to 11 pm does not change\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names each list by its content: the hours from 8 pm to 11 pm, the month, the first sale and the hours from 10 pm to 2 am. All of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the meanings disagree only between midnight and 2 am, and the marked list has no sale in those hours.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the monthly total, it names the attraction and the fault: a month \"looks too long to matter\", but its last night \"runs into the first day of the next one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has no research result to separate from advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a method for a real request: \"find the cases that the two meanings treat differently, and see if your request touches them\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The opening hours, orders until closing time and both meanings of a day are in the setup. The sale at 9 pm is an example inside the displayed list.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no finding of a study and therefore no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states when a double meaning matters. The second states the deciding fact, that the meanings \"disagree only about the sales between midnight and 2 am\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule also decides which report on active customers needs a clarification, with a pause of a subscription as the deciding fact.", "suggestedFix": "" }
+  ]
+}

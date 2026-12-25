@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3M36GynqXuzK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A record that was copied from the thing you doubt cannot confirm it, so find out where the record came from first.",
+    "situation": "An engineer must decide whether to remove a library today. Three articles say that it has a security hole. All three articles link to one forum post, and nobody in them tried the attack.",
+    "action": "Count the three articles as one source. Look for the notice of the library's maintainers, or try the attack in a safe environment, before the decision.",
+    "difference": "The task is to weigh reports about a security hole, not to test a sum. The deciding fact is that several texts repeat one post, and no program made any of them.",
+    "stopsWhere": "It gives no choice when every available record is a copy, and it does not say what to do when two independent records disagree.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that April of last year \"has an answer that existed before the page\", which supports the comparison with last year's paper.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The mechanic, the two years, the copied totals, the usual total and the absent error message are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the origin of the numbers as the reason: last year's totals \"come from the mechanic\", so they can disagree with the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who chose this year's paper, it says that this \"compares the page with itself, so a wrong total agrees with its own copy\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no study. All of it is reasoning from the mechanic's two ways of work.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry. It still says that the check \"tests one month, so another month can still fail\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a question to use at work: \"ask where a record got its numbers before you compare with it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that last year's months were added by hand and that this year's totals are copied. The explanation needs no more than that.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It has no research finding, so it cannot give a false cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the different origins of the two years' totals. Sentence two says why that decides: a wrong total \"agrees with its own copy\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question about the origin of a record also tells an engineer to count three articles that repeat one post as a single source.", "suggestedFix": "" }
+  ]
+}

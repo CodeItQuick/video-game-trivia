@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+BicW7RovScf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a new group arrives, a limit that nobody needed before can be absent. Name the new group and check what it must not see.",
+    "situation": "A team chat channel was open to employees only. Tomorrow an outside supplier joins it to discuss one delivery. The old messages contain the home addresses of customers, and a new member can read the full history.",
+    "action": "Name the supplier as the new reader, list the addresses as a thing that the supplier must not see, and look at the channel with a guest account before the invitation. Open a separate channel if the addresses show.",
+    "difference": "The task is to prepare an invitation to a chat, not to select a test for a generated app. The deciding fact is an old history that becomes visible, not a shared database with no rule for schools.",
+    "stopsWhere": "It gives no advice when the new group can see everything but brings another risk, such as ten times more traffic.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the list \"can show a teacher the pupils of the other school\", which is the risk that the marked test looks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": false, "reason": "\"only the third test looks for that\" names an answer by its position. The answers have a random order, so the third test on the screen can be a wrong answer.", "suggestedFix": "Replace \"only the third test looks for that\" with \"only a search for a class of the other school looks for that\"." },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: one shared database, and no prompt that told the tool about two schools, so nothing made the list separate them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A teacher who finds each own class can still see classes of the other school\" shows why the check of the own classes is not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In a 2026 report, one team\" marks the finding, and its content matches the claim about constraints such as tenant isolation. The advice comes after it as \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single team and the two systems, so the player sees the small sample.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action: \"write down who is new after the demo, and test what they must not see\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the same database, the prompts about \"the school\" and the teacher list. The remark on risks in the demo follows from the sign-in that the demo had.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the effort moved to rules that the generator left out, as the claim does, and it does not tell why the generator omitted them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the shared database and the unstated second school. Sentence two draws the idea from it: a separation that nobody asked for can be absent.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to name the new group and check what it must not see also decides how to invite a supplier to an old chat channel.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "e3UJGfS6Y4H8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Compare an unwanted result with the exact words of the request. If the words allow the result, the request lacks a detail. Only a result that the words exclude is a fault of the code.",
+    "situation": "A shop owner asked an AI tool for a price page \"with sales tax included in each price\". The page shows a net price of 10.00 for an item, and a note says that tax comes on top. The owner must decide whether to add a detail to the request or to report a fault in the code.",
+    "action": "Report a fault in the code. The words \"with sales tax included in each price\" exclude a net price, so no detail is missing from the request.",
+    "difference": "The task is to decide between a new request and a repair of the code, for a price and not for an order. The deciding fact is that the request excludes the result, so the principle gives the opposite verdict.",
+    "stopsWhere": "A request can leave out a thing that each competent builder must supply, such as a password that is not shown on the screen. The words allow the bad result, but it is still a fault of the code, so the principle blames the request wrongly.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"the cause is in the request\" and that the words \"sorted by name\" allowed two results, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes the request of the setup and uses the displayed names Adam, Bella, Zoe, Archer and Cole. It refers to the wrong answers by their content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows from the list that the order is by first name, and that \"sorted by name\" permits this. That connects the missing detail to the order on the screen.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames the code for a broken rule reads that the request said \"only\" \"sorted by name\", and that the code followed this \"because a first name is a name too\". The player learns that the family name rule was not in the request.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. The text reasons only from the request and the list.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit of a finding is owed to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets an action for the next wrong result: \"compare the result with the exact words of your request, and name the detail that is missing\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The request, the three names in order and the rule of the club are all in the setup. The order by first name is read from the displayed list and is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is for the order in the scenario, not for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea: check if the result \"is one of the things that the request allows\". The second gives the deciding facts, the words \"sorted by name\" and the order by first name.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test \"does the request allow this result\" also decides a case about tax in prices, where the request excludes the result and the code is at fault.", "suggestedFix": "" }
+  ]
+}

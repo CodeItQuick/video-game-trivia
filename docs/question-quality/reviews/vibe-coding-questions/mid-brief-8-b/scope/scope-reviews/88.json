@@ -1,0 +1,100 @@
+{
+  "questionKey": "qCzTsvCEgd+q",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Whole apps built by an AI tool, with the rate of Claude Opus 4.6 in ViBench",
+      "inEvidence": "Whole working applications, with Claude Opus 4.6 in ViBench",
+      "standing": "match",
+      "explanation": "The setup names the model and the benchmark, and it asks the player to suppose that rate for the four apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four different apps, each with only one try",
+      "inEvidence": "A fully correct app the first time, from a specification",
+      "standing": "match",
+      "explanation": "\"No time for a second try\" keeps the case at the first build, which is what the 46 percent measures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A fully correct app at the first try, four times",
+      "inEvidence": "\"Built a fully correct app first time in 46 percent of tasks\"",
+      "standing": "match",
+      "explanation": "The measure is the same. The combined chance is 0.46 to the fourth power, or about 4.5 percent, which is near one in twenty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "One success does not make four successes likely",
+      "inEvidence": "Building whole apps \"remains unreliable\"",
+      "standing": "match",
+      "explanation": "The low combined chance points the same way as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The rate of one 2026 benchmark, with independent apps as an assumption",
+      "inEvidence": "Four 2026 benchmarks with different rates and models",
+      "standing": "match",
+      "explanation": "The setup names the source of the rate. The claim does not say that tasks are independent, but the setup states this as a supposition.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "About one in twenty, under a stated supposition",
+      "inEvidence": "Strong grade and an exact rate of 46 percent",
+      "standing": "match",
+      "explanation": "\"Suppose\" and \"About\" keep the answer an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Four independent 2026 benchmarks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only a chance is calculated",
+      "inEvidence": "A success rate over tasks",
+      "severity": "none",
+      "explanation": "No cause of a success or a failure is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each of the four apps has the chance of 46 percent",
+      "inEvidence": "46 percent of the tasks",
+      "severity": "none",
+      "explanation": "The rate becomes a chance for one app only through the word \"Suppose\", and the answer stays a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "How likely it is that all four are correct",
+      "inEvidence": "A rate of first-time success",
+      "severity": "none",
+      "explanation": "The question asks for a likelihood and gives one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The colleague's app did not save, and no reason is given",
+      "inEvidence": "Rates over many tasks",
+      "severity": "none",
+      "explanation": "The question does not use the benchmark to explain that failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate of Opus 4.6 is used for an AI tool without a name",
+      "inEvidence": "One model on one benchmark",
+      "severity": "none",
+      "explanation": "The setup gives the rate to its model and benchmark, and then supposes it for these apps. It does not say that all tools have this rate.",
+      "suggestedFix": ""
+    }
+  ]
+}

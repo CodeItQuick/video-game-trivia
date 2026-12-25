@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: answer A: \"The vet could not tell that this storage had the fault\" describes the result, while the other answers name a cause: time, the part tested, the weight given. Too little time or the wrong part also leaves her unable to tell, so A is broader than the others. The facts still remove those causes."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a wrong average with one small case that a person can work out without the script.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer or a researcher who does not read code",
+        "requiredKnowledge": [
+          "how to calculate an average"
+        ],
+        "essentialContext": [
+          "Decisive clue: the script shows 3.3 for this person",
+          "two nights have a 5, and the third has no rating",
+          "the lowest rating is 1",
+          "the average for all people is 4.1"
+        ],
+        "misconceptionTested": "a script with no error and a normal average treats each rating correctly",
+        "evidenceClaimIds": [
+          "vibe_coding-74"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A gap becomes the lowest rating that a person can give.",
+            "whyPlausible": "The scale starts at 1, and a 1 also pulls the average down.",
+            "whyIncorrect": "5 plus 5 plus 1, divided by three, gives 3.7 and not 3.3.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A script that runs with no error skips a missing rating.",
+            "whyPlausible": "This is the correct way to treat a missing rating, and many scripts do it.",
+            "whyIncorrect": "Two ratings of 5 then give an average of 5, and the script shows 3.3.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The script replaces a gap with a typical value.",
+            "whyPlausible": "Some analyses do fill a gap with an average.",
+            "whyIncorrect": "5 plus 5 plus 4.1, divided by three, gives 4.7 and not 3.3.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "First Part"
+      ],
+      "intent": {
+        "learningObjective": "Choose a request that takes one part out of an app idea and gives a result that the builder can check.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a statement of the AI about its own work can be wrong",
+          "the amounts for ten guests can differ from the amounts in a recipe"
+        ],
+        "essentialContext": [
+          "Decisive clue: the app reads the amounts, then changes them for the guests, and then prints them",
+          "the correct amounts are in the recipe that she photographs"
+        ],
+        "misconceptionTested": "one large request is as easy to check, because the finished list shows each mistake",
+        "evidenceClaimIds": [
+          "vibe_coding-68"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "One recipe and one list make a request small, so it is one part.",
+            "whyPlausible": "The request is short, and the cook does see a list with amounts.",
+            "whyIncorrect": "It asks for the whole app, and the amounts for ten guests are not the amounts in the recipe.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A confirmation from the AI is a check.",
+            "whyPlausible": "The request does take one part, and it asks for correct amounts.",
+            "whyIncorrect": "The cook gets a statement and no amounts, so there is nothing to compare with the recipe.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The part that people see is the best part to check first.",
+            "whyPlausible": "Developers do use invented data to build a later part early.",
+            "whyIncorrect": "The invented amounts do not come from the recipe, so a comparison says nothing.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Visible Results"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a wrong final number does not point to the step that caused it.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a mistake in an early step changes the results of the later steps"
+        ],
+        "essentialContext": [
+          "Decisive clue: the spreadsheet has three steps, and it shows only the total at the end",
+          "the payments in the file add up to $900",
+          "the spreadsheet shows $840"
+        ],
+        "misconceptionTested": "a correct final number to compare with is enough to find a fault",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The expected total shows where a mistake is.",
+            "whyPlausible": "An expected result in a request does help to notice a mistake.",
+            "whyIncorrect": "You already know that $900 is correct, and you still do not know which step failed.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A second result of the same kind finds the faulty step.",
+            "whyPlausible": "Two results that differ do show that one of them is wrong.",
+            "whyIncorrect": "Your sum by hand already gave that comparison, and it shows only the wrong total.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The number of steps in a request is what hides a fault.",
+            "whyPlausible": "More steps do give more places for a mistake.",
+            "whyIncorrect": "One request can also show the rows and the member totals. Here you see one number after three steps.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Step by Step Release"
+      ],
+      "intent": {
+        "learningObjective": "Choose a release that is as wide as the help that you can give after a small friendly test.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds apps with AI tools",
+        "requiredKnowledge": [
+          "a small share of 2,000 people is still many people",
+          "friends with help beside them can succeed where strangers fail"
+        ],
+        "essentialContext": [
+          "Decisive clue: you can take ten calls in an evening",
+          "five friends got in while you sat beside them",
+          "behind the page is only the training calendar",
+          "the club has 2,000 members"
+        ],
+        "misconceptionTested": "a page is ready for all people or for none",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test with no failure shows that the page works for each person.",
+            "whyPlausible": "Five of five is a perfect result.",
+            "whyIncorrect": "The five are friends who had you beside them, and the other members do not.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A weak test permits no wider release.",
+            "whyPlausible": "Five friends are a small and friendly group.",
+            "whyIncorrect": "A member who fails phones you and misses only a calendar, so a small opening does little harm.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A way to get help makes a release of each size safe.",
+            "whyPlausible": "The phone does make each failure visible and cheap.",
+            "whyIncorrect": "You can take ten calls, and one failure in 100 members already gives twenty.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Steering by the Goal"
+      ],
+      "intent": {
+        "learningObjective": "Choose who writes the next instructions from the results of two trials.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "an hour is enough for several instructions of five minutes"
+        ],
+        "essentialContext": [
+          "Decisive clue: each round with an instruction from the tool moved further from the print, and each round with yours came closer",
+          "both trials started from the same first version",
+          "you need five minutes for an instruction, and you have an hour"
+        ],
+        "misconceptionTested": "the side that writes faster must also decide what to change next",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More rounds bring each result closer to the goal.",
+            "whyPlausible": "The tool does write an instruction in a second, and you need five minutes.",
+            "whyIncorrect": "Each round of trial 1 moved further from the print, so more rounds of this kind do not help.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The start does not matter, because a person can repair it at the end.",
+            "whyPlausible": "A fast first version from a tool does often save time.",
+            "whyIncorrect": "Both trials had the same first version, and the rounds of the tool made it worse. You then start further from the print.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Two sides that direct together are better than one.",
+            "whyPlausible": "A second view does often find a difference that the first one missed.",
+            "whyIncorrect": "Half of the rounds then follow the tool, and its instructions moved the map away from the print.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Self-Rating"
+      ],
+      "intent": {
+        "learningObjective": "Interpret two equal ratings by the check, and by the person who did the check.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a start page does not show if an order works"
+        ],
+        "essentialContext": [
+          "Decisive clue: the capacity to check such apps differed with experience",
+          "Lena is a developer, and Omar is a beginner",
+          "Omar saw only his start page, and Lena placed an order",
+          "the aim is to compare how well the two apps work"
+        ],
+        "misconceptionTested": "the same steps give the same result, whoever does the check",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A builder who is sure of a rating has a good reason for it.",
+            "whyPlausible": "People do often feel sure after a careful check.",
+            "whyIncorrect": "Omar saw only the start page, so more confidence adds no fact about an order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One neutral judge makes each comparison fair.",
+            "whyPlausible": "A third person does remove the pride of the two builders.",
+            "whyIncorrect": "The judge sees only start pages, and the faults of Lena came from an order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The same steps give an equal check, whoever does them.",
+            "whyPlausible": "Omar did miss the order, so the same steps look like the only thing that is missing.",
+            "whyIncorrect": "Omar is a beginner, and the capacity to check such apps differed with experience.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Size of a Change"
+      ],
+      "intent": {
+        "learningObjective": "Choose the smallest change that a check can pass, and not the smallest item on a list.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a check passes only if the part that it uses works"
+        ],
+        "essentialContext": [
+          "Decisive clue: the button and the confirmation page do not work without each other",
+          "the button and the map go on the ticket page",
+          "a check follows each change, and a failed check must leave few possible causes"
+        ],
+        "misconceptionTested": "the smallest item on a list is always the best size for a change",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The smallest step is always the easiest one to check.",
+            "whyPlausible": "One item at a time is good advice when each item works alone.",
+            "whyIncorrect": "The button does not work without its confirmation page, so its check fails and shows nothing about the button.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A check is only useful on the whole path of a buyer.",
+            "whyPlausible": "A buyer does pick a seat, pay and see the confirmation in one visit.",
+            "whyIncorrect": "All three items are then new in one check, and each of them is a possible cause of a failure.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Parts on the same page belong together.",
+            "whyPlausible": "The button and the map do share the ticket page.",
+            "whyIncorrect": "The button needs the confirmation page and not the map, so the first check still fails.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a plan that takes a clear explanation of an error for a quick repair.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who learns to program with AI",
+        "requiredKnowledge": [
+          "a compiler message reports an error in the code"
+        ],
+        "essentialContext": [
+          "Decisive clue: the explanations made the errors clearer, but the repair was faster in only one of six programs",
+          "Mia plans half the time because she understands each error at once"
+        ],
+        "misconceptionTested": "an error that I understand is an error that is almost solved",
+        "evidenceClaimIds": [
+          "vibe_coding-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A person who gets an explanation thinks that the AI also did the repair.",
+            "whyPlausible": "Many AI tools do explain and repair in one step.",
+            "whyIncorrect": "Mia still plans time for each repair, so she knows that the code is not changed yet.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each belief of a person with a wrong plan is false.",
+            "whyPlausible": "Mia does rely on the explanations, so a doubt about them sounds careful.",
+            "whyIncorrect": "The students did find the errors clearer with the explanations, so this belief is not the false one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A plan with less time always counts on practice.",
+            "whyPlausible": "Practice does make many people quicker.",
+            "whyIncorrect": "Mia gives another reason for her plan: she understands each error at once.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Limits of Expertise"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that lies outside the subject that the builder can judge.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a web page can show saved data to anybody when nothing limits the access"
+        ],
+        "essentialContext": [
+          "Decisive clue: a stranger has a correct list of the saved samples",
+          "the chemist checked only the results",
+          "the AI tool got only the formulas"
+        ],
+        "misconceptionTested": "an expert who confirms each result has checked the whole app",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A problem with saved data means that the page saves it wrongly.",
+            "whyPlausible": "Pages from an AI tool do sometimes save wrong or incomplete data.",
+            "whyIncorrect": "The list of the stranger is correct, so the page saved the samples correctly.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Private data that gets out always went through the AI tool.",
+            "whyPlausible": "People do paste private data into AI tools.",
+            "whyIncorrect": "She gave the tool only the formulas, and the page saves the samples.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Old data that stays on a page is the reason that a stranger has it.",
+            "whyPlausible": "To keep data for a short time does limit the harm of a leak.",
+            "whyIncorrect": "The time says how long a sample stays, and the open question is how a person from outside can read it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Color Contrast"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a contrast problem that some users meet and the testers did not.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who builds apps with AI tools",
+        "requiredKnowledge": [
+          "a text is difficult to see when its color is close to the color behind it",
+          "a screen reader speaks the text of a screen"
+        ],
+        "essentialContext": [
+          "Decisive clue: some drivers make out the black order number and not the light gray address",
+          "both texts have the same size",
+          "both texts are on white"
+        ],
+        "misconceptionTested": "a screen that the testers can read is a screen that each user can read",
+        "evidenceClaimIds": [
+          "vibe_coding-77"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Text that people cannot read is too small.",
+            "whyPlausible": "Larger letters are easier to read for most people.",
+            "whyIncorrect": "The order number has the same size, and the drivers make it out.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A text that is difficult to read needs more space around it.",
+            "whyPlausible": "Texts that stand close together do look crowded.",
+            "whyIncorrect": "Too little space affects both texts, and the drivers make out the order number.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each problem with access to a screen is a problem with the screen reader.",
+            "whyPlausible": "Generated screens do often have problems with screen readers.",
+            "whyIncorrect": "These drivers look at the screen, because they make out one of two texts by its look.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

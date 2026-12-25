@@ -1,0 +1,100 @@
+{
+  "questionKey": "TPHmWb6I5RVP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person who works with an AI tool to redraw a map.",
+      "inEvidence": "737 participants who worked with AI in vibe coding experiments.",
+      "standing": "match",
+      "explanation": "The person and the tool form the same kind of pair that the experiments studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Rounds in which the person or the tool lists the differences and writes the next instruction.",
+      "inEvidence": "Human-led, AI-led and hybrid setups that divide the instruction and the evaluation.",
+      "standing": "match",
+      "explanation": "Trial 1 is AI-led, trial 2 is human-led, and the correct plan is the hybrid. A list of differences from the photo is a form of evaluation. The claim does not name the task of the experiments, but the division of the roles is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The map comes closer to the photo, and the person spends less time.",
+      "inEvidence": "Performance, which collapsed or was best for a given division of roles.",
+      "standing": "match",
+      "explanation": "Closeness to the photo is performance on the task. The claim measures no time, but the setup gives that part: the lists took 40 of 50 minutes, and the tool makes correct lists.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Instructions from the person help, and instructions from the tool move the map away.",
+      "inEvidence": "Human-led instruction beats AI-led instruction, and AI instructions often collapsed performance.",
+      "standing": "match",
+      "explanation": "Both trials and the correct plan go the same way as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The tool can take over the lists because the person checked them and they were correct.",
+      "inEvidence": "Models not named in the abstract.",
+      "standing": "match",
+      "explanation": "The setup adds a check of the lists before the tool gets that job, so the player does not learn to trust each evaluation by an AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which plan for trial 3 brings the map closer to the photo\" promises the result of a trial that did not take place.",
+      "inEvidence": "A comparison of groups with a moderate grade: hybrids \"did best\", and AI instructions \"often\" collapsed performance.",
+      "standing": "wider",
+      "explanation": "The word \"brings\" makes a group result certain for one future trial.",
+      "suggestedFix": "Ask \"Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?\""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Who writes the instruction decides if the map gets better.",
+      "inEvidence": "Experiments in which AI-provided instructions \"collapsed performance\".",
+      "severity": "none",
+      "explanation": "The design is experimental and the claim uses causal words, so the question can speak of an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The hybrid plan brings this one map closer in trial 3.",
+      "inEvidence": "Hybrids did best across experiments with 737 participants.",
+      "severity": "minor",
+      "explanation": "The question gives the group result as certain for one trial. The player still picks the plan that the evidence and the two trials favor, so the belief and the action stay the same.",
+      "suggestedFix": "Replace \"brings\" with \"is most likely to bring\"."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "In trial 1, each round moved the map further from the photo.",
+      "inEvidence": "AI-provided instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The setup reports this as the result of one trial and does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a plan from the results of two trials.",
+      "inEvidence": "Experiments, with no benchmark.",
+      "severity": "none",
+      "explanation": "The question does not use a score across tasks to explain trial 1. The setup shows that the lists were correct, which leaves the instructions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool, one map and one person.",
+      "inEvidence": "Many participants, with models not named.",
+      "severity": "none",
+      "explanation": "The answer covers the next trial with this tool and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

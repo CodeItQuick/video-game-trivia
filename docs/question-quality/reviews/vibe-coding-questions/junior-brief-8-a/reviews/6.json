@@ -1,0 +1,37 @@
+{
+  "questionKey": "h6fuTgWWpkYy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The shop discounts from ten posters up, but the page discounts from eleven up. For which order size do the two disagree?",
+  "inferredObjective": "The player can find the boundary value at which a wrong comparison gives a wrong result.",
+  "givenInformation": [
+    "The shop gives the discount on ten or more posters",
+    "The page gives the discount only on more than ten posters",
+    "Orders of three and forty had correct prices",
+    "The candidates are nine, ten, eleven and twenty posters"
+  ],
+  "explanationOnly": ["The AI tool misread the rule", "Three and forty posters were tested first"],
+  "selectedAnswer": "A",
+  "selectedReason": "Ten is in \"ten or more\" but not in \"more than ten\". The page charges the full price there, and the shop rule gives a discount.",
+  "confidence": 0.98,
+  "inferredConcept": "An error in a limit shows only at the limit itself, so test the boundary value.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a discount on ten or more posters", "only on more than ten posters"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The limit is the only difference between the page and the shop rule", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rule includes ten and the page excludes it, so this customer loses the discount.", "assumptions": ["The page works as the setup describes"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only whole number on which the two conditions disagree.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Nine is next to the limit, and values beside a limit often show an error.", "assumptions": ["The page gives a discount too soon"], "contradictsScenario": true, "standing": "wrong", "reason": "Neither the rule nor the page discounts nine posters, so the price is correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twenty is a large order that nobody tested, so its discount can be wrong.", "assumptions": ["Large orders behave differently from each other"], "contradictsScenario": true, "standing": "wrong", "reason": "Twenty is more than ten, so the page gives the discount that the shop wants.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Eleven is the first order that the page discounts, so the changed limit is visible there.", "assumptions": ["The start of the page's discount is itself the violation"], "contradictsScenario": true, "standing": "wrong", "reason": "The shop also discounts eleven posters, so rule and page agree.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

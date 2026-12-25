@@ -1,0 +1,59 @@
+{
+  "questionKey": "otngG37Kz9Bl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I lose a share of my session to waiting, and a share of my prompts repeat an earlier aim. If only the response time of the AI halves, what happens to each share?",
+  "inferredObjective": "The player can separate a loss that comes from the speed of the tool from a loss that comes from how the person diagnoses a failure.",
+  "givenInformation": [
+    "Waiting takes over 20% of the time and repeats are almost 40% of the prompts, and the label app shows the same shares.",
+    "Four prompts in a row named the same symptom, and nobody checked the paper size.",
+    "Tomorrow the work and the way of work are the same.",
+    "The new AI gives the same answers in half the time."
+  ],
+  "explanationOnly": [
+    "The shares come from a study of live sessions."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Waiting is a share of time, so it falls when each answer takes half the time. Repeats are a share of prompts, and the same answers with the same habits produce the same repeats.",
+  "confidence": 0.93,
+  "inferredConcept": "A faster step reduces only the cost that depends on speed, and it does not remove rework that has another cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "you do the same kind of work in the same way",
+    "gives the same answers in half the time",
+    "almost 40% of the prompts repeated an earlier aim"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The answers of the new AI are no better than the old ones.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The person still does not check the paper size.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The time that the person spends on reading and typing does not halve too.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The share of repeats is a share of the session time, so it falls when each attempt is faster.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"almost 40% of the prompts\" define it as a share of prompts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The root cause, the paper size, is untouched, so the session has the same problem as before.", "assumptions": ["The unchecked setting drives the waiting share too."], "contradictsScenario": true, "standing": "wrong", "reason": "Half the response time with the same human time lowers the share of waiting.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each failed attempt is cheaper, so both losses shrink.", "assumptions": ["Repeats are measured in time."], "contradictsScenario": true, "standing": "wrong", "reason": "Repeats are counted in prompts, and a cheaper attempt is still a repeated prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Faster tries lead to the right margin sooner, so fewer prompts repeat the aim.", "assumptions": ["Margins are the cause of the fault."], "contradictsScenario": true, "standing": "wrong", "reason": "More margin attempts are more repeats, and the waiting share is the one that speed changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Speed cuts the waiting, and the same answers leave the same need to repeat.", "assumptions": ["The way of work is unchanged."], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from \"same answers\", \"same way\" and \"half the time\".", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "faster", "decidedBy": "The time for one answer, which is half of the old time.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "repeats follow the answers"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The reason \"repeats follow the answers\" has two senses: repeats come after the answers in time, or repeats depend on what the answers say. Only the second sense supports the prediction, and I read the words twice to find it.",
+      "recommendation": "State the dependence directly, for example that the same answers cause the same repeats."
+    }
+  ],
+  "verdict": "reword"
+}

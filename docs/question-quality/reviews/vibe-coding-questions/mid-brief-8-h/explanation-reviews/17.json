@@ -1,0 +1,26 @@
+{
+  "explanationKey": "svevLvpg1S4/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When something works in one place and fails in another, list what the two places share and what differs, and look for the cause in the difference.",
+    "situation": "A nightly export runs without a fault for the Oslo office and stops halfway for the Madrid office. Both offices use the same version of the program and the same type of server. The only difference is that customer names in Madrid contain accented letters.",
+    "action": "Set aside the program version and the server, because both offices share them. Examine how the export handles accented letters first.",
+    "difference": "The task is to find a fault in the handling of data, and not a wrong entry in a package list. The deciding fact is the content of the records, and not which packages were installed.",
+    "stopsWhere": "It gives no clear advice when the two places differ in many ways at once, or when the fault occurs at random in both places, because no single difference then points to the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Ana got chart-kit from the second group\" and \"it belongs in the first group\" both say that the package is in the developer group by mistake, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ana, Ben, the two groups, chart-kit and the laptop of the author are all in the setup. \"The second group\" names a package group and not an answer position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the one difference: \"only the groups that they installed differ\", so the package that Ben lacks came with the group that he did not install.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A package that was installed by hand and is not in the list is the strongest wrong answer. \"If the list did not name chart-kit, the new laptop of Ana had no way to get it\" refutes it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It reasons only from the two installs.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete habit: \"before you hand over an app, start it in a new place with only the packages that a user installs\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same files, the new laptops and the groups that each person installed are all in the setup. The claim that Ana got chart-kit from the second group is a conclusion from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The causes concern how an install works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea, \"look for the cause in what differs between them\". Sentence two gives the deciding fact, \"only the groups that they installed differ\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the cause in the difference also decides where to look in an export that fails for one office because of its data.", "suggestedFix": "" }
+  ]
+}

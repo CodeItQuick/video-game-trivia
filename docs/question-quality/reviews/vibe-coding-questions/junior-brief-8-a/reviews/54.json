@@ -1,0 +1,45 @@
+{
+  "questionKey": "B8crCP/IeGe5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After an update with three additions, old orders vanished from the list although they are still stored. Which addition fits the evidence?",
+  "inferredObjective": "The player can match a difference between the visible and the missing records to the change that caused it.",
+  "givenInformation": ["Version 4 passed its checks", "Version 5 added a login, a color theme and a new date format", "The list shows only new orders", "Old and new orders are in the same storage file", "The records have the same form", "Only the new records name a customer"],
+  "explanationOnly": ["The app is for a bakery"],
+  "selectedAnswer": "B",
+  "selectedReason": "The one stated difference between the two groups is the customer name. A login that filters the list by person hides each order that names no person.",
+  "confidence": 0.93,
+  "inferredConcept": "Find a cause by the one property that separates the affected cases from the unaffected ones.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["only the new ones name a customer", "Both kinds are in the same storage file", "Their records have the same form"],
+  "assumedKnowledge": ["A login frequently limits a list to the records of the person who logged in"],
+  "assumptions": [
+    { "text": "Old orders have no customer name", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A list for one person leaves out a record with no person", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The same form\" means the same fields only, so the old dates can be written in another way than the new ones. The date format is then a possible cause, although the customer name still favors the login.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the dates in old and new records are written in the same way" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "After an update, an app that reads a new and empty place shows only the orders that arrive later.", "assumptions": ["Old and new orders are in different places"], "contradictsScenario": true, "standing": "wrong", "reason": "Both kinds are in one storage file, and the app shows the new ones from it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The login ties orders to a person, and the old records have no person to tie to.", "assumptions": ["The list filters by the person who logged in"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the one difference that the setup gives between shown and missing orders.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Code that expects the new date format can fail on older dates and skip those records.", "assumptions": ["Old records store the date in a different way"], "contradictsScenario": true, "standing": "wrong", "reason": "The records have the same form, so the reader treats the dates of both kinds alike. This answer also ignores the customer name.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Text in the color of the page is invisible, so the orders look absent.", "assumptions": ["The theme colors old orders differently from new ones"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing gives the theme a reason to treat old orders differently, but the login has one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with the stated facts about the stored records", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Their records have the same form, but only the new ones name a customer"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Their records have the same form, but only the new ones name a customer\" seems to contradict itself: a record with a customer and one without do not clearly have the same form. The reader must also infer that \"form\" covers the way a date is written, and this is the only fact that removes answer C.",
+      "recommendation": "Replace \"Their records have the same form\" with a statement that the dates in both kinds are written in the same way."
+    }
+  ],
+  "verdict": "reword"
+}

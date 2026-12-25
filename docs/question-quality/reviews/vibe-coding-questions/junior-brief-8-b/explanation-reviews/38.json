@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LZA+kAgLJvjV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A rule is tested only when its condition occurs. Find the requested rules that did not run, and start close to the condition of each one.",
+    "situation": "A shop app must lock an account after five wrong passwords and must send a reminder when a trial has one day left. A tester logged in correctly ten times with a new trial account, and all worked.",
+    "action": "Enter five wrong passwords in sequence, and set the end of a trial account to tomorrow, so that both rules run.",
+    "difference": "The task is a test of login security and of a date rule in a business app. The conditions are a count of failures and a date, not a score that grows in play.",
+    "stopsWhere": "It gives no advice for a fault that needs a long normal run, for example a slow loss of memory. A start close to the end skips the very steps that cause it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One turn from 19 points reaches 20, and then you see if the game names a winner\" supports the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The score of 11, the six turns, the phone and the list from the AI tool are displayed. The study is outside support and is not treated as a part of the game.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the winner rule \"never had a reason to run\" at 11 points, and that one roll from 19 makes it run.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The list of rules is rejected because it \"does not show the game doing it\", which answers the words \"at work\" in the question.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence starts with \"A 2026 test\" and says only that games ran more often than they met their specification, as the claim does. The advice follows separately after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 14 models and the 3,330 generated games. The other two studies in the boundary do not change which test the player picks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"mark each rule of your request that you saw at work\" and to start close to the rest.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The limit of 20, the two players and the best score are in the setup. The maximum of 18 is arithmetic with a normal dice.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that rules and endings \"were among the hardest parts\" and gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the best score of 11 to the idea that a rule runs only when its condition occurs. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea picks the tests for an account lock and a trial reminder that a normal login never reaches.", "suggestedFix": "" }
+  ]
+}

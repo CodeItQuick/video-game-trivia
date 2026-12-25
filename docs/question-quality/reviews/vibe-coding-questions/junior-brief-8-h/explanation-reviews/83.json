@@ -1,0 +1,26 @@
+{
+  "explanationKey": "95kK8oNp9TYx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Before you give work to a tool, ask who can recognize a wrong result, and start with work where you are that person.",
+    "situation": "A backend developer wants to try an AI tool on text for a release this week. One candidate is the Japanese version of the help pages, and nobody on the team reads Japanese. The other is a summary of the API changes that the developer made.",
+    "action": "Start with the summary of the API changes, because the developer can see a false statement about the changes. Leave the Japanese pages until a reader of Japanese can check them.",
+    "difference": "The task is to pick a text for a release, not a first page for a person who cannot program. The deciding fact is that nobody on the team reads the language, not an absent expert and a rule that changed.",
+    "stopsWhere": "It gives no advice when the person can judge both results, or when a visible mistake does harm before anybody can correct it, such as a script that deletes live data. The person sees that mistake, but too late.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Rosa sets the opening hours, so she sees a wrong hour at once\" supports the card that she reads against her own plan, and no sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the opening hours, the absent accountant, the wages of last month, the line explanation and the approval by the tool. The player sees each of them, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that Rosa is the source of the opening hours and can thus recognize an error \"without help\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The test with old wages gets a direct reply: they \"look like a good test, but they follow the old overtime rules\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and it does not present its advice as a result of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a step for work: \"ask first who can see a wrong result, and start where that person is you\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives that Rosa sets the hours, that the accountant works out the wages and is away, and that new overtime rules start this month. The old rules for last month follow from that last fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding in the explanation, so it gives no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a good first page has mistakes that \"the builder can see without help\". The second gives the deciding fact, that Rosa sets the opening hours.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of who can see a wrong result also decides between a translation that nobody can read and a summary of the developer's own changes.", "suggestedFix": "" }
+  ]
+}

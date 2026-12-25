@@ -1,0 +1,7 @@
+{
+  "questionKey": "UugQZMfqPjgT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the cause of a wrong day from the hours at which the fault occurs. The reviewer also names the missing conversion between time zones, which is the cause that this diagnosis finds. The answers are causes of a known symptom, so diagnosis fits. The player needs the four hours and midnight, and both are in the written knowledge or the setup.",
+  "flags": []
+}

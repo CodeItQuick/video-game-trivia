@@ -1,0 +1,113 @@
+{
+  "questionKey": "9QUWMa7UjwNq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A manager released the program of the builder who had no worries, and it was the worse one. Why did a question about worries mislead the manager?",
+  "inferredObjective": "The player knows that the confidence of a builder is no evidence of quality, because a builder cannot worry about a silent fault that he did not see.",
+  "givenInformation": [
+    "Builder one worries, because some colors are visibly wrong.",
+    "Builder two does not worry, and only his program is released.",
+    "The released program orders paint and leaves out rows with no message.",
+    "The fault showed up weeks later through empty shelves.",
+    "Most people who build this way call their results fast but flawed."
+  ],
+  "explanationOnly": [
+    "The published reports about how builders describe their results."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The manager collected feelings about the programs. Nobody measured the faults, and a fault with no message causes no worry.",
+  "confidence": 0.93,
+  "inferredConcept": "Self-reported confidence is not a measurement of quality.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "asks both builders if they worry",
+    "with no message"
+  ],
+  "assumedKnowledge": [
+    "A person reports worry only about problems that he noticed."
+  ],
+  "assumptions": [
+    {
+      "text": "The second builder did not know about the missing rows.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No test of the two programs came before the release.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a general trait of builders that explains the calm of the second one.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that most builders call their results 'fast but flawed', so general overtrust does not fit."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One builder was worried and the other was calm, which looks like two standards for the same kind of problem.",
+      "assumptions": ["Both programs had the same fault."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The faults differ: wrong colors in one program and missing order rows in the other.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Worry follows what the builder saw. The manager used it as if it counted the faults, so the hidden one passed.",
+      "assumptions": ["The manager had no other evidence about the programs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both replies and the wrong release from the given facts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The builder with the wrong colors worried, and the builder with the missing rows did not.",
+      "assumptions": ["The second builder knew about the missing rows and did not mind."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rows went missing with no message, so the calm does not compare two known faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The second builder trusted a faulty program, and overconfidence is a common human error.",
+      "assumptions": ["One calm builder stands for most builders."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup reports that most builders call their results flawed, and the first builder did worry.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "more harmful",
+      "decidedBy": "The missing order rows and the empty shelves, against some wrong colors on a screen.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "empty shelves lead to a fault: it leaves out some rows"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Empty shelves lead to a fault' says that the shelves cause the fault. The real order is the reverse: the fault emptied the shelves, and the shelves revealed it. The word 'it' then has the shelves or the fault as its nearest referent, and not the program. I read the sentence twice.",
+      "recommendation": "Say that the empty shelves reveal a fault, and name the program as the thing that leaves out rows."
+    }
+  ],
+  "verdict": "reword"
+}

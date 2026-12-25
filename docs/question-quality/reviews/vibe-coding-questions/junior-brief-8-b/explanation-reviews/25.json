@@ -1,0 +1,26 @@
+{
+  "explanationKey": "17NoBC94vNk/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When some repairs of the same kind fail, stop and test the thing that all of them took for granted.",
+    "situation": "A new employee cannot sign in to the code repository. She changed her password twice and installed the program again twice. Each attempt used the user name from her welcome letter, and her family name changed last month.",
+    "action": "Do not reset the password again. Compare the user name in the letter with the name in the account system.",
+    "difference": "The task is to restore access for a person. The shared assumption is an identity in a letter, and no measurement, setting or AI repair is involved.",
+    "stopsWhere": "If each attempt removed one real fault of several, the attempts made progress. A stop after two attempts then leaves useful work unfinished.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A ruler and one look at the settings test this\" is the comparison of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four repairs, the margins, the settings and the new paper are displayed, and the three wrong answers are described by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the size matters: \"If the size in the settings is wrong, a correct margin still lands in the wrong place.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The list of margin values \"describes the four repairs, and not the paper\", so the player sees that it leaves out the untested part.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and \"stop after two attempts\" reads as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Without evidence there is no boundary that a player must know.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a rule for work: stop after two attempts with no new fact, and check what the repairs took for granted.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that margins start from the paper size and that the supplier is new. The wrong size stays a condition with \"if\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding for which a cause can be invented.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one has the deciding facts about the settings and the paper. Sentence two shows that a wrong basis defeats a correct repair.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The check of a shared assumption leads to the user name in the sign-in case, where no margin or paper exists.", "suggestedFix": "" }
+  ]
+}

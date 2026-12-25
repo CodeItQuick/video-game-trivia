@@ -1,0 +1,37 @@
+{
+  "questionKey": "PMV1WoSslc3W",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A keyboard user goes from the name field straight to the email field with one Tab, although a calendar is between them. Why can she not choose a date?",
+  "inferredObjective": "The player can diagnose from one observed key press that a control is outside the keyboard focus order.",
+  "givenInformation": ["The calendar is between the name field and the email field", "Mouse testers picked a day before they typed an email address", "The customer uses only the keyboard", "Tab moves to the next control", "One Tab from the name field puts her letters in the email field"],
+  "explanationOnly": ["It is a ferry page", "She is a regular customer"],
+  "selectedAnswer": "A",
+  "selectedReason": "One Tab lands on the email field, so the focus skipped the calendar. Mouse users reached it at the same point, so it was not locked.",
+  "confidence": 0.96,
+  "inferredConcept": "A control that works with a mouse can be unreachable by keyboard if it is not in the focus order.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["presses Tab one time and types again", "Her letters appear in the email field", "they picked a day before they typed an email address"],
+  "assumedKnowledge": ["Typed letters go to the control that has the focus"],
+  "assumptions": [
+    { "text": "Typed letters appear in the control that has the focus", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The calendar is usable before the email field has text", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Tab skips the calendar because it is disabled until an email address exists", "answer": "C", "removedByText": true, "resolvedBy": "The words \"they picked a day before they typed an email address\" remove it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The focus jumped over the calendar, so no key press of hers can reach it.", "assumptions": ["Letters go to the focused control"], "contradictsScenario": false, "standing": "defensible", "reason": "It accounts for the single Tab, the letters in the email field and the success of the mouse testers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many custom date pickers have a click handler and no key handler.", "assumptions": ["The focus reached the calendar"], "contradictsScenario": true, "standing": "wrong", "reason": "She never landed on the calendar and never pressed Enter there, so this fault cannot explain the skip.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A browser skips a disabled control on Tab, which matches the jump to email.", "assumptions": ["The calendar needs an email address first"], "contradictsScenario": true, "standing": "wrong", "reason": "The testers picked a day before they typed an email address.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Pages often hide the focus outline, so a user does not know where she is.", "assumptions": ["The focus was on the calendar after the Tab"], "contradictsScenario": true, "standing": "wrong", "reason": "Her letters went to the email field, so the focus was there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause agrees with the Tab result and with the mouse test", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

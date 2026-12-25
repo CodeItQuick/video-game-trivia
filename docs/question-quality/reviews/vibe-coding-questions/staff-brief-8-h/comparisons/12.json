@@ -1,0 +1,13 @@
+{
+  "questionKey": "fbu37vyEGlGS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the player to find the request that lacks the words for a rule. The reviewer describes a request that depends on a private meaning and does not state the rule. This is one concept, and in both the player separates that request from requests that state a rule.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"Which next request of the owner fits the barrier of the 2024 study?\" gives four requests as answers, and not four conclusions from data. The player applies the described barrier to a case and shows where it is present. No answer says what the study supports or does not support, and the 67 people do not affect the choice. This is conceptual-understanding.",
+      "suggestedFix": "Change the assessment type to conceptual-understanding, and start the objective with \"Distinguish\" in place of \"Interpret\"."
+    }
+  ]
+}

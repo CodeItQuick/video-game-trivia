@@ -1,0 +1,121 @@
+{
+  "questionKey": "G8XtRBUCZlcm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A converter passed 80 hand checks but gives a German user a result ten times too large for 2,5 feet. What did the checks not exercise?",
+  "inferredObjective": "The player can diagnose a decimal comma that the page drops, and see that many checks with one input format do not cover another format.",
+  "givenInformation": [
+    "The teacher in Boston checked 80 depths, some with half feet, and all matched.",
+    "The student in Berlin gets 7.62 meters for two and a half feet, each time.",
+    "The correct result is 0.76.",
+    "The box shows \"2,5\".",
+    "The results of the student for 2 feet and 3 feet are correct."
+  ],
+  "explanationOnly": [
+    "The teacher teaches sailing."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "7.62 meters is 25 feet, so the page dropped the comma of \"2,5\". Half feet passed in Boston, so the formula is sound and the reading of the typed text is the untested part.",
+  "confidence": 0.96,
+  "inferredConcept": "Many tests from one environment share one input format, so the number of tests does not show the coverage of other formats.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "some of them with half feet",
+    "The page shows 7.62 meters each time that he tries, and 0.76 is correct",
+    "\"2,5\" in the box"
+  ],
+  "assumedKnowledge": [
+    "Germany writes a decimal comma, and the United States writes a decimal point"
+  ],
+  "assumptions": [
+    {
+      "text": "The teacher typed her half feet with a point.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The formula is correct for half feet.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"The fault of the student\" means a mistake that the student made, not a fault of the page.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the page shows a wrong result, and each answer names a part of the page"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One person did all checks, so use by two people at once was never tested.",
+      "assumptions": [
+        "The wrong result comes from use at the same time"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The result is the same each time and only for the half value, which does not fit a clash between users.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The student fails only between 2 and 3 feet, and whole numbers work.",
+      "assumptions": [
+        "The checks had only whole numbers"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Some of the 80 depths had half feet, and they matched.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The exact result is 0.762, so the page must round it, and a decimal error can start there.",
+      "assumptions": [
+        "The rounding can move the decimal point"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A result that is ten times too large is not a rounding error, and 80 matched results already went through the rounding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The photo shows a comma, and the result is exact for 25 feet, so the page read the text wrongly.",
+      "assumptions": [
+        "The teacher did not type a comma"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the size of the error, the correct whole numbers and the correct half feet in Boston.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "the fault of the student"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The fault of the student\" can mean a mistake that he made. The question means the wrong result that the page gave him.",
+      "recommendation": "Write \"the fault that the student found\"."
+    },
+    {
+      "part": "answer D",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "The 80 checks did type numbers if she used the page as he does, so \"the way that the page reads a typed number\" was partly checked. Only the other way to write a decimal was left out. No other answer gains from this.",
+      "recommendation": "Say in D that the page reads numbers in another written form, without the word comma."
+    }
+  ],
+  "verdict": "keep"
+}

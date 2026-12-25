@@ -1,0 +1,48 @@
+{
+  "questionKey": "BdzyECIhajMT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Letters with wrong amounts go out in a staged rollout. Given the mail delay, the check time and the stop rule, count the letters that are sent before the first complaint stops the app.",
+  "inferredObjective": "The player can see that a staged rollout protects only when the check comes after the feedback can arrive, and can count the damage from the timeline.",
+  "givenInformation": [
+    "All 3,000 amounts are wrong and nobody in the office knows it",
+    "100 letters go on Monday at six in the evening",
+    "The check for complaints is on Tuesday at noon",
+    "500 letters go each evening from Tuesday if there is no complaint",
+    "Letters arrive on the second morning after they leave",
+    "Tenants call as soon as they read the letter, and the app then stops at once"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The Monday letters arrive on Wednesday morning, so Tuesday at noon is silent and 500 more leave on Tuesday evening. The calls on Wednesday morning stop the app before the Wednesday batch. The 500 letters in the mail still arrive, so the total is 600.",
+  "confidence": 0.96,
+  "inferredConcept": "A gate in a staged release is useless when it is shorter than the delay of the feedback.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "If no tenant complains by Tuesday at noon",
+    "arrive on the second morning after that",
+    "it sends 500 letters on each evening from Tuesday on",
+    "you then stop the app at once"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The second morning after Monday evening is Wednesday morning", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "At least one of the first 100 tenants reads the letter and calls before six on Wednesday evening", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Letters that already left cannot be called back", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The second morning is counted from the day after the letters leave, so the first letters arrive on Thursday", "answer": "D", "removedByText": true, "resolvedBy": "The words \"on the second morning after that\" count from six in the evening on Monday: Tuesday is the first morning and Wednesday is the second." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The check passes with no complaint, so the app continues to the full list.", "assumptions": ["Nobody stops the app after the check"], "contradictsScenario": true, "standing": "wrong", "reason": "Tenants call when they read the letter on Wednesday, and the app stops then.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The small first batch exists to catch the fault, so only its 100 readers are hit.", "assumptions": ["A complaint arrives before Tuesday at noon"], "contradictsScenario": true, "standing": "wrong", "reason": "No letter is delivered before Wednesday morning, so the check on Tuesday finds nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two batches, 100 and 500, leave before the first letter is read.", "assumptions": ["The calls come on Wednesday before six in the evening"], "contradictsScenario": false, "standing": "defensible", "reason": "Each step follows from the stated times.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The batches of Tuesday and Wednesday both leave before the office reacts.", "assumptions": ["The first calls come after six on Wednesday evening"], "contradictsScenario": true, "standing": "wrong", "reason": "The letters arrive in the morning, tenants call as soon as they read, and the stop is immediate.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

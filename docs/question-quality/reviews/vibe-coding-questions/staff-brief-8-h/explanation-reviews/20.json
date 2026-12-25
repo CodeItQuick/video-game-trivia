@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YTn3tVS+uazs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Acceptance by a program and a correct result are two different rates. Plan from the rate of correct results, and find it with a source that the tool did not make.",
+    "situation": "A company wants to erase its old disks. The backup program reported success each night for a year. In the last practice, the team restored ten backups, and only two gave complete data.",
+    "action": "Keep the old disks. The nightly success says only that the program finished, so use the restore result, and compare restored data with the originals before the erase.",
+    "difference": "The task is a decision to erase data that nobody can get back, not an estimate of repair hours. The deciding fact is a failed restore practice, not a share of correct scripts.",
+    "stopsWhere": "When the only requirement is that a file loads, for example in a test of the reader itself, the acceptance rate is the correct number. The principle then points to the wrong rate.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It expects \"about one correct script or none\" in 40, so \"nearly each one needs its hour\". That gives about 40 hours.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 91 percent, the 1 of 80, the 40 scripts and the plans of 4, 1 and 20 hours are all on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It applies the share of correct scripts to the 40 scripts and multiplies the faulty ones by one hour.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the plan of 4 hours uses \"the 9 percent that the simulator rejected\", and that this rate tells nothing about a wrong script that the simulator reads.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two rates are given as results of the 2026 test. The estimate for the lab starts with \"If the same share of your 40 scripts is correct\", so it reads as a conclusion under an assumption.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It limits the rate to \"one prompt in one scientific field\" and says that other prompts and other software can differ.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan from the rate of correct results and to compare with a record that did not come from the tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal share, the one hour for each script and the clean read of all 40 are in the setup. The independent record is last year's correct script.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the models wrote faulty scripts. That a program can start and still be wrong is knowledge of software.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are both general: \"A program that starts with no error can still give a wrong result\" and \"the rate of clean starts is not the rate of correct results\". The deciding fact, 1 correct script of 80, comes only in the fourth sentence, after the introduction of the test.", "suggestedFix": "Put the deciding fact in the second sentence: the simulator read all 40 scripts, but the plan depends on the share of 1 correct script in 80." },
+    { "check": "transfers", "passes": true, "reason": "The difference between a clean run and a correct result decides if a company can erase its old disks after a year of successful backup reports.", "suggestedFix": "" }
+  ]
+}

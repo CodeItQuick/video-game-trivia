@@ -1,0 +1,52 @@
+{
+  "questionKey": "3lI3P8EGGWrD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A long, corrected request is replaced by a short new one. The new plan solves the door problem but puts two dogs together. Why did that second problem appear?",
+  "inferredObjective": "The player knows that a fresh, shorter prompt loses the rules that earlier corrections added, unless someone carries them over.",
+  "givenInformation": [
+    "The old request has 20 lines of corrections, and two disagree about the door kennel",
+    "The old plan always puts a dog in the door kennel",
+    "Since the correction in line 9, each dog has its own kennel",
+    "The new request has six lines: 12 dogs, 15 kennels, and the door kennel stays empty",
+    "The new plan leaves the door free, but two dogs share a kennel"
+  ],
+  "explanationOnly": ["The conflict between two old lines explains the old door problem, not the shared kennel"],
+  "selectedAnswer": "A",
+  "selectedReason": "One dog per kennel came from the correction in line 9. The new lines hold the dogs, the kennels and the door rule, and not that rule, so the tool does not know it.",
+  "confidence": 0.97,
+  "inferredConcept": "A clean restart removes contradictions, but it also removes each requirement that lived only in the old history.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Since your correction in line 9, each dog has its own kennel",
+    "They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty"
+  ],
+  "assumedKnowledge": ["A new request to an AI tool does not carry the rules of the old one"],
+  "assumptions": [
+    { "text": "The six lines contain only the content that the setup describes", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool does not carry the old corrections into the new start", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rule for separate kennels entered through line 9, and the summary of the new lines does not include it.", "assumptions": ["The summary of the six lines is complete"], "contradictsScenario": false, "standing": "defensible", "reason": "It links the rule that disappeared to the exact fault that appeared.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The new plan blocks one kennel, and fewer kennels can force dogs together.", "assumptions": ["Fewer than 12 kennels remain"], "contradictsScenario": true, "standing": "wrong", "reason": "14 kennels remain for 12 dogs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Conflicting lines caused the first fault, so a conflict can also cause the second one.", "assumptions": ["Two of the six lines conflict"], "contradictsScenario": true, "standing": "wrong", "reason": "A list of dogs, a list of kennels and one empty kennel do not conflict.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI tools do drop one instruction while they satisfy another one.", "assumptions": ["The new request has a rule about separate dogs"], "contradictsScenario": true, "standing": "wrong", "reason": "The new lines give no such rule, so there is nothing to forget.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence in the setup: which cause fits the content of the six lines and the number of kennels", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Its plan always puts a dog there\", \"Its\" refers to the AI tool, which is two sentences back. The nearer nouns are the request and the kennel.",
+      "recommendation": "Write \"The tool's plan always puts a dog there\"."
+    }
+  ],
+  "verdict": "keep"
+}

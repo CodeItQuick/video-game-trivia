@@ -1,0 +1,522 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:09:21.922Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "tags": [
+        "Prototype to Production",
+        "Separate Customers"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recognize that shared storage for two customers needs a test for data that crosses between them.",
+      "inferredConcept": "When a second customer shares a system, test that each customer sees only its own data.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Each prompt talked about \"the school\"",
+        "in the same database",
+        "the risk that the second school adds"
+      ],
+      "assumedKnowledge": [
+        "An app that was built for one customer often has no filter by customer"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "tags": [
+        "Builders & Skills",
+        "Rounding Rules"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace a one-cent difference to a rounding rule that the request did not state.",
+      "inferredConcept": "An unstated rounding rule lets two correct implementations give different totals.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Your page adds $0.12 tax to each line",
+        "His page adds $0.35 tax below the last line",
+        "the same request"
+      ],
+      "assumedKnowledge": [
+        "Money is rounded to whole cents, and rounding before a sum can differ from rounding after it"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the pattern in all the reports, and not for the result of my own test",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"your own test with the scan\" limit it to the last result."
+        }
+      ],
+      "inferredObjective": "The player can draw the correct and limited conclusion from a reproduction that changes the computer and keeps the file.",
+      "inferredConcept": "Change one factor and keep the other to isolate the cause of a fault.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "On your computer, your app accepts a photo from your phone",
+        "your app gives the same error"
+      ],
+      "assumedKnowledge": [
+        "A reproduction on a second computer separates the file from the computer"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "tags": [
+        "Iteration & Repair",
+        "Input Values"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a report of a wrong calculation needs the input values, not only the actual and the expected result.",
+      "inferredConcept": "A reproducible report of a wrong result contains the inputs that produced it.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "follow how the code reached 90 euros",
+        "The picture shows no other part of the invoice",
+        "The AI can read the code"
+      ],
+      "assumedKnowledge": [
+        "The result of a calculation depends on its inputs, so a trace needs them"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "tags": [
+        "Builders & Skills",
+        "When to Split"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell when a build has enough separate parts that a split into checked steps is worth the effort.",
+      "inferredConcept": "Match the number of steps in a plan to the number of parts that can fail separately.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "so that a mistake points to one part",
+        "The names and the pairs are on one screen"
+      ],
+      "assumedKnowledge": [
+        "A calculation on stored data adds more parts to a page than a display change or a longer list"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player finds that a part was tested with input in a different format from the input that its real neighbor sends.",
+      "inferredConcept": "Two parts that pass alone can fail together when a check uses other data than the real interface carries.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "it lists January to December in order",
+        "you typed the months as 01 to 12",
+        "change neither",
+        "starts with April, August and December"
+      ],
+      "assumedKnowledge": [
+        "A program that sorts names as text puts them in alphabetical order."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "tags": [
+        "Whole-App Generation",
+        "Build Results"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can use the two rates of a test to judge how weakly a clean build predicts working behavior.",
+      "inferredConcept": "A check that good and bad cases both pass gives little evidence about which case you have.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Nearly all of the apps built without an error, and about half completed their task",
+        "nobody installed it on a phone"
+      ],
+      "assumedKnowledge": [
+        "A build turns code into an app and does not perform the tasks of a user"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "tags": [
+        "Checking Unread Code",
+        "AI Bug Reports"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a source with many false alarms still needs each unchecked report examined.",
+      "inferredConcept": "An unreliable source of warnings is not proof that its remaining warnings are false.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "One bug is real, and you repair it",
+        "deletes the last eight reports",
+        "wants to release today"
+      ],
+      "assumedKnowledge": [
+        "False reports in one part of a list do not decide the truth of the other reports"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "tags": [
+        "Whole-App Generation",
+        "Benchmark Fit"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The 99 percent puzzle score predicts the result of the app.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"If your app goes as in RAL-Bench\" name the other result."
+        }
+      ],
+      "inferredObjective": "The player bases an expectation for a whole app on the whole-app result, not on the puzzle score, and turns a pass rate into a failure rate.",
+      "inferredConcept": "Predict performance from evidence on tasks of the same size and kind, not from evidence on easier tasks.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "with no more than 45 percent on tests of what the apps do",
+        "If your app goes as in RAL-Bench"
+      ],
+      "assumedKnowledge": [
+        "A test that does not pass is a failed test."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "It appears to teach that a handover note for a new chat must list the open faults, but the player only calculates 61 percent of 20.",
+      "inferredConcept": "Apply a known share to a planned amount of work to estimate where the effort goes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "61 percent of their prompts were debugging requests",
+        "If Monday follows that share",
+        "your 20 prompts"
+      ],
+      "assumedKnowledge": [
+        "A debugging request is a prompt about a fault."
+      ],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can choose a first AI-built project whose result the owner can judge with her own knowledge.",
+      "inferredConcept": "Delegate to AI first the work whose output you can verify yourself against a source that you trust.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "She sets the opening hours herself",
+        "is away all month",
+        "New rules for overtime pay start this month"
+      ],
+      "assumedKnowledge": [
+        "An AI tool is not an independent check of its own output."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "tags": [
+        "Checking Unread Code",
+        "Steps in Sentences"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can turn a reported success rate into the number of errors that remain at the planned volume.",
+      "inferredConcept": "An improved success rate still leaves a number of errors that grows with the volume.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "85 percent of the queries right",
+        "You expect the same result for 200 queries a month",
+        "wrong queries"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "tags": [
+        "Iteration & Repair",
+        "Shared Decisions"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "It is enough that each person knows the rule, because each person then tells the AI.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a \"single step\" that reaches the chats, and C needs a further step from each builder."
+        }
+      ],
+      "inferredObjective": "The player puts a team rule in the place that every AI chat reads, and not in one chat or in messages between people.",
+      "inferredConcept": "A shared rule belongs in the shared source that every participant reads.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A chat sees its own messages and the shared notes file, and nothing else",
+        "single step",
+        "all four chats"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "tags": [
+        "Prototype to Production",
+        "Picture Descriptions"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the number of faults on one page.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says \"your pages\", and the setup gives 20 of them."
+        }
+      ],
+      "inferredObjective": "The player scales a fault rate to a smaller set of pages, and does not take a clean checker report as proof of zero faults.",
+      "inferredConcept": "A rate from a sample gives an expected count for a set of another size.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "your 20 web pages",
+        "300 AI-built pages found 541 faults",
+        "If your pages are like those in the study"
+      ],
+      "assumedKnowledge": [
+        "Proportional calculation"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

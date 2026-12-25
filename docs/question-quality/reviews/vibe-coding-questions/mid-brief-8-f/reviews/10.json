@@ -1,0 +1,105 @@
+{
+  "questionKey": "PneuTIdJONWv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Some uploads fail and others work. The files differ in size, origin and sender. Which factor do all the results together point to?",
+  "inferredObjective": "The player can use two control tests to separate factors that changed together, and report the one that agrees with every result.",
+  "givenInformation": [
+    "Own photos of 3 MB work",
+    "Two customers get an error with scans of 30 MB",
+    "Both of those scans come from the same scanner model",
+    "On your computer, a photo of 30 MB works",
+    "On your computer, a customer's scan of 3 MB fails"
+  ],
+  "explanationOnly": [
+    "The site is for old maps"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Photos work at 3 MB and 30 MB, and scans fail at both sizes. The scan also fails on your own computer, so neither the size nor the customer explains the error.",
+  "confidence": 0.95,
+  "inferredConcept": "When several factors change together, vary one at a time and keep the factor that agrees with all results.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "A photo of 30 MB works",
+    "A scan of 3 MB from one of the customers gives the error",
+    "On your own computer"
+  ],
+  "assumedKnowledge": [
+    "Files from one device can share a format or property that a site does not accept"
+  ],
+  "assumptions": [
+    {
+      "text": "The 3 MB scan comes from the same model of scanner as the 30 MB scans",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the 3 MB scan comes from the same scanner"
+    },
+    {
+      "text": "Both new uploads were made on your own computer",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Every file that failed belongs to a customer, and every file of your own worked.",
+      "assumptions": [
+        "No upload failed for you"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The 3 MB scan failed on your own computer, so the stated reason is false.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The large scans can fail on a size limit and the small one on its format.",
+      "assumptions": [
+        "The site has a size limit below 30 MB"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A photo of 30 MB works, so no result supports a size cause. One cause covers all the failures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The first failures were ten times larger than the files that worked, and size limits are common.",
+      "assumptions": [
+        "The two later uploads are ignored"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A 30 MB photo works and a 3 MB scan fails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Scans fail at each size and on each computer, and photos work at each size.",
+      "assumptions": [
+        "The small scan is from the same scanner"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only conclusion that agrees with all the uploads.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer D says that the files of the scanner fail at both sizes. The setup names the scanner for the 30 MB scans only, and \"A scan of 3 MB from one of the customers\" leaves its scanner open. D stays the best answer, but the reader must fill the gap.",
+      "recommendation": "Say that the 3 MB scan comes from the same scanner."
+    }
+  ],
+  "verdict": "keep"
+}

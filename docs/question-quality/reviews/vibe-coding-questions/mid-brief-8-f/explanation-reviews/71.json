@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xLrIvIu/J6+N",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A trial is informative when its subject and its input match the real work. A result under easier input does not answer for harder input.",
+    "situation": "A museum wants speech recognition for its guided tours. The vendor shows good results on studio recordings. The tours take place in a loud hall, with guides who speak in dialect. The museum can test one recording.",
+    "action": "Test a recording of a real guide in the loud hall. Do not test a clean recording, although it is also a tour text.",
+    "difference": "The task is the purchase of a speech product, not the trial of a coding agent. The deciding fact is noise and dialect in the sound, not the lack of exact rules in a page of wishes.",
+    "stopsWhere": "It gives the wrong advice when a trial on real input is dangerous or exposes private data. Then a safe substitute is better, although it is less like the real work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a trial of the bookings \"has the subject and the input of the real work\", which supports the marked trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the calendar standard, the benchmark task, the puzzles and the page of wishes, all displayed. The large time budgets are part of the research result.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the match of subject and input: the trial \"shows what the agent does with your page\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It agrees that the calendar is a part of the app, and then says that a standard gives the agent \"the exact rules that you will not have\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result of 19 of 22 tasks is attributed to SWE-AGI, and its meaning is held to \"what is possible with a precise standard\". The rule about trials is not presented as a result of the benchmark.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the year, the precise standard and the \"large budgets for time\", which matter to a player with one afternoon.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to give a tool \"a small part of your app with the same input that the real work will have\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the app must come from the page and that each benchmark task had a standard. The answer needs only these two facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It names the standard and the budgets as conditions of the result, as the claim and its boundary do. It does not say that one of them produced the score.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The match of subject and input is the first sentence, and the one page of wishes is the second. The benchmark follows later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match with real input also selects the test recording for a speech product in a loud hall.", "suggestedFix": "" }
+  ]
+}

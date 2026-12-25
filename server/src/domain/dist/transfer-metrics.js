@@ -68,7 +68,6 @@ measure can use still shows the player the question, so it counts as met. It is 
 */
 function attemptsOf(events, places) {
     const questions = new Map();
-    const scenarios = new Set();
     const objectives = new Map();
     const misses = new Map();
     return events.map(event => {
@@ -76,7 +75,6 @@ function attemptsOf(events, places) {
         const since = (time) => time === undefined ? undefined : at - time;
         const place = places.get(event.questionKey);
         const objectiveId = place?.objectiveId;
-        const scenario = JSON.stringify([objectiveId, place?.scenarioId]);
         const met = questions.get(event.questionKey);
         // A row from before the history holds no text, so its version is not known.
         const version = place && event.source !== 'earlier' ? versionOf(event, place) : undefined;
@@ -86,14 +84,12 @@ function attemptsOf(events, places) {
             objectiveId,
             problem,
             isReworded: met?.version !== undefined && met.version !== version,
-            isScenarioMet: scenarios.has(scenario),
             sinceQuestion: since(met?.at),
             sinceObjective: since(objectives.get(objectiveId ?? '')),
             sinceMiss: since(misses.get(objectiveId ?? '')),
         };
         if (objectiveId !== undefined) {
             questions.set(event.questionKey, { at, version });
-            scenarios.add(scenario);
             objectives.set(objectiveId, at);
             if (!problem && !event.isCorrect) {
                 misses.set(objectiveId, at);
@@ -103,16 +99,18 @@ function attemptsOf(events, places) {
     });
 }
 /**
-Why the answer is not on a scenario that is new to the player, or undefined when it is.
+Why the answer is not on a question that is new to the player, or undefined when it is.
+Another question of the same scenario is new, because a scenario holds one question in each
+tier, with other facts and another key.
 */
-function notNew({ problem, isReworded, isScenarioMet, sinceQuestion }) {
+function notNew({ problem, isReworded, sinceQuestion }) {
     if (problem) {
         return problem;
     }
-    if (sinceQuestion !== undefined && !isReworded) {
-        return 'repeat';
+    if (sinceQuestion === undefined) {
+        return undefined;
     }
-    return isScenarioMet ? 'cosmetic-duplicate' : undefined;
+    return isReworded ? 'cosmetic-duplicate' : 'repeat';
 }
 const notRepeat = ({ problem, sinceQuestion }) => problem ?? (sinceQuestion === undefined ? 'not-a-repeat' : undefined);
 function delayed(exclusion, { sinceObjective }) {
@@ -128,7 +126,7 @@ function firstAttempt(attempt) {
     const exclusion = notNew(attempt);
     return exclusion ? { exclusion } : { elapsedMs: attempt.sinceObjective };
 }
-// A new scenario is never the one that was missed, so each earlier miss is on a different scenario.
+// A new question is never the one that was missed, so each earlier miss is on a different question.
 function transfer(attempt) {
     const exclusion = notNew(attempt) ?? (attempt.sinceMiss === undefined ? 'no-earlier-miss' : undefined);
     return exclusion ? { exclusion } : { elapsedMs: attempt.sinceMiss };
@@ -163,7 +161,7 @@ const measuresOf = (attempts) => ({
     firstAttempts: measure(attempts, firstAttempt),
     transferAfterMiss: measure(attempts, transfer),
     sameQuestionRepeats: measure(attempts, repeat),
-    delayedOnNewScenario: measure(attempts, attempt => delayed(notNew(attempt), attempt)),
+    delayedOnNewQuestion: measure(attempts, attempt => delayed(notNew(attempt), attempt)),
     delayedOnSameQuestion: measure(attempts, attempt => delayed(notRepeat(attempt), attempt)),
 });
 // One question is one row, in whatever quiz a player met it.

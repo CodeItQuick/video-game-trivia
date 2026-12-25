@@ -1,0 +1,224 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:52:27.820Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "tags": [
+        "Whole-App Generation",
+        "Clean for Each App"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The list holds each app that fails for any cause, so conflicts on the shared computer can add apps",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"If a package is missing, he lists the app\" limit the list to missing packages"
+        }
+      ],
+      "inferredObjective": "The player can see that a shared test machine collects installed packages, so later apps with the same undeclared package pass and are not listed.",
+      "inferredConcept": "State that remains from an earlier test hides faults in later tests, so each test needs an isolated clean environment.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "many of them use the same packages",
+        "starts them in turn",
+        "installs the package for the whole computer"
+      ],
+      "assumedKnowledge": [
+        "A package that is installed for the whole computer is available to every app on it"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "tags": [
+        "Iteration & Repair",
+        "New Error Text"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The guide is a firm limit, so no third repair is permitted",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"suggests a stop\" and \"it permits exceptions\""
+        }
+      ],
+      "inferredObjective": "The player can decide if another AI repair is worthwhile from the presence of new information, and not from the count of attempts alone.",
+      "inferredConcept": "Continue a repair loop when a new attempt has new evidence, and stop when it only repeats the same input.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "gave it feedback, and it solved 97% within seven attempts",
+        "a small program of the same kind",
+        "an error text names units.txt, a file that you did not know about",
+        "it permits exceptions"
+      ],
+      "assumedKnowledge": [
+        "An error text is useful feedback for a coding AI"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The two people use the rating scale in different ways, so the ratings hide what they saw",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The survey sentence says that the two groups rated alike and that the capacity to check differed"
+        }
+      ],
+      "inferredObjective": "The player can see that a sincere high rating is weak evidence when the tester lacks the knowledge to notice the faults of the part under test.",
+      "inferredConcept": "Assign a check to the person whose expertise lets them recognize a failure in that area.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "only the vet can judge how sick an animal is",
+        "the vet tests the storage and the developer tests the order",
+        "their capacity to check it differed"
+      ],
+      "assumedKnowledge": [
+        "A developer is better able than a non-coder to find open access to stored data"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 87,
+      "questionKey": "C4dqu80fSCLF",
+      "tags": [
+        "Whole-App Generation",
+        "Equal Scores"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The one-point gap grows over the many functions of an app, so the scores hid a larger failure rate",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"each one gives the correct result\" exclude wrong single functions as the cause"
+        }
+      ],
+      "inferredObjective": "The player can see that a benchmark of isolated functions does not measure if the functions work together in a complete app.",
+      "inferredConcept": "A measurement predicts only what it exercises, so correct parts do not prove a correct whole.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "short tasks that ask for one function",
+        "You run each of its functions alone, and each one gives the correct result"
+      ],
+      "assumedKnowledge": [
+        "Correct functions can still fail when an app connects them"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 96,
+      "questionKey": "A/ehGmyy5Rf9",
+      "tags": [
+        "Iteration & Repair",
+        "Open Checks"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The reminder tells people to do a check that they forgot, so it must appear when they come back from the pause",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"saves the answer\" and \"After a long wait, they often forget this check\" show that the reminder must collect the check before the wait"
+        }
+      ],
+      "inferredObjective": "The player can place a prompt at the moment when the person has the necessary knowledge and before the delay that destroys it.",
+      "inferredConcept": "Capture an intention at the moment it becomes known and before the interruption that causes a person to forget it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "only then do they know which check it needs",
+        "After a long wait, they often forget this check",
+        "saves the answer"
+      ],
+      "assumedKnowledge": [
+        "A written record of an open task helps a person to continue after an interruption"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

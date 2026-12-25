@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dXNgcoZtFkR4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A comparison with an independent result shows a fault only if the fault changes one of the compared cases, so choose the cases by the faults that you fear.",
+    "situation": "A team replaces the search of a help site. It compares the old and the new results for twenty English queries, and all agree. A third of the visitors search in French, and the team fears that accents break the new search.",
+    "action": "Do not conclude that French works. Add French queries with accents to the comparison before the release.",
+    "difference": "The task is to extend a test set before a release, not to say what an existing set can show. The decisive fact is a group of users that the set omits, and no expert or calculation is involved.",
+    "stopsWhere": "It gives no advice about faults that nobody thinks of, because it chooses cases by the faults that a person already fears.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a late discount 'makes the tax on a discounted sale too high, and her paper shows another amount', so the hour shows the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the ten sales, the discount, the return, the rate in the code and next year. All of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: she compares two results, and the wrong order changes the amount of a discounted sale.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the return, it says 'A return is not a paid sale, so none of the ten cases shows that fault'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence claim and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'choose the cases for a short expert check by the faults that you fear most'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the sales are paid, that some have a discount and that she calculates each tax on paper. The explanation adds only reasoning.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how a calculation fault becomes visible, and it reports no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the comparison of two results. Sentence two gives the rule that a fault shows 'only if it changes the tax of one of the ten sales'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The line 'They show only the cases that you put in' tells a team to add French queries to a search comparison, which is a different task.", "suggestedFix": "" }
+  ]
+}

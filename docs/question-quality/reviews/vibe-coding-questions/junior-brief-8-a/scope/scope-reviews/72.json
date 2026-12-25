@@ -1,0 +1,100 @@
+{
+  "questionKey": "xGRvG6FjD5wb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Server code that an AI tool writes for a photo blog and for warehouse stock.",
+      "inEvidence": "\"Generated backends\", measured on 392 backend tasks.",
+      "standing": "match",
+      "explanation": "Server code from an AI tool is a generated backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The demo used a popular framework, and the team must use an old framework that few people know.",
+      "inEvidence": "Less popular or convention-heavy frameworks against minimal ones.",
+      "standing": "match",
+      "explanation": "\"an old framework that few people know\" is a less popular framework. The claim does not need its age.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A trial with one stock function tells more about the tool than a trial with the photo blog, both in the old framework.",
+      "inEvidence": "How often generated backends fail in different frameworks.",
+      "standing": "wider",
+      "explanation": "The finding supports the part \"in the old framework\". It does not say that the subject of the app, stock or photos, changes the failure rate, and it does not say what one function predicts for a backend. The option \"The photo blog of the demo, in the old framework\" also tests the factor that the claim measured, so the evidence does not separate it from the correct answer.",
+      "suggestedFix": "Change that wrong answer to \"The photo blog of the demo, in another popular framework\", so that the framework alone decides."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Success in a popular framework does not show success in a rare one.",
+      "inEvidence": "Backends \"fail more in less popular\" frameworks.",
+      "standing": "match",
+      "explanation": "Both expect more risk on the side of the less popular framework.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A trial in the framework of the team, before the tool gets real work.",
+      "inEvidence": "Models of 2025, best at 62 percent correct, and a 2026 study in eight frameworks.",
+      "standing": "match",
+      "explanation": "The question gives no rate and no model, and a trial of the actual tool is a careful use of a finding from a few frameworks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which trial \"tells you most\".",
+      "inEvidence": "Moderate grade, a difference in failures.",
+      "standing": "match",
+      "explanation": "The question compares trials and does not predict that the tool will fail in the old framework.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No statement that the framework causes failures.",
+      "inEvidence": "Failure rates that differ between frameworks.",
+      "severity": "none",
+      "explanation": "The question only asks for a trial under the real conditions of the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result for this team stays open until the trial.",
+      "inEvidence": "Rates across many tasks.",
+      "severity": "none",
+      "explanation": "The question sends the team to measure its own case and does not transfer the rate to it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No outcome of the trial is given.",
+      "inEvidence": "Backends fail more in some frameworks.",
+      "severity": "none",
+      "explanation": "A higher failure rate is not changed into a certain failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The demo worked, and no failure is explained.",
+      "inEvidence": "A benchmark difference across tasks.",
+      "severity": "none",
+      "explanation": "There is no failed task in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed tool for one team at work.",
+      "inEvidence": "Benchmark models on backend tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a trial of this tool and does not claim a result for all tools or for all company systems.",
+      "suggestedFix": ""
+    }
+  ]
+}

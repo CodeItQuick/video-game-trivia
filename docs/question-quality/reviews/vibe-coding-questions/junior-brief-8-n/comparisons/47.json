@@ -1,0 +1,7 @@
+{
+  "questionKey": "MEJqVnYCYmMP",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why two parts fail together after each one passed alone. The blind reviewer states the specific cause, a check with a different format from the real input, which is a narrower statement of the same concept. The player goes from the order April, August, December back to month names that the chart check never used, so diagnosis fits. The alphabet knowledge that this needs is in the written knowledge.",
+  "flags": []
+}

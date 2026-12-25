@@ -1,0 +1,26 @@
+{
+  "explanationKey": "d1Loorwyy3qZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A fresh start removes the bad state and also the useful knowledge that exists only there. Save that knowledge first, and leave the bad state behind.",
+    "situation": "A shared test database is full of broken orders, and the nightly tests fail because of them. A script can build a clean database. One set of tax rules was typed into the old database by hand, and it is in no script.",
+    "action": "Build the clean database, but export the tax rules first and load only them. Do not restore a full copy of the old database.",
+    "difference": "The task is the reset of a database and not the move of a conversation. The deciding fact is hand-made data that no script can create again, not a record of failed repairs.",
+    "stopsWhere": "It gives no clear advice when nobody can separate the useful part from the bad part, for example when it is unknown which rows are broken. Then an investigation in the old state must come first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A new chat with the page list and a short note solves both problems\" describes the marked answer, and the note is about the failed repairs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Rentals, the three failed repairs, the two earlier pastes and the 200 messages are in the displayed text. Each wrong answer is described by its action.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two needs, \"the old page name must go\" and the knowledge of the repairs \"must stay\", and it says that a new chat can repeat the three repairs without the note.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the copy of all 200 messages keeps the repairs, but \"it also brings back each message about Rentals\". A player who wanted to lose nothing sees the cost.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind this answer\" and that the answer follows from what each chat can see.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence there is no boundary that a player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to \"write down the current facts and the open fault with what you already tried\" before they leave a long chat.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that only this chat describes the repairs, that the paste failed two times and that a new chat sees the code and the pasted text.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding. The influence of old messages on a chat is knowledge of how the tool works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says what a fresh start drops. Sentence two names the old page name and the three failed repairs as the facts that decide.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea to save only the useful part before a reset decides how to rebuild a broken test database.", "suggestedFix": "" }
+  ]
+}

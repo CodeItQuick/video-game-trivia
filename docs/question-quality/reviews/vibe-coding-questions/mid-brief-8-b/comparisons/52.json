@@ -1,0 +1,7 @@
+{
+  "questionKey": "PMrzE3UQHTBv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is an estimate of how many additions fit when many first tries fail. The reviewer describes the same step: turn a success rate and a repair cost into a plan. The setup gives the measured rate, and the answers are four amounts on one scale, so research-calibration fits. The player needs a short calculation with displayed numbers, and no answer repeats the 30 percent.",
+  "flags": []
+}

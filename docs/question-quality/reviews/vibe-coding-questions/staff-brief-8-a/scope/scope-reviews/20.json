@@ -1,0 +1,97 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The same eight models write scripts for a molecule simulation.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs in a 2026 molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "'Your lab sends the same models' keeps the models and the domain of the evaluation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The lab sends 40 different prompts that are 'just as complex', and the plan uses the rate of 1 in 80 for all of them.",
+      "inEvidence": "'only 1 of 80 scripts for the most complex prompt was fully correct', which is the result of one prompt.",
+      "standing": "wider",
+      "explanation": "The rate comes from repeated scripts for a single prompt. The claim gives no rate for other prompts of equal complexity, so the step to 40 prompts is an assumption that the setup does not name as one.",
+      "suggestedFix": "Add to the setup: 'Suppose that the same share of the scripts is correct.'"
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A script that the simulator reads with no error can still need a repair.",
+      "inEvidence": "Scripts 'passed the parser 91 percent of the time', yet almost none for the complex prompt was fully correct.",
+      "standing": "match",
+      "explanation": "The question keeps the two measures apart: read by the simulator, and fully correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean read does not lower the planned repair time much.",
+      "inEvidence": "'Generated code that runs can still be scientifically wrong'.",
+      "standing": "match",
+      "explanation": "Both say that a passed parser is not a sign of a correct script.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays in molecule simulation and names the most complex prompt as the source of the rate.",
+      "inEvidence": "'Domain-specific scientific code', one evaluation of eight models.",
+      "standing": "match",
+      "explanation": "The setup shows the domain limit and the prompt limit, so a player does not carry the rate to ordinary code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for a plan, and the answer is 'About 40 hours'.",
+      "inEvidence": "Moderate grade, 1 correct script of 80.",
+      "standing": "match",
+      "explanation": "An approximate planning figure fits a rate that leaves nearly every script faulty.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'One 2026 molecular dynamics evaluation of eight state-of-the-art models'; 'passed the parser 91 percent of the time'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the faults is stated.",
+      "inEvidence": "Pass rates and correctness rates only.",
+      "severity": "none",
+      "explanation": "The question uses rates to estimate hours and gives no reason for the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The plan covers 40 scripts together.",
+      "inEvidence": "A rate over 80 scripts.",
+      "severity": "none",
+      "explanation": "The answer is a total for a group and does not call one certain script faulty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'How much repair time do you plan', answered with 'about'.",
+      "inEvidence": "1 of 80 fully correct.",
+      "severity": "none",
+      "explanation": "The question asks for the expected amount, and the evidence makes about 40 faulty scripts the most likely amount.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A chemist finds each fault through a comparison with a correct script.",
+      "inEvidence": "Aggregate correctness of the scripts.",
+      "severity": "none",
+      "explanation": "The benchmark is not used to say why one script failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate of one prompt is carried to 40 prompts of the same complexity.",
+      "inEvidence": "The 1 of 80 belongs to 'the most complex prompt'.",
+      "severity": "minor",
+      "explanation": "The models and the domain stay the same, and a player still learns to expect faults in most complex scripts that parse. Only the exact rate for other prompts lacks support.",
+      "suggestedFix": "Add to the setup: 'Suppose that the same share of the scripts is correct.'"
+    }
+  ]
+}

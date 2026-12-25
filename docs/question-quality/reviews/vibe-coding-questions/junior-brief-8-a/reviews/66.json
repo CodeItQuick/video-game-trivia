@@ -1,0 +1,99 @@
+{
+  "questionKey": "4D39hQiKPFhP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI compares its chart idea only with a chat about three subjects. Which of four problems with the chart lies outside those subjects, so that the comparison does not find it?",
+  "inferredObjective": "The player can see that a self-check of an AI finds only conflicts with the information that it has.",
+  "givenInformation": [
+    "The chat covers only the weekly sales email, the closed Mondays and the new prices in May.",
+    "Ivo packs orders from a list on the start page.",
+    "The chart is for the start page.",
+    "The AI checks its idea against the chat."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The use of the order list by Ivo is not among the three subjects of the chat. The other three problems each match a subject of the chat.",
+  "confidence": 0.97,
+  "inferredConcept": "A review against a limited source cannot reveal a conflict with a fact that the source does not hold.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The chat covers only their weekly sales email, the closed Mondays and the new prices in May",
+    "Ivo packs orders from a list on the start page",
+    "checks its idea against the chat"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The chat does not mention how Ivo uses the start page.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI can connect a chart of sales with the facts in the chat.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which problem is the most difficult for an AI to reason about, whatever the chat holds.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"This check\" is the comparison with the chat, and the chat names the new prices."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI can see the chart as useful and not notice that the email already gives the numbers.",
+      "assumptions": ["The AI overlooks a subject of the chat."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The weekly sales email is in the chat, so this comparison can reveal the repetition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Mixed prices distort a chart quietly, and that needs more thought than a simple match.",
+      "assumptions": ["The AI does not connect prices with sales totals."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The price change of May is in the chat, so the check has the fact that it needs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Only a person who knows how Ivo packs orders sees that the list must stay at the top.",
+      "assumptions": ["The daily work of Ivo is unknown to the chat."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one problem for which the source of the check holds no fact.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An empty bar is a detail of display that an AI can pass over.",
+      "assumptions": ["The AI ignores the closed day."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The chat names the closed Mondays, so the comparison can show the empty bars.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The content of the chat: a problem that it does not cover is the one that the check misses.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

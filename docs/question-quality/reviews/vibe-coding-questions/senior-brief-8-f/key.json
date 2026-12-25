@@ -1,0 +1,717 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798201681805",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "R/gs88KU83Mz",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Word Meanings"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the cases where two meanings of one word agree from the case where they differ.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "an app does not see visits that are only on paper"
+        ],
+        "essentialContext": [
+          "Decisive clue: the records start in January 2024, and older visits are only on paper",
+          "the dentist calls a patient new again after three years without a visit",
+          "the app calls a patient new if its records hold no earlier visit",
+          "it is March 2026"
+        ],
+        "misconceptionTested": "the longest absence shows the difference between the two meanings",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The app knows each earlier visit, so it does not call this patient new.",
+            "whyPlausible": "A patient who was here before is not new in the plain sense of the word.",
+            "whyIncorrect": "The visit of 2019 is only on paper, so the app also says new, as the dentist does.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An absence of almost two years makes the patient new for the dentist.",
+            "whyPlausible": "It is a long time between two visits to a dentist.",
+            "whyIncorrect": "Her limit is three years, and the records hold this visit. Neither of them says new.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A long absence in the past still makes a patient new.",
+            "whyPlausible": "Six years without a visit did make this patient new again in 2025.",
+            "whyIncorrect": "The last visit was in May 2025, less than one year ago, and it is in the records.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Runs or Correct"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a result on repairs that make code run as no proof of a correct result.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer who teaches students to build with an AI tool",
+        "requiredKnowledge": [
+          "a page can open without an error and still show a wrong result"
+        ],
+        "essentialContext": [
+          "Decisive clue: the study counted code that ran, and the invoice page opens without an error",
+          "the total of the page is wrong",
+          "the link held at each level of knowledge"
+        ],
+        "misconceptionTested": "a request that helps to get running code also helps to get a correct result",
+        "evidenceClaimIds": [
+          "vibe_coding-47"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The result of the study depends on what the students knew before.",
+            "whyPlausible": "Beginners do often leave facts out of a message.",
+            "whyIncorrect": "The setup says that the students at each level of knowledge had this result.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A page with a calculation is another kind of product than the pages of the study.",
+            "whyPlausible": "A calculation does need another check than a layout.",
+            "whyIncorrect": "The invoice is a web page from the same kind of course, and the gap is in what the study counted.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The message fails because the AI does not see its own code in it.",
+            "whyPlausible": "A picture of a total does leave the code out.",
+            "whyIncorrect": "An AI wrote the code here too, so this point does not separate the page from the study.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 35,
+      "questionKey": "OZQL33omZFcx",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Synced Settings"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a new computer from a computer that has nothing of the builder.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a cloud account can copy a folder to a computer after a login",
+          "a guest account does not open the files of another account"
+        ],
+        "essentialContext": [
+          "Decisive clue: your cloud account keeps your personal folder the same on each computer that you use",
+          "the settings file is in your personal folder, and not in the project",
+          "the app stops at the start if it cannot read the mail key"
+        ],
+        "misconceptionTested": "a new computer is always a clean place for a test start",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A reset laptop still holds the files of its owner.",
+            "whyPlausible": "You used this laptop before, so it looks less clean than a new one.",
+            "whyIncorrect": "The guest account does not bring your personal folder, so the app cannot read the key.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A computer that has the packages has all that the app needs.",
+            "whyPlausible": "Installed packages do hide a gap in a package list.",
+            "whyIncorrect": "The gap here is a settings file, and that file is only in your personal folder.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A server has the settings that an app needs.",
+            "whyPlausible": "Many teams do keep the settings of an app on a server.",
+            "whyIncorrect": "The server is rented for the test, and the login of a colleague does not bring your folder.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "BEoANcgm8067",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Useful Labels"
+      ],
+      "intent": {
+        "learningObjective": "Choose the repair for the fault with the highest cost that a passed label check did not see.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer or an experienced builder",
+        "requiredKnowledge": [
+          "a person who cannot see a picture needs text to know what it does"
+        ],
+        "essentialContext": [
+          "Decisive clue: the basket buttons are pictures with no other text, and each tea has its name and price as text",
+          "every label is the word \"image\"",
+          "visitors with a screen reader must be able to order today",
+          "there is time for a few labels only"
+        ],
+        "misconceptionTested": "the same bad label does the same harm on each picture",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The pictures of the products matter most to a buyer.",
+            "whyPlausible": "A buyer does choose a tea before anything else.",
+            "whyIncorrect": "The name and the price of each tea are text, so the screen reader already reads them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The page that most visitors see first needs the repair first.",
+            "whyPlausible": "A repair on the front page does reach the most people.",
+            "whyIncorrect": "The order goes through the basket, where three buttons still sound the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An equal share of the repair for each page is the fairest use of the time.",
+            "whyPlausible": "Every page does have bad labels.",
+            "whyIncorrect": "One good label in the basket leaves two buttons that both say \"image\", and one of them can empty the basket or pay.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "wER+hfhi/ePO",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Limits of a Test"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a gap in a test, which a pass on a broken copy shows, from a fault in the original.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer or an experienced builder",
+        "requiredKnowledge": [
+          "a picture of a page does not show what a button does"
+        ],
+        "essentialContext": [
+          "Decisive clue: only the copy lost its code, and the test passes for the original and for the copy",
+          "the only test compares a picture with the design"
+        ],
+        "misconceptionTested": "a gap in the tests proves that the app has a fault",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A pass of the original excludes a dead button in it.",
+            "whyPlausible": "Only the copy was changed, so a statement on the original sounds like a guess.",
+            "whyIncorrect": "The copy has a dead button and passes, so a dead button in the original can pass as well.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More runs of a test give more information about each part of the app.",
+            "whyPlausible": "The statement sounds too strong for a test that ran only two times.",
+            "whyIncorrect": "The test gives a pass with the code and without it, so its result does not depend on Delete.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "One removed piece of code says nothing about what the test can miss.",
+            "whyPlausible": "The experiment used only one button.",
+            "whyIncorrect": "One change that passed is enough to show that such a change can pass.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Rules of a Game"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a result on games that run as no proof that they follow their written rules.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer or an experienced builder",
+        "requiredKnowledge": [
+          "a program can run without an error and still do the wrong thing"
+        ],
+        "essentialContext": [
+          "Decisive clue: in the study, many more games ran than followed the rules",
+          "the checks saw a start, a board and turns",
+          "nobody played the game to the end"
+        ],
+        "misconceptionTested": "a game that runs has the hard part behind it",
+        "evidenceClaimIds": [
+          "vibe_coding-97"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A running game shows that the model understood the rules.",
+            "whyPlausible": "Turns that work do follow from one of the written rules.",
+            "whyIncorrect": "In the study, many games ran and did not follow the rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A wrong rule shows itself as a crash or an error.",
+            "whyPlausible": "Many faults in code do stop a program.",
+            "whyIncorrect": "Many games of the study ran although they did not follow the rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A frequent fault in a study is a proven fault in your own game.",
+            "whyPlausible": "The study does show that running games can break rules.",
+            "whyIncorrect": "The setup gives no share of running games with a broken rule, and nobody tested the rules of this game.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "zilGg6iruqBq",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Roles in a Team"
+      ],
+      "intent": {
+        "learningObjective": "Choose the team member who holds the fact that the next request needs.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a stock system can count crates or packs in place of single items",
+          "40 is 10 times 4, and 60 is 12 times 5"
+        ],
+        "essentialContext": [
+          "Decisive clue: bread is wrong by a factor of 10 and milk by a factor of 12, and the numbers come from the old system",
+          "Karl knows the old stock system",
+          "ten of the 30 products are not on the shelf today",
+          "the next request must correct all products"
+        ],
+        "misconceptionTested": "the person who sees the fault is the person who can direct the correction",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A correct count of today is the same as the rule that corrects the numbers.",
+            "whyPlausible": "Ines found the fault, and her counts are correct.",
+            "whyIncorrect": "Ten products are not on the shelf, so she has nothing to count for them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One example of a wrong number gives the rule for each number.",
+            "whyPlausible": "The bread does fit the factor of ten exactly.",
+            "whyIncorrect": "The milk shows 5 for 60 bottles, which is a factor of 12.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A tool that can compare numbers can also find out what they mean.",
+            "whyPlausible": "The tool can work out the factors for bread and milk quickly.",
+            "whyIncorrect": "The factors differ, and the ten products that are not on the shelf have no count to compare.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Repeated Checks"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the repair work that stays open after many passes of one kind of check.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer or an experienced builder",
+        "requiredKnowledge": [
+          "a build turns code into an app and does not use the app",
+          "how to apply a share to a number"
+        ],
+        "essentialContext": [
+          "Decisive clue: 48 to 58 of 100 tasks gave an app that did its job, although at least 95 of 100 gave an app that built",
+          "the 20 apps are of the same kind and come from one of the same models",
+          "the eight colleagues repeated the build, and nobody used an app"
+        ],
+        "misconceptionTested": "many clean reports of one check lower the risk of each kind of fault",
+        "evidenceClaimIds": [
+          "vibe_coding-98"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An app that builds with no error does its job.",
+            "whyPlausible": "Only about 5 of 100 builds fail, and 5 of 100 is one of 20.",
+            "whyIncorrect": "In the test, far fewer tasks gave an app that did its job than gave an app that built.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Eight more clean reports make a fault much less likely than in the test.",
+            "whyPlausible": "More reviewers do find more faults when each one looks at something else.",
+            "whyIncorrect": "All eight repeated the build, which the 20 apps had already passed.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An app that nobody used almost never works.",
+            "whyPlausible": "No person has seen one of the apps do its job.",
+            "whyIncorrect": "In the test, 48 to 58 of 100 tasks did give an app that did its job.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 62,
+      "questionKey": "L8ps3WFTYDnx",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Handover Date"
+      ],
+      "intent": {
+        "learningObjective": "Choose the date of a handover by how long the only person who can undo it is available.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a move to another account can damage an app that worked before"
+        ],
+        "essentialContext": [
+          "Decisive clue: only Ines can undo the move, and nobody can reach her after two weeks",
+          "damage shows itself within three days",
+          "the station is busy now and quiet after she leaves",
+          "the crew can work from a paper list for one day"
+        ],
+        "misconceptionTested": "a risky change always belongs in the quietest time",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The quietest week is always the safest time for a risky change.",
+            "whyPlausible": "A fault does reach fewer people in a quiet week.",
+            "whyIncorrect": "Only Ines can undo the move, and nobody can reach her in the quiet week.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A move is safe if the builder is present when it starts.",
+            "whyPlausible": "Ines is still at the station on that day, and she had the most time to prepare.",
+            "whyIncorrect": "The crew can need three days to notice damage, and Ines is then on the ship.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An app that works needs no handover until something breaks.",
+            "whyPlausible": "A move that nobody makes also damages nothing.",
+            "whyIncorrect": "The first repair can come after Ines leaves, and then nobody can undo a failed move.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Scores or Tests"
+      ],
+      "intent": {
+        "learningObjective": "Interpret how much the knowledge of a builder says about the quality of an app that nobody tested.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "15 and 8 percent together are at most 23 percent",
+          "the part of a variation that does not go with a score has other sources"
+        ],
+        "essentialContext": [
+          "Decisive clue: about 15 percent of the variation went with the programming score and about 8 percent with the writing score",
+          "nobody tested the apps",
+          "the study measured students who built with AI"
+        ],
+        "misconceptionTested": "the best available predictor is good enough to replace a test",
+        "evidenceClaimIds": [
+          "vibe_coding-95"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The stronger of two predictors is a strong predictor.",
+            "whyPlausible": "The programming score goes with almost two times as much variation as the writing score.",
+            "whyIncorrect": "About 85 percent of the variation does not go with the programming score.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two predictors together cover what one predictor misses.",
+            "whyPlausible": "The second score does add some information.",
+            "whyIncorrect": "The two parts add up to at most 23 percent, so most of the variation stays open.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A predictor that misses much predicts nothing.",
+            "whyPlausible": "The numbers 15 and 8 percent look small.",
+            "whyIncorrect": "Both numbers are above zero, so the scores say something about the results.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Work Without AI"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a result on an explaining step by what it gives the builders, and not the app or other people.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a finished app runs without the AI tool that wrote its code"
+        ],
+        "essentialContext": [
+          "Decisive clue: the learners who explained the code did the maintenance task themselves, and fewer of them failed",
+          "the apps of both groups worked equally well",
+          "the tool is closed on the day when a price must change"
+        ],
+        "misconceptionTested": "what the builders understand is a property of the app, so each later person gets it too",
+        "evidenceClaimIds": [
+          "vibe_coding-50"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An app that an AI tool wrote stops when the tool is closed.",
+            "whyPlausible": "The team does depend on the tool for each change.",
+            "whyIncorrect": "The tool wrote the shop, and the finished shop runs without it, with or without the step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Code that its builders explained is easier for each other person too.",
+            "whyPlausible": "An explanation does help a person who hears or reads it.",
+            "whyIncorrect": "The learners who explained the code did the task, and the setup reports nothing on people who joined later.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Builders who understand the code also get a better app.",
+            "whyPlausible": "A person who explains the code can notice a fault in it.",
+            "whyIncorrect": "The apps of both groups worked equally well.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "How Much to Read"
+      ],
+      "intent": {
+        "learningObjective": "Choose which part of a build needs proof that somebody read it.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "vibe coding means that an AI tool writes the code from requests",
+          "a check is worth its price when the possible loss is larger"
+        ],
+        "essentialContext": [
+          "Decisive clue: some vibe coders accepted the code unread, and others read it and changed it",
+          "a wrong split costs real money, and nobody notices it until the end of the year",
+          "a wrong bar in the chart costs a minute",
+          "the agency sends a bill for each part that you ask about"
+        ],
+        "misconceptionTested": "the words \"vibe coded\" say if somebody read the code",
+        "evidenceClaimIds": [
+          "vibe_coding-01"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Vibe coded always means that nobody read the code.",
+            "whyPlausible": "Some vibe coders do accept the code unread.",
+            "whyIncorrect": "Other vibe coders read the code and changed it, so the words of the agency do not show which habit it has.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A paid agency reads all code before it delivers.",
+            "whyPlausible": "An agency has a reputation to protect, and payments are a known risk.",
+            "whyIncorrect": "The agency says only that it vibe coded both parts, and some vibe coders leave the code unread.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each part needs the same proof, whatever a mistake costs.",
+            "whyPlausible": "One rule for each part is simple, and it is the safest one.",
+            "whyIncorrect": "A wrong chart costs a minute, and the question about it costs a bill.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "H9pjwQQagecg",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Old Notes"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a note that gives a rule from a note that lists the state of today.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a database can get a new entry without a change of the project file"
+        ],
+        "essentialContext": [
+          "Decisive clue: West opens with the same rules, so only the list of stations changes",
+          "each session follows the file exactly",
+          "nobody plans to edit the file in spring"
+        ],
+        "misconceptionTested": "a note is safe for the future if it is correct on the day that you write it",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each sentence with \"one station\" gets old when a new station opens.",
+            "whyPlausible": "The old file failed with almost the same words.",
+            "whyIncorrect": "The sentence is about one rental, and the rules stay the same when West opens.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A rule on all stations needs a change for each new station.",
+            "whyPlausible": "A new station does add a new place for returns.",
+            "whyIncorrect": "The words \"any station\" include West, which has the same rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A sentence on stored names gets old when a name is added.",
+            "whyPlausible": "The names in the database do change in spring.",
+            "whyIncorrect": "The sentence says where the names are, and that place stays the same.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

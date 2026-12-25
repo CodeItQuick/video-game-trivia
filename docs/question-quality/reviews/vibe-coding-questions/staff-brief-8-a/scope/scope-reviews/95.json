@@ -1,0 +1,100 @@
+{
+  "questionKey": "wpmMuavDMHmT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two people who build an app in chats with coding agents.",
+      "inEvidence": "Users of GitHub Copilot, Claude Code and Codex.",
+      "standing": "match",
+      "explanation": "The chats are sessions with coding agents, which is what the traces recorded.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Turns of one minute and pauses of nine, with a change at a moment that does not depend on the agent.",
+      "inEvidence": "Quick turns and 'user idle periods of minutes' between them.",
+      "standing": "match",
+      "explanation": "The setup says 'Your chat follows this pattern', and its numbers are one example of short turns and gaps of minutes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "When a file change arrives relative to turns and pauses.",
+      "inEvidence": "The length of turns and of the gaps between them.",
+      "standing": "match",
+      "explanation": "The place of a random moment follows from the measured lengths. The effect on the next turn follows from the stated rule that the agent reads the file at the start of each turn.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most of the session is pause, so the change most probably falls there.",
+      "inEvidence": "'the long waits sit at the user'.",
+      "standing": "match",
+      "explanation": "Both put the larger part of the time between the turns and not inside them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Refers to '2026 records of coding agents'.",
+      "inEvidence": "2026 traces, which bound an earlier result about 2025 streamed chat sessions.",
+      "standing": "match",
+      "explanation": "The year and the kind of tool are in the setup, so the player does not carry the pattern to the older chat sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks for 'the most probable effect'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "Nine of each ten minutes are pause in this chat, so 'most probable' is the right strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The next turn has the new format because the agent reads the file at its start.",
+      "inEvidence": "Lengths of turns and gaps.",
+      "severity": "none",
+      "explanation": "The mechanism is a given property of this agent, and the records are used only for the time pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Predicts what happens in one chat.",
+      "inEvidence": "A pattern over many users and sessions.",
+      "severity": "none",
+      "explanation": "The setup gives the lengths for this chat itself, and the question asks for the most probable effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The change arrives in a pause.",
+      "inEvidence": "Gaps are longer than turns.",
+      "severity": "none",
+      "explanation": "The words 'most probable' in the question keep the answer a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurs in the scenario.",
+      "inEvidence": "No failure was measured.",
+      "severity": "none",
+      "explanation": "The question predicts the time of a change and explains no fault of the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks of 'coding agents' in 2026 records.",
+      "inEvidence": "Three products in production use.",
+      "severity": "none",
+      "explanation": "The records cover several coding agents, and the scenario is restricted to a chat that has the same pattern.",
+      "suggestedFix": ""
+    }
+  ]
+}

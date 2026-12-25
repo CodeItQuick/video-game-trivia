@@ -1,0 +1,57 @@
+{
+  "questionKey": "o54Zw+3JRi7/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An assistant leaves placeholder picture text that novices will not replace. Which rule prevents a release that still contains the placeholder?",
+  "inferredObjective": "The player can choose an automatic gate that detects the actual fault, and reject a reminder and a check that the placeholder passes.",
+  "givenInformation": [
+    "The assistant gives each picture the hidden text \"Describe this picture\"",
+    "A note asks the developer to replace it",
+    "Novice developers in a study skipped such manual steps",
+    "The checker reports only pictures without hidden text",
+    "The release script can search files and stop a release"
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The script finds the exact placeholder and blocks the release with no action from the developer. The checker accepts the placeholder, because the picture has hidden text.",
+  "confidence": 0.96,
+  "inferredConcept": "Enforce a step that people skip with an automatic gate that tests for the real fault",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "novice developers skipped manual steps like this one",
+    "Your checker reports each picture without hidden text",
+    "Your release script can search the files and stop a release"
+  ],
+  "assumedKnowledge": [
+    "A check for missing text passes when any text is present"
+  ],
+  "assumptions": [
+    { "text": "The developers skip notes and lists", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The placeholder appears with the same words in the files", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The checker reports each picture with a bad text", "answer": "B", "removedByText": true, "resolvedBy": "The words \"reports each picture without hidden text\" remove it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rule works even when nobody reads the note.", "assumptions": ["The words stay the same"], "contradictsScenario": false, "standing": "defensible", "reason": "It detects the placeholder itself and stops the release.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clean report from an accessibility checker is a normal automatic gate.", "assumptions": ["The checker sees the placeholder as a fault"], "contradictsScenario": true, "standing": "wrong", "reason": "Each picture has hidden text, so the report is empty while the placeholder remains.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list at release time reaches the developer at the correct moment.", "assumptions": ["Developers act on the list"], "contradictsScenario": true, "standing": "wrong", "reason": "It is one more manual step, and these developers skip such steps.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A repeated note is harder to overlook.", "assumptions": ["The developers missed the note only by accident"], "contradictsScenario": true, "standing": "wrong", "reason": "The replacement stays manual, and nothing stops a release without it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says \"the example text\", but the setup calls it \"the hidden text\". The player must connect the new name to \"Describe this picture\".",
+      "recommendation": "Name the text \"Describe this picture\" in the question."
+    }
+  ],
+  "verdict": "keep"
+}

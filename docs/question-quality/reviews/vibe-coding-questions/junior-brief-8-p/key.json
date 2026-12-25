@@ -1,0 +1,111 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Repeated Trials"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish evidence that a request can fail from evidence of how often it fails.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "more runs of the same thing show how often it fails"
+        ],
+        "essentialContext": [
+          "Decisive clue: the same request to the same tool gave one app that passed and one app that lost its recipes",
+          "each school gets a new app from the same request"
+        ],
+        "misconceptionTested": "one correct run shows that the tool can do the task each time",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A large public test says more about a task than a small own trial.",
+            "whyPlausible": "A public test has many more runs than your team can make.",
+            "whyIncorrect": "Each school gets an app from this one request, and a score on other apps does not count its failures.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Variety is always better evidence than repetition.",
+            "whyPlausible": "Different requests do show what a tool can do in general.",
+            "whyIncorrect": "The result changes between runs of one request, and one run for each request hides that.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "To know the cause of a fault is to know how often it occurs.",
+            "whyPlausible": "The code can show exactly why one app lost its recipes.",
+            "whyIncorrect": "Two apps show one failure and its cause, and the question is how often the next runs fail.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Filled Gaps"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the values of a chart that somebody measured from the line that joins them.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a broken counter records no reliable number"
+        ],
+        "essentialContext": [
+          "Decisive clue: the counter was broken in April, May and June, and the code drew the line there",
+          "the line shows 900 visits in March and 1,300 in July"
+        ],
+        "misconceptionTested": "A chart that looks right shows data that is right.",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each point on a line is a measured value.",
+            "whyPlausible": "The line does climb in each month of the chart.",
+            "whyIncorrect": "The code drew the climb for the three months with a broken counter.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A smooth line shows that nothing unusual happened.",
+            "whyPlausible": "A real drop is usually easy to see in a chart.",
+            "whyIncorrect": "A straight line across missing months hides a drop, because no count exists.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The middle of two known values is a measured value.",
+            "whyPlausible": "The number 1,100 is exactly between 900 and 1,300, and the chart shows it.",
+            "whyIncorrect": "The counter was broken in May, so the number is a guess of the code.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

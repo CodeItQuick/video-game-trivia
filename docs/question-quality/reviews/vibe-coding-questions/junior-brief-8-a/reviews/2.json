@@ -1,0 +1,47 @@
+{
+  "questionKey": "uBSkqh5d+Akd",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A farmer who cannot read code has a feed calculator from an AI tool. Which check tells her that its amounts are right?",
+  "inferredObjective": "The player can verify generated software without its code, with known correct results from an independent source.",
+  "givenInformation": [
+    "The page turns a goat's weight into a daily feed amount",
+    "The farmer cannot read code",
+    "The ten new goats have no known amounts",
+    "The vet worked out the amounts for last month's goats by hand",
+    "The vet used the same feeding rule"
+  ],
+  "explanationOnly": ["The number of new goats", "The table is on paper"],
+  "selectedAnswer": "C",
+  "selectedReason": "The vet's table holds correct results for the same rule, and they do not come from the AI. A comparison of the page with those amounts shows an error directly.",
+  "confidence": 0.98,
+  "inferredConcept": "Check a calculation against an independent source of expected results, not against itself or a rough trend.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["which the vet worked out by hand with the same feeding rule"],
+  "assumedKnowledge": ["A test needs an expected result that does not come from the thing under test"],
+  "assumptions": [
+    { "text": "The vet's amounts are correct and use the same rule as the page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The farmer still has the weights of last month's goats, so that she can enter them", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the table lists the weight and the feed of each goat" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A page that gives different amounts for the same weight is broken, and this check finds that.", "assumptions": ["The likely fault is a random result"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong formula gives the same wrong amount both times, so a match proves nothing about correctness.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Feed must go up with weight, so a wrong order shows a fault with little effort.", "assumptions": ["A fault changes the order of the amounts"], "contradictsScenario": false, "standing": "wrong", "reason": "Amounts that are all twice too large still rise with weight. The table is available and gives exact values.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The table is a set of worked examples from an expert for the same rule, so each difference is a sign of an error.", "assumptions": ["The table shows the inputs as well as the amounts"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that compares the page with correct amounts from outside the AI tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI tool knows the rule that it built and can recalculate each amount for a person who cannot read code.", "assumptions": ["The AI tool does not repeat its own error"], "contradictsScenario": false, "standing": "wrong", "reason": "The same source that can hold the error gives the confirmation, so it is not independent evidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The page needs a weight, but the setup says only that there is \"a paper table\" for last month's goats. It does not say that the table lists their weights. The answer does not change.",
+      "recommendation": "Say that the table gives the weight and the feed of each goat."
+    }
+  ],
+  "verdict": "keep"
+}

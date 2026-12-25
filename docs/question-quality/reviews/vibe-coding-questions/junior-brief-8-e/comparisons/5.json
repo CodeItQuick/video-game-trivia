@@ -1,0 +1,7 @@
+{
+  "questionKey": "+qKy5PGZkvZQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use one small case, worked out by hand, to find how the script makes a wrong average. The reviewer names the missing data and the author names the average, which is the same fault. The player goes from the shown 3.3 back to its cause, so diagnosis fits, and the arithmetic is the skill that the objective names.",
+  "flags": []
+}

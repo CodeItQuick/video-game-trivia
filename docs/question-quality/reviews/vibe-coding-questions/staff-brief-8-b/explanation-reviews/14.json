@@ -1,0 +1,26 @@
+{
+  "explanationKey": "hSAe7UG+FGPm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two separate causes of loss need separate treatment: count each one only on the items that it can still affect, and do not expect the remedy for one to repair the other.",
+    "situation": "An office scans 300 paper forms. On 60 forms the customer left the date of birth empty. The scanner also misreads some of the filled fields. A manager wants to buy a better scanner so that all the records become complete.",
+    "action": "Contact the 60 customers first, because no scanner can read a field that is empty. Then measure the misread fields on the other 240 forms, and decide from that if a better scanner is worth its price.",
+    "difference": "The task is to choose a remedy and an order of work, not to calculate a ceiling. The deciding fact is that a scanner cannot supply an empty field, and no language or model accuracy is involved.",
+    "stopsWhere": "It misleads when the two losses are linked, for example when a better form would both prevent empty fields and make the text easier to read. Then one remedy repairs both, and a separate count is wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The calculation goes from 160 complete requests to 80 and then to \"about 70 remain at most\". This agrees with 80 less 13%, which is 69.6.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The numbers 87, 80 and 47 are displayed answers, and the text names them by value. The 2026 test is a research finding, not a supposed part of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Each step has a reason: the incomplete requests go first, the English success rate applies to the rest, and the language then takes at least 13% of that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose 47 used both losses but subtracted wrongly. The text says that this plan \"takes all 40 from the correct results, but half of those requests fail anyway\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results of the 2024 and 2026 tests have their own sentences and match the claim. The gain of \"about ten results here\" is tied to this scenario and follows from 80 less 70, so it does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the 2024 test used small functions, and that current commercial models such as GPT-5 \"showed only a slight advantage for English\". That is the limit that changes a present plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look for missing conditions first, and only then to ask what a translation adds for the model in use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The 200 requests, the 40 gaps, the success rate of one half and the 13% are all given before the question.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the smaller gap for current models without a story about why Chinese instructions cost accuracy or why the cost became smaller.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that language and gaps \"are two separate losses\". Then it gives the deciding count, \"Only 160 requests are complete\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The separation of the two losses also decides what an office must do first about empty fields and scanner errors.", "suggestedFix": "" }
+  ]
+}

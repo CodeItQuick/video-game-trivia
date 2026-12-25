@@ -1,0 +1,41 @@
+{
+  "questionKey": "7L170ijCM9Za",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Both groups had equally good apps on Monday, but one group was much worse at a change without the tool on Tuesday. Why was that difference invisible in the Monday tests?",
+  "inferredObjective": "The player can tell a measurement of a product from a measurement of the skill of the person who made it.",
+  "givenInformation": [
+    "Group A let the tool write freely, and group B had to explain the code.",
+    "The apps of both groups passed the same tests equally well.",
+    "On Tuesday, learners changed a price in their own app without the tool.",
+    "The apps still worked on Tuesday.",
+    "About three quarters of group A and about four in ten of group B failed."
+  ],
+  "explanationOnly": ["The exact share of failures in each group", "The type of the app"],
+  "selectedAnswer": "C",
+  "selectedReason": "The Monday tests ran the apps. The Tuesday task measured the learners without the tool. A test of an app gives no information about the skill of its builder.",
+  "confidence": 0.98,
+  "inferredConcept": "Working output does not show that its maker understands it or can maintain it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the apps of both groups passed the same tests", "the tool was closed, and each learner had to change a price in their own app, which still worked"],
+  "assumedKnowledge": ["Software tests check the behavior of a program."],
+  "assumptions": [
+    { "text": "The Monday tests checked the behavior of the apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The failures on Tuesday were failures of learners and not of apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Failed\" means that the apps of group A stopped on Tuesday.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"their own app, which still worked\" exclude it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Weak tests let bad code pass, and free AI code can hide faults that make changes hard.", "assumptions": ["The gap comes from faults in the apps."], "contradictsScenario": true, "standing": "wrong", "reason": "The apps still worked on Tuesday, and harder tests of the apps still do not measure what a learner can change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The gap was seen one day later, so a later test can look like the solution.", "assumptions": ["The apps became worse overnight."], "contradictsScenario": true, "standing": "wrong", "reason": "The apps still worked, so the same tests on Tuesday give the same result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The two days measured two things: the apps first, and then the learners without help.", "assumptions": ["The tests did not ask learners to change code."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains equal results on Monday and unequal results on Tuesday with no extra fact.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Averages hide weak members, so a result for each learner can show more.", "assumptions": ["Weak learners had worse test results on Monday."], "contradictsScenario": true, "standing": "wrong", "reason": "Tuesday also compared groups and showed the gap, so the group comparison did not hide it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

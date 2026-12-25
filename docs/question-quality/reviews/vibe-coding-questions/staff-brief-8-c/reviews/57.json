@@ -1,0 +1,104 @@
+{
+  "questionKey": "F3eAn584KO3a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One hour is left, the export of the apps mostly fails, and the report needs 30 members. Which plan gets each beginner group to a finished report, with or without AI?",
+  "inferredObjective": "The player picks a manual fallback that meets the deadline, in place of more attempts at the automated way.",
+  "givenInformation": [
+    "The participants never wrote code.",
+    "The report needs the 30 members that the app shows on the screen.",
+    "One hour is left, and most exports fail after five attempts.",
+    "The plan must also work for groups that stop using AI."
+  ],
+  "explanationOnly": [
+    "In a 2024 study, 17 of 26 people stopped using ChatGPT.",
+    "Unhelpful answers made a stop much more likely."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Thirty rows on a screen take minutes to type. This needs no AI, no code and no working export.",
+  "confidence": 0.96,
+  "inferredConcept": "Near a deadline, a small manual task that surely works beats an automated way that keeps failing.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the 30 members that its app shows on the screen",
+    "people who never wrote code",
+    "Your plan must also work for groups that stop using AI"
+  ],
+  "assumedKnowledge": [
+    "To write and debug an export in one hour is hard for a person with no code experience."
+  ],
+  "assumptions": [
+    {
+      "text": "The members are already visible on the screen in each group.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Typed members are acceptable in the report.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The working export is part of what the groups hand in, so somebody must write it.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the groups hand in 'a report with the 30 members', and not an export."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A smaller request is easier for the AI, and names are the core of a member list.",
+      "assumptions": ["Each group still uses the AI.", "Names alone satisfy the report."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It depends on the AI, so it fails for the groups that stopped using it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The data is in view and small. Every group finishes well before 8 pm.",
+      "assumptions": ["The report accepts typed rows."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets the deadline, the skill level and the condition about AI.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It needs no AI, the notes of the teacher help, and the groups learn how an export works.",
+      "assumptions": ["Beginners can write and debug an export within the hour."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The people never wrote code, so this is a large risk for a task that typing solves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A newer model can fix what five attempts did not fix.",
+      "assumptions": ["Each group continues with AI.", "The move takes little time."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is again an AI attempt with no sure result, and it excludes groups that stopped.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Most exports still fail' is the first mention of an export. The setup does not say that the app must export the member list for the report, so the player infers the link.",
+      "recommendation": "Say in a few words that the groups want the app to export the members for the report."
+    }
+  ],
+  "verdict": "keep"
+}

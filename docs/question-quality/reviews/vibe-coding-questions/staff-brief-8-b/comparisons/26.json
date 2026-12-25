@@ -1,0 +1,7 @@
+{
+  "questionKey": "6fno4a45h8Oa",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find a fault that appears when the steps of two users overlap. The review names the mechanism, a shared value that the last writer replaces, and the written knowledge \"a new value can replace an old value\" says the same. The answers are causes of a displayed list, so diagnosis fits. The player must trace the order of names and picks, which is the reasoning that the objective asks for.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "oyEd7kg/02OL",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks the player to diagnose how a report treats a missing value from two averages. The reviewer asks the player to work back from an output to the hidden rule, which is a wider statement of the same task. The player goes from the shown 3.5 back to the fault, so diagnosis fits. The calculation of the island tour decides the answer, and the harbor tour alone leaves three rules open.",
+  "flags": []
+}

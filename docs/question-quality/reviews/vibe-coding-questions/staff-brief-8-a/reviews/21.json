@@ -1,0 +1,51 @@
+{
+  "questionKey": "095JA9mXCpWO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study only recorded how 22 analysts checked AI-made analysis. Which sentence of a checking plan claims something that such a record cannot support?",
+  "inferredObjective": "The player can separate a description of what people did from a claim that one method works better than another.",
+  "givenInformation": [
+    "The study recorded how 22 analysts checked data analysis that an AI made",
+    "The analysts compared results with values that they already knew",
+    "The analysts looked at the tables between the steps",
+    "Two AI tools got one request and show the same total weight",
+    "The plan for checking the total cites the study"
+  ],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "The study recorded what analysts did. It did not measure how many errors a known total finds against a second app, so the comparison in A has no support.",
+  "confidence": 0.93,
+  "inferredConcept": "An observation of behavior does not show the relative effectiveness of methods",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["recorded how 22 analysts checked", "compared its results with values that they already knew"],
+  "assumedKnowledge": ["A descriptive study does not measure which method finds more errors"],
+  "assumptions": [
+    { "text": "The study recorded behavior and did not count the errors that each kind of check found", "kind": "stated", "changesAnswer": true, "resolvedBy": "The words \"recorded how 22 analysts checked\"" },
+    { "text": "A description of practice gives no ranking of the practices", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A general statement about all analysts, drawn from 22 people, also says more than the study can show", "answer": "C", "removedByText": false, "resolvedBy": "Limit answer C to the analysts of this study" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It ranks two checks by the errors that they find, and the study compared no such numbers.", "assumptions": ["The study measured no detection rate"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup describes only what the analysts did, so a claim of \"more\" has no data at all behind it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One weighed delivery is a small case, and the study does not say that it is enough for the full total.", "assumptions": ["The sentence promises that the check is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The sentence only says that the team can copy a check. A weighed delivery is a value that the team knows, as in the study.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The sentence speaks of analysts in general, and 22 observed people do not represent all of them.", "assumptions": ["The bare plural \"Analysts\" means all analysts"], "contradictsScenario": false, "standing": "edge-case", "reason": "The behavior itself was observed, so the overreach is only in its scope. The claim in A was not observed in any scope.", "resolvedBy": "Say \"These analysts looked at more than the final number\"" },
+    { "answer": "D", "argument": "The study possibly saw analysts who used a second tool, and the setup lists only two checks.", "assumptions": ["The setup omits a check that the study recorded"], "contradictsScenario": true, "standing": "wrong", "reason": "The described checks are known values and tables between steps. Agreement of two apps is neither.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "more than", "decidedBy": "What a record of 22 analysts supports", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"Analysts who check an AI look at more than its final number\" is a general claim from 22 people. A careful player can call this generalization the overreach, and answer D shows the narrower form with \"these analysts\".",
+      "recommendation": "Limit answer C to the study, for example \"These analysts looked at more than the final number of the AI.\""
+    }
+  ],
+  "verdict": "reword"
+}

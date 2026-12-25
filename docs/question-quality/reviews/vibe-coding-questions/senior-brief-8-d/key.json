@@ -1,0 +1,330 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Shared Database"
+      ],
+      "intent": {
+        "learningObjective": "Predict what a repair from a full copy does when a second customer shares the database.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a database copy that is put back replaces the present data with the data of the copy"
+        ],
+        "essentialContext": [
+          "Decisive clue: the copy holds the whole database, and both gyms are in that database",
+          "gym A signs up 40 people on Tuesday, after the copy of Monday night",
+          "the card machine has no link to the app"
+        ],
+        "misconceptionTested": "pages that keep two customers apart also keep their data apart in a repair",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A repair for one gym leaves the data of the other gym alone.",
+            "whyPlausible": "The pages do keep the two gyms apart, and only gym B made a mistake.",
+            "whyIncorrect": "The copy holds the whole database, so it also replaces the member list of gym A with the list of Monday.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A copy that is put back also undoes what happened in other systems.",
+            "whyPlausible": "The copy does take the whole app back to Monday night.",
+            "whyIncorrect": "The card machine has no link to the app, so the payments of Tuesday stay.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "New members are safe in the app, and the payments are the part at risk.",
+            "whyPlausible": "Payments are often the part that people worry about in a repair.",
+            "whyIncorrect": "The members are in the database that goes back to Monday, and the payments are outside it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Asking The Builder"
+      ],
+      "intent": {
+        "learningObjective": "Choose the question that shows if the request left out a fact or if the result was misread.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "an expected result can be compared with a request and with a plan"
+        ],
+        "essentialContext": [
+          "Decisive clue: you have her request and the finished plan, so the table that she wanted can be compared with both",
+          "the trouble can start in the request or in the reading of the result",
+          "she has time for one question"
+        ],
+        "misconceptionTested": "the step that felt hard is the step that went wrong",
+        "evidenceClaimIds": [
+          "vibe_coding-93"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A part that was hard to say is the part that the request leaves out.",
+            "whyPlausible": "The setup says that it is hard for many blind programmers to tell the assistant what they want.",
+            "whyIncorrect": "It covers only one of the two barriers, and a sentence that was hard to write can still be correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A repeated result shows that the request is the cause.",
+            "whyPlausible": "An AI assistant can give another plan for the same request.",
+            "whyIncorrect": "Neither plan shows which table she wanted, so you cannot judge the request or her reading of the plan.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "With a screen reader, the reading of the result is the cause.",
+            "whyPlausible": "The setup says that it is hard for many blind programmers to follow a result across several views.",
+            "whyIncorrect": "It covers only one of the two barriers, and a view that was hard to follow can still be read correctly.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Changing Rules"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a change that only adds data from a change that alters the meaning of old data.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "settings hold values that apply to the whole app"
+        ],
+        "essentialContext": [
+          "Decisive clue: the page judges each check by the highest allowed temperature in the settings of today",
+          "the law asks if the temperature was allowed on the day of the check",
+          "the test loaded ten years of checks and changed no setting"
+        ],
+        "misconceptionTested": "ten years of use only means more data",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each change in the settings changes the old lines.",
+            "whyPlausible": "The page does read two things from the settings of today.",
+            "whyIncorrect": "The page reads only the highest temperature and the staff names from the settings, and not the place of a fridge.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "New staff numbers change the names in old lines.",
+            "whyPlausible": "The page does read the staff names from the settings of today.",
+            "whyIncorrect": "The new numbers belong to nobody in the old checks, so each old number still finds its name.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A faster growth of the log makes old lines wrong.",
+            "whyPlausible": "Checks every hour do add much more data than the test had.",
+            "whyIncorrect": "More checks can cost speed, but no stored temperature and no limit changes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "One Change"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the comparison that isolates one suspected cause from comparisons that change more.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a comparison isolates a cause when only that cause differs"
+        ],
+        "essentialContext": [
+          "Decisive clue: the colleague blames line 15 alone, and the two requests differ in all their lines",
+          "line 4 protects the wheelchair space",
+          "each request gave the same result in five runs"
+        ],
+        "misconceptionTested": "a new request that works shows which line of the old one was wrong",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A comparison without line 15 always tests line 15.",
+            "whyPlausible": "This comparison does take line 15 out of the old request.",
+            "whyIncorrect": "Both sides have no line 15, and they differ in all their other lines.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More runs make each comparison able to show a cause.",
+            "whyPlausible": "More runs do help when results change from run to run.",
+            "whyIncorrect": "The results were stable in five runs, and the two requests differ in every line.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "To test one of two lines that disagree, a person can remove either one.",
+            "whyPlausible": "Without line 4, the disagreement does disappear.",
+            "whyIncorrect": "Line 15 stays in both versions, so the comparison does not show what line 15 does.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Compare Two Trials"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which fact about the goal was missing when a tool directed its own rounds.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "an AI tool knows only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: the tool names the crooked wall in the photo and asks to straighten it",
+          "the next page has a straight left wall",
+          "the only request is \"Draw this plan\"",
+          "both trials use one instruction for each round"
+        ],
+        "misconceptionTested": "a tool that moves away from the goal did not see the difference",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong correction comes from a difference that the tool overlooked.",
+            "whyPlausible": "AI tools do miss details in photos.",
+            "whyIncorrect": "The instruction of the tool says that the left wall is crooked in the photo.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A bad result means that the tool failed to follow the instruction.",
+            "whyPlausible": "AI tools do sometimes ignore a part of an instruction.",
+            "whyIncorrect": "The instruction asks for a straight wall, and the next page has one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A trial that drifts changed too many things in one round.",
+            "whyPlausible": "Many changes in one round do make a drift hard to stop.",
+            "whyIncorrect": "The tool and the owner both write one instruction for each round, about one wall in each example.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Warnings"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a warning about mistakes from a check that finds them.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what a backup is"
+        ],
+        "essentialContext": [
+          "Decisive clue: the people were warned that the AI makes mistakes, and they still missed critical flaws",
+          "many of the flaws needed no technical knowledge to see",
+          "the colleague expects that a warning solves the problem"
+        ],
+        "misconceptionTested": "a person who knows that the AI makes mistakes also finds them",
+        "evidenceClaimIds": [
+          "vibe_coding-21"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "People who still miss flaws did not lose any trust.",
+            "whyPlausible": "A warning that did not help looks like a warning that nobody believed.",
+            "whyIncorrect": "The study result is about missed flaws, and a person with less trust can still miss a flaw.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The result shows that attention to the warning makes no difference.",
+            "whyPlausible": "The warned people missed flaws, so the warning looks useless in each case.",
+            "whyIncorrect": "The setup describes people who were warned and missed flaws, and that fits this belief.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The result covers people with technical knowledge too.",
+            "whyPlausible": "Many of the flaws needed no technical knowledge, so programming looks unimportant.",
+            "whyIncorrect": "The people in the study worked in marketing and sales, and the result says nothing on people who learned to program.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

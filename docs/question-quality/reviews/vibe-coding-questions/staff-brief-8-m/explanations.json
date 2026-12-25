@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "explanationKey": "vpSIaqNPvH3n",
+      "setup": "On short tasks that ask for one function, an expensive AI version scores 99 percent and the cheap version 98. A colleague let the expensive one build your kayak rental app, and it passed four of ten checks. The team took the cheap version because of the small gap. From the same request, its app passes one of the ten checks. You run each of its functions alone, and each one gives the correct result.",
+      "question": "Why did the short tasks give no warning about the kayak rental app?",
+      "correctAnswer": "They never test a whole app with all its functions together",
+      "wrongAnswers": {
+        "a": "They hide how often the cheap version writes a wrong function",
+        "b": "They hide that one lost point adds up over many functions",
+        "e": "They never test a request that was written for another version"
+      },
+      "explanation": "A test of single pieces cannot show a fault that appears only when the pieces work together. Each function of the cheap version is correct alone, and nine of ten checks of the app still fail. So the faults show only in the whole app, and a task with one function never reaches that. A high rate of wrong functions does not fit, because none of them is wrong. For the same reason, one lost point does not add up here. The same request gave a better app with the expensive version, but the cheap version also wrote each function correctly from it. RAL-Bench, a 2026 benchmark of 16 models, shows the same limit. Top models score almost full marks on single functions, but none got more than 45 percent on tests of what whole apps do. Next time, compare two versions on one small part of your app that uses several functions together.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "explanationKey": "OfzRjNk/KSjD",
+      "setup": "In 2026 records of coding agents, a turn of the agent ended quickly. The long waits were pauses of minutes between turns, when the user was idle. The sessions of your team have the same pattern. People see a change when the turn ends, and only then do they know which check it needs. After a long wait, they often forget this check. You can add one reminder. It asks the person which check is still to do, and it saves the answer for later.",
+      "question": "At which moment does the reminder come before the long wait, when people already know the check?",
+      "correctAnswer": "As soon as the agent reports that it is done",
+      "wrongAnswers": {
+        "a": "While the agent still works on the change",
+        "b": "When a person opens the project in the morning",
+        "e": "When a person types the next message to the agent"
+      },
+      "explanation": "Save a plan just before the long break, and not after it. In your sessions, the long break starts at the end of a turn. The agent is quick, and the person is idle after it. At that moment the change is on the screen, so the person knows which check it needs. While the agent still works, the person cannot see the change yet. The next message comes after the pause, and by then the check is often forgotten. A reminder in the morning covers one break of the day, and the pauses between turns come back all day. Records of 3.2 million Copilot users in June 2026 and 4,300 agent sessions from 2026 show short turns and pauses of minutes at the user. They did not measure forgotten checks, so that part comes from your own team. Next time, find out where the long wait is before you decide when a tool asks for something.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "questionKey": "k1RC+SE76cqT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two checkout pages from the same request agree on two simple orders and differ by $1 on an order with a member discount and a voucher. Which gap in the request produces exactly that difference?",
+  "inferredObjective": "The player can recompute the prices and trace a difference between two outputs to the one rule that the request left open.",
+  "givenInformation": [
+    "Members get 10% off, a voucher takes $10 off, shipping costs $5 and is free from $50.",
+    "A member with $40 of books pays $41 on both pages.",
+    "A voucher with $40 of books gives $35 on both pages.",
+    "A member with a voucher and $62 of books pays $50.80 on one page and $51.80 on the other."
+  ],
+  "explanationOnly": [
+    "The name Kofi and the bookshop."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The 10% first gives 62 - 6.20 - 10 + 5 = 50.80. The voucher first gives (62 - 10) x 0.9 + 5 = 51.80. The order of the discounts reproduces both prices exactly.",
+  "confidence": 0.98,
+  "inferredConcept": "When operations do not commute, a specification that omits their order permits several different results.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Members get 10% off. A voucher takes $10 off.",
+    "your page shows $50.80, and his shows $51.80"
+  ],
+  "assumedKnowledge": [
+    "A percentage discount and a fixed discount give different totals in a different order."
+  ],
+  "assumptions": [
+    {
+      "text": "Each page uses the same rules for all three orders.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both pages apply both discounts to the $62 order.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The two prices of $50.80 and $51.80 are only reached with both discounts."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The two possible orders of the discounts give $50.80 and $51.80, and orders with one discount cannot show the gap.",
+      "assumptions": ["Shipping of $5 applies on both pages."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The arithmetic matches both prices and also explains why the first two orders agree.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request really is silent about a discount on shipping, and that also changes a total by a small amount.",
+      "assumptions": ["One page takes 10% off the shipping."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A discount on shipping gives $40.50 for the member with $40 of books, but both pages show $41.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The request does not say that the discounts combine, and only the combined order shows a difference.",
+      "assumptions": ["One page refuses one of the discounts."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One discount alone on $62 gives $55.80 or $52 before shipping, and neither page shows a price from that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The $62 order falls near the $50 limit after the discounts, so the free shipping rule is truly unclear there.",
+      "assumptions": ["One page gives free shipping and the other does not."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "That gap causes a difference of $5, and the difference is $1. Both totals include the $5.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

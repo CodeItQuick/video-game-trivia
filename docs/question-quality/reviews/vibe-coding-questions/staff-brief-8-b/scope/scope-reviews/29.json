@@ -1,0 +1,97 @@
+{
+  "questionKey": "1HJ1PnB7Ujbj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Senior students in a course who build an app with an AI coding assistant.",
+      "inEvidence": "'50 senior students in 2025' with an AI coding assistant.",
+      "standing": "match",
+      "explanation": "The course has the same kind of student as the study that the setup names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student planned before, during or after the requests, and now meets a wrong list.",
+      "inEvidence": "Planning before prompting, compared between students of high and lower resilience.",
+      "standing": "match",
+      "explanation": "Caro planned only after five requests, and the other three planned before the first one. That is the contrast that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well a student copes with a setback.",
+      "inEvidence": "'high-resilience students planned significantly more'.",
+      "standing": "match",
+      "explanation": "'Coped better with setbacks' is a plain wording of resilience. The option about Dov keeps the number of wrong amounts apart from this measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less planning before the prompts points to a student who possibly copes less well.",
+      "inEvidence": "High resilience goes together with more planning.",
+      "standing": "match",
+      "explanation": "The question reads the association from planning to resilience. An association permits this as a weak sign, and the setup says 'possibly'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'If you go by this study' ties the choice to one study of 50 students.",
+      "inEvidence": "Small student samples, with models mostly not named.",
+      "standing": "match",
+      "explanation": "The size and the group are in the setup, and the decision is only whom to help first.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Possibly copes least well' and 'if you go by this study'.",
+      "inEvidence": "Moderate grade, a significant difference between groups.",
+      "standing": "match",
+      "explanation": "Both phrases keep the choice a guess from the best sign available.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'high-resilience students planned significantly more'; '21 observed novices'; 'A 2025 log study of 2,376 ChatGPT interactions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students who coped better 'also planned more before they prompted'.",
+      "inEvidence": "A difference in planning between resilience groups.",
+      "severity": "none",
+      "explanation": "The word 'also' states two facts that occur together. The question does not say that planning gives resilience.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student, Caro, is chosen from a group difference.",
+      "inEvidence": "The difference holds between groups of students.",
+      "severity": "none",
+      "explanation": "The question asks who 'possibly' copes least well, so it asks for the most likely person and not for a certain verdict.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup does not say that late planners always cope badly.",
+      "inEvidence": "Resilient students planned more on the whole.",
+      "severity": "none",
+      "explanation": "The comparison 'planned more' stays a tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the wrong shopping list is not asked.",
+      "inEvidence": "No system was scored in this finding.",
+      "severity": "none",
+      "explanation": "The question selects a person to help and gives no reason for the fault in the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Senior students with such an assistant.",
+      "inEvidence": "Senior students with an AI coding assistant.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students, and not to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

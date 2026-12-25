@@ -1,0 +1,13 @@
+{
+  "questionKey": "3MRa2y2VTuBO",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a check against a known value from the agreement of two generated results. The question asks for the difference between two checks, so conceptual understanding fits. The weak point is that the setup already names what the analysts had.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The setup says that the analysts \"compared its results with values that they already knew\", and the question asks \"What did the analysts have\". The key, \"An amount that comes from outside the apps\", says nearly the same in other words. The setup gives the analysts no third app, no second request and no second file, so a player can match the text and not think about why two agreeing apps can both be wrong.",
+      "suggestedFix": "Keep the setup, and ask for the consequence of the difference: which mistake can the check of the colleague miss that the check of the analysts can find. Change the answers to mistakes."
+    }
+  ]
+}

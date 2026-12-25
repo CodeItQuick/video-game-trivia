@@ -1,0 +1,100 @@
+{
+  "questionKey": "UO1Phfc3Hx5D",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who learns to program and builds a button with an AI.",
+      "inEvidence": "355 introductory students who built with an AI in 2025.",
+      "standing": "match",
+      "explanation": "\"You learn to program\" is one case of an introductory student.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The generated button works, and one misspelled word in one known line remains.",
+      "inEvidence": "Manual edits are mostly \"short last-mile repairs, often a single line\".",
+      "standing": "match",
+      "explanation": "A typo in one line of a button that works is a last-mile repair of one line. The claim also links the move to manual edits with harder tasks, but the question does not say that the task is hard or easy, and the type of edit is the one that was found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The hand edit is the correct way to repair the text, because a colleague must read each changed line.",
+      "inEvidence": "The logs show what builders do: they move to manual edits, and most edits are short. The framework names the decision of when to edit by hand as a core skill.",
+      "standing": "wider",
+      "explanation": "The claim measures how often and how builders edit, not whether a hand edit gives a better result or fewer changed lines than a new request. The answer needs the fact that a new request or a rewritten file can change more lines, and the claim does not give that fact.",
+      "suggestedFix": "Ask what the study found that most students do at this point: \"Which repair is most like the manual edits that students made in a 2025 study?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A small remaining fault leads to a manual edit and not to a new prompt.",
+      "inEvidence": "\"Builders move from prompting to manual editing\", with short repairs at the end.",
+      "standing": "match",
+      "explanation": "Both go from the prompt to the hand edit for the last small repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is one word in one line that the learner already found.",
+      "inEvidence": "Introductory students, one data set of 2025, and a framework analysis.",
+      "standing": "match",
+      "explanation": "The question stays with a learner and a one-line repair, so no limit of the boundary changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One direct action for one fully described case.",
+      "inEvidence": "Moderate grade, \"most of those edits\" and \"often a single line\".",
+      "standing": "match",
+      "explanation": "The question makes no statement about all repairs. The certainty comes from the known line and the review limit in the setup.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the hand edit is stated.",
+      "inEvidence": "An observed pattern of edits in interaction logs.",
+      "severity": "none",
+      "explanation": "The question asks for an action and does not say that manual edits cause better results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One learner with one typo.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "The question does not predict from the group what this learner will do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Correct the word in this one line.",
+      "inEvidence": "\"most of those edits\" are short, \"often a single line\".",
+      "severity": "none",
+      "explanation": "The setup gives the one line as a fact of the case. The question does not say that repairs always have one line.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason for the typo is given.",
+      "inEvidence": "No benchmark or corpus difference is used.",
+      "severity": "none",
+      "explanation": "The question asks for the repair and not for the reason of the failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A learner and an unnamed AI.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The question keeps the student population and makes no statement about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

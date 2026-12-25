@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IzVZJ0fIvjrK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When one case works and another does not, the cause is in what differs between them. Anything that they share cannot explain the difference.",
+    "situation": "Two support agents open the same customer record in the same browser version. One sees the refund button and the other does not. The first has the role \"billing\", and the second has the role \"support\". Everything else in their accounts is equal.",
+    "action": "Look at the permissions of the two roles first, and do not search in the customer record or the browser, because both agents share these.",
+    "difference": "The task is to explain a missing button in a running system, and not a failed start after an install. The deciding fact is a role of a user, and not a group of packages.",
+    "stopsWhere": "It gives weak advice when the two cases differ in many things at once, or when the fault is random. Then the comparison does not point to one cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The app needs chart-kit to run, so it belongs in the first group\" and Ana got it \"from the second group\" both support the wrong group as the fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ana, Ben, the two groups, the new laptops and chart-kit are displayed, and the rejected causes match the shown answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the one difference: \"only the groups that they installed differ\", and Ben did not install the group that gave Ana the package.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the unlisted package it says that \"the new laptop of Ana had no way to get it\", which contradicts her working app.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study or measurement appears in the text.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and so no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start an app \"in a new place with only the packages that a user installs\" before a handover.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the files are the same, that both laptops are new, and which groups each person installed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern this install and the behavior of packages, and no research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence tells the player to look at what differs, and the second names the only difference between Ana and Ben.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of a working and a failing case decides where to look for a missing button that depends on a role.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6X1clzGGJ4ni",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Correct results say nothing about what a product hands to the people who receive it, so that needs its own check by a person who knows the technology.",
+    "situation": "An accountant sends each client a spreadsheet with a correct summary of that client's costs. She checked each total. The file also has a hidden sheet with the salaries of all clients, and the summary reads from it.",
+    "action": "Do not send the file because the totals are correct. Ask a person who knows spreadsheets what a client can take out of the file, and remove the hidden sheet first.",
+    "difference": "The task is the delivery of a document and not the operation of a web page with a paid service. The deciding fact is private data in a hidden sheet, and not requests from computers that are missing in a log.",
+    "stopsWhere": "It gives no advice when nothing secret reaches the receiver and the cost comes from normal use, for example a public page with too many real visitors. Then a limit on use is necessary, and not a search for exposed secrets.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that she \"did not check what the page gives away\" and that a visitor can copy the password, which is the question in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 300 computers, the visitor log, the password, the paid service and the 60 doses are all displayed. The wrong answers are discussed by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a chain: the computers never opened the page, so they reached the service directly, they needed the password for that, and the page gives the password to each browser.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the open link, it says that such visitors bring photos \"through the page, and then the computers stand in the visitor log\". The log has none of them, so access to the link does not explain the bill.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask a person who knows web pages what a stranger can take from yours\", which is a step before a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the photo goes from the browser \"with her password\" and that the complete log has none of the 300. That a visitor can read what the browser sends is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported. The causes concern the bill in the scenario and the behavior of web pages.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates a check of results from a check of \"what the page gives away\". The second gives the deciding fact, that the 300 computers \"never opened the page\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between correct results and exposed content decides the spreadsheet case, which has no web page, no password and no log.", "suggestedFix": "" }
+  ]
+}

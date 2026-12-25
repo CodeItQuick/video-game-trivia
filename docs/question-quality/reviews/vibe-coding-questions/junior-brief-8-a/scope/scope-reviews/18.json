@@ -1,0 +1,100 @@
+{
+  "questionKey": "Zv8/x63sBZE3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A customer dashboard that an AI tool built for a gym.",
+      "inEvidence": "Generated projects from six agents, and generated backends.",
+      "standing": "match",
+      "explanation": "\"An AI tool built a customer dashboard\" is one generated project.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The dashboard opens and shows twelve customers, but nobody entered or imported a customer.",
+      "inEvidence": "Projects pass basic functionality and fail on the data layer.",
+      "standing": "match",
+      "explanation": "The page works at a basic level, and its connection to real data is in doubt. The claim does not name sample customers, but they are a detail of the scenario that agrees with a weak data layer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a customer that the gym enters is stored and then shown.",
+      "inEvidence": "Failures in system design, the data layer and resource management.",
+      "standing": "match",
+      "explanation": "To enter a record and find it again tests the data layer, which the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A dashboard that shows records can still fail with the records of the gym.",
+      "inEvidence": "Basic functionality passes, the data layer fails.",
+      "standing": "match",
+      "explanation": "The order is the same: the visible function comes first, and the data part is the weak one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool, year or rate is given.",
+      "inEvidence": "One benchmark with six agents and one backend study, both of 2026.",
+      "standing": "match",
+      "explanation": "The limits concern how often agents fail. They do not change which check reaches the data of the gym.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The check shows if the dashboard works with the data, and the result is open.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words \"shows if\" do not claim that the dashboard is broken.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ProjDevBench with six agents in 2026\". The boundary does not describe the method of the backend constraint study."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question gives no reason for the twelve customers.",
+      "inEvidence": "Data-layer defects are named as the leading root cause of failures.",
+      "severity": "none",
+      "explanation": "No causal word links the AI tool to a defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The dashboard of one gym is checked.",
+      "inEvidence": "Results across generated projects.",
+      "severity": "none",
+      "explanation": "The question does not predict that this dashboard fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often dashboards fail.",
+      "inEvidence": "A general pattern of failures on the data layer.",
+      "severity": "none",
+      "explanation": "The player learns a check and no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The strange fact, customers that nobody entered, comes from the setup.",
+      "inEvidence": "Defect types across many projects.",
+      "severity": "none",
+      "explanation": "The doubt comes from the case itself, and the correct answer is a test and not a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI tool and a small business.",
+      "inEvidence": "Six agents and a separate backend study.",
+      "severity": "none",
+      "explanation": "The finding covers several agents, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

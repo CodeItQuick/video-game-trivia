@@ -1,0 +1,100 @@
+{
+  "questionKey": "/00xqpQeM2jR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners who build an app with an AI tool, and then \"your learners\" who build a ticket shop",
+      "inEvidence": "78 AI-native learners who used Cursor on Claude 3.5 Sonnet",
+      "standing": "match",
+      "explanation": "The scenario keeps the studied group: \"Your learners now build a ticket shop with the same step\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The learners must explain the code before they go on, later the tool is closed, and a price must change",
+      "inEvidence": "An explanation gate against free AI writing, then a maintenance task during an AI blackout",
+      "standing": "match",
+      "explanation": "The explaining step is the gate, the closed tool is the blackout, and the price change is a short maintenance task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of builders who can change the shop without the tool",
+      "inEvidence": "The share of builders who failed a maintenance task without the AI",
+      "standing": "match",
+      "explanation": "The answer names the measured ability. The setup also reports that the apps of both groups worked equally well, so it does not claim a quality gain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The explaining step leads to more builders who can maintain the app",
+      "inEvidence": "77 percent failed with free AI use, against 39 percent with the explanation gate",
+      "standing": "match",
+      "explanation": "Fewer failures with the gate means more builders who can make the change, as the answer says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One change of a price on one day",
+      "inEvidence": "\"Short tasks, not months of upkeep\"",
+      "standing": "match",
+      "explanation": "The case is one small change, so the player does not learn a statement about long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which benefit of the explaining step does this experiment suggest\"",
+      "inEvidence": "Moderate grade, one experiment with 78 learners",
+      "standing": "match",
+      "explanation": "The word \"suggest\" and the printed failure rate of 39 percent keep the benefit partial.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", with \"a 2026 mixed-methods study\". The figures in the question come from the experiment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The explaining step has a benefit",
+      "inEvidence": "A between-subjects experiment compared the gate with free use",
+      "severity": "none",
+      "explanation": "The figures come from assigned conditions, which can support an effect of the step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"More builders who can change the shop\"",
+      "inEvidence": "Failure rates for two groups",
+      "severity": "none",
+      "explanation": "The answer speaks of a number of builders, and promises nothing for one learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "More builders succeed, not all",
+      "inEvidence": "39 percent still failed with the gate",
+      "severity": "none",
+      "explanation": "The setup prints the remaining failures, and \"more\" is a comparison and not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained",
+      "inEvidence": "Group results on a maintenance task",
+      "severity": "none",
+      "explanation": "The question asks for an expected benefit, not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of learners is applied to other learners with the same step",
+      "inEvidence": "Learners with one tool, Cursor on Claude 3.5 Sonnet",
+      "severity": "none",
+      "explanation": "The question stays with learners and with \"this experiment\", and it makes no statement about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

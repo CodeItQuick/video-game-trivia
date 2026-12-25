@@ -1,0 +1,106 @@
+{
+  "questionKey": "ANIX1TSzVmyK",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two AI versions score almost the same on single-function tasks, but the app of the cheap one fails nine of ten checks while its functions are each correct. What did the short tasks not measure?",
+  "inferredObjective": "The player can say why a benchmark of single functions does not predict the quality of a complete app.",
+  "givenInformation": [
+    "The short tasks ask for one function.",
+    "The scores are 99 and 98 percent.",
+    "The app of the expensive version passed four of ten checks.",
+    "The app of the cheap version passed one of ten checks, from the same request.",
+    "Each function of the cheap app gives the correct result alone."
+  ],
+  "explanationOnly": [
+    "The team chose the cheap version because of the small gap."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each function is correct alone, so the failures come from how the functions work together. A task with one function cannot show that.",
+  "confidence": 0.97,
+  "inferredConcept": "Tests of isolated parts do not reveal faults in the integration of the parts.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "short tasks that ask for one function",
+    "You run each of its functions alone, and each one gives the correct result"
+  ],
+  "assumedKnowledge": [
+    "Correct functions can still fail together, for example because of wrong calls, order or shared data."
+  ],
+  "assumptions": [
+    {
+      "text": "The ten checks test the behavior of the complete app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The runs of the single functions are good enough to call them correct.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that each one gives the correct result."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A small error rate per function compounds. With many functions, a gap of one point can become a large gap for the app.",
+      "assumptions": [
+        "Some functions of the app are wrong."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Compounding needs wrong functions, and each function of this app is correct alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The cheap version received the request that a colleague used with the expensive one, and prompts can suit one model better.",
+      "assumptions": [
+        "The request was tuned for the expensive version."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing says that the request was tuned, and the expensive version also failed six checks with it. The clue about correct single functions points elsewhere.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A public score can overstate a model, so the cheap version can write more bad functions in real work.",
+      "assumptions": [
+        "The app contains wrong functions."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The player ran each function and found no wrong one. The tasks also report this rate directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The parts pass and the whole fails, so the fault is in the connections. One-function tasks have no connections.",
+      "assumptions": [
+        "The checks test the functions together."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that agrees with correct functions and a failed app.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "a request that was written for another version"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"a request that was written for another version\" need a second read. The setup says only \"From the same request\", so the player must work out that the request of the colleague is meant.",
+      "recommendation": "Name the request in the answer, for example as a request that was first used with the expensive version."
+    }
+  ],
+  "verdict": "keep"
+}

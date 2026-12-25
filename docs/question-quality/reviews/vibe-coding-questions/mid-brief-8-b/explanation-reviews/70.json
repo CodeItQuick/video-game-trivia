@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DoMA8e2fE4f0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test is useful only when the possible causes predict different results, so remove the shared state that makes them look the same.",
+    "situation": "A web page is slow for one colleague at the office. The cause can be her laptop or the office network. She tests a second page on the same laptop in the same office, and it is slow too.",
+    "action": "Use her laptop on another network, because the laptop cause predicts a slow page there and the network cause predicts a fast one.",
+    "difference": "The task is the diagnosis of a slow connection, not of double records. The deciding fact is that laptop and network were always tested together, not that an import left data behind.",
+    "stopsWhere": "It gives no clear answer when both causes are present or when they interact, because one result then does not separate them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With data from before the import, the two causes give different results\" supports version 6 with the earlier data.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the two versions, the shared server data, the laptop, the switched-off import and version 5, and the player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reads both outcomes: doubles that remain show an older list fault, and doubles that disappear show the import.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the switched-off import, it says that this \"changes nothing now, because it ran yesterday and its data stays\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no study in the text, only reasoning about the app.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"keep a copy of the data with each version that passed its check\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared data on one server and the single import of yesterday are in the setup. That an import writes data that stays is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes here are causes of the fault in the app, not of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that each cause must give a different result. Sentence two gives the shared data that the import already changed.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence is general, and it selects the useful test for a slow page on one laptop in one office.", "suggestedFix": "" }
+  ]
+}

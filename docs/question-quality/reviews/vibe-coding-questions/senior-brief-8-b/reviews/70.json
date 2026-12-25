@@ -1,0 +1,39 @@
+{
+  "questionKey": "4nzUJ2qQ/brx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "In which order do you change the ticket machine and the gate, so that no driver gets stuck and a failed check points at a single program?",
+  "inferredObjective": "The player orders a format change across two live programs: the reader accepts both formats first, and the writer switches after that.",
+  "givenInformation": [
+    "The garage never closes",
+    "Drivers use a ticket hours after the machine prints it",
+    "The gate cannot read letters yet",
+    "Each program can be updated alone",
+    "A check follows each update"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A gate that reads both kinds serves the old tickets and the new ones. Each update touches one program, so a failed check has one suspect.",
+  "confidence": 0.98,
+  "inferredConcept": "Change a shared format in small compatible steps: extend the consumer first, then switch the producer.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["drivers use them at the exit gate hours later", "which the gate cannot read yet", "you can update each one alone", "leaves one program to suspect after a failed check"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Tickets with numbers are still in use after the first update", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A check runs between the two updates", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The gate is ready before the first letter ticket exists, and it keeps the number tickets valid.", "assumptions": ["The gate can support two kinds at once"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both demands of the question at each moment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With one update there is no moment when machine and gate disagree, and old tickets still work.", "assumptions": ["Nobody needs to know which program caused a failure"], "contradictsScenario": true, "standing": "wrong", "reason": "A failed check after a joint update leaves two programs to suspect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The gate goes first, one program at a time, and the final state is simple.", "assumptions": ["No number ticket is in use at the change"], "contradictsScenario": true, "standing": "wrong", "reason": "Drivers with number tickets are inside, and the gate refuses them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each step changes one program, and the gate reads both kinds in the end.", "assumptions": ["Nobody leaves between the two updates"], "contradictsScenario": true, "standing": "wrong", "reason": "Until the second update, the gate cannot read the new letter tickets.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

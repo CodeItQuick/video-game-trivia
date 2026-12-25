@@ -1,0 +1,7 @@
+{
+  "questionKey": "U6CrWzZmM2Ti",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read the times of a log and to conclude only what they support. The written one names the conclusion, the side that waited. The reviewer states it more widely and adds the limit that times do not prove a cause, which the two causal answers also test. The player adds two, three and four minutes, compares them with the 94 minutes, and uses the stated definition of a turn to see that the tool waited. The answers are conclusions from shown data, so evidence-interpretation fits. The log is in the setup, and it does not state the total or the side that waited.",
+  "flags": []
+}

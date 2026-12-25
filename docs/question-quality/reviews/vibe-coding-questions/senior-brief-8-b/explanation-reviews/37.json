@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IYvnr3a1c86W",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Proof that a check cannot see a problem is not proof that the problem exists.",
+    "situation": "An auditor finds that the access log of a file server did not record downloads last month. A manager wants to tell customers that somebody stole their files.",
+    "action": "Say only that downloads in that month are unknown. Look in another source, such as network records, before a statement about theft.",
+    "difference": "The task is to decide what to tell customers after a gap in a log, not to judge statements about a picture test. The deciding fact is a month without records, and nobody broke a copy on purpose.",
+    "stopsWhere": "It does not tell what to do when the possible harm is so large that you must act before proof, such as a possible leak of passwords.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a gap \"does not show that a fault is there\", so the statement about a fault in the original claims too much.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": false, "reason": "\"The fourth statement says that the original has a fault\" names an answer by a number. The answers have a random order, so the fourth statement on the screen can be a different one.", "suggestedFix": "Replace \"The fourth statement says\" with \"The colleague who speaks of a hidden fault says\"." },
+    { "check": "explains-key", "passes": true, "reason": "It separates the two ideas: the test \"does not look at what Delete does\", and this leaves the state of the original open, \"it can work well or badly\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the statement about another run goes too far learns that the test does not look at Delete, and that \"Another run of the same test settles nothing\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no research in the text. The experiment with the copy belongs to the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a next step, \"delete one entry in the original and look at the result\", and a habit for the next broken copy that passes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"Nobody pressed a button in the original, so it can work well or badly\" uses a new fact as a reason. The setup says only that the calendar has one test, and does not say that no person used the buttons.", "suggestedFix": "Replace \"Nobody pressed a button in the original\" with \"Neither pass pressed a button in the original\", which follows from the setup." },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reason why the copy passed is how a picture comparison works. It is not a cause for a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the difference between a place where a fault can hide and a real fault. The next sentence gives the fact that you broke only the copy, on purpose, and the test missed it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a blind check and a real fault decides what a company can say after a gap in its download log.", "suggestedFix": "" }
+  ]
+}

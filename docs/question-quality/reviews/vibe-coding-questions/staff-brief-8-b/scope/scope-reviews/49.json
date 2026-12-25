@@ -1,0 +1,97 @@
+{
+  "questionKey": "aVBpGkcD4Y/u",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "13 experienced developers who were watched and 99 who were surveyed.",
+      "inEvidence": "\"Field observations of 13 and a survey of 99 experienced developers\".",
+      "standing": "match",
+      "explanation": "The numbers and the experience level are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Developers who work with AI agents, beside two trials with a harbor chart.",
+      "inEvidence": "Experienced developers \"using agents in 2025\".",
+      "standing": "match",
+      "explanation": "The study is described in its own setting. The trials with the chart are a separate story, and the question is only about the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study recorded who keeps the design decisions, and has no record of app quality.",
+      "inEvidence": "How developers work: \"they keep control of design and implementation\". No quality result is given.",
+      "standing": "match",
+      "explanation": "The correct answer names the measure that the claim lacks, which is quality with and without control.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The step from control to better software has no support in the study.",
+      "inEvidence": "A description of practice, with no effect on the software.",
+      "standing": "match",
+      "explanation": "The question presents the sentence of the colleague as unsupported, and that agrees with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the size, the year and the two methods.",
+      "inEvidence": "The boundary adds that the models are not named and that a 2025 interview study found a continuum.",
+      "standing": "match",
+      "explanation": "The limits that are left out do not change which record is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most of them kept the design decisions.\"",
+      "inEvidence": "Experienced developers \"mostly do not vibe code\", with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most\" keeps the strength of \"mostly\", and the question lowers the certainty of the colleague.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Field observations of 13 and a survey of 99 experienced developers\", with \"a 2025 interview study\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague makes a causal claim, and the question asks what the study lacks to support it.",
+      "inEvidence": "Observation and survey, with no comparison of results.",
+      "severity": "none",
+      "explanation": "The player learns that the study does not show the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Dana's trial is told as one trial.",
+      "inEvidence": "A pattern in a group of developers.",
+      "severity": "none",
+      "explanation": "The setup does not use the study to predict the result of Dana or of any one developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of them\" kept the decisions.",
+      "inEvidence": "\"mostly\".",
+      "severity": "none",
+      "explanation": "The frequency is not raised to all developers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page moved away from the chart in one trial, with no reason taken from the study.",
+      "inEvidence": "No measure of system failures.",
+      "severity": "none",
+      "explanation": "The study is not used to explain the trial that went wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The setup keeps the finding to \"13 experienced developers\" and 99 in a survey.",
+      "inEvidence": "The same group, with models not named.",
+      "severity": "none",
+      "explanation": "The broad sentence about software belongs to the colleague, and the question does not accept it.",
+      "suggestedFix": ""
+    }
+  ]
+}

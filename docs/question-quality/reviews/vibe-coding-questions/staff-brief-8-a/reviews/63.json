@@ -1,0 +1,49 @@
+{
+  "questionKey": "UnarA34HAGFV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A bakery has two self-built apps that need regular changes, and a developer with time for one. Decide who maintains each app, or if an app goes away.",
+  "inferredObjective": "The player can retire a self-built tool when a free replacement exists, and spend scarce expert time on the tool that has none.",
+  "givenInformation": [
+    "A mistake of the order app costs $800, and a mistake of the oven app costs $60",
+    "Both apps need changes each season",
+    "The flour supplier has a free order page",
+    "No product can plan these ovens",
+    "Staff like this depended on technical experts for upkeep",
+    "The developer has time for one app"
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The supplier page replaces the order app at no cost, which removes the $800 risk and its upkeep. The oven app has no replacement and the staff cannot maintain it alone, so it gets the developer.",
+  "confidence": 0.95,
+  "inferredConcept": "Retire what a ready product covers, and put scarce maintenance capacity on what only you can own.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The flour supplier now has its own free order page",
+    "No product on sale can plan these ovens",
+    "still depended on technical experts for long-term upkeep",
+    "A developer has time for one app"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The order page of the supplier does the job of the order app well enough", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The staff cannot keep an app alive through seasonal changes without an expert", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Both apps must stay, so only the assignment of the developer is open", "answer": "B", "removedByText": true, "resolvedBy": "The words \"The flour supplier now has its own free order page\" show that the order app can go." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The oven app has no substitute, so the expert belongs there, and the staff keep the order app they know.", "assumptions": ["The staff can maintain an app"], "contradictsScenario": true, "standing": "wrong", "reason": "It leaves the app with the $800 mistakes to people who depend on experts, although a free page replaces it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The expert goes where a mistake costs the most, $800 against $60.", "assumptions": ["The order app is still needed"], "contradictsScenario": true, "standing": "wrong", "reason": "The order app has a free replacement, and the irreplaceable oven app is left without an expert.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The staff built both with the AI, so they can change both, and an expert on call is cheap.", "assumptions": ["Staff with an AI manage long-term upkeep"], "contradictsScenario": true, "standing": "wrong", "reason": "The study result contradicts it, and a failure costs money before the developer comes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One app disappears into a free service, and the one that remains gets the one developer.", "assumptions": ["The supplier page takes the weekly order"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan in which no app depends on the staff for upkeep.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

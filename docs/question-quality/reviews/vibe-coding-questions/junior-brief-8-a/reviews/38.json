@@ -1,0 +1,34 @@
+{
+  "questionKey": "E+VytPheEjGg",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Turns and addition were seen to work, but nobody reached 20 points. Which test makes the win rule run?",
+  "inferredObjective": "The player can find the requirement that a trial run did not exercise and set up a state that triggers it.",
+  "givenInformation": ["Two players take turns", "Each turn adds one dice roll", "The first player with 20 or more points wins", "After six turns the addition is correct and the best score is 11"],
+  "explanationOnly": ["An AI tool made the game"],
+  "selectedAnswer": "C",
+  "selectedReason": "The win at 20 is the rule that did not run. From 19 points, any roll reaches 20 or more, so one turn shows it.",
+  "confidence": 0.97,
+  "inferredConcept": "Start a test just below a limit to make the untested rule run.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the first player with 20 or more points wins", "the best score is 11", "at work"],
+  "assumedKnowledge": ["A dice roll is at least 1"],
+  "assumptions": [
+    { "text": "The win rule did not run in the first game", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The lowest dice roll is 1", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A tester can set the start score of the game, or can ask the AI tool to do so", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "New rolls can give higher scores, and a written record makes each step visible.", "assumptions": ["Six turns can reach 20 points"], "contradictsScenario": true, "standing": "wrong", "reason": "Each player gets three of the six turns, so the highest score with a normal dice is 18. The win rule does not run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A phone is an untested device, and the game can behave differently there.", "assumptions": ["The device is one of the rules"], "contradictsScenario": true, "standing": "wrong", "reason": "It repeats the same rules on another screen and still does not reach 20.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The next roll always takes the player to 20 or more, so the game must announce a winner in this turn.", "assumptions": ["The start score can be set"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that makes the unseen rule run, and one turn is enough.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The list shows quickly if the win rule is in the code at all.", "assumptions": ["A description counts as seeing the rule at work"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for a rule at work, and a list from the tool does not run the rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

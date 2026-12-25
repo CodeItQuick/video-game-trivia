@@ -1,0 +1,26 @@
+{
+  "explanationKey": "z29qxAfQb22C",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When two connected parts must change, first make the receiving part accept the old and the new form. Then each part can change alone.",
+    "situation": "A company must replace the secret key that signs login tokens. Tokens stay valid for a day, and several services check them. A service that knows only one key rejects tokens that the other key signed.",
+    "action": "First let each service accept tokens from both keys. Then sign with the new key, and remove the old key after the last old token expires.",
+    "difference": "The task is to replace a secret with no logouts, not to change a printed format. The deciding fact is that many services check tokens that stay valid for a day.",
+    "stopsWhere": "It gives no advice when the receiver cannot tell the two forms apart, for example a date where day and month change places. Accepting both then gives wrong readings.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the gate first, with \"numbers and letters\", and then says \"Then the machine changes\", which is the order of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The gate, the machine, the two kinds of ticket and the failed check are displayed. Each other plan is described by its content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It covers both demands of the question: \"the garage works as before\" for the drivers, and one named suspect after each failed check.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The single update gets a fair answer: it \"keeps the drivers moving, but a failed check then has two suspects\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and \"it follows from how the two programs meet\" tells the player where the conclusion comes from.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"before you join two parts in one change, ask if one of them can accept both forms for a while\" is a question to ask at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Tickets that are still in use hours later, a gate that cannot read letters and separate updates are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It contains no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea of a reader that accepts both forms, and \"Here the gate is the reader\" applies it to the scenario.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order of receiver first and sender second also decides how to replace a signing key while old tokens are still valid.", "suggestedFix": "" }
+  ]
+}

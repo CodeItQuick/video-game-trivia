@@ -1,0 +1,53 @@
+{
+  "questionKey": "JpkZ/VLbEb9K",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Offers must go out today without a full check. Which release path keeps a point where the business can still refuse a wrong amount?",
+  "inferredObjective": "The player can choose a release path by the moment when an error becomes binding, and not by how fast the text can be edited.",
+  "givenInformation": [
+    "There are 3,000 unchecked offers, and a full check takes two weeks.",
+    "A page can be corrected in a minute, but one click of the customer binds the business.",
+    "A letter cannot be called back, but it binds only after the business signs it too."
+  ],
+  "explanationOnly": [
+    "Five offers were checked."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The second signature is a control point before each commitment. Each page plan lets a customer accept a wrong amount before anybody finds it.",
+  "confidence": 0.95,
+  "inferredConcept": "Put the check before the irreversible step, and judge reversibility by the commitment and not by the medium.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "that click binds you to the amount",
+    "it binds you only after you sign it too",
+    "still lets you stop a wrong offer"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "To stop an offer means to prevent that a wrong amount binds the business.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A letter that leaves today counts as an amount that the customer gets today.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Words that say that the plan must send the amounts today, or that the letter goes out by email." }
+  ],
+  "otherReadings": [
+    { "reading": "To stop a wrong offer means to change the text that the customer sees.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"A customer accepts there with one click, and that click binds you to the amount\" show that a later correction can come too late." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All customers get a letter, and no amount binds the business before it checks and signs the returned letter.", "assumptions": ["A letter that is sent today meets the wish for an amount today."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan with a check between the acceptance and the commitment for each offer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Fifteen checked offers give more trust than five, and the pages are fast.", "assumptions": ["A few correct samples prove the other offers."], "contradictsScenario": true, "standing": "wrong", "reason": "Nearly 3,000 offers stay unchecked, and one click on a wrong one binds the business.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A correction takes a minute, so a wrong amount disappears soon after it is found.", "assumptions": ["Each error is found before the customer clicks."], "contradictsScenario": true, "standing": "wrong", "reason": "The check takes two weeks, and a click can come at any time before it ends.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The letters give a second signature, and the pages give quick corrections.", "assumptions": ["Customers do not accept on the page."], "contradictsScenario": true, "standing": "wrong", "reason": "The page still has the binding click, so the protection of the letter is lost.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question wants a plan that \"gives each customer an amount today\". A posted letter arrives later, so a literal reader sees that answer A misses this condition. The other plans still fail to stop a wrong offer, so the answer stays the same.",
+      "recommendation": "Write \"sends each customer an amount today\", or say in the setup that the app sends the letter by email."
+    }
+  ],
+  "verdict": "keep"
+}

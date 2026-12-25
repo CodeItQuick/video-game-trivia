@@ -1,0 +1,50 @@
+{
+  "questionKey": "oEqvxQUX7+af",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A grant page treats weekly pay as monthly pay. Which single intermediate or input value, shown above the grant, lets a parent see that the grant is wrong?",
+  "inferredObjective": "The player can pick the intermediate value that carries the error and that the user can compare with something that the user has.",
+  "givenInformation": [
+    "The parent enters pay for a week or a month",
+    "The page calculates a yearly income, subtracts an amount for each child and applies a regional rate",
+    "Weekly pay is read as monthly pay",
+    "Each parent has the tax letter of the family",
+    "Parents do not know the amounts or the rates",
+    "Only one more line fits"
+  ],
+  "explanationOnly": [
+    "The low yearly income is the reason that the grant is too high"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The fault first appears in the yearly income, which becomes about a quarter of the real one. The parent can compare that number with the tax letter.",
+  "confidence": 0.95,
+  "inferredConcept": "Expose the intermediate result that contains the fault and that the user can check against an independent source",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the page reads weekly pay as monthly pay",
+    "Each parent has the tax letter of the family at hand",
+    "The parents do not know the amounts or the rates"
+  ],
+  "assumedKnowledge": [
+    "A tax letter states the income for a year"
+  ],
+  "assumptions": [
+    { "text": "The tax letter shows a yearly income that is close to the current one", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The parent cannot check the amounts for the children", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The parent made an entry mistake, so an echo of the entry helps", "answer": "D", "removedByText": true, "resolvedBy": "The words \"because the page reads weekly pay as monthly pay\" put the fault in the page" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A yearly income far below the one in the letter is an obvious mismatch.", "assumptions": ["The letter gives the yearly income"], "contradictsScenario": false, "standing": "defensible", "reason": "The value is wrong when the fault occurs, and the parent holds a reference for it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rate directly sets the grant, so a wrong rate explains a wrong grant.", "assumptions": ["The rate is the faulty part"], "contradictsScenario": true, "standing": "wrong", "reason": "The regional rate is not affected by the fault, and parents do not know the rates.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This value also carries the fault and is closest to the grant.", "assumptions": ["The parent can undo the subtraction"], "contradictsScenario": true, "standing": "wrong", "reason": "The parent does not know the subtracted amounts, so the tax letter gives no direct match.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The parent knows the pay best and can check it at a glance.", "assumptions": ["The line also shows the period that the page used"], "contradictsScenario": true, "standing": "wrong", "reason": "The entered amount is correct in each faulty case, so the line looks right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

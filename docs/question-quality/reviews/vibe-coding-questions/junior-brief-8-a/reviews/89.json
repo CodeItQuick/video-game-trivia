@@ -1,0 +1,89 @@
+{
+  "questionKey": "FCrNUhtErlYY",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A join by name of two lists with 100 members each gives 104 rows. What problem does that list reveal that the average fee hides?",
+  "inferredObjective": "The player can read an unexpected row count after a join as a sign of duplicate keys and wrong matches.",
+  "givenInformation": [
+    "Each list has one row for each of the same 100 members.",
+    "The code joins each row with every row that has the same name.",
+    "The joined list has 104 rows.",
+    "The page shows only the average fee."
+  ],
+  "explanationOnly": [
+    "The data belongs to a sports club."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Extra rows appear only when members share a name. Then the age of one member joins the fee of another, and the average does not show it.",
+  "confidence": 0.95,
+  "inferredConcept": "A join on a key that is not unique creates false matches, and an intermediate row count shows them when a summary does not.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "one row for each of the same 100 members",
+    "joins each row with every row that has the same name",
+    "The joined list has 104 rows"
+  ],
+  "assumedKnowledge": [
+    "Two different people can have the same name."
+  ],
+  "assumptions": [
+    {
+      "text": "The four extra rows come from different members with the same name.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "Each member has one row in each list, so only shared names can add rows."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what a person can possibly notice in any list of single fees, such as an odd value.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"The joined list has 104 rows\" give a definite fact to explain, and no words suggest a wrong fee."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A row count that is not 100 shows that the two lists do not agree.",
+      "assumptions": ["A missing member changes the count in this way."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both lists have the same 100 members, and a missing member gives fewer rows and not more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The four extra rows are cross matches between members who share a name.",
+      "assumptions": ["Some members share a name."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The join rule and the row count together prove it, and an average does not show it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The joined list shows single fees, and an average hides a high one.",
+      "assumptions": ["The list also holds the planned fee."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No list holds the planned fee, so the joined list cannot show a difference from it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A strange fee is visible in a row and disappears in an average.",
+      "assumptions": ["A fee has an obvious mistake."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible only when a mistake is obvious, and the scenario gives no sign of one. The 104 rows do not come from a typing mistake in a fee.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

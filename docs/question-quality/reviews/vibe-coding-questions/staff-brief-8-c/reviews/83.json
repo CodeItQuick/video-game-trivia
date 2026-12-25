@@ -1,0 +1,104 @@
+{
+  "questionKey": "YwdTl4gi8BCE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two students each build one page with an AI tool. One page has errors that nobody notices for months. Who must build that page?",
+  "inferredObjective": "The player can assign the work with hidden errors to the person whose computer science skill still matters with an AI tool.",
+  "givenInformation": [
+    "Mistakes on the card are visible to each member.",
+    "Nobody else checks the fees before December.",
+    "Each student builds one page, and nobody can help them.",
+    "The two have equal scores in general reasoning and in writing.",
+    "Ines has better computer science results.",
+    "In a study, computer science achievement predicted success at such work, also with equal general reasoning."
+  ],
+  "explanationOnly": [
+    "The study had 100 students."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The students differ only in computer science, and the study says that this difference predicts success at such work. The fee page needs that strength because no other person sees its errors.",
+  "confidence": 0.97,
+  "inferredConcept": "Domain skill still predicts the quality of AI-assisted work, so put it where errors stay hidden.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Ines has the better results in computer science",
+    "achievement in computer science predicted success at such work, also between students with equal general reasoning",
+    "Nobody else checks the fees before December"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The result of the study applies to these two students and to a fee page.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the study was about such work."
+    },
+    {
+      "text": "A wrong calculation is harder to see than a wrong opening hour.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Computer science results are the only difference between the two, and they predict success with an AI tool. The stronger builder belongs on the page that nobody checks.",
+      "assumptions": [
+        "The study is relevant to this work."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the one known difference for the stated goal, correct fees.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The AI tool produces the code, so the skill of the person at the keyboard matters less than before.",
+      "assumptions": [
+        "The tool removes the effect of computer science skill."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The study found that the skill still predicts success at such work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Every member sees the card, so the best builder gives the club more visible value there.",
+      "assumptions": [
+        "The quality of the card is the goal."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for correct fees, and members already find mistakes on the card.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Equal reasoning and writing scores suggest equal ability to direct an AI tool, so a draw is fair.",
+      "assumptions": [
+        "General reasoning alone decides success."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The study shows a difference between students with equal general reasoning.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best chance",
+      "decidedBy": "The probability that the fees are correct, estimated from the predictor of the study.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

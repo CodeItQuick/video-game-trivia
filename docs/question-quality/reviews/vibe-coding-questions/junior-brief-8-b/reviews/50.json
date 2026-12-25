@@ -1,0 +1,41 @@
+{
+  "questionKey": "hE3oljbIngcP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app did what the request said, but a parent with four tickets stopped the line. Which team member had knowledge that did not reach the author of the requests?",
+  "inferredObjective": "The player traces a wrong requirement to the domain knowledge of a teammate that never reached the person who writes the requests.",
+  "givenInformation": [
+    "Mia worked at the festival entrance.",
+    "Jon knows the old ticket database.",
+    "Lea writes all requests to the AI tool.",
+    "One request says that each phone shows one ticket, and the app does this.",
+    "A parent with four tickets blocks the entrance at the first test."
+  ],
+  "explanationOnly": ["The app is made at a hackathon."],
+  "selectedAnswer": "B",
+  "selectedReason": "The wrong idea is that each visitor has one ticket on one phone. Mia saw how people arrive at the entrance, and Lea wrote the request, so this knowledge had to go from Mia to Lea.",
+  "confidence": 0.95,
+  "inferredConcept": "A correct build of a wrong requirement points to user knowledge that did not reach the author of the requirement.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Mia worked at the festival entrance", "Lea writes all requests to the AI tool", "Each phone shows one ticket", "a parent with four tickets blocks the entrance"],
+  "assumedKnowledge": ["A person who worked at an entrance saw groups arrive with one ticket holder."],
+  "assumptions": [
+    { "text": "Mia knows from her work that one person often holds the tickets of a group.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app followed the request, so the request is the source of the problem.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Jon knows the ticket data, and Mia knows the entrance, so a talk between them can show the problem.", "assumptions": ["Mia can change the requests."], "contradictsScenario": true, "standing": "wrong", "reason": "Lea writes all requests, so a talk that leaves her out does not change the one-ticket rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Mia knows that families arrive together, and with this fact Lea does not limit a phone to one ticket.", "assumptions": ["Mia saw such groups."], "contradictsScenario": false, "standing": "defensible", "reason": "It joins the person with the knowledge of the entrance to the author of the wrong request.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The old database possibly stores several tickets for one buyer, and this shows Lea that one phone needs more tickets.", "assumptions": ["The database groups tickets by buyer."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not say that the database groups tickets. Even a grouped purchase does not show who holds the tickets at the entrance, and the failure occurs there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The screen was wrong, so the instruction to the tool looks incomplete.", "assumptions": ["The tool had no instruction about the phone screen."], "contradictsScenario": true, "standing": "wrong", "reason": "Lea did tell the tool that each phone shows one ticket, and the app did it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which missing talk leads most directly to the one-ticket request that caused the blocked entrance.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

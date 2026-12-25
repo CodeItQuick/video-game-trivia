@@ -1,0 +1,100 @@
+{
+  "questionKey": "rP3ONM9jYAao",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A clinician with little coding experience built a stock app for one clinic, and a driver with the same background will build a small ride planner.",
+      "inEvidence": "Domain experts with little or no coding experience who built single-purpose tools, one of them a clinical inventory app.",
+      "standing": "match",
+      "explanation": "The clinician is the studied case. The driver is a domain expert with little coding experience, and the ride planner is a small single-purpose tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A short build with an AI tool, followed by three years of use by forty drivers after the builder moves away.",
+      "inEvidence": "Short builds of narrow scope. The boundary says that the reports are \"silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The build part is like the studied situation. The three years of use are outside it, and the question asks the player to see exactly that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The report gives the build time and the eight requirements that the app met, and it gives nothing on care after the build.",
+      "inEvidence": "\"meeting all eight requirements in about 13 hours\", and \"silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The two reported measures are the same as in the claim, and the missing measure is the one that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The build was quick and complete, and the report does not reach the upkeep.",
+      "inEvidence": "Such experts \"can build working single-purpose tools quickly\", with no result on upkeep.",
+      "standing": "match",
+      "explanation": "The question does not say that upkeep goes well or badly. It says only that the report is silent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"The report ends there\", and the correct answer is the care of the planner after the build.",
+      "inEvidence": "Self-evaluated, narrow scope, and silent on long-term upkeep.",
+      "standing": "match",
+      "explanation": "The limit that decides the answer is the subject of the question. The words \"the clinician says\" also show that the builder is the source of the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In a 2026 report, the clinician says that the work took about 13 hours\".",
+      "inEvidence": "Moderate grade, from 2026 case reports written by the builders.",
+      "standing": "match",
+      "explanation": "The setup attributes the result to one report and one person. The answer is a statement about what the report leaves out, which the boundary states directly.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2026 case reports written by the builders\", \"Self-evaluated\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated. The question asks what the report does not cover.",
+      "inEvidence": "Case reports that describe what two builders made.",
+      "severity": "none",
+      "explanation": "The setup repeats what the clinician reports, and the answer names a gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result belongs to the one clinician, and no result is promised for the driver.",
+      "inEvidence": "One clinical inventory app in about 13 hours.",
+      "severity": "none",
+      "explanation": "The question does not say that the driver will finish in two days. It asks only which part of the plan the report leaves open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One report of one build, with no statement about how often such a build works.",
+      "inEvidence": "Experts \"can build\" such tools.",
+      "severity": "none",
+      "explanation": "The setup uses no word such as always or usually.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described or explained.",
+      "inEvidence": "No benchmark or corpus is part of the evidence.",
+      "severity": "none",
+      "explanation": "There is no failed task to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The report on a clinic app is read for a small hospice planner.",
+      "inEvidence": "Narrow, single-purpose tools built by domain experts.",
+      "severity": "none",
+      "explanation": "The planner is also small and has one purpose, and the question teaches the player where the report stops, not to extend it.",
+      "suggestedFix": ""
+    }
+  ]
+}

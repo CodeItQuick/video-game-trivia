@@ -1,0 +1,100 @@
+{
+  "questionKey": "q9t6Mk8Qb5Kh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop report on product ratings that an AI tool built.",
+      "inEvidence": "LAMMPS input scripts, scientific analysis code and charts. The boundary ends with \"Domain-specific scientific code\".",
+      "standing": "wider",
+      "explanation": "An average of shop ratings is ordinary business code. The boundary limits the finding to scientific code, so the question takes the lesson to a larger group of programs.",
+      "suggestedFix": "Make the report a scientific analysis, for example an average of sensor readings in which one reading is missing."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The report runs with no error and its total looks normal, but one value is wrong.",
+      "inEvidence": "Scripts \"passed the parser 91 percent of the time\", and most of the complex ones were still not correct.",
+      "standing": "match",
+      "explanation": "Code that runs and gives a wrong result is the condition of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The report gives a wrong average because it counts a missing rating as zero.",
+      "inEvidence": "Correctness of the result of generated code, with \"frequent failures and misleading results\".",
+      "standing": "match",
+      "explanation": "The wrong average is a misleading result. The claim does not name the zero for a missing value, but the numbers in the setup give it: 5 plus 5 plus 0, divided by 3, is 3.3.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean run does not show that the numbers are correct.",
+      "inEvidence": "\"Generated code that runs can still be scientifically wrong\".",
+      "standing": "match",
+      "explanation": "Both separate a successful run from a correct result in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player calculates one small average by hand.",
+      "inEvidence": "One molecular dynamics evaluation, a benchmark of open-source LLMs and a chart study.",
+      "standing": "match",
+      "explanation": "The limits on models and prompts do not change the arithmetic or the use of the answer. The limit on the domain is reported under population.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The report \"counts the missing rating as zero stars\", as a fact.",
+      "inEvidence": "Moderate grade, and results across many scripts.",
+      "standing": "match",
+      "explanation": "The certainty comes from the three ratings and the shown 3.3. One star gives 3.7, and no rating gives 5.0, so the numbers in the setup support a firm answer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A zero for the missing rating gives the 3.3.",
+      "inEvidence": "Failure rates of generated scripts.",
+      "severity": "none",
+      "explanation": "The link between the zero and the average is arithmetic, not an association from a study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This one report has a wrong average.",
+      "inEvidence": "Rates across scripts and models.",
+      "severity": "none",
+      "explanation": "The setup shows the wrong value of this report, so the question does not infer it from a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One wrong report, with no statement about how often this occurs.",
+      "inEvidence": "Code that runs \"can still be\" wrong.",
+      "severity": "none",
+      "explanation": "The question does not say that reports that run are always or usually wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the reason for one wrong number.",
+      "inEvidence": "Benchmark results across many tasks.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the ratings of the mug and the shown average. It does not use a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The lesson about code that runs applies to a report of a shop.",
+      "inEvidence": "\"Domain-specific scientific code\".",
+      "severity": "minor",
+      "explanation": "The question leaves the scientific domain. The answer rests on numbers that the player can verify, and the action, a hand check of one item, is the same as for the studied code.",
+      "suggestedFix": "Move the scenario to a small scientific analysis with one missing measurement."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:13:11.598Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "It appears to teach that a handover note for a new chat must list the open faults, but the player only calculates 61 percent of 20.",
+      "inferredConcept": "Apply a known share to a planned amount of work to estimate where the effort goes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "61 percent of their prompts were debugging requests",
+        "If Monday follows that share",
+        "your 20 prompts"
+      ],
+      "assumedKnowledge": [
+        "A debugging request is a prompt about a fault."
+      ],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can choose a first AI-built project whose result the owner can judge with her own knowledge.",
+      "inferredConcept": "Delegate to AI first the work whose output you can verify yourself against a source that you trust.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "She sets the opening hours herself",
+        "is away all month",
+        "New rules for overtime pay start this month"
+      ],
+      "assumedKnowledge": [
+        "An AI tool is not an independent check of its own output."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

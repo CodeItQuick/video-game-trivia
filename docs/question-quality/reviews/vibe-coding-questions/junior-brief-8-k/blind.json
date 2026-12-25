@@ -1,0 +1,79 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "setup": "An AI agent built a booking site for rental boats. A customer books on a phone and sees a green confirmation. The next day, the owner opens the list of all bookings on another computer, and it is empty. The customer opens \"My bookings\" on the same phone, and it is empty too.",
+      "question": "What most likely happened to the booking of the boat?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server saved it, and the owner sees an old copy of the list"
+        },
+        {
+          "label": "B",
+          "text": "The phone kept it in its browser, and did not send it"
+        },
+        {
+          "label": "C",
+          "text": "The page showed a green text, and nothing saved the booking"
+        },
+        {
+          "label": "D",
+          "text": "The server saved it, but under the name of another customer"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "setup": "A developer built a member list for your rowing club, and it is stable. Now the club wants one app with the list and event sign-up. The AI offers to build a new app with both parts. In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero.",
+      "question": "Which request is likely to give the AI the easier way to the app that the club wants?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Add the sign-up to the member list that we have"
+        },
+        {
+          "label": "B",
+          "text": "Build a new app, and copy the member names into it"
+        },
+        {
+          "label": "C",
+          "text": "Build the sign-up first, and then move the list into it"
+        },
+        {
+          "label": "D",
+          "text": "Build a new app with both parts, in small steps"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "From 10:00 to 11:34, the tool worked for most of the time"
+        },
+        {
+          "label": "B",
+          "text": "The longer chat made each turn slower than the turn before"
+        },
+        {
+          "label": "C",
+          "text": "From 10:00 to 11:34, the tool waited for most of the time"
+        },
+        {
+          "label": "D",
+          "text": "The long break made you forget which page to test"
+        }
+      ]
+    }
+  ]
+}

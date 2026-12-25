@@ -1,0 +1,7 @@
+{
+  "questionKey": "dCJOTo7PoeMb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two inputs that prove where a rule starts are the test values on the two sides of its limit, so the objectives agree. The player chooses two orders under a limit of two more tries, which is practical-application. The setup gives the rule \"Ten or more\" but not the test method, and the pair of nine and eleven is a credible wrong choice that needs thought to reject.",
+  "flags": []
+}

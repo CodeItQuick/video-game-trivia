@@ -1,0 +1,89 @@
+{
+  "questionKey": "hTwYyHJn3r+P",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Which one check, before you submit, shows that the app and its database can really work together on a machine like the one of the judges?",
+  "inferredObjective": "The player can choose a check that exercises the real function of a system in the target environment, and not a weaker signal such as a build or a log line.",
+  "givenInformation": [
+    "An AI model wrote the files that start the app and its database.",
+    "The judges start each entry on an empty machine.",
+    "The largest group of failures came at the stage where a service must become ready to do its work.",
+    "There is time for one check."
+  ],
+  "explanationOnly": [
+    "The year of the test, the seven models and the 136 tasks.",
+    "The student contest and the one hour."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A saved score needs an app that answers and a database that accepts data, so it proves readiness. The empty machine matches the conditions of the judges.",
+  "confidence": 0.97,
+  "inferredConcept": "A deployment check must do real work end to end in an environment equal to the target.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "The judges start each entry on an empty machine",
+    "a service must become ready to do its work"
+  ],
+  "assumedKnowledge": [
+    "A process can log that it started before it can serve requests or reach its database.",
+    "A developer laptop can hold packages, data or settings that an empty machine does not have."
+  ],
+  "assumptions": [
+    {
+      "text": "To save a score uses the app and the database.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An empty machine is available for the check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It uses the machine of the judges, and the log is the usual place to see that a service came up.",
+      "assumptions": ["The word \"started\" means that the service can do its work."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A service can log \"started\" while the database refuses connections or has no tables, so the check stops before readiness.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A saved score proves that both parts work together, and the laptop is ready at once.",
+      "assumptions": ["The laptop acts like an empty machine."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The judges use an empty machine, and the laptop can hide what the files forgot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A clean build on an empty machine finds missing packages and broken files.",
+      "assumptions": ["Most faults show during the build."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The build comes before the start, so it does not reach the stage in the question.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It does the real work of the quiz on the kind of machine that the judges use.",
+      "assumptions": ["A score goes to the database."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that meets both conditions: real work and an empty machine.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

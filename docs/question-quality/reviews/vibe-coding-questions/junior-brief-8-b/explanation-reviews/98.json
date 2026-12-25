@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xfrg2+jU4Cdx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A clean report of a checker covers only the faults that it can see. Plan human time for the faults that are outside its view.",
+    "situation": "A spelling checker finds no errors in a translated price list. Nobody compared the prices with the original list. The list goes to the printer this afternoon.",
+    "action": "Before the print, a person compares each price with the original, because the spelling checker cannot see a wrong number.",
+    "difference": "The task is a release decision for a printed list, not an estimate from a fault rate. The deciding fact is that a wrong price is still correct spelling, and there is no sample to scale.",
+    "stopsWhere": "It gives no advice about effort when the checker does see the fault that matters. A manual check then repeats the work of the tool.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"almost two on each page. For 20 pages, that is about 35\" gives the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 541 faults, the 300 and 20 pages, the checker and the skipped step are displayed, and so is each rejected number.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the way to the number: the faults for each page, and then the 20 pages.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the clean report reads \"None is the number of the checker, but these are the faults that the checker cannot see\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The study found 541 hidden faults in 300 pages\" matches the claim. The estimate for 20 pages has the warning that \"your own number can be different\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2026 and the three commercial models, and it tells the player what this means for the estimate.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan time for the picture texts and to \"do the manual steps that the AI names\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "All numbers of the calculation are in the setup, and the question says to treat the pages as like those in the study.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"A checker sees that a picture has a text, and it does not see that the text is useless\" tells how the software works, and the claim also says that such checkers cannot see these faults.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "It starts with a study and its numbers: \"The study found 541 hidden faults in 300 pages\". The second sentence is only the calculation. The idea that a checker cannot see useless text comes near the end.", "suggestedFix": "Move the sentence \"A checker sees that a picture has a text, and it does not see that the text is useless\" to the start, before the calculation." },
+    { "check": "transfers", "passes": true, "reason": "The limit of what a checker can see decides the price list case, which needs no rate and no web page.", "suggestedFix": "" }
+  ]
+}

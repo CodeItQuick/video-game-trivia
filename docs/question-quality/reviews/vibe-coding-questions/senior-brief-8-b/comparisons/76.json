@@ -1,0 +1,7 @@
+{
+  "questionKey": "qc7mDhiqL7zx",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the diagnosis of a step that loses and repeats records while the row count stays equal. The reviewer adds the method, a count of distinct keys, which is a narrower statement of the same concept. The answers are causes of the symptoms, so diagnosis fits. The player combines 200 rows with 194 different numbers, and the setup does not state the cause.",
+  "flags": []
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "jl51MJzBtM4T",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You have four tries, and each addition works about 30 percent of the time. How do you use the tries so that the one essential feature, the pairings, is most likely ready?",
+  "inferredObjective": "The player can give a limited number of unreliable attempts to the one feature that the release needs, and keep optional work out of them.",
+  "givenInformation": [
+    "The festival cannot start without pairings for all boards",
+    "The clock and the photo page are optional",
+    "There is time for four tries",
+    "A try with any failed part is rolled back completely",
+    "Each addition has a chance of about 30 percent in each try"
+  ],
+  "explanationOnly": [
+    "The name FeatBench and its year",
+    "The rate belongs to the best AI agent and model on existing code"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only the pairings decide the start. Four tries for them alone give about 76 percent, against about 66 percent with three tries, 51 percent with two, and about 10 percent when all three additions must pass together.",
+  "confidence": 0.97,
+  "inferredConcept": "When attempts are few and unreliable, spend each one on the critical item alone, because optional work uses attempts or adds ways to fail.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "cannot start without pairings for all boards",
+    "You have time for four tries",
+    "If any part of a try fails, you go back to the last version that worked",
+    "each addition has this chance in each try"
+  ],
+  "assumedKnowledge": [
+    "More independent tries raise the chance of at least one success, and joint success of several parts is less likely than success of one"
+  ],
+  "assumptions": [
+    { "text": "The chance stays the same in each try, so practice does not raise it", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The parts of one try succeed or fail independently", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The best plan delivers the most features for the festival", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for \"the best chance to start\", and the setup calls the clock and the photo page welcome extras" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each of the four tries can deliver the only thing that the start needs, and nothing else can roll it back.", "assumptions": ["The same chance in each try"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the pairings the most tries, each with the full 30 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A small feature first teaches you how to work with the agent before the important request.", "assumptions": ["Practice raises the chance of later tries"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup fixes the chance for each try, so the practice only costs one of four tries.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small separate steps are good practice, and each feature gets its turn.", "assumptions": ["Tries for extras do not take tries from the pairings"], "contradictsScenario": true, "standing": "wrong", "reason": "With four tries, the clock and the photos use two of them, and the pairings get at most two.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The pairings are in each of the four tries, and one success delivers everything.", "assumptions": ["A partial success keeps the pairings"], "contradictsScenario": true, "standing": "wrong", "reason": "A failed clock or photo page rolls back pairings that worked, so each try has a chance of only about 3 percent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best chance", "decidedBy": "The probability that working pairings exist after four tries", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

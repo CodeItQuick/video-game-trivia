@@ -1,0 +1,26 @@
+{
+  "explanationKey": "N00QVqxMEOEx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Find the property that separates the cases that fail from the cases that work, and suspect the change that acts on that property.",
+    "situation": "After a weekend of maintenance, some staff cannot print. The team replaced a network switch, updated the print driver and changed the paper supplier. All staff have the new driver and the same paper. Each person who cannot print sits on the second floor, and only that floor uses the new switch.",
+    "action": "Examine the new switch first, because the floor is the difference between the two groups and only the switch acts on it.",
+    "difference": "The task is an office network fault and not missing records in an app. The deciding fact is the place of the people, and not a field in the data.",
+    "stopsWhere": "It gives no decision when the failing and the working cases differ in several properties, or when two changes act on the same property. A separate test of each change is then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the login as the change that 'has to do with customers' and shows how the old orders then drop out of the list.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the customer name, the shared file, the equal dates and the three changes, and the player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a list for the logged-in person 'finds no name on an old order, and it leaves that order out'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The date format 'treats both kinds in the same way, because their dates are written in the same way', so it cannot hide only the old orders.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use two steps at work: search for the difference between the two kinds, and 'add the login alone and run the same check'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the one difference and both equalities. That a list can show only the records of one person is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause in the text explains the fault of the app, and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the single difference, and the second gives the idea to look for the change that acts on it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the separating property also decides which maintenance change to examine when only one floor cannot print.", "suggestedFix": "" }
+  ]
+}

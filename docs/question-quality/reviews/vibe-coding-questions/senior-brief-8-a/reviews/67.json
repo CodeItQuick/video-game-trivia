@@ -1,0 +1,50 @@
+{
+  "questionKey": "iDuxOlKKwXMP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A domain expert checks the order and a developer checks the technical side. Which error does neither of them catch?",
+  "inferredObjective": "The player finds a fault that needs the knowledge of both reviewers at once: what an empty field means at work, and what the code does with it.",
+  "givenInformation": [
+    "The bridge with the highest risk stands on top",
+    "The inspector sorted 20 bridges by crack width, and the app gave the same order",
+    "The developer tested the login and the saving",
+    "The code counts an empty size as zero, and the developer finds this normal",
+    "Inspectors leave the size empty when ice hides a crack",
+    "They never talk about empty sizes"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A hidden crack has an empty size, the code reads zero, and the bridge gets a low risk. The developer does not know what empty means, and the inspector does not know what the code does.",
+  "confidence": 0.94,
+  "inferredConcept": "A fault at the border of two kinds of knowledge passes separate reviews when nobody shares the assumption.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the code counts an empty crack size as zero, and this looks normal to him", "Inspectors leave the size empty when ice hides a crack", "The two never talk about empty sizes"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The app ranks risk by crack width, with the widest crack on top", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 20 bridges all had a crack size", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The app lists the bridges from narrow at the top to wide at the bottom, as the inspector did, and he accepted this order. The wide cracks then stand below the narrow ones.", "answer": "A", "removedByText": false, "resolvedBy": "The inspector sorts from wide to narrow, which agrees with the highest risk on top" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The inspector sorted from narrow to wide and saw the same order in the app. A wide crack then stands below a narrow one, and he approved it.", "assumptions": ["The first bridge of his order stands on top"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup puts the highest risk on top, and his check covers the order by width. The words \"from narrow to wide\" weaken this reason.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A loss of data can show only after many saves.", "assumptions": ["The test of the saving missed it"], "contradictsScenario": true, "standing": "wrong", "reason": "The developer tested the saving.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each reviewer holds one half of the fact, and they never put the halves together.", "assumptions": ["A size of zero gives a low risk"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup shows why each check misses this fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An open page can exist beside a login that works.", "assumptions": ["The test of the login did not cover direct access"], "contradictsScenario": true, "standing": "wrong", "reason": "The developer tested the login, and nothing suggests a hole.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["from narrow to wide cracks, and the app gives the same order"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The bridge with the highest risk stands on top\" conflicts with \"from narrow to wide cracks, and the app gives the same order\". The second sentence puts the narrow cracks first. A player who takes it literally sees a wide crack below a narrow one in an order that the inspector approved, which supports answer A. In that order a size of zero also stands near the top, which conflicts with answer C.",
+      "recommendation": "Write \"from wide to narrow cracks\" in the setup."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "hhjcauLBAX8a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A blind developer says that a table plan from an AI assistant is wrong. The cause is either that her request did not carry her wish, or that she did not follow the result correctly. Which single question lets me tell these apart, when I can see the request and the plan?",
+  "inferredObjective": "The player picks a neutral question about the concrete error, and compares its answer with the evidence at hand to locate the cause.",
+  "givenInformation": [
+    "The developer says that the plan is wrong",
+    "The two candidate places are the statement of the wish and the reading of the result",
+    "I have the request and the finished plan",
+    "I can ask only one question"
+  ],
+  "explanationOnly": ["The findings come from studies from 2025"],
+  "selectedAnswer": "D",
+  "selectedReason": "A concrete guest, a seen table and a wanted table can be compared with both documents. If the plan already has the guest at the wanted table, she misread the result. If the plan does not, and the request does not state the wish, the request is the place.",
+  "confidence": 0.88,
+  "inferredConcept": "To separate two causes, ask for the observed and the expected result, and do not ask a question that assumes one cause.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["You have her request and the finished plan in front of you", "She has time for one question", "in which of the two places"],
+  "assumedKnowledge": ["A good diagnostic question asks for the actual and the expected result, and it does not presuppose the cause"],
+  "assumptions": [
+    { "text": "I can compare her answer with the request and the plan", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A question that presupposes one place cannot test between the two", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The plan really is wrong, so the reading of the result cannot be the cause, and only the request is left to examine", "answer": "C", "removedByText": false, "resolvedBy": "Words in the question that say that she possibly misread a correct plan" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second run shows if the error is stable or random, which is a usual first step with an AI assistant.", "assumptions": ["Variation between runs tells the request from the reading"], "contradictsScenario": false, "standing": "wrong", "reason": "A repeat or a change of the plan fits both places, so it separates nothing.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It asks directly about one of the two known troubles and gives a detail about the view.", "assumptions": ["The trouble was in the views"], "contradictsScenario": false, "standing": "wrong", "reason": "It assumes the second place. A hard view does not show that this error came from it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The plan is wrong, so the wish probably did not reach the assistant, and she knows which part was hard to say.", "assumptions": ["The trouble was in the request"], "contradictsScenario": false, "standing": "wrong", "reason": "It assumes the first place. A part that was hard to say can still be right in the request and in the plan.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It gives one checkable error, and the two documents then show where the wish was lost.", "assumptions": ["The request and the plan are at hand"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question whose answer has a different meaning for each place when it is held against the request and the plan.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["in which of the two places this plan went wrong"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"in which of the two places this plan went wrong\" do not fit the second place. If she had trouble to follow the result, the plan can be correct and only her reading of it is wrong. The player must read the sentence again to see that a correct plan is one of the possible outcomes, and a literal reader drops the second place and leans to answer C.",
+      "recommendation": "Ask which of the two troubles is behind her complaint, so that a misread but correct plan is an open possibility."
+    }
+  ],
+  "verdict": "reword"
+}

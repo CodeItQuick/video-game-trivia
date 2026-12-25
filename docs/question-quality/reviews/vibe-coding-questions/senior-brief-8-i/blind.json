@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool did not see that the walls in the photo are crooked"
+        },
+        {
+          "label": "B",
+          "text": "The tool did not limit each round to one change"
+        },
+        {
+          "label": "C",
+          "text": "The tool did not know that the crooked walls had to stay"
+        },
+        {
+          "label": "D",
+          "text": "The tool did not draw the walls in the way that its instructions asked"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A manager who reads the warning trusts the AI less"
+        },
+        {
+          "label": "B",
+          "text": "A manager who ignores the warning misses critical flaws"
+        },
+        {
+          "label": "C",
+          "text": "A manager who learns to program needs no warning"
+        },
+        {
+          "label": "D",
+          "text": "A manager who gets the warning notices the critical flaws"
+        }
+      ]
+    }
+  ]
+}

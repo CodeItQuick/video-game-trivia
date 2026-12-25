@@ -48,7 +48,7 @@ export type Measures = {
     firstAttempts: Measure;
     transferAfterMiss: Measure;
     sameQuestionRepeats: Measure;
-    delayedOnNewScenario: Measure;
+    delayedOnNewQuestion: Measure;
     delayedOnSameQuestion: Measure;
 };
 
@@ -87,7 +87,6 @@ type Attempt = {
     // Why no measure can use the answer.
     problem: Exclusion | undefined;
     isReworded: boolean;
-    isScenarioMet: boolean;
     sinceQuestion: number | undefined;
     sinceObjective: number | undefined;
     sinceMiss: number | undefined;
@@ -147,7 +146,6 @@ measure can use still shows the player the question, so it counts as met. It is 
 */
 function attemptsOf(events: readonly PlayerAnswer[], places: ReadonlyMap<string, Place>): Attempt[] {
     const questions = new Map<string, { at: number; version: string | undefined }>();
-    const scenarios = new Set<string>();
     const objectives = new Map<string, number>();
     const misses = new Map<string, number>();
     return events.map(event => {
@@ -155,7 +153,6 @@ function attemptsOf(events: readonly PlayerAnswer[], places: ReadonlyMap<string,
         const since = (time: number | undefined): number | undefined => time === undefined ? undefined : at - time;
         const place = places.get(event.questionKey);
         const objectiveId = place?.objectiveId;
-        const scenario = JSON.stringify([objectiveId, place?.scenarioId]);
         const met = questions.get(event.questionKey);
         // A row from before the history holds no text, so its version is not known.
         const version = place && event.source !== 'earlier' ? versionOf(event, place) : undefined;
@@ -165,14 +162,12 @@ function attemptsOf(events: readonly PlayerAnswer[], places: ReadonlyMap<string,
             objectiveId,
             problem,
             isReworded: met?.version !== undefined && met.version !== version,
-            isScenarioMet: scenarios.has(scenario),
             sinceQuestion: since(met?.at),
             sinceObjective: since(objectives.get(objectiveId ?? '')),
             sinceMiss: since(misses.get(objectiveId ?? '')),
         };
         if (objectiveId !== undefined) {
             questions.set(event.questionKey, { at, version });
-            scenarios.add(scenario);
             objectives.set(objectiveId, at);
             if (!problem && !event.isCorrect) {misses.set(objectiveId, at);}
         }
@@ -181,12 +176,14 @@ function attemptsOf(events: readonly PlayerAnswer[], places: ReadonlyMap<string,
 }
 
 /**
-Why the answer is not on a scenario that is new to the player, or undefined when it is.
+Why the answer is not on a question that is new to the player, or undefined when it is.
+Another question of the same scenario is new, because a scenario holds one question in each
+tier, with other facts and another key.
 */
-function notNew({ problem, isReworded, isScenarioMet, sinceQuestion }: Attempt): Exclusion | undefined {
+function notNew({ problem, isReworded, sinceQuestion }: Attempt): Exclusion | undefined {
     if (problem) {return problem;}
-    if (sinceQuestion !== undefined && !isReworded) {return 'repeat';}
-    return isScenarioMet ? 'cosmetic-duplicate' : undefined;
+    if (sinceQuestion === undefined) {return undefined;}
+    return isReworded ? 'cosmetic-duplicate' : 'repeat';
 }
 
 const notRepeat = ({ problem, sinceQuestion }: Attempt): Exclusion | undefined =>
@@ -203,7 +200,7 @@ function firstAttempt(attempt: Attempt): Judgment {
     return exclusion ? { exclusion } : { elapsedMs: attempt.sinceObjective };
 }
 
-// A new scenario is never the one that was missed, so each earlier miss is on a different scenario.
+// A new question is never the one that was missed, so each earlier miss is on a different question.
 function transfer(attempt: Attempt): Judgment {
     const exclusion = notNew(attempt) ?? (attempt.sinceMiss === undefined ? 'no-earlier-miss' : undefined);
     return exclusion ? { exclusion } : { elapsedMs: attempt.sinceMiss };
@@ -240,7 +237,7 @@ const measuresOf = (attempts: readonly Attempt[]): Measures => ({
     firstAttempts: measure(attempts, firstAttempt),
     transferAfterMiss: measure(attempts, transfer),
     sameQuestionRepeats: measure(attempts, repeat),
-    delayedOnNewScenario: measure(attempts, attempt => delayed(notNew(attempt), attempt)),
+    delayedOnNewQuestion: measure(attempts, attempt => delayed(notNew(attempt), attempt)),
     delayedOnSameQuestion: measure(attempts, attempt => delayed(notRepeat(attempt), attempt)),
 });
 

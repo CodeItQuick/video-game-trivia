@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BZpTbrMBvgAp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A sign that a part began is weaker than proof that it works, so end a check with one real piece of work that needs every part.",
+    "situation": "A clinic moves its nightly backup to a new storage provider. The backup tool reports \"job finished\" each morning. The old provider closes on Friday, and the manager must decide whether the new backups can replace the old ones.",
+    "action": "Do not accept the \"job finished\" message. Restore one patient record from the new backup and open it before the old provider closes.",
+    "difference": "The task is to accept a backup and not to start an app on another machine. The deciding fact is that a finished job does not prove a usable copy, and no service start or clean machine is involved.",
+    "stopsWhere": "The real action has a permanent effect, such as a payment to a supplier. One real action then does harm, and the explanation gives no safe substitute.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A saved score needs the app and the database to answer, and the empty machine has nothing from your earlier work\" supports both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The build, the word \"started\", the laptop and the saved score are all in the displayed answers. No letter or position names an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: the saved score makes both parts answer, and the empty machine removes help from earlier work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The log answer uses the correct machine, so it is the most tempting. The text answers it: \"The word \"started\" in the log says that a part began, and not that it can answer.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the sentence that starts \"In the 2026 test\" reports results, and its figures match the claim. The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the seven models and the 136 deployment tasks. The Docker, Compose and Kubernetes detail does not change which check the player must choose.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"End each clean start with one real action in the app\" is a practical habit and not a score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the app, the database and the empty machine of the judges. That a laptop can hold packages or a running database is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that readiness was the largest failure stage and does not say why the models failed there.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea, \"A part that started is not always ready\". The second gives the deciding facts, the saved score and the empty machine.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a start signal is not proof of work decides what to do with a \"job finished\" message from a backup tool.", "suggestedFix": "" }
+  ]
+}

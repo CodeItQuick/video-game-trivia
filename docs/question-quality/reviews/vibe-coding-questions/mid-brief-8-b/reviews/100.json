@@ -1,0 +1,106 @@
+{
+  "questionKey": "V5hnlJrMdYfm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You can test and release one of two versions of a photo app. Which plan follows the study that favors Compose and also tests with the grandparents' own large-text phones?",
+  "inferredObjective": "The player can use a general study result to choose a version and still test it with the real users and their settings.",
+  "givenInformation": [
+    "The AI built one version with Jetpack Compose and one with an older layout method.",
+    "Four students with normal text size found no fault in either version.",
+    "The grandparents use the largest text size.",
+    "In a 2026 study, AI-generated Compose screens were more accessible than those with other layout methods.",
+    "There is time to test and release one version."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The number of students."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The study favors the Compose version. The known fact about the grandparents is their text size, and only a test on a grandparent's phone includes it. This plan has both parts.",
+  "confidence": 0.98,
+  "inferredConcept": "General evidence guides the choice of an option, and a test with the real users confirms it for their conditions.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "AI-generated screens in Compose were more accessible",
+    "The grandparents who need the app set their phones to the largest text size",
+    "uses both the study result and what you know about the grandparents"
+  ],
+  "assumedKnowledge": [
+    "A large text size can break a layout that works at normal size."
+  ],
+  "assumptions": [
+    {
+      "text": "The grandfather in the test has the largest text size on his phone.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The sentence about the phones of the grandparents."
+    },
+    {
+      "text": "The result of the study applies to this app as a reason to prefer Compose.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The question tells the player to use the study result."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A test with a real user on her own phone is stronger evidence for this app than a general study.",
+      "assumptions": [
+        "The plan does not have to use the study."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question demands the use of the study result, and that result favors the other version.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It follows the study, and more testers can find faults that four students missed.",
+      "assumptions": [
+        "Students show the problems that the grandparents have."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nothing in this plan uses the text size of the grandparents, which the question demands.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It takes the version that the study favors and tests a real task at the text size of the real users.",
+      "assumptions": [
+        "The grandfather uses his normal phone settings."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan that includes both items that the question names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It follows the study, and enlarged pictures seem to copy what a person with large text sees.",
+      "assumptions": [
+        "An enlarged picture behaves like a screen with a large text setting."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An enlarged picture keeps the same layout, but a large text setting moves and cuts text in the running app.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question names the two items that the plan must use: \"both the study result and what you know about the grandparents\". Answer A takes \"the older version\", so it drops the study at once. Answer B has only \"ten more students\", so it drops the grandparents at once. Only answer D is a wrong answer that a person with some knowledge can pick, because \"enlarge pictures\" looks like a large text size.",
+      "recommendation": "Do not name the two items in the question. Ask which plan gives the grandparents the best chance of an app that they can use, so that the player must find for themselves that both the study and the text size matter."
+    }
+  ],
+  "verdict": "reword"
+}

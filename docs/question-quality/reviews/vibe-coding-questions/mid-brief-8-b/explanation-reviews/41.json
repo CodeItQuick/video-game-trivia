@@ -1,0 +1,26 @@
+{
+  "explanationKey": "kI39LL/Z9jHh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A new attempt differs from the last one only when it brings a new fact. New words for the old facts are a repeat.",
+    "situation": "A security reviewer rejects a developer's request for access to production data, because the request does not say which records are necessary. The developer plans to send it again with a more polite and longer text, but still without the records.",
+    "action": "Do not send the new text yet. Find out which records are necessary and add them, or choose another way, such as test data.",
+    "difference": "The task is to get a decision from a person, not to repair software with an AI. The deciding fact is a missing item that the reviewer named, and not an error text that was already sent.",
+    "stopsWhere": "It gives wrong advice when chance or outside conditions decide the result, such as a download that failed in a short network fault. The same attempt with no new fact can succeed there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A request is a repeat when it adds no new fact\" is the general form of the marked answer, and \"the same text in new words\" applies it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the third and fourth requests, the error text, the file and the tickets, all of which are displayed. \"The other three answers\" names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the difference: the third request carried the error text that the second lacked, and the fourth leaves the AI with \"the same facts as before\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the same result reads that the third request \"also asked for the tickets\", so that property does not separate the two.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It mentions no study or measurement.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Without an evidence entry, there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name the new fact before the next request, and to change the method if there is none.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the error text came after the second repair, went into the third request, and is the same in the fourth. The advice to open the file adds no fact about its content.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported, so none receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one defines a repeat by the absence of a new fact. Sentence two gives the fact that sets the third request apart, the error text with the file name.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test for a new fact tells the developer not to send the access request again in better words.", "suggestedFix": "" }
+  ]
+}

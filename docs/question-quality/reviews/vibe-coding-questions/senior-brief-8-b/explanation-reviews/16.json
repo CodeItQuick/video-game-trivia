@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OHEWm2eMfjtE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Something that you use can arrive only as a companion of another thing, and a new version of that thing can stop the delivery. So name each thing that you depend on.",
+    "situation": "A shop plans to move from an old hosting plan to a new one next month. The old plan includes a daily database backup that nobody ordered separately. The contract of the shop lists only \"web hosting\", and the new plan does not mention backups.",
+    "action": "Before the move, list each service that the shop relies on, order the backup by name, and check it on a new account that has nothing from the old plan.",
+    "difference": "The task is to plan a change of supplier before a failure, and not to read two install logs. The deciding fact is a service that is absent from a contract, and no software version is part of it.",
+    "stopsWhere": "It gives no advice when each dependency is named and fixed but two of them conflict with each other.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"color-kit came along with chart-kit 4 in March\" and the July result with chart-kit 5 say the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the one-line list, the two logs and the two laptops that the player sees, and it identifies each wrong idea by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The list names only chart-kit, so color-kit had to come with it. The version of chart-kit is what changed between the two installs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a color-kit that was there before, it points to the log: March says \"added\", so the package \"was not on the laptop before\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research result is claimed anywhere in the paragraph.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence entry, there is no limit to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to list each package that the app uses, fix the versions, and install on an empty machine.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The logs, the constant list and the missing package are in the setup. That the laptop of the builder still has the March packages follows from the app that starts there, and the answer does not need it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It describes how package installs work, which is knowledge of the subject. No finding of a study needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a package can bring others and that a new version can stop this. The second sentence gives the deciding fact that the list names only chart-kit.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an unnamed companion also protects a backup that came only as a part of an old hosting plan.", "suggestedFix": "" }
+  ]
+}

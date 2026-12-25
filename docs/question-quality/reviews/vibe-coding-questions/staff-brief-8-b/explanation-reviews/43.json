@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sQI+7ea+Vb2M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When two things each work alone but fail in turns together, look for one thing that both need, and not for a fault inside each of them.",
+    "situation": "Two nightly jobs run on one server, a backup and a report. Each job finishes when it runs on a night without the other. On nights with both, the job that starts later stops with an error. Two engineers each want to rewrite the job of the other.",
+    "action": "Do not rewrite either job. Look for what both jobs hold, such as a locked file or a database table, and change how they share it. Then test both on one night.",
+    "difference": "The work is the operation of scheduled server jobs, and the choice is between two rewrites and a change to the sharing. The deciding fact is the record of nights with one job and nights with both, not a comparison of page versions after AI repairs.",
+    "stopsWhere": "It gives the wrong advice when one part must run after the other because it needs its output. Then the order is a true dependency, and nothing is taken.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the first part takes something that the second part needs too\" is the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The solo test, the order, the corrected title and the long wait are all in the setup. \"The same place on the page\" has the words \"such as\", so it is an example and not a displayed fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It builds the cause from two observations: each part works alone, and the first one to start works while the second one does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Separate faults do not fit, because they also appear when a part is alone\" refutes the idea of one fault in each part.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to stop after the second swap, to give the AI the two observations, and to \"ask for one repair that makes both work\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each reason goes back to the setup, which says that the second part stays dead, that a solo part works and that the title is still correct.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here. The cause that it gives is the diagnosis of the site fault.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"Two faults that take turns are often one conflict between two parts\", and then gives the deciding fact that each part works alone.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea sends an operator to a shared lock when two nightly jobs stop each other, with no page and no AI repair.", "suggestedFix": "" }
+  ]
+}

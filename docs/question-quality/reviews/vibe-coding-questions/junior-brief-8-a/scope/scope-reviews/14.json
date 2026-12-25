@@ -1,0 +1,100 @@
+{
+  "questionKey": "W6zqLMFB7fEB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"A cook who cannot program\" wants an app.",
+      "inEvidence": "\"learners without programming knowledge\", 50 learners and 36 non-major students.",
+      "standing": "match",
+      "explanation": "The cook is a person with no programming knowledge who builds with an LLM, as in the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app has three parts that depend on each other, and the cook must choose the first request.",
+      "inEvidence": "Learners had to \"turn a task into requests the model could act on\".",
+      "standing": "match",
+      "explanation": "The choice of a request for one part is a case of the change from a task to requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A first request for part one, with visible amounts, lets the cook check the input of the other parts.",
+      "inEvidence": "The studies measured who could develop software, and what predicted that success.",
+      "standing": "wider",
+      "explanation": "The claim supports work in parts. It says nothing about which part comes first, or about a check of the output between parts. The setup also gives the three parts to the player, so the measured ability is already done.",
+      "suggestedFix": "Give the whole app as one wish with no parts, and ask which first request takes one part that the AI tool can build alone."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A request for one part helps the cook.",
+      "inEvidence": "A better ability to break a task into parts goes with more success.",
+      "standing": "match",
+      "explanation": "Both favor work in parts over one large request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small app, and no promise that the cook succeeds.",
+      "inEvidence": "ChatGPT of 2023, an experiment that its authors call limited, and a study in which technical expertise predicted success.",
+      "standing": "match",
+      "explanation": "The question does not say that work in parts replaces technical knowledge, so these limits do not change the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The request \"lets the cook check\" the amounts.",
+      "inEvidence": "Moderate grade for a prediction of success.",
+      "standing": "match",
+      "explanation": "The question says only that a check becomes possible, which is visible from the option that shows each amount. It does not state that the app will be correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A visible result of part one makes a check possible.",
+      "inEvidence": "An ability score \"predicts\" success.",
+      "severity": "none",
+      "explanation": "The question does not say that work in parts causes success. It asks which output the cook can see and check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One cook selects a request.",
+      "inEvidence": "Predictions for groups of learners.",
+      "severity": "none",
+      "explanation": "No success or failure is predicted for this cook.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The request \"lets\" the cook do a check.",
+      "inEvidence": "A predictor of success, not a guarantee.",
+      "severity": "none",
+      "explanation": "The question states a possibility and gives no rate or guarantee.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The app does not exist yet.",
+      "inEvidence": "Differences between learners.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person who cannot program builds a small private app.",
+      "inEvidence": "Learners and non-major students with ChatGPT.",
+      "severity": "none",
+      "explanation": "The cook is close to the studied learners, and the question does not extend the result to professionals or to enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

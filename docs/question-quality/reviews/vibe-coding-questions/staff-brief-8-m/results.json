@@ -1,0 +1,90 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203367548",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:58:44.227Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "tags": [
+        "Whole-App Generation",
+        "Equal Scores"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how a gap of one point can grow into a gap of three checks.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "\"each one gives the correct result\" shows that no function error exists that can add up."
+        }
+      ],
+      "inferredObjective": "A player who answers correctly can tell that a benchmark of isolated functions does not measure how the pieces of an app work together.",
+      "inferredConcept": "A test of isolated units gives no evidence about the integration of those units.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "short tasks that ask for one function",
+        "You run each of its functions alone, and each one gives the correct result"
+      ],
+      "assumedKnowledge": [
+        "Correct functions can still fail when they are combined."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "tags": [
+        "Iteration & Repair",
+        "Open Checks"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The long wait is the time in which the agent works, so a reminder must come during or before that work.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "\"a turn of the agent ended quickly\" and \"pauses of minutes between turns\" put the wait after the work."
+        }
+      ],
+      "inferredObjective": "A player who answers correctly can place a prompt in a workflow at the point where the knowledge exists and is not yet lost.",
+      "inferredConcept": "Capture information at the moment it becomes known, before an interruption erases it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The long waits were pauses of minutes between turns",
+        "People see a change when the turn ends, and only then do they know which check it needs",
+        "before the long wait"
+      ],
+      "assumedKnowledge": [
+        "The next message of a person starts a new turn, so it comes after the pause."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

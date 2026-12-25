@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JP6YUwA77HDr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Data that belongs to one user but sits in one shared place is correct only while users take turns. When their steps mix, the later value replaces the earlier one, so test with mixed steps.",
+    "situation": "A nightly export job writes its rows to the fixed file export.tmp and then uploads that file. It always ran one time per night. From next week, two departments start the job themselves, at any hour.",
+    "action": "Expect one run to replace the file of the other before the upload. Give each run its own file, and start two runs that overlap before the change goes live.",
+    "difference": "The task is to prevent a fault in a planned change to a batch job, and not to explain a wrong list. The deciding fact is a fixed file name together with overlapping runs, and not the order in which two visitors typed.",
+    "stopsWhere": "It gives the wrong advice for data that must be shared, such as the list of free hours. Separate copies for each visitor would then allow two bookings of one hour.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"keeps the data of the current visitor in one shared place\" and \"his name replaced hers\" describe an app that remembers one typed name for everybody.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ana, Ben, ten o'clock, eleven and the demo are displayed, and the other lists are introduced with \"If the app\", so the player sees that they are not the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the steps: Ben typed after Ana, his name replaced hers, and each later pick went to Ben, \"also the hour that Ana picked\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Ben is on the list two times, which suggests a double save. The text answers that a second save \"would show ten o'clock two times, and Ana at eleven\", which is not the list.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research, so advice cannot pass for a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence claim, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"let two people go through the steps at the same time, and mix the order of their steps\" is a concrete test for the next app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That no second person typed between the steps of the demo follows from \"one person at a time booked\" in the setup. The order of typing and picking is there too.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The replaced name is how such software works, and no study result receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states that one shared place works \"only while people take turns\". The second gives the deciding fact, that Ben typed his name after Ana.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule on shared data and mixed steps decides what to change in an export job with a fixed file name, which has no visitors, names or form steps.", "suggestedFix": "" }
+  ]
+}

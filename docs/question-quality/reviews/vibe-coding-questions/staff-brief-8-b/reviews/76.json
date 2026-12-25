@@ -1,0 +1,39 @@
+{
+  "questionKey": "CYAbFV/Uv/iV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The age limit went from 16 to 18, and only the page changed. Two old tests fail, for ages 17 and 18. For each one, is the test out of date or is the page wrong?",
+  "inferredObjective": "The player can compare each failed test with the current requirement and separate an obsolete test from a real defect.",
+  "givenInformation": [
+    "The old rule accepted people from age 16",
+    "The new rule accepts people from age 18",
+    "The AI changed only the page",
+    "Test 1 expects a welcome at 17, and it fails",
+    "Test 2 expects a welcome at 18, and it fails"
+  ],
+  "explanationOnly": ["The months of the changes"],
+  "selectedAnswer": "A",
+  "selectedReason": "The new rule refuses a person of 17, so test 1 expects the old behavior. The new rule accepts a person of 18, so the page is wrong when test 2 fails.",
+  "confidence": 0.98,
+  "inferredConcept": "Judge a failed test against the current requirement before you change the test or the code.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Accept people from age 18", "a person of 17 and expects a welcome", "a person of 18 and expects a welcome"],
+  "assumedKnowledge": ["\"From age 18\" includes 18"],
+  "assumptions": [
+    { "text": "\"From age 18\" includes a person of 18.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests are unchanged and passed before the change of the page.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only the expectation of test 1 conflicts with the new rule. Test 2 agrees with it, so the page breaks the rule at 18.", "assumptions": ["The limit includes 18"], "contradictsScenario": false, "standing": "defensible", "reason": "Each half follows from a comparison of the test with the new request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both tests passed before the new code, so the new code caused both failures.", "assumptions": ["Each old test still states a valid rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The page is right to refuse a person of 17 under the new rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One test is old and one shows a defect, and a quick reader can link 17 with the defect.", "assumptions": ["The club still accepts people of 17"], "contradictsScenario": true, "standing": "wrong", "reason": "It reverses the two tests, because 17 is now refused and 18 is accepted.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both tests come from March, and nobody updated them after the rule changed.", "assumptions": ["A test from before the change is always out of date"], "contradictsScenario": true, "standing": "wrong", "reason": "The expectation of test 2 is still true under the new rule, so the page is not right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

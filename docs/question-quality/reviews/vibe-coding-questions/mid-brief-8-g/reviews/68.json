@@ -1,0 +1,97 @@
+{
+  "questionKey": "v432rbLE/b+E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two students have untested AI-built apps and different computer science grades. What can a teacher reasonably decide when the grades are the only evidence?",
+  "inferredObjective": "The player uses a group-level predictor to set the order of checks, and does not use it as a verdict on one app.",
+  "givenInformation": [
+    "Mara and Leo each rate their own app eight out of ten.",
+    "They write equally well, and Mara has the higher computer science grade.",
+    "In a study of 100 students, a higher grade of this kind went with better results.",
+    "Nobody tested the two apps."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of students in the study"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The grades give only a likelihood. That is enough to choose which app to test first, because the test then supplies the facts. The other decisions need the test result itself.",
+  "confidence": 0.94,
+  "inferredConcept": "A statistical predictor can set the priority of an inspection, but it cannot replace the inspection.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "a higher grade of this kind went with better results in such work",
+    "Nobody tested the two apps yet.",
+    "on the grades alone"
+  ],
+  "assumedKnowledge": [
+    "An association in a group does not settle a single case",
+    "A test order is a low-risk decision that weak evidence can guide"
+  ],
+  "assumptions": [
+    {
+      "text": "No test result exists for either app.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that nobody tested the two apps yet."
+    },
+    {
+      "text": "A tendency among 100 students permits exceptions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the most probable outcome that the grades predict.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a decision that rests on the grades alone, and answer A states which app works better as a fact."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The study links grades to results, and writing skill is equal, so Mara's app is the better bet.",
+      "assumptions": ["The group tendency holds for this pair"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The grades make this likely, but they do not establish it. A test of the two apps must decide.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Both gave the same rating, so the student with the better grade is probably the one who judged correctly.",
+      "assumptions": ["Grades show the accuracy of a self-rating"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The study covers results and not self-ratings, and no measured quality exists to compare with the ratings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The teacher must start somewhere, and the grades point to the app with the higher risk.",
+      "assumptions": ["Both apps get a test in the end"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "An order of tests needs only a likelihood, and a wrong guess is corrected by the tests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The higher grade went with better results, so Mara's app needs less control.",
+      "assumptions": ["A good grade gives enough safety for a release"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A tendency does not exclude faults in one untested app, and a shop app can harm customers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

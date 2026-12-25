@@ -1,0 +1,44 @@
+{
+  "questionKey": "6tFDnv6A+EE9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One part drops empty months, and the other assigns months by position. With March and August empty, where does the September amount land?",
+  "inferredObjective": "The player can trace data through two parts with different assumptions and predict the visible error.",
+  "givenInformation": [
+    "The import starts in January and leaves out a month with no sales.",
+    "The chart assigns the first amount to January, the second to February, and so on.",
+    "March and August had no sales."
+  ],
+  "explanationOnly": [
+    "Each part passed its check alone.",
+    "An AI tool built the parts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The list is January, February, April, May, June, July, September. September is the seventh amount, and the seventh place is July.",
+  "confidence": 0.99,
+  "inferredConcept": "Two parts that are each correct can fail together when one drops gaps and the other relies on position.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it leaves out a month with no sales",
+    "puts the first amount above January, the second above February, and so on",
+    "no sales in March and in August"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "All other months up to September had sales.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The connection adds no correction between the two parts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A missing month moves the later amounts by one place.", "assumptions": ["Only one gap counts before September."], "contradictsScenario": true, "standing": "wrong", "reason": "March and August are both before September, so the shift is two places.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two amounts are absent before September, so it moves from place nine to place seven.", "assumptions": ["The other months have sales."], "contradictsScenario": false, "standing": "defensible", "reason": "The count of the list gives place seven, which is July.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two empty months move the amounts by two places.", "assumptions": ["A gap pushes the later amounts to the right."], "contradictsScenario": true, "standing": "wrong", "reason": "A month that is left out makes the list shorter, so later amounts move to earlier months.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each part passed its check, so the connected result is right.", "assumptions": ["The amounts carry the names of their months."], "contradictsScenario": true, "standing": "wrong", "reason": "The chart uses the order of the amounts and not the name of the month.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "iYZBRbOFycuj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A request for accessibility reduces faults but does not remove all barriers. What do you do next with a page that nobody tried?",
+  "inferredObjective": "The player keeps a useful accessibility request and still tests the result with a screen reader before release.",
+  "givenInformation": [
+    "You asked for a page that blind customers can use.",
+    "The page has labels, and nobody tried it.",
+    "Such requests lowered the number of faults in a study.",
+    "Some barriers for screen readers stayed.",
+    "Screen readers read a page aloud."
+  ],
+  "explanationOnly": ["The year of the study", "The names of the two AI tools in the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "The request lowered the faults, so it stays. Some barriers remained, so a person must try the page with a screen reader, which is the meaning of \"by ear\".",
+  "confidence": 0.96,
+  "inferredConcept": "An instruction that improves the output does not replace a test of the output.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["lowered the number of accessibility faults", "Some barriers for screen readers", "stayed", "nobody tried it yet"],
+  "assumedKnowledge": ["A test with a screen reader finds barriers that labels alone do not remove."],
+  "assumptions": [
+    { "text": "The study result applies to this shop page.", "kind": "stated", "changesAnswer": false, "resolvedBy": "The setup says \"such requests\" and names the same AI." },
+    { "text": "\"By ear\" means with a screen reader and without a look at the screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The setup describes screen readers as programs that read aloud." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It keeps the part that worked and looks for the barriers that stayed.", "assumptions": ["The purchase is done with a screen reader."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses both halves of the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person who adds labels controls each one, and the AI left barriers.", "assumptions": ["The request has no value."], "contradictsScenario": true, "standing": "wrong", "reason": "The request lowered the faults, and the page already has labels.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request works, and the labels show that the AI followed it.", "assumptions": ["Labels are enough for a blind customer."], "contradictsScenario": true, "standing": "wrong", "reason": "Barriers stayed after such requests, and nobody tried this page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If one request lowers the faults, a second one can lower them more.", "assumptions": ["A second request removes the barriers that stayed."], "contradictsScenario": false, "standing": "wrong", "reason": "The result says nothing about a repeated request, and the second version is also without a test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["try to buy something by ear"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"try to buy something by ear\" needs a second read. \"By ear\" is an idiom for music or for work without a plan, and the answer does not mention the screen reader that it means.",
+      "recommendation": "Say that you try to buy something with a screen reader."
+    }
+  ],
+  "verdict": "reword"
+}

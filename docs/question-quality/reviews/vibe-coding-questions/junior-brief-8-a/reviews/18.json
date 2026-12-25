@@ -1,0 +1,39 @@
+{
+  "questionKey": "Zv8/x63sBZE3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A new dashboard shows customers that nobody at the gym put in. What do you do to learn if it can show real customers of the gym?",
+  "inferredObjective": "The player recognizes invented sample data and can test an app with a known record of their own.",
+  "givenInformation": [
+    "An AI tool built the dashboard.",
+    "On its first day it shows twelve customers with names, photos and payments.",
+    "Nobody at the gym entered or imported a customer."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The twelve customers cannot be from the gym, so a check on them says nothing about real data. A record that you enter and then find shows that real data reaches the dashboard.",
+  "confidence": 0.97,
+  "inferredConcept": "To test if a system uses real input, enter a known value and look for it in the output.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Nobody at the gym has entered or imported a customer yet", "works with the data of your gym"],
+  "assumedKnowledge": ["AI tools often fill a new screen with invented sample records."],
+  "assumptions": [
+    { "text": "The twelve customers are sample data and not records of the gym.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that nobody entered or imported a customer." },
+    { "text": "The app has a way to enter a customer.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the dashboard stores its data, so a reload is enough.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"the data of your gym\" exclude a check that uses only the twelve invented customers." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same customers on a second device suggest that the data comes from a shared place.", "assumptions": ["The twelve customers belong to the gym."], "contradictsScenario": true, "standing": "wrong", "reason": "Sample records inside the code of the page also appear on each device.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reload shows if data survives, which is a usual first check of storage.", "assumptions": ["Records that stay are real records."], "contradictsScenario": true, "standing": "wrong", "reason": "Fixed sample records return after each reload, so the result is the same with or without real storage.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Payments that agree with the total show that the dashboard calculates correctly.", "assumptions": ["Correct sums mean correct sources."], "contradictsScenario": true, "standing": "wrong", "reason": "Invented payments can add up perfectly and still have no link to the gym.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only you know the record that you enter, so its appearance proves the path from input to dashboard.", "assumptions": ["The dashboard has an input for customers."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that brings data of the gym into the app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

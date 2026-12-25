@@ -1,0 +1,132 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202710976",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:56:09.960Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "tags": [
+        "Builders & Skills",
+        "Missing Words"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The barrier is any earlier failure to be specific, so the request that admits an omission fits",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks which next request fits, and the text defines the barrier as a failure to use terms that the model can act on"
+        }
+      ],
+      "inferredObjective": "The player can recognize a request that depends on a private meaning of a word, and tell it from requests that state a rule.",
+      "inferredConcept": "A correction helps only when it states the hidden definition. A stronger form of the same ambiguous word does not.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "to say what they wanted in terms that the model can act on",
+        "For her, a repair is finished when the customer has paid"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "tags": [
+        "Checking Unread Code",
+        "Repair Time"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Eight models each answer 40 prompts, so there are 320 scripts",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says \"all 40 scripts\""
+        }
+      ],
+      "inferredObjective": "The player can select the rate of correct results, not the rate of files that load, to estimate the repair work.",
+      "inferredConcept": "A file that a program accepts is not a file with the right content, so acceptance does not reduce the expected correction work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "1 of 80 scripts was fully correct",
+        "Suppose that the share of fully correct scripts is the same as for that prompt",
+        "repairs each faulty script in one hour"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "tags": [
+        "Builders & Skills",
+        "Two Aims"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Professionals are responsible for delivered code, so they write each correction themselves.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The customer 'accepts every label that meets the rules', the tool corrects 'without help', and the deadline is tonight."
+        }
+      ],
+      "inferredObjective": "The player sets the share of work of an AI tool by the goal of the people: a result or practice.",
+      "inferredConcept": "Automate a step when the result is the goal, and keep it manual when practice of that step is the goal.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The tool can find a broken rule and correct it without help",
+        "must deliver tonight",
+        "they want to practice code repair themselves"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    }
+  ]
+}

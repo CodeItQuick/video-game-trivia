@@ -1,0 +1,46 @@
+{
+  "questionKey": "wBNT5FJ+dm/q",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test showed that AI models do better when they add to a stable existing app than when they start with nothing. A choir with no code can get a working member list from another choir. Which way to build its three-part app matches that test result?",
+  "inferredObjective": "The player can carry a benchmark result over to a real plan, and sees that a working app from someone else can serve as the stable base.",
+  "givenInformation": [
+    "In a benchmark, AI models extended a stable reference app more easily than they built the same app from zero.",
+    "The choir needs a member list, event sign-up and a photo page.",
+    "The choir has nothing yet.",
+    "A neighbor choir offers a copy of its member list.",
+    "That member list works and nobody changes it now."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and the size of the difference."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The offered member list works and does not change, so it plays the role of the stable reference app. The AI then extends it with two parts, which is the condition that went better in the benchmark. The other three plans begin from zero.",
+  "confidence": 0.96,
+  "inferredConcept": "Give an AI model a stable, working base to extend in place of a start from nothing.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "easier to extend a stable reference app than to build the same app from zero",
+    "offers a copy of its member list, which works and which nobody changes now"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The copied member list is stable in the sense of the benchmark.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that it works and that nobody changes it now." },
+    { "text": "The copy includes code that an AI model can extend.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The result supports work in steps, so a new first part can become the base for the rest.", "answer": "B", "removedByText": true, "resolvedBy": "The benchmark compares a stable app with a start \"from zero\", and a new member list is itself a start from zero while a working one is on offer." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The copy is a working base that stands still, and the AI only adds event sign-up and the photo page. That is extension, which the benchmark found easier.", "assumptions": ["The copy includes code that the AI can extend."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan in which the AI extends something that already works.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One small part first gives the AI a base for the next two, and the choir gets a list that fits its own needs.", "assumptions": ["A freshly generated list is as stable as the one on offer."], "contradictsScenario": false, "standing": "wrong", "reason": "Its first step is the harder condition of the benchmark, and it turns down a list that already works.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One request lets the AI design the three parts together, and repairs are then changes to an existing app.", "assumptions": ["The first result is good enough to act as a base."], "contradictsScenario": false, "standing": "wrong", "reason": "It builds the whole app from zero, and an app with failures is not a stable reference.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models vary, so three attempts raise the chance that one app is good.", "assumptions": ["The benchmark compared models or repeated attempts."], "contradictsScenario": true, "standing": "wrong", "reason": "The reported result compares two starting points, not several models. Each of the three attempts still starts from zero.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0AQl811amojR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A fresh start drops the good rules that collected in the old version together with the bad ones, unless a person carries the good ones over.",
+    "situation": "A team wants to replace an old payment module with a new and shorter one. The old code has many odd conditions. One of them, added after a customer complaint, stops a second charge when a user presses the button twice. The specification of the new module does not mention it.",
+    "action": "Before the switch, go through the odd conditions of the old module and move each one that still applies, such as the stop for a second charge, into the new specification.",
+    "difference": "The task is to plan a code replacement before a fault appears, not to explain a fault in a plan. The deciding fact is a safeguard that lives only in old code and not a line in a request to an AI.",
+    "stopsWhere": "It gives no help when the new fault comes from something that the old version never handled, such as a new type of customer. No old rule exists there to take over.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the six new lines do not hold that rule\" says the same as the marked answer about the missing old correction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Line 9, the 20 lines, the six lines, the 12 dogs and the door are all displayed. The number 14 is the 15 kennels minus the empty one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the chain: single kennels came only with line 9, the new request lacks that rule, so dogs can share again.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who blames a forgetful tool it says \"The tool did not forget a rule, because nobody gave it that rule this time\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to read the old corrections before a restart, to take over each one that is still true, and not to return to the long request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says what the six lines do: they list dogs and kennels and keep the door empty. The absence of the rule from line 9 follows from that description.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives causes only for the fault in the scenario, and there is no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the loss of correct rules in a fresh request, and the next sentence gives line 9 and the six lines without the rule.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a restart loses good rules decides what to do before old payment code is replaced.", "suggestedFix": "" }
+  ]
+}

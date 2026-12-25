@@ -1,0 +1,100 @@
+{
+  "questionKey": "99aWZUdYKhye",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An office worker who cannot read query code.",
+      "inEvidence": "Non-experts who check generated database queries, 'with no significant gap by expertise'.",
+      "standing": "match",
+      "explanation": "A worker without query skill is a non-expert, and the claim says that expertise made no significant difference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool explains each step in a sentence, and the worker can correct a step.",
+      "inEvidence": "'interactive step-by-step explanations' in SQLucid, and editable step explanations in a 2023 study.",
+      "standing": "match",
+      "explanation": "The setup describes the same kind of aid. The move to 200 monthly queries is marked as an expectation: 'You expect the same result'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part of the queries that people got right, and the part that stays wrong.",
+      "inEvidence": "Accuracy rose from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The remaining 15 percent of 200 queries is 30. This is the complement of the measured accuracy.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "85 percent right, up from 48 percent.",
+      "inEvidence": "Accuracy rose from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The start value, the end value and the rise agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A 2024 study of such a tool, used as the basis for a plan.",
+      "inEvidence": "A research prototype with models of 2024, and small studies.",
+      "standing": "match",
+      "explanation": "The setup gives the year and the word 'study'. The lesson is that errors remain, and a player who applies it stays careful.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 30' wrong queries that 'your plan still expects'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for an expected number under a stated assumption and not for a guaranteed one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'SQLucid, a 2024 user study', with accuracy compared 'against 56 and 67 percent for two earlier correction methods'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "People with such a tool got more queries right.",
+      "inEvidence": "'with interactive step-by-step explanations, accuracy rose from 48 to 85 percent'.",
+      "severity": "none",
+      "explanation": "The setup reports the study result, and the study compared methods.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One worker, with a monthly total of 200 queries.",
+      "inEvidence": "An average accuracy of the participants.",
+      "severity": "none",
+      "explanation": "The question asks what the plan expects and does not say that this worker will reach 85 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "15 percent of the queries stay wrong.",
+      "inEvidence": "85 percent accuracy.",
+      "severity": "none",
+      "explanation": "The rate stays a rate, and the answer uses the word 'about'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed query is explained.",
+      "inEvidence": "Accuracy over the study tasks.",
+      "severity": "none",
+      "explanation": "The question gives no reason for a specific error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A new tool of the same kind, in ordinary office work.",
+      "inEvidence": "One research prototype.",
+      "severity": "none",
+      "explanation": "The setup separates the study tool from the new tool and calls the transfer an expectation, so it does not say that all such tools reach 85 percent.",
+      "suggestedFix": ""
+    }
+  ]
+}

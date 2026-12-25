@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UOVBuh5iFGOU",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A part that copies its data takes over each error of its source, so check that the result of the source is correct, and not only present, before you build the copy.",
+    "situation": "A clinic has a sheet that converts the weight of a patient from pounds to kilograms. A nurse saw a number in the kilogram column. The next task is a dose calculator that reads this column.",
+    "action": "Convert a few known weights by hand and compare them with the kilogram column before the dose calculator is built.",
+    "difference": "The source is a unit conversion and the next part calculates with the value instead of a copy of it. The reference is an independent calculation, because no list of correct values exists.",
+    "stopsWhere": "It gives no advice when the next part takes no data from an earlier part, for example a new contact page, because then no source decides the order of the checks.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A comparison with your price list tests this\" names the marked action and supports it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The copied amount, the price page that only \"shows an amount\", the calendar tests and the list of fields are all in the displayed text. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"a wrong price becomes a wrong receipt\", and the amount was seen but not proved correct.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the rule that both must match reads that \"two equal amounts can both be wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and its advice does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Find the part that the next part copies from, and check its result first\" is a practical step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the receipt copies its amount and that the price page was opened one time. The price list comes from the marked answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one joins the fact \"The receipt copies its amount\" to the idea that the error goes with the copy. Sentence two adds that the amount was only seen, not checked.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea to check the source before its dependent part decides the order of work for a dose calculator that reads a conversion column.", "suggestedFix": "" }
+  ]
+}

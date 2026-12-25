@@ -1,0 +1,100 @@
+{
+  "questionKey": "GGBtQhS4895R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three new developers without accessibility training",
+      "inEvidence": "Developers without accessibility training, with 20 novice developers in the controlled study",
+      "standing": "match",
+      "explanation": "Both the missing training and the low experience are in the claim and its boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant writes a placeholder text and tells the developers to replace it",
+      "inEvidence": "The assistant suggests manual steps, such as replacing placeholder alt text",
+      "standing": "match",
+      "explanation": "The setup describes the exact example that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The placeholder is still in the page, and the screen reader says it",
+      "inEvidence": "Developers skip the replacement of placeholder alt text",
+      "standing": "match",
+      "explanation": "A skipped replacement leaves the text in place. The setup itself says that a screen reader says the hidden text aloud.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developers do not do the step that the assistant names",
+      "inEvidence": "They skip the manual steps it suggests",
+      "standing": "match",
+      "explanation": "The behavior is the same: advice is given and not followed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Developers who act like those in a 2025 study of novices",
+      "inEvidence": "GitHub Copilot, small samples of 16 and 20, one research group",
+      "standing": "match",
+      "explanation": "The setup names the study and its novices, and the condition ties the answer to them. The missing tool name does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The visitor hears the sentence six times, if the developers act like those in the study",
+      "inEvidence": "Moderate grade, with no rate for how often the step was skipped",
+      "standing": "match",
+      "explanation": "The \"if\" makes the skipped step a premise, so the answer follows from it and does not claim a rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The visitor hears the sentence because it is still in the page",
+      "inEvidence": "Placeholder alt text is not replaced",
+      "severity": "none",
+      "explanation": "The \"because\" is the working of the page that the setup explains. It does not say why developers skip the step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The behavior of three developers",
+      "inEvidence": "A tendency in a group of novices",
+      "severity": "none",
+      "explanation": "The question assumes that these three act like the studied group. It does not say that they surely do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Novice developers skipped manual steps in a study",
+      "inEvidence": "They skip the manual steps it suggests",
+      "severity": "none",
+      "explanation": "The setup reports the study in the past tense and has no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "What a visitor hears on one page",
+      "inEvidence": "Studies of developers, not scores of systems",
+      "severity": "none",
+      "explanation": "No measured difference between systems is used to explain a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "New developers with an AI assistant",
+      "inEvidence": "Novice developers with GitHub Copilot",
+      "severity": "none",
+      "explanation": "The group stays novices. The assistant in the story behaves like the studied one, and nothing is said about all assistants.",
+      "suggestedFix": ""
+    }
+  ]
+}

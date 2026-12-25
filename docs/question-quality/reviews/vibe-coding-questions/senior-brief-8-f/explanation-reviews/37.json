@@ -1,0 +1,26 @@
+{
+  "explanationKey": "MTyYPifCuU+a",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Proof that a check is blind to a fault shows that the fault is possible, not that it is present, so inspect the thing itself before you call it faulty.",
+    "situation": "You learn that the nightly backup job reports success also when the disk is full and it writes an empty file. A colleague wants to tell the customers that last month's backups are lost.",
+    "action": "Do not announce a loss yet. Open or restore the backups of last month to see if they hold data, and then report what you find.",
+    "difference": "The task is to decide on a message to customers, and the deciding fact is a status report that ignores an empty file. The question asks for the statement that goes past two passes of a picture test.",
+    "stopsWhere": "It gives wrong advice when a wait for the inspection is dangerous, such as a blind smoke alarm in an occupied building, because action must then come before proof of a fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'The colleague who speaks of a fault in the original says more', which selects the marked statement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The copy, the Delete button, the two passes and the claims of the four colleagues are all displayed, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that 'Neither pass pressed a button in the original, so it can work well or badly', which leaves the claimed fault without support.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The statement on a dead button in the original is shown to be within the evidence: the test does not look at Delete, so 'A dead button can pass'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses only the experiment in the setup and reports no published research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Evidence is empty for this question, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name what a test cannot see and to 'check that part before you call it broken'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The picture comparison, the removed code and both passes are in the setup. The deletion of an entry is a proposed next step and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains why the test missed the broken copy from the way the test works, and no study result gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that a gap shows 'where a fault can hide' and not that one is there, and then gives the broken copy that the test did not see.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a possible and a present fault decides what to do about a backup job with a blind status report.", "suggestedFix": "" }
+  ]
+}

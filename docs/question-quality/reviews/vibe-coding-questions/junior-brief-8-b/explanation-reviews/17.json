@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ctMOsNdQpKv5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "What a screen shows directly after an action is not proof that the change was stored. A fresh read, best from another place, shows what is stored.",
+    "situation": "A developer corrects 300 customer records in a database console. The console shows the corrected rows, but the transaction is still open. A colleague is about to start the monthly export, which reads the committed records.",
+    "action": "Do not trust the rows in the same console. Read the records again from a second connection, and start the export only when the corrected values appear there.",
+    "difference": "The task is to decide if a dependent job can start, and not to locate a lost profile edit. An open transaction decides it, and no connection is missing.",
+    "stopsWhere": "If the second device reads an old copy from a cache, it shows the old value although the change is stored. The principle then reports a loss that did not occur.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The open page showed what she typed\" and \"cannot have left it\" both place the address on the open page of the phone.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The missing connection, the reload, the next day and the old address are all in the setup, and no answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: without a connection the address cannot leave the phone, and a display is \"a different thing from a stored address\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that \"some apps do keep a list for later sending\", then points to the online phone and the old stored address. A player can conclude that no list was sent.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"reload the page after a change, and then look for the change on a second device\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses comes from the setup. The behavior of a reload and of an offline list is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause of a finding is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact, \"no connection\". Sentence two gives the idea that a shown value is not a stored value.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a shown and a stored value decides the case of the open database transaction, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

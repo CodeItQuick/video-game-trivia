@@ -1,0 +1,7 @@
+{
+  "questionKey": "s1RKfTGnyxdy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to correct a changed fact in a project note together with each sentence that depended on it. The text tests this, because the clinic count and the rule of \"exactly three fields\" must change and the card sentence must not. The answers are edits to the file, so practical application fits. The player reasons from the stated rule and from the common knowledge that a booking must name its clinic.",
+  "flags": []
+}

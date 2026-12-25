@@ -1,0 +1,108 @@
+{
+  "questionKey": "BcVHyny5Upe3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Helpers know the households and the rules but read code poorly. Which single extra view lets them find the step of the query that makes the error?",
+  "inferredObjective": "The player can choose a check that uses the domain knowledge of the reviewers and shows the intermediate results.",
+  "givenInformation": [
+    "The helpers know each household and the three rules.",
+    "They come from a first programming course.",
+    "The query applies the rules one after the other, and some households on its list are wrong.",
+    "Students from such a course understood AI code in about one third of 160 cases.",
+    "The screen has room for one more view."
+  ],
+  "explanationOnly": [
+    "The number of cases in the study."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A helper compares the households after each rule with what she knows about them. The first step where a wrong household stays, or a right one disappears, is the faulty rule. This needs no code.",
+  "confidence": 0.96,
+  "inferredConcept": "Show the intermediate results in terms that the reviewer knows, so that domain knowledge can locate a fault.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "know each household and the three rules",
+    "applies the rules one after the other",
+    "understood what AI code does in about one third of 160 cases",
+    "see at which rule the query goes wrong"
+  ],
+  "assumedKnowledge": [
+    "An explanation from an AI can differ from what its code does."
+  ],
+  "assumptions": [
+    {
+      "text": "The helpers read code about as well as the students in the study.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The explanation of the AI can describe the intended rule and not the real behavior.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The fault is in the code, and a split by rule makes each part short enough for a person with one course.",
+      "assumptions": [
+        "The helpers understand the short parts."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Such readers understood AI code in only about one third of the cases, so most helpers do not find the fault there.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The helpers know the households, so they see at once which one does not belong after a certain rule.",
+      "assumptions": [
+        "The data includes the facts that the rules use."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It shows the real effect of each rule in a form that the helpers can judge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The helpers know the rules, so they can compare a plain sentence with the correct rule.",
+      "assumptions": [
+        "The sentence describes what the query really does."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sentence can be correct while the query is wrong, so it does not show the real step that fails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A strange drop in the count points quickly to a rule, and three numbers fit on the screen.",
+      "assumptions": [
+        "The helpers know the correct count after each rule."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A count does not show which households stay. It can look normal while the wrong ones are in it, and the helpers know households and not totals.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "They all come from a first programming course"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"They all come from a first programming course\", the word \"They\" follows \"the three rules for a delivery\" and \"each household\". The reader must look back to see that it means the helpers.",
+      "recommendation": "Replace \"They\" with \"The helpers\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:26:34.175Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "tags": [
+        "Checking Unread Code",
+        "Same Device"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player sees that many passes in one environment say nothing about a different environment.",
+      "inferredConcept": "Repeated passes under one condition are not evidence for an untested condition.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "on the same kind of laptop",
+        "on her phone and cannot reach the order button",
+        "Other shop pages work on her phone"
+      ],
+      "assumedKnowledge": [
+        "A page can have a different layout on a phone screen."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

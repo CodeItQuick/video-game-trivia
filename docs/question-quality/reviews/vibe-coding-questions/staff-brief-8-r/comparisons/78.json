@@ -1,0 +1,7 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to test the explanation of the AI against the request and then choose the repair. The blind one only adds the result, which is to repair the code and not the request. The text tests this: the reason about members sounds clear, but the request already covers Mia through her valid card number. The answers are four actions, so practical-application fits.",
+  "flags": []
+}

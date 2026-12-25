@@ -1,0 +1,33 @@
+{
+  "questionKey": "d20P7QcmIFiJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One page is slow only above 100 rows, and the AI measures every page with 20 rows. What do the measured times look like?",
+  "inferredObjective": "The player can predict that a test which does not meet the trigger condition does not show the fault.",
+  "givenInformation": ["The stock page needs nine seconds only above 100 rows", "In all other cases a page opens in one second", "The AI knows only that something is slow and has the whole project", "The AI fills each list with 20 rows and measures all 40 pages"],
+  "explanationOnly": ["The reason in the code for the slow long list"],
+  "selectedAnswer": "B",
+  "selectedReason": "Twenty rows is below the limit of 100, so the stock page falls under the other cases and opens in one second like the rest.",
+  "confidence": 0.97,
+  "inferredConcept": "A fault that depends on a condition stays hidden when the test does not create that condition.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["only when the list has more than 100 rows", "In all other cases, a page opens in one second", "20 invented rows"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "A page with 20 rows opens in one second", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The speed in the measurement of the AI follows the same rule as in normal use", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI has the code of the stock page, so it can find the slow part.", "assumptions": ["The code changes the measured time"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the measurements, and with 20 rows the stock page takes one second.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No list passes 100 rows, so no page is in the slow case.", "assumptions": ["The one second rule holds for each page"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated limit and the stated one second give equal times for all 40 pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Load time often grows step by step with the rows, so a small delay can remain at 20 rows.", "assumptions": ["The delay grows gradually from the first row"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives one second for every case at or below 100 rows, so no small delay remains.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A project of 40 pages is large, and size can slow an app.", "assumptions": ["The project size slows each page"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that pages open in one second outside the one slow case.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

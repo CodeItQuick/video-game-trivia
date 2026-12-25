@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yTfwkdEpG0sN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a percentage is a share of the total, the known part is the remaining share, so divide the known part by that share and do not add the percentage to it.",
+    "situation": "A freelancer must receive $800 for a job. The marketplace keeps 20% of the price that the customer pays. The freelancer must enter the customer price.",
+    "action": "Treat the $800 as the other 80% of the price and enter $1,000. A price of $960 adds 20% to the known part and leaves only $768.",
+    "difference": "The task is to set a price and not to plan an amount of work. The deciding fact is a fee that somebody takes from the full price, and not a rate of repeated work.",
+    "stopsWhere": "A sales tax of 20% on the net price is a share of the known part. There the addition is correct, and a division by 80% gives a wrong amount.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the 60 new prompts are the other 60%, so the total is about 100\" gives the marked answer, and each other total is rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 60 goals, the 40% share, the totals 60, 85 and 150 and the goal about the paper are all on the screen. The 254 prompts are a detail of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the calculation: 40% are repeats, so the 60 first prompts fill the other 60% of the total.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked 85 reads that this plan \"adds 40% to the new prompts\" and that only about 30% of that total are repeats.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets its own sentences with sessions, prompts and share. The total is called \"a rough plan and not a forecast for each app\", so it does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the seven sessions, the 254 prompts, and that the share was true \"for some of the builders and not for all\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to calculate from the correct base, and to \"count the prompts that repeat a goal\" and look for the cause.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the 60 goals, the definition of a repeat, the share and the instruction to plan with it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why builders repeated prompts. It only tells the player to look for the cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea about a share of a total, and the second applies it to the 40% and the 60 new prompts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the base of a percentage also decides which price covers a fee that is taken from the full price.", "suggestedFix": "" }
+  ]
+}

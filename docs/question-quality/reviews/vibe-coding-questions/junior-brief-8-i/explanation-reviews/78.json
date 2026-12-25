@@ -1,0 +1,26 @@
+{
+  "explanationKey": "h5BWeLN2/Sa6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The feeling that a problem is clear does not show that the problem is solved or that the solution comes quickly. Only the change and a repeated test show it.",
+    "situation": "After an outage, an AI tool writes a report that everybody in the team finds clear. The lead wants to close the incident today. Nobody changed the configuration that the report names, and nobody sent the failed request again.",
+    "action": "Keep the incident open. Change the configuration, send the same request again, and close the incident only if it succeeds.",
+    "difference": "The task is to decide if an incident can close, and not to find the belief behind a time plan. The deciding fact is that no change and no repeated request exist, and not a result about repair speed.",
+    "stopsWhere": "It gives no advice when understanding is itself the goal, such as a training session about past outages. No repair follows there, so a repeated input measures nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A clear error is not yet a quick repair\" says that the belief in the marked answer is false, which is what the question asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes the words of Mia and uses the six programs from the setup. GPT-4 and the 106 students appear only as the study behind the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the step from \"I understand it\" to \"I need half the time\", and then the one faster program of six that speaks against this step.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that explanations are clearer is in the plan, but the text says that it \"is not false here, because the students say the same\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result starts with \"In a 2024 study of 106 students\" and matches the claim of 1 in 6 tasks. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the number and type of participants, the model and the count of tasks are all given. A player can see that this is one study of students.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"make the change, and repeat the input that failed\" before the error counts as solved.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The clearer errors, the single faster repair and the quote come from the setup. The remarks about her view of the code and of practice are read from her quote.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that repairs were faster in only one task and does not say why the explanations failed to help in the others.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates clarity from speed, and the second gives the decisive step in the words of Mia. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a clear problem and a solved one decides that an incident with a clear report but no change stays open.", "suggestedFix": "" }
+  ]
+}

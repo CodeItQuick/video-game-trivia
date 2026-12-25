@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GLkxz8H34Wkl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A score is about only the work that the tested tool did itself. Work that something else did for the tool needs its own trial.",
+    "situation": "A vendor reports that its AI reads invoices with 96 percent correct fields. In the vendor test, clerks first scanned, straightened and sorted the pages. Your warehouse has phone photos of crumpled invoices, and no clerk will prepare them.",
+    "action": "Do not apply the 96 percent to the photos. Give the AI a sample of unprepared phone photos and check the fields that it returns.",
+    "difference": "The task is data extraction from documents and not the build and deployment of an app. The deciding fact is that people prepared the input before the tool, and not that a platform ran the output after it.",
+    "stopsWhere": "It gives no advice when the tool did all the work in the test but the users or the tasks were of another kind. Then no work is left out, and the score can still fail to apply.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a small booking page that the model puts on the server \"tests this step directly\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The platform, the 71 percent, the office staff, the expert and the list of steps are all in the displayed text. GPT-4o is a detail of the study and not a claimed part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"a platform did the server work, so the 71 percent says nothing about a model that must do that work\". The marked trial makes the model do that work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the written steps that staff read, it says \"A list of steps that reads well can still fail on the real server\". It also rejects the hired expert and the requests on the platform.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is introduced with \"In the study\", and the conclusion follows with \"so\". The advice starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the model and the platform type: \"from 2025, and it used GPT-4o on a function-as-a-service platform\". The 14.55 percent of another platform changes nothing for the choice of a trial.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask what a test did for the tool, and put that work into your own trial\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the platform did all the server work and that the model must set up the office server. No new scenario fact carries the argument.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why 71 percent of the requests worked or why people scored higher. It says only what the number does not cover, and the claim states that deployment was abstracted away.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a score covers only the work of the tested tool. Sentence two gives the deciding fact that a platform did the server work.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle decides a trial of an invoice reader whose test used pages that clerks prepared, which is another task with another deciding fact.", "suggestedFix": "" }
+  ]
+}

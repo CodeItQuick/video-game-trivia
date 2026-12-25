@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/PXGsxmKfSJc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A group with other reasons cannot speak for the group that you serve, also when the two look alike in one respect.",
+    "situation": "A company wants to know why small customers cancel its invoice service. It has 40 exit interviews, all with large customers who left after a merger. Small customers never had an interview, and they pay the same price per invoice.",
+    "action": "Do not use the 40 interviews as the reason of the small customers. Interview some small customers who canceled.",
+    "difference": "The task is to explain lost customers, not to choose a first feature. The deciding fact is a merger that small customers do not have, not a level of programming experience.",
+    "stopsWhere": "It is too strict when the matter does not depend on the reasons of a group. A crash that a professional reports also occurs for a shop owner, so that report counts for both.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the owners belong to the group \"that wrote no chat\" and that the reasons differ, so the count is none.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten chats, the students, the professionals and the three survey groups are on the screen. The reason of each group is added as a survey finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It maps the owners to non-developers, the students to novices and the others to professionals, and then shows that their reasons are not the same.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It addresses the two student chats directly: they are \"not a small sample of the owners, although both groups are new to code\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasons of the groups are introduced with \"In the 2026 survey\", and the text says that the survey \"does not say which feature an owner needs\". The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one survey and its year, and it limits the result to reasons and not to features. The separate literature review in the boundary does not change the count.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to count how many writers \"are the people who will use the result\" and then to ask one of those people.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the owners never programmed, that the students learn to program and that the three groups had different reasons. That is enough for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Accessibility, learning and work use are the content of the claim itself. The text does not say why the groups have these reasons.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about groups with different reasons. The second mentions the survey only to give the deciding fact that the owners wrote no chat.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea also rejects interviews with large customers as an explanation for small ones, which is a different decision.", "suggestedFix": "" }
+  ]
+}

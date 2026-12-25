@@ -1,0 +1,109 @@
+{
+  "questionKey": "xlWpWmaF9LqK",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app and the shop owner have different ideas of \"late\". The question asks which sentence gives the AI tool the owner's exact rule.",
+  "inferredObjective": "The player can replace a vague business word with a concrete example that has a day and a time.",
+  "givenInformation": [
+    "The shop closes at 6 pm",
+    "The owner gives people one more hour",
+    "The app calls a rental late from midnight",
+    "A missing drill appears only the next day",
+    "The owner cannot program"
+  ],
+  "explanationOnly": [
+    "An AI tool fills an undefined word with a common default"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Closing time of 6 pm plus one hour is 7 pm on the due day. Only this sentence states that moment, and it leaves nothing for the tool to guess.",
+  "confidence": 0.96,
+  "inferredConcept": "Define an ambiguous term of the business with a concrete example",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "His shop closes at 6 pm, and he gives people one more hour",
+    "The app calls a rental late from midnight"
+  ],
+  "assumedKnowledge": [
+    "An AI tool does not know a private rule that the request does not state"
+  ],
+  "assumptions": [
+    {
+      "text": "The extra hour starts at closing time",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A rental is due by closing time of its due day",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI tool generalizes the example of the drill to all rentals and days",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The word \"late\" in answer B already means after closing at 6 pm, so one hour late is 7 pm",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"The app calls a rental late from midnight\", so the tool counts the hour from midnight."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Rental shops commonly have a grace period, so the tool can use the usual meaning of the trade.",
+      "assumptions": ["All rental shops share one rule, and it is the rule of this shop"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sentence gives no time, and the 6 pm closing and the extra hour belong to this shop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It contains the extra hour that the owner gives, and it applies to each rental.",
+      "assumptions": ["The tool knows that late starts at 6 pm"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It uses the word late to define late. The app counts from midnight, so the rental appears at 1 am.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The list appears too late, and this sentence moves it in the right direction by the hour of the owner.",
+      "assumptions": ["The list is wrong by one hour"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One hour before midnight is 11 pm, and the shop calls the rental late at 7 pm.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One example with a due day and an hour gives the tool the exact limit, and the owner can check it later.",
+      "assumptions": ["The tool applies the example to other rentals"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "7 pm on the due day is exactly closing time plus the extra hour.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A, B and C are commands (\"Use the word late\", \"Show a rental\"), and answer D is a statement (\"A drill due Monday is late\"). The different grammar makes D stand out a little.",
+      "recommendation": "Give the four answers one grammar, for example start D with \"Show a drill due Monday\" or make the other three statements about when a rental is late."
+    }
+  ],
+  "verdict": "keep"
+}

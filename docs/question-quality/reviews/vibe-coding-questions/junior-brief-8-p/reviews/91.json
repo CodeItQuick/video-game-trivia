@@ -1,0 +1,40 @@
+{
+  "questionKey": "4gphPvZGexpV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three of the five months on a chart were filled in, not measured. Which claim rests only on what the door counter measured?",
+  "inferredObjective": "The player separates measured points from interpolated points and accepts only a claim that the measured points support.",
+  "givenInformation": [
+    "The chart shows 900 visits in March and 1,300 in July.",
+    "The counter was broken only in April, May and June.",
+    "The code drew a straight line across the broken months.",
+    "The page does not tell the reader about the filled months."
+  ],
+  "explanationOnly": ["The page does not say that the months are filled in."],
+  "selectedAnswer": "C",
+  "selectedReason": "March and July are the only months with a working counter, and 1,300 is more than 900. Each other statement needs a value for April, May or June.",
+  "confidence": 0.97,
+  "inferredConcept": "Interpolated values are not evidence about the period that they fill.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The door counter was broken only in April, May and June", "from 900 in March to 1,300 in July"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The counter worked in March and in July.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The word \"only\" in the sentence about the broken counter." },
+    { "text": "A straight line between two points carries no measurement of the months between them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the chart shows, not what the counter measured.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"does the counter support\", and the setup says that the counter was broken." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The line climbs in each month, and both ends of it are real counts.", "assumptions": ["The filled months follow the straight line."], "contradictsScenario": true, "standing": "wrong", "reason": "No count exists for April, May or June, so a fall in one of them stays possible.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The midpoint of 900 and 1,300 is 1,100, which is a fair estimate for May.", "assumptions": ["An estimate counts as support from the counter."], "contradictsScenario": true, "standing": "wrong", "reason": "The counter was broken in May, so the number comes from the drawn line.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both months have a real count, and the count for July is higher.", "assumptions": ["The counter worked in both months."], "contradictsScenario": false, "standing": "defensible", "reason": "The claim uses only the two measured months.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The chart is smooth, and a sudden drop shows as a dip.", "assumptions": ["The smooth line reflects real counts."], "contradictsScenario": true, "standing": "wrong", "reason": "The smooth part is drawn by the code, so it hides any drop in April or May.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

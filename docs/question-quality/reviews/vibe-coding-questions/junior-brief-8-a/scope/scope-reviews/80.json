@@ -1,0 +1,100 @@
+{
+  "questionKey": "8DdAnd/MvkSQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three students who let an AI tool write their ticket shop.",
+      "inEvidence": "78 AI-native learners who built with Cursor.",
+      "standing": "match",
+      "explanation": "Students who let the tool write the whole shop are learners who \"let the AI write freely\". That they work as three does not take the case out of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The shop works, the tool is closed, and the students must change a price themselves.",
+      "inEvidence": "Code that works, and \"a maintenance task during an AI blackout\".",
+      "standing": "match",
+      "explanation": "\"Today the tool is closed\" is the blackout, and the price change is a short maintenance task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The students cannot tell which of nine places to change, because they did not learn the code.",
+      "inEvidence": "77 percent failed the maintenance task without the AI, against 39 percent with an explanation gate.",
+      "standing": "match",
+      "explanation": "A guess at the places is a visible form of failed maintenance. The claim does not report a separate measure of understanding, but the lower failure with an explanation gate supports missing understanding as the likely reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Free AI writing without learning the code leads to trouble with a later change.",
+      "inEvidence": "Free writers failed more often than builders with an explanation gate.",
+      "standing": "match",
+      "explanation": "In both, less explanation at the build goes with worse maintenance later.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small change on one day, in a shop that is in use.",
+      "inEvidence": "\"Short tasks, not months of upkeep\", Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "The price change is a short task, and the question makes no statement about long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely reason\".",
+      "inEvidence": "Moderate grade, 77 percent against 39 percent.",
+      "standing": "match",
+      "explanation": "The wording leaves room for the builders who passed the task without a gate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" and \"a 2026 mixed-methods study finding non-technical users blocked at maintenance\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing knowledge of the code is the likely reason for the guess.",
+      "inEvidence": "A between-subjects experiment in which an explanation gate went with far fewer failures.",
+      "severity": "none",
+      "explanation": "The part of the claim that supports the answer comes from an experiment with a gate condition, so a likely cause is inside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team, with a request for the most likely reason.",
+      "inEvidence": "Failure rates of two groups.",
+      "severity": "none",
+      "explanation": "The question asks what is likely for the team and does not give the group rate as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\".",
+      "inEvidence": "77 percent failed, so some did not.",
+      "severity": "none",
+      "explanation": "The question does not say that each team that uses AI must guess.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The difficulty of three people is explained by what they did not learn.",
+      "inEvidence": "An experiment with people, not a score of systems over many tasks.",
+      "severity": "none",
+      "explanation": "No system failure is explained with a benchmark difference, and the question asks only for the likely reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with an unnamed AI tool.",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+      "severity": "none",
+      "explanation": "The case keeps the learners and makes no statement about all tools or about professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

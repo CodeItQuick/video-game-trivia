@@ -1,0 +1,44 @@
+{
+  "questionKey": "Qh4IEexu6oVX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The paper stock is computed from the sales list of the tool. Which error of the tool leaves the paper stock and the tool stock equal?",
+  "inferredObjective": "The player sees that a parallel run is blind to errors in the data that both sides share.",
+  "givenInformation": [
+    "Both stocks start correct and equal.",
+    "The staff enters each sale in the tool.",
+    "The tool writes a list entry and lowers its own stock.",
+    "The clerk lowers the paper stock from the list of the tool, without mistakes.",
+    "The two stocks are equal for each product every evening."
+  ],
+  "explanationOnly": [
+    "The shop wants to throw the paper away on Monday."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A sale that is absent from the list lowers neither the paper stock nor the tool stock. Both are wrong by the same amount, so they stay equal.",
+  "confidence": 0.98,
+  "inferredConcept": "A check that takes its input from the system under test cannot find an error in that input.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a clerk reads the sales list of the tool and lowers the paper stock by hand",
+    "Every evening, the two stocks are equal for each product."
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The clerk uses only the sales list of the tool and no other record of sales.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody counts the real products on the shelf in the week.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The list looks correct, so a person who reads only the list notices nothing.", "assumptions": ["Nobody compares the stocks."], "contradictsScenario": true, "standing": "wrong", "reason": "The paper goes down once and the tool goes down twice, so the evening comparison shows a difference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The sale is recorded, so the staff believes that the tool worked.", "assumptions": ["The recorded sale is enough evidence for the staff."], "contradictsScenario": true, "standing": "wrong", "reason": "The clerk lowers the paper for the listed sale while the tool stock stays, so the two differ.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The clerk never learns of the sale, and the tool does not subtract it either.", "assumptions": ["The list is the only source of the clerk."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fault that changes both stocks in the same way.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The total of all products is still equal, so a check of the total does not show the exchange.", "assumptions": ["The shop compares totals only."], "contradictsScenario": true, "standing": "wrong", "reason": "The comparison is made \"for each product\", so two products show a difference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

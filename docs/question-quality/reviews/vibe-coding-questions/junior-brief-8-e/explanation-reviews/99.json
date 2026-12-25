@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yAhHsL1g6e2F",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test by people who do not have the difficulty does not show that the difficulty is absent, so check the property itself.",
+    "situation": "A warehouse app plays a sound when a pallet is in the wrong place. Office staff tested it in a quiet room and all heard it. The workers wear ear protection beside loud machines.",
+    "action": "Do not rely on the office test. Measure the sound against the noise of the hall, and add a signal that a worker can feel or see.",
+    "difference": "The task is the plan of an alarm and not the diagnosis of a screen. The deciding fact is the noise and the ear protection, and not the color of a text.",
+    "stopsWhere": "It gives no advice when no measure exists for the property, for example if a joke in the text offends some users. Only the people themselves can then tell you.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The problem is the small difference between the gray and the white' is the marked answer in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed colors, the equal size, the testers and the drivers. Touch targets occur only in the research sentence.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the cause: the size is the same, only the color differs, and only the gray text is lost.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Small letters would 'also make the order number difficult to read', and the drivers can read that number.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The evaluations are named as the source of the contrast, touch target and screen reader problems, as in the claim. The advice before a release is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": false, "reason": "'Evaluations of AI design tools and website builders found contrast problems too' gives no year and no size. The boundary has five design tools in 2025 and three website builders in 2024, so a player can expect this from all present tools.", "suggestedFix": "Add the years and the numbers to that sentence: five AI design tools in 2025 and three website builders in 2024." },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'check the contrast of each text' before a release and not to rely only on testers who can read it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The colors, the equal size and the result of the testers are in the setup. That the drivers look at the screen follows from the words 'make out'.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the tools produce contrast problems.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give only the facts, the equal size, the different color and what the drivers can see. The idea that a text needs enough difference from its background comes in the third and fourth sentences.", "suggestedFix": "Start with the idea that a text is readable only when its color differs enough from the background, and then give the light gray on white." },
+    { "check": "transfers", "passes": true, "reason": "The last sentence, not to rely only on testers without the difficulty, decides the alarm in the loud hall.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "wpmMuavDMHmT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask when a change in a shared file takes effect in an open chat, from the pattern of turns and the moment of the read. The question goes from a change to its result, so prediction fits. The setup gives the lengths of one and nine minutes, so the player needs no result of a study from memory.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DS7qPzav6fEc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A trial gives no information about the stages that come after the point where it stopped.",
+    "situation": "A team rehearses a data migration of five steps on a copy. The rehearsal is canceled after step three because the meeting ends, with no errors so far. Step five switches the customers to the new database. The lead asks for approval of the real migration.",
+    "action": "Do not approve steps four and five on the basis of this rehearsal. Run a rehearsal that starts from the state after step three and goes through the switch.",
+    "difference": "The task is an approval before the event, not an explanation of a fault that already appeared. The deciding fact is that the switch of the customers was never rehearsed.",
+    "stopsWhere": "It does not help when the trial reached the faulty stage and still showed nothing, for example with a fault that needs many users at once. There the coverage of the stages is complete, and the conditions differ.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The game picks a winner only at the end, and the test on Monday stopped after ten turns\" supports the ending as the place of the fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Monday, Friday, the ten turns, the two players and the four complete games match the setup. The 3,330 projects are presented as an outside test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the moment when a winner is chosen to the moment when the test stopped, and that link is the reason.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea of a rare fault it says \"The fault is not rare, because all four complete games show it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is introduced by \"A 2026 test looked at 3,330 game projects\", and its two results are in the claim. The advice follows after \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the number of projects and the 14 models are given. The other two benchmarks in the boundary do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to list the rules, mark those that were seen at work, and start a game close to its end.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the stop after ten turns and the wrong winner in games played \"to the end\". That a winner is named at the end is common knowledge of games.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It states that rules and ending conditions \"were the hardest parts\" and gives no story about why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the idea about a test that stops early, and the second gives the end of the game and the stop after ten turns.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of stages that a trial never reached decides the approval of a half-rehearsed migration.", "suggestedFix": "" }
+  ]
+}

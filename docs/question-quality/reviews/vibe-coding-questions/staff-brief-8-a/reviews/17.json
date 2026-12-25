@@ -1,0 +1,103 @@
+{
+  "questionKey": "6laSJqsME1mb",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The owner tests 30 apps one after the other on one computer and installs each missing package for all of them. Does he record more, fewer or the same faulty apps as with a separate clean environment for each app?",
+  "inferredObjective": "The player can see that a shared environment that changes between tests hides faults in the later tests.",
+  "givenInformation": [
+    "Many of the 30 apps use the same packages.",
+    "The computer is empty at the start, and the apps start in turn.",
+    "He lists an app when a package is missing, and installs the package for the whole computer.",
+    "The study gave each app a clean environment of its own.",
+    "His apps have the same kinds of faults as those of the study."
+  ],
+  "explanationOnly": [
+    "The year of the study and its 300 apps.",
+    "The museum."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A package that he installs for one app stays on the computer. A later app that needs it and does not supply it starts anyway, so he does not list it.",
+  "confidence": 0.95,
+  "inferredConcept": "Tests that share state are not independent, and the repair of one case can mask the same fault in the next.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "many of them use the same packages",
+    "installs the package for the whole computer",
+    "a clean environment of its own"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "At least two apps miss the same package.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Apart from the environment, the owner starts each app with the same steps as the study, such as the install step of the app.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Words in the setup that say that he follows the start instructions of each app."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Each start is on a computer that was empty, so his method equals a clean environment.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"installs the package for the whole computer\" show that it is not clean for the later apps."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Apps on one computer can need different versions of one package and disturb each other, which separate environments prevent.",
+      "assumptions": ["Conflicts between versions occur and show as missing packages."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup mentions no conflicts, and he lists only an app with a missing package. The shared packages that it mentions act in the other direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An empty computer has none of the hidden packages of a developer, as in the study.",
+      "assumptions": ["The computer stays empty."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "After the first repair, the computer is not empty for the next app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each global install removes a possible failure of every later app that needs that package.",
+      "assumptions": ["Some missing packages are common to several apps."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the shared packages and the installs for the whole computer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "He is careful and records each stop, so no visible failure is lost.",
+      "assumptions": ["Each faulty app stops."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An app that finds a package from an earlier repair does not stop, so its fault stays unseen.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The words \"starts them in turn\" do not say if he first runs the install step of each app. If he does not, an app that names its packages correctly also lands on his list, and this adds apps that the study does not count. The mechanism of answer C stays the best one, but the net direction is then less certain.",
+      "recommendation": "Say that he follows the start instructions of each app."
+    }
+  ],
+  "verdict": "keep"
+}

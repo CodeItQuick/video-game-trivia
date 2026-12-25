@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RA8ZvJ0zepQh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Builders check the subject that they know, so each other kind of fault needs a person who knows it.",
+    "situation": "A lawyer builds a tool with AI that writes rental contracts. She read 30 contracts and all the words are correct. Next week, two assistants will edit the same contract at the same time, and nobody on the team knows how the tool stores edits.",
+    "action": "Before next week, name a person who knows data storage, and let that person test two edits at the same time. More contracts that the lawyer reads do not cover this.",
+    "difference": "The task is a plan of checks before use, and not an explanation of a fault that occurred. The deciding fact is two editors at the same time, and not a stranger who can read data.",
+    "stopsWhere": "It gives no advice about a kind of fault that nobody on the team can name, because you can assign a person only to a kind that you know.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The numbers are right and the access is wrong' supports the missing check of what other people can open.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The correct list, the formulas, the saved samples and the unit conversion are all displayed, and each other gap is discussed by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the symptom: a stranger holds correct data, so the fault is in the access, and she 'did not look at the page as a person from outside'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects the AI tool reads that it 'got only the formulas, so it had no samples to pass on'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'ask somebody who knows web pages to check who can open the data'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the list is correct and that the tool got only the formulas. That a chemist knows unit conversion well follows from her job and her 50 results by hand.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It has no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences stay with this case: the list of the stranger, and what 'the chemist checked'. They do not give the general idea that a check finds only the kind of fault that it looks for.", "suggestedFix": "Put that general idea in the first or second sentence, for example that a check of the results says nothing about who can open the data." },
+    { "check": "transfers", "passes": true, "reason": "The last sentence asks for a person for each kind of fault, and this decides who tests the contract tool.", "suggestedFix": "" }
+  ]
+}

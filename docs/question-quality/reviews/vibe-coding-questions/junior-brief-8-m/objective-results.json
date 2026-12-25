@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to turn the timestamps of a log into durations and to pick the conclusion that they support. The written one names that conclusion, the side on which the work waited. The blind one is wider, because it adds the rejection of causes that the log does not prove, which two wrong answers test. The text tests the written objective: the player adds turns of 2, 3 and 4 minutes and compares 9 minutes with the 94 minutes from 10:00 to 11:34. The question asks what shown data supports, so evidence-interpretation fits. The setup gives all the data and defines a turn, so the answer needs no study result and no special term.",
+      "flags": []
+    }
+  ]
+}

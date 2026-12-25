@@ -1,0 +1,176 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "explanationKey": "mlXuPZGETH8q",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check at the end of a chain tests each link together, so look at the point between the links before you blame one of them.",
+        "situation": "A clinic app must send a reminder by text message. A patient says that no reminder came. The developer wants the AI tool to rewrite the code that sends it. The account page of the message provider lists each message that it received from the app.",
+        "action": "Look at the list of the provider first. If the reminder is there, the app sent it, and the fault is in the delivery after that point.",
+        "difference": "The task is a message that goes out to a phone, not stored data that comes back to a page. The deciding fact is the record of a provider in the middle of a delivery, not a database value against a reload.",
+        "stopsWhere": "It gives no advice when nobody can see the point between the links, for example when the provider keeps no list. Then the end result is the only evidence.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "explanationKey": "SgtwJNf1liwf",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Two results can differ and both be correct when the request leaves a case open, so find the open case and decide it before you look for an error.",
+        "situation": "Two developers each ask an AI tool for a button that deletes a customer. One version also removes the old invoices of the customer. The other version keeps them. The request says only \"delete the customer\", and both buttons do what their code intends.",
+        "action": "Do not report either button as broken. Decide what must happen to the invoices, and write that in the request.",
+        "difference": "The task is a delete action with related records, not a calculation. The deciding fact is an unstated effect on other data, not an empty value in an average.",
+        "stopsWhere": "It does not help when the request does state the case and one result ignores it. Then one result is wrong, and a clearer request is not the repair.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "explanationKey": "rtW7Ll54Jm8b",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A likely cause is there in each failure and missing in each success. When several differences come together, change one at a time to separate them.",
+        "situation": "A nightly report is slow on Mondays and fast on other days. On Mondays the server also runs a backup, and the report covers three days and not one. The team can start both by hand on a Wednesday.",
+        "action": "On Wednesday, run the three-day report without the backup, and then the one-day report with the backup. Name the factor that is present in each slow run and absent in each fast run.",
+        "difference": "The task is a slow scheduled job and the design of two runs, not a conclusion about rejected files. The deciding fact is the overlap of a backup and a longer period, not the origin of a file.",
+        "stopsWhere": "It misleads when two factors cause the fault only together. Then each single change removes the fault, and neither factor alone is present as a full cause.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "explanationKey": "uLgetZ4eEKCc",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When people judge one identical result differently, more opinions do not settle it. A reference that is independent of the result and of the people does.",
+        "situation": "Two reviewers disagree if an AI translation of a safety notice is correct. Both read the same text, and neither speaks the target language well. The manufacturer publishes an official version of the same notice in that language.",
+        "action": "Do not ask a third reviewer for a vote. Compare the translation with the official version, sentence by sentence.",
+        "difference": "The task is the review of a translated text, not the check of a total. The deciding fact is an official text and the weak language skill of the reviewers, not a paper log and a memory of last year.",
+        "stopsWhere": "It gives no advice when the matter is a preference, such as which color looks better. No independent correct result exists there, and the opinions are the data.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "explanationKey": "SJW2IBjUtRMz",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When each step of a chain shows its result, the first wrong result marks the step with the fault.",
+        "situation": "An AI tool wrote a script that takes a photo, cuts out the receipt, reads the text and files the receipt under a shop. A receipt lands under the wrong shop. The saved cut-out picture is clean, and the saved text has the shop name with two wrong letters.",
+        "action": "Repair or replace the step that reads the text. Leave the cutting step and the filing step alone, because the first wrong result comes from the reading.",
+        "difference": "The task is a chain of picture and text steps with no arithmetic. The deciding fact is a misread name in a saved text, not a count of rows against a correct total.",
+        "stopsWhere": "It gives no advice when nobody knows the correct result of a middle step. Then a person cannot say which visible result is the first wrong one.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "explanationKey": "FG93ZZIPdB4I",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "With little time, attend first to the fault that nobody can undo, before the faults that are frequent and cheap.",
+        "situation": "A developer has ten minutes to read a large AI change before a release. One part changes the wording of many buttons, and a wrong word is a quick edit. Another part is a short script that deletes old customer files, and no copy of the files exists.",
+        "action": "Read the delete script first, although it is short and runs one time. Leave the button texts for later.",
+        "difference": "The task is the order of a code review, not the choice of a test user. The deciding fact is a deletion with no copy, not an insurance rule about age.",
+        "stopsWhere": "It gives no clear order when each fault can be undone, or when the frequent cheap fault adds up to more than the rare one. Then a person must estimate frequency and cost together.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "explanationKey": "/PXGsxmKfSJc",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A group with other reasons cannot speak for the group that you serve, also when the two look alike in one respect.",
+        "situation": "A company wants to know why small customers cancel its invoice service. It has 40 exit interviews, all with large customers who left after a merger. Small customers never had an interview, and they pay the same price per invoice.",
+        "action": "Do not use the 40 interviews as the reason of the small customers. Interview some small customers who canceled.",
+        "difference": "The task is to explain lost customers, not to choose a first feature. The deciding fact is a merger that small customers do not have, not a level of programming experience.",
+        "stopsWhere": "It is too strict when the matter does not depend on the reasons of a group. A crash that a professional reports also occurs for a shop owner, so that report counts for both.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "explanationKey": "DoMA8e2fE4f0",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A test is useful only if each possible cause predicts a different result. Before you run it, say what each cause predicts.",
+        "situation": "Emails from a web shop do not arrive at one customer. Either the shop does not send them, or the mail filter of the customer removes them. A colleague wants to send a second email to the same address and see if it arrives.",
+        "action": "Reject that test, because both causes predict that nothing arrives. Send the email to an address without a filter. It arrives only if the shop does send.",
+        "difference": "The task is a missing delivery with no versions and no import. The deciding fact is a filter on the side of the receiver, not data that an earlier run changed.",
+        "stopsWhere": "It gives no help when the list of causes is incomplete. A third cause can give the same result as one of the two, and then the test names the wrong one.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "explanationKey": "xLrIvIu/J6+N",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A trial is informative when its subject and its input match the real work. A result under easier input does not answer for harder input.",
+        "situation": "A museum wants speech recognition for its guided tours. The vendor shows good results on studio recordings. The tours take place in a loud hall, with guides who speak in dialect. The museum can test one recording.",
+        "action": "Test a recording of a real guide in the loud hall. Do not test a clean recording, although it is also a tour text.",
+        "difference": "The task is the purchase of a speech product, not the trial of a coding agent. The deciding fact is noise and dialect in the sound, not the lack of exact rules in a page of wishes.",
+        "stopsWhere": "It gives the wrong advice when a trial on real input is dangerous or exposes private data. Then a safe substitute is better, although it is less like the real work.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "explanationKey": "BTLerEaKh95S",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A tester meets only the faults on the path that the tester takes, so a passed test says nothing about users who take another path.",
+        "situation": "A team tests a new expense app in the office, on fast wireless internet, and each upload of a receipt works. The sales staff will use the app on trains, where the connection stops for some minutes.",
+        "action": "Do one upload with the connection switched off in the middle, before the sales staff get the app.",
+        "difference": "The task is to plan a test before a release, not to diagnose a report from a user. The deciding fact is a connection that stops, not the control that receives typed letters.",
+        "stopsWhere": "It does not say which of many other paths to try first. With ten different groups of users and time for one test, a person needs a ranking by cost or by number.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XWFgWKr5mc4W",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A result belongs to the thing that produced it, but the method of the test can run again on another thing.",
+    "situation": "Last year, 90 percent of readers found the refund step in a help article, in a test with five questions. The article now has a new text and the same title and layout. The support lead wants to publish the 90 percent beside it.",
+    "action": "Do not use the 90 percent for the new text. Give the five questions to readers of the new article and publish that result.",
+    "difference": "The task is a claim about a help text and not the selection of an AI product. The deciding fact is that the text was rewritten, and not that a different model writes code.",
+    "stopsWhere": "It gives the wrong advice when the change also makes the old test unsuitable, for example when the new article has no refund step. The questions then do not carry over.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the task and the checks 'do not depend on the model' and come from the app, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each point is about the displayed trial. 'The same ten checks' is a natural reading of 'ten out of ten on her checks'.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that the task and the checks can be used again: they come from the app and do not change with the model.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "'A slightly lower score is a guess' and 'a price is not a measurement' answer the player who lowers the score.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'run the trial on the exact version that your team will use'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The different model and the shared screens are in the setup. 'Nobody measured how the two models differ' only says that the setup has one trial, of the paid version, and the answer does not depend on it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That the model and not the screens writes the code is knowledge of the subject, and no finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the different model and says that the score does not belong to the free version. The second says what does not depend on the model.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The separation of a result from its test method decides what to do with the old percentage of the help article.", "suggestedFix": "" }
+  ]
+}

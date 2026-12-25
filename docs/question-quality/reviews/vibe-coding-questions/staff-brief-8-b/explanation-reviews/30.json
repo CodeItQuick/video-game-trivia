@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IIOLlHTNF0KL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A change to the final output can cover a fault in an earlier step and create a new fault. Find the first wrong step and correct that step.",
+    "situation": "A web shop shows an error after some payments. A developer asked an AI tool to remove the error message. The message is gone, but the log still shows that the bank rejects the same payments, and customers now see a thank-you page.",
+    "action": "Put the message back, follow one rejected payment from the form to the bank, and correct the first step that goes wrong.",
+    "difference": "The task is to decide what to do about a hidden error message, and not to explain a number. The deciding fact is a rejection in the log, and no amount or multiple helps.",
+    "stopsWhere": "A fault that is really in the last step, such as a wrong currency sign in the print. A change of the output is then the correct repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the report adds $50 at the end\" is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The $30 payments, the $50 request, the single visible total and each rejected fault come from the display. $60 is only an example of a multiple.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two facts carry the reason: $50 is no multiple of $30, and it is \"exactly the amount of your request\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A payment that is read two times does make a total too high, so it is attractive. The explanation shows that the excess must then be $30, $60 or another multiple. The same sentence covers the member that counts two times.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so there is no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for the imported payments and the total of each member, and then to request a correction of the first wrong step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The amounts and the request are in the setup. That the first March fault remains is marked as \"probably\" and is a conclusion, not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that a correction of the last number can add a second fault, and then gives the $30 payments, which rule out a double count.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to repair the first wrong step, and not the last output, decides the case of the removed error message.", "suggestedFix": "" }
+  ]
+}

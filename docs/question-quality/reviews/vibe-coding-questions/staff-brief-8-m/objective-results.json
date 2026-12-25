@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "sameConcept": true,
+      "reason": "Both objectives say that a score on isolated functions does not show how a whole app works. The written one asks for the cause of the missing warning, and the reviewer states the same limit in general words. The text tests it: the functions are correct alone, the app fails nine checks, and the player explains why the short tasks did not show this. The answers are causes, so diagnosis fits. The setup gives each number that the player needs.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to place a reminder where the person knows the check and the long pause has not started. The written one starts from the place of the wait, and the reviewer starts from the moment of the knowledge, but the decision is the same. The answers are moments for an action under two stated limits, so practical application fits. The setup gives the finding about the waits. The player must still connect the end of the turn with the report of the agent and reject the moments that are too early or too late, so the text does not simply state the key.",
+      "flags": []
+    }
+  ]
+}

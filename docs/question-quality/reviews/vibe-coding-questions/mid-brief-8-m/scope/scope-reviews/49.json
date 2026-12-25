@@ -1,0 +1,100 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person who works with one unnamed AI coding tool on code that draws a trail map.",
+      "inEvidence": "737 participants in 20 vibe coding experiments. The models are not named in the abstract.",
+      "standing": "match",
+      "explanation": "The person who directs \"an AI coding tool\" is one example of a participant in vibe coding. The question names no model and claims no larger group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The work runs in rounds. In each round, somebody lists the differences from the photo and somebody writes the next instruction. Trial 1 gives both jobs to the tool, and trial 2 gives both to the person.",
+      "inEvidence": "Vibe coding with human-led instruction, AI-led instruction, and hybrids that divide instruction and evaluation between the human and the AI.",
+      "standing": "match",
+      "explanation": "Trial 1 is the AI-led case, trial 2 is the human-led case, and trial 3 is a hybrid. To list the differences from the photo is a form of the evaluation in \"the AI evaluated\". The claim does not describe the task or the form of the evaluation, so the map and the lists are added details of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The map comes closer to the photo, and the person spends less time.",
+      "inEvidence": "Performance in vibe coding. The claim reports no measure of time.",
+      "standing": "match",
+      "explanation": "Closeness to the photo is the performance in this task. The time result does not rest on the claim: the setup says that \"the lists took 40 of your 50 minutes\", so a plan that gives the lists to the tool removes most of that work. The question does not present the time as a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person must keep the instructions, and the tool can take the lists. Instructions from the tool moved the map away from the photo.",
+      "inEvidence": "\"AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated\".",
+      "standing": "match",
+      "explanation": "The correct answer gives each job to the same side as the best hybrid in the claim. The wrong answer with the opposite division gives the instructions to the AI, which the claim reports as the harmful part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question states no limit about models or tasks. It says that the person checked the lists of the tool and found them correct.",
+      "inEvidence": "20 experiments with 737 participants, 2026, and models that the abstract does not name.",
+      "standing": "match",
+      "explanation": "The missing model names do not change the answer for this case. The checked lists limit the advice to a tool that evaluates correctly, so a player does not learn to trust each AI evaluation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which plan for trial 3 is most likely to bring the map closer to the photo\".",
+      "inEvidence": "Grade moderate, with \"often collapsed\" and \"did best\".",
+      "standing": "match",
+      "explanation": "\"Most likely\" asks for the best expectation among four plans. That strength agrees with a moderate grade and promises no result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A change of who writes the instructions and who lists the differences is likely to change the result.",
+      "inEvidence": "Experiments that compared human-led, AI-led and hybrid instruction, with the words \"AI-provided instructions often collapsed performance\".",
+      "severity": "none",
+      "explanation": "The question predicts the effect of a change of roles. The design is experimental and the claim itself uses causal words, so the prediction has support.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person selects a plan for one more trial.",
+      "inEvidence": "Results across 737 participants.",
+      "severity": "none",
+      "explanation": "The question asks which plan is \"most likely\" to help this person. It does not say that the group result is certain for the trial.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "In trial 1 each round moved the map further away, and the plan for trial 3 is \"most likely\" to help.",
+      "inEvidence": "AI instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The loss in trial 1 is an event in one example, not a rule that AI instructions always fail. The prediction keeps the words of a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup lets the player infer that the instructions of the tool, and not its lists, were the weak part of trial 1.",
+      "inEvidence": "Experiments on who instructs and who evaluates, not a difference in benchmark or corpus scores.",
+      "severity": "none",
+      "explanation": "The question asks for the next plan and not for the reason of one failure. The inference also has support inside the case, because the lists \"were correct\" and the instructions of the person worked in trial 2.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The advice is for one unnamed AI coding tool and one drawing task.",
+      "inEvidence": "20 vibe coding experiments with models that the abstract does not name.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools, professionals or enterprise products. It applies the finding to one case of vibe coding.",
+      "suggestedFix": ""
+    }
+  ]
+}

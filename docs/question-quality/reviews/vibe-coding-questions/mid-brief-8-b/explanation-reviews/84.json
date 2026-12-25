@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XG/mQq++gTKE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When one input gives a wrong result once and a right result later, the input is not the cause. Look at what was different around it.",
+    "situation": "A nightly import of one supplier file fails on Monday. An engineer runs the identical file again at ten in the morning, and it succeeds. The backup of the database runs at night.",
+    "action": "Do not edit the file. Compare the conditions of the two runs, and start with the backup that ran at the same time as the failure.",
+    "difference": "The task is to find why a scheduled import failed, with no users on a page. The decisive condition is another job on the same database, and not a second person who enters data.",
+    "stopsWhere": "It gives no help when the fault occurs each time with the same input, because the input or the logic is then the first suspect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"At noon two people used the page together, and both saw one size\" points to the second user at that time.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Noon, three, the 60 plots and the two colleagues are in the setup. The shared result is presented as something that the facts fit, and not as a displayed fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism: the page \"keeps one result for everybody, so that the second entry replaces the first\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected the formula learns that a changed formula \"stays wrong until somebody corrects it\", while the sizes were correct at three and no correction is mentioned.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no research result and says that no study decides the question.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is listed, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to add a test with several users after an expert of the subject approves a page.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That she worked alone follows from her calculation of the plots before she sent the link. The use of the page by two people at noon is stated.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The shared result is a cause for the event in the scenario and is knowledge of software, not a cause for a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence sends the player to the surrounding conditions, and the second gives the fact that the same plots were correct at three.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about one input with two outcomes also directs the search for a failed nightly import.", "suggestedFix": "" }
+  ]
+}

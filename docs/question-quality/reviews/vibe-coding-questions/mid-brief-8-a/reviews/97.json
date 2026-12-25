@@ -1,0 +1,95 @@
+{
+  "questionKey": "wmUNa8vZEhRz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A checker that accepts any non-empty label found no fault on a booking page. What does that result guarantee, and not guarantee, for a patient who uses a screen reader?",
+  "inferredObjective": "The player can limit the conclusion from an automatic accessibility check to the property that the check tests.",
+  "givenInformation": [
+    "A screen reader says the labels of a page aloud.",
+    "The checker looks at each field and each button.",
+    "The checker passes a label that contains any text.",
+    "The checker reports no fault.",
+    "Nobody tried to book a visit by ear."
+  ],
+  "explanationOnly": [
+    "An AI made the page after a request for accessibility."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The checker tests only that a label has some text. A clean report therefore means that there are words to hear at each field, and it says nothing about their meaning.",
+  "confidence": 0.96,
+  "inferredConcept": "A passed check proves only the property that the check measures.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it passes a label that contains any text",
+    "looks at each field and each button",
+    "Nobody tried to book a visit by ear yet"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The checker reports a fault for a field that has no label text.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The screen reader says the same labels that the checker examines.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The sentence that defines a screen reader."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Each field has a label, and labels exist to separate one field from another. The checker does not examine the order.",
+      "assumptions": [
+        "The labels are different and have a meaning."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Any text passes, so all fields can have the same label, and then she cannot tell them apart.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The guarantee is the presence of text, and the doubt is its quality, which is exactly the limit of the checker.",
+      "assumptions": [
+        "A field without text gives a fault."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves follow from the rule that any text passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "All controls passed, so nothing seems to block her, and work by ear is often slower.",
+      "assumptions": [
+        "Labels with text are enough to finish a booking."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Labels without meaning can stop a booking, and nobody tried one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The checker looked at each button, so each button seems available to her, although the route is unknown.",
+      "assumptions": [
+        "The checker tests whether she can move to a button."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The checker tests label text only, and a button with a label can still be out of reach for a screen reader.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

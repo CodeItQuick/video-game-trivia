@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3nL3q2LhcR99",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The rate of a later step applies only to what the earlier step left over, so plan the last step for the remainder.",
+    "situation": "A company moves 1,000 customer records to a new system. An automatic match handles 80% of them. A clerk with a phone list can settle 70% of the records that do not match. The rest need a visit, and the manager must book the visits now.",
+    "action": "Apply the 70% to the 200 records without a match and not to all 1,000. This leaves about 60 visits to book.",
+    "difference": "The task is to book field visits in a data move, with no AI tool and no new wording. The deciding fact is that the clerk sees only the records that the automatic match left.",
+    "stopsWhere": "The second rate was measured on all cases, or on easier cases than those that remain. The multiplication then gives a remainder that is too small or too large.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "50 failures less the 30 that new wording solves gives \"About 20 still fail\", which is the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 100 exercises, the half and the 60% are in the setup. \"The answer 50\" and the others name answers by their content, not by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows each step of the calculation and says why the 60% applies to 50 exercises and not to 100.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who stops one step early learns that \"30 counts the exercises that the new wording solved\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures for the 100 exercises are a calculation from the stated rates. The study has its own sentence, with the tool, the year and the 166 exercises.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives Copilot in 2022, a first programming course, wording by the researchers, and \"It does not cover whole apps or other tools\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan the full report only for the cases that new wording leaves, which is more than the score of a tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both rates, the 100 exercises and the numbers to collect. The name Copilot is a detail of the study and not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why new wording helped or why some exercises still failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general rule about a second try. The second gives the fact it acts on, that about 50 of the 100 work at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the remainder gives the number of visits in a data move with an automatic step and a manual step.", "suggestedFix": "" }
+  ]
+}

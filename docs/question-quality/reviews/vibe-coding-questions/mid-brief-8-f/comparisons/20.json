@@ -1,0 +1,7 @@
+{
+  "questionKey": "puc9gaCy+5Ew",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates an opinion from a known answer, and the reviewer replaces opinions with an independent known value. This is one concept. The question asks which conclusion fits the three verdicts, so evidence interpretation fits, although each answer also names an action. The player must notice the identical 182 hours and the independent log.",
+  "flags": []
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "iLPwxDvPEp1o",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app has exactly three users with unusual phone settings and different phones. With one test left, who must do what on which phone to reveal the faults that those users will have?",
+  "inferredObjective": "The player can choose a test with the real users, their real devices and a real task over a larger or easier sample.",
+  "givenInformation": [
+    "Only the three grandparents will use the app",
+    "Four students found no fault with normal text size",
+    "The grandparents use the largest text size",
+    "Each of their phones is a different model",
+    "One more test is possible"
+  ],
+  "explanationOnly": [
+    "A small sample is enough here, because the sample is the whole group of users"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "It covers every user, every phone model and the text size, and the users do a real task.",
+  "confidence": 0.97,
+  "inferredConcept": "Test with the real users in their real conditions, because a match with the use counts more than the size of the sample",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "nobody else will use it",
+    "set their phones to the largest text size, and each phone is a different model"
+  ],
+  "assumedKnowledge": [
+    "A user who does a task reveals more faults than a user who comments on pictures"
+  ],
+  "assumptions": [
+    { "text": "To share a photo is a central task of the app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The grandparents are the only users", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The aim is to find as many faults as possible for older people in general", "answer": "B", "removedByText": true, "resolvedBy": "The words \"nobody else will use it\" and \"the faults that the users will meet\" remove it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test repeats the real use exactly, with nothing left to extrapolate.", "assumptions": ["The three can take part"], "contradictsScenario": false, "standing": "defensible", "reason": "Users, phones, settings and task all match the real use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Fifty people meet more faults than three, and they have a similar age.", "assumptions": ["The app will have more users"], "contradictsScenario": true, "standing": "wrong", "reason": "Strangers bring other phones and settings, so their faults are not necessarily those of the three users.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The real users give their opinion, and pictures are easy to show.", "assumptions": ["Faults are visible in a picture"], "contradictsScenario": true, "standing": "wrong", "reason": "Pictures do not run on the three phones and do not show the largest text size in use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It changes the one setting that the first test missed.", "assumptions": ["The phone models and the users make no difference"], "contradictsScenario": true, "standing": "wrong", "reason": "It covers the text size but leaves out the three phone models and the grandparents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

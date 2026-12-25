@@ -35,10 +35,10 @@ An answer needs `playerId`, `sessionId`, `questionKey`, `questionText`, `chosenA
 
 | Measure | Counts | `elapsed` starts at |
 |---|---|---|
-| `firstAttempts` | The first answer of a player on a scenario | The last answer on the objective, if there is one |
-| `transferAfterMiss` | A first attempt after a wrong answer on a different scenario of the objective | The last miss |
+| `firstAttempts` | The first answer of a player to a question | The last answer on the objective, if there is one |
+| `transferAfterMiss` | A first attempt after a wrong answer to a different question of the objective | The last miss |
 | `sameQuestionRepeats` | An answer to a question key that the player met before | The last answer to that key |
-| `delayedOnNewScenario` | A first attempt, one day or more after the last answer on the objective | The last answer on the objective |
+| `delayedOnNewQuestion` | A first attempt, one day or more after the last answer on the objective | The last answer on the objective |
 | `delayedOnSameQuestion` | A repeat, one day or more after the last answer on the objective | The last answer on the objective |
 
 One answer can be in more than one measure. For example, each answer of `transferAfterMiss` is also in
@@ -61,7 +61,7 @@ give the number of answers.
 | `no-answer` | The row holds no chosen answer, such as a row with the source `earlier` |
 | `version-unknown` | The row holds no `answerOrder`, and its key is not a mapped version |
 | `incompatible-revision` | The words of the answer fit no mapped version |
-| `cosmetic-duplicate` | The player met the scenario before, in another question or in other words of the same key |
+| `cosmetic-duplicate` | The player met the same key before, in other words |
 | `repeat` | The player met the same question before |
 | `not-a-repeat` | The player did not meet the question key before |
 | `no-earlier-miss` | The report has no usable earlier miss on the objective |
@@ -70,7 +70,10 @@ give the number of answers.
 
 The history stores no version. The report calculates it from the question and the four answers that
 the player saw. An answer that the report cannot use still counts as a meeting with the
-question and its scenario, so a later answer is no first attempt.
+question, so a later answer is no first attempt.
+
+The four questions of one `scenarioId` each have other facts and another key, one in each tier. So a second question of a
+scenario counts as new. Give a near-copy of a question the key of that question, or the report counts it as new too.
 
 ## Each question
 

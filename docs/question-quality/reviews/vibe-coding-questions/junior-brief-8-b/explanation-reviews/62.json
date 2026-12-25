@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sEbefoiprpCY",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Practice the step that nobody tried yet, from start to end, while help is still available. More work on a step that already succeeded shows nothing new.",
+    "situation": "A small team makes a backup of its database each night and checks that the file exists. Nobody ever restored one. The database consultant is available until Friday, and the team has one free afternoon.",
+    "action": "Restore one backup to an empty database this week, with the consultant near, instead of a second check of the backup files.",
+    "difference": "The task is recovery from data loss and not the transfer of an app to a new person. The deciding fact is that a restore never took place, and not that another person did the release.",
+    "stopsWhere": "It gives the wrong advice when the untried step cannot be undone or can hurt users. Then a trial on a copy must come first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"When Omar puts a small repair online himself, he finds each missing login or permission while she can still help\" supports the marked exercise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the notes, the harder fault, the old requests and the release, and the player sees all four in the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the gap: she did the release, \"so nobody knows if he can do that step alone\", and the users need that step.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The harder fault on the laptop is the strongest wrong answer. The text says that it practices \"the part that he did already\" and that a laptop repair \"does not reach the forty users\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no study, so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and therefore no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before a builder leaves, let the next person do one small change from the first step to the last\" can be used in any handover.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that she put the repair online. The \"missing login or permission\" is general knowledge of a release and not a claimed fact about this app.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause of one appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the deciding fact, \"She put the repair of Omar online\", and with the idea that a step that he did not do alone is still unproven.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to try the unproven step while help is near decides the restore exercise, which has no new owner and no release.", "suggestedFix": "" }
+  ]
+}

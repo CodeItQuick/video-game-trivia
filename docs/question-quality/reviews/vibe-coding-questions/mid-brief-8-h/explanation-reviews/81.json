@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pLLUcL8KcA7Y",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a gap in service costs more than a time with two services, keep the old one until the new one does the real work.",
+    "situation": "A clinic changes its phone provider. Two contracts for one month cost $200 in total. A day without calls loses about 30 appointments, and the new provider did not yet connect one call to the clinic's number.",
+    "action": "Keep the old contract until patients reach the clinic through the new provider, and then cancel it.",
+    "difference": "The task is the transfer of a phone number, with no code and no export. The deciding fact is that no call came through the new provider, together with the loss of appointments.",
+    "stopsWhere": "It gives the opposite advice when the overlap costs more than the gap, for example an expensive data center contract for a tool that nobody uses at the weekend.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the old service until the new one does its work\" gives the same moment as the marked answer, when the new app takes real bookings.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The $40, the $300, the week, the export and the stop on the first day of the move are all displayed. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the price of an overlap with the loss from days without bookings, and it says why the new app must run first.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who accepts files that open reads that they \"do not show that the app runs, because nobody ever started it outside the platform\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. The two amounts come from the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the old service during a move, and to start a copy in a second place before a deadline makes it urgent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"So a whole month of overlap costs less than one day without bookings\" needs the full monthly price. The setup gives only the raise of $40. A month of overlap costs the old price plus $40, and the old price is not displayed. \"Saves $40\" has the same gap, because a closed account saves the full price.", "suggestedFix": "Give the full price in the setup, for example \"raises its price by $40, to $90 a month\", and compare that full price with $300 in the explanation." },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no study result, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule about a gap and an overlap. The second gives the week of work and the $300 for each day, which make the rule decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule decides when a clinic cancels its old phone contract, and that task has no app and no export.", "suggestedFix": "" }
+  ]
+}

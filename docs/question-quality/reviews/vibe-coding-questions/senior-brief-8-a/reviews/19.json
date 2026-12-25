@@ -1,0 +1,40 @@
+{
+  "questionKey": "78wsCmyQbDe4",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI tool got a paper log with daily hours and monthly totals. The paper total for March is wrong by ten, and the page shows the same wrong number. What is the most probable cause?",
+  "inferredObjective": "The player sees that a match with the source, its error included, points to a copied value and not to a calculation.",
+  "givenInformation": [
+    "The tool got the daily hours and the monthly totals",
+    "All twelve totals on the page match the paper",
+    "Two people each added the days of March and got 168",
+    "The paper and the page both say 178"
+  ],
+  "explanationOnly": ["The hours belong to a crane"],
+  "selectedAnswer": "A",
+  "selectedReason": "The tool had the printed totals. A copy gives the wrong 178 with no further event, while each calculation needs an error that lands on the same wrong number by chance.",
+  "confidence": 0.96,
+  "inferredConcept": "A shared error shows a shared source, so agreement with that source does not verify a calculation.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["with the hours of each day and the monthly totals", "All twelve totals on the page match the paper", "You both get 168, but the paper says 178"],
+  "assumedKnowledge": ["Two independent calculations seldom produce the same wrong number"],
+  "assumptions": [
+    { "text": "The sum of 168 is correct, because two people got it separately", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The same wrong value in two places usually comes from a copy", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The total was in the input, and a copy explains March and the other eleven matches.", "assumptions": ["The tool used the printed totals"], "contradictsScenario": false, "standing": "defensible", "reason": "It needs no coincidence, and each other answer needs one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A slip of ten in a carry is a typical error in addition, and an AI tool can make it too.", "assumptions": ["Two separate additions fail in the same way"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible, but the same slip in the same month by chance is far less probable than a copy.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Rounding up 31 values can add about ten hours to a month.", "assumptions": ["The days have fractions that add up to exactly ten hours", "The other months do not change through rounding"], "contradictsScenario": false, "standing": "edge-case", "reason": "Rounding must also raise other months, but all twelve totals match the paper. It works only with very special numbers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One misread digit on a paper log gives a difference of exactly ten.", "assumptions": ["The misread day hits the error of the paper by chance"], "contradictsScenario": false, "standing": "edge-case", "reason": "It explains 178 on the page, but it makes the match with the wrong total on paper a coincidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains the match with the wrong total on paper with the fewest coincidences", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

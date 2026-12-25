@@ -1,0 +1,103 @@
+{
+  "questionKey": "dl5q5JZdP2nN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two calculators disagree only for heavy orders. You have a trusted table with a few weights. Which input helps you choose the calculator for today's heavy orders?",
+  "inferredObjective": "The player can pick a test input in the range where two versions differ and for which a trusted expected value exists.",
+  "givenInformation": [
+    "The versions agree up to 10 kg and differ above it",
+    "The user cannot read code",
+    "A correct paper table has 4, 8 and 14 kg",
+    "The orders of today are 15 kg and 18 kg"
+  ],
+  "explanationOnly": [
+    "The table is from last month"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "At 14 kg the versions differ, and the table gives the correct amount, so the result can separate a right version from a wrong one in the range of today's orders.",
+  "confidence": 0.97,
+  "inferredConcept": "A useful test needs an input on which the candidates disagree and an independent correct result to judge them.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "different amounts above it",
+    "A correct paper table from last month lists orders of 4, 8 and 14 kg"
+  ],
+  "assumedKnowledge": [
+    "The word of an AI tool is weaker evidence than a table that is known to be correct"
+  ],
+  "assumptions": [
+    {
+      "text": "The paper table is correct",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The correct dye rule did not change since last month",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The table is trusted, and 8 kg is a normal order, so the check is reliable.",
+      "assumptions": [
+        "The versions can differ at 8 kg"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both versions give the same amount at 8 kg, so the test cannot choose between them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It uses a trusted amount in the range where the versions differ, close to today's orders.",
+      "assumptions": [
+        "The table is correct"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It alone has both a disagreement and a known correct value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It tests the exact order of today, and the tool knows how each version calculates.",
+      "assumptions": [
+        "The tool judges its own output reliably"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool wrote both versions, so its opinion is not an independent correct value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It tests a real order of today against an independent source.",
+      "assumptions": [
+        "The second tool knows the correct dye rule"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing shows that the second tool is right, while the table is stated to be correct.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How well the result separates the two versions for the orders of today",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

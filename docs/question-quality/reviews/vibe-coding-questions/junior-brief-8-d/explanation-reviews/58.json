@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1c7H6F0AoKfV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A source that is sometimes right and sometimes wrong settles nothing about a claim that nobody examined, so look at the claim yourself before you act on it or discard it.",
+    "situation": "An AI log monitor says that a database index is unused. Earlier this week it made two such claims: one was right and one was wrong. A teammate wants to drop the index now, and it takes six hours to build it again.",
+    "action": "Look at the queries that use the index before anybody drops it. The claim is a place to look, not a decision.",
+    "difference": "The task is to accept a claim and make a costly change, not to discard claims before a release. The deciding fact is the unverified claim behind a change that is slow to reverse, not a set of unread reports that can hide a bug.",
+    "stopsWhere": "It gives no help when a source sends thousands of reports and nobody can follow each one by hand. Then a person needs a way to rank or sample them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Nobody looked at the last eight, and a real bug can be among them\" is the marked answer, and no later sentence weakens it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The one real report, the three false ones and the last eight all match the setup. The 120 websites are presented as a separate test, not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: one of four reports was real, \"so the list mixes real bugs with false ones\", and the remaining eight were never examined.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who worries about the small sample reads that \"Four checks are enough to know that the tester can be wrong, because you saw it three times\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 85 percent is tied to \"one agent tester in 2025\", as in the claim. The advice starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one tester, the year 2025 and \"120 academic websites that people built\", so the player sees that the rate is not for an AI-built sign-up page.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"treat each report of an AI tester as a place to look\" and to follow it before a repair or a deletion.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that four reports were followed, that one was real and that the last eight were deleted. The explanation adds no other scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the 85 percent and does not say why the agent tester made so many false reports.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the deciding facts, one real report in four and eight unread ones, and the idea that an unread item in a mixed list can be real. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an unverified claim as a place to look also decides whether to drop an index on the word of a monitor, which is a different task.", "suggestedFix": "" }
+  ]
+}

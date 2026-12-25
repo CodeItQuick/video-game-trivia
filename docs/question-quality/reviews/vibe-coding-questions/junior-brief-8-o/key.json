@@ -1,0 +1,60 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Same Device"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that only one of many reports names, by the device that each report used.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer or a builder who does not read code",
+        "requiredKnowledge": [
+          "a page can look different on a phone and on a laptop"
+        ],
+        "essentialContext": [
+          "Decisive clue: other shop pages work on her phone",
+          "the eight good reports come from the same kind of laptop",
+          "each of the eight colleagues ordered with no problem"
+        ],
+        "misconceptionTested": "many passed checks outweigh one failed check",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The larger number of reports decides if a page works.",
+            "whyPlausible": "Eight people rarely miss the same fault when they test the same thing.",
+            "whyIncorrect": "All eight used the same kind of laptop, so none of them tested a phone.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A page that works on many devices is not the cause of a problem on one.",
+            "whyPlausible": "A broken phone does cause problems that nobody else sees.",
+            "whyIncorrect": "Other shop pages work on her phone.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A fault on one device is present on each device.",
+            "whyPlausible": "Both devices open the same page.",
+            "whyIncorrect": "Each of the eight colleagues reached the button and ordered on a laptop.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

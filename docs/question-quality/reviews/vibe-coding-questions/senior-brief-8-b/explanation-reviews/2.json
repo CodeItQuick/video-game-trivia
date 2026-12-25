@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JwlS+jPDO3Pr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A check says something about a risk only when it recreates the conditions of the real work and goes through the step where the risk occurs.",
+    "situation": "An AI tool built a payroll export. The developer tested it with an administrator account, and it worked. On Friday, a clerk will run it with an account that cannot open the salary table.",
+    "action": "Run the export with the account of the clerk, or one with the same rights, before Friday. The administrator test does not count for this risk.",
+    "difference": "The task is to judge if an earlier test is sufficient, and the deciding fact is the access rights of the user. There are no concurrent changes, no lost connection and no later merge.",
+    "stopsWhere": "It gives no advice when the real conditions cannot be created safely or are not known, such as a rare hardware failure. The person then needs a simulation or monitoring.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that only \"both phones in the cellar, and a look at the count after they reconnect\" goes through the risky step, which is the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The phones, the cellar, the later send upstairs and each rejected check match the displayed words, with no letters or positions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that neither phone sees the change of the other, so the app \"must join both changes later, upstairs\", and the check must reach that moment.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who reads the count downstairs learns that such a count \"comes before the phones send anything\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so advice cannot be mistaken for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim in `evidence`, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a method: list who changes the data, where they are and when the changes meet, and test that moment.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the cellar has no connection and that a phone sends its changes upstairs. The need to join them follows from those facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how offline changes work, which is subject knowledge, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A check covers a risk only if it creates the same conditions as the real work\", and then names the two phones that cannot see each other.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about equal conditions also decides that an administrator test does not cover a clerk with fewer rights.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "u8hyNlSK0fxE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to work out what a full restore of a shared database does to the customer who did not ask for it. The reviewer adds that records outside the database stay, which is a wider statement of the same concept, and the card machine in the text tests it. The answers are results after a stated change, so prediction fits. A player needs the scope of the copy and the knowledge that a restore replaces present data, which the author expects.",
+  "flags": []
+}

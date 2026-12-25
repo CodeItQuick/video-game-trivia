@@ -1,0 +1,106 @@
+{
+  "questionKey": "dPJXi2wazjFT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An agent did well when it restyled an existing page and badly when it built a page from nothing. Why was the first result a poor forecast of the second?",
+  "inferredObjective": "The player can see that a trial on existing working code does not measure the ability to build the behavior.",
+  "givenInformation": [
+    "In the trial, the agent changed the look of an old page, and nine of ten tests passed.",
+    "It then built a page from a second picture with no old code, and three of ten tests passed.",
+    "Both pictures show the same filters and form.",
+    "Each page matches its picture.",
+    "On websites from zero, the best agent in WebGen-Bench passed 28 percent of the tests."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The old page already had the filters and the form, and the agent only changed its look. The trial measured code that existed before, so it said nothing about a build from zero.",
+  "confidence": 0.94,
+  "inferredConcept": "A trial predicts a later task only when it exercises the same ability, and inherited work can hide what was not tested.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "gave your old museum page the look of a picture",
+    "with no old code",
+    "Both pictures show the same filters and form",
+    "on websites from zero"
+  ],
+  "assumedKnowledge": [
+    "A change of the look can leave the existing behavior in place."
+  ],
+  "assumptions": [
+    {
+      "text": "The filters and the form of the old page worked before the trial.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The same ten tests apply to both pages.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The output of an agent varies between runs, and one build is a small sample.",
+      "assumptions": [
+        "The two tasks are equally hard."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The best agent passed 28 percent on builds from zero, so three of ten is near the usual level and nine of ten is not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The task of the trial was the look. The behavior came with the old code, so its good score was not the work of the agent.",
+      "assumptions": [
+        "The old page had working filters and a working form."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The presence of old code is the stated difference between the builds, and the benchmark supports it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A picture shows no behavior, so a poorer picture leaves the agent to guess.",
+      "assumptions": [
+        "The second picture shows less than the first."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The text says that both pictures show the same filters and form.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A high score after a change of the look suggests that the tests reward the look.",
+      "assumptions": [
+        "The tests measure the appearance."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The second page also matches its picture and fails seven tests, so the tests do not score the look.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "The fit with the stated differences and similarities of the two builds.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

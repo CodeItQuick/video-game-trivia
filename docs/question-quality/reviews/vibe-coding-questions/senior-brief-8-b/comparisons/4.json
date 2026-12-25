@@ -1,0 +1,7 @@
+{
+  "questionKey": "+sixviYTAkZ3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the fault description that agrees with each test result. The reviewer asks for the exact conditions that the tests support, and for a report of them, which is the same skill. The player decides what to send to the AI, so practical application fits, although the reasoning is close to diagnosis. The key comes from a comparison of the four results, and no single sentence of the setup states both conditions as the cause.",
+  "flags": []
+}

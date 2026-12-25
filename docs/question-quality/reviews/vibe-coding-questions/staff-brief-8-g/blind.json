@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "setup": "AI coding agents wrote 30 small apps for a museum, and many of them use the same packages. The owner copies them to a new, empty computer and starts them in turn. If a package is missing, he lists the app and installs the package for the whole computer. In a 2026 study, 300 such apps were tested in a clean environment. About a third failed, and missing packages or settings caused half of the failures. Assume that his apps have the same kinds of faults.",
+      "question": "How will his list of apps most likely differ from a list that he makes with a new, empty computer for each app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It has the same apps, because the new computer was empty at the start"
+        },
+        {
+          "label": "B",
+          "text": "It has more apps, because one computer must serve all the apps"
+        },
+        {
+          "label": "C",
+          "text": "It has fewer apps, because a later app can use an installed package"
+        },
+        {
+          "label": "D",
+          "text": "It has the same apps, because he lists each app that stops"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "setup": "In a 2023 study, ChatGPT solved about 75% of the small exercises at the first try. After failures, the researchers gave it feedback, and it solved 97% within seven attempts. You teach a course, and you ask ChatGPT for a small program of the same kind. Two repairs fail. After the second one, an error text names units.txt, a file that you did not know about. Your own guide suggests a stop after two failed repairs, and it permits exceptions.",
+      "question": "What do you do about a third repair by the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask again, because the AI gets there if you repeat the request often enough"
+        },
+        {
+          "label": "B",
+          "text": "Return to the first version, because the new error shows that the repair did harm"
+        },
+        {
+          "label": "C",
+          "text": "Ask again with the error text, because it is new feedback on a small exercise"
+        },
+        {
+          "label": "D",
+          "text": "Stop now, because two failures show that the AI cannot solve this exercise"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "setup": "A vet and a developer build an app with an AI tool. One part puts the sickest animals first. The other part stores the phone numbers of the owners. From her work, only the vet can judge how sick an animal is. For fresh eyes, the vet tests the storage and the developer tests the order, each for a full day. Both honestly give nine of ten. All that day, a dying cow stood last, and strangers could open the numbers. In a 2026 survey, non-coders and professional developers rated such software alike, but their capacity to check it differed. The survey did not study knowledge of animals.",
+      "question": "What best explains why two high ratings came with two serious faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Each tester scored by a different standard, so a nine meant two things"
+        },
+        {
+          "label": "B",
+          "text": "Each tester had too little time to meet the fault in the part"
+        },
+        {
+          "label": "C",
+          "text": "Each tester got the part whose faults the other one can recognize"
+        },
+        {
+          "label": "D",
+          "text": "Each tester saw one part, and the faults lay between the parts"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "C4dqu80fSCLF",
+      "setup": "On short tasks that ask for one function, an expensive AI version scores 99 percent and the cheap version 98. A colleague let the expensive one build your kayak rental app, and it passed four of ten checks. The team took the cheap version because of the small gap. From the same request, its app passes one of the ten checks. You run each of its functions alone, and each one gives the correct result.",
+      "question": "Why did the short tasks give no warning about the kayak rental app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They never test a whole app, only one function at a time"
+        },
+        {
+          "label": "B",
+          "text": "They never test a request that was written for another version"
+        },
+        {
+          "label": "C",
+          "text": "They hide how often the cheap version writes a wrong function"
+        },
+        {
+          "label": "D",
+          "text": "They hide that one lost point adds up over many functions"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "A/ehGmyy5Rf9",
+      "setup": "In 2026 records of coding agents, a turn of the agent ended quickly. The long waits were pauses of minutes between turns, when the user was idle. The sessions of your team have the same pattern. People see a change when the turn ends, and only then do they know which check it needs. After a long wait, they often forget this check. You can add one reminder that asks for the open check and saves the answer.",
+      "question": "When does this reminder prevent the most forgotten checks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "While the agent still works on the change"
+        },
+        {
+          "label": "B",
+          "text": "When a person types the next message to the agent"
+        },
+        {
+          "label": "C",
+          "text": "As soon as the agent reports that it is done"
+        },
+        {
+          "label": "D",
+          "text": "When a person opens the project in the morning"
+        }
+      ]
+    }
+  ]
+}

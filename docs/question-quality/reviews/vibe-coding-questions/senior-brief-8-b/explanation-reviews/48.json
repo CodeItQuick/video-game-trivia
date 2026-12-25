@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1IxhO/f0dRfc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Follow the advice whose reason is still true today, and not the advice of the person with the most experience.",
+    "situation": "A senior engineer says that the nightly restart of a server must stay, because a library leaks memory. A new colleague shows the release notes of the version that the team installed last week, and they say that the leak is repaired. A memory graph of the last week without a restart on the test server is flat.",
+    "action": "Ask for the reason behind the restart, see that the leak is gone, and remove the restart.",
+    "difference": "The task is to retire an operations routine, and not to choose the fields of a form. The deciding fact is a repaired defect with a measurement, and not a list of equipment that is out of use.",
+    "stopsWhere": "It gives no advice when both sides hold current facts and want different goals, for example speed against safety. A newer fact does not settle a conflict of goals.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the tool \"read the list that shows this, so its advice fits the work of today\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The Delta use, the month of May, the leave of the mechanic and the 97 empty forms are all in the setup. No answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the mechanic names one use, and \"that use ended in May, after he left\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a rarely used field can matter, then shows why that does not help here: \"he says himself that this field matters only for Delta pumps\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it says \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable habit: ask each side for its reason, and \"check if that reason is still true\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"A change that he missed\" follows from the January leave and the scrapped pump of May, which the setup states.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea about the holder of the current fact. Sentence two gives the deciding fact, that the only use of the field ended in May.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of whether a reason is still true also decides if a team can drop an old server restart.", "suggestedFix": "" }
+  ]
+}

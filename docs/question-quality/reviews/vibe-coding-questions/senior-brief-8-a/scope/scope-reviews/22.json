@@ -1,0 +1,100 @@
+{
+  "questionKey": "Ji/rNu6sQH+A",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build web pages with code that only an AI writes.",
+      "inEvidence": "'Students building a frontend through an LLM alone'.",
+      "standing": "match",
+      "explanation": "The study in the setup and the students of the player are the same kind of group, with the same restriction to AI code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An invoice page opens without an error, but its total is wrong, and the student writes 'Fix this.'",
+      "inEvidence": "Queries that asked the LLM to fix errors, with runnable code as the result.",
+      "standing": "match",
+      "explanation": "The wrong total is outside the studied result on purpose. The correct answer tells the player that the study does not reach this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study 'counted code that runs', and a correct total is another thing.",
+      "inEvidence": "Students 'were more likely to end with runnable code'.",
+      "standing": "match",
+      "explanation": "The correct answer names the exact measure of the claim and separates it from correctness.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students who asked for error fixes ended more often with code that ran.",
+      "inEvidence": "More likely to end with runnable code when the queries asked to fix errors.",
+      "standing": "match",
+      "explanation": "The link between the fix queries and the runnable code has the same sign in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'In a study', and a colleague who stretches it is corrected.",
+      "inEvidence": "One 2025 study on a frontend framework, with models not compared.",
+      "standing": "match",
+      "explanation": "The question narrows the use of the study. The missing framework and models do not change why a wrong total is not covered.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The study does not support that the message is 'enough to get a correct total'.",
+      "inEvidence": "Moderate grade, 'One study only', with runnable code as the measure.",
+      "standing": "match",
+      "explanation": "The question says only that support is missing. It does not say that the message will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'were more likely to end with runnable code when their queries asked it to fix errors': the students chose their queries, and the claim names no assigned groups."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Students who asked the AI to fix errors ended more often with code that ran.'",
+      "inEvidence": "An association between the kind of query and runnable code.",
+      "severity": "none",
+      "explanation": "The setup reports the association as found. Only the colleague turns it into an effect, and the question rejects his statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The colleague applies the study to one student and one message.",
+      "inEvidence": "A higher likelihood across students.",
+      "severity": "none",
+      "explanation": "The step to one case is the error that the player must find, so the question does not teach it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Ended more often with code that ran'.",
+      "inEvidence": "'More likely to end with runnable code'.",
+      "severity": "none",
+      "explanation": "'More often' keeps the finding as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the wrong total.",
+      "inEvidence": "A study of students, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question explains a gap in an argument and not the fault in the invoice page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The study of students is compared with a class of students.",
+      "inEvidence": "Students restricted to LLM-written code on a frontend framework.",
+      "severity": "none",
+      "explanation": "The finding is not carried to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

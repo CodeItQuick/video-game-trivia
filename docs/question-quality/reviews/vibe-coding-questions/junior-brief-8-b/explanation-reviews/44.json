@@ -1,0 +1,26 @@
+{
+  "explanationKey": "jJw9NvCZAeoe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Silence from users is evidence only for faults that they can notice and trace to the tool. A silent fault needs a check of its own.",
+    "situation": "A nightly job copies customer files to a backup disk. It writes no message when it skips a file. Nobody complained in a year, and the manager wants to cancel the yearly restore test to save a day.",
+    "action": "Keep the restore test, and add a count of copied files against source files. Nobody opens a backup in normal work, so the year without a complaint says nothing about skipped files.",
+    "difference": "The task is a decision about a test of backups, not a diagnosis of missing reports before a release. The deciding fact is that nobody uses the output at all, and not that the staff blames another party.",
+    "stopsWhere": "It gives no advice when users see the fault and know its source but stay silent for another reason, such as fear of blame. A check of who can notice the fault then misses the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It sees the effect and looks for the cause in the wrong place\" is the marked answer as a mechanism: no link between the shelf and the row.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The supplier, the missing message, the ten color reports and the release to all shops are all in the setup. No answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the link is missing: the tool \"gives no message about a left-out row\" and the staff already has another suspect, the supplier.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the rows are too rare to matter reads \"The empty shelves show that the fault has an effect\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. All statements are reasoning about the shop.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask who can notice each known fault, and add a check for the faults that no person can see\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each reason uses a stated fact. That the staff knows where to report is concluded from the ten reports and is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern the scenario only. No research finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the fact that the staff blames the supplier. Sentence two gives the idea by contrast: a silent fault stays hidden, while a wrong color is \"on the screen for all to see\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of who can notice a fault also decides if a year without complaints permits the end of a restore test.", "suggestedFix": "" }
+  ]
+}

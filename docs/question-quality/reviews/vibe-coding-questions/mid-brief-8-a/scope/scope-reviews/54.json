@@ -1,0 +1,97 @@
+{
+  "questionKey": "3skuT1lLEFy6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine models of a 2026 benchmark, and one model that wrote a member list.",
+      "inEvidence": "ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026.",
+      "standing": "match",
+      "explanation": "The setup gives the same benchmark, the same year and the same count, 'seven of nine models'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The club wants to extend an app that a model generated.",
+      "inEvidence": "'a model extends code it generated itself', the Vibe-on-Vibe setting.",
+      "standing": "match",
+      "explanation": "An addition to a list that the model wrote is a case of the Vibe-on-Vibe setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Models found it easier to extend a stable reference app than to build from zero, and the comparison of generated code with a build from zero is still absent.",
+      "inEvidence": "Seven of nine models degraded in the Vibe-on-Vibe setting, with sharply higher complete failure rates.",
+      "standing": "wider",
+      "explanation": "The claim gives no result for a reference app against a build from zero. It also does not name the baseline of 'degraded'. The correct answer needs that fact, because it says that the comparison with a build from zero is the one that the colleague does not have.",
+      "suggestedFix": "Add to the ledger claim that ViBench compared a reference app with a build from zero, and name the baseline of the Vibe-on-Vibe drop. If the source does not support this, remove the reference app sentence and write the baseline into the setup."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Seven of nine models did worse when they extended their own code.",
+      "inEvidence": "Seven of nine models degraded when they extended their own code.",
+      "standing": "match",
+      "explanation": "'did worse' and 'degraded' go the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the benchmark, and the answer asks for more evidence before the plan.",
+      "inEvidence": "One benchmark of 105 artifacts.",
+      "standing": "match",
+      "explanation": "The player learns not to stretch the drop into a reason for a new app, which keeps the finding inside its limits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The colleague 'still needs' a comparison to support the plan.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question treats the plan as not yet supported and does not call it wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The models 'did worse when they extended code that they had generated'.",
+      "inEvidence": "'Errors compound when a model extends code it generated itself'.",
+      "severity": "none",
+      "explanation": "The setup reports the result, and it claims less about the cause than the ledger does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The garden club app gets no predicted result.",
+      "inEvidence": "A count of seven of nine models.",
+      "severity": "none",
+      "explanation": "The answer names an absent comparison and not a result for this club.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Seven of nine models did worse'.",
+      "inEvidence": "'seven of nine models degraded'.",
+      "severity": "none",
+      "explanation": "The exact count stays in the setup, so two models remain as exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The member list works, and no failure gets an explanation.",
+      "inEvidence": "Results across 105 artifacts.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The results stay with 'ViBench, a 2026 benchmark'.",
+      "inEvidence": "Nine models of 2026.",
+      "severity": "none",
+      "explanation": "The question does not extend the drop to all models, and the answer asks for direct evidence.",
+      "suggestedFix": ""
+    }
+  ]
+}

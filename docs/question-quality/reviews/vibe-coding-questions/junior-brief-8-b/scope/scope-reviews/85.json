@@ -1,0 +1,100 @@
+{
+  "questionKey": "GQuzJz06IGDX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An open-source team that works in sessions with AI coding agents.",
+      "inEvidence": "Almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only.",
+      "standing": "match",
+      "explanation": "The setup says 'Your open-source team' and 'open-source coding sessions', so it stays in the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "100 planned sessions, 50 on payment rules and 50 on throwaway charts, with the same shares in each kind of work.",
+      "inEvidence": "The shares hold over all sessions. The claim gives no split by kind of work.",
+      "standing": "match",
+      "explanation": "The equal split is not given as a finding. The setup says that the team 'expects the same shares in each kind of work', so it is an open planning assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of sessions in which the agent wrote nearly all the code.",
+      "inEvidence": "In 41 percent of sessions the agent wrote virtually all committed code.",
+      "standing": "match",
+      "explanation": "The measure is the same. The answer applies 41 percent to the 50 payment sessions, which gives about 20.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agent wrote nearly all the code in 41 percent, and a person wrote all of it in 25 percent.",
+      "inEvidence": "41 percent for the agent and 25 percent for the human.",
+      "standing": "match",
+      "explanation": "Each share is attached to the correct author.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One 2026 study of open-source sessions, used by an open-source team.",
+      "inEvidence": "One 2026 dataset, open-source developers only, mostly Claude Code. Security and code-survival findings are held elsewhere.",
+      "standing": "match",
+      "explanation": "The setup names the year, the single study and the open-source setting. It makes no claim about the safety of agent code. The review of costly mistakes is a rule of the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 20 sessions' to reserve in a plan.",
+      "inEvidence": "Moderate grade, one dataset.",
+      "standing": "match",
+      "explanation": "The word 'about' and the stated expectation of the team make the number an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Real coding agent use' and 'One 2026 dataset of almost 18,000 open-source sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Shares of sessions, with no cause.",
+      "inEvidence": "Shares of sessions from recorded use.",
+      "severity": "none",
+      "explanation": "The question uses a proportion and does not say why agents write the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team plans with the shares of the whole dataset.",
+      "inEvidence": "A rate over almost 18,000 sessions.",
+      "severity": "none",
+      "explanation": "The setup makes the use of the rate an expectation of the team, and the question asks for a number to reserve.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "41 percent becomes about 20 of 50 sessions.",
+      "inEvidence": "41 percent of sessions.",
+      "severity": "none",
+      "explanation": "The frequency stays a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No failure is measured in the claim.",
+      "severity": "none",
+      "explanation": "The question is a capacity estimate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Open-source sessions with AI agents.",
+      "inEvidence": "Open-source sessions, about 85 percent of them Claude Code.",
+      "severity": "none",
+      "explanation": "The question does not move the shares to enterprise teams, and it reports them as the result of one study.",
+      "suggestedFix": ""
+    }
+  ]
+}

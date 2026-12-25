@@ -1,0 +1,177 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "explanationKey": "mlXuPZGETH8q",
+      "setup": "A member of a seed club changes her address in the club app, and the page shows the new one. She reloads the page, and the old address is back. An hour later, the office prints a label from the app database. It has the new address. She reloads again, and the page still shows the old one.",
+      "question": "What do the label and both reloads show about her change?",
+      "correctAnswer": "The app stored it, but the page reads it from another place",
+      "wrongAnswers": {
+        "a": "The app did not store it, because a reload shows what is stored",
+        "b": "The app stored it late, because the label came after the first reload",
+        "e": "The app stored it, but the reload put the old address back"
+      },
+      "explanation": "A reload tests two things at once: the save, and the way of the data back to the page. The label comes from the database, so the new address is stored there. The page still shows the old address after that, so it does not show what the database holds. It can read an older copy, for example. So the old text on the page comes from a fault on the way back. A missing save does not fit the label. A late save does not fit the second reload, because the new address was in the database by then. The reload did not put the old address back, because the label was printed after it. Next time, when a reload shows old data, look at the stored data before you ask the AI tool to repair the save.",
+      "evidence": []
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "explanationKey": "SgtwJNf1liwf",
+      "setup": "You and Ines send the same request to an AI tool: \"Show the average score of each diver.\" You both enter the same score sheet, with four dives in the contest. Both pages show 7.5 for Mia, who did all four. Leo got 8 points for each of his first three dives, and he missed the last one. Your page shows 8.0 for him, and her page shows 6.0.",
+      "question": "What explains the two different averages for Leo?",
+      "correctAnswer": "The request does not say how a missed dive counts",
+      "wrongAnswers": {
+        "a": "One page divides his points by a wrong number of dives",
+        "b": "One page reads a wrong score for one of his dives",
+        "e": "The request does not say how to round an average"
+      },
+      "explanation": "When a request leaves a case open, two correct calculations can give different results. Leo missed one dive, and the request does not say how a missed dive counts. He has 24 points. If you divide them by the three dives that he did, you get 8.0. If you divide them by the four dives of the contest, you get 6.0. Both pages calculate correctly, and each one picked another meaning for the missed dive. So neither number of dives is wrong yet. A wrong score does not fit, because both numbers follow exactly from three scores of 8. Rounding does not move an average by two points. Mia did all four dives, so her average hides the gap. Next time, look for an empty value in the data, and say in the request how it counts.",
+      "evidence": []
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "explanationKey": "rtW7Ll54Jm8b",
+      "setup": "Your site for old maps accepts your own photos of 3 MB. Two customers get an error with their scans of 30 MB. Both scans come from the same model of scanner. On your own computer, you now upload two more files. A photo of 30 MB works. A scan of 3 MB from one of the customers gives the error.",
+      "question": "Which conclusion about the failed uploads do you put in the report for the AI?",
+      "correctAnswer": "The error follows the scanner, because its files fail at both sizes and photos do not",
+      "wrongAnswers": {
+        "a": "The error follows the size, because the customers sent much larger files than you did",
+        "b": "The error follows the customers, because uploads failed for them and worked for you",
+        "e": "The error has two causes, because a large scan and a small scan fail for different reasons"
+      },
+      "explanation": "A likely cause is present in each failure and absent in each success. Here every scan fails, and every photo works. At first, the person, the size and the origin of the file all differed. Your two new uploads separate them. The large photo works, so size alone does not cause the error. The small scan fails on your own computer, so the error does not need the computer of a customer. One difference explains all the results, so nothing here points to a second cause. The report does not yet say what is special in the scans, but the AI now knows which files to compare. Next time, make a test that changes one difference at a time before you write what the fault follows.",
+      "evidence": []
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "explanationKey": "uLgetZ4eEKCc",
+      "setup": "An AI tool built a page that adds up the hours of your saw. Three colleagues enter the same days of June last year, and each one sees 182 hours. They judge the total from memory. Two accept it, and one calls it too low. Last year, the mechanic added up each month by hand in a paper log.",
+      "question": "Which conclusion fits the three verdicts on the page?",
+      "correctAnswer": "The verdict depends on the tester, so compare 182 with the log",
+      "wrongAnswers": {
+        "a": "One colleague remembers June badly, so accept the 182 hours",
+        "b": "The page loses some hours, so ask the AI tool to repair it",
+        "e": "Three testers are too few, so ask ten more colleagues"
+      },
+      "explanation": "When people judge the same result differently, their opinions cannot settle if it is correct. All three saw the same 182 hours, so the difference comes from the testers and not from the page. The hand-made total for June came from neither the page nor their memory, so it can settle the question. Two votes against one do not show who remembers June correctly. For the same reason, one complaint does not prove that the page loses hours. Ten more colleagues add ten more memories. In two 2026 benchmarks of generated web apps, evaluators judged the steps of an app. The agreement was between 31.8 and 93.6 percent, and it depended on the pair of evaluators. The step to a fixed expected result is our practical advice. Next time, write down the correct result before you ask anybody if the page works.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-36",
+          "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
+          "grade": "moderate",
+          "boundary": "Two 2026 end-to-end web application benchmarks with frontier models"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "explanationKey": "SJW2IBjUtRMz",
+      "setup": "One request to an AI tool made a report for a food bank. It reads 240 deliveries, adds them for each village, and divides the total by the number of villages. The report shows only the last result, an average of 800 kg. By hand you get 900 kg for your eight villages. You ask the tool to show the steps between. The total is 7,200 kg, as on your paper, and the village table has nine rows.",
+      "question": "Which fault in the steps explains the low average of the food bank?",
+      "correctAnswer": "The second step puts one village into two rows",
+      "wrongAnswers": {
+        "a": "The first step misses some of the deliveries",
+        "b": "The second step swaps the deliveries of two villages",
+        "e": "The last step divides by deliveries and not by villages"
+      },
+      "explanation": "When each step shows its result, the first wrong result points to the step with the fault. The total of 7,200 kg is correct, and then the table has nine rows for eight villages. So the first step read the correct amount, and the second step made an extra row. Divide 7,200 by nine rows, and you get 800 kg. Divide it by eight villages, and you get 900 kg. So the extra row makes the average low, and one village in two rows gives such an extra row. This happens, for example, when the file has two spellings of one name. If deliveries were missing, the total would be too low. If two villages were swapped, the table would still have eight rows, and the average would not change. If the last step divided by 240 deliveries, the average would be 30 kg. The first report showed one number, so nobody was able to see which step failed. Next time, ask for a visible result after each step from the start.",
+      "evidence": []
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "explanationKey": "FG93ZZIPdB4I",
+      "setup": "An AI tool built the sign-up form of your climbing gym. It passed ten tests, each with a new adult and a correct email address. Many of the customers on Monday already have an account. The desk can repair a bad account in a minute. Your insurance ends if the form gives a pass to anybody under 16.",
+      "question": "You have time for one more test, so whose sign-up do you try?",
+      "correctAnswer": "A customer who is fifteen years old",
+      "wrongAnswers": {
+        "a": "A customer who already has an account",
+        "b": "A customer who mistypes the email address",
+        "e": "Two customers who sign up at the same time"
+      },
+      "explanation": "When time is short, a fault that nobody can undo comes before faults that happen often and cost little. The desk repairs a bad account in a minute, but it cannot bring back the insurance after a pass for a fifteen-year-old. No test tried any of these four sign-ups, so the cost of a fault decides. A second account for the same customer probably happens more often on Monday, and each one costs a minute. A mistyped address and two sign-ups at the same time also leave a bad account that the desk repairs. All ten tests used adults, so they say nothing about the age rule. One test does not cover each path, and the other three stay on your list. Next time, write beside your passed tests what they did not try, and what a fault there costs.",
+      "evidence": []
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "explanationKey": "/PXGsxmKfSJc",
+      "setup": "Your team makes a tool that builds apps from plain requests. The next version is for shop owners who never programmed. To choose its first feature, the team reads ten of its own chats with an AI. Eight are from professional developers, and two are from students who learn to program. In a 2026 survey, non-developers, novices and professionals came to such tools for different reasons.",
+      "question": "How many of the ten chats can the team count as the voice of the shop owners?",
+      "correctAnswer": "None, because both groups can have other reasons than the owners",
+      "wrongAnswers": {
+        "a": "All ten, because each writer built an app from plain requests",
+        "b": "Eight, because professionals know best what such a tool needs",
+        "e": "Two, because students are new to programming like the owners"
+      },
+      "explanation": "When groups come for different reasons, one group cannot speak for another. The survey separates three groups, and the shop owners belong to the one that wrote no chat. They never programmed, so they are non-developers. The students are novices, and the others are professionals. In the 2026 survey, non-developers came because the tools made building accessible to them. Novices came to learn and experiment, and professionals used the tools most at work. So the two student chats are not a small sample of the owners, although both groups are new to code. The same tool in ten chats does not make the reasons the same. The skill of a professional does not tell what an owner wants. The survey shows that the reasons differ, and it does not say which feature an owner needs. Next time you plan from a chat, count how many of its writers are the people who will use the result. Then ask one of those people what they want.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "explanationKey": "DoMA8e2fE4f0",
+      "setup": "Version 7 of your choir app can import singers from a spreadsheet. You ran the import one time, yesterday. Today the list page shows some singers twice. You kept version 6, and its list page shows them twice too. Both versions read the same singer data on one server.",
+      "question": "Which test shows if the import or an older fault in the list page doubles the singers?",
+      "correctAnswer": "Version 6, with the data from before the import",
+      "wrongAnswers": {
+        "a": "Version 6, on a laptop that never ran version 7",
+        "b": "Version 7, with the import switched off",
+        "e": "Version 5, with the same steps as on version 6"
+      },
+      "explanation": "A test separates two causes only if each cause gives a different result. Both versions read the same data, and the import already wrote to it. So version 6 can show doubles that version 7 made. With data from before the import, the two causes give different results. If the singers are still doubled, the list page has an older fault. If they are not doubled, the import is the cause. Another laptop reads the same server, so it shows the same doubles for both causes. To switch off the import changes nothing now, because it ran yesterday and its data stays. Version 5 goes back in the code and not in the data, so it has the same problem. A kept version is a fair comparison only when it starts from the old data too. Next time, keep a copy of the data with each version that passed its check.",
+      "evidence": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "explanationKey": "xLrIvIu/J6+N",
+      "setup": "A boat rental office gives you one page of wishes for an app with accounts, bookings and a calendar. You must build from this page, because nobody will write exact rules. A seller shows you SWE-AGI, a 2026 benchmark. The best AI agent solved 19 of 22 tasks of 1,000 to 10,000 lines, and each task came with a precise official standard. You have one afternoon to try this agent.",
+      "question": "Which trial tells you the most about this agent for the boat rental app?",
+      "correctAnswer": "Let it build the bookings from the page of the office",
+      "wrongAnswers": {
+        "a": "Let it build the calendar from a precise official calendar standard",
+        "b": "Let it repeat a task of 5,000 lines from the benchmark",
+        "e": "Let it solve twenty short puzzles about dates and prices"
+      },
+      "explanation": "A trial tells you the most when its subject and its input are like those of the real work. For your app the agent gets one page of wishes. In the benchmark, it got a precise official standard for each task. A trial of the bookings has the subject and the input of the real work, so it shows what the agent does with your page. The calendar is a part of your app too, but a standard gives the agent the exact rules that you will not have. A task from the benchmark repeats a result that you know, with the same exact input. Short puzzles have your subject, and they leave out the size and the page of wishes. In SWE-AGI, a benchmark of 2026, the best agent solved 19 of 22 tasks, with large budgets for time. The result shows what is possible with a precise standard. A good trial of one part still does not prove the whole app. Next time, give a tool a small part of your app with the same input that the real work will have.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-63",
+          "claim": "Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent",
+          "grade": "moderate",
+          "boundary": "SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs`"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "explanationKey": "BTLerEaKh95S",
+      "setup": "On your ferry page, the calendar is between the name field and the email field. The testers used a mouse, and they picked a day before they typed an email address. One regular customer uses only the keyboard, where the Tab key moves her to the next control. She types her name, presses Tab one time and types again. Her letters appear in the email field.",
+      "question": "What most likely keeps this customer from picking a day?",
+      "correctAnswer": "The calendar is not one of the controls that Tab stops at",
+      "wrongAnswers": {
+        "a": "The calendar has the focus, but the page does not show it",
+        "b": "The calendar stays locked until the email field is filled in",
+        "e": "The calendar opens with a click, but it ignores the Enter key"
+      },
+      "explanation": "Letters go to the control that has the focus, so they show where the Tab key stopped. Her letters appear in the email field after one press, and the calendar is between the name and the email. So Tab passes the calendar, and she never gets to it. If the calendar has an invisible focus, her letters do not appear in the email field. The testers picked a day before they typed an email address, so the calendar does not wait for it. A calendar can also ignore the Enter key, but she never arrives at a place where she can press it. A tester meets only the faults on the path that the tester takes. Each tester pointed at the calendar with a mouse, so none of them met this fault. Next time, put the mouse away and do the main task of the page one time with the keyboard alone.",
+      "evidence": []
+    }
+  ]
+}

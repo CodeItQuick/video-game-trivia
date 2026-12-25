@@ -1,0 +1,7 @@
+{
+  "questionKey": "fCorSlTfdZnY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a build on a clean machine proves and what stays open until the app runs on a phone. The text tests this, because the wrong answers claim a start, phone settings and a ticket sale. The answers state what a success does and does not cover, so conceptual understanding fits.",
+  "flags": []
+}

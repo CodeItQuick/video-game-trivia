@@ -1,0 +1,26 @@
+{
+  "explanationKey": "j8QMQvHH7mDS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To break up a problem, find the part that stands alone and that other parts depend on, and settle it first.",
+    "situation": "After an upgrade, 40 automated tests fail. Thirty of them use one login helper, and that helper also fails when it runs alone. The other ten have no common part.",
+    "action": "Repair the login helper and check it alone first. Then run the 30 tests again before any work on single tests.",
+    "difference": "The task is the order of repairs in an existing system, and not a judgment of how people start a new tool. The deciding fact is a helper that fails alone and is used by many tests.",
+    "stopsWhere": "Parts that depend on each other in a circle, or parts with no dependency. No part comes first by this principle, and another reason such as risk must set the order.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The volunteer who starts with the price found a part that stands alone\" supports the marked start.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each of the four volunteers is described by what the player reads in the answers, without a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says which behavior shows the skill: this volunteer separated a part and \"saw which other part depends on it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A complete description sounds like good preparation. The explanation agrees that it is useful, and then says that \"it treats the tool as one piece\", so it shows no split.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is limited to a score that predicted who was able to develop software. The text says that the experiment did not test this booking tool, so the judgment of the volunteers is visibly the author's.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2023, the tool ChatGPT and the statement of the authors that the experiment is limited. The later studies in the boundary are not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Name the part that others copy from, and check it alone before you request the next part\" is a usable first step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The dependency of the receipt on the price and the meaning of computational thinking are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the prediction, and says that the experiment did not \"prove that a split causes success\".", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that the skill shows in what a person solves first and why. The second applies it to the price and the part that depends on it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a part that stands alone and feeds others sets the order of repairs for the failed tests.", "suggestedFix": "" }
+  ]
+}

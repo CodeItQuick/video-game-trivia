@@ -1,0 +1,509 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "explanationKey": "iuFXOh9EEcTh",
+      "setup": "An AI tool built a page that turns the weight of a goat into a daily amount of feed. The farmer cannot read code. Ten new goats arrived today. For last month's goats she has a paper table, which the vet worked out by hand with the same feeding rule.",
+      "question": "Which check tells the farmer the most about whether the page calculates the feed correctly?",
+      "correctAnswer": "Enter last month's goats, and compare the amounts with the table",
+      "wrongAnswers": {
+        "a": "Enter the new goats, and ask the AI tool to confirm each amount",
+        "b": "Enter last month's goats, and see if heavier goats get more feed",
+        "e": "Enter the new goats two times, and compare the two sets of amounts"
+      },
+      "explanation": "The vet worked out the paper table by hand with the same rule, so its amounts did not come from the page. A result can only be judged against something from another source. If the page gives other amounts for last month's goats, the farmer sees the fault without a look at the code. The AI tool that made a mistake can also confirm it. More feed for a heavier goat only shows the direction, and each amount can still be too high. The same amounts two times show that the page repeats itself. The table is strong evidence and no proof, because the page can agree with it and still be wrong for another weight. In a 2022 study, people who cannot program chose between database queries by their results on selected inputs. They matched expert annotators at 75 percent accuracy, so this kind of check helps and still misses some errors. Next time, start with cases that somebody already solved without the app.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "explanationKey": "UI0kSSXFtKsJ",
+      "setup": "In a sleep study, people rate each night from 1 to 5. An AI tool wrote the script that analyzes the ratings. It runs with no error, and its average of 4.1 for all people looks normal. You check one person. Two nights have a 5, and the third has no rating. The script shows 3.3 for this person.",
+      "question": "What does the script do with the missing rating of this person?",
+      "correctAnswer": "It counts the missing rating as a 0",
+      "wrongAnswers": {
+        "a": "It counts the missing rating as a 1",
+        "b": "It leaves the missing rating out of the average",
+        "e": "It fills the gap with the average of 4.1"
+      },
+      "explanation": "The script shows 3.3 for this person, and 5 plus 5 plus 0, divided by three, gives 3.3. A 1 for the missing rating gives 3.7. The average of all people in its place gives 4.7. Without the missing rating, the average is 5, and that is the average of the nights that this person rated. The average of 4.1 looked normal, and only a case that you can solve in your head showed the fault. Scientific code from an AI tool can run and still be wrong. A 2026 evaluation tested input scripts for a molecular simulation from eight AI models. The scripts passed the parser, a check of the format, 91 percent of the time. For the most complex prompt, only 1 of 80 scripts was fully correct. Next time, pick one small case with a gap in it, and work it out yourself.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-74",
+          "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+          "grade": "moderate",
+          "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "kXFvn8LN3hAt",
+      "explanationKey": "bVVZS6dBpLLk",
+      "setup": "Your dance school gives a discount to brothers, sisters, and cousins who share a home. Your Portuguese request says only \"brothers and sisters\", because you found no short word for those cousins. Only their price is wrong. A friend offers an exact English translation, because your AI model scores slightly higher on coding tests in English.",
+      "question": "What does the plan of your friend leave unsolved?",
+      "correctAnswer": "The AI still reads a rule for brothers and sisters only",
+      "wrongAnswers": {
+        "a": "The AI needs the programming terms for a discount",
+        "b": "The AI needs an example of each price in the school",
+        "e": "The AI still has to work with Portuguese names in the app"
+      },
+      "explanation": "An exact translation carries over what the text says, and the text names only brothers and sisters. The cousins who share a home are missing in both languages, so the AI cannot know about them. The other prices are correct, so the AI already understands a discount without programming terms or more examples. Portuguese names in the app did not disturb those prices either. The model does score slightly higher in English, but better reading does not supply a rule that nobody wrote. Next time you have no word for a condition, describe it with a longer sentence or one example family.",
+      "evidence": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "explanationKey": "eTmzT0fgo0pz",
+      "setup": "A cook who cannot program wants an app for large dinners. She takes a photo of a recipe and enters the number of guests. The app reads the amounts from the photo, changes them for the guests, and prints a shopping list.",
+      "question": "Which first request asks for one part whose result she can compare with the recipe?",
+      "correctAnswer": "Read the photo, and show each ingredient with its amount",
+      "wrongAnswers": {
+        "a": "Read the photo, and print the shopping list for ten guests",
+        "b": "Read the photo, and confirm that all amounts are correct",
+        "e": "Print a shopping list, and use invented amounts for now"
+      },
+      "explanation": "The app does three things: it reads the amounts, changes them for the guests, and prints a list. A request that only reads the photo and shows the ingredients takes one of these parts. The cook can compare its result with the recipe, and no programming is necessary. A list for ten guests needs all three parts, and its amounts are not the amounts in the recipe. A confirmation from the AI shows only its opinion, and the cook sees no amount. Invented amounts do not come from the recipe, so there is nothing to compare. Computational thinking includes the skill to break a task into parts. In a small 2023 experiment with ChatGPT, a score for it predicted who was able to develop software. The experiment did not study which part comes first or how to check a part, so that is our practical advice. Next time, write down the parts of your idea, and ask for one part with a result that you can compare.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "aHnRD4gH9tE8",
+      "explanationKey": "3M36GynqXuzK",
+      "setup": "An AI tool built a page that adds up the daily hours of a digger. Last year, the mechanic wrote the hours on paper and added up each month by hand. This year, he still writes the daily hours on paper, but he copies each month's total from the page.",
+      "question": "Which test tells you if the page gives the correct total for a month?",
+      "correctAnswer": "Enter April of last year, and compare with the total on paper",
+      "wrongAnswers": {
+        "a": "Enter April of this year, and compare with the total on paper",
+        "b": "Enter April of this year, and see if the total is usual for a digger",
+        "e": "Enter April of last year, and see if the page shows any error"
+      },
+      "explanation": "The totals of last year come from the mechanic, and the totals of this year come from the page. A comparison with this year's paper compares the page with itself, so a wrong total agrees with its own copy. A usual total can still miss a few hours, and a page can add wrongly with no error. April of last year has an answer that existed before the page. It tests one month, so another month can still fail. Next time, ask where a record got its numbers before you compare with it.",
+      "evidence": []
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "explanationKey": "x1WCwH0JcA8M",
+      "setup": "An AI tool built your lamp shop page. It shows twelve lamps as pictures, with no other text. Some visitors use a screen reader, a program that reads the text label of each picture aloud. An automatic check passes, because each picture has a label. Every label is the word \"image\".",
+      "question": "Which problem of these visitors did the check miss?",
+      "correctAnswer": "They cannot tell one lamp from another lamp",
+      "wrongAnswers": {
+        "a": "They cannot notice that the page has pictures",
+        "b": "They cannot move from one picture to the next",
+        "e": "They cannot make the program read the labels"
+      },
+      "explanation": "Every label is the same word, so the visitor hears \"image\" twelve times and learns nothing about a lamp. The check asked if a label is there, and it did not ask what the label says. The visitor does notice the pictures, because each one is announced. The program reads each label and goes on to the next one, so these parts work. A 2026 analysis of 300 interfaces that three commercial AI models generated found 541 faults of meaning, such as useless picture labels. Checkers that look only at the form of the code cannot see such faults. Next time that a check passes a generated page because something is present, read the content yourself, and ask if it helps the person who needs it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "explanationKey": "ViLdDxi5PtOZ",
+      "setup": "One request to an AI tool made a spreadsheet for your club. It imports the payments, adds them for each member, and then adds all members. It shows one total of $840. You add the payments in the file by hand and get $900.",
+      "question": "What keeps you from seeing which step lost the $60?",
+      "correctAnswer": "The first two steps give no result that you can see",
+      "wrongAnswers": {
+        "a": "Your request did not include the correct total of $900",
+        "b": "You have no second spreadsheet to compare this one with",
+        "e": "The spreadsheet has too many steps for one AI request"
+      },
+      "explanation": "The spreadsheet has three steps, and you see only the number after the last one. The import can lose a payment, a member total can miss one, or the last sum can skip a member. Each fault gives the same $840. If you see the imported rows and the total for each member, you can compare them with the file and find the step. The correct total in the request, or a second spreadsheet, tells you again that $840 is wrong, and not where. Too many steps can be a reason for a mistake, but it does not hide the place. Next time, ask for a visible result after each step.",
+      "evidence": []
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "explanationKey": "WdMqr2yjYYeC",
+      "setup": "You and a partner used an AI coding tool to build an app for a contest, and it runs on both of your laptops. You must upload the contest file in one hour. The judges will start the app from this file on an empty machine. You have time for one more check.",
+      "question": "Which last check comes closest to the start that the judges will do?",
+      "correctAnswer": "Start the contest file on a school laptop after a factory reset",
+      "wrongAnswers": {
+        "a": "Start the app on your own laptop after a full restart",
+        "b": "Start the contest file from a new folder on your own laptop",
+        "e": "Start the contest file on the laptop of your partner"
+      },
+      "explanation": "The judges use an empty machine, so the check needs the contest file and a machine that holds nothing else for the app. A school laptop after a factory reset is such a machine. A restart keeps each installed package on your laptop. A new folder shows if the file is complete, but the app can still use the packages and settings of your laptop. The laptop of your partner is a different machine, but the app already ran there, so it also has what the app needs. In a 2026 study of 300 programs from AI coding agents, 68.3 percent ran in a clean environment without changes. Half of the failures came from missing packages and settings. A clean start does not show that the results of the app are correct. Next time, start the app from its files alone in a place that never ran it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-65",
+          "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+          "grade": "moderate",
+          "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "explanationKey": "KtMIbT+TgbI0",
+      "setup": "An AI tool built your calendar app and one test. The test takes a picture of the page and compares it with the design, which shows a delete button beside each entry. It uses the screen size and the entries of Mia. The test passes today, but Mia says that she cannot delete an entry.",
+      "question": "Which fault fits the words of Mia and also the passed test?",
+      "correctAnswer": "A press on the delete button starts no code",
+      "wrongAnswers": {
+        "a": "An entry on the calendar covers the delete button",
+        "b": "The delete button is outside the edge of the page",
+        "e": "The delete button has the same color as the page"
+      },
+      "explanation": "The test compares a picture of the page with the design, so it notices only what a person can see. A button that starts no code looks the same as a button that works, so the test passes and Mia still cannot delete an entry. A covered button, a button outside the page and a button in the color of the page also stop Mia. But each of them changes the picture, and the test then fails. In a 2026 benchmark, 13 of 14 AI coding systems scored lower on the behavior of their web apps than on the look. So a generated page can look right and still not work. Next time, add a test that presses the button and then looks for the entry.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "7ruQwYh5jNko",
+      "explanationKey": "ZZZtOzezUndJ",
+      "setup": "An AI tool built the sign-up form of your bakery. It passed ten tests. Each test used a new person and a correct email address. The form saves each account, with its paid orders, under the email address. A lost paid order costs you far more than a lost sign-up. You have time for one more test.",
+      "question": "Which sign-up do you try with your last test?",
+      "correctAnswer": "A customer signs up again with the same address",
+      "wrongAnswers": {
+        "a": "A new person types an email address without the @ sign",
+        "b": "A new person leaves the email address empty",
+        "e": "A new person signs up with a very long name"
+      },
+      "explanation": "A lost paid order costs the most, and only a person who already has an account has paid orders. The form saves each account under its address, so a second sign-up with the same address can replace the old account and its orders. The ten tests cannot show this, because each of them used a new person. An address without the @ sign, an empty address and a very long name are also untested. But a new person has no orders yet, so the worst result there is a lost sign-up. Next time, list what your tests did not try, and test the most expensive gap first.",
+      "evidence": []
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "explanationKey": "p+vSqOCarYyU",
+      "setup": "A beginner asks an AI tool for a small program that draws a seat plan, and adds a correction after each failure. The request now has 20 lines, and two of them disagree about the aisle. The program always puts chairs in the aisle. Another beginner gives the same tool six new lines, written from the goal. The aisle is now free, but two guests have no seat. Each request gave the same result in three runs.",
+      "question": "Which conclusion do the results of the two seat plan requests support?",
+      "correctAnswer": "The tool can keep the aisle free, and the old request gets in the way",
+      "wrongAnswers": {
+        "a": "The tool cannot draw a correct plan, and a new request only moves the fault",
+        "b": "The old request is almost complete, and one more line frees the aisle",
+        "e": "The number of lines decides the result, and six lines are the right number"
+      },
+      "explanation": "The same tool kept the aisle free in three runs of the new request, and it never did so with the old one. So the tool can do this part, and the old request stands in the way. The missing seats are a different fault, and they do not show that a correct plan is impossible. Nothing shows that line 21 helps, because each earlier correction left chairs in the aisle. The two requests differ in length and also in content, so the number of lines is not proven to matter. A study watched 120 beginning coders with an AI model of 2023. They kept extending a request that failed, even when a fresh one would have worked better. Next time, write the goal again in a new request, and compare the two results.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "explanationKey": "bllILopgG3fR",
+      "setup": "Your club has 2,000 members and a new sign-in page. Five friends tested the page while you sat beside them, and all five got in. Behind the page is only the training calendar. A member who cannot sign in phones you, and you can take ten calls in an evening.",
+      "question": "After this test, to whom do you open the page tonight?",
+      "correctAnswer": "Twenty members, because you can help the ones who fail",
+      "wrongAnswers": {
+        "a": "The 2,000 members, because each of the five testers got in",
+        "b": "The five testers alone, because five friends are too few",
+        "e": "The 2,000 members, because a member who fails can phone you"
+      },
+      "explanation": "You can take ten calls in an evening, so the number of people who can fail at the same time sets the limit. Five friends with help beside them show that the page can work, and they do not show how often strangers fail. With 2,000 members, a failure for only one in 100 already gives twenty calls. With twenty members, you can still help when half of them fail. A page for the five testers alone is too careful, because a failure costs one call and a look at a calendar. Next time, open a page to as many people as you can help, learn from them, and then open it to more.",
+      "evidence": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "explanationKey": "0GyiCw3lSGiu",
+      "setup": "An AI tool redraws a printed map as a web page. Two trials started from the same first version. In trial 1, the tool wrote each instruction in a second, and each round moved further from the print. In trial 2, you wrote each in five minutes, and each round came closer. An hour is left for trial 3.",
+      "question": "Who writes the instructions in trial 3 to bring the map closer to the print?",
+      "correctAnswer": "You, because your slow rounds go the correct way",
+      "wrongAnswers": {
+        "a": "The tool, because it finishes many more rounds in the hour",
+        "b": "The tool at first, because you can correct its map later",
+        "e": "Both in turns, because two sides notice more differences"
+      },
+      "explanation": "The direction of the rounds decides, and not their speed. You need five minutes for an instruction, so an hour is enough for several rounds. The tool is faster, but its rounds moved away from the print, and more of them can lead further away. If the tool starts, you spend your rounds on its drift. If you take turns, the rounds of the tool can undo the progress of yours. In 20 experiments from 2026 with 737 people, instructions from people also gave better results than instructions from an AI. The best mix let people give the instructions and let the AI judge the results. Your two trials do not show why the tool moved away. Next time, compare the direction of a few rounds, and then let the side that comes closer write the instructions.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "B8crCP/IeGe5",
+      "explanationKey": "N00QVqxMEOEx",
+      "setup": "Version 4 of your bakery app passed its checks. Version 5 added a login, a color theme and a new date format. Now the list shows new orders and none of the old ones. Both kinds are in the same storage file, and their dates are written in the same way. Only the new orders name a customer.",
+      "question": "Which change in version 5 best explains the missing bakery orders?",
+      "correctAnswer": "The login makes the list show the orders of one person",
+      "wrongAnswers": {
+        "a": "The theme gives the old orders the color of the page",
+        "b": "The date format makes the old dates impossible to read",
+        "e": "The update makes the app read orders from a new place"
+      },
+      "explanation": "The old and the new orders differ in one thing: only the new ones name a customer. So look for the change that has to do with customers, and that is the login. A list that shows the orders of the person who logged in finds no name on an old order, and it leaves that order out. The date format treats both kinds in the same way, because their dates are written in the same way. The theme colors each row of the list, and the new orders are visible in it. The app also reads the correct place, because the new orders come from the same file as the old ones. Version 4 passed, so the search starts with three changes. Next time, add the login alone and run the same check, and then only one change is under suspicion.",
+      "evidence": []
+    },
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "explanationKey": "dmOQm0/dxW5u",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "correctAnswer": "The page has a fault on her phone, which laptops did not show",
+      "wrongAnswers": {
+        "a": "The page is fine, and one report against eight is an accident",
+        "b": "Her phone has a fault, which the eight good orders confirm",
+        "e": "The page has a fault on laptops too, which the eight missed"
+      },
+      "explanation": "Other shop pages work on her phone, so the problem belongs to your page and not to the phone. The eight reports used one kind of laptop, and a check only sees the device that it uses. So they do not speak against the ninth report, and a count of eight to one means nothing here. They do count for the laptop, because each of the eight reached the button and ordered. Next time, ask what differs between the testers, and test first on the device that your customers use.",
+      "evidence": []
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "explanationKey": "p4HiLK/b5b5f",
+      "setup": "An AI in your code editor built the member export of your choir app, and it writes that all tests pass. Last month it wrote the same, and the print shop got a file with no addresses. In a study of chats in such editors, developers handed checks to the AI instead of checking the output themselves.",
+      "question": "Which step replaces this habit before the next file goes to the print shop?",
+      "correctAnswer": "Open the file, and read the rows of three members",
+      "wrongAnswers": {
+        "a": "Ask the AI to run all its tests again, and read the report",
+        "b": "Ask the AI to list each field that the export writes to the file",
+        "e": "Press the export button, and wait for the success message"
+      },
+      "explanation": "The habit is to let the AI check its own work, so the new step must be a look at the output by you. The output here is the file, and its rows show if the addresses are there. If the AI runs its tests again, you read one more report from the AI, and last month the tests passed too. A list of fields is also a report from the AI. You press the export button yourself, but the message says only that the export ended. The study looked at 11,579 chat sessions of 899 developers from 2025 and 2026. They handed diagnosis, understanding and validation to the AI rather than checking code and output themselves. The study does not say how many faults each kind of check finds. Three good rows also do not prove that each row is right. Next time, look at the result itself before you accept a report about it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-46",
+          "claim": "Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "UO1Phfc3Hx5D",
+      "explanationKey": "bzf/eg0S1JqD",
+      "setup": "You learn to program. Your request to the AI was: \"Add a button with the text Save draft.\" The button works, but it says \"Save darft\". You search the project, and you find that text in one line of one file. A colleague must read each line that changes today.",
+      "question": "How do you correct the text on the button?",
+      "correctAnswer": "Correct the word in that line, and keep the rest",
+      "wrongAnswers": {
+        "a": "Send the same request again, and take the new button",
+        "b": "Add a spelling rule to the request, and send it again",
+        "e": "Ask the AI to write the file again with correct spelling"
+      },
+      "explanation": "The request already had the correct text, and the mistake is in one line that you can see. The fault is in the code and not in the request, so you correct the word there. Your colleague then reads one changed line. The same request again can change more than the word, and a spelling rule repairs a request that was not wrong. A new version of the file gives your colleague more lines to read. Next time, read your request again first. If it asked for the correct thing and you can find the line, repair the line.",
+      "evidence": []
+    },
+    {
+      "position": 65,
+      "questionKey": "djFFoS6xGamk",
+      "explanationKey": "REfoVyOU/RmR",
+      "setup": "A shop owner writes a list for price labels: 40 mm wide, black digits, two decimals. The owner accepts every label that meets the list. The list gives no reasons for its rules. An AI tool reads the list, makes ten labels and can measure them. One label is 38 mm wide.",
+      "question": "What can the tool do for the owner, now that the list exists?",
+      "correctAnswer": "It can find wrong labels, because the list defines them",
+      "wrongAnswers": {
+        "a": "It can only make labels, because the owner alone knows good ones",
+        "b": "It can set new rules, because it knows all the old ones",
+        "e": "It can skip the check, because it read the list first"
+      },
+      "explanation": "The owner accepts every label that meets the list, so the list holds the whole goal for a label. The tool can read the list and measure a label, so it can find the wrong one as the owner can. The knowledge of the owner is now on paper. New rules are different, because the list does not say why the owner wants a rule. A check is still necessary, because the tool read the list and made a label of 38 mm. Next time, write the goal down completely when you want to hand over the comparison, and keep the choice of the goal.",
+      "evidence": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "explanationKey": "y/RAQTe58Kuj",
+      "setup": "Lena, a developer, and Omar, a beginner, each built a shop app with AI. Both rate their own app eight out of ten. Lena placed an order in hers and found two faults. Omar saw only his start page and found none. In a survey, the capacity to check such apps differed with the experience of the builder.",
+      "question": "Which missing fact do you need to compare how well the two apps work?",
+      "correctAnswer": "What Lena finds when she places an order in his app",
+      "wrongAnswers": {
+        "a": "How sure Omar is that his app deserves an eight",
+        "b": "How a third person rates the two start pages",
+        "e": "What Omar finds when he places an order in his app"
+      },
+      "explanation": "Two things differ between the results: the steps of the check, and the person who did it. Lena followed an order, and Omar saw one page. Lena also has more experience, and in the survey the capacity to check such apps differed with experience. If Lena places an order in his app, the steps and the person are the same for both apps. If Omar places the order, the steps are equal, but he can miss a fault that Lena sees. His confidence is an opinion and not a check. A rating of two start pages says nothing about an order. The 2026 survey asked 162 people who build software with AI. Beginners and professionals saw its quality similarly, but their capacity to evaluate, debug and verify it differed. Next time, ask who checked an app, and how, before you use its rating.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "explanationKey": "Yk1kVdhZ1+5S",
+      "setup": "You add three items to a theater site: a payment button, a page that confirms the payment, and a seating map. The button and the map go on the ticket page. The button and the confirmation page do not work without each other. After each change, you run a check.",
+      "question": "How do you divide the three items, so that a failed check leaves few possible causes?",
+      "correctAnswer": "Into two changes, with the two payment items together",
+      "wrongAnswers": {
+        "a": "Into three changes, with each item on its own",
+        "b": "Into one change, with all three items together",
+        "e": "Into two changes, with the two ticket page items together"
+      },
+      "explanation": "A small change helps only if it can pass a check. The button and the confirmation page work only together, so they form one change. The map works without them, so it is the other one. If each item is a change, the button goes in without its page, and that check fails also when the button is correct. If all three items go in together, a failed check has three possible causes. If the button and the map go in together, the button still waits for its confirmation page. Next time, look for the smallest group of items that can pass a check without the rest, and add that group.",
+      "evidence": []
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "explanationKey": "WgePjx6bqGlz",
+      "setup": "In a demo, an AI tool built the server code of a photo blog in a popular framework, and it worked. Your team must write server code for warehouse stock in an old framework that few people know. In a benchmark, AI models failed more often in less popular frameworks. You have one afternoon for a trial.",
+      "question": "Which trial tells you most about the tool in your warehouse work?",
+      "correctAnswer": "A small stock service, in the old framework",
+      "wrongAnswers": {
+        "a": "The whole stock service, in the popular framework",
+        "b": "Ten questions on the old framework, with known answers",
+        "e": "The photo blog of the demo, in another popular framework"
+      },
+      "explanation": "Your team must use a framework that few people know, and models failed more often in such frameworks. So a success in a popular framework does not answer your question, and the trial needs the old one. A whole stock service in the popular framework shows more of your subject, but it leaves out the framework that you must use. The photo blog in another popular framework repeats the demo, and it has the same gap. Ten questions show what the tool can say about the framework, and not whether its server code works. The benchmark is BaxBench, with 392 server tasks in 2025. Models failed more in less popular frameworks there, and the best model solved 62 percent of all tasks correctly. One small service does not prove the whole system. Next time, run the trial with the framework of your own work.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "explanationKey": "SsLUkVeyZ5OE",
+      "setup": "Students repair six small programs, with a compiler message or with an AI explanation. The explanations make the errors clearer to them, but the repair is faster in only one program. Mia is one of the students. She plans her next repairs with AI explanations: \"I understand each error at once, so I need half the time.\"",
+      "question": "Which false belief is behind the plan that Mia makes?",
+      "correctAnswer": "An error that is easy to understand is quick to repair",
+      "wrongAnswers": {
+        "a": "An AI explanation of an error also changes the code",
+        "b": "An AI explanation is clearer than a message of the compiler",
+        "e": "Practice with the first programs makes later repairs quicker"
+      },
+      "explanation": "Mia goes from \"I understand it\" to \"I need half the time\". The students also found the errors clearer with an AI explanation, but they repaired only one of the six programs faster. So a clear error is not yet a quick repair. Mia does not think that the explanation changes her code, because she still plans time for the repair. The belief that the explanations are clearer is not false here, because the students say the same. Practice can make a person quicker, but Mia does not give it as her reason. In a 2024 study of 106 students, explanations by GPT-4 led to faster repairs than compiler messages did in only 1 of 6 tasks. Next time an explanation feels clear, make the change, and repeat the input that failed before you say that the error is solved.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-27",
+          "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+          "grade": "moderate",
+          "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "explanationKey": "RA8ZvJ0zepQh",
+      "setup": "A chemist builds a web page with an AI tool. The page converts lab units and saves each sample. She gave the tool only the formulas. She worked out 50 samples by hand, and all results match. A month later, a stranger emails her a correct list of her saved samples.",
+      "question": "Which gap in her check explains the email from the stranger?",
+      "correctAnswer": "She did not check what other people can open on the page",
+      "wrongAnswers": {
+        "a": "She did not check if the page saves each sample correctly",
+        "b": "She did not check what the AI tool learned about her samples",
+        "e": "She did not check how long the page keeps each sample"
+      },
+      "explanation": "The stranger has a correct list, so the numbers are right and the access is wrong. The chemist checked what she knows well, which is the conversion of units. She did not look at the page as a person from outside. A test of how the page saves a sample finds wrong or lost entries, and this list is correct. The time that the page keeps a sample does not say who can read it. The AI tool got only the formulas, so it had no samples to pass on. Next time, name a person for each kind of fault, and ask somebody who knows web pages to check who can open the data.",
+      "evidence": []
+    },
+    {
+      "position": 87,
+      "questionKey": "hlA2xeZiUTbe",
+      "explanationKey": "XWFgWKr5mc4W",
+      "setup": "A colleague gave the paid version of an AI product a small part of your swim school app. The result scored ten out of ten on her checks. Your team will use the free version. It has the same screens and buttons, but a different model writes the code.",
+      "question": "What can you use again from her trial to judge the free version?",
+      "correctAnswer": "Her task and her checks, because they fit your app",
+      "wrongAnswers": {
+        "a": "Her score, because both versions are the same product",
+        "b": "Her score, but a little lower because the free version is cheaper",
+        "e": "Her finished code, because it shows the usual quality"
+      },
+      "explanation": "A different model writes the code in the free version, so the score of the paid version does not belong to it. The task and the checks do not depend on the model. They come from your own app, so you can give the same task to the free version and run the same ten checks. The shared name, screens and buttons do not write the code. A slightly lower score is a guess, because nobody measured how the two models differ, and a price is not a measurement. The finished code shows what the paid model wrote. Next time, run the trial on the exact version that your team will use, and keep the task and the checks the same.",
+      "evidence": []
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "explanationKey": "eF1gV7CQg4je",
+      "setup": "Your chat has 200 messages, and many describe the page Offers. Yesterday your team dropped that page in a meeting. A file on your laptop lists the current pages. You now start a new part of the project, which is a menu with all pages. The AI sees only its own chat.",
+      "question": "How do you start the work on the menu?",
+      "correctAnswer": "Open a new chat, and paste the page list into it",
+      "wrongAnswers": {
+        "a": "Stay in this chat, and ask the AI for the menu",
+        "b": "Open a new chat, and paste the old messages into it",
+        "e": "Open a new chat, and ask the AI for the menu"
+      },
+      "explanation": "The team dropped the page in a meeting, so the decision is in your file and not in the chat. A new chat has no old messages about Offers, and the list gives it the pages for the menu. In the old chat, the AI still reads about Offers, and nothing there says that the page is gone. If you paste the old messages, you bring the old page into the new chat. A new chat with only the task does not know any page. A study looked at 11,579 chat sessions in code editors from 2025 to 2026. Developers started new sessions to refresh the context, and they kept plans in files. In a long project of one developer, the agents lost the thread between sessions until the project knowledge was written down. Next time you start a new part, open a new chat and bring the current facts with you.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-86",
+          "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "explanationKey": "yAhHsL1g6e2F",
+      "setup": "An AI design tool made the screen of a delivery app. On white, it shows the order number in black and the address in light gray. Both are plain text in the same size. The testers read both. Some drivers can make out the order number but not the address.",
+      "question": "Which problem of this generated screen do these drivers meet?",
+      "correctAnswer": "The address and its background are too similar in color",
+      "wrongAnswers": {
+        "a": "The letters of the address are too small to read",
+        "b": "The address stands too close to the order number",
+        "e": "The address has no label that a screen reader can speak aloud"
+      },
+      "explanation": "The two texts have the same size, and only the color is different. The drivers make out the black text and not the light gray one. So the problem is the small difference between the gray and the white. This difference is called contrast. Small letters or too little space between the texts also make the order number difficult to read. A missing label is a problem for a person who listens to the screen, and these drivers look at it. The testers did not find the problem, because they could read both. Evaluations of AI design tools and website builders found contrast problems too, together with small touch targets and screen reader problems. Before a release, check the contrast of each text, and do not rely only on testers who can read it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "I9iO2EC+xrV5",
+      "explanationKey": "huv4jQTfqYVO",
+      "setup": "Four students tested your family photo app and found no fault. On the phone of your grandmother, the Share button is outside the screen. She uses the largest text size, and the students use the normal size. A friend suggests a test with ten more students, who also use the normal size.",
+      "question": "Why can this larger test miss the next fault of this kind?",
+      "correctAnswer": "The new testers see the same layout as the first four",
+      "wrongAnswers": {
+        "a": "Ten more testers are too few to meet such a rare fault",
+        "b": "The new testers get too little time to find a hidden fault",
+        "e": "The new testers have no written list of the screens to open"
+      },
+      "explanation": "Large text takes more space, so it can push a button off the screen. Each phone with the normal text size shows the layout that the first four students saw, and the button is there. More testers of the same kind repeat the same check, so a higher number does not help. More time or a list of the screens does not help either, because the fault never appears on their phones. One phone with the largest text shows more than ten phones with the normal size. Before a release, list how the real users differ from your testers, and try the main task in one of those ways.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "questionKey": "JVyqv8LD2BMX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One fixed request gave a good app once and a broken app once. What more must you collect to estimate the failure rate for the schools?",
+  "inferredObjective": "The player knows to repeat the same request many times to measure how reliable a variable generator is.",
+  "givenInformation": [
+    "The tool builds a new app for each school from the same request.",
+    "One run passed the check.",
+    "Another run of the same request on the same tool gave an app that lost recipes after a restart."
+  ],
+  "explanationOnly": [
+    "The broken app lost its recipes after a restart."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each school gets one new run of this exact request. More runs of it are samples of the same process, so their share of broken apps estimates the rate.",
+  "confidence": 0.96,
+  "inferredConcept": "To estimate the failure rate of a variable process, take repeated samples of that same process.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "always from the same request",
+    "how often a school will get a broken app"
+  ],
+  "assumedKnowledge": [
+    "An AI tool can give a different result for the same request.",
+    "Repeated samples estimate a rate."
+  ],
+  "assumptions": [
+    {
+      "text": "The team checks each extra run for faults such as the lost recipes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The word results implies that each run gets a check."
+    },
+    {
+      "text": "The schools use the same tool and the same request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the app always comes from the same request."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A public test has many apps, so its score has little random noise.",
+      "assumptions": ["The test apps fail as often as this recipe app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The score is for other tasks and other checks, and the schools get only this request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Ten different requests show how the tool behaves over a wide range of work.",
+      "assumptions": ["The failure rate does not depend on the request."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The schools never get the other requests, so the runs measure another rate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A comparison of the good and the broken code can show the cause of the lost recipes.",
+      "assumptions": ["The cause tells the frequency."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two apps can show why one failed but not how often a failure occurs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Ten more runs copy exactly what happens for each new school.",
+      "assumptions": ["Each run gets a check."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only evidence that samples the process that the schools depend on.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How directly the evidence estimates the frequency of a broken app for a school.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

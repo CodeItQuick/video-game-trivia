@@ -1,0 +1,7 @@
+{
+  "questionKey": "8b+7Vn8LYm00",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the change that broke old data from the pattern of the missing records. The text tests this: three changes shipped together, and only the date format fits a cut after day 12 in three separate months. The answers are causes of a symptom, so diagnosis fits. The player needs the 12 months of a year and reasoning from the dates, which the author expects.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "GxFr0smFIhQ8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a course who build web pages with an AI",
+      "inEvidence": "355 introductory students, 13,305 interactions",
+      "standing": "match",
+      "explanation": "\"Beginners in a course\" is the same group as \"introductory students\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Tasks get harder and the beginners edit by hand more often",
+      "inEvidence": "Builders move from prompting to manual editing as tasks get harder",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation. The web pages are only the concrete example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The size of the edits by hand: one or two lines",
+      "inEvidence": "Most of those edits are short last-mile repairs, often a single line",
+      "standing": "match",
+      "explanation": "Both measure how small the manual edits are. A short last-mile repair contradicts the colleague's reason that most of the code is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Harder tasks go with more edits by hand, and these edits are small",
+      "inEvidence": "Harder tasks go with more manual editing, mostly short repairs",
+      "standing": "match",
+      "explanation": "The direction is the same in both parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The statement stays with beginners in a course",
+      "inEvidence": "Introductory students in 2025, plus a framework analysis",
+      "standing": "match",
+      "explanation": "The main limit is the student group, and the setup names that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A course record says that most edits were this small",
+      "inEvidence": "Moderate grade, with \"most of those edits are short\"",
+      "standing": "match",
+      "explanation": "The answer keeps the word \"most\" and reports a record. It does not state a rule for every edit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"13,305 interactions from 355 introductory students\" and \"a 2025 framework analysis\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A record contradicts a reason that a colleague gives",
+      "inEvidence": "Logged interactions show the size of the edits",
+      "severity": "none",
+      "explanation": "The question rejects a causal explanation and puts no new cause in its place.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Most edits of the group were small",
+      "inEvidence": "Most edits of the students were short",
+      "severity": "none",
+      "explanation": "The answer stays at the level of the course and predicts nothing about the colleague's page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most edits changed one or two lines",
+      "inEvidence": "Most edits are short, and they are \"often a single line\"",
+      "severity": "minor",
+      "explanation": "The claim gives \"most\" to short repairs and only \"often\" to a single line. It gives no share for one or two lines. A player still learns the same thing: these edits are small repairs.",
+      "suggestedFix": "Change the answer to \"On hard tasks, most edits by hand were short repairs, often of one line\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained",
+      "inEvidence": "No benchmark difference is reported",
+      "severity": "none",
+      "explanation": "The question asks about a record of edits, and not why an AI failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course",
+      "inEvidence": "Introductory students",
+      "severity": "none",
+      "explanation": "The student finding is applied to students.",
+      "suggestedFix": ""
+    }
+  ]
+}

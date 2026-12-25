@@ -1,0 +1,46 @@
+{
+  "questionKey": "3AeozSaXVfSJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Eight tests on one kind of laptop pass and one test on a phone fails. What conclusion fits all nine results?",
+  "inferredObjective": "The player sees that many passes in one environment say nothing about a different environment.",
+  "givenInformation": [
+    "Eight people used the same kind of laptop and ordered with no problem.",
+    "One person used a phone and could not reach the order button.",
+    "Other shop pages work on that phone.",
+    "The customers use phones."
+  ],
+  "explanationOnly": ["The customers use phones, which shows the cost of the fault and not its place"],
+  "selectedAnswer": "C",
+  "selectedReason": "The device is what differs between the passes and the failure. The phone works with other shops, so the page is at fault there.",
+  "confidence": 0.97,
+  "inferredConcept": "Repeated passes under one condition are not evidence for an untested condition.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["on the same kind of laptop", "on her phone and cannot reach the order button", "Other shop pages work on her phone"],
+  "assumedKnowledge": ["A page can have a different layout on a phone screen."],
+  "assumptions": [
+    { "text": "The phone itself works with shop pages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page can fail on a small screen and work on a large one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Testers often miss faults, so the laptops can hide the same one.", "assumptions": ["The eight did not notice a blocked button."], "contradictsScenario": true, "standing": "wrong", "reason": "All eight placed an order, so the button was reachable on the laptops.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Eight of nine results are good, and one bad result can be chance.", "assumptions": ["The nine tests are equal samples."], "contradictsScenario": true, "standing": "wrong", "reason": "The eight tests share one device type, so they do not outvote the only phone test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The failure appears exactly where the device changes, and the phone is good elsewhere.", "assumptions": ["The page can act differently on a phone."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the eight passes, the failure and the good result of other pages on the phone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The page worked for everyone else, so the odd device is the suspect.", "assumptions": ["Her phone has trouble with shop pages."], "contradictsScenario": true, "standing": "wrong", "reason": "Other shop pages work on the phone, and laptop orders tell nothing about a phone.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your customers use phones\" does not help to interpret the nine reports. It tells how much the fault matters, which the question does not ask.",
+      "recommendation": "Delete the sentence, or move it to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

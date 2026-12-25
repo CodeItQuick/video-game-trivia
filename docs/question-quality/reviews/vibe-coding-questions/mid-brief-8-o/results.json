@@ -1,0 +1,54 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202792400",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:47:57.471Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "tags": [
+        "Prototype to Production",
+        "Leaving a Platform"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Only the platform fee counts as cost, so the owner must leave before the price rises.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"Each day without bookings costs the school about $300\" put lost bookings into the cost."
+        }
+      ],
+      "inferredObjective": "The player can weigh a small extra subscription fee against the cost of downtime, and keeps the old system until the replacement works in real use.",
+      "inferredConcept": "Keep the old system in service until its replacement is proven in real use, because a short overlap costs less than an outage.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "takes bookings only through an app that an AI platform built and runs",
+        "Nobody ever started the app anywhere else",
+        "a developer needs about a week to move it",
+        "Each day without bookings costs the school about $300",
+        "to $90 a month"
+      ],
+      "assumedKnowledge": [
+        "An app stops when the account that hosts it closes."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

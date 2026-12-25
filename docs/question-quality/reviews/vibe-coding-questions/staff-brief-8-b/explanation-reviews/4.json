@@ -1,0 +1,26 @@
+{
+  "explanationKey": "fkYBkL5+KyYD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "At each moment, data is as safe as the place that holds its only copy, so an event is dangerous only when it destroys that place at that moment.",
+    "situation": "A nurse records visits on a tablet in homes without a network. The tablet sends the visits when it is back at the clinic. The IT team wants to reset all tablets at noon, while most nurses are still on the road.",
+    "action": "Move the reset to a time after each tablet has sent its visits, because until then the tablet holds the only copy.",
+    "difference": "The task is to schedule maintenance, not to pick the event that loses a change. The holder is a device in the field that waits for a network, not the memory of a server with a fixed write interval.",
+    "stopsWhere": "It gives no advice when the data reaches a durable place and a wrong write then replaces it, because the place is safe but the content is not.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Between two writes the address is 'only in the memory of the server, and a restart empties that memory', which is the marked event.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the reload, the closed page, the restart after the write and the reload at 10:12, and all of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the only copy waits in memory until the write, and a restart destroys it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the restart after the write, it says that 'the database has the address, and a restart does not remove it'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has only knowledge about memory and databases, and no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'ask where a change waits, and restart that part before you trust the save'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the server holds changes in memory, writes every ten minutes and reads pages from the database.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is that a restart empties memory. That is how software works, not the cause of a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "'Data is only as safe as the place that holds it at that moment' comes first, and the next sentence places the new address in server memory between two writes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which place holds the only copy decides when offline tablets can be reset, which is a scheduling decision.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NsVsB8ojgoxs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When two quantities always move together in the tests, a correct result does not show which of them the program uses. Vary one without the other.",
+    "situation": "A support tool must send urgent tickets to the senior team. In the trial, each urgent ticket came from a customer with a paid plan, and each normal ticket came from a free user. All tickets went to the correct team.",
+    "action": "Before the release, send an urgent ticket from a free user and a normal ticket from a paid user, and decide the correct team for each one first.",
+    "difference": "The task is to approve the routing of tickets, with no price or threshold to calculate. The deciding fact is that urgency and the type of plan always matched in the trial.",
+    "stopsWhere": "The two quantities can never separate in real use, for example when each plant has a fixed price of 5 euros by law. The extra test then shows a fault that no customer can meet.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It works out that a rule on euros gives no discount at 45 euros and 10% off at 50 and 200 euros, so all three prices agree with the marked rule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The orders of 9, 10 and 40 plants, the price of 5 euros and the four rules are those on the screen. The order at 3 euros is offered as a new test, not as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"Ten plants and 50 euros always arrived together\" says why the tests cannot tell the wrong rule from the right one.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The 45 euro rule is the nearest rival because it also reads euros. The text rejects it with \"gives a discount to nine plants\", which the hand calculation does not allow.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to change the other numbers of an order and to work out the result before a look at the page.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each total that it uses follows from the plant counts and the price in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one states the weakness of tests that keep one thing the same. Sentence two names that thing: \"Each plant in your tests cost 5 euros\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of quantities that arrive together also exposes a ticket trial in which urgency and plan type always matched.", "suggestedFix": "" }
+  ]
+}

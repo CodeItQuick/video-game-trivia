@@ -1,0 +1,46 @@
+{
+  "questionKey": "UmTuzi7FS6eL",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The agency plans to build a whole app with the free version, on the evidence of one function from it and a full app from the paid one. Which single trial checks that plan?",
+  "inferredObjective": "The player can design a trial that uses the same tool and the same size of task as the real plan.",
+  "givenInformation": [
+    "The paid version built 13 of 16 functions in one app",
+    "The free version has a weaker model and built one function alone",
+    "The plan is that the free version builds the whole app",
+    "Paid models built 11 to 14 of 16 functions in a study, and free models 0 to 4",
+    "There is time for one more trial"
+  ],
+  "explanationOnly": ["The 2025 study and its ranges", "Nobody in the agency writes code"],
+  "selectedAnswer": "A",
+  "selectedReason": "The plan combines the free version and the whole app. Nobody tried that combination, and only this trial has both.",
+  "confidence": 0.97,
+  "inferredConcept": "A trial supports a plan only when it matches the plan in the tool and in the size of the task.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The agency will let the free version build the whole app", "for one of these functions"],
+  "assumedKnowledge": ["Success with one small part does not show success with the whole"],
+  "assumptions": [
+    { "text": "The whole app is the app with 16 functions", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It runs the plan itself: the free version and all 16 functions together.", "assumptions": ["The trial app is like the real app"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial that matches the plan in both the version and the size.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses the right version and extends the evidence from one function to four.", "assumptions": ["Separate functions predict one combined app"], "contradictsScenario": false, "standing": "wrong", "reason": "The plan is one whole app, and separate requests do not test if the parts work together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second run shows if the 13 of 16 was luck.", "assumptions": ["The agency will use the paid version"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan uses the free version.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same task for both versions is a fair comparison.", "assumptions": ["One function separates the versions"], "contradictsScenario": false, "standing": "wrong", "reason": "It compares versions on a small task and leaves the whole app untested.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2025 study of requests by non-technical people, paid models built 11 to 14 of 16 functions, and free models built 0 to 4\" is not needed. The choice of the trial follows from the plan and the two earlier trials.",
+      "recommendation": "Move the study sentence to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

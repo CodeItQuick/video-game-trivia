@@ -1,0 +1,100 @@
+{
+  "questionKey": "U6CrWzZmM2Ti",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One user of an AI coding tool, with a log of three turns.",
+      "inEvidence": "GitHub Copilot traces of 3.2 million users, and 4,300 Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The tool in the setup is of the same type as the three studied tools, and the log is one example of a session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Turns of 2, 3 and 4 minutes, with gaps of 63 and 22 minutes.",
+      "inEvidence": "\"agent turns complete quickly, and the gaps between turns are user idle periods of minutes\".",
+      "standing": "match",
+      "explanation": "The log has short turns and longer gaps before the next user message. The first gap is just over an hour, which is long for \"periods of minutes\", but the pattern is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How the time from 10:00 to 11:34 divides between tool work and tool waiting.",
+      "inEvidence": "The place of the long waits in agent workloads, from turn times and gap times.",
+      "standing": "match",
+      "explanation": "Both compare the time inside turns with the time between turns. The question adds no result about memory or productivity, and it rejects the answer about a forgotten page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The tool waited for the user.",
+      "inEvidence": "\"the long waits sit at the user\".",
+      "standing": "match",
+      "explanation": "In both, the idle side is the tool, and the user starts the next turn.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An agent-style tool whose turn ends \"when the AI is done\".",
+      "inEvidence": "Agent workloads of 2026, separate from the 2025 streamed chat sessions in which people waited for the model.",
+      "standing": "match",
+      "explanation": "The setup defines the turn as in agent work, and the conclusion covers only the period of this log. A player does not learn that users never wait for a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which conclusion do the times in this log support?\"",
+      "inEvidence": "Moderate grade from large sets of traces.",
+      "standing": "match",
+      "explanation": "The times add up to 9 minutes of work in 94 minutes, so the conclusion is certain for this log. The question does not extend it to other sessions.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The tool waited most of the time, with no reason given.",
+      "inEvidence": "Traces that show when turns and gaps occur.",
+      "severity": "none",
+      "explanation": "The correct answer is a description of times. The two answers that give a cause, for the forgotten page and for the slower turns, are marked as wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about one log.",
+      "inEvidence": "A pattern across millions of users.",
+      "severity": "none",
+      "explanation": "The conclusion comes from the start and end times of this log, and not from the average user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"for most of the time\", from 10:00 to 11:34 only.",
+      "inEvidence": "Long waits at the user in agent workloads.",
+      "severity": "none",
+      "explanation": "The question limits the statement to one period and does not say that this always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is in the question.",
+      "inEvidence": "Usage traces, without a benchmark score.",
+      "severity": "none",
+      "explanation": "The player reads a division of time and does not explain a failure of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"your AI coding tool\", with one log.",
+      "inEvidence": "Three AI coding tools in production use.",
+      "severity": "none",
+      "explanation": "The studied tools are of the same class, and the answer makes no statement about other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

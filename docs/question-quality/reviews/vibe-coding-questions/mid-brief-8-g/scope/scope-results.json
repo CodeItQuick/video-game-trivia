@@ -1,0 +1,59 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    17,
+    18,
+    24,
+    34,
+    39,
+    47,
+    48,
+    61,
+    73,
+    81,
+    99
+  ],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "claimIds": [
+        "vibe_coding-14"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"both writing skill and computer-science achievement predicted performance\" and \"stayed significant after controlling for general cognitive skills\". The words describe measured skills and no assigned conditions"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The students build with AI requests, write equally well, and differ in their computer science grade. The setup says that in the study \"a higher grade of this kind\" went with better results.",
+          "inEvidence": "Vibe coding in an environment that mirrors commercial tools. Writing skill and \"computer-science achievement\" predicted performance.",
+          "standing": "wider",
+          "explanation": "The task is the same, and equal writing skill correctly removes the other predictor. But the setup tells the player that the study used course grades. The claim says only \"achievement\". The missing fact is how the study measured achievement, for example with a grade or with a test.",
+          "suggestedFix": "Replace \"a higher grade of this kind went with better results in such work\" with \"higher achievement in computer science went with better results in such work\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

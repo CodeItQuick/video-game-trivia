@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "score": 84,
+      "verdict": "keep",
+      "why": "The score is 84 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: Answers A, B and C are commands (\"Use the word late\", \"Show a rental\"), and answer D is a statement (\"A drill due Monday is late\"). The different grammar makes D stand out a little."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

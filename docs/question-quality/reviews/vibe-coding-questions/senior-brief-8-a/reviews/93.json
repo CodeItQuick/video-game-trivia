@@ -1,0 +1,48 @@
+{
+  "questionKey": "rKNokzLE+Upj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A report says that new AI sessions forgot a project until its facts were in files. Which of four claims by a colleague, who works in one long chat, does that evidence back?",
+  "inferredObjective": "The player can match a conclusion to the exact situation that a report observed.",
+  "givenInformation": [
+    "One developer built a large app in 283 AI sessions",
+    "New sessions lost track of the project until he wrote its facts in files",
+    "The colleague uses one chat of 200 messages",
+    "That chat uses a page name that he dropped yesterday",
+    "He has a current list of pages"
+  ],
+  "explanationOnly": [
+    "The report covers one developer only, so its support is weak in general"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The report is about what a new session lacks and about written facts as the remedy. Only the claim about the next chat has that form.",
+  "confidence": 0.93,
+  "inferredConcept": "Evidence supports a claim only for the condition that was observed",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "New sessions lost track of the project until he wrote its facts in files",
+    "Your colleague works in one chat of 200 messages"
+  ],
+  "assumedKnowledge": [
+    "A new chat is a new session"
+  ],
+  "assumptions": [
+    { "text": "A next chat of the colleague is the same thing as a new session in the report", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The report says nothing about the inside of one long chat", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the best advice for the current chat", "answer": "A", "removedByText": true, "resolvedBy": "The words \"gets support from this report\" ask for evidence and not for advice" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Written facts repaired the sessions in the report, so a pasted list can repair this chat.", "assumptions": ["A long chat with an old name behaves like a new session with no facts"], "contradictsScenario": false, "standing": "wrong", "reason": "It is sensible to try, but the report observed new sessions and not a correction inside an old chat.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Long chats are known to lose accuracy, and 200 messages is long.", "assumptions": ["The report measured chat length"], "contradictsScenario": false, "standing": "wrong", "reason": "The report gives no result about the number of messages, and the name changed only yesterday.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If new sessions lose track, then no new session means no loss.", "assumptions": ["The opposite of an observed case is also observed"], "contradictsScenario": true, "standing": "wrong", "reason": "His one chat already uses a dropped name, and the report did not test one long chat.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A next chat starts without the facts, exactly like the new sessions of the report, and the list supplies them.", "assumptions": ["A next chat is a new session"], "contradictsScenario": false, "standing": "defensible", "reason": "It has the same condition and the same remedy as the observation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

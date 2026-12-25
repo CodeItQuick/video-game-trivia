@@ -1,0 +1,40 @@
+{
+  "questionKey": "OZQL33omZFcx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Which test start gives a false success, because your personal settings file is present there without a warning?",
+  "inferredObjective": "The player can find the test environment that carries a hidden personal dependency and so hides a missing file from the test.",
+  "givenInformation": [
+    "The app stops at the start if it cannot read the mail key.",
+    "The key is in a hand-made file in your personal folder, outside the project.",
+    "Your cloud account copies your personal folder to each computer that you use.",
+    "Each test computer gets only the project and the packages."
+  ],
+  "explanationOnly": ["The app makes invoices"],
+  "selectedAnswer": "C",
+  "selectedReason": "Your usual login brings your personal folder to the new laptop, and the settings file comes with it. The app finds the key and starts, although the project does not contain it.",
+  "confidence": 0.96,
+  "inferredConcept": "A clean test must exclude the personal state of the author, because state that follows an account hides a missing dependency.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The file is in your personal folder, and not in the project", "Your cloud account keeps your personal folder the same on each computer that you use", "where you log in as usual"],
+  "assumedKnowledge": ["A guest account does not get the personal folder of another account"],
+  "assumptions": [
+    { "text": "The usual login on the new laptop uses the cloud account.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A guest account and the account of a colleague do not contain your personal folder.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the best test computer to copy the situation of the client.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"On which test computer does the app start\" ask where it starts, and the app does not start without the key." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The colleague has the same packages, so the app has the same tools as on your computer.", "assumptions": ["Packages are enough for the start"], "contradictsScenario": true, "standing": "wrong", "reason": "The packages do not hold the mail key, and the colleague does not have your personal folder.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A server gets the full project and packages, which looks like a complete installation.", "assumptions": ["The key comes with the project"], "contradictsScenario": true, "standing": "wrong", "reason": "The key is outside the project, and the login of a colleague does not bring your folder.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The machine is new, but your account fills it with your personal folder, and the key is in that folder.", "assumptions": ["Your usual login is the cloud account"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed computer that receives the settings file.", "resolvedBy": "" },
+    { "answer": "D", "argument": "You use this laptop, and your cloud account serves each computer that you use.", "assumptions": ["The guest account gets your personal folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The folder follows your cloud account, and a guest account is a different account on a machine that is now empty.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

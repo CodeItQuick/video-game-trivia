@@ -1,0 +1,13 @@
+{
+  "questionKey": "jbNy2qFoPXMf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the place that each chat reads from one chat and from messages between people. The author writes it as a distinction and the reviewer as a choice of place, but the player uses the same idea in the same way.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Which single step brings the date rule to all four chats?\", and each answer is an action, such as \"Mia writes the rule in the shared notes file\". The player chooses an action under the stated limit of what a chat sees. That is practical application and not conceptual understanding.",
+      "suggestedFix": "Change the assessment type to `practical-application`, and start the objective with \"Choose\"."
+    }
+  ]
+}

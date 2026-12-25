@@ -1,0 +1,41 @@
+{
+  "questionKey": "rDSQS7mH5Uk7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The order tool silently drops rows, yet nobody reported it. What explains the silence of the staff?",
+  "inferredObjective": "The player understands that no reports about a silent fault do not prove that a tool works, because users see only a distant effect.",
+  "givenInformation": [
+    "One tool shows wrong colors, and the staff sent ten reports about it.",
+    "The order tool sometimes leaves out a row with no message.",
+    "Nobody reported the order tool in a month.",
+    "The staff complains about empty shelves and blames the supplier.",
+    "A colleague wants the order tool in all shops because it has no reports."
+  ],
+  "explanationOnly": ["The plan of the colleague shows why the silence matters, but the answer does not need it."],
+  "selectedAnswer": "B",
+  "selectedReason": "The tool gives no message, and the staff blames the supplier for the empty shelves. They see the effect and do not see its source.",
+  "confidence": 0.96,
+  "inferredConcept": "A silent failure is not reported as a failure, because people assign its visible effect to another cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["it sometimes leaves out a row with no message", "complains about empty shelves and blames the supplier"],
+  "assumedKnowledge": ["A row that is missing from an order means a product that does not arrive."],
+  "assumptions": [
+    { "text": "At least some empty shelves come from the left-out rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The staff sees no sign of the left-out row.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten reports about color and none about orders suggest what the staff finds important.", "assumptions": ["The number of reports measures how much the staff cares."], "contradictsScenario": true, "standing": "wrong", "reason": "The staff does complain about empty shelves, so they care about missing products.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No message appears, and the blame goes to the supplier, so nobody suspects the tool.", "assumptions": ["The missing rows lead to missing products."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the zero reports and the complaint against the supplier.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool leaves out a row only sometimes, so the effect can be too small to see.", "assumptions": ["The empty shelves have another cause."], "contradictsScenario": true, "standing": "wrong", "reason": "The shop has a visible effect that fits the fault: empty shelves that the staff notices.", "resolvedBy": "" },
+    { "answer": "D", "argument": "People often do not report a fault because they do not know the channel.", "assumptions": ["The staff knows no way to report."], "contradictsScenario": true, "standing": "wrong", "reason": "The same staff sent ten reports about the other tool, so they know where to send one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the facts about the staff: ten reports, the complaint about shelves and the blame on the supplier.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

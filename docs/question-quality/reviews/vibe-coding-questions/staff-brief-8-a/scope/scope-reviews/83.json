@@ -1,0 +1,100 @@
+{
+  "questionKey": "TiTIcp395Nko",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two members of a student club, and \"a study of 100 students\".",
+      "inEvidence": "\"100 tertiary students\".",
+      "standing": "match",
+      "explanation": "Ines and Paul are students, as the people in the study were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student builds a page alone with an AI tool, with equal scores in reasoning and in writing.",
+      "inEvidence": "Students \"in a vibe coding environment that mirrors commercial tools\", with a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "The equal scores put the statistical control of the study into a case of two people, and the work is vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"programming grades predicted success at such work\".",
+      "inEvidence": "\"computer-science achievement predicted performance\", and \"CS achievement stayed significant\".",
+      "standing": "wider",
+      "explanation": "Success is the measured outcome in both texts. But the setup says that the study used programming grades, and the claim names only computer-science achievement. It does not say that this was a grade, or a grade in programming. The better student stays the same, so the gap is in the reported measure and not in the choice.",
+      "suggestedFix": "In the setup, write \"achievement in computer science predicted success at such work\", and give Ines the better results in computer science."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The student with the better programming grade has the better chance.",
+      "inEvidence": "Higher CS achievement predicted better performance.",
+      "standing": "match",
+      "explanation": "The relation is positive in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the size of the study and the type of people, and it keeps writing equal.",
+      "inEvidence": "One study of 100 tertiary students, in which writing skill also predicted performance.",
+      "standing": "match",
+      "explanation": "Writing skill is the other predictor that could change the choice, and the setup makes it equal.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which division gives the fees \"the best chance to be correct\".",
+      "inEvidence": "Grade moderate, a significant predictor.",
+      "standing": "match",
+      "explanation": "\"Best chance\" is the strength that a predictor supports, and no correct page is promised.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"predicted performance\", \"stayed significant after controlling for general cognitive skills\", and \"A 2025 case study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ines builds the page \"because her programming grade still counts\".",
+      "inEvidence": "Achievement predicted performance after a control for general cognitive skills.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the reason for a choice between two people. A predictor is enough for this choice, and the question does not say that a better grade would improve Paul's page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student is chosen for the \"best chance\".",
+      "inEvidence": "A relation across 100 students.",
+      "severity": "none",
+      "explanation": "The question asks for the best chance, so the group result stays a likelihood for Ines.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Grades \"predicted\" success.",
+      "inEvidence": "Achievement \"predicted performance\".",
+      "severity": "none",
+      "explanation": "The word of the claim is kept, and no result is called certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The pages are not built yet.",
+      "inEvidence": "A predictor of performance, not a cause of one fault.",
+      "severity": "none",
+      "explanation": "The question divides work and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a club who use an AI tool.",
+      "inEvidence": "Tertiary students in an environment like commercial tools.",
+      "severity": "none",
+      "explanation": "The finding stays with students, and the setup says that the study was of students.",
+      "suggestedFix": ""
+    }
+  ]
+}

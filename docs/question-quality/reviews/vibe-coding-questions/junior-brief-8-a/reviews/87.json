@@ -1,0 +1,98 @@
+{
+  "questionKey": "SNO7+TXshxCT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The paid version passed a trial, but the team will use a free version with another model. Which part of that trial stays valid for an assessment of the free version?",
+  "inferredObjective": "The player can separate a reusable test from a result that belongs only to the model that produced it.",
+  "givenInformation": [
+    "The trial used the paid version on a small part of the swim school app.",
+    "The result passed all ten checks.",
+    "The team will use the free version.",
+    "The screens and buttons are the same.",
+    "A different model writes the code in the free version."
+  ],
+  "explanationOnly": [
+    "The number of checks was ten."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The task and the checks depend on the app and not on the model, so the team can run them on the free version. The code and the result came from another model.",
+  "confidence": 0.97,
+  "inferredConcept": "A test carries over to a new system, but the result of the test does not.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a different model writes the code",
+    "to judge the free version"
+  ],
+  "assumedKnowledge": [
+    "The model determines the quality of generated code more than the screens do."
+  ],
+  "assumptions": [
+    {
+      "text": "The free version can do a task of this size.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The task is a small part of the app, and a failure is also a useful result."
+    },
+    {
+      "text": "Another model can give code of another quality.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "People who use AI tools know that models differ."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The same task and the same checks give a direct test of the free version on the work of the team.",
+      "assumptions": ["The team runs the trial again."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Neither the task nor the checks depend on the model that changed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Her code passed, so it is an example of what the product delivers.",
+      "assumptions": ["Both versions write similar code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model of the paid version wrote it, so it shows nothing about the output of the free version.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The name, the screens and the buttons are the same, so the trial already covers the product.",
+      "assumptions": ["The interface decides the result."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The part that writes the code is different.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A cheaper version is probably a little worse, so a lower score is a careful estimate.",
+      "assumptions": ["The price tells how many checks fail."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No fact connects the price to a number of failed checks, and a new run gives the real number.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "minus a few checks for the lower price"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Her result, minus a few checks for the lower price\" needs a second read. It can mean that the team runs fewer checks, or that it lowers the passed score as an estimate for a cheaper version.",
+      "recommendation": "Say directly that the team lowers her score a little because the free version is cheaper."
+    }
+  ],
+  "verdict": "reword"
+}

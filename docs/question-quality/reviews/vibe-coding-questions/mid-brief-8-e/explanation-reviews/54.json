@@ -1,0 +1,81 @@
+{
+  "explanationKey": "ELYQg22Na2RR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Evidence that ranks two options does not rank an option that was not in the trial. A choice needs a comparison of the options that are really open.",
+    "situation": "A team measures its page load time with two image formats, and the present format is the slower one. A manager uses this result to ask for a move to a new hosting company. Nobody measured the site at that company.",
+    "action": "Do not approve the move on this result. Load the present site at the present host and at the new host, and compare those two times.",
+    "difference": "The choice is about hosting and speed, not about an extension or a new build of an app. The deciding fact is that the measurement changed the image format while the plan changes the host.",
+    "stopsWhere": "It gives no advice when a direct comparison is not possible or costs more than a wrong choice. A person must then decide from indirect evidence, and the principle does not say how much weight that evidence gets.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It names the choice as \"an addition to the list that the model wrote and a new app for both parts\", which are the two sides of the marked comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The two lists, the additions, the new app and the number of requests are all in the setup or the answers. It identifies each comparison by content.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It says that the trial \"had no new app in it\" and that the new app can fail more often or less often, so the plan still needs that comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The comparison of the developer's list with a new app also contains the untested plan, so it attracts. The text answers it: \"The club does not use the list of the developer, so a comparison with that list does not decide its plan.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It says that \"the trial in the setup decides\" the answer and that no study is behind it, so nothing reads as a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The question has an empty evidence list, so this check asks for nothing.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The advice is usable at work: \"write down your two real plans, and look for a result that compares exactly those two\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup says that the model built the list of the club and that a developer wrote the other list in the trial. So the statement that the club does not use the developer's list repeats what the setup shows.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It does not say why fewer additions worked on the model's list, and it reports no research finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence says that a result for two starting points \"does not rank a third plan that nobody tried\". The second gives the two options that the club really has.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The principle rejects a move to a new host that rests on a test of image formats, and it names the measurement to make. The task and the deciding fact are both different.",
+      "suggestedFix": ""
+    }
+  ]
+}

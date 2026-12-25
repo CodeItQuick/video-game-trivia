@@ -1,0 +1,26 @@
+{
+  "explanationKey": "gQ1kDNWNHhah",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test can show a fault only when it contains the condition that causes the fault, so more tests under the same condition add nothing.",
+    "situation": "Ten testers try a report download, each with a new account that holds five records. All downloads work. Customers with years of records get an empty file, and the file is correct when they choose a short period.",
+    "action": "Suspect the amount of data, and test with one account that has many records. Do not ask ten more people to repeat the test with new accounts.",
+    "difference": "The task is to choose the next test for a data export, and the deciding condition is the volume of records. Screen width, touch and device type play no part.",
+    "stopsWhere": "It gives no direction when nobody knows a condition that separates good from bad cases, such as a fault that appears at random on every device, because then it does not say what to vary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the width of the screen is the cause that fits\" and \"a finger covers two small seats\" support seats that are too close on a narrow screen.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the turned phone, the wrong seats and the eight laptops, which the player sees, and it refers to each answer by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons that only the page width changes when the phone turns and that the wrong seats disappear with the narrow page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the phone browser reads that \"The connection and the browser stay the same when the phone turns\", so the browser cannot explain the change.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"count the kinds of devices that you tested, and not the testers\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The turn of the phone, the neighbor seat and the same kind of laptop come from the setup. The wide laptop screen and the size of a finger are general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the behavior of a page on a narrow screen, not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A test meets a fault only if it has the condition that causes the fault\", then gives the deciding fact that a turned phone gets a wider page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for the causing condition in a test decides what to test next for an export that fails only with many records.", "suggestedFix": "" }
+  ]
+}

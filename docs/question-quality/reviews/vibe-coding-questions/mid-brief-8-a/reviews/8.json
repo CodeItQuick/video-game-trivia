@@ -1,0 +1,103 @@
+{
+  "questionKey": "+IKVjUT06YSZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Viewers in later time zones get the right hour but the previous day for late classes, and the first wrong class depends on their time difference. What fault gives that pattern?",
+  "inferredObjective": "The player can use the point where an error starts for each group to infer that the hour is converted to local time and the date is not.",
+  "givenInformation": [
+    "The local hour is correct for each viewer",
+    "Four hours ahead, the day is one early for classes from 8 p.m. studio time",
+    "Two hours ahead, the same happens from 10 p.m. studio time",
+    "Morning classes have the correct day for everybody"
+  ],
+  "explanationOnly": [
+    "The studio teaches yoga"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "8 p.m. plus four hours and 10 p.m. plus two hours are both local midnight. From then on the viewer is in the next day, and a list that keeps the studio's day is one day early.",
+  "confidence": 0.96,
+  "inferredConcept": "A conversion between time zones must change the date together with the hour, and a fault in it starts at local midnight.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Its app shows the correct local hour to each viewer",
+    "Viewers four hours ahead see classes from 8 p.m. studio time listed one day early",
+    "For viewers two hours ahead, this starts with classes from 10 p.m."
+  ],
+  "assumedKnowledge": [
+    "A place that is ahead reaches midnight earlier than the studio"
+  ],
+  "assumptions": [
+    {
+      "text": "10 p.m. is also studio time",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The shown hour is correct",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 10 p.m. of the second group is the local hour of the viewers",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"this starts with classes from\" continue the list of classes from \"8 p.m. studio time\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Only late classes are wrong and they are one day early, so a wrong entry of late classes looks possible.",
+      "assumptions": [
+        "The entry of the studio is wrong for late classes"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A wrong entry starts at the same class for all viewers. Here the 8 p.m. class is wrong for one group only.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The hour is converted and the day is not, so the error starts where the local clock passes midnight.",
+      "assumptions": [
+        "The day label comes from the studio's calendar"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives exactly 8 p.m. for four hours and 10 p.m. for two hours, and correct mornings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The error begins in the evening, so a wrong cut between days looks like the cause.",
+      "assumptions": [
+        "The cut is at the same hour for all viewers"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A fixed studio hour gives one start for both groups. An evening cut also moves classes to the next day and not to the day before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A wrong sign of the time difference is a common fault and depends on the group.",
+      "assumptions": [
+        "The hour is calculated with the wrong sign"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A wrong sign gives a wrong hour, but the hour is correct. It also hits early classes and not late ones.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

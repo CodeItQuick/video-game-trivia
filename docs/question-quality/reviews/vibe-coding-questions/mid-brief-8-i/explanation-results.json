@@ -1,0 +1,46 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "explanationKey": "sIC34qjsNHQ7",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Split a failing loop into its separate jobs, use the results to find which job failed, and take back only that job. Leave the job that the tool does correctly with the tool.",
+        "situation": "A team uses an AI to handle support tickets. The AI sorts each ticket into a category and then writes the reply. An audit of 200 tickets shows that the categories are right, but customers reopen most tickets because the replies are wrong. The team lead wants to stop all use of the AI, and staff have little time.",
+        "action": "Keep the AI on the sorting, and let staff write the replies.",
+        "difference": "The task is a support process with no repeated comparison to a target image. The deciding fact is an audit of categories against reopened tickets, and the choice is whether to drop the tool completely, not how to run a third trial.",
+        "stopsWhere": "It gives no advice when the output of the two jobs cannot be checked separately, because then nobody can tell which job failed. It also misleads when one job depends on knowledge that a person gets only from doing the other job.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences give only the general idea: \"A loop with an AI has two jobs\" and \"Each job can go to a different side\". The deciding fact, that the lists were correct and the map still moved away, comes in the third sentence.",
+          "suggestedFix": "Join the first two sentences into one, so that the sentence about the correct lists in trial 1 becomes the second sentence."
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "explanationKey": "/kw5G0qpG+8E",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A processed result can hide missing input, because the filled values look normal. Measure how many real records stand behind each result, at a point before the step that fills the gaps.",
+        "situation": "A company compares the satisfaction scores of eight offices to choose which manager gets a bonus. The survey tool gives each person who did not answer the company average. All eight scores look plausible, and one office has a score very near the average.",
+        "action": "Ask for the number of real answers from each office before anyone compares the scores, and do not rank an office that has few answers.",
+        "difference": "The task is a fair ranking of offices for a bonus, not a search for a broken period in a series over time. The deciding fact is that people who did not answer get an average score, and there is no sensor, calendar or smooth line.",
+        "stopsWhere": "It gives the wrong assurance when all the records are present but their values are wrong, such as a sensor that counts each visitor twice. The count of records is then complete, and the result is still bad.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "swxX/HLBSFhV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Repairs older than one year sit in an archive that answers after twelve hours. Which of four users cannot get a repair in the time that the user has?",
+  "inferredObjective": "The player can check a storage decision against the age of the data that each user needs and the time that the user can wait.",
+  "givenInformation": [
+    "The log must stay for ten years",
+    "Repairs older than one year move to an archive",
+    "The archive needs twelve hours to return a repair",
+    "The page for recent repairs stays fast"
+  ],
+  "explanationOnly": [
+    "An AI tool built the page",
+    "The page was fast with one week of repairs"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A repair from 2 years ago is in the archive, and a mechanic beside a stopped truck cannot wait twelve hours for it.",
+  "confidence": 0.98,
+  "inferredConcept": "Slow storage fits old data only when each person who needs that data can accept the delay.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "moves each repair older than one year to an archive",
+    "the archive needs twelve hours to return a repair"
+  ],
+  "assumedKnowledge": [
+    "A stopped fire truck needs a repair at once"
+  ],
+  "assumptions": [
+    { "text": "Repairs of the last year stay on the fast page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The mechanic cannot wait twelve hours", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The driver needs the data very soon, and a slow system is a danger for urgent needs.", "assumptions": ["New repairs also go to the archive"], "contradictsScenario": true, "standing": "wrong", "reason": "A repair from an hour ago is not older than one year, so it is on the fast page.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The manager has a deadline at lunch, and twelve hours is too long.", "assumptions": ["Six months of repairs include archived ones"], "contradictsScenario": true, "standing": "wrong", "reason": "All repairs of the last six months are younger than one year and never touch the archive.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The lawyer needs the oldest record of the four, and it is surely archived.", "assumptions": ["An archived record is not available in time"], "contradictsScenario": true, "standing": "wrong", "reason": "The archive returns it in twelve hours, and the lawyer has days.", "resolvedBy": "" },
+    { "answer": "D", "argument": "This user has both problems at the same time: an archived record and an urgent need.", "assumptions": ["The truck must return to service soon"], "contradictsScenario": false, "standing": "defensible", "reason": "2 years is over the limit of one year, and the need is immediate.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and it was fast with one week of repairs\" describes a test before the archive existed, and no answer depends on it.",
+      "recommendation": "Delete the clause, or say in a few words that the full log made the page slow, so that the archive has a reason."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EmpcpdFAW0en",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a team does badly, first look for knowledge that one member had and that did not reach the member who needed it. Look at skill and tools after that.",
+    "situation": "A support team answers customers with wrong refund rules for a week. The manager wants to buy training and a better search tool. The finance group changed the rules on Monday and announced it only in its own chat channel.",
+    "action": "First repair the path of the announcement from finance to support. Delay the decision about training and the search tool.",
+    "difference": "The task is to choose a repair and stop a purchase between two departments, not to apply study results to a student contest. The deciding fact is a rule change that stayed in one channel.",
+    "stopsWhere": "When every member had all the facts and nobody was able to do the work, the lack of skill is the cause. The principle then sends the person to the wrong place first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the knowledge of Raj that \"never reached Tess\" as a problem of communication, \"which is what the results point to\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Raj, Tess, the slow search for a fault, the missing course and the daily limit are all displayed. The study sizes are research details.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It classifies the unseen file as a failure of communication and connects that class to the results that the teacher relies on.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The slow search for a fault is \"about computing skill\", and the text says that such facts are \"a weaker first lead\" under these results.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The evidence has its own sentence, and the text says that it \"does not prove the cause for one team\". The opening and the last sentence read as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the four weeks, the years, the 47 students and the limit to \"teams of students\". The part of the boundary about design teams does not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use the question at work: \"ask who had a fact that the writer of the requests did not get\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"Raj had a fact that the requests needed\" is used as a reason, but the setup and the answer say only that Tess never saw the file with the ticket codes. They do not say that the requests needed the codes, or that the new app used the old ticket system.", "suggestedFix": "Replace \"a fact that the requests needed\" with \"facts about the ticket system\", or say in the setup that the app had to read the old tickets." },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why teamwork beat access to AI in the studies. The dependence on communication is itself in the claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one tells the player to look at \"how facts travel through a team\" first, and sentence two gives the fact that did not reach Tess. The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order \"flow of facts before skill or tools\" decides a repair for a support team, where the task and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

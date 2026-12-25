@@ -1,0 +1,41 @@
+{
+  "questionKey": "xEydD9nziyD5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I have time for three small runs. How do I spend them to find which of three tools suits stock code on a rare framework?",
+  "inferredObjective": "The player can plan a fair comparison of tools on the real kind of work when a general ranking is weak evidence.",
+  "givenInformation": [
+    "Three tools hold places 1, 4 and 9 in a general coding ranking.",
+    "The stock code uses an old framework that few people know.",
+    "A study found that general leaders did not consistently lead on special frameworks.",
+    "One small task with one tool takes two hours, and six hours are available."
+  ],
+  "explanationOnly": ["The study covered 12 fields", "The code belongs to a hospital"],
+  "selectedAnswer": "A",
+  "selectedReason": "Six hours pay for three runs. The general ranking does not justify the removal of a tool, so each tool gets one run, on the same task and in the real framework.",
+  "confidence": 0.97,
+  "inferredConcept": "Compare all candidates on the same representative task when a general ranking does not predict the special case.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the leaders in general coding did not consistently lead there", "One small task with one tool takes two hours, and you have six hours"],
+  "assumedKnowledge": ["A fair comparison gives each candidate the same task."],
+  "assumptions": [
+    { "text": "The old framework counts as a special framework, so the study applies to it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Three runs fit in the available time.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One run for each tool gives some useful evidence, although it is a small sample.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The six hours must confirm that the general leader is good enough.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks how to \"choose a tool\", and the setup says that you choose one of three." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each candidate faces the same real work, so a difference in result comes from the tool.", "assumptions": ["No tool can be excluded in advance."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the time, uses the rare framework and compares every candidate.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Three samples reduce the luck of a single run, and place 1 is the natural favorite.", "assumptions": ["The general leader is also the likely leader here."], "contradictsScenario": true, "standing": "wrong", "reason": "The study removes the reason to favor place 1, and the runs say nothing about the other two tools.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It compares two tools on a shared task and adds a second sample for the favorite.", "assumptions": ["Place 9 can be dropped because of its general rank."], "contradictsScenario": true, "standing": "wrong", "reason": "It drops a candidate on the evidence of the ranking that the study makes doubtful here.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All tools get an equal test, and results in a well-known framework are easy to judge.", "assumptions": ["Skill in a popular framework carries over to a rare one."], "contradictsScenario": true, "standing": "wrong", "reason": "It measures general skill again, which the ranking already covers, and not skill in the old framework.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

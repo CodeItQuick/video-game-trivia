@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QMsGgTA41E5U",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a tool does exactly what the request says and the result is wrong, the request lacked a fact. Collect the facts that only one person has before the request is written.",
+    "situation": "A manager will ask an AI tool this afternoon to write a holiday plan for a call center. The payroll clerk knows that two people have a contract with fixed Mondays. The team lead knows which weeks have the most calls.",
+    "action": "Before the request, ask the clerk for the contract limits and the team lead for the busy weeks, and put both into the request.",
+    "difference": "The person prepares a request and does not search for the cause of a failure. The deciding fact is that two people each hold a different limit, and there is no wrong result yet.",
+    "stopsWhere": "It gives no advice when the request was complete and the tool did not follow it. Then the fault is in the result, and more talk in the team does not repair it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Mia \"is the one who saw how families arrive\", and Lea wrote the request, so the text supports the missing talk from Mia to Lea.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three people, the request, the database and the parent with four tickets are displayed. The student studies are extra support and not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the fault: the app obeyed the request, the request \"assumed one ticket for each phone\", and Mia had the fact against it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects the old database reads that it \"can store four tickets correctly, and the phone still shows only one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "One sentence starts with \"Studies of student teams\" and says only that they \"connect\" results with teamwork. The advice starts apart with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the population, \"student teams\", and the years 2025 and 2026. The exact team counts do not change the action of the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to \"ask each person for the facts that only that person has before one person writes the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That Mia saw families arrive follows from her work at the entrance and from the parent with four tickets.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The study sentence reports a connection and gives no reason for it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening gives the fact that the app followed the request and the idea that a wrong fact was then \"already in the request\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about facts that only one person has also decides whom to ask before a request for a holiday plan.", "suggestedFix": "" }
+  ]
+}

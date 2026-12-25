@@ -1,0 +1,26 @@
+{
+  "explanationKey": "l9p0KWGpJARz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A record cannot test a result that was taken from that record. The expected answers must stay away from the thing under test.",
+    "situation": "A team wants to know if an AI can sort support tickets into categories. They put 50 tickets with the categories of the support staff into the prompt as examples. Then they measure the AI on the same 50 tickets, and it gets all of them right.",
+    "action": "Do not accept the perfect score. Measure the AI on tickets whose categories it did not receive.",
+    "difference": "The task is to judge a score before a purchase and not to explain a wrong total. The deciding fact is that the test tickets were in the prompt, and there is no visible shared mistake.",
+    "stopsWhere": "When the job of the app is only to show the stored totals, a match with the record is the correct test, and the principle gives the wrong advice.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A copied total explains all twelve matches at once\" supports the answer that the page took the total from the log.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The daily hours, the monthly totals, the twelve matches and 178 are all displayed. \"The same slip, one wrong day or a rounding fault\" are the three other answers in short form.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the page repeats an adding mistake of the paper to the hour, and a page that adds \"has no reason to arrive at the same wrong number\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that the page made the same mistake, it says that the same slip can give 178 \"only by chance\", while a copy needs no chance.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so there is no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Keep the totals out of the request\" and compare later is a practical step for the next build.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the tool got the monthly totals and that the paper has the wrong sum for March.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is for the behavior of the page in the scenario, not for a finding of a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says when a trusted record can test an app, and sentence two gives the deciding fact that the tool \"received the daily hours and also the monthly totals\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle rejects a perfect score on examples that were in the prompt, which is an evaluation and not a sum in a log.", "suggestedFix": "" }
+  ]
+}

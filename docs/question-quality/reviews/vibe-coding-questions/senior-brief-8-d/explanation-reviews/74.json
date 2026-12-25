@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JPARNnC5walA",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A person who knows that errors exist does not find them because of that knowledge. Replace a general caution with a step whose result shows the error.",
+    "situation": "Support staff paste customer messages into a public form, and some messages contain card numbers. The security team plans a yearly email that says: \"Be careful with private data.\" Staff already know the rule, but they do not notice the numbers in long messages.",
+    "action": "Do not rely on the email. Add a step to the form that marks each possible card number and makes the person remove it before the message goes out.",
+    "difference": "The task is to prevent a leak of private data by staff, not to read what a study contradicts about AI code. The deciding fact is that people overlook numbers in long texts, not that warned people missed flaws in a study.",
+    "stopsWhere": "It gives weak advice when the person can already see the fault easily and only does not know that it matters. Then the information alone can be enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the result \"contradicts the belief that a person who gets the warning also notices the critical flaws\", which is the marked belief.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The warning, the study, the backup and the beliefs about trust, ignored warnings and programming are all on the screen. No letter or position is used.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It puts the finding against the belief: the people \"got the warning, and they still missed critical flaws\". It also gives the idea behind it, that to know is not to find.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the belief about less trust, it says that the result does not tell how much people trusted the AI, \"so lower trust stays possible\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding agrees with the claim. The advice starts with \"Next time\", after the sentence that the study \"did not test a backup\", so a player does not read it as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the marketing and sales professionals and the task, which was to judge AI code. It also says that a backup was not tested.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action: give the person \"a step with a result to see, such as one customer that comes back from the backup\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the warned people and the missed flaws. The customer that comes back is an example of advice and not a fact that the answer needs.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that warned people missed flaws and does not say why they missed them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea that to know of mistakes is not to find them. The second gives the deciding fact, which the setup also contains.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The idea rejects a reminder email and asks for a step that shows card numbers in a form.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "setup": "You built a homework app with an AI tool. Each prompt talked about \"the school\", and one school used the demo. Next month a second school joins, in the same database. Teachers sign in and see a list of classes with the names of pupils.",
+      "question": "Which test covers the risk that the second school adds?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Sign in with a wrong password, and look for any class"
+        },
+        {
+          "label": "B",
+          "text": "Open the list with no sign-in, and look for any class"
+        },
+        {
+          "label": "C",
+          "text": "Sign in as a teacher, and look for a class of the other school"
+        },
+        {
+          "label": "D",
+          "text": "Sign in as a teacher, and look for each class that this teacher has"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "setup": "You and Omar send the same request to an AI tool: \"Make an invoice page with 10% tax.\" You both enter three lines of $1.16. Your page adds $0.12 tax to each line. His page adds $0.35 tax below the last line.",
+      "question": "Why does your page show a total of $3.84 and his page $3.83?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "His page leaves out the tax of one line"
+        },
+        {
+          "label": "B",
+          "text": "The request does not say when to round the tax"
+        },
+        {
+          "label": "C",
+          "text": "The AI tool adds decimal numbers inexactly on your page"
+        },
+        {
+          "label": "D",
+          "text": "Your page uses a tax rate above 10%"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fault comes with the file, and not with their computers"
+        },
+        {
+          "label": "B",
+          "text": "The fault is in the scanner, and not in your app"
+        },
+        {
+          "label": "C",
+          "text": "The fault depends on the file size, and not on the file type"
+        },
+        {
+          "label": "D",
+          "text": "The fault affects each scan, and not only this model"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "setup": "You fill in a form to rent out a boat, and the invoice shows 90 euros. By hand, you get 100 euros. You send the AI a picture of the 90 euros and write that it must be 100. The picture shows no other part of the invoice. The AI can read the code.",
+      "question": "What do you add so that the AI can follow how the code reached 90 euros?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The browser, the screen size and the time of the picture"
+        },
+        {
+          "label": "B",
+          "text": "The part of the code that you suspect, with your reason"
+        },
+        {
+          "label": "C",
+          "text": "The pictures of two more invoices with a wrong total"
+        },
+        {
+          "label": "D",
+          "text": "The daily price, the days and the discount in the form"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "setup": "A teacher wants a page that turns a list of 24 names into random pairs. The names and the pairs are on one screen. A friend plans six requests with a check after each one, so that a mistake points to one part.",
+      "question": "Which change to the page makes the plan of your friend useful?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It opens on the phones of all teachers in the school"
+        },
+        {
+          "label": "B",
+          "text": "It shows the random pairs in large text on a projector"
+        },
+        {
+          "label": "C",
+          "text": "It pairs students by the average of their past marks"
+        },
+        {
+          "label": "D",
+          "text": "It makes the random pairs for a class of 30 names"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The chart check did not use months as the import writes them"
+        },
+        {
+          "label": "B",
+          "text": "One of the two checks reported a pass for a wrong result"
+        },
+        {
+          "label": "C",
+          "text": "The connection changed a part that had passed its check"
+        },
+        {
+          "label": "D",
+          "text": "The import sends the months to the chart in a mixed order"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "setup": "A 2026 test let eight AI models write apps for one phone system. Nearly all of the apps built without an error, and about half completed their task. One of these models wrote your ticket app for the same system. It built without an error, and nobody installed it on a phone.",
+      "question": "How much does the good build tell you about buying a ticket in the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A lot, because a broken purchase stops the build with an error"
+        },
+        {
+          "label": "B",
+          "text": "Little, because apps that failed their task also built well"
+        },
+        {
+          "label": "C",
+          "text": "A lot, because about half of the apps completed their task"
+        },
+        {
+          "label": "D",
+          "text": "Little, because the build report can leave out some warnings"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "setup": "An AI tester lists twelve bugs on your new sign-up page. You follow the first four reports by hand. One bug is real, and you repair it. The other three do not happen. A colleague now deletes the last eight reports, and wants to release today.",
+      "question": "What is the mistake in the plan of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Four checks are too few to know that the tester can be wrong"
+        },
+        {
+          "label": "B",
+          "text": "The AI tester did not confirm the last eight reports"
+        },
+        {
+          "label": "C",
+          "text": "The last eight reports can still contain a real bug"
+        },
+        {
+          "label": "D",
+          "text": "After three false reports, the last eight are probably all real"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "setup": "Your AI tool solves 99 percent of a set of short coding puzzles. In RAL-Bench, a 2026 benchmark, 16 models each built whole apps from one request. The model in your tool was the best, with no more than 45 percent on tests of what the apps do. You want a complete rental app.",
+      "question": "If your app goes as in RAL-Bench, how many of these tests fail after the first request?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About a quarter of them"
+        },
+        {
+          "label": "B",
+          "text": "About one in a hundred"
+        },
+        {
+          "label": "C",
+          "text": "Slightly more than half"
+        },
+        {
+          "label": "D",
+          "text": "Nearly all of them"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 12 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 4 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 16 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 8 prompts"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "setup": "Rosa runs a cafe and cannot program. She wants to build one page with an AI tool and use it this month. She sets the opening hours herself. Her accountant works out the wages and is away all month. New rules for overtime pay start this month.",
+      "question": "Which first project do you advise for Rosa?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A page for wages, which she tests with the wages of last month"
+        },
+        {
+          "label": "B",
+          "text": "A card of opening hours, which the AI tool approves for her"
+        },
+        {
+          "label": "C",
+          "text": "A page for wages, which the AI tool explains to her line by line"
+        },
+        {
+          "label": "D",
+          "text": "A card of opening hours, which she reads against her own plan"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "setup": "Your office worker cannot read query code. A new tool explains each step of an AI query in a sentence, and the worker can correct a step. In a 2024 study of such a tool, people got 85 percent of the queries right, up from 48 percent. You expect the same result for 200 queries a month.",
+      "question": "How many wrong queries does your plan still expect each month?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30 of the 200 queries"
+        },
+        {
+          "label": "B",
+          "text": "About 5 of the 200 queries"
+        },
+        {
+          "label": "C",
+          "text": "About 100 of the 200 queries"
+        },
+        {
+          "label": "D",
+          "text": "About 170 of the 200 queries"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "setup": "You and Mia build one app in two chats. A chat sees its own messages and the shared notes file, and nothing else. Mia told her chat to write the day first in each date. Your pages still show the month first. Tomorrow two more builders start, each with a new chat.",
+      "question": "Which single step brings the date rule to all four chats?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Mia writes the rule in the shared notes file"
+        },
+        {
+          "label": "B",
+          "text": "You tell your own chat to write the day first"
+        },
+        {
+          "label": "C",
+          "text": "Mia sends the rule to the other three builders"
+        },
+        {
+          "label": "D",
+          "text": "You correct the dates on the pages that you built"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "setup": "An AI built your 20 web pages and told you to replace the example text of each picture. You skipped that step. An automatic checker reports no faults. A study of 300 AI-built pages found 541 faults that such checkers cannot see, such as meaningless picture text.",
+      "question": "If your pages are like those in the study, for how many hidden faults do you plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 35"
+        },
+        {
+          "label": "B",
+          "text": "About 2"
+        },
+        {
+          "label": "C",
+          "text": "About 540"
+        },
+        {
+          "label": "D",
+          "text": "None"
+        }
+      ]
+    }
+  ]
+}

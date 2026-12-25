@@ -1,0 +1,98 @@
+{
+  "questionKey": "DcPmKFT79KWf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague follows your setup notes exactly with the same files on a new laptop, and the app fails to start, although it starts on your laptop. What is the probable cause?",
+  "inferredObjective": "The player can use the difference between two machines to find an undocumented dependency.",
+  "givenInformation": [
+    "The colleague is the first other person to use the notes.",
+    "She does each step as written.",
+    "Her laptop is new.",
+    "The files and the steps are the same on both laptops.",
+    "The app starts on your laptop only."
+  ],
+  "explanationOnly": [
+    "The notes are four pages long.",
+    "The app is for a warehouse."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Files and steps are equal, so the cause is in the machines. Your laptop has something installed that the new laptop lacks and that the notes do not name.",
+  "confidence": 0.96,
+  "inferredConcept": "When the same inputs give different results in two environments, the cause is an unrecorded difference between the environments.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "She does each step as you wrote it",
+    "her new laptop",
+    "With the same files and the same steps, it starts on yours"
+  ],
+  "assumedKnowledge": [
+    "An app can need other programs that are installed on the computer."
+  ],
+  "assumptions": [
+    {
+      "text": "Her copy of the files is complete.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Authors often forget to note a program that they installed long ago.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A first user of new notes easily gets a step wrong.",
+      "assumptions": ["She departed from the notes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "You watched her do each step as written.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated code can hold a path or a setting that works on one computer only.",
+      "assumptions": ["The code depends on a detail of your laptop."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The same code starts on your laptop, so a general fault is excluded. A fault that shows on one computer only is possible, but nothing suggests it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A copied project often lacks a hidden or ignored file, and then the app does not start.",
+      "assumptions": ["The two sets of files differ."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the files are the same.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A new laptop has none of the programs that you collected, and notes from memory skip what is already there.",
+      "assumptions": ["The app needs a program outside its own files."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the difference while the files and the steps stay equal.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence: what stays different when the files and the steps are the same.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

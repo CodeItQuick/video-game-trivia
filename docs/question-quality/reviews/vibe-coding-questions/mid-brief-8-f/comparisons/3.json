@@ -1,0 +1,7 @@
+{
+  "questionKey": "PfruopkX1vOn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to locate a fault in how the page reads data, after the database shows that the save worked. The answers are explanations of the symptoms, so diagnosis fits. The player combines the order of the label and the second reload, and no answer is given away by the text.",
+  "flags": []
+}

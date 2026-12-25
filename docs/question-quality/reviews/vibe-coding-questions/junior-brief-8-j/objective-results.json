@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to state the owner's meaning of an ambiguous word in the request. The blind reviewer adds that the statement is a concrete example with a day and a time, which is a narrower form of the same concept. The text tests it: the app calls a rental late from midnight, the shop means 6 pm plus one hour, and the player picks the sentence that states the second meaning. The player chooses what to tell the tool in a case, so practical-application fits. The answer comes from the stated times and from the knowledge that the tool does not know the shop rule. The setup does not state 7 pm, and each wrong answer fails on substance: one counts from the app's own moment, one moves the list only to 11 pm, and one points to a general custom.",
+      "flags": []
+    }
+  ]
+}

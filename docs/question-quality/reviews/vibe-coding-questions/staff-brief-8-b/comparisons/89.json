@@ -1,0 +1,7 @@
+{
+  "questionKey": "oVyY6vQyNorm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks which rows stay after a repair that removes repeated names. The reviewer asks for the same result and names the cause, a key that is not unique. The setup gives the start state and the new step, and the player works out the list that follows, so prediction fits. The player must see that 100 members have 99 names, and the text does not say this number.",
+  "flags": []
+}

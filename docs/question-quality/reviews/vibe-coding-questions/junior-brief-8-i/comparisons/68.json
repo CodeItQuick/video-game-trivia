@@ -1,0 +1,7 @@
+{
+  "questionKey": "DP65BFW5QaVE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to judge equal ratings by the check and by the tester behind them. The text tests this, because the order by Omar corrects only the check and the order by Lena corrects both. The player names the comparison that the data lacks, so evidence-interpretation fits. The setup gives the survey result, so no knowledge of the study is necessary.",
+  "flags": []
+}

@@ -1,84 +1,55 @@
-# The remediation of one bank file
+# The remediation of one bank
 
-This page is the repeat procedure of QUIZ-1250. The pilot was `domain/src/vibe-coding-questions/mid.ts`,
-on 2026-12-24. One run takes one bank file.
+This page is the repeat procedure for QUIZ-1294 to QUIZ-1321. It starts from objectives (E105). The model is
+[the Vibe Coding pilot](vibe-coding-pilot.md). One run takes one bank file, and one pull request holds one file.
 
-1. List the defects of the file with `node domain/scripts/rank-questions.mjs <file>`. Ignore the questions
-   that the list marks as keep.
-2. Read the ledger row of each question: the claim, the grade and the boundary. When agents write the drafts,
-   give each one about nine positions and the brief of [author-brief.md](author-brief.md).
-3. Write the new question over the old one at the same position. Give it an `intent` and a reason for each
-   wrong answer. Give it no `id` when the meaning changes, as ADR 0006 says.
-4. Run `node domain/scripts/question-rules.mjs --since HEAD` until it prints no Error and no Warning.
-5. Run the evidence scope review first, for ten drafts in one agent. If a draft fails two times, change it
-   before a blind review.
-6. Run the blind review for ten questions in one agent. Then run the comparison of the objectives and the
-   explanation review together in a second agent. `batch-prompts.mjs` of `reviewing-question-clarity` writes
-   the prompts, and the agent type is `question-reviewer`.
-7. Run `verdict-reviews.mjs` and use its verdict, not the word of the blind reviewer.
-8. After one failed repair, write a different question about the same claim. After three failed drafts in
-   total, stop. Put the original back, and tell the user.
-9. Run `npm run generate:citations`, the domain build, `npm run questions:check -- --changed` and the test
-   suites. Commit the review folders with the bank.
-10. Compare the bank with `npm run questions:report`, and record the counts in the ticket.
+## Before the first file
 
-## What the pilot cost
+1. Give the bank a blind review of about 20 questions. If most of them get `keep`, replace only the questions that
+   fail. Each question also costs the players their history.
+2. Write the catalogue with `designing-learning-objectives`. For 100 questions in a tier, it needs 20 objectives with
+   five situations each. Each tier uses each situation one time.
+3. Print the claims that the lessons of the area cite. Each one must stay in at least one question, or the domain build
+   fails with "unknown claim". Each lesson needs five questions with a key claim. Give each claim to a position now.
 
-| Measure | Result |
+## One file
+
+1. Give one author agent two objectives, ten positions and [the author brief](author-brief.md). It writes one file for each draft. Do not
+   start a review before the author reports.
+2. Write each new question over an old one at its position. Never insert or delete a question, because a ledger
+   reference is `file#index`. Give the question an `intent`, and add it to the mapping of the catalogue.
+3. Run `node domain/scripts/question-rules.mjs --since HEAD` until it prints no Error and no Warning.
+4. Run the blind review and the evidence review at the same time, ten questions for each agent. `batch-prompts.mjs` of
+   `reviewing-question-clarity` writes the prompts, and the agent type is `question-reviewer`.
+5. Correct the questions that failed, and send only those to new agents. After two failed drafts, write another question.
+   After three, give the position another claim or no claim.
+6. When the words of a question do not change any more, run the explanation review with the comparison of the objectives.
+   Run `explanation-reviews.mjs` and `compare-objectives.mjs` for each folder, or `questions:check` fails.
+7. Use the verdict of `verdict-reviews.mjs`, and not the word of the blind reviewer.
+8. Run `npm run generate:citations`, the domain build, `npm run questions:check -- <file> --changed` and the test suites.
+   Commit the review folders with the file.
+9. Measure the file with `guess-keys.mjs` and `npm run questions:report`. Play one sitting. Record both in the ticket.
+
+## What to expect
+
+| Measure | Pilot of E105 |
 |---|---|
-| Questions revised | 13 |
-| Questions that passed in the first round | 8 |
-| Questions sent to the user, who asked for new angles | 5 |
-| Questions that passed with a new angle | 5 |
-| Review agents | 88, about 90,000 tokens each |
-| Tokens | about 8.0 million, or 615,000 for each question |
+| Tokens for each question, with drafts, reviews and corrections | about 55,000 |
+| Agents for one file of 100 questions | about 64 |
+| Time for one file, with the agents in parallel | about one hour |
+| Drafts that pass the first blind and evidence reviews | 78 to 95 of 100 |
 
-The pilot used one general agent for each review. The batches of QUIZ-1322 cost much less:
+The sizes in QUIZ-1294 to QUIZ-1321 use the cost of an older pilot, and they are too high.
 
-| Reviews of one question | Tokens for each question |
-|---|---|
-| One blind review in one general agent | about 92,000 |
-| One blind review in one `question-reviewer` agent | about 43,000 |
-| Ten blind reviews in one `question-reviewer` agent | about 6,300 |
-| The three reviews that see the key, for six or seven questions in one agent | about 12,500 |
+## What the pilots taught
 
-So one full round of a question costs about 19,000 tokens. The estimates in QUIZ-1294 to QUIZ-1321 use the
-cost of the pilot, and they are too high now. The first file after the pilot gives the new estimate, because
-the drafts and the second rounds also cost tokens. The next section has that estimate. Do not correct one question alone. Question 48 used 14
-agents and about 603,000 tokens in four drafts (QUIZ-1323), as much as a question of the pilot. Collect about
-ten questions first. [The regression set](regression-set.md) has the quality.
-
-## What a whole bank cost
-
-QUIZ-1304 did this procedure for the 400 questions of the Vibe Coding bank on 2026-12-24.
-
-| File | New questions | Old text back | Unchanged | Agents | Tokens for each new question |
-|---|---|---|---|---|---|
-| `junior.ts` | 89 | 5 | 6 | 74 | about 64,000 |
-| `mid.ts` | 77 | 4 | 19 | 62 | about 67,500 |
-| `senior.ts` | 92 | 1 | 7 | 72 | about 64,000 |
-| `staff.ts` | 91 | 1 | 8 | 68 | about 59,000 |
-
-Use 65,000 tokens for each question as the estimate, with its drafts, reviews and corrections. The scripts flagged 53
-questions of this bank, and the blind review found a large defect in 353. So start a bank with a blind review of all
-its questions, and not with the list of the scripts.
-
-- When three drafts on one claim fail, change the claim. The 11 questions with the old text got other claims, and all 11 passed
-  for 1.5 million tokens. Give the author two claims of the same category to choose from.
-- Do not start a review before the author reports. One author changed a draft after the reviews began.
-- After each file, add the causes of its failed drafts to the author brief. The first drafts of the last file failed less.
-- If a finding goes against what experts expect, put the result in the setup. A forecast question fails.
-
-## What the pilot taught
-
-- The evidence scope review ran last, and it found the defect that stopped three of the five failed
-  questions. In step 5 it now runs first, because it costs one agent.
-- A question about the result of a survey or a study fails the blind review when the setup does not give the
-  result. Ask what the player does with the result, and put the necessary fact in the setup.
-- A new angle was cheaper than a repair. Five questions failed three drafts each, and a different question
-  about the same claim passed in one or two drafts. The evidence review ran first in that round, and all five
-  passed it.
-- Correct the objective and the type before the comparison of the objectives. The comparison reads them from
-  `key.json`, so a later correction needs a new key file with the same seed.
-- The fix for guesses in one question does not move the numbers of a bank much. The longest answer was the key
-  in 42.1% of the choices before the pilot, and in 41.5% after it.
+- **Put the fact of the study in the setup, and ask what the player does with it.** A question about a hidden result fails.
+- **A question without a claim is better than a question with a claim that only comes near.** The evidence review fails the second.
+- **Do not state the answer in the setup.** A last sentence with the result of a study often names the key in general words.
+  Put that sentence in the explanation.
+- **A new question is cheaper than a third repair.**
+- **When one agent starts many others, the main session stays small.** Give it a list of the prompt files, and no question.
+- **A test that points at a bank position breaks.** Link a fixture to a claim id, or copy the words.
+- **Do not run the server suite beside the domain suite or the frontend suite.** Four tests passed their time limit under load, and
+  passed alone.
+- **If a lesson claim has its only question in one tier, that tier merges first.**

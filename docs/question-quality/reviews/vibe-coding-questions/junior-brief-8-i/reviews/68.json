@@ -1,0 +1,43 @@
+{
+  "questionKey": "DP65BFW5QaVE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two builders gave the same score, but their checks differed in depth and in the skill of the checker. Which extra observation makes a fair comparison of the apps possible?",
+  "inferredObjective": "The player sees that a fair comparison needs the same test by an equally able tester on both apps.",
+  "givenInformation": [
+    "Lena is a developer and Omar is a beginner.",
+    "Both rate their own app eight out of ten.",
+    "Lena placed an order in her app and found two faults.",
+    "Omar looked only at his start page and found none.",
+    "The capacity to check such apps differed with the experience of the builder."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Lena's order in Omar's app holds the test and the tester constant. An order by Omar changes the tester, and a beginner can miss faults that Lena sees.",
+  "confidence": 0.93,
+  "inferredConcept": "Hold the measurement method and the observer constant when you compare two things.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Lena placed an order in hers and found two faults", "Omar saw only his start page", "the capacity to check such apps differed with the experience of the builder"],
+  "assumedKnowledge": ["A comparison is fair only when both sides get the same check."],
+  "assumptions": [
+    { "text": "The capacity to check depends on experience.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "More experience gives a better check, not a worse one.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The only gap is that nobody placed an order in Omar's app, so his own order closes it.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"the capacity to check such apps differed with the experience of the builder\" show that the checker matters too." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A third person is neutral and judges both apps with one eye.", "assumptions": ["A start page shows how well an app works."], "contradictsScenario": true, "standing": "wrong", "reason": "The faults of Lena's app appeared in an order, and a start page does not test that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each builder then has done the same order in the own app.", "assumptions": ["Omar notices faults as well as Lena does."], "contradictsScenario": true, "standing": "wrong", "reason": "The survey sentence says that this capacity varies with experience, so a low count from Omar stays unclear.", "resolvedBy": "" },
+    { "answer": "C", "argument": "His certainty tells how much weight his score deserves.", "assumptions": ["Certainty follows quality."], "contradictsScenario": true, "standing": "wrong", "reason": "It measures an opinion based on one page, not the behavior of the app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same person does the same task in both apps, so a difference comes from the apps.", "assumptions": ["Lena checks both apps with equal care."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes both differences of the scenario, the depth of the check and the skill of the checker.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "how well", "decidedBy": "The faults that appear when a person places an order", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

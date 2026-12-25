@@ -1,0 +1,100 @@
+{
+  "questionKey": "hTwYyHJn3r+P",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Files from an AI model that start a quiz app and its database.",
+      "inEvidence": "Seven models on 136 Docker, Compose and Kubernetes tasks.",
+      "standing": "match",
+      "explanation": "Files that start an app together with a database are deployment configuration, which is what the tasks tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The two parts must start on the empty machine of a judge.",
+      "inEvidence": "Deployment tasks with several stages, of which service readiness is one.",
+      "standing": "match",
+      "explanation": "The entry must be deployed and become usable. The claim does not describe the test machines, but the empty machine comes from the judges in the scenario and not from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The stage where a service must become ready to do its work, reached by a saved score.",
+      "inEvidence": "\"service readiness the largest failure stage\"",
+      "standing": "match",
+      "explanation": "The setup explains service readiness in plain words. A saved score needs both parts ready, so the check reaches that stage. A build stops before it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most failures of the test were at readiness, so the single check goes there.",
+      "inEvidence": "Service readiness had more failures than the other stages.",
+      "standing": "match",
+      "explanation": "The question uses the rank of the stage in the correct sense.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One 2026 test with seven models and 136 tasks.",
+      "inEvidence": "FDE-Bench with 136 tasks in 2026. Security compliance is a separate matter.",
+      "standing": "match",
+      "explanation": "The size and the year of the test are in the setup, and the question does not say that the check covers security or all faults.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The largest group of failures\" was there, and the check \"reaches that stage\".",
+      "inEvidence": "Moderate grade, \"the largest failure stage\".",
+      "standing": "match",
+      "explanation": "The question does not promise that the entry will work after the check. It only asks which check gets as far as the stage.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\", on which \"seven models later resolved 52.9 to 75 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Failures \"came at the stage\" of readiness.",
+      "inEvidence": "Service readiness was the largest failure stage.",
+      "severity": "none",
+      "explanation": "The setup says where the failures occurred, and not why they occurred.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The quiz app gets a check at the stage that failed most in the test.",
+      "inEvidence": "A distribution of failures over tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that this app will fail there. The test result only sets the priority of the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The largest group of failures\".",
+      "inEvidence": "\"the largest failure stage\"",
+      "severity": "none",
+      "explanation": "The largest group is not presented as all failures or as a majority.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the quiz app is described.",
+      "inEvidence": "Failure stages across 136 tasks.",
+      "severity": "none",
+      "explanation": "The check happens before any failure, so there is nothing that the benchmark is used to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A result of seven models helps to choose a check for files from an unnamed model.",
+      "inEvidence": "Seven models on one benchmark.",
+      "severity": "none",
+      "explanation": "The setup attributes the result to the test. The correct check follows from the stage and the empty machine, for any model.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PuIyczOzkdP9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When you do not know how likely a fault is, let the harm of the worst fault set the amount of care, and do not read missing evidence as proof of faults.",
+    "situation": "A team must run two scripts from a vendor tonight, and it found no user reports about either one. One script renames old log files. The other deletes customer records that have no backup. There is time to rehearse only one script on a copy.",
+    "action": "Rehearse the script that deletes records, because its worst fault cannot be undone. Do not tell the vendor that the script is faulty, because no report is not a bad report.",
+    "difference": "The task is to spend one rehearsal, not to judge which reason a review supports. The deciding fact is a loss of data that nobody can undo, and both scripts have the same lack of evidence.",
+    "stopsWhere": "When good failure rates exist for both items, the principle gives no advice on how to weigh a frequent small harm against a rare large one.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Two facts separate the calculator from the map: the harm of a fault, and the lack of evidence for such tools\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the calculator, the map, the shared short test and the review, which are all in the setup. The 47 sources are presented as a detail of the real review.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: with little knowledge, \"the harm of a possible fault decides how careful you must be\", and only the calculator has that harm.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose a higher fault rate reads that the review shows \"where people looked and not how often tools fail\" and that \"Little evidence does not mean many faults\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is stated as strength of evidence by type of use, and the release rule is marked as \"practical advice, and not a second finding\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the size and the date, \"47 sources up to October 2025\", and the limit that matters most: the review does not measure how often tools fail.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: \"name the worst fault that your test can miss, and who it harms\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The harm, the thin evidence and the equal test result are all in the setup. No new fact of the park is used as a reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the evidence is thin for safety-critical use. It reports only where the evidence is strong and weak.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about harm and missing knowledge. The second gives the scenario fact that the review sorted evidence and did not count failures. The study details come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about harm under missing knowledge decides which vendor script to rehearse, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

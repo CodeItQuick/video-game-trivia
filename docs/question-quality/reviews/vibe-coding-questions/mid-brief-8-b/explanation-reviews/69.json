@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ltA7I1+/E9LC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Put into one release exactly the parts that depend on each other for a finished user action, and leave independent parts out.",
+    "situation": "A team moves an internal service to encrypted messages. The sender change and the receiver change are ready, together with a new log format. A receiver without its change rejects encrypted messages.",
+    "action": "Release the sender and the receiver changes together, and release the log format apart.",
+    "difference": "The task is a protocol change between two services, not new parts of a site. The deciding fact is that one side rejects the messages of the other, not that a user state stays blocked for days.",
+    "stopsWhere": "It gives the wrong advice when a receiver can accept both formats for a time, because the two dependent parts can then go live apart with less risk.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the button and the page that ends a loan form one change\" and the photos \"get their own version\" is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each part that it discusses, the one-day loan, the week between versions and the shared screen place are in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that a lone button leaves each lent tool blocked until the other page arrives, and that the photos depend on neither part.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose three single steps reads that tools stay blocked \"if the button goes live alone\", and that the pair is one change \"although each one alone is smaller\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a usable question for each version: \"what a user can start and not finish\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that a tool stays unavailable until the loan ends in the app, and that a week separates the versions. The explanation only combines these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"The smallest useful version holds all the parts that need each other\", and then gives the one-day loan against the week of delay.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of parts that need each other decides how to release two sides of a message change and an independent log change.", "suggestedFix": "" }
+  ]
+}

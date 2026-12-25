@@ -1,0 +1,26 @@
+{
+  "explanationKey": "X4IK9PvrMX5w",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Two definitions of one word can give the same result for most cases, so only a case where they differ, often near a limit or outside the stored data, tests which definition is in use.",
+    "situation": "A manager asks for a report of overdue support tickets. For her, a ticket is overdue after two working days. The report counts 48 hours. Each ticket in the sample was opened on a Monday, and the report looks right to her.",
+    "action": "Do not accept the sample as proof. Write the meaning of overdue in working days, and test the report with a ticket that was opened on a Friday.",
+    "difference": "The task is to choose a test case for a report that already looks right, and the deciding fact is the weekend. The question asks for a sort of given patients by an absence and a start date of the records.",
+    "stopsWhere": "It gives no advice about which meaning is the right one when two departments both need their own meaning, because it only shows that the meanings differ.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the dentist does not call the patient of May 2023 new and that the app 'finds no earlier visit and says new', which is the marked disagreement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each date that it discusses (May 2023, 2019, May 2024, May 2025) is in the displayed answers, and the paper records are in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both halves of the reason: an absence of 'less than three years' for the dentist, and a visit that is 'only on paper' for the app.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked May 2019 sees the missing record but overlooks the long absence. The text says that this patient 'is new for both, but for two different reasons'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to 'write what your word means in days or years' and to test with a case near the limit and one from the old records.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three-year rule, the start of the records in January 2024, the paper visits and the present date are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that 'one case where they differ shows the gap', and sentence two gives the deciding absence of less than three years.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a case where two meanings differ decides which ticket to test in a report on overdue work, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

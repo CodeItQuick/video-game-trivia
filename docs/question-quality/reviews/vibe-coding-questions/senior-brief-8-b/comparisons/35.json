@@ -1,0 +1,7 @@
+{
+  "questionKey": "OZQL33omZFcx",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a new computer from one that has nothing of the builder. The reviewer looks for the test environment that carries a hidden personal dependency. Both ask the player to see that a login brings the builder's files to a new laptop. The question asks for a result, so prediction is possible, but the case also shows where the idea of a clean computer stops, so conceptual-understanding fits too. The player must connect the synchronized folder with \"log in as usual\", which is reasoning from stated facts.",
+  "flags": []
+}

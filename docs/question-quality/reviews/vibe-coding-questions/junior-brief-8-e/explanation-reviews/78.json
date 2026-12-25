@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SsLUkVeyZ5OE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The feeling that you understand a problem does not show that you can complete the work quickly, so look at the work itself.",
+    "situation": "Six operators watch a video on how to restore a database from a backup. All say that the steps are now clear. Their manager wants to promise customers a restore in one hour instead of three, and nobody did a restore since the video.",
+    "action": "Do not change the promise yet. Let the operators do one restore on a test system and measure the time.",
+    "difference": "The task is a promise to customers about recovery and not the repair of a program. The deciding fact is that nobody practiced the restore, and not a comparison of two types of message.",
+    "stopsWhere": "It gives the wrong advice when the search for the cause takes almost all of the time and the change is one word. A clear explanation can then make the work much shorter.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'So a clear error is not yet a quick repair' says that the marked belief is false.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the quote of Mia, the six programs and the three other beliefs that the player sees. The study of 106 students is support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the step from understanding to half the time, and then the fact against it: clearer errors, but only one faster program of six.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "On practice it says that it 'can make a person quicker, but Mia does not give it as her reason', which tells the player why that belief is not behind the plan.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence reports only the 1 of 6 tasks. The advice to make the change and repeat the input starts with 'Next time' and is not presented as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year 2024, the 106 students and GPT-4, so the player sees the population and the model.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'make the change, and repeat the input that failed' before a claim that the error is solved.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the clearer errors, the one faster program and the words of Mia.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the repairs were not faster. It only reports the result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give the reasoning of Mia and the result of the students. The general idea, 'So a clear error is not yet a quick repair', comes only in the third sentence.", "suggestedFix": "Move the third sentence to the start, without the word 'So'." },
+    { "check": "transfers", "passes": true, "reason": "The difference between clear and quick decides the restore promise, where the task and the deciding fact are new.", "suggestedFix": "" }
+  ]
+}

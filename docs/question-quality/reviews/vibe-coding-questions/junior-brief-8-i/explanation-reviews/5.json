@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cUYJltYqTfvS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A plausible summary number can hide a fault, so work out one small case with an awkward input yourself and compare it with the output of the program.",
+    "situation": "An AI tool wrote a script that calculates the hours between clock-in and clock-out for a warehouse. The monthly total looks usual. One guard started at 22:00 and stopped at 06:00 the next day, and you can look up the hours that the script gives for that shift.",
+    "action": "Work out that the shift is 8 hours, then compare this with the output for the guard before you trust the monthly total.",
+    "difference": "The task is a calculation of time across midnight, not an average. The deciding fact is a shift that crosses a date, not a missing value, and the person must choose the case to check.",
+    "stopsWhere": "It gives no advice when nobody can work out the correct result of a small case, such as the output of a random simulation, or when the fault occurs only with a large quantity of data.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"5 plus 5 plus 0, divided by three, gives 3.3\" is correct arithmetic and supports the answer that the gap counts as a 0.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 3.3, the two ratings of 5, the missing rating and the 4.1 are all in the setup. The simulation scripts are presented as a separate 2026 evaluation.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reproduces the displayed 3.3 from 5, 5 and 0 over three nights, and shows that each other treatment gives a different number.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the lowest rating of the scale reads \"A 1 for the missing rating gives 3.7\", which does not match the 3.3.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to \"A 2026 evaluation\", and the numbers 91 percent and 1 of 80 match the claim. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the eight models and the domain, \"input scripts for a molecular simulation\", and says that the 1 of 80 is for \"the most complex prompt\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Pick one small case with a gap in it, and work it out yourself\" is an action that a player can do with the next script.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The calculation uses only the two ratings, the gap and the 3.3 that the setup gives.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports how many simulation scripts passed the parser and how many were correct, and gives no reason for the gap between them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a small case shows what a normal average hides. Sentence two gives the deciding 3.3 and its calculation.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a hand-solved case with an awkward input decides what to do with a time script and a shift across midnight.", "suggestedFix": "" }
+  ]
+}

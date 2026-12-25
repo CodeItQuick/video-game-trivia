@@ -1,0 +1,100 @@
+{
+  "questionKey": "Wqa4MaZTMVSE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two people who cannot program and who built apps with an AI tool.",
+      "inEvidence": "'Non-technical users' who vibe code, from a survey of 85 users with 39 interviews, a hackathon and an account of a health educator.",
+      "standing": "match",
+      "explanation": "People who cannot program are the non-technical users of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One app stays in use each month after the party. The other stops in two weeks.",
+      "inEvidence": "The claim separates 'throw-away prototypes' from 'long-term maintenance'.",
+      "standing": "match",
+      "explanation": "The voting app has the long life to which the maintenance finding applies. For the rest of the year, the order app has no life left to maintain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The need for a developer to keep an app running.",
+      "inEvidence": "'long-term maintenance stay dependent on technical expertise'",
+      "standing": "match",
+      "explanation": "To arrange a developer is the practical form of the dependence on technical expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A longer future use brings the need for an expert.",
+      "inEvidence": "Prototypes work without an expert, and long-term maintenance does not.",
+      "standing": "match",
+      "explanation": "The correct answer gives the future use as the reason, 'because the club needs it after the party', which follows the split in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup reports the finding for one 2026 study.",
+      "inEvidence": "Cloud development environments of 2025 to 2026. Deployment also depends on expertise.",
+      "standing": "match",
+      "explanation": "The setup does not mention the deployment part. That part could matter for the party or the last two weeks of the shop, but the question asks about 'the rest of the year', so the answer does not change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player arranges a developer as a precaution.",
+      "inEvidence": "Moderate grade, survey and interviews.",
+      "standing": "match",
+      "explanation": "The question asks for which app the arrangement makes sense, and does not say that the voting app will fail without it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because the club needs it after the party'",
+      "inEvidence": "Maintenance stays dependent on expertise.",
+      "severity": "none",
+      "explanation": "The 'because' gives the reason for a decision, and does not state an effect that the study did not show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One club gets a developer.",
+      "inEvidence": "A pattern among non-technical users.",
+      "severity": "none",
+      "explanation": "The choice between two apps follows the pattern, and no certain outcome for the club is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'they still depended on technical experts'",
+      "inEvidence": "Maintenance 'stay dependent on technical expertise'.",
+      "severity": "none",
+      "explanation": "The setup uses the strength of the claim, in the past tense of a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Neither app has a failure.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "There is no fault to explain in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is used for two unnamed AI tools and people without programming skill.",
+      "inEvidence": "Non-technical users in cloud development environments of 2025 to 2026.",
+      "severity": "none",
+      "explanation": "The people stay the same as in the study, and the claim itself speaks of vibe coding in general and not of one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

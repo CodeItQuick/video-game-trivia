@@ -1,0 +1,41 @@
+{
+  "questionKey": "z3GLi31jLsqU",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app starts to call a rental late at midnight, but the owner calls it late one hour after closing time. Which extra sentence in the request makes the app use the moment of the owner?",
+  "inferredObjective": "The player can turn an unstated business rule into a concrete sentence that an AI tool can apply without a guess.",
+  "givenInformation": [
+    "The owner cannot program and asks an AI tool for a list of late rentals.",
+    "The shop closes at 6 pm.",
+    "The owner gives one more hour after closing time.",
+    "The app calls a rental late from midnight.",
+    "A missing drill appears on the list only the next day."
+  ],
+  "explanationOnly": ["The owner cannot program."],
+  "selectedAnswer": "B",
+  "selectedReason": "6 pm plus one hour is 7 pm on the due day. Only this sentence gives the exact moment on the due day, so it replaces the midnight limit.",
+  "confidence": 0.96,
+  "inferredConcept": "A concrete example with exact values defines an ambiguous term better than a statement that uses the term again.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["closes at 6 pm", "gives people one more hour", "calls a rental late from midnight"],
+  "assumedKnowledge": ["An AI tool can apply one example with a day and a time as a general rule."],
+  "assumptions": [
+    { "text": "A rental is late one hour after closing time on its due day.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives the closing time and the extra hour." },
+    { "text": "The AI tool applies the drill example to all rentals and all days.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The list is correct but refreshes too late, so the owner needs more frequent updates.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"The app calls a rental late from midnight\" put the fault in the definition and not in the refresh." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The drill appears only the next day, so an hourly update in the evening brings it to the list sooner.", "assumptions": ["The list is slow and the definition of late is right."], "contradictsScenario": true, "standing": "wrong", "reason": "An hourly update still applies the midnight limit, so the drill stays absent at 7 pm.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It states the day and the hour at which a rental becomes late, and both agree with the closing time plus the extra hour.", "assumptions": ["The tool generalizes the example."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sentence that moves the start of lateness from midnight to 7 pm on the due day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The owner gives one extra hour, and this sentence includes one hour.", "assumptions": ["The app counts lateness from 6 pm."], "contradictsScenario": true, "standing": "wrong", "reason": "The app counts from midnight, so one hour late means 1 am, which is further from the rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool knows how rental shops work, so the normal meaning of the trade can correct the midnight limit.", "assumptions": ["All rental shops use closing time plus one hour."], "contradictsScenario": false, "standing": "wrong", "reason": "The extra hour is a choice of this owner, and the sentence gives the tool no time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

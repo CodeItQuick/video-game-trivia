@@ -1,0 +1,38 @@
+{
+  "questionKey": "ET8UZPTczJuw",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The delivery price is not available for an hour. Which behavior of the checkout keeps the sale and does not risk a loss on delivery?",
+  "inferredObjective": "The player can choose a fallback for an outage of an outside service from the costs and the buyer behavior of the business.",
+  "givenInformation": ["The delivery service is sometimes down for an hour", "A delivery costs 4 to 90 euros and the shop earns about 5 euros on an order", "The buyer pays goods and delivery together", "Buyers can wait a day for the goods", "Few buyers come back to a cart that they left"],
+  "explanationOnly": ["In the demo, the company always answered"],
+  "selectedAnswer": "D",
+  "selectedReason": "The stored order survives the outage, and the buyer pays the real delivery price later. A wait of an hour is acceptable because the buyers can wait a day.",
+  "confidence": 0.92,
+  "inferredConcept": "When a dependency fails, save the work and complete the dependent step later instead of a guess or a refusal.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["protect both the order and the profit", "A delivery costs 4 to 90 euros, and the shop earns about 5 euros on each order", "few of them come back to a cart that they left", "The buyers can wait a day"],
+  "assumedKnowledge": ["An app can accept an order first and collect the payment later"],
+  "assumptions": [
+    { "text": "A wrong delivery price can cost more than the shop earns on an order", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The buyers accept a delay of some hours", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Enough buyers with a stored order pay through a link that they receive later", "kind": "missing", "changesAnswer": false, "resolvedBy": "A fact in the setup about how buyers respond to a payment link" }
+  ],
+  "otherReadings": [
+    { "reading": "Profit means the average over many orders, so an average delivery price balances out", "answer": "B", "removedByText": true, "resolvedBy": "The range of 4 to 90 euros against 5 euros earned on each order shows that a few costly parcels in one hour remove the profit of many orders." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A retry gets the real price as soon as the service returns, with no change to the process.", "assumptions": ["The outage lasts seconds"], "contradictsScenario": true, "standing": "wrong", "reason": "The service is down for an hour, and buyers do not stay on a page that long.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The payment is certain, and prices that are too high and too low cancel each other.", "assumptions": ["The orders in the hour are many and typical"], "contradictsScenario": false, "standing": "wrong", "reason": "One parcel near 90 euros can remove the earnings of many orders. Buyers of cheap deliveries also see a price that is too high and can leave.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is honest, it risks no wrong price, and the buyers can wait a day.", "assumptions": ["The buyers return the next day"], "contradictsScenario": true, "standing": "wrong", "reason": "Few buyers come back to a cart that they left, so the order is mostly lost.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The order is recorded, the shop contacts the buyer, and the price is the real one.", "assumptions": ["The buyer accepts a later payment"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only choice that keeps the order in the system and charges the true delivery cost.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "minor", "explanation": "\"Few of them come back to a cart that they left\" also raises a doubt about a payment link, because the buyer must return to pay. The setup does not say that buyers respond to such a link. The other answers still fail, so the best answer does not change.", "recommendation": "Add to the setup that most buyers pay when the shop sends them a link for a placed order." }
+  ],
+  "verdict": "keep"
+}

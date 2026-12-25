@@ -1,0 +1,100 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A spreadsheet that an AI tool made from one request.",
+      "inEvidence": "Agents that build a whole spreadsheet model from a request.",
+      "standing": "match",
+      "explanation": "\"One request to an AI tool made a spreadsheet\" is the studied type of artifact, on a smaller scale.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Three steps in a chain, import, add for each member and add all, end in a wrong total.",
+      "inEvidence": "The result degrades once the model chains more than a few calculations.",
+      "standing": "match",
+      "explanation": "A chained spreadsheet with a wrong result is an example of the studied situation. Three steps is a short chain, but the setup only needs that an error can occur.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a person can find the step that lost the $60.",
+      "inEvidence": "Quality against professional modeling standards, and correctness of the result.",
+      "standing": "different",
+      "explanation": "The claim measures how good the spreadsheet is. It does not measure how a person locates an error, and it says nothing about visible intermediate results.",
+      "suggestedFix": "Ask what the evidence covers, for example which part of the request to make smaller, or name a claim about visible intermediate results."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Hidden results of the first steps prevent the search for the error.",
+      "inEvidence": "A longer chain of calculations goes with a worse result.",
+      "standing": "different",
+      "explanation": "The two relations have different starts and different ends. The evidence is nearer to the wrong answer \"The spreadsheet has too many steps for one AI request\", although that answer does not reply to what hides the faulty step.",
+      "suggestedFix": "Name a claim that links visible steps to finding an error, and replace the wrong answer about too many steps."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small club spreadsheet, with no rate or tool.",
+      "inEvidence": "Finance tasks, small problem statements, and models that were inconsistent.",
+      "standing": "match",
+      "explanation": "These limits concern how often and how badly the models fail, and the question makes no statement on that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The first two steps give no visible result, and this is the obstacle.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The setup says that the spreadsheet shows one total, so the certain words rest on the case and do not raise the strength of the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", and models scored on \"small problem statements and the Wall task\" and on \"spreadsheet modeling assessments\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing visible results keep you from seeing the faulty step.",
+      "inEvidence": "No result about finding errors.",
+      "severity": "none",
+      "explanation": "The question does not change an association from the claim into a cause. The relation is absent from the claim, which the outcome and the direction record.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One spreadsheet has a wrong total.",
+      "inEvidence": "Scores across agents and tasks.",
+      "severity": "none",
+      "explanation": "The wrong total is a given fact of the setup, not a prediction from a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that AI spreadsheets always lose money.",
+      "inEvidence": "Results degrade in longer chains.",
+      "severity": "none",
+      "explanation": "The question gives no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks what hides the faulty step, and does not name the step or its cause.",
+      "inEvidence": "Differences across many spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The answer leaves the reason for the lost $60 open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and a club.",
+      "inEvidence": "18 agents, GPT models and ChatGPT.",
+      "severity": "none",
+      "explanation": "Nothing is said about all tools or about professional finance work.",
+      "suggestedFix": ""
+    }
+  ]
+}

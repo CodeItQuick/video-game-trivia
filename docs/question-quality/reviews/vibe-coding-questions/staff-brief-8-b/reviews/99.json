@@ -1,0 +1,41 @@
+{
+  "questionKey": "VFVqHTfr7FZo",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An office team reads low-contrast addresses in the sun without a mistake, but drivers misread them. Which circumstance of the drivers did the test fail to copy?",
+  "inferredObjective": "The player can see that testers who already know the content do not test whether it is legible.",
+  "givenInformation": [
+    "The text is light gray on white.",
+    "Drivers misread addresses in the street at noon and read them correctly in the office.",
+    "The team uses the phones of the drivers, in the same sunny street, at noon.",
+    "The team typed the ten addresses itself that morning."
+  ],
+  "explanationOnly": ["The app is for deliveries."],
+  "selectedAnswer": "B",
+  "selectedReason": "The team typed the addresses in the morning, so it already knew them and could fill in what it could not see. A driver sees an address for the first time.",
+  "confidence": 0.95,
+  "inferredConcept": "A tester who knows the expected content cannot judge whether a new user can read it.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["the team types ten addresses into the app", "borrows the phones of the drivers", "At noon, they stand in the same sunny street"],
+  "assumedKnowledge": ["People read known text correctly even when it is hard to see"],
+  "assumptions": [
+    { "text": "The team remembers the addresses, at least in part, from the morning.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The screens and the light are the same as for the drivers.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The drivers do not have weaker eyes than the team.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The people differ, so the eyes of the drivers are the missing element.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a \"condition of the drivers' work\", and the drivers \"read each address correctly\" in the office." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A dim or old screen makes light gray text harder to see.", "assumptions": ["The test used other phones"], "contradictsScenario": true, "standing": "wrong", "reason": "The team used the phones of the drivers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team typed the texts and can guess unclear letters, but a driver cannot.", "assumptions": ["Known text is easier to read"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one listed circumstance that the setup shows to be different.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sunlight is the reason for the misread addresses, so the test perhaps had less of it.", "assumptions": ["The light of the test was weaker"], "contradictsScenario": true, "standing": "wrong", "reason": "The test was at noon in the same sunny street.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The office team can have better sight than the drivers, and low contrast punishes weak sight.", "assumptions": ["The drivers see worse than the team"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests weak sight, the drivers read well in the office, and eyesight is not a condition of the work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

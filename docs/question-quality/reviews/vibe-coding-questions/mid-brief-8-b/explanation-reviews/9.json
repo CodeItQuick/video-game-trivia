@@ -1,0 +1,26 @@
+{
+  "explanationKey": "m3jZ7CD9N3xz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If a request does not say how to treat a case, two correct results can differ, so find the open case and state its treatment.",
+    "situation": "Two developers each ask an AI tool for a function that removes duplicate customers by email address. One result keeps the oldest record and the other keeps the newest. The two records of a customer have different phone numbers.",
+    "action": "Do not search for a defect in either function. Decide which record must survive, and write that rule in the request.",
+    "difference": "The task is the removal of duplicate records, and the open case is which record to keep. No absent value, count or average decides it.",
+    "stopsWhere": "It gives wrong advice when the request does state the case and one result ignores it. Then one result has a real fault, and a clearer request is not the repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"each one picked another meaning for the missed dive\" and that the request does not give the meaning, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The scores of 8, the missed dive, 8.0, 6.0 and the full participation of Mia are all displayed. The 24 points are a sum of the displayed scores.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives both numbers: 24 points over three dives gives 8.0, and over four dives gives 6.0. So the treatment of the missed dive alone accounts for the difference.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who blames a wrong number of dives, it says that the request does not fix the meaning, \"so neither number of dives is wrong yet\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an act for work: \"look for an empty value in the data, and say in the request how it counts\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the scores, the four dives of the contest and the missed dive. The explanation only calculates from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains two averages of the scenario by arithmetic, and it has no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the general idea of an open case. Sentence two is \"Leo has 24 points\", which is an intermediate number and not the deciding fact. The missed dive that the request does not cover comes only later.", "suggestedFix": "Put the deciding fact second, before the arithmetic: Leo missed one dive, and the request does not say how that dive counts." },
+    { "check": "transfers", "passes": true, "reason": "The idea of an open case also decides which duplicate customer record to keep, where no average or absent value is involved.", "suggestedFix": "" }
+  ]
+}

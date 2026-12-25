@@ -1,0 +1,26 @@
+{
+  "explanationKey": "r93g9YgGSuaK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The base that you choose today is also the base of each later change, so judge it by the changes that follow and not only by the first one.",
+    "situation": "A clinic needs one report this week. A colleague can write it on a copied spreadsheet today, or on the maintained reporting database in two days. The clinic already plans eight more reports on the same data, and each one must build on the first.",
+    "action": "Judge the spreadsheet by the eight reports that will build on it, and start on the maintained database if the spreadsheet is a weak base for them.",
+    "difference": "The task is the choice of a data source for reports, with no AI and no new app. The deciding fact is the number of planned reports on a copy, and not a benchmark of generated code.",
+    "stopsWhere": "It gives no advice for a throwaway item with no later changes, because then nothing builds on the base.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the model extends its own code five times this year. Seven of the nine models did worse in that situation\" is the marked conclusion about the five later additions.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the offer, the five additions, the first day of the new app and the sign-up in the old list, which are all displayed. The 105 artifacts are a detail of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the link that the player must make: acceptance of the offer makes generated code the base, and \"A choice of a base also decides what each later change builds on\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects easier additions reads that \"The idea that a model works better in its own code is the opposite of what most models showed\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to the models, and \"It does not count\" and \"It also does not compare\" mark what was not measured. The advice starts apart with \"Next time\". The rise of complete failures is in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 105 artifacts and the nine models, and says that two models did not get worse, \"so the risk is not certain for your model\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask what the base will be for the changes after this one, and check each addition\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The offer of a new app, the one model for all work and the five additions are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the models did worse and gives no reason why they did.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a base carries each later change. Sentence two gives the deciding fact, five extensions of the model's own code.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a base must be judged by the later changes decides the choice of a data source for a series of reports.", "suggestedFix": "" }
+  ]
+}

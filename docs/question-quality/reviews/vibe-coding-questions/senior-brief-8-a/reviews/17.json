@@ -1,0 +1,49 @@
+{
+  "questionKey": "QrlYVGiteG1r",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One driver has a single rating of 5, and another has eight ratings with an average of 3.5. The report gives 4.25 as the average of all ratings. Which calculation gives that number?",
+  "inferredObjective": "The player recalculates a suspicious total and recognizes an average of averages with unequal group sizes.",
+  "givenInformation": [
+    "Ana has one rating of 5 and three trips without a rating",
+    "Ben has eight ratings with an average of 3.5",
+    "The averages for each driver are correct",
+    "The report shows 4.25 as the average of all ratings"
+  ],
+  "explanationOnly": ["The scale goes from 1 to 5"],
+  "selectedAnswer": "B",
+  "selectedReason": "(5.0 + 3.5) / 2 is 4.25. The other methods give 2.75 with zeros, about 3.67 without the unrated trips, and 4.0 with fives.",
+  "confidence": 0.98,
+  "inferredConcept": "An average of group averages ignores the group sizes and differs from the average of all values.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["One has a 5, and three have no rating", "All eight have a rating, and their average is 3.5", "4.25 as the average of all ratings"],
+  "assumedKnowledge": ["The calculation of a weighted and an unweighted average"],
+  "assumptions": [
+    { "text": "The report uses one of the four methods consistently for the overall number", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"with no error\" says that 4.25 is the correct average, so the report handles the ratings as it must", "answer": "C", "removedByText": true, "resolvedBy": "The given ratings remove it: without the unrated trips the average is 33 / 9, about 3.67, not 4.25" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Empty values that become zeros are a common fault in reports, and Ana has three empty values.", "assumptions": ["The empty ratings enter the overall sum as 0"], "contradictsScenario": true, "standing": "wrong", "reason": "33 / 12 is 2.75, not 4.25.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The mean of the two shown averages is exactly the shown total.", "assumptions": ["The report averages the two driver values"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only one of the four methods that gives 4.25.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The report handles unrated trips correctly for Ana, so it probably leaves them out of the total too.", "assumptions": ["The treatment of empty ratings decides the total"], "contradictsScenario": true, "standing": "wrong", "reason": "This is the correct method, and it gives about 3.67.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The total is too high, and extra fives raise an average.", "assumptions": ["Three fives lift the total to 4.25"], "contradictsScenario": true, "standing": "wrong", "reason": "48 / 12 is 4.0, so the direction fits but the number does not.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The method that reproduces 4.25 from the given ratings", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"with no error\" add no fact that the answer needs. They stand directly after \"which is correct\", so a fast reader can take them as a statement that 4.25 is right.",
+      "recommendation": "Delete \"with no error\", or write that the page shows no error message."
+    }
+  ],
+  "verdict": "keep"
+}

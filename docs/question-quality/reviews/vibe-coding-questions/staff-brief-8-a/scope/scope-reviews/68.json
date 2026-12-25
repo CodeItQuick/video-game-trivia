@@ -1,0 +1,100 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vet who does not code and a professional developer who build with an AI tool.",
+      "inEvidence": "\"Non-coders, novices and professional developers\" in a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "The two testers are examples of two of the surveyed groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person rates and tests one part of an app that an AI tool built.",
+      "inEvidence": "People judge the quality of \"vibe-coded software\".",
+      "standing": "match",
+      "explanation": "The testers rate software of the kind in the claim. The split into parts is a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Each tester misses faults that the other can recognize: the vet misses open data, and the developer misses a wrong order of sick animals.",
+      "inEvidence": "The capacity to \"evaluate, debug and verify\" differs \"with experience\", from non-coder to professional developer.",
+      "standing": "wider",
+      "explanation": "The claim supports the half about the vet and the open phone numbers. The other half needs a fact that the claim does not give: that a non-coder with knowledge of the subject recognizes faults that a professional developer misses. The claim compares coding experience and not knowledge of animals.",
+      "suggestedFix": "Rest only the vet's half on the survey, and add the other half as a fact of the case: \"Only the vet can see from the list which animal is dying.\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The capacity to check goes both ways: each is stronger in one part.",
+      "inEvidence": "Capacity \"differs with experience\", with no result in which non-coders check better.",
+      "standing": "wider",
+      "explanation": "The claim gives one difference that follows coding experience. The question adds a second difference in favor of the non-coder.",
+      "suggestedFix": "State in the setup that the vet's advantage with the order comes from her work and not from the survey."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a 2026 survey\", with one case of two testers.",
+      "inEvidence": "A 2026 survey, and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The source and the year are named, and the other limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What best explains\" the two ratings.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best of four explanations, and the setup removes the rivals: a full day for each, and faults inside the parts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The assignment of the parts explains why both testers missed a serious fault.",
+      "inEvidence": "A survey in which capacity to verify differs with experience.",
+      "severity": "minor",
+      "explanation": "The survey shows a difference between groups and not that a swap of testers finds more faults. A player who knows the exact finding would still give the technical part to the person who can check it.",
+      "suggestedFix": "Ask \"Which explanation fits the survey best?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two named testers and their ratings.",
+      "inEvidence": "Results about groups.",
+      "severity": "none",
+      "explanation": "\"What best explains\" asks for the most likely reason and not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The groups \"rated such software alike, but their capacity to check it differed\".",
+      "inEvidence": "They \"perceive the quality of vibe-coded software similarly\", and capacity differs.",
+      "severity": "none",
+      "explanation": "The setup gives the finding without \"always\" or a similar word.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The best explanation for two missed faults.",
+      "inEvidence": "No benchmark or corpus. A survey of people.",
+      "severity": "none",
+      "explanation": "The question asks for the best explanation of how people rated, and it does not use a benchmark score to explain a failure of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A non-coder and a professional who build with an AI tool.",
+      "inEvidence": "Vibe coders at several levels of experience.",
+      "severity": "none",
+      "explanation": "The survey already covers both kinds of person, and the result is not moved to another kind of tool or user.",
+      "suggestedFix": ""
+    }
+  ]
+}

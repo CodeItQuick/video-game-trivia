@@ -1,0 +1,97 @@
+{
+  "questionKey": "ayQaoNskA4rf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine AI models for code in 2024, and a person who writes a request in Chinese to an AI tool.",
+      "inEvidence": "\"Nine code models in 2024\" with Chinese instructions, and non-native English speaking students who prompted in their own language.",
+      "standing": "match",
+      "explanation": "The setup names the same models and language as the claim, and the person is an example of a user who prompts in another language.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same request goes in as Chinese and as an exact English translation, and both omit the free fare of the helpers.",
+      "inEvidence": "The same tasks with Chinese and with English instructions, on function-level benchmarks.",
+      "standing": "match",
+      "explanation": "The pair of requests repeats the comparison of the test. A ferry page is larger than one function, but the answer explains the price from the missing fact and does not carry the benchmark effect to the page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Models \"solved fewer tasks\" with Chinese instructions.",
+      "inEvidence": "Chinese instructions cut pass@1 by at least 13 percent.",
+      "standing": "match",
+      "explanation": "Solved tasks is a plain name for pass@1, and \"the result\" in the answer means the correctness of the output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Chinese gave fewer solved tasks than English.",
+      "inEvidence": "A language other than English \"costs accuracy\".",
+      "standing": "match",
+      "explanation": "The disadvantage is on the side of the Chinese instructions in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup dates the test to 2024 and does not say that the gap is small for current commercial models.",
+      "inEvidence": "The cost \"shrinks with current commercial models\", which showed \"only a slight English advantage\".",
+      "standing": "match",
+      "explanation": "The answer says only that the language \"can change\" the result, and a slight advantage still agrees with that. The lesson for the player is to add the missing sentence, which the newer results do not weaken.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The language can change the result\".",
+      "inEvidence": "Moderate grade, a clear cost in 2024 and near parity for some later models.",
+      "standing": "match",
+      "explanation": "\"Can\" covers both the large and the slight difference, and it promises no loss for a given request.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"Function-level benchmarks\" for the models, together with \"A 2024 study\" of non-native English speaking students" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The language can change the result, and the helper price needs a sentence.",
+      "inEvidence": "The same benchmark tasks gave fewer passes when only the instruction language changed.",
+      "severity": "none",
+      "explanation": "The claim itself says that the Chinese instructions \"cut\" the pass rate, so \"can change\" is not stronger.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two pages of one person have the same wrong price.",
+      "inEvidence": "Pass rates over many tasks.",
+      "severity": "none",
+      "explanation": "The question does the opposite of an overstatement: it shows that the group result does not explain this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The language \"can\" change the result.",
+      "inEvidence": "A lower pass rate, not a failure on each task.",
+      "severity": "none",
+      "explanation": "The modal word keeps the effect a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The wrong helper price comes from a fact that neither request contains.",
+      "inEvidence": "The benchmark difference is about the instruction language.",
+      "severity": "none",
+      "explanation": "The correct answer rejects the language as the reason for this price, because the English page has the same fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The setup limits the result to \"nine AI models for code\" in 2024, and the answer speaks of the language in general.",
+      "inEvidence": "Nine models in 2024, and only a slight advantage in three later models.",
+      "severity": "none",
+      "explanation": "The source of the result is named, and \"can\" does not give the 2024 cost to all present tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0/BIooM9mvEm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A statement that something was tested helps only if it says which part ran, because the rest is still open.",
+    "situation": "A contractor writes that the security scan of your web shop is complete and found nothing. Most pages of the shop, such as the order history, appear only after a login. The report does not say if the scanner had an account.",
+    "action": "Ask for the list of pages that the scanner opened, and ask if it logged in. Then scan the pages that are not on the list.",
+    "difference": "The task is to accept or question a security report, and not to choose one question about a game. The deciding fact is a login that possibly hid most pages, and not a depth of play.",
+    "stopsWhere": "It gives no help when the part did run but the person did not notice a wrong result. The report then names the part, and the fault is still there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The point that a builder reached tells you which rules had their turn\" supports the question about the longest game.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the three other questions by their content. The \"same five turns\" is an example of what can happen, and not a claimed fact of the club.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says how the answer helps: the point reached separates the rules that had their turn from the rules after it, which stay open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The comparison by the AI is called \"an opinion of the tool\" that does not say which rules the builder saw at work, which is what the player wants to find.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It found that\" introduces the habits, which match the claim. The step to the builder starts with \"So\" and says \"possibly\", so it reads as a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 101 sources from practice, and the limit that the review \"describes habits\" and does not prove a wrong rule. The unnamed models change nothing for this choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask where a test stopped and to start the next test there.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The habits, the turns that work and the search for unseen rules are in the setup. That some rules apply late is knowledge of board games.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports what the builders do and gives no reason why they do it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one is the general idea, but sentence two is \"The 2025 review covered 101 sources from practice\". The deciding fact, that you look for rules that the builder never saw in a game that only starts and takes turns, is not in the first two sentences.", "suggestedFix": "Move the sentence \"The point that a builder reached tells you which rules had their turn, and the rules after it stay open\" to the second position, before the review." },
+    { "check": "transfers", "passes": true, "reason": "The demand to know which part ran decides what to ask about a security scan that possibly never logged in.", "suggestedFix": "" }
+  ]
+}

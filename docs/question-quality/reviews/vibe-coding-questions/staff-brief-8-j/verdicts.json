@@ -1,0 +1,32 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The study sentences give \"300 such apps\", \"About a third failed\" and \"half of the failures\". The answer needs only the fact that some of his apps miss packages."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"You teach a course\" has no effect on the decision about a third repair."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

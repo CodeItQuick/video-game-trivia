@@ -1,0 +1,7 @@
+{
+  "questionKey": "CmOrRJxWuk2n",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the part of the app that a new separation rule does not reach. The reviewer calls it a data path outside the user interface, which is the nightly job. The question asks which event 'can still show' the data of the other company, so it tests where the rule stops, and conceptual understanding fits. The setup says where the comparison is, but the player must conclude that the job does not pass through a page.",
+  "flags": []
+}

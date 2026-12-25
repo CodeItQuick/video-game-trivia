@@ -1,0 +1,98 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "setup": "On short tasks that ask for one function, an expensive AI version scores 99 percent and the cheap version 98. A colleague let the expensive one build your kayak rental app, and it passed four of ten checks. The team took the cheap version because of the small gap. From the same request, its app passes one of the ten checks. You run each of its functions alone, and each one gives the correct result.",
+      "question": "Why did the short tasks give no warning about the kayak rental app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They hide that one lost point adds up over many functions"
+        },
+        {
+          "label": "B",
+          "text": "They never test a request that was written for another version"
+        },
+        {
+          "label": "C",
+          "text": "They never test a whole app with all its functions together"
+        },
+        {
+          "label": "D",
+          "text": "They hide how often the cheap version writes a wrong function"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why equal scores on single functions did not show a difference on a whole app.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an app consists of functions that pass data to each other"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "A player who answers correctly can tell that a benchmark of isolated functions does not measure how the pieces of an app work together.",
+        "inferredConcept": "A test of isolated units gives no evidence about the integration of those units.",
+        "selectedReason": "Each function is correct alone, yet the app fails nine checks. The fault is therefore in how the functions work together, and a task that asks for one function cannot show that.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "short tasks that ask for one function",
+          "You run each of its functions alone, and each one gives the correct result"
+        ],
+        "assumedKnowledge": [
+          "Correct functions can still fail when they are combined."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "setup": "In 2026 records of coding agents, a turn of the agent ended quickly. The long waits were pauses of minutes between turns, when the user was idle. The sessions of your team have the same pattern. People see a change when the turn ends, and only then do they know which check it needs. After a long wait, they often forget this check. You can add one reminder. It asks the person which check is still to do, and it saves the answer for later.",
+      "question": "At which moment does the reminder come before the long wait, when people already know the check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "When a person opens the project in the morning"
+        },
+        {
+          "label": "B",
+          "text": "While the agent still works on the change"
+        },
+        {
+          "label": "C",
+          "text": "When a person types the next message to the agent"
+        },
+        {
+          "label": "D",
+          "text": "As soon as the agent reports that it is done"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the moment for a reminder from the place of the long waits in a session with an agent.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a person can forget a plan during a break"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "A player who answers correctly can place a prompt in a workflow at the point where the knowledge exists and is not yet lost.",
+        "inferredConcept": "Capture information at the moment it becomes known, before an interruption erases it.",
+        "selectedReason": "The end of the turn is when the check becomes known, and the long pause starts after it. The report that the agent is done marks exactly that point.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The long waits were pauses of minutes between turns",
+          "People see a change when the turn ends, and only then do they know which check it needs",
+          "before the long wait"
+        ],
+        "assumedKnowledge": [
+          "The next message of a person starts a new turn, so it comes after the pause."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

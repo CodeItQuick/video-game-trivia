@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dmOQm0/dxW5u",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check gives evidence only for the condition in which it ran, so many passes in one condition do not outvote a failure in another.",
+    "situation": "A nightly report ran correctly on twenty working days. On the first night of a month it stops with an error, and other reports ran well that night. The manager calls it bad luck, because twenty runs passed.",
+    "action": "Treat the failure as real, and examine what the report does at the start of a month, because none of the twenty runs covered that date.",
+    "difference": "The task is to judge a scheduled job, with no page and no device. The deciding fact is the date of the run.",
+    "stopsWhere": "It gives little help when the passes and the failure ran in the same condition. The count of passes then matters, because the fault can be rare or random.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The problem belongs to your page and not to the phone' and the remark that the laptops do not speak against the ninth report support the marked reading.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The one kind of laptop, the other shop pages, the order button and the phones of the customers are in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: other pages work on the phone, and 'a check only sees the device that it uses'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the phone learns in the first sentence that other shop pages work on it, and then that the laptop reports say nothing about it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It mentions no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to 'ask what differs between the testers, and test first on the device that your customers use'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fact that it uses, also the eight completed orders, is already in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding, and it does not invent a technical cause for the button.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact about the other shop pages. Sentence two gives the idea that a check sees only its own device.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit of a check to its own condition decides how to read a report that fails only at the start of a month.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bHsHi1X7GhSi",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An answer can support only what its source shows. More detail or a repetition from the same source adds no new evidence.",
+    "situation": "A manager asks if customers received the refund email. Three colleagues say yes, and all three looked only at the approved email template. Nobody opened the send log of the mail service.",
+    "action": "Treat the three answers as one statement about the template, and open the send log or ask a customer before you say that the emails arrived.",
+    "difference": "The task is to decide if a message reached people, and the sources are several colleagues and a template. The decisive fact is that different people share one source, not that one AI reads code again.",
+    "stopsWhere": "It gives no advice when two sources are independent and disagree, because it says only that one source cannot confirm itself.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says of the answers: 'They support that the code has a step that copies the photos', which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The folder, the hour, the file names and the third yes are all in the setup. The full disk and the wrong password are examples of failures, not claimed facts of this backup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the source: 'The AI read only the code, so its answers can only be about the code.'", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the named folder learns that the folder and the file names 'come from the code too', and that a correct step can stop at night.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action: 'ask for the steps to restore one photo, and do them yourself'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The decisive fact, that the AI opens nothing except the code, is in the setup. That a full disk can stop a correct step is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause of one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the decisive fact, 'read only the code', to the idea that an answer reaches no further than its source.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "'A third yes from the same source adds words and no new fact' also decides the case of three colleagues who saw only an email template.", "suggestedFix": "" }
+  ]
+}

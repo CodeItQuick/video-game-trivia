@@ -1,0 +1,100 @@
+{
+  "questionKey": "XbwsagXeMYOv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "20 web pages that an AI built.",
+      "inEvidence": "300 LLM-generated UIs from three commercial models.",
+      "standing": "match",
+      "explanation": "AI-built web pages are generated interfaces, and the question adds the condition 'If your pages are like those in the study'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automatic checker reports no faults, and the example picture text is still there.",
+      "inEvidence": "An interface can pass automated checks and still hold semantic violations 'such as meaningless alt text'.",
+      "standing": "match",
+      "explanation": "A clean report together with example picture text is the situation that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of faults that checkers cannot see.",
+      "inEvidence": "541 semantic violations in 300 UIs 'that syntactic checkers cannot see'.",
+      "standing": "match",
+      "explanation": "The count is the same measure. 541 divided by 300 is about 1.8 per page, and 20 pages give about 36.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean report does not mean that no faults remain.",
+      "inEvidence": "A pass in the automated check can go with failures for screen reader users.",
+      "standing": "match",
+      "explanation": "Both separate the checker result from the real state of the page in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The rate applies when the pages are like those in the study.",
+      "inEvidence": "One 2026 analysis, with models of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The 'if' clause keeps the rate with similar pages, so a player does not take it as a constant for all pages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 35' faults to plan for.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "'Plan' and 'about' make the number an estimate from an average.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an evaluation 'in which expert review found semantic structure barriers'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A count of faults, with no cause for the count.",
+      "inEvidence": "A count of violations.",
+      "severity": "none",
+      "explanation": "The skipped step is a detail of the case. The question does not say that it produces the 35 faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The average of the study is used for one set of 20 pages.",
+      "inEvidence": "541 violations over 300 UIs.",
+      "severity": "none",
+      "explanation": "The question asks for a planning number under the condition that the pages are alike, and it gives no exact count for this site.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Hidden faults are expected across the 20 pages.",
+      "inEvidence": "An average of almost two violations per UI.",
+      "severity": "none",
+      "explanation": "The question does not say that each page has a hidden fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one page is explained.",
+      "inEvidence": "A total over many UIs.",
+      "severity": "none",
+      "explanation": "The total is used for an estimate and not for a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Pages from an unnamed AI that are like those in the study.",
+      "inEvidence": "Three commercial models.",
+      "severity": "none",
+      "explanation": "The likeness to the studied pages is an explicit condition of the question.",
+      "suggestedFix": ""
+    }
+  ]
+}

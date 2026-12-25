@@ -1,0 +1,100 @@
+{
+  "questionKey": "ja7KlKPb+2Bk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "'You are a programming student' who uses an AI.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The setup names the same type of person as the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs and sorts by first name, because the request did not say which name to use.",
+      "inEvidence": "'A wrong program caused by the prompt', in contrast to a runnable bug in the code.",
+      "standing": "match",
+      "explanation": "The code obeys the request, and the gap is in the request, so this is the prompt-caused case of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the student must correct 'to get the order that your club uses'.",
+      "inEvidence": "What learners tend to do next. Success on the next attempt is given only for the direct code edit of a runnable bug.",
+      "standing": "wider",
+      "explanation": "The claim says that a prompt-caused fault 'leads them to refine the prompt', which is a behavior. The question presents that step as the one that gets the correct result. The missing fact is how often a refined prompt succeeds.",
+      "suggestedFix": "Ask 'Where is the gap that gave the wrong order?', so that the answer names the source of the fault and not a step that works."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A gap in the request points to a correction of the request and not of the code.",
+      "inEvidence": "A prompt-caused fault goes with a refined prompt, and a code bug goes with a code edit.",
+      "standing": "match",
+      "explanation": "The question pairs the source of the fault with the same response as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One request in one small app, with no model named.",
+      "inEvidence": "One course with injected bugs, and models not named.",
+      "standing": "match",
+      "explanation": "The injected bugs concern the code side of the claim. They do not change the answer for a gap in the request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The request is the thing to correct, stated for a case with all its facts visible.",
+      "inEvidence": "Moderate grade, and 'tend to' for the behavior.",
+      "standing": "match",
+      "explanation": "The source of the fault can be read from the quoted request and the three names, so the firm answer on the source does not rest on a tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'2,636 sessions from 917 introductory students in a 2026 prompt-centered course'. The bugs were injected, but no assignment of students to conditions is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The unclear request gave the order by first name.",
+      "inEvidence": "The claim separates faults that the prompt caused from faults in the code.",
+      "severity": "none",
+      "explanation": "The cause is a fact of the setup, which quotes the request. It is not an association from the study that became a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student corrects one request.",
+      "inEvidence": "Tendencies across 2,636 sessions.",
+      "severity": "none",
+      "explanation": "The question does not predict what this student will do from the behavior of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks what to correct and gives no rate of success.",
+      "inEvidence": "Learners 'tend to' act in these ways.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that students always refine the prompt or that a refined prompt always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The request does not say which name to sort by.",
+      "inEvidence": "No benchmark difference is in the claim.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from the text of the request and the visible order of the names.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A programming student with an unnamed AI.",
+      "inEvidence": "Introductory students in one course, with models not named.",
+      "severity": "none",
+      "explanation": "The question stays with a student and does not move the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

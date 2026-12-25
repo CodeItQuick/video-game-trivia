@@ -1,0 +1,7 @@
+{
+  "questionKey": "FtNs5gBiKtOi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the faults that tests catch from the fault that tests and code share through one wrong idea. The text tests this with a wrong Monday payment that a test catches and a wrong Sunday payment that the tests accept. The question asks where the protection of such tests stops, so conceptual understanding fits. The words \"wrong payment\" exclude the correct double pay on Sunday, and that step is part of the concept and not a hard sentence.",
+  "flags": []
+}

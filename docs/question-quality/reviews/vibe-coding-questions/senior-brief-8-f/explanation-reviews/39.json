@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eizXinqdAzuS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Success on the easier part of a job says little about the harder part, so list what nobody saw at work and test that part.",
+    "situation": "A team moves customer data to a new database. The import finishes without an error and the row count is right. Nobody compared the converted dates and currencies with the old records. The project lead wants to switch off the old database tonight.",
+    "action": "Keep the old database for now. List the converted fields that nobody compared, and compare a sample of them before the switch.",
+    "difference": "The task is a decision to retire a system after a data move, and the deciding fact is unchecked field conversion. The question is about a reply on a generated game and its written rules.",
+    "stopsWhere": "It gives no advice when nobody knows which part of the job is the harder one, because the principle needs that order to say where to look.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that games ran and 'still did not follow their rules', so a wrong rule stays possible in a game that runs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The start, the board, the turns and the unfinished play are displayed. The name Spec2Game and the count of projects belong to the research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the observed start, board and turns to the easier part of the job, which leaves the rules open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the reply that asks for a new version, it says that the study 'does not prove a fault in your game, so a new version before a test is too early'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are marked with 'In the study' and 'there', and the conclusions speak of 'your game'. The claim that rules and endings were hardest is in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one study with 14 models and 3,330 projects, the setup gives the year 2026, and the text says that the study proves nothing about this one game.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to 'list the rules that nobody saw at work, and play a game to its end'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The gap between games that ran and games that followed the rules is in the setup, and so is the fact that nobody finished a game.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says which parts were hardest, as the evidence does, and it does not say why the models failed at them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about the easier and the harder part. The second gives the deciding fact of the setup, that many games ran without the correct rules.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that an easy success leaves the hard part open decides if a team can retire an old database after an import.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5DFhVwR8ApHg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A condition matters when a change of only that condition changes the result, so vary one condition at a time.",
+    "situation": "A team moved its build to a larger machine and also turned on a dependency cache in the same week. The build time fell from 20 to 8 minutes. The larger machine costs more, and the manager asks if it is necessary.",
+    "action": "Run the build on the small machine with the cache on, and compare the time. Change nothing else.",
+    "difference": "The task is a cost decision about an improvement, not a report of a fault. The deciding fact is that two changes were made together, so their effects are mixed.",
+    "stopsWhere": "It gives weak advice when a result changes at random between equal runs, because one changed result then does not show that the condition matters.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports both marked results: the signed-out page change 'shows that the reload matters', and the signed-in reload 'shows that the missing sign-in matters'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The devices, the number of ferns, the page change and the sign-in state are all in the displayed answers. It describes them by content and not by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the failed test has two conditions and shows how each marked result changes exactly one of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The pair of signed-in results is credited with the sign-in only: it does 'not tell the AI if a signed-out cart also gets lost on a page change'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rule about one changed condition is given as reasoning, and no research is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty evidence list, no limit is owed to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to add tests 'that differ from the failed one in a single condition and that work'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The quoted message already gives the two conditions, signed out and reload. The results come from the answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding of a study appears, so there is no unsupported cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence defines when a condition matters, and the second names the two conditions of the failed test.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To change one condition at a time also separates the effect of a machine from the effect of a cache.", "suggestedFix": "" }
+  ]
+}

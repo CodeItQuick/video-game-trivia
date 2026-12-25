@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/EQKPHzlEyNA",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Before you divide scarce care between systems, remove each system that a ready substitute covers. Then give the care to what has no substitute.",
+    "situation": "A company must move its servers before a contract ends in six weeks, and it has time to rewrite one of two internal services. The service that sends email has the most faults, but the company already pays for a mail product that does the same. The service that calculates customs duties has no equivalent.",
+    "action": "Turn off the email service and use the mail product. Spend the six weeks on the move of the customs service.",
+    "difference": "The task is to choose what to migrate before a deadline, not who maintains an app during a year. The deciding fact is a product that the company already pays for, and skill of the staff plays no part.",
+    "stopsWhere": "When the substitute lacks a necessary function or the move to it costs more than the upkeep, retirement is the wrong advice. The principle does not weigh the cost of the change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It retires the order app and says that \"the one developer goes\" to the oven app, which are the two halves of the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The supplier page, the two apps, the seasonal changes and the other plans are displayed. \"The other two plans\" refers to their content, not to a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why one app can end (\"does the job of the order app\") and why the other needs the developer (\"Nothing replaces the oven app, and it changes each season\").", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It admits that a developer for the order app \"protects the larger amount\", then shows the cost: the oven app stays with people without training, although the order app can end.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey result is stated by itself, and then the text says \"The study did not compare plans for upkeep, so this plan is practical advice\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 85 users, the 39 interviews and the population without technical training are given. The smaller sources in the boundary do not change the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets an order of questions for work: \"first ask which app can end. Then ask who repairs the others\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The free order page, the lack of a product for the ovens, the seasonal changes and the single developer are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that maintenance \"still depended on technical expertise\" and gives no story about why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a replaceable app needs no maintainer. The second gives the fact that decides, the free page of the supplier. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order \"retire first, then assign\" decides a server migration with a deadline, which differs in task and in deciding fact.", "suggestedFix": "" }
+  ]
+}

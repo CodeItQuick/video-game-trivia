@@ -1,0 +1,77 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "sameConcept": true,
+      "reason": "Both objectives use one small case that a person works out by hand to find how the script gets a wrong average. The reviewer names missing data, which is the fault in this case and only a narrower statement. The player goes from the symptom 3.3 back to the treatment of the gap, so diagnosis fits. The answer needs only the calculation of an average from the stated ratings, and each other treatment gives a different number.",
+      "flags": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "sameConcept": true,
+      "reason": "The written objective and the inferred one both ask the player to cut one part out of an app and to pick a part with a result that the builder can check. The answers are requests that the cook can send, so practical application fits. The question names the two conditions, but the player must still test each request against them: the list for ten guests uses all three parts, the confirmation shows no amounts, and invented amounts have no link to the recipe.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "sameConcept": true,
+      "reason": "Both objectives are about a wrong final number that does not show the faulty step. The reviewer adds the remedy, visible intermediate results, which is the other side of the same idea. The answers are causes for the inability to find the step, so diagnosis fits. The setup says only that the spreadsheet \"shows one total of $840\", and the player must conclude that the import and the member totals are hidden and that this matters more than a second spreadsheet or the correct total.",
+      "flags": []
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "sameConcept": true,
+      "reason": "Each objective asks the player to fit the size of a release to the help that is available after a small assisted test. The answers are groups to open the page to, so practical application fits. The player needs to weigh ten calls against a small failure share of 2,000 members, and to see that a calendar makes a wait with five testers too careful. Both wrong answers for all members and the answer for the five testers are positions that a colleague can defend.",
+      "flags": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "sameConcept": true,
+      "reason": "The written objective asks for a choice of the instruction writer from two trials, and the reviewer states the rule behind that choice: direction counts more than speed. This is one concept at two levels of detail. The player chooses who acts in trial 3, so practical application fits. The trial results are in the setup, so no study is necessary. The player must still weigh one second against five minutes and see that the hour permits enough slow rounds.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to judge equal ratings by the check and by the tester behind them. The text tests this, because the order by Omar corrects only the check and the order by Lena corrects both. The player names the comparison that the data lacks, so evidence-interpretation fits. The setup gives the survey result, so no knowledge of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the smallest part of the work that can be checked alone. The text tests it, because a division by single items breaks the payment pair, and the shared ticket page is a wrong reason to group. The answers are ways to divide the work, so practical-application fits. The player reasons from the stated dependency and the goal of few possible causes.",
+      "flags": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the step from a clear error to a quick repair inside a plan. The quote of Mia contains that step, and the result of one faster program shows that it is false. The answers are beliefs that can cause the plan, so diagnosis fits. The setup supplies the study result, and the player must still connect it to her words.",
+      "flags": []
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "sameConcept": true,
+      "reason": "The written objective is the wider statement: a fault outside the subject that the builder can judge. The reviewer named the case of it in the text, where a chemist checks the numbers and not the access to the data. In both, the player goes from the email back to the check that is absent, so diagnosis fits. The correct list and the formulas-only input rule out the other gaps on substance.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to recognize low contrast as the cause when some users cannot read a text that the testers read. The text tests it with two texts that differ only in color. The player goes from the symptom of the drivers to its cause, so diagnosis fits. The key describes the problem in plain words, so the term contrast is not necessary, and the equal size rules out small letters by reasoning.",
+      "flags": []
+    }
+  ]
+}

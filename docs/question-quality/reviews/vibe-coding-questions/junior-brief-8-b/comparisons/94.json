@@ -1,0 +1,7 @@
+{
+  "questionKey": "0/HZyrplaXaw",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives trace a repeated wrong output to a project file that nobody updated. The reviewer also names the test without the file, which is the clue in the text that removes the other causes. The player goes from a symptom to a cause, so diagnosis fits.",
+  "flags": []
+}

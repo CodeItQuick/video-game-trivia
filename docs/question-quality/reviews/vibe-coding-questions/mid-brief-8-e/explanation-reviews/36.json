@@ -1,0 +1,81 @@
+{
+  "explanationKey": "uqTSylvyFMJP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A test finds only the faults that change the thing it observes. A test that observes looks passes over faults in behavior.",
+    "situation": "A nightly job exports invoices to a file. Its only check confirms that the file exists and has the correct column names. A developer changes the tax calculation, and the check still passes.",
+    "action": "Do not take the pass as support for the tax amounts. Put a wrong tax rate in the code on purpose, see that the check still passes, and add a check that compares a calculated amount with a known one.",
+    "difference": "The task is to decide if a pass supports a change to a calculation, not to predict which page copies fail. The deciding fact is that the check reads column names and no amounts. There is no page, picture or button.",
+    "stopsWhere": "It gives no advice when the test does observe the faulty property but its tolerance is too loose, for example a picture comparison that ignores small shifts. The test then looks at the right thing and still misses the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Copy B moves a button, so the picture changes\" supports a rejection of copy B, and the sentences on copies A and C say that the test does not notice them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The Cancel button, the move, the press on Book and the wrong day are all in the setup. \"Copy A\", \"copy B\" and \"copy C\" are names from the setup, not answer letters. The benchmark is given as outside support.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: the test \"sees how a page looks\", and only the moved button changes the look.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who expects all three broken copies to be rejected learns that in copy A \"the picture still matches\" and that in copy C the fault appears \"only after somebody presses Book, and the test never does that\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The study result is in one sentence that starts \"In a 2026 benchmark of 14 systems\", and its 13 of 14 agrees with the claim. The advice starts separately with \"Next time\" and is not given as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The sentence gives the year, the number of systems and the kind of system. The other limits in the boundary belong to studies that the explanation does not use, and the answer follows from the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives a concrete action: \"remove the code of one important button and run your tests again\", then add a test that presses it if they still pass.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The claim that the test never presses Book follows from the setup, where the only test \"opens the page and compares one picture with the design\". No other scenario fact is new.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The explanation reports that 13 systems scored lower on behavior and does not say why they did.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence says what a picture test sees and does not see. The second gives the deciding fact, that copy B moves a button and so changes the picture.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a check misses what it does not observe decides the invoice export case, which has a different task and a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

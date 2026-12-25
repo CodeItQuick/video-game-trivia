@@ -1,0 +1,26 @@
+{
+  "explanationKey": "x/LeTpwAq3gF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tendency in a group can decide what you inspect first, but only a check of the single case can decide a judgment about that case.",
+    "situation": "Past incidents at a company came more often from changes to the payment module than from changes to other modules. Two changes wait for review this morning, one in payments and one in the help pages. A manager wants to reject the payment change because of the history.",
+    "action": "Review the payment change first, but accept or reject it only on what the review finds.",
+    "difference": "The decision is about the acceptance of a code change, and the signal is the incident history of a module. The question is about the skill of a person and the test of a finished app.",
+    "stopsWhere": "It gives weak advice when there is time to check only one item and the other goes live unchecked. Then the order is also a decision about risk, and the size of the damage counts as much as the tendency.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the grade gives a reasonable guess and 'That is enough to pick the first test', which is the marked decision. It rejects 'the other three decisions'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the untested apps, the grades and the displayed decisions: the better app, the app that is ready and the correct rating. It names no answer by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains why a weak signal is sufficient here: the grade hints at where faults are more likely, and 'a wrong pick costs little and the other app gets its test next'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that the grades show the better app reads that 'A student with a high grade can still build a shop that loses orders' and that 'Only a test shows the better app'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice comes first as reasoning. The study result has its own sentences, from 'The 2026 study measured 100 students', and they match the claim, with the correction for general thinking skills.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 100 students and the kind of tool, and adds 'It did not look at these two apps'. The scenario is also about students, so no other limit changes the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a work habit: use knowledge of the builder 'to order your checks, and use the checks to judge the app'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal ratings, the equal writing, the different grades and the missing tests are all in the setup. The later test of the other app follows from the words 'first test' in the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that computer science achievement 'predicted their results' and gives no story about why that occurred.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about a tendency in a group and one case. Sentence two gives the deciding fact, 'Nobody tested the apps'. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle decides how to use the incident history of a module in a code review: it sets the order, and the review itself sets the verdict.", "suggestedFix": "" }
+  ]
+}

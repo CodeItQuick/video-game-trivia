@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Pp/ENXlnVYCP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check compares work with an expectation. It finds departures from that expectation, and it accepts a mistake that the expectation itself contains.",
+    "situation": "A clerk misreads a contract and thinks that delivery is free above 50 euros, although the contract says 80. The clerk writes a price list and also the checklist that a colleague uses to approve it. The colleague finds no difference and wants to publish the list.",
+    "action": "Do not take the approval as proof of the delivery limit. Compare the checklist with the contract, because the checklist can only show where the list departs from the clerk's reading.",
+    "difference": "The task is to decide if a human approval is enough to publish, not to predict which code change breaks a test. The deciding fact is that the checklist and the list have one misread source.",
+    "stopsWhere": "It gives no help when the written source itself is wrong or unclear, because then expected results from that source carry the same mistake.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the new code pays single there, a test fails and shows a real fault\" refers to the Monday holiday and supports the marked payment.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It works through the Monday and Sunday payments that the answers show and uses the stated rule and the wrong idea.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both needed parts: the test expects double pay on that Monday, and the rule of the care home also asks for it, so single pay is wrong and is caught.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For single pay on a Sunday holiday, it says \"the tests expect single pay, so they accept the wrong amount\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes no claim about a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"take the expected results for the special cases from the written rule, and not from the AI that wrote the code\" tells the player what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The pay rule, the weekend idea, the shared origin of code and tests and the coverage of holidays on each day are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern how a test compares results, and no research finding appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a test fails only on a difference from an expected result that can be wrong. The second gives the Monday case where idea and rule agree.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit of a check that shares its author's mistake decides if a checklist approval is enough for a price list.", "suggestedFix": "" }
+  ]
+}

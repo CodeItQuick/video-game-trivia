@@ -1,0 +1,7 @@
+{
+  "questionKey": "JVyqv8LD2BMX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern the evidence that shows a failure rate: repeated runs of the same request. The setup already shows that the request can fail, and the question asks \"how often\", so the text tests the written distinction. The blind reviewer names the rate half of it. Conceptual understanding fits, because the player must know what repeated runs show that a public score, other requests or a code comparison do not.",
+  "flags": []
+}

@@ -1,0 +1,102 @@
+{
+  "questionKey": "4e5LtyAeZoH3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two people give their apps the same score, but one tested a full order and the other only looked at a page. What more must you learn before you can say which app works better?",
+  "inferredObjective": "The player can see that fault counts from unequal tests are not comparable, and can name the test that makes them comparable.",
+  "givenInformation": [
+    "Both authors rate their own app eight out of ten.",
+    "Lena tested an order from start to payment and found two faults.",
+    "Omar looked at his start page only and found no fault."
+  ],
+  "explanationOnly": [
+    "Lena is a developer and Omar is a beginner."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Nothing is known about the order path of the app of Omar. The same test on his app gives a result that you can put beside the result of Lena.",
+  "confidence": 0.94,
+  "inferredConcept": "Two results are comparable only when the same test produced them, and no found fault is not evidence when nobody looked.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Lena placed an order from start to payment",
+    "Omar looked at his start page",
+    "compare how well the two apps work"
+  ],
+  "assumedKnowledge": [
+    "A look at one page does not show if a purchase works."
+  ],
+  "assumptions": [
+    {
+      "text": "The order path is the important function of a shop app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Omar did not test an order yet.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is about the apps after all known faults are repaired.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup mentions no repairs, and the app of Omar still has no test of an order, so answer C leaves the comparison open."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It gives both apps the same test and fills the only empty side of the comparison.",
+      "assumptions": ["Omar reports what he sees."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "With this fact each app has a result for the same task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An uncertain eight is worth less than a certain one, so the confidence helps to read the score.",
+      "assumptions": ["Confidence follows the real quality of the app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "He saw only his start page, so his confidence says nothing about how an order works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The two faults of Lena can disappear, and the final number describes her app better.",
+      "assumptions": ["Lena repairs the faults.", "The state of the app of Omar is known."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It adds detail to the app that was tested and leaves the untested app unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One independent person removes the bias of two authors who rate their own work.",
+      "assumptions": ["The start page shows how well the app works."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rating of start pages measures appearance and not whether an order succeeds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "how well",
+      "decidedBy": "The outcome of an order in each shop app.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202793403",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "setup": "In a benchmark, AI models found it easier to extend a stable reference app than to build the same app from zero. Your choir needs an app with three parts: a member list, event sign-up and a photo page. You have nothing yet. A neighbor choir offers a copy of its member list, which works and which nobody changes now.",
+      "question": "Which plan does the result of the benchmark support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Take the copy of the member list, then ask the AI for the other parts"
+        },
+        {
+          "label": "B",
+          "text": "Ask the AI for a new member list first, then build the other parts on it"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI for all three parts in one request, then repair what fails"
+        },
+        {
+          "label": "D",
+          "text": "Ask three AI models for the whole app, then keep the best of the three"
+        }
+      ]
+    }
+  ]
+}

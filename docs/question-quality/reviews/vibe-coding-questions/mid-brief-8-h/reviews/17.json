@@ -1,0 +1,45 @@
+{
+  "questionKey": "y8OQoUw4BuBD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One person installs the run packages and the developer packages, and the app works. Another installs only the run packages, and chart-kit is missing. Which mistake in the project files gives both results?",
+  "inferredObjective": "The player can use the difference between two installs to find a package that is declared in the wrong dependency group.",
+  "givenInformation": [
+    "The app starts on the author's laptop",
+    "Ana and Ben get the same files and both have new laptops",
+    "The package list has a group to run the app and a group only for developers",
+    "Ana installs both groups and the app starts",
+    "Ben installs only the run group, with no install error",
+    "Ben's app stops because chart-kit is missing"
+  ],
+  "explanationOnly": ["An AI tool built the app"],
+  "selectedAnswer": "D",
+  "selectedReason": "The only difference between Ana and Ben is the developer group. Ana has chart-kit and Ben does not, so chart-kit comes from the developer group, although the app needs it to run.",
+  "confidence": 0.98,
+  "inferredConcept": "Something that is needed at run time must be declared as a run-time dependency, and a comparison of two setups that differ in one thing isolates the cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Ana installs both groups, and the app starts",
+    "he installs the first group",
+    "the app stops with \"chart-kit is missing\""
+  ],
+  "assumedKnowledge": ["An install fetches only the packages that the chosen groups name"],
+  "assumptions": [
+    { "text": "Ana and Ben differ only in the groups that they installed", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ana's new laptop did not already have chart-kit", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An install tool does not report a package that sits in a skipped group", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An app that cannot locate a component can report it as missing, and settings are often forgotten when files are shared.", "assumptions": ["The app finds chart-kit through a setting"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana has the same files without that setting, and her app starts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "New laptops can have a system that an old package version does not support.", "assumptions": ["Both new laptops reject the version"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana also has a new laptop and her app starts. Ben's install also shows no error.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A package installed by hand and never listed is the classic reason that an app works only on the author's laptop, and the install shows no error.", "assumptions": ["No group names chart-kit"], "contradictsScenario": true, "standing": "wrong", "reason": "It explains Ben and not Ana, who gets a working app from the same list on a new laptop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ana gets chart-kit with the developer group. Ben skips that group, so his install is clean and the package is absent.", "assumptions": ["The app needs chart-kit to run"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that gives a working app for Ana and a missing package for Ben.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

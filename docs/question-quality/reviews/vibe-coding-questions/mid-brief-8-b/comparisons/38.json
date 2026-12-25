@@ -1,0 +1,7 @@
+{
+  "questionKey": "wEAdeWElEr54",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements explain a missed fault by a part of the program that the test did not reach. The player compares the ten turns of Monday with the complete games of Friday and goes back from the symptom to a cause, which fits diagnosis. The four complete games and the equal number of players rule out two wrong causes on substance, so the answer needs reasoning from the facts.",
+  "flags": []
+}

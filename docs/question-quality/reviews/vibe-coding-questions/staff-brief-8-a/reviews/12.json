@@ -1,0 +1,92 @@
+{
+  "questionKey": "GDOVoW9rxG4D",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The study describes people who cannot put their wish into usable words. Which of four reactions of a workshop owner is a case of that, and not of another communication problem?",
+  "inferredObjective": "The player can tell a person who cannot express a requirement from a person who forgot to state it, who stated it and was ignored, or who disagrees with a partner.",
+  "givenInformation": [
+    "The barrier is a lack of vocabulary and technical understanding to say what one wants in terms that the model can act on.",
+    "The owner cannot program.",
+    "For her, a finished repair is a paid repair.",
+    "The list also shows unpaid repairs.",
+    "You ask her which repairs belong on the list."
+  ],
+  "explanationOnly": [
+    "The year of the study and the 67 participants."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "She recognizes the wrong entries, but she offers only \"really finished\", which gives no rule to act on. That is the inability to express the wish.",
+  "confidence": 0.92,
+  "inferredConcept": "To recognize a wrong result is not the same as to be able to state the criterion that makes it wrong.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "they lacked the vocabulary and the technical understanding to say what they wanted in terms that the model can act on"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "\"Really finished\" is not a term that the model can act on.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The six crossed-out repairs are the unpaid ones, so she knows what she wants.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The barrier is any reason for which the request lacked the payment rule, so an unstated assumption counts too.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup limits the barrier to a lack of \"the vocabulary and the technical understanding to say what they wanted\", and in D she says it at once."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Her words did not reach the model, so there is a gap between her and the tool.",
+      "assumptions": ["The model did not understand the request."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A request for paid repairs only states the wish clearly. The fault is then in the tool, not in her vocabulary.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "She can point at the wrong lines but has no usable words for the rule behind them.",
+      "assumptions": ["She gives no other explanation, as \"says only\" states."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only reaction in which the wish exists and the usable words are absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tool received no single clear rule, because the two owners mean different things.",
+      "assumptions": ["The partner had a part in the request."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "She states her rule clearly. The problem is a disagreement between two people.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "She did not understand that the tool needs the rule, which is a lack of understanding of the technology.",
+      "assumptions": ["Technical understanding includes the knowledge of what to mention."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "She has the exact words at once, so she did not lack the vocabulary. She left out an assumption.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

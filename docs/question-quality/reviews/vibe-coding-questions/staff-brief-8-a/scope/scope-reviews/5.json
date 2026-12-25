@@ -1,0 +1,100 @@
+{
+  "questionKey": "d1JB0l6Su2M/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Setup files for cloud accounts, written by an AI model.",
+      "inEvidence": "Infrastructure templates written by six LLMs for 153 cloud scenarios.",
+      "standing": "match",
+      "explanation": "A setup file for a cloud account is a plain name for an infrastructure template, and the author is an LLM in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model writes a different file for each of 20 accounts, and each file gets a first try before an engineer repairs it.",
+      "inEvidence": "Templates were tried on the first attempt across cloud scenarios.",
+      "standing": "match",
+      "explanation": "The setup says \"at the first try\", which is the \"first attempt\" of the claim. The different files keep the 20 cases separate, as the scenarios were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of files that worked at the first try, used to count the files that need repair.",
+      "inEvidence": "The share of templates that were deployable on the first attempt.",
+      "standing": "match",
+      "explanation": "The count of failed files is the complement of the measured share. The half day for each repair is a given of the scenario and is not presented as research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most files fail at first, so most need a repair.",
+      "inEvidence": "Only 20.8 to 30.2 percent were deployable on the first attempt.",
+      "standing": "match",
+      "explanation": "Both say that failure is the usual first result. About 14 to 16 of 20 files fail, which gives 7 to 8 days.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The share depends on the model, and the plan uses the same share by assumption.",
+      "inEvidence": "DPIaC-Eval, 153 cloud scenarios in 2025. Security compliance is a separate result.",
+      "standing": "match",
+      "explanation": "The words \"depending on the model\" and \"You plan with the same share\" keep the range and mark the transfer as a plan. The question makes no security statement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plan of \"about 7.5 days\".",
+      "inEvidence": "Moderate grade, with a range across six models.",
+      "standing": "match",
+      "explanation": "The word \"about\" covers the full range of 7 to 8 days, and the question asks for a plan and not for a sure result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the failures is given.",
+      "inEvidence": "Success rates of LLMs on a set of scenarios.",
+      "severity": "none",
+      "explanation": "The question only uses a rate to calculate a workload.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A rate is applied to one batch of 20 files.",
+      "inEvidence": "A rate over 153 scenarios for each model.",
+      "severity": "none",
+      "explanation": "The setup says \"You plan with the same share\", so the result is an expected value for planning and not a sure count.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some files work and others fail, in the published share.",
+      "inEvidence": "20.8 to 30.2 percent deployable on the first attempt.",
+      "severity": "none",
+      "explanation": "The share stays a share. The question does not say that each file fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed file is explained.",
+      "inEvidence": "A benchmark rate across cloud scenarios.",
+      "severity": "none",
+      "explanation": "The question asks for repair days and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"In a published test, 21 to 30% of such files worked\", with a plan on the same share.",
+      "inEvidence": "Six LLMs in one 2025 benchmark.",
+      "severity": "none",
+      "explanation": "The result is attributed to one test, and its use for this app is a stated planning assumption.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool did not see that the walls in the photo are crooked"
+        },
+        {
+          "label": "B",
+          "text": "The tool did not limit each round to one change"
+        },
+        {
+          "label": "C",
+          "text": "The tool did not know that the crooked walls had to stay"
+        },
+        {
+          "label": "D",
+          "text": "The tool did not draw the walls in the way that its instructions asked"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which fact about the goal was missing when a tool directed its own rounds.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an AI tool knows only the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a tool that directs its own rounds follows its own idea of a good result when nobody states the intent, here that the irregular walls are wanted.",
+        "inferredConcept": "Unstated intent: an agent that directs itself optimizes for its own default idea of quality unless a person supplies the real goal.",
+        "selectedReason": "The tool saw the crooked wall and treated it as an error to repair. The short request never said that the crooked shape was part of the goal, so each round corrected the drawing away from the photo.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The left wall is crooked in the photo. Straighten it.",
+          "The next page has a straight left wall.",
+          "one instruction for each round",
+          "Draw this plan."
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A manager who reads the warning trusts the AI less"
+        },
+        {
+          "label": "B",
+          "text": "A manager who ignores the warning misses critical flaws"
+        },
+        {
+          "label": "C",
+          "text": "A manager who learns to program needs no warning"
+        },
+        {
+          "label": "D",
+          "text": "A manager who gets the warning notices the critical flaws"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a result on a warning as proof that a warning does not replace a check.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a backup is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a study finding to the exact claim that it refutes, and see that a general warning does not make people find faults.",
+        "inferredConcept": "Awareness of a risk is not detection: a general caution does not replace a concrete check.",
+        "selectedReason": "The study shows people who had the warning and still missed critical flaws. That is the direct opposite of the belief that the warning makes a manager notice them.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "were warned that the AI makes mistakes",
+          "They still missed critical flaws in its code"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

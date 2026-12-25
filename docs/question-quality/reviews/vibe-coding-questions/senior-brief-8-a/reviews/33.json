@@ -1,0 +1,39 @@
+{
+  "questionKey": "ID1QpogSwG9F",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The judges start the file on a machine with no packages and no internet. Which rehearsal has both of these conditions at the moment of the start?",
+  "inferredObjective": "The player can design a last check that copies each condition of the target environment that matters, in the correct order.",
+  "givenInformation": [
+    "The start command gets missing packages first and then opens the app.",
+    "The judges use an empty laptop in a hall without internet.",
+    "The upload is one file, one hour is left, and there is time for one check."
+  ],
+  "explanationOnly": ["The app is a bird guide", "An AI tool built the app"],
+  "selectedAnswer": "A",
+  "selectedReason": "Only this check starts the file on an empty laptop that is already offline. It shows if the start command fails to get the packages.",
+  "confidence": 0.97,
+  "inferredConcept": "A rehearsal is useful only when it copies all conditions of the real environment at the same time.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["gets the packages that the machine lacks", "on an empty laptop in a hall without internet"],
+  "assumedKnowledge": ["Your own laptop already holds the packages of an app that you built on it", "A rented online machine has an internet connection"],
+  "assumptions": [
+    { "text": "A reset laptop does not hold the packages.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The laptop that you used for the work already has the packages.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The machine is empty and offline before the start, the same as in the hall.", "assumptions": ["A reset fits in the hour"], "contradictsScenario": false, "standing": "defensible", "reason": "It copies both conditions that decide if the start command works.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is fast, and it copies the missing internet, which is the unusual condition of the hall.", "assumptions": ["Your laptop lacks the packages"], "contradictsScenario": true, "standing": "wrong", "reason": "Your laptop has the packages from the build work, so the start succeeds and hides the missing download.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A new rented machine has none of your packages, so it copies the empty laptop.", "assumptions": ["The machine has no internet at the start"], "contradictsScenario": true, "standing": "wrong", "reason": "The rented machine is online and downloads the packages, which the hall does not allow.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It uses an empty laptop and also includes a period without internet.", "assumptions": ["The order of the two steps does not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "The start command gets the packages before the internet goes off, so the critical step runs online.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "The match with the conditions of the hall: an empty laptop and no internet at the start", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

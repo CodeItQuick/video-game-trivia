@@ -1,0 +1,100 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fault comes with the file, and not with their computers"
+        },
+        {
+          "label": "B",
+          "text": "The fault is in the scanner, and not in your app"
+        },
+        {
+          "label": "C",
+          "text": "The fault depends on the file size, and not on the file type"
+        },
+        {
+          "label": "D",
+          "text": "The fault affects each scan, and not only this model"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what one test with a failing file shows from what it leaves open.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "two files can differ in size and in type"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can draw the correct and limited conclusion from a reproduction that changes the computer and keeps the file.",
+        "inferredConcept": "Change one factor and keep the other to isolate the cause of a fault.",
+        "selectedReason": "The error followed the file to a different computer on which the app accepts another photo. That removes the customers' computers as the cause.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "On your computer, your app accepts a photo from your phone",
+          "your app gives the same error"
+        ],
+        "assumedKnowledge": [
+          "A reproduction on a second computer separates the file from the computer"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The chart check did not use months as the import writes them"
+        },
+        {
+          "label": "B",
+          "text": "One of the two checks reported a pass for a wrong result"
+        },
+        {
+          "label": "C",
+          "text": "The connection changed a part that had passed its check"
+        },
+        {
+          "label": "D",
+          "text": "The import sends the months to the chart in a mixed order"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why two joined parts give a wrong result after each one passed its own check.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "the order of the alphabet",
+          "a program can sort words by the alphabet"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds that a part was tested with input in a different format from the input that its real neighbor sends.",
+        "inferredConcept": "Two parts that pass alone can fail together when a check uses other data than the real interface carries.",
+        "selectedReason": "The import writes month names, and the chart check used numbers. April, August, December is alphabetical order, so the chart sorts names as text, which its check never tried.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "it lists January to December in order",
+          "you typed the months as 01 to 12",
+          "change neither",
+          "starts with April, August and December"
+        ],
+        "assumedKnowledge": [
+          "A program that sorts names as text puts them in alphabetical order."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

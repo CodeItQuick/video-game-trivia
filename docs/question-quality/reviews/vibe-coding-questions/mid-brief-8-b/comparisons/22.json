@@ -1,0 +1,7 @@
+{
+  "questionKey": "1MEDJif8vpO/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective and the blind objective both name the input and the intended result as the missing facts of a report. The player selects a question to put above the message box under the stated limits of what the assistant sees, so practical-application fits. The setup says what is visible, and the player must still work out what is missing.",
+  "flags": []
+}

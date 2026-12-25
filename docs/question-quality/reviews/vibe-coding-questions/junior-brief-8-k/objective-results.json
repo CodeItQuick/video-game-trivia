@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to go from a success message and missing data to the cause that nothing stored the data. The reviewer adds the method, two observations from different places, which is a wider statement of the same diagnosis. The text tests it: the empty \"My bookings\" page on the phone rules out storage in the browser and an old copy for the owner, and the list of all bookings rules out a wrong name. The answers are causes, so diagnosis fits. The player eliminates on substance, and the setup does not state that the save is missing.",
+      "flags": []
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose an extension of working code when the AI offers a rebuild. The reviewer names the benchmark as the basis, which is a narrower statement of the same choice. The answers are requests to an AI, so practical-application fits. The benchmark result is in the setup, so no knowledge of the study is necessary. The step from the result to the key is short, but the player must still see that the member list is the stable codebase and that small steps, copied names and a sign-up that comes first each start new code. That is reasoning from stated facts.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read the times of a log and to conclude only what they support. The written one names the conclusion, the side that waited. The reviewer states it more widely and adds the limit that times do not prove a cause, which the two causal answers also test. The player adds two, three and four minutes, compares them with the 94 minutes, and uses the stated definition of a turn to see that the tool waited. The answers are conclusions from shown data, so evidence-interpretation fits. The log is in the setup, and it does not state the total or the side that waited.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "X+C9fDgqDRXS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to check the part that supplies the next part. The written one stresses which part comes first, and the blind one stresses that its output must be correct. The text tests this: the receipt \"copies its amount from the price page\", and that page was only opened one time. The answers are actions, so practical-application fits. A player reasons from the dependency and needs no term or study result.",
+  "flags": []
+}

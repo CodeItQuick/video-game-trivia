@@ -1,0 +1,40 @@
+{
+  "questionKey": "xMcAPblUhLYV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Learners who must explain their code failed a task without the tool in 39 percent of cases, against 77 percent without the rule. What does this say about trust in a single learner for a price change without the tool?",
+  "inferredObjective": "The player can apply a relative improvement and its remaining failure rate to a staffing decision.",
+  "givenInformation": [
+    "The learners must explain the code of each step",
+    "With such a rule, 39 percent failed a short maintenance task without the tool",
+    "Without the rule, 77 percent failed",
+    "The apps of both groups worked equally well",
+    "Tomorrow the tool is closed and a price must change",
+    "The plan puts one learner on duty"
+  ],
+  "explanationOnly": ["The year of the experiment"],
+  "selectedAnswer": "A",
+  "selectedReason": "The learners have the rule, so the 39 percent applies to them. About two in five failed a similar task, and the plan has no second person.",
+  "confidence": 0.96,
+  "inferredConcept": "A measure that lowers a risk can still leave too much risk for a plan with a single point of failure.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["39 percent of the learners with such a rule failed", "They must explain the code of each step", "put one learner on duty"],
+  "assumedKnowledge": ["A failure rate of a group is a rough guide to the risk of one person from a similar group"],
+  "assumptions": [
+    { "text": "The learners at the college work under the same kind of rule.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A price change without the tool is similar to a short maintenance task.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A failure rate of 39 percent is high for a plan that depends on one person.", "assumptions": ["The experiment is similar enough to the ticket shop"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the correct group and claims a risk, not a certain result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rule cut the failures by about half, and a price change is a small task.", "assumptions": ["A lower failure rate is close to zero"], "contradictsScenario": true, "standing": "wrong", "reason": "The 39 percent of failures shows that the rule did not remove the need for help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The experiment reports 77 percent of failures without the tool, which is a large majority.", "assumptions": ["The learners have no rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The 77 percent belongs to the group without the rule. In the group that fits, most did not fail.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both groups built apps of equal quality, so the rule had no visible effect on the product.", "assumptions": ["App quality measures the skill to maintain it without the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan depends on maintenance without the tool, where the two groups differed by 38 points.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

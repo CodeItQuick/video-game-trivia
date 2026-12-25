@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IoftnOrKC7Lm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If software reads an old record through a setting of today, a change of that setting changes what the old record says. Keep the value that applied at the time, and test with a changed setting.",
+    "situation": "An online shop stores only the product number and the quantity of each order. A customer can download an invoice again at any time, and the program takes the price from the present catalog. The shop plans a price increase for next week.",
+    "action": "Before the increase, store the price of the sale with each order. Then change one price in a test and make sure that an old invoice keeps its total.",
+    "difference": "The task is to prepare a data model for a planned price change, not to pick the event that damages a log. The deciding fact is an amount that a customer already paid, not a legal limit that classifies a measurement.",
+    "stopsWhere": "It gives the wrong advice when an old record must follow the present value, for example a contact list that must show the present telephone number of a person.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"After a new law, a check that was allowed on its day can appear as too warm\" is the effect of the marked event, a lower limit.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the settings of today, the ten years of invented checks and the four events that the player sees. It names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"The page judges each old check by the settings of today\", so a new limit also applies to old checks.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The move of a fridge is attractive because it also changes the settings. The text says that the page does not show the place, \"so a move changes no line\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study or measured result is in the explanation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim is behind the question, so no limit is necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"list which settings can change while old data must stay correct\" and to change one of them in the test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The sentence that the page does not show the place of a fridge follows from the setup, which lists the stored fields and the two values that the page reads from the settings. The place is in neither list.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The cause that it gives is the behavior of a page that reads present settings.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that time brings changed rules and not only more data. The second gives the deciding fact, that old checks are judged by the settings of today.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The idea decides that a shop must store the sale price before it changes its catalog.", "suggestedFix": "" }
+  ]
+}

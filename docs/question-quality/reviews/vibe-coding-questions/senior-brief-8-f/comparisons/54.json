@@ -1,0 +1,7 @@
+{
+  "questionKey": "IqR3PDzypWgF",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for an estimate of failing apps from the known rate, without a lower number for the repeated builds. The answers are four sizes on one scale, and the setup gives the rate of 48 to 58 of 100, so research-calibration fits. The player needs only a share of 20 and the difference between a build and a used app.",
+  "flags": []
+}

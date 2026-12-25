@@ -1,0 +1,54 @@
+{
+  "questionKey": "/5TWHqqoAhsE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two repairs undo each other in turn, and a manual correction also disappears after a repair. Which single cause produces all of this?",
+  "inferredObjective": "The player can diagnose that an AI tool overwrites later work because it edits a stale version of the file.",
+  "givenInformation": [
+    "The menu and the search both fail at first.",
+    "A repair of one part brings back the first fault of the other part, three times.",
+    "An opening hour that the owner corrected by hand is wrong again after the next repair.",
+    "Each repair is visible on the live site at once."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A repair that starts from an old copy contains only its own change. The other repair and the manual correction are both lost, which matches every symptom.",
+  "confidence": 0.96,
+  "inferredConcept": "Work from a stale base silently reverts all changes that were made after that base.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the menu shows its first fault again",
+    "You also corrected a wrong opening hour on the page by hand. After the next repair, the wrong hour is back.",
+    "You see each repair on the live site at once."
+  ],
+  "assumedKnowledge": [
+    "A tool can write a whole page from the version that it holds and so overwrite newer edits."
+  ],
+  "assumptions": [
+    { "text": "The lost opening hour has the same cause as the returning menu and search faults.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page that the owner sees is the current page.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only about the alternation of the menu and the search, and the opening hour is a separate event.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"You also corrected a wrong opening hour\" and \"After the next repair, the wrong hour is back\" put the hour in the same pattern of returning faults." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An old copy holds the broken menu, the broken search and the wrong hour. Each repair fixes one of them and restores the others.", "assumptions": ["The tool writes back the full page."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that explains the reverted manual edit and the alternation together.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A cached page often shows an old state after a repair, so old faults seem to return.", "assumptions": ["The browser does not load the new page after a repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each repair is visible at once, so the display is current.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If one shared setting must have two values, each repair of one part breaks the other part, which gives exactly this alternation.", "assumptions": ["The opening hour depends on the same setting or has another cause."], "contradictsScenario": false, "standing": "wrong", "reason": "A setting for the menu and the search does not change an opening hour back to its old text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A race between two scripts makes one of them fail at some loads, and the failing one can change.", "assumptions": ["The faults change between loads and not with repairs."], "contradictsScenario": true, "standing": "wrong", "reason": "The faults follow the repairs in a fixed pattern, and a start order does not touch the hour.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the old faults\" does not clearly include the wrong opening hour, because the setup uses \"fault\" for the menu only. The hour is the clue that separates A from C.",
+      "recommendation": "Name the hour in the question, for example \"the return of the old faults and of the wrong hour\"."
+    }
+  ],
+  "verdict": "keep"
+}

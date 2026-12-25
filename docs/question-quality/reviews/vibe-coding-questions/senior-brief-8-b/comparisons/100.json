@@ -1,0 +1,7 @@
+{
+  "questionKey": "iLPwxDvPEp1o",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author bases the choice of testers on the number of users and their difference from the first testers. The reviewer bases it on real users, real devices and a real task instead of a larger sample. These are two statements of one choice. The text supports it with \"nobody else will use it\", the largest text size and three phone models. Each wrong answer keeps a part of the solution, such as the age, the text size or the persons, so the player must weigh what each test misses. The answers are actions with time for one test, so practical application fits.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "ET8UZPTczJuw",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the behavior of an app while an outside service gives no answer. The reviewer adds that costs and buyer behavior decide the choice, which is a narrower form of the same task. The setup gives the goal and the limits, and the answers are actions, so practical application fits. Each wrong answer loses on substance: the profit or the order.",
+  "flags": []
+}

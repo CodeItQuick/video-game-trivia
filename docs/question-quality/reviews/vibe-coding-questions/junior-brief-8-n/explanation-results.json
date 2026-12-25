@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "explanationKey": "iJCVouosdpaS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Compare a case that works with a case that fails when only one thing differs. The fault goes with that thing, and the test says nothing about what you did not vary.",
+        "situation": "A colleague cannot open a report page, and you can. You sign in with your own account on the colleague's laptop and in the same browser, and the page opens. The colleague signs in again there and gets the error.",
+        "action": "Report that the fault goes with the account and not with the laptop or browser. Do not yet claim which permission or setting of the account causes it.",
+        "difference": "There is no file and no upload. The varied thing is the account on one machine, and the decision is to look at account data instead of the device.",
+        "stopsWhere": "It gives no clear answer for a fault that comes and goes. One success and one failure can then differ by chance, although only one thing changed on purpose.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "explanationKey": "7/8MbYrnbVZ1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A passed check proves a part only for the data that the check used. Test the receiving part with real output of the part before it.",
+        "situation": "A generated sign-up form passed its check with the name \"Anna Smith\". A label printer program passed with short names that its author typed. Next week the form will feed the printer, and customers from many countries sign up.",
+        "action": "Before the launch, sign up with real long names and names with accents, and print the labels from the stored result.",
+        "difference": "Nothing has failed yet, so the task is to choose a check and not to explain a wrong chart. The deciding fact is the length and the characters of real names, not a sort order.",
+        "stopsWhere": "It does not help when the data has the correct form and the parts fail for another reason, such as a receiver that is too slow for the number of records. A single real result passes there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

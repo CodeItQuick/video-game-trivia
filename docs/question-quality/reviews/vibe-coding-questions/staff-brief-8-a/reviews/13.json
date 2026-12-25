@@ -1,0 +1,95 @@
+{
+  "questionKey": "1eXLNekmYGvD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two fixed rules decide which rider gets which horse. With this Saturday's riders, which single question to the owner lets you make the plan that she wants?",
+  "inferredObjective": "The player can see that two absolute rules collide for concrete data, and can ask for the priority between them.",
+  "givenInformation": [
+    "Heavy riders always get one of three large horses.",
+    "Mia always gets Pepper.",
+    "Pepper is a large horse.",
+    "Three riders are marked heavy, and Mia is not one of them.",
+    "All nine horses are healthy, and there are nine riders.",
+    "The owner has time for one question."
+  ],
+  "explanationOnly": [
+    "An AI tool does the matching."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Three heavy riders and Mia need four places on three large horses. Both rules cannot hold on Saturday, so the plan needs the owner's priority.",
+  "confidence": 0.9,
+  "inferredConcept": "When two absolute requirements conflict for real input, their owner must set the precedence.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "one of our three large horses",
+    "Three riders are marked heavy, and Mia is not",
+    "Pepper is a large horse"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Each rider needs a horse of his or her own at the same time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The reason for the Mia rule alone does not surely tell which rule is stronger.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best question uncovers the purpose behind the rule, and you then resolve the conflict yourself.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"so that the plan for Saturday does what she wants\" and \"one question\" ask for the decision of the owner, and the reason for one rule leaves that decision open."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A clear weight limit can show that one of the three riders is not truly heavy, and then all fit.",
+      "assumptions": ["A mark is doubtful."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The three riders are already marked, so the limit does not change the plan for Saturday.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "She gave no reason. If Mia is only used to Pepper, the safety rule for heavy riders wins, and you can handle later cases too.",
+      "assumptions": ["The reason is one that settles the priority."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Only some reasons settle the conflict. After others, you still guess what she prefers, and no second question is possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The Mia rule has no fallback, and a fallback horse for Mia also solves the shortage.",
+      "assumptions": ["The fallback for illness also applies to a shortage."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "All nine horses are healthy, and the answer does not say that Mia may lose Pepper to a heavy rider.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Four riders have a claim on three large horses, and only the owner can say which claim yields.",
+      "assumptions": ["Both rules apply on Saturday."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The answer to this question directly decides the plan, whatever the reasons are.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

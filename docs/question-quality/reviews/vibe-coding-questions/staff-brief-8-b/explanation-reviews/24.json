@@ -1,0 +1,26 @@
+{
+  "explanationKey": "MH+4acY7LwmU",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trait that all failures share is only a candidate for the cause. List all such traits, and do not report one of them as the cause.",
+    "situation": "Three new employees left within two months. All three had the same manager. They also all worked the night shift and all came through the same agency. The director wants to replace the manager.",
+    "action": "Do not act on the manager yet. Write down the three shared traits, and compare with employees who stayed and who have only some of them.",
+    "difference": "The task is a decision about staff and not a message about a file error. The deciding fact is that the manager, the shift and the agency are all common to the people who left.",
+    "stopsWhere": "Harm continues and one shared trait is easy to remove, such as a food product that all sick guests ate. It is then better to act on the suspect at once than to wait for a full list.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A message that names only the scanner hides two possible causes from the AI\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The scanner, the color, the pages, the two files and the computers of the customers are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the other two differences, the missing color and the many pages, and says that the photos differ in all three.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who worries about a small sample reads that two files are enough \"because they give the same error each time\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation has no research result to mix with its advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence behind the question, there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks the player to list everything that separates good files from bad ones and to keep a guess apart from what they saw.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the color, the page count, the scanner and the repeat of the error on the player's own computer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding, and it does not claim to know which of the three differences causes the error.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"A possible cause, and it is not yet the cause\" is the idea, and the next sentence lists the three things that the scans share.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The line between a shared trait and a cause also stops a hasty decision about a manager whose employees share a shift and an agency.", "suggestedFix": "" }
+  ]
+}

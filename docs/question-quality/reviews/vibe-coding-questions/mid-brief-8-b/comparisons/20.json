@@ -1,0 +1,7 @@
+{
+  "questionKey": "puc9gaCy+5Ew",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the opinion of a tester from an independent known answer. The reviewer puts the weight on the comparison with the log, and the author puts it on the reading of the verdicts, but the key contains both steps. The question asks which conclusion \"fits the three verdicts\", so evidence-interpretation fits, although each answer also names a next action. The player reasons from the equal 182 hours, the memory and the paper log, and needs no study result.",
+  "flags": []
+}

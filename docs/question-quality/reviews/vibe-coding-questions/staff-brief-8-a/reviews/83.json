@@ -1,0 +1,103 @@
+{
+  "questionKey": "TiTIcp395Nko",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two students with equal reasoning and writing scores each build one page with AI. Who must take the page whose errors stay hidden, if only one has the better programming grade?",
+  "inferredObjective": "The player can assign the work with hidden errors to the person whose relevant skill predicts success, also when an AI tool writes the code.",
+  "givenInformation": [
+    "Each member can see a mistake on the card, but nobody else checks the fees before December.",
+    "Ines and Paul each build one page with an AI tool and without help.",
+    "Their reasoning and writing scores are equal.",
+    "Ines has the better programming grade.",
+    "In a study of 100 students, programming grades predicted success at such work, also with equal general reasoning."
+  ],
+  "explanationOnly": [
+    "The number of students in the study."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The one difference between the two is the programming grade, and the text says that this grade predicts success at equal reasoning. The goal is correct fees, so Ines takes the fee page.",
+  "confidence": 0.96,
+  "inferredConcept": "Domain skill keeps its value with AI assistance, and it belongs where errors are hardest to see.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Ines has the better programming grade",
+    "programming grades predicted success at such work, also between students with equal general reasoning",
+    "so that the fees have the best chance to be correct"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The result of the study applies to these two students.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The builder is the only person who can find a fee error in time.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "All other scores are equal, and the study links the grade to success at work with an AI tool.",
+      "assumptions": [
+        "A prediction for a group is a fair basis for this choice."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only division that uses the one known difference in favor of the stated goal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The better builder makes the largest difference on the page that all members see.",
+      "assumptions": [
+        "The quality of the card is the goal."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for correct fees, and members can already find mistakes on the card.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Equal reasoning scores suggest equal ability to direct an AI tool, so a draw is fair.",
+      "assumptions": [
+        "General reasoning is all that matters."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The study found that the grade still predicts success between students with equal reasoning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool writes the code, so a weaker programming grade costs nothing.",
+      "assumptions": [
+        "Programming skill has no effect when an AI tool writes the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The study concerns such work with a tool, and the grade mattered there. The argument also gives no advantage to Paul.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best chance",
+      "decidedBy": "The probability that the fees are correct, predicted by the programming grade.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

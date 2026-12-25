@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool does both jobs, and it starts from your last map"
+        },
+        {
+          "label": "B",
+          "text": "The tool lists the differences, and you write the instructions"
+        },
+        {
+          "label": "C",
+          "text": "You list the differences, and the tool writes the instructions"
+        },
+        {
+          "label": "D",
+          "text": "You list the differences, and you write shorter instructions"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose which job in the loop goes to the tool and which stays with the person, from the results of two trials.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a round has two jobs: a comparison and a new instruction"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use the results of two trials to find which job the tool does well and which job the person must keep, then divide the work on that basis.",
+        "inferredConcept": "Divide work between a person and a tool by the measured strength of each one at each step, and delegate the costly step that the tool does reliably.",
+        "selectedReason": "The tool's lists were correct, so the failure of trial 1 came from its instructions. The person's instructions worked, and the lists were 40 of the 50 minutes. The tool must take the lists and the person must keep the instructions.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "You checked its lists, and they were correct",
+          "each round moved the map further from the photo",
+          "Each round came closer, but the lists took 40 of your 50 minutes"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

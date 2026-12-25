@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eK3PoyOvZr5b",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Information helps to find a cause when it separates the possible causes. A fact that is the same under each cause does not help.",
+    "situation": "A checkout is slow, and the team suspects the database or the payment service. There is time for one experiment. One option measures the total time again. The other option replaces the payment service with a stub that answers at once.",
+    "action": "Run the experiment with the stub. The total time falls if the payment service is slow, and it stays if the database is slow. A second total time looks the same in both cases.",
+    "difference": "The person selects an experiment to run, not a sentence for a report. The deciding fact is which result differs between two suspects, not a sign-in state that is already observed.",
+    "stopsWhere": "It gives no advice when no case works and no suspect is known, because there is nothing to separate yet.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It points to the contrast between the signed-in and the signed-out visitor, which is the content of the marked sentence.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The lamp, the reload, the browsers, the products and the guess about the memory all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the difference \"tells the AI to compare how the shop keeps the two carts\", so the sentence narrows the search.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that the browsers are true facts, and then says that the cart was empty with each of them, so they \"do not show where it still works\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and no sentence claims a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a list for the next report: the steps, the expected result, the actual result and the case that still works.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the lamp stays when signed in and that the cart is empty when signed out. Nothing new about the shop is used.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one. It also calls the memory story a guess.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the contrast that decides the answer. Sentence two says why a contrast matters: it directs the AI to compare the two cases.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "\"A report is useful when it separates the possible causes\" also selects the better of two experiments on a slow checkout.", "suggestedFix": "" }
+  ]
+}

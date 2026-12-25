@@ -1,0 +1,98 @@
+{
+  "questionKey": "cUXHEk/Dt1AH",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A long chat repeats an outdated page name despite corrections, but it alone holds the record of three failed repairs. Where do you continue the repair, and what do you carry over?",
+  "inferredObjective": "The player can decide to leave a polluted chat and select the knowledge that the next chat needs.",
+  "givenInformation": [
+    "The chat has 200 messages and still links to the dropped page Rentals.",
+    "The current page list was pasted two times, and the old name returned each time.",
+    "Three repairs of the contact form failed, and only this chat describes them.",
+    "A new chat sees the code and the pasted text only."
+  ],
+  "explanationOnly": [
+    "The business is a garden center.",
+    "The page was dropped yesterday."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Two corrections did not stop the old name, so a new chat is the way to lose it. The new chat cannot see the failed repairs, so they must go in with the page list, or it can repeat them.",
+  "confidence": 0.97,
+  "inferredConcept": "When a context is polluted, start fresh and hand over only the current facts and the lessons that exist nowhere else.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the old name came back each time",
+    "Three repairs failed, and only this chat describes them",
+    "A new chat sees the code and what you paste"
+  ],
+  "assumedKnowledge": [
+    "Old messages in a chat continue to influence its output.",
+    "A record of failed attempts helps the next attempt."
+  ],
+  "assumptions": [
+    {
+      "text": "The old messages cause the return of the name Rentals.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new chat does not know the failed repairs unless you paste them.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"only this chat describes them\" and \"sees the code and what you paste\"."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A clean chat with the current list removes the old name, and the code already shows the present state of the form.",
+      "assumptions": [
+        "The failed repairs have no value for the next attempt."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only the old chat describes the failures, so this plan loses them and invites a repeat.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The chat holds the full history of the repair, and to stay avoids a handover in the middle of the work.",
+      "assumptions": [
+        "A third paste works although two did not."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same correction failed two times, and nothing in the plan is different this time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It drops the stale messages and keeps the two things that the code does not tell the new chat.",
+      "assumptions": [
+        "A short account of the failed repairs is enough."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It solves the stale name and the loss of the repair history together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nothing is lost, and the list at the end is the newest statement that the chat reads.",
+      "assumptions": [
+        "The position at the end overrides the old mentions."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The paste recreates the old chat with the page list last, which is the state that already failed two times.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

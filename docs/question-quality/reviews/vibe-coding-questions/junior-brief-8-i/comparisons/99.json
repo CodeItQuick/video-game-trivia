@@ -1,0 +1,7 @@
+{
+  "questionKey": "a9S1RRhs6PUB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to recognize low contrast as the cause when some users cannot read a text that the testers read. The text tests it with two texts that differ only in color. The player goes from the symptom of the drivers to its cause, so diagnosis fits. The key describes the problem in plain words, so the term contrast is not necessary, and the equal size rules out small letters by reasoning.",
+  "flags": []
+}

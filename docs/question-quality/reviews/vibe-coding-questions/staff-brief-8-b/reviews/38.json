@@ -1,0 +1,38 @@
+{
+  "questionKey": "WMOqD6fHIS0n",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Sequential tests were all right, but near-simultaneous sign-ups got the name of the next person. Which defect explains both?",
+  "inferredObjective": "The player diagnoses shared state between users from the timing of the failures, and sees why sequential tests miss it.",
+  "givenInformation": [
+    "Ten sequential tests with ten different people gave correct cards",
+    "300 people signed up on their own phones on one day",
+    "Twelve cards had the name of another person",
+    "That other person always signed up less than a second later"
+  ],
+  "explanationOnly": ["The form belongs to a swimming club"],
+  "selectedAnswer": "A",
+  "selectedReason": "If all visitors share one stored name, a second person overwrites it before the first card prints. With one person at a time, nothing overwrites it.",
+  "confidence": 0.97,
+  "inferredConcept": "Shared mutable state fails only when users overlap in time",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["one after another", "that other person signed up less than a second later"],
+  "assumedKnowledge": ["A program can hold one value that all of its users share and overwrite"],
+  "assumptions": [
+    { "text": "There is a short time between the entry of the name and the print of the card", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The ten tests did not overlap", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A later sign-up replaces the shared name while the earlier card waits for print.", "assumptions": ["Sign-ups can overlap"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the direction, the short interval and the clean sequential tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ten tests never reach the volume of the opening day, so a limit on size stays hidden.", "assumptions": ["The faults start after many members"], "contradictsScenario": false, "standing": "wrong", "reason": "A lost name does not become the name of the person who came a moment later.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Among 300 people some share a first name, and among ten perhaps nobody does.", "assumptions": ["The mixed people have equal first names"], "contradictsScenario": false, "standing": "wrong", "reason": "It does not explain why each mix-up is with someone less than a second later.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An error by one position gives a person the card of a neighbor in the order.", "assumptions": ["The wrong name is from an earlier member"], "contradictsScenario": true, "standing": "wrong", "reason": "The other person came later, and sequential tests with different people would show this fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

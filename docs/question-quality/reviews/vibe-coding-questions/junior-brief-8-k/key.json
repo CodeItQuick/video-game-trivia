@@ -1,0 +1,173 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Storage"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a success message for data that no part of the app stored.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a page and the place that stores its data are two things",
+          "a browser can keep data on one device"
+        ],
+        "essentialContext": [
+          "Decisive clue: \"My bookings\" is empty on the same phone that made the booking",
+          "the list of all bookings on another computer is empty",
+          "an AI agent built the site"
+        ],
+        "misconceptionTested": "a success message shows that some part of the app has the data",
+        "evidenceClaimIds": [
+          "vibe_coding-44"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Data that is missing on another computer must still be on the first device.",
+            "whyPlausible": "Many generated apps do keep data in one browser only.",
+            "whyIncorrect": "The customer opens \"My bookings\" on the same phone, and the booking is not there.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A confirmed booking is saved, so the fault is in the list.",
+            "whyPlausible": "A list can show an old copy of the data for some time.",
+            "whyIncorrect": "An old copy does not explain why the page of the customer is empty too.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An empty personal page means that the booking belongs to a different person.",
+            "whyPlausible": "A wrong name does explain why \"My bookings\" is empty.",
+            "whyIncorrect": "The owner sees the list of all bookings, and the booking is under no name there.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "intent": {
+        "learningObjective": "Choose to extend a small app that works when the offer is to build all of it again.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "the data of an app and the code of an app are two different things"
+        ],
+        "essentialContext": [
+          "Decisive clue: AI models found it easier to extend a stable codebase than to build the same app from zero",
+          "the member list is stable, and a developer built it",
+          "the club wants one app with the list and the sign-up"
+        ],
+        "misconceptionTested": "a new app that holds everything is cleaner than an addition to an old one",
+        "evidenceClaimIds": [
+          "vibe_coding-16"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Small steps make a build from zero as easy as an extension.",
+            "whyPlausible": "Small steps do help when a large part is new.",
+            "whyIncorrect": "The steps still build the list from zero, and a stable list exists.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A part that works moves to a new app when its data moves.",
+            "whyPlausible": "The names are the valuable part of the member list.",
+            "whyIncorrect": "The names are only data, and all code of the new app starts from zero.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The order of the parts does not matter, because the app has both at the end.",
+            "whyPlausible": "The sign-up is the new part, so it looks like the natural start.",
+            "whyIncorrect": "The sign-up then starts from zero, and the stable member list is not the base of the work.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Return to Work"
+      ],
+      "intent": {
+        "learningObjective": "Interpret the times of a log to see on which side the work waited.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer who builds apps with AI",
+        "requiredKnowledge": [
+          "how to calculate the minutes between two times"
+        ],
+        "essentialContext": [
+          "Decisive clue: the three turns take two, three and four minutes, and the log covers 94 minutes",
+          "a turn starts with your message and ends when the AI is done",
+          "each turn made another change"
+        ],
+        "misconceptionTested": "a long wait in work with an AI comes from the AI",
+        "evidenceClaimIds": [
+          "vibe_coding-49"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Two things that happen one after the other are cause and effect.",
+            "whyPlausible": "A long break does often come before a lost thought.",
+            "whyIncorrect": "The times show how long the break was, and they do not show why you forgot the page.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The time between two messages is the working time of the AI.",
+            "whyPlausible": "A slow answer is a common reason to wait with many tools.",
+            "whyIncorrect": "The three turns take nine minutes together, and the log covers 94 minutes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A pattern in three times shows its cause.",
+            "whyPlausible": "The turns do become longer, from two to four minutes.",
+            "whyIncorrect": "Each turn made another change, so the times do not separate the length of the chat from the size of the change.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

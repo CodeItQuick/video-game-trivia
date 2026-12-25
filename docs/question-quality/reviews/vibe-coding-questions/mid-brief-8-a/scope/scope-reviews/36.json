@@ -1,0 +1,100 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A booking page that an AI tool built.",
+      "inEvidence": "Generated web apps from 14 coding systems, and apps from vibe coding systems.",
+      "standing": "match",
+      "explanation": "A booking page is a generated web app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The only test compares one picture with the design. One copy has a dead button, one a moved button, and one saves the wrong day.",
+      "inEvidence": "Apps that look right and fail in behavior, with unresponsive controls and silent failures.",
+      "standing": "match",
+      "explanation": "Copy A is an unresponsive control, and copy C is a silent failure. Both keep the look, as in the claim. The person made the changes by hand, but this only isolates the same faults.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A visual comparison rejects a change of the look and accepts a change of the behavior.",
+      "inEvidence": "Visual match and behavior are scored apart, and behavior is lower for 13 of 14 systems.",
+      "standing": "match",
+      "explanation": "The question rests on the same split between visual match and behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A good picture does not show that the controls work.",
+      "inEvidence": "An app \"can look right and still fail in behavior\".",
+      "standing": "match",
+      "explanation": "Copies A and C pass on the look and fail in behavior, which is the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One picture of a page that was only opened.",
+      "inEvidence": "Scores of named systems on web and mobile in 2026.",
+      "standing": "match",
+      "explanation": "The question uses no score, and it states what its test does. No limit of the studies changes which copy looks different.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test rejects copy B and no other.",
+      "inEvidence": "Moderate grade for the frequency of the gap.",
+      "standing": "match",
+      "explanation": "The certain answer comes from the defined test and the defined changes, and it says nothing about how often such faults occur.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score\" is a benchmark. \"Audited deliveries\", \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" describe faults that were found in artifacts"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Each change either alters the picture or does not.",
+      "inEvidence": "Visual match and behavior differ.",
+      "severity": "none",
+      "explanation": "The question asks for the result of a defined test. It attributes no effect to the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Three copies with known faults.",
+      "inEvidence": "Rates such as unresponsive controls 90.1 percent of the time.",
+      "severity": "none",
+      "explanation": "The faults are given in the setup, so no group rate is turned into a fact about one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Copy B, and no other\".",
+      "inEvidence": "Frequent, but not universal, behavior faults.",
+      "severity": "none",
+      "explanation": "The definite words describe one picture comparison and not the share of generated apps that fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The changes that were made are known.",
+      "inEvidence": "Differences between scores across systems.",
+      "severity": "none",
+      "explanation": "The player does not have to explain a failure with a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One test of one page.",
+      "inEvidence": "Several coding systems and apps.",
+      "severity": "none",
+      "explanation": "The question extends nothing to all tools or all tests. It names a test that takes one picture.",
+      "suggestedFix": ""
+    }
+  ]
+}

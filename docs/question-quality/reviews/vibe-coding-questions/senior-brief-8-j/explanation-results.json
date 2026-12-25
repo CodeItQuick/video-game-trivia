@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "explanationKey": "dzLO0M+DgV8p",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A test result supports a plan only when the plan starts from the same condition as the test.",
+        "situation": "A vendor test shows that a support chatbot answers well when it reads a complete, current help center. A manager wants to buy it to cut ticket volume next month. The company's help pages are three years old and describe screens that no longer exist.",
+        "action": "Do not expect the result of the test from a purchase now. First bring the help pages to the condition of the test, or run an own trial on the present pages.",
+        "difference": "The task is to judge a purchase from a vendor test, and nobody builds or extends an app. The deciding fact is the bad state of the input documents, and not the offer of a working base.",
+        "stopsWhere": "It gives no advice when no plan can start as the test did, or when the start is the same but another condition differs, such as the size of the task. A matching start alone does not make the result hold.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

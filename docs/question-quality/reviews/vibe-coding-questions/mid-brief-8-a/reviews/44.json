@@ -1,0 +1,45 @@
+{
+  "questionKey": "mssONPuuz+IW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app was right for ten loaf orders. With time for 40 paper orders tonight, which split between paper and app trusts the app only where the check gives a reason?",
+  "inferredObjective": "The player can limit trust in a new tool to the kind of input that was checked, and spend scarce manual work on the unchecked kind.",
+  "givenInformation": ["200 orders tonight, and 20 are for cake by weight", "Ten checked orders were all for whole loaves and were right", "The paper method is correct", "The staff can do 40 orders on paper before two", "A wrong sum sends wrong goods to a cafe"],
+  "explanationOnly": ["The paper method stays for one more week"],
+  "selectedAnswer": "A",
+  "selectedReason": "The check says nothing about cake by weight, so all 20 cake orders need paper. Only this plan guarantees that, and it fits in the time for 40 orders.",
+  "confidence": 0.95,
+  "inferredConcept": "A test supports trust only for the kind of input that it covered.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["all for whole loaves", "20 of the 200 orders are for cake by weight", "time for 40 orders on paper"],
+  "assumedKnowledge": ["Orders by weight can use a different calculation than orders by piece"],
+  "assumptions": [
+    { "text": "The ten loaf orders are enough to use the app for the other loaf orders.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No cake order was in the check.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that all ten were for whole loaves." }
+  ],
+  "otherReadings": [
+    { "reading": "\"As widely as your check supports\" asks for the full extent, which is the app for all 180 loaf orders. No answer gives this, and A is only the nearest.", "answer": "A", "removedByText": false, "resolvedBy": "A question that asks for a limit on the app and not for its full extent, or an answer A that puts only the cake orders on paper." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each order of the unchecked kind goes by the correct method, and the spare time covers 20 more orders.", "assumptions": ["The phrase in the question is an upper limit"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that lets the app decide no cake order, although it uses the app for 160 orders and not for the 180 that the check supports.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A sample by chance has no bias and gives a fair picture of the app.", "assumptions": ["The goal is to measure the app and not to protect tonight's orders"], "contradictsScenario": true, "standing": "wrong", "reason": "About 16 of the 20 cake orders stay with the app, and nothing shows that it handles them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses the app most and still checks 40 orders.", "assumptions": ["A fault can be corrected after the delivery"], "contradictsScenario": true, "standing": "wrong", "reason": "A check tomorrow comes after the wrong goods left the bakery.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Large orders cost the most when they are wrong, so they deserve the scarce time.", "assumptions": ["Large orders include the cake orders"], "contradictsScenario": false, "standing": "wrong", "reason": "Size is not what the check left out. Small cake orders still go through the app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "as widely as", "decidedBy": "The kinds of order that the check covered", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["uses the app as widely as your check supports"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Uses the app as widely as your check supports\" asks for the full supported extent. The check covers loaves, so that extent is 180 orders. Answer A puts 20 loaf orders on paper too and uses the app for 160, the same number as B and D. A careful player finds no exact match and reads the question again.",
+      "recommendation": "Change answer A to paper for the cake orders and the app for the rest, or ask which plan uses the app only where the check supports it."
+    }
+  ],
+  "verdict": "reword"
+}

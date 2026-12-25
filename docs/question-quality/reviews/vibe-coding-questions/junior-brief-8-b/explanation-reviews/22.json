@@ -1,0 +1,26 @@
+{
+  "explanationKey": "iJCVouosdpaS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Hold everything equal except one thing. If the fault moves with that thing, the parts that stayed behind are not the cause, and all untested differences stay open.",
+    "situation": "An automated test fails on the build server and passes on a developer's laptop. Both run the same commit. The team wants to undo the commit.",
+    "action": "Keep the commit, because it is equal in both runs. Look at the differences between the two machines, and change them one at a time.",
+    "difference": "The task is to decide on an undo of code. The fault stays with the machine here, so the conclusion points at the computer, which is the opposite of the question.",
+    "stopsWhere": "If a fault appears at random, one run that passes and one that fails do not show which part matters. The principle then blames a difference that has no effect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The error also moved with the file\" and \"that removes their computers from the search\" say the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The photo, the scan, the customer computers and the one scanner model are displayed. Each wrong answer is discussed by its subject.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the comparison behind the conclusion: your computer accepts the photo and rejects the scan, \"so only the file changed\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the scanner reads that \"the scan opens normally and your app can still read it wrongly\", so the app is not cleared.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text draws on the test in the story and cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty. The text still says what one scanner model cannot show.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use \"change one thing between a case that works and a case that fails\" and can send both files.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "All observations come from the setup. That two files can differ in size and type is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported. The text even leaves the cause in the file open.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the deciding comparison and its logic: one thing changed, and the error moved with it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The logic of one changed factor clears the commit and points at the build machine, so it decides a different problem.", "suggestedFix": "" }
+  ]
+}

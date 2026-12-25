@@ -1,0 +1,88 @@
+{
+  "questionKey": "t6rx0ed5pHLp",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A date picker works with mouse clicks only. Which change lets a sighted customer who uses only a keyboard enter a day by herself?",
+  "inferredObjective": "The player can match an accessibility fix to the actual barrier of a user, here a control with no keyboard input.",
+  "givenInformation": [
+    "The calendar opens and takes a day by mouse click only.",
+    "The testers used a mouse and succeeded.",
+    "The customer sees the page well.",
+    "The customer controls her computer only with the keyboard."
+  ],
+  "explanationOnly": [
+    "The testers all used a mouse and bought tickets."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A text field takes focus and typing from a keyboard, so it goes around the calendar that ignores keys. The other changes leave the mouse as the only input.",
+  "confidence": 0.97,
+  "inferredConcept": "An accessibility fix must remove the specific barrier between the input method of the user and the control.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "The calendar reacts to nothing else",
+    "sees the page well",
+    "controls her computer only with the keyboard"
+  ],
+  "assumedKnowledge": [
+    "A keyboard user can reach a normal text field and type in it."
+  ],
+  "assumptions": [
+    {
+      "text": "The new text field is a standard field that sets the day of the ticket.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Standard text fields accept the Tab key and typing."
+    },
+    {
+      "text": "The calendar does not react to keys after the other changes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that it reacts to nothing except mouse clicks."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "She types the day and never touches the calendar.",
+      "assumptions": ["The field is a standard one."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that adds a way to enter a day by keyboard.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Larger targets help people who have difficulty with precise control.",
+      "assumptions": ["She has a pointer that is hard to aim."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She has no pointer at all, so target size does not matter.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The calendar needs a click to open, and this change removes that click.",
+      "assumptions": ["Only the opening needs the mouse."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The choice of a day still needs a mouse click.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Descriptions for a screen reader are a well known accessibility measure.",
+      "assumptions": ["Her barrier is sight."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She sees the page well, and a description does not make a day respond to a key.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

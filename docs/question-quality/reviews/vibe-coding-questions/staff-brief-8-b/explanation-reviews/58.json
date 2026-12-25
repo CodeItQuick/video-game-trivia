@@ -1,0 +1,26 @@
+{
+  "explanationKey": "s78PF3J9XTm4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The same visible fault can start at different steps. Compare the result with the request that produced it, and correct the step where the two first differ from the goal.",
+    "situation": "Two customers of a print shop receive posters with a wrong date. The order form of the first customer has the wrong date. The order form of the second has the right date, but the print file does not.",
+    "action": "Ask the first customer for a corrected order. For the second, correct the print file and leave the order as it is.",
+    "difference": "The task is to handle two complaints in a production process, with no prompt, no code and no course. The deciding fact is the date on an order form that a customer wrote.",
+    "stopsWhere": "It gives no clear advice when the request is vague, because the result can then agree with the request and still be wrong for a reason that neither text shows.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Ben \"asked for the right text and got another one, so his code has the bug\", and the prompts of Ana and Cleo caused their wrong texts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three students, their prompts and their buttons agree with the setup. The counts of sessions and students are details of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the test that separates the students: the buttons of Ana and Cleo \"say exactly what their prompts say\", and the button of Ben does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who grouped the two equal misspellings reads that \"The same misspelled word does not put Ana with Ben\", after the reason that Ana's prompt caused hers.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The analysis of the three students comes first, the study is marked by \"A 2026 study observed\", and \"the study does not prove that the edit caused the success\" prevents a claim that is too strong.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 917 students and the first programming course with prompts. The injected bugs are not named, but this does not change which student gets the hint.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"read the request beside the wrong result before you pick what to change\" is a step that a player can do with any generated result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each prompt, each button and the rule for the hints are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the better next attempt, and it says that the study does not prove one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with one fault that can start in different places, and then gives the difference between Ben's request and his result.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of request and result decides which of two wrong posters needs a new order and which needs a new print file.", "suggestedFix": "" }
+  ]
+}

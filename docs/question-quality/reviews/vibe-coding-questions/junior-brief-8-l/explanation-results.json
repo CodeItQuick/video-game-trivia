@@ -1,0 +1,57 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "explanationKey": "vZ44qlg39bSC",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "If a restart removes a symptom, the cause exists only while the program runs. If the symptom comes back at once after a restart, the cause is in something that the restart leaves in place.",
+        "situation": "A booking program on a library desk shows its menus in the wrong language. The clerk closes and opens the program three times, and the wrong language is there from the first screen each time. The developer can look first at the values that the program holds while it runs, or at its settings file.",
+        "action": "Look at the settings file first, because the wrong language survives each restart and so does not live only in the running program.",
+        "difference": "The task is to choose where to look for a wrong setting, not to explain growth of memory. The deciding fact is the opposite one: the symptom survives the restart, so the principle points to saved data.",
+        "stopsWhere": "A program can read a damaged saved file only after some hours of work. A restart then removes the symptom for a time, although the cause is on the disk, so the principle points to the wrong place.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "explanationKey": "e3UJGfS6Y4H8",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Compare an unwanted result with the exact words of the request. If the words allow the result, the request lacks a detail. Only a result that the words exclude is a fault of the code.",
+        "situation": "A shop owner asked an AI tool for a price page \"with sales tax included in each price\". The page shows a net price of 10.00 for an item, and a note says that tax comes on top. The owner must decide whether to add a detail to the request or to report a fault in the code.",
+        "action": "Report a fault in the code. The words \"with sales tax included in each price\" exclude a net price, so no detail is missing from the request.",
+        "difference": "The task is to decide between a new request and a repair of the code, for a price and not for an order. The deciding fact is that the request excludes the result, so the principle gives the opposite verdict.",
+        "stopsWhere": "A request can leave out a thing that each competent builder must supply, such as a password that is not shown on the screen. The words allow the bad result, but it is still a fault of the code, so the principle blames the request wrongly.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "explanationKey": "4IL34EX8k5eF",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "To locate a fault in a chain of steps, look at what passes from one step to the next and compare it with what must be there. A wrong value puts the fault before that point, and a correct value puts it after.",
+        "situation": "A web shop puts each order in a queue, and a second program reads the queue and sends the confirmation mails. Yesterday the shop took 500 orders, but customers got only 430 mails. Two teams each say that the other program is at fault. The log of the queue shows that 500 orders arrived in it.",
+        "action": "Give the problem to the team of the mail program, because all orders were present at the point between the two programs.",
+        "difference": "The task is to assign lost messages to one of two teams, not to choose a line for a page. The deciding fact is a count that is already known at the handover, and no person calculates a formula again.",
+        "stopsWhere": "The principle gives no advice when nobody knows the correct value at the middle point, for example the inner numbers of a language model. A comparison is then not possible.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -41,7 +41,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [lesson-content-fde.md](lesson-content-fde.md) | The lesson batches for the FDE banks after bank depth | E77 |
 | [content-database.md](content-database.md) | The move of questions, lessons and claims out of the app and into Postgres | E82, E83, E84, E85 |
 | [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
-| [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105 |
+| [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103, E105, E106 |
 
 ---
 
@@ -54,7 +54,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | Initiative | Epics |
 |------------|-------|
 | Content in the database | E82, E83, E84, E85 |
-| Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105 |
+| Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103, E105, E106 |
 | Automated maintenance | E104 |
 
 ---
@@ -168,6 +168,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | E103 | Existing Question Bank Remediation | Measure every bank, rank its questions, and fix one bank as the pilot. | [question-quality.md](question-quality.md) |
 | E104 | Automated Dependency Updates | Test and merge small Dependabot updates without work by hand, and decide on the major ones. | [platform-and-accounts.md](platform-and-accounts.md) |
 | E105 | Teach Transferable Concepts in Developer Quizzes | Ask questions that a player can reason out, and apply each lesson in a different situation. | [question-quality.md](question-quality.md) |
+| E106 | Reduce Reading Effort and Increase Technical Depth | Make a question quick to understand and difficult to answer, and test that with developers. | [question-quality.md](question-quality.md) |
 
 ---
 

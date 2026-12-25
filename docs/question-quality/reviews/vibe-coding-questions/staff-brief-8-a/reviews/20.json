@@ -1,0 +1,96 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "All 40 generated scripts load in the simulator. From the earlier test of equally complex prompts, how many are probably still faulty, and so how many hours of repair follow at one hour each?",
+  "inferredObjective": "The player can separate \"the program accepts it\" from \"it is correct\" and use the right base rate to plan work.",
+  "givenInformation": [
+    "The simulator read about 91 of 100 scripts with no error in the test.",
+    "For the most complex prompt, 1 of 80 scripts was fully correct.",
+    "The 40 prompts are just as complex, and the models are the same.",
+    "The simulator reads all 40 scripts with no error.",
+    "The chemist finds faults against last year's scripts and repairs each faulty script in one hour."
+  ],
+  "explanationOnly": [
+    "The year of the test and the eight models."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "With 1 of 80 fully correct, about 39 or 40 of 40 scripts are faulty. A read with no error says little about the content, so the plan is about 40 hours.",
+  "confidence": 0.96,
+  "inferredConcept": "Acceptance by a parser shows valid form, not valid content, so it does not replace the rate of correct results.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "For the most complex prompt, 1 of 80 scripts was fully correct",
+    "40 prompts that are just as complex",
+    "repairs each faulty script in one hour"
+  ],
+  "assumedKnowledge": [
+    "A script that a program reads with no error can still describe the wrong work."
+  ],
+  "assumptions": [
+    {
+      "text": "Scripts that load with no error are not much more often correct than the 1 of 80.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A script that is not fully correct counts as faulty.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The clean read of all 40 scripts shows that this set is better than the set of the test, so few repairs remain.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup shows that about 91 of 100 scripts were read with no error, while only 1 of 80 was fully correct for the complex prompt."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "All scripts load with no error, so at most one odd fault remains.",
+      "assumptions": ["A clean read means a correct script."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test shows a high rate of clean reads next to almost no fully correct scripts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The base rate for this complexity leaves about one half of one script correct in 40.",
+      "assumptions": ["The rate of the test applies to the prompts of the lab."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Even if only the scripts that load count, the correct share stays below 2 in 100, so nearly all need a repair.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The clean read is good news and the base rate is bad news, so a plan in the middle is careful.",
+      "assumptions": ["The clean read halves the share of faulty scripts."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No fact supports one half. Most scripts of the test loaded too, so the clean read changes the rate very little.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "About 9 of 100 scripts had errors, and 9% of 40 is about 4.",
+      "assumptions": ["The read errors are the faults to repair."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "That rate counts read errors, and none of the 40 scripts has one. The chemist repairs faults of content.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

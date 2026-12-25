@@ -1,0 +1,117 @@
+{
+  "questionKey": "g23aR/uPg1lM",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three items must be added, two of them work only together, and a check follows each change. How do you group the items so that each check can pass and a failure has few possible causes?",
+  "inferredObjective": "The player can divide work into the smallest steps that can each be checked.",
+  "givenInformation": [
+    "The items are a payment button, a confirmation page and a seating map.",
+    "The button and the map share the ticket page.",
+    "The button and the confirmation page do not work without each other.",
+    "A check runs after each change.",
+    "A failed check must point at few parts."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The button and the confirmation page can pass a check only together, and the map can pass one alone. That gives two changes, each with few suspects.",
+  "confidence": 0.93,
+  "inferredConcept": "The right size of a step is the smallest piece that works and can be verified by itself.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The button and the confirmation page do not work without each other",
+    "a failed check must point at few parts"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The seating map works without the payment items.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A check of the button alone fails, because the button needs the confirmation page.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Fewest suspects is the only criterion, so each item is its own change.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the button and the confirmation page do not work without each other, so a check of one alone fails with no fault in it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Three small changes leave one suspect for each failed check.",
+      "assumptions": ["Each item can pass a check alone."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The button without its confirmation page does not work, so that check fails for a reason that is not a fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A buyer picks a seat, pays and gets a confirmation, so one check covers the real use.",
+      "assumptions": ["It is acceptable to search all three items after a failure."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A failed check then points at all three items and not at few.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Work on one page stays in one place, which makes a fault easy to locate.",
+      "assumptions": ["The items of one page work without the other page."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It separates the button from the confirmation page that it needs, and it joins the button to the unrelated map.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The payment pair is one working unit and the map is another, so both checks have a meaning.",
+      "assumptions": ["\"Part\" can mean the pair of the button and the page."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only division in which each check can pass and each failure has a small area.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "few",
+      "decidedBy": "The number of parts that a failed check leaves as suspects, for changes that can pass a check.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "if a failed check must point at few parts",
+    "One part that can pass a check"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"What counts as one change here, if a failed check must point at few parts?\" needs a second read. The goal, to find the cause of a failure quickly, is hidden in a condition, and \"point at few parts\" is not a usual expression.",
+      "recommendation": "State the goal directly, for example that a failed check must leave few possible causes, and then ask how to divide the three items."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"One part\" means the button together with the confirmation page here, but \"parts\" in the question reads as the single items. A player must read the answer again to see which items it joins.",
+      "recommendation": "Use another word than \"part\" for the group, such as \"the smallest group of items that can pass a check\"."
+    }
+  ],
+  "verdict": "reword"
+}

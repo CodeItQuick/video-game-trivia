@@ -2789,6 +2789,39 @@ The cost: a player loses an old mistake from the list at each reword.
 
 ---
 
+### QUIZ-1336 · A long setup hides the question on the screen
+**Type:** Bug | **Priority:** P1
+**Discovered by:** the played sitting of QUIZ-1333 on 2026-12-25. The new Vibe Coding questions have a mean setup of 68 words. `GamePlay.vue`
+shows the setup in large, bold, centered text, and the question itself in small gray text. The rule comes from the time of
+one-sentence setups. A player reads six centered headline lines, and can miss the sentence that asks something. `PracticePage.vue`,
+`QuestionReview.vue` and the boss fight use the same order of emphasis.
+
+**Value alone:** a player finds the question at once, and reads the facts as normal text.
+
+**Acceptance Criteria:**
+- A setup of more than one sentence shows as normal text, aligned to the left, before the question
+- The question itself is the most visible text of the screen
+- A short setup and a question with no setup stay easy to read, on a phone too
+- The quiz, the practice page, the review screen and the boss fight agree
+- The `interface-review` skill ran on the change
+
+---
+
+### QUIZ-1337 · The scripts that build a bank file from drafts are not in the repository
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-1333 on 2026-12-25. Its helper scripts were in a temporary folder: one puts the draft files into the bank, the ledger and
+the mapping, and one lists the lesson claims that no question uses. The next bank of QUIZ-1294 to QUIZ-1321 needs both. Without the second
+one, the domain build failed three times with "unknown claim" after the reviews were finished.
+
+**Value alone:** the author of the next bank sees a missing lesson claim before the reviews, and not after them.
+
+**Acceptance Criteria:**
+- One command writes the drafts of a file into the bank, the `Questions` column of the ledger and the mapping, and never moves a question
+- One command lists the claims of the lessons that no question uses, and the lessons with fewer than five keyed questions
+- Each command has a test, and `docs/question-quality/remediation.md` names both
+
+---
+
 ## E61 — Domain Scripts
 
 **E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
@@ -3127,3 +3160,5 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-1251 | A test of the game draws a question that cites another area | E2 Tech Debt | P3 | No |
 | QUIZ-1252 | A repeated answer counts again, and an answer that is no number is wrong | E2 Tech Debt | P2 | No |
 | QUIZ-1253 | A mistake from before the history disappears when its question is reworded | E2 Tech Debt | P3 | No |
+| QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | No |
+| QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | No |

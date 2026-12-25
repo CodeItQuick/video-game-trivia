@@ -1,0 +1,94 @@
+{
+  "questionKey": "RxHFSQ39Ejnt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each lamp picture has the same useless label, and an automatic check accepts that. The question asks what trouble remains for people who hear the labels.",
+  "inferredObjective": "The player understands that an automatic accessibility check can prove that a label exists but not that the label is useful.",
+  "givenInformation": [
+    "The page shows twelve lamps as pictures with no other text",
+    "A screen reader reads the text label of each picture aloud",
+    "The check passes because each picture has a label",
+    "Every label is the word \"image\""
+  ],
+  "explanationOnly": [
+    "Automatic accessibility checks find only a part of the real problems",
+    "A useful label describes the lamp"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The visitor hears \"image\" twelve times and no other text, so nothing separates one lamp from the next.",
+  "confidence": 0.98,
+  "inferredConcept": "A check for presence does not judge the quality of the content",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Every label is the word \"image\"",
+    "with no other text"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The visitors depend on the labels to know what a picture shows",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A screen reader can move through labeled pictures one at a time",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A visitor who hears only \"image\" can think that the program does not read the real labels.",
+      "assumptions": ["The program fails to read the labels"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each picture has a label, and the setup says that the program reads it aloud.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Twelve equal labels and no other text give the visitor no way to choose a lamp.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the equal labels, and a check for the presence of a label does not see it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A visitor who cannot see the page can miss that it is made of pictures.",
+      "assumptions": ["The program gives no sign of a picture"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The visitor hears the word \"image\" for each one, so the pictures are easy to notice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Because each picture sounds the same, the visitor can feel that the program does not move at all.",
+      "assumptions": ["Equal labels stop the movement"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The program moves over the pictures with any label. The trouble is what the visitor hears there.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer D can attract a person who read the setup. Answer A (\"cannot make the program read the labels\") is against the sentence that says the program reads each label aloud. Answer C (\"cannot notice that the page has pictures\") is against the label itself, which is the word \"image\". A reader sees both at once.",
+      "recommendation": "Replace A or C with a problem that real visitors of such pages have but that the setup does not show, for example that the program reads the lamps in a confusing order."
+    }
+  ],
+  "verdict": "reword"
+}

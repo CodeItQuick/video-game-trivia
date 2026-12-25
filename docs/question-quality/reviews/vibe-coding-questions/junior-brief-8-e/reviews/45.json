@@ -1,0 +1,40 @@
+{
+  "questionKey": "nPW1ZZdGweJe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Five friends signed in while you watched. You can support ten callers in an evening, and the club has 2,000 members. How many people get access tonight?",
+  "inferredObjective": "The player can size the first release so that the likely failures stay within the support capacity, and does not read a small assisted test as proof for all users.",
+  "givenInformation": [
+    "The club has 2,000 members",
+    "Five friends got in while you sat beside them",
+    "Only the training calendar is behind the page",
+    "A member who fails phones you",
+    "You can take ten calls in an evening"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Twenty members give new evidence, and the expected failures fit in ten calls. With 2,000 members, a failure rate of 1 percent already gives 20 calls. The low stakes make a wait with the five testers unnecessary.",
+  "confidence": 0.95,
+  "inferredConcept": "Staged release: limit the exposed group to the number of failures that you can handle",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["2,000 members", "you can take ten calls in an evening", "Behind the page is only the training calendar", "while you sat beside them"],
+  "assumedKnowledge": ["Five successes do not show a failure rate near zero", "A release can go to a small group first"],
+  "assumptions": [
+    { "text": "Fewer than about half of the twenty members fail", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "More than ten of 2,000 members can fail after a test with five friends", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed sign-in does little harm, so a small opening is acceptable", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The group is larger than the test, and you can still help each person who fails.", "assumptions": ["At most ten of the twenty fail"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the ten calls and gives evidence from members who sign in without you beside them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Five watched friends are weak evidence, so caution is correct.", "assumptions": ["A failure does serious harm"], "contradictsScenario": true, "standing": "wrong", "reason": "Only a calendar is behind the page and calls can be handled. The same five people add no new evidence.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The stakes are low and a help line exists, so all members can start now.", "assumptions": ["No more than ten members fail in the evening"], "contradictsScenario": true, "standing": "wrong", "reason": "Ten calls cover 0.5 percent of 2,000 members, and five friends give no ground for such a low rate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The test had no failure at all.", "assumptions": ["Five watched friends represent all members"], "contradictsScenario": false, "standing": "wrong", "reason": "A small group of friends with you beside them does not show what 2,000 members do alone.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

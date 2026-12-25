@@ -1,0 +1,55 @@
+{
+  "questionKey": "crHlx0PHjzOc",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI tester that sees only the screen says that sign-up makes no account, but the accounts exist. What made it think so?",
+  "inferredObjective": "The player can trace a false bug report to what the tester was able to observe, and find the missing feedback in the interface.",
+  "givenInformation": [
+    "The tester sees only the screen",
+    "Three reports say that no account is made",
+    "The same steps give you the same empty form as in the tester's pictures",
+    "The database holds your accounts and the tester's accounts"
+  ],
+  "explanationOnly": [
+    "There are twelve reports in total",
+    "The three reports are among the first four"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The accounts exist, but the page shows only an empty form after sign-up. A tester with no view of the database reads that as a failure.",
+  "confidence": 0.96,
+  "inferredConcept": "An observer with a limited view reports a failure when a system gives no feedback about a success",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It sees only the screen",
+    "you get the same empty form as in the pictures of the tester",
+    "The database holds your accounts, and also those of the tester"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The accounts were made, although the screen shows an empty form", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An empty form after a sign-up looks like a failed sign-up", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The screen is the only source of the tester, and it shows an empty form after a sign-up that worked.", "assumptions": ["The empty form is all that the page shows"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the accounts, the pictures and your own repeat of the steps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A slow save can make a new account invisible at the moment of a test.", "assumptions": ["The tester looked for the account in the data"], "contradictsScenario": true, "standing": "wrong", "reason": "The tester sees only the screen, so the time of the save does not reach it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Automated testers often act before a page finishes its load, and the form then does nothing.", "assumptions": ["The press had no effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The accounts of the tester exist, so its button press worked, and you see the same form.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI can invent details of what it saw.", "assumptions": ["The pictures do not agree with the page"], "contradictsScenario": true, "standing": "wrong", "reason": "You repeat the steps and get the same screen as in the pictures.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that agrees with the screen, the pictures and the database", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The counts \"twelve bug reports\" and \"Three of the first four\" do not help with any answer, and the reader looks for a role for them.",
+      "recommendation": "Say only that three reports of the tester state \"No account is made.\""
+    }
+  ],
+  "verdict": "keep"
+}

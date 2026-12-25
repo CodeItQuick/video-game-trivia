@@ -1,0 +1,58 @@
+{
+  "questionKey": "VDBfWLAJsSAT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One table wants to deliver work tonight and the other wants to learn and experiment. For each table, decide if the AI tool or the people write the correction of a fault that the tool found.",
+  "inferredObjective": "The player can match the amount of delegation to the aim: delegate for delivery, and do the work by hand for learning.",
+  "givenInformation": [
+    "The rules are written down, and the customer accepts every label that meets them",
+    "The tool finds and corrects a broken rule without help",
+    "Professionals at table 1 must deliver tonight",
+    "Novices at table 2 have no customer and no deadline",
+    "Novices came to learn and experiment, and professionals mostly for work"
+  ],
+  "explanationOnly": [
+    "The year of the survey"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Table 1 needs a correct result fast, and the tool gives it. Table 2 wants to learn, and a person learns more from a correction that the person writes.",
+  "confidence": 0.88,
+  "inferredConcept": "Delegate when the result is the aim, and do the work yourself when the skill is the aim.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "they must deliver tonight",
+    "with no customer and no deadline",
+    "novices came to such tools to learn and experiment"
+  ],
+  "assumedKnowledge": [
+    "People learn a skill better when they do the work themselves"
+  ],
+  "assumptions": [
+    { "text": "A correction by the tool is good enough for table 1", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The novices want to learn how to write or repair code, and not how to work with the AI tool", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the novices at table 2 want to learn" },
+    { "text": "To write the correction by hand teaches more than to watch the tool", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The novices want to learn and experiment with the AI tool itself, so they let it write the correction and study what it does", "answer": "A", "removedByText": false, "resolvedBy": "Words that say that the novices want to learn to correct code themselves" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both tables came to use an AI tool that corrects faults without help. The novices experiment with that tool, so its correction is part of what they explore.", "assumptions": ["To learn means to learn the tool"], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits only if the skill to learn is the use of the tool. The contrast of the two aims suggests a different answer for each table.", "resolvedBy": "Words that name the skill that the novices want to learn" },
+    { "answer": "B", "argument": "Professionals can write code and carry the responsibility, while novices need the help of the tool.", "assumptions": ["Ability and not aim decides who writes"], "contradictsScenario": true, "standing": "wrong", "reason": "The question makes the aim decide, and hand work slows the table with the deadline.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who writes the correction understands it, which is good at each table.", "assumptions": ["Table 1 has time and needs the understanding"], "contradictsScenario": true, "standing": "wrong", "reason": "Table 1 must deliver tonight, and the customer accepts any label that meets the rules.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The table with a deadline takes the fast correct result, and the table that learns does the exercise.", "assumptions": ["The novices want to learn to correct code"], "contradictsScenario": false, "standing": "defensible", "reason": "It serves the two different aims in the most natural reading of the survey.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Novices came to such tools to learn and experiment\" does not say what they want to learn. If they want to learn how to work with the AI tool, they let it write the correction, and answer A fits. Answer D needs them to want to learn to correct code themselves.",
+      "recommendation": "Add the object of the learning, for example that the novices want to learn how to correct code themselves."
+    }
+  ],
+  "verdict": "reword"
+}

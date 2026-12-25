@@ -1,0 +1,13 @@
+{
+  "questionKey": "4KedSUosUBFG",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives read the study result as evidence that a warning does not make people find faults, and so does not replace a check. The player says what a shown result contradicts, so evidence-interpretation fits. The setup gives the result, so no knowledge of the study is necessary. The weak part is the key, which is the shown result with the opposite sign.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The setup says that people \"were warned\" and \"still missed critical flaws\". The key says that a manager who \"gets the warning notices the critical flaws\". The key reverses the stated result in almost the same words, and the other answers bring in trust, an ignored warning or programming skill. A player can match the words and does not have to conclude that a check is still necessary.",
+      "suggestedFix": "Keep the setup, and ask what the result leaves open or missing in the plan of the colleague, so that the key is a consequence, such as a check with a visible result, and not the reversed sentence of the setup."
+    }
+  ]
+}

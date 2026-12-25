@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "sameConcept": true,
+      "reason": "Both objectives are about packages that stay on a shared computer and hide the same fault in later apps. The question asks for the effect on the list, which is the visible result of the hidden packages. The answers are results of a stated procedure, so prediction fits. The player reasons from \"installs the package for the whole computer\" and \"many of them use the same packages\", and the study numbers are not necessary for the answer.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to decide on one more attempt from what the last attempt showed, and not from the count of failures. The text tests this with an error text that names an unknown file and a guide that permits exceptions. The answers are actions under the limits of a case, so practical application fits. The setup gives the study result, and the wrong answers fall on their reasons.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dAYV4OjjbKBP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Text is readable only when its color differs enough from what is behind it, and a tester who can read it does not prove that everybody can.",
+    "situation": "A travel site puts white captions directly on photos that hotels upload. The designer approved the captions on one photo of a dark forest. Hotels will also upload photos of snow and of white beaches.",
+    "action": "Do not depend on the approved photo. Put a dark panel behind each caption, so that the difference in color stays large for each photo, and measure it.",
+    "difference": "The task is to choose a design before the content exists, and not to diagnose a complaint about a finished screen. The deciding fact is that the background changes with each upload, and not that one of two texts on the same white is paler.",
+    "stopsWhere": "It gives no advice when the color difference is large and people still cannot use the text, for example because the words are in a language that they do not know.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The problem is the small difference between the gray and the white\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The black and light gray texts, the equal size, the drivers and the testers are displayed. The evaluated tools are named as research and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the cause: the size is equal, only the color differs, and only the gray text is lost.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For small letters it says that they \"also make the order number difficult to read\". The drivers can make out that number, so size is not the problem.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sentence about \"Evaluations of five AI design tools in 2025 and three AI website builders in 2024\" stays with the three problem types in the claim. The release advice follows as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the number of the tools and the year of each evaluation, and it makes no statement about all generated screens.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"check the contrast of each text\" before a release and not to trust only testers who can read it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The colors, the size and the success of the testers are in the setup. That the drivers look at the screen follows from \"can make out the order number\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the evaluations found these problems and does not say why the tools produce them. The reason about the testers concerns the scenario.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule about text color and background. The second gives the deciding fact, that only the color differs.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the difference from the background decides how to place captions on photos that are not known yet.", "suggestedFix": "" }
+  ]
+}

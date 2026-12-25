@@ -1,0 +1,104 @@
+{
+  "questionKey": "wj26Wt094bWT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two generated pay pages agree because both follow the overtime rule that I remembered. Which further figure for the same week can reveal that the remembered rule itself is wrong?",
+  "inferredObjective": "The player can choose a check that does not depend on the request when the request itself can be the source of the error.",
+  "givenInformation": [
+    "The overtime rule was written from memory.",
+    "Both AI tools received the same request.",
+    "Each page prints its rule, and both rules match the request.",
+    "Both pages show 640 euros for the same week."
+  ],
+  "explanationOnly": [
+    "The exact amount of 640 euros"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The contract is the only listed source that does not come from the remembered rule. Each other amount repeats the rule of the request, so it agrees also when that rule is wrong.",
+  "confidence": 0.98,
+  "inferredConcept": "Agreement between results that share one source does not test that source. An independent authority does.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "from memory",
+    "send this request to two AI tools",
+    "both match your request"
+  ],
+  "assumedKnowledge": [
+    "The contract of an employee sets the overtime rule."
+  ],
+  "assumptions": [
+    {
+      "text": "Both pages took their rule from the same remembered text.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The contract, and not the memory of the owner, sets the correct overtime rule.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for an amount that finds a calculation fault in the pages, and not a wrong rule.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says \"the rule in both pages is wrong\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A third tool is one more separate implementation, and a different amount would raise a doubt.",
+      "assumptions": [
+        "The third tool uses a rule from another source than the request."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer says that the tool calculates from the same request, so it repeats a wrong rule."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The payroll office starts from the contract, which holds the real rule. A different amount for the same week exposes the remembered rule.",
+      "assumptions": [
+        "The contract holds the correct rule."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only amount whose source is independent of the request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A calculation by hand uses no AI, so it is a real check of the software.",
+      "assumptions": [
+        "The fault is in the arithmetic and not in the rule."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hand calculation uses the rule from the request, which is the thing in doubt.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Tests contain expected amounts, and a mismatch with a test normally shows a fault.",
+      "assumptions": [
+        "The tool had another source for the expected amounts."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool knows the rule only through the request, so its expected amounts carry the same rule.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

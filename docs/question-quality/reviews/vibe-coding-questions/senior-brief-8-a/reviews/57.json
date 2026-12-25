@@ -1,0 +1,94 @@
+{
+  "questionKey": "BE+Wgomd9HXy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A function wrongly keeps the old holiday rule. If you replay last year's trips and compare with what customers paid then, where will the numbers differ?",
+  "inferredObjective": "The player can predict that historical data cannot reveal a fault when that data follows the same outdated rule as the code.",
+  "givenInformation": [
+    "A fare is double on a holiday",
+    "Until December the harbor of arrival counted, and since January only the harbor of departure counts",
+    "The function and its tests use the harbor of arrival",
+    "The comparison uses the correct fares paid last year",
+    "The basic fares did not change"
+  ],
+  "explanationOnly": [
+    "All tests pass"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Last year the harbor of arrival counted, and the function counts the same harbor. With equal basic fares, both sides agree for every trip.",
+  "confidence": 0.93,
+  "inferredConcept": "A check against reference data finds no fault when the reference and the code share the same outdated rule.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Until December, a holiday at the harbor of arrival counted",
+    "Both count a holiday at the harbor of arrival",
+    "the correct fares that customers paid last year"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The January of the new rule is the January of the current year, so all trips of last year used the old rule",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"Until December\" next to \"last year\", and \"Since January\" for the rule of now"
+    },
+    {
+      "text": "The function has no other fault",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is between the function and the rule that applies now",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"the correct fares that customers paid last year\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The function has the wrong harbor, so it must differ from the correct fare when exactly one harbor has a holiday.",
+      "assumptions": ["The correct fares follow the new rule"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The fares of last year follow the old rule, which the function also uses.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The function misses the holiday at departure, so it charges the single fare where the double fare is due.",
+      "assumptions": ["A holiday at departure counted last year"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Last year customers paid the single fare for these trips, and the function gives the same.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The function and last year's customers followed one and the same rule, with the same basic fares.",
+      "assumptions": ["All trips of last year came before the change"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Equal rules and equal basic fares give equal results for every trip.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The function doubles a fare for a holiday at arrival, which is wrong under the present rule.",
+      "assumptions": ["The comparison uses the present rule"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Customers also paid double for these trips last year.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

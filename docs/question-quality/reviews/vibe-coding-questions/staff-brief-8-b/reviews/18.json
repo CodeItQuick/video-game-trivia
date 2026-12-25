@@ -1,0 +1,95 @@
+{
+  "questionKey": "sRhnlwBuLgyG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You will send an app without its settings file to a dentist. Which test shows all the packages and settings that are absent on the dentist's side?",
+  "inferredObjective": "The player can design a test that copies exactly what the recipient has, with no help from the machine or the files of the builder.",
+  "givenInformation": [
+    "The app reads a service key from a settings file that you made by hand.",
+    "The dentist gets the other files, but not the settings file.",
+    "The faults to find are missing packages and missing settings."
+  ],
+  "explanationOnly": [
+    "The study of 300 apps, the third that failed and the half with missing packages or settings.",
+    "The app sends reminders by text message."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An empty laptop has no packages from you, and \"nothing else\" leaves out the settings file. Both kinds of gap show.",
+  "confidence": 0.97,
+  "inferredConcept": "To find hidden dependencies, reproduce the environment of the receiver exactly and add nothing.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "You will send a dentist the other files, but not the settings file",
+    "each package and each setting that the dentist will miss"
+  ],
+  "assumedKnowledge": [
+    "A new folder on the same laptop still has access to the packages that are installed there."
+  ],
+  "assumptions": [
+    {
+      "text": "The laptop of the dentist has none of the needed packages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "You repeat the start after each fault, because one start often stops at the first missing part.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It gives the app exactly what the dentist gets, on a machine that helps with nothing.",
+      "assumptions": ["You continue until the app starts."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check in which both the packages and the settings file are absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A new folder leaves the settings file behind and is quick to make.",
+      "assumptions": ["Packages belong to the folder and not to the laptop."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Packages and settings that are installed on your laptop stay available, so a missing package can stay hidden.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The empty laptop shows each missing package, and the app needs its key to run far enough.",
+      "assumptions": ["You already know that the key is missing."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The dentist does not get the settings file, so its presence hides the missing setting.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A second agent can read the code and list imports and settings that the files do not supply.",
+      "assumptions": ["The agent finds every gap from reading."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A review of files gives an opinion, and a real start under the conditions of the dentist gives evidence.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"In a 2026 study, 300 apps from coding agents started in clean environments. About a third failed.\" add no fact that the answer needs. The question itself names the packages and the settings.",
+      "recommendation": "Move the numbers of the study to the explanation, and keep one sentence that names the kind of fault."
+    }
+  ],
+  "verdict": "keep"
+}

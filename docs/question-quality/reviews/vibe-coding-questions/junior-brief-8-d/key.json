@@ -1,0 +1,770 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Separate Customers"
+      ],
+      "intent": {
+        "learningObjective": "Choose the test for a condition that a second customer adds and the demo did not contain.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds apps with AI tools",
+        "requiredKnowledge": [
+          "a database can hold the data of several customers",
+          "a generated app can lack a rule that no prompt named"
+        ],
+        "essentialContext": [
+          "Decisive clue: one school used the demo, and a second school joins in the same database",
+          "the prompts talked about one school",
+          "the list shows the names of pupils"
+        ],
+        "misconceptionTested": "a sign-in that worked in the demo also keeps two customers apart",
+        "evidenceClaimIds": [
+          "vibe_coding-52"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A sign-in that refuses strangers protects one school from the other.",
+            "whyPlausible": "A refused password does protect the names of pupils from strangers.",
+            "whyIncorrect": "Teachers of both schools have a correct password, and this risk existed with one school too.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A list that holds each expected class is a correct list.",
+            "whyPlausible": "Missing classes are the fault that a teacher reports first.",
+            "whyIncorrect": "Both schools share the database, so a complete list can also hold classes of the other school.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Private data is safe when the page needs a sign-in.",
+            "whyPlausible": "An open page is a common and serious fault.",
+            "whyIncorrect": "The page had this risk with one school, and the new teachers do sign in.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Rounding Rules"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose two different results of one request as a choice that the request left open.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "how to round an amount to whole cents",
+          "how to calculate 10% of an amount"
+        ],
+        "essentialContext": [
+          "Decisive clue: one page adds a tax of whole cents to each line, and the other page adds one tax below the last line",
+          "both pages come from the same request, which names only the rate of 10%",
+          "both invoices have three lines of $1.16"
+        ],
+        "misconceptionTested": "if two results of one request differ, one of the two pages has a calculation error",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The lower total is the one with something missing.",
+            "whyPlausible": "A page can skip a line, and then its total is too low.",
+            "whyIncorrect": "The tax of one line is about 12 cents, and the totals differ by one cent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A tax of $0.12 on $1.16 proves a rate above 10%.",
+            "whyPlausible": "Twelve cents is a little more than 10% of $1.16.",
+            "whyIncorrect": "Ten percent of $1.16 is 11.6 cents, and that amount rounds to 12 cents.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A difference of one cent always comes from inexact decimal numbers.",
+            "whyPlausible": "Programs do store some decimal numbers inexactly.",
+            "whyIncorrect": "Three times $0.12 is $0.36, so the total of $3.84 is an exact sum of the amounts on the page.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "intent": {
+        "learningObjective": "Interpret what one test with a failing file shows from what it leaves open.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "two files can differ in size and in type"
+        ],
+        "essentialContext": [
+          "Decisive clue: the scan gives the same error on your computer, which accepts your photo",
+          "the scan opens normally",
+          "both scans come from one model of scanner"
+        ],
+        "misconceptionTested": "the thing that two failures share is the thing that is broken",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The thing that both failures share is broken.",
+            "whyPlausible": "The scanner is the one thing that both customers have in common.",
+            "whyIncorrect": "The scan opens normally, so your app can be the part that handles it wrongly.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One failing scan stands for all scans.",
+            "whyPlausible": "Files from different scanners do have a lot in common.",
+            "whyIncorrect": "Both scans come from one model, and nobody tried a scan from another one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A failing test also names the property of the file that matters.",
+            "whyPlausible": "Many apps do refuse a file that is too large.",
+            "whyIncorrect": "The test compared a photo with a scan, and the two can differ in size and in type at the same time.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Input Values"
+      ],
+      "intent": {
+        "learningObjective": "Choose the missing fact that lets the AI repeat a wrong calculation.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a program calculates a total from the values that a person enters",
+          "a rental price depends on values such as the days"
+        ],
+        "essentialContext": [
+          "Decisive clue: the total comes from a form, and the message holds only the two totals",
+          "the AI can read the code"
+        ],
+        "misconceptionTested": "the AI wrote the code, so a picture of the wrong result is enough",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The details of the device complete each fault report.",
+            "whyPlausible": "These details do help with a fault in the layout, and many report forms ask for them.",
+            "whyIncorrect": "The code calculates the total from the values of the form, and these details do not hold them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More wrong results show how the code made the first one.",
+            "whyPlausible": "Several examples do show a pattern when their values are known.",
+            "whyIncorrect": "The new pictures show totals too, so the AI still does not know what went in.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A suspected line of code replaces the facts of the fault.",
+            "whyPlausible": "A pointer to a line does make the search shorter if the suspicion is right.",
+            "whyIncorrect": "The AI can read the code already, and it lacks the values that the code used.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "When to Split"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a tool that gains from a split from a tool that one look can check.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "an average is calculated from several marks before a page can use it"
+        ],
+        "essentialContext": [
+          "Decisive clue: the plan has its value when a mistake can come from more than one part",
+          "the names and the pairs are on one screen",
+          "the page has one input and one output"
+        ],
+        "misconceptionTested": "a tool needs a split when it has more data, more users or more screens",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More data makes a task into several parts.",
+            "whyPlausible": "A longer list does take more time to read.",
+            "whyIncorrect": "The page does the same one step, and the names and pairs are still on one screen.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More users make a split necessary.",
+            "whyPlausible": "More users do make a mistake more important.",
+            "whyIncorrect": "Each teacher still sees the names and the pairs together, so no step is hidden.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each new wish for the page is a part that needs its own request and check.",
+            "whyPlausible": "The projector does add something to the request.",
+            "whyIncorrect": "Large text changes only the look, and a mistake in it is visible on the same screen.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "intent": {
+        "learningObjective": "Interpret two passed checks of separate parts when the joined parts give a wrong result.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "the order of the alphabet",
+          "a program can sort words by the alphabet"
+        ],
+        "essentialContext": [
+          "Decisive clue: the chart check used 01 to 12, and the import lists month names",
+          "the joined chart starts with April, August and December",
+          "the import lists the months in order, and neither part changed"
+        ],
+        "misconceptionTested": "parts that pass alone also work together, so a failure means that a check was wrong",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong order in the output comes from a wrong order in the input.",
+            "whyPlausible": "The chart was correct before it received the data of the import.",
+            "whyIncorrect": "The import lists January to December, and the new order follows the alphabet.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A part that passed and now fails is a part that changed.",
+            "whyPlausible": "A change does often break a part that worked.",
+            "whyIncorrect": "You changed neither part. Only the form of the months that reach the chart is different.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "If the whole fails, one of the checks of its parts was wrong.",
+            "whyPlausible": "Both parts passed, and the page is still wrong.",
+            "whyIncorrect": "The import did list the months in order, and the chart did sort 01 to 12 correctly.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Build Results"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a successful build of an app that nobody started on a phone.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a build turns code into an app that a phone can install",
+          "a build does not use the functions of the app"
+        ],
+        "essentialContext": [
+          "Decisive clue: nearly all of the apps built without an error, and about half completed their task",
+          "one of the tested models wrote the app for the same phone system",
+          "nobody installed the app on a phone"
+        ],
+        "misconceptionTested": "a build without an error shows that the functions of the app work",
+        "evidenceClaimIds": [
+          "vibe_coding-98"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The build tool tries the functions of the app.",
+            "whyPlausible": "A build does stop at some faults in the code.",
+            "whyIncorrect": "About half of the apps did not complete their task, and nearly all of them built without an error.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A share of successful apps is a result of the good build.",
+            "whyPlausible": "The number is real, and it is about apps from the same models.",
+            "whyIncorrect": "Nearly each app built, so the share is about the same with and without the news of a good build.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A build report with all warnings shows if a function works.",
+            "whyPlausible": "Warnings do point at some risks in the code.",
+            "whyIncorrect": "Nobody installed the app, and a warning about code is not a purchase on a phone.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "AI Bug Reports"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a list of checked reports to judge a release plan that drops unchecked reports of an AI tester.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a bug report can be false",
+          "one report does not change if another report is true"
+        ],
+        "essentialContext": [
+          "Decisive clue: one of the four checked reports is a real bug",
+          "three of the four checked reports are false",
+          "nobody checked the last eight reports"
+        ],
+        "misconceptionTested": "A tester that is often wrong gives reports with no value.",
+        "evidenceClaimIds": [
+          "vibe_coding-76"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A second answer of the AI tester makes its report reliable.",
+            "whyPlausible": "A person often confirms a doubtful report with its author.",
+            "whyIncorrect": "The same tester wrote three false reports, so its word does not decide the last eight.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A small number of checks shows nothing about a tester.",
+            "whyPlausible": "Four checks are too few to know the exact share of false reports.",
+            "whyIncorrect": "You saw three false reports, and one is enough to know that the tester can be wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A run of false reports makes a true one due.",
+            "whyPlausible": "A list feels as if its real bugs must be somewhere.",
+            "whyIncorrect": "The three false reports say nothing good about the last eight, which nobody checked.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Benchmark Fit"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the repair work of a whole app from a score on whole apps, and not from a puzzle score.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a benchmark gives each tool the same tasks and a score",
+          "a short coding puzzle is much smaller than a whole app"
+        ],
+        "essentialContext": [
+          "Decisive clue: the model scored no more than 45 percent on tests of what whole apps do",
+          "the 99 percent is for short coding puzzles",
+          "you want a complete rental app"
+        ],
+        "misconceptionTested": "a tool with an almost perfect score on puzzles builds an almost perfect app",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A score on short puzzles describes each kind of code.",
+            "whyPlausible": "The 99 percent is the highest number, and a whole app does contain many small functions.",
+            "whyIncorrect": "The 99 percent is for short puzzles, and the question asks about an app that goes as in RAL-Bench.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The middle of two scores is the safest estimate.",
+            "whyPlausible": "Both scores are about the same model, so an average looks fair.",
+            "whyIncorrect": "Only one of the two scores comes from whole apps, and the rental app is a whole app.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A score below half means that almost nothing works.",
+            "whyPlausible": "An app with many failed tests does feel completely broken.",
+            "whyIncorrect": "A score near 45 percent means that a large part of the tests passed.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much of a session goes to faults, to see what a note for the next session lacks.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who studies programming and builds apps with AI",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 20"
+        ],
+        "essentialContext": [
+          "Decisive clue: 61 percent of the prompts of the students were debugging requests",
+          "you plan 20 prompts",
+          "the note lists no open faults"
+        ],
+        "misconceptionTested": "a note with the decisions covers most of the next session",
+        "evidenceClaimIds": [
+          "vibe_coding-92"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Faults are a small extra beside the real work.",
+            "whyPlausible": "A plan for a session usually names features and not repairs.",
+            "whyIncorrect": "The study counted 61 percent, and 4 of 20 is only 20 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The larger share belongs to work that is not debugging.",
+            "whyPlausible": "8 is close to the 39 percent that remain, so the two parts are easy to exchange.",
+            "whyIncorrect": "The 61 percent are the debugging requests, and 8 of 20 is the other part.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Almost all work with an AI app builder is repair.",
+            "whyPlausible": "A bad day with an AI tool does feel like that.",
+            "whyIncorrect": "16 of 20 is 80 percent, and the study counted 61 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "intent": {
+        "learningObjective": "Choose a first project whose wrong results the builder can see without help.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a page for wages must follow the rules for overtime pay"
+        ],
+        "essentialContext": [
+          "Decisive clue: Rosa sets the opening hours herself, and the accountant who works out the wages is away",
+          "new rules for overtime pay start this month",
+          "she uses the page this month"
+        ],
+        "misconceptionTested": "an AI tool that writes and explains the code replaces the person who knows the subject",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A page that repeats old results also gives correct new ones.",
+            "whyPlausible": "Known results are a good test when the rules stay the same.",
+            "whyIncorrect": "The overtime rules change this month, so the old wages do not show a mistake in the new rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who gets an explanation of the code can judge its result.",
+            "whyPlausible": "An explanation does help a beginner to follow the code.",
+            "whyIncorrect": "The accountant works out the wages, so Rosa cannot tell if an explained rule is the right one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The approval of the tool is a better check than the look of a beginner.",
+            "whyPlausible": "The tool knows more about code than Rosa does.",
+            "whyIncorrect": "Rosa sets the hours, so she is the one who knows if the card is right.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Steps in Sentences"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many wrong queries remain when a person checks explained steps.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 200"
+        ],
+        "essentialContext": [
+          "Decisive clue: with the explained steps, people got 85 percent of the queries right",
+          "the old result was 48 percent",
+          "the plan expects the same result for 200 queries a month"
+        ],
+        "misconceptionTested": "When a person can see each step, almost no error remains.",
+        "evidenceClaimIds": [
+          "vibe_coding-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Visible steps let a person find almost each error.",
+            "whyPlausible": "The step from 48 to 85 percent is large.",
+            "whyIncorrect": "At 85 percent right, 15 percent of the queries are still wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The explained steps do not change the number of errors.",
+            "whyPlausible": "About half of the queries were wrong at 48 percent.",
+            "whyIncorrect": "The plan uses the new tool, and its result is 85 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The 85 percent is the share of errors.",
+            "whyPlausible": "The number 170 is 85 percent of 200.",
+            "whyIncorrect": "The 85 percent counts the queries that people got right.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Shared Decisions"
+      ],
+      "intent": {
+        "learningObjective": "Choose the place for a decision that every chat can see, and not only one chat or one person.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds apps with AI",
+        "requiredKnowledge": [
+          "what a shared file is"
+        ],
+        "essentialContext": [
+          "Decisive clue: a chat sees its own messages and the shared notes file, and nothing else",
+          "four chats need the rule",
+          "only the chat of Mia has the rule now"
+        ],
+        "misconceptionTested": "a decision that one chat knows is known to the project",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "If the builders know the rule, their chats know it too.",
+            "whyPlausible": "A message to the team is the normal way to share a decision.",
+            "whyIncorrect": "A chat does not see a message between people, so three more steps are necessary.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The problem is only in the chat that made the wrong pages.",
+            "whyPlausible": "It does correct the next pages that you build.",
+            "whyIncorrect": "The two new chats do not see the messages of your chat.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The AI learns the rule from corrected pages.",
+            "whyPlausible": "A person does learn a format from good examples.",
+            "whyIncorrect": "A chat sees its messages and the notes file, and it does not see the pages.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Picture Descriptions"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many faults a clean report of an automatic checker can hide.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who builds apps with AI tools",
+        "requiredKnowledge": [
+          "how to turn a total into an average for each page"
+        ],
+        "essentialContext": [
+          "Decisive clue: the study found 541 hidden faults in 300 pages",
+          "the site has 20 pages",
+          "the checker cannot see these faults",
+          "the pages are like those in the study"
+        ],
+        "misconceptionTested": "a report with no faults shows that no user meets a barrier",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A checker that reports no faults shows that there are none.",
+            "whyPlausible": "The checker does find some types of faults without help.",
+            "whyIncorrect": "The 541 faults are of a type that such checkers cannot see.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The average of the study is the number for the complete site.",
+            "whyPlausible": "The calculation of 541 divided by 300 does give almost 2.",
+            "whyIncorrect": "That is the number for one page, and the site has 20 pages.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The total of a study applies to a site of each size.",
+            "whyPlausible": "The number 541 is the clearest number in the text.",
+            "whyIncorrect": "The total comes from 300 pages, and the site has only 20.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

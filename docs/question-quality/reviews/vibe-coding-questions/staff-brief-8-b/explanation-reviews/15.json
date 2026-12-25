@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AyX8BFyKV5GP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A thing that was put in one place is not visible to a process that looks in another place, and a working case beside the failing one shows which difference matters.",
+    "situation": "Two developers set the same API key for a background job. The job works for one and reports \"no API key\" for the other. The first set the key in the settings of the job service. The second set it in her own terminal window, and the service starts the job.",
+    "action": "Compare the two setups, see that the key was set where the service does not look, and set it in the settings of the service.",
+    "difference": "The task is to supply a secret to a scheduled job. The deciding fact is the scope of an environment setting, and no package, install step or language version is involved.",
+    "stopsWhere": "It gives no answer when the failing and the working case differ in many ways at once, or when no working case exists. Then the comparison does not isolate one place.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the install can use one version and the start the other, and that \"the install succeeds and the app still misses chart-kit\". That is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two laptops, the versions and the error of the setup. It refers to the other causes by their content, such as a list that left out chart-kit.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: each Python version \"keeps its own packages\", so a package installed for one version is absent for the other.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "An incomplete package list is the usual suspect for this error. The text rules it out, because the app on the new laptop of Mia \"would stop too\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study. The conclusions come from the comparison of two computers.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence claim, there is no research limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare a computer that works with one that fails, and to \"name the version in both commands\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two versions of Leo, their separate packages, the new laptop and the single version of Mia are already in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is for the failure in the scenario, from how Python stores packages. No research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that an installed package \"is not always in the place where the app looks\", and then states that Leo has two versions with separate packages.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the wrong place also explains an API key that a scheduled job cannot see.", "suggestedFix": "" }
+  ]
+}

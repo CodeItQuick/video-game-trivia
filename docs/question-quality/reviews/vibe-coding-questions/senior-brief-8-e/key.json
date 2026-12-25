@@ -1,0 +1,338 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202562635",
+  "questions": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Size Of A Split"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the length of a chain of calculations, to judge if a test result applies.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a typed number is not a calculation"
+        ],
+        "essentialContext": [
+          "Decisive clue: in a chain, each calculation uses the result of the one before",
+          "the results got worse when a spreadsheet chained more than a few calculations",
+          "one formula for each swimmer picks the best of three typed times",
+          "one last formula adds the 40 best times"
+        ],
+        "misconceptionTested": "a spreadsheet with many formulas is a long chain",
+        "evidenceClaimIds": [
+          "vibe_coding-99"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The number of formulas is the length of the chain.",
+            "whyPlausible": "The spreadsheet does have 40 formulas for the swimmers and one for the sum.",
+            "whyIncorrect": "The 40 formulas do not use each other. Only the last formula uses the result of another one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each typed time is a step in the chain.",
+            "whyPlausible": "Three times and one formula belong to each swimmer.",
+            "whyIncorrect": "The coach types the three times, so they are not the results of calculations.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each filled cell makes the chain longer.",
+            "whyPlausible": "The spreadsheet has 120 typed times and 41 formulas, and a large sheet looks difficult.",
+            "whyIncorrect": "A chain counts calculations that use the result before them, and most cells stand side by side.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Expected Results"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the correction work before a release from the share of wrong expected results in a similar case.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a test case compares the app with an expected result",
+          "how to apply a share to another total"
+        ],
+        "essentialContext": [
+          "Decisive clue: a reviewer corrected 17 of 78 cases, and your app has 240 cases",
+          "you plan with the same share",
+          "the expert corrects five cases a day"
+        ],
+        "misconceptionTested": "a test suite that passes completely leaves no correction work before the release",
+        "evidenceClaimIds": [
+          "vibe_coding-19"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A case that passes has a correct expected result.",
+            "whyPlausible": "A full pass does look like the end of the test work.",
+            "whyIncorrect": "In the published case all 78 cases passed too, and 17 expected results still needed a correction.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The number of corrections stays 17 for each app.",
+            "whyPlausible": "Seventeen corrections at five a day do take about three days.",
+            "whyIncorrect": "Your app has 240 cases and not 78, so the same share gives about 52 corrections.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "One wrong expected result makes each case a correction.",
+            "whyPlausible": "The expert does need to read each of the 240 cases.",
+            "whyIncorrect": "The reviewer corrected 17 of 78 cases, and the five a day count only the corrections.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Bug Reports"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a reported fault does not happen in a check by hand.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "parts of a page can become ready at different times"
+        ],
+        "essentialContext": [
+          "Decisive clue: the same tester gets no reaction after one second, and it gets the form after 20 seconds",
+          "you read the page before you press the button",
+          "nobody changed the page"
+        ],
+        "misconceptionTested": "a reported fault that you cannot repeat is a false report",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A difference between a tester and a person comes from who presses the button.",
+            "whyPlausible": "Some pages do block programs.",
+            "whyIncorrect": "The same tester opens the form when it presses the button after 20 seconds.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A report that you cannot repeat is invented.",
+            "whyPlausible": "AI testers do send false reports.",
+            "whyIncorrect": "The videos show the press after one second, and you did not try a press that early.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A fault that only one side sees comes from its browser.",
+            "whyPlausible": "Some faults do occur in only one browser.",
+            "whyIncorrect": "In the other videos, the button works for the same tester.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Two Kinds of Knowledge"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a fault that one person can judge from a fault that needs the knowledge of two people.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "a crack size of zero means the lowest risk in a list that sorts by crack size",
+          "a test of a login shows if a person gets in without a password"
+        ],
+        "essentialContext": [
+          "Decisive clue: the code counts an empty size as zero, and inspectors leave the size empty when ice hides a crack",
+          "the two never talk about empty sizes",
+          "the inspector compares 20 bridges with cracks from wide to narrow",
+          "the developer tests the login and the saving"
+        ],
+        "misconceptionTested": "a careful check of each part by its own expert covers the whole app",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A comparison by hand does not show a wrong order.",
+            "whyPlausible": "The order by risk is the hardest part of the list to judge.",
+            "whyIncorrect": "The inspector compares narrow and wide cracks herself, and she sees a wrong order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Lost data stays hidden from both people.",
+            "whyPlausible": "The inspector looks at the order, so a missing bridge can escape her.",
+            "whyIncorrect": "The developer tests the saving, so he looks for a bridge that disappears.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Nobody in a team of two looks at who can open the list.",
+            "whyPlausible": "Open access is a common fault that a subject expert does not see.",
+            "whyIncorrect": "The developer tests the login, and that test shows if a stranger gets in.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a starting app to which a result on extending an app applies.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "an app is not stable while a person changes how it stores data"
+        ],
+        "essentialContext": [
+          "Decisive clue: the reference app in the benchmark was stable",
+          "one list had no change for a year, and the three others still change",
+          "each club uses the same model for the addition"
+        ],
+        "misconceptionTested": "an app that works is a good base, also while it changes",
+        "evidenceClaimIds": [
+          "vibe_coding-16"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A small base is the easiest one to extend.",
+            "whyPlausible": "A small list does have less code to read.",
+            "whyIncorrect": "The storage of this list changes during the plan, so the base is not stable.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The newest code is the best base.",
+            "whyPlausible": "New code does often follow newer habits.",
+            "whyIncorrect": "The last page is a few hours old, so nobody knows if the list is stable.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A large and active list is the safest base.",
+            "whyPlausible": "Much work on a list does show that people care about it.",
+            "whyIncorrect": "New pages each week make the base move while the model builds on it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Limits of Expertise"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that the subject knowledge of the builder did not cover.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "some countries write a decimal with a comma, and the United States uses a point",
+          "25 is ten times 2.5",
+          "a clash between two visitors depends on the moment"
+        ],
+        "essentialContext": [
+          "Decisive clue: the box shows \"2,5\", and the result is ten times too high",
+          "the teacher in Boston checked half feet, and each result matched",
+          "the wrong result comes back each time",
+          "the results of the student for 2 feet and 3 feet are correct"
+        ],
+        "misconceptionTested": "correct results for the expert mean correct results for each visitor",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong result for a half foot comes from the formula.",
+            "whyPlausible": "The student gets correct results for whole numbers and a wrong one between them.",
+            "whyIncorrect": "The teacher checked depths with half feet, and each result matched.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Rounding can produce a large mistake in a result.",
+            "whyPlausible": "Rounding is a common cause of small differences in a conversion.",
+            "whyIncorrect": "The result is ten times too high, and rounding to two decimals changes only the last digit.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A fault that only another visitor sees comes from use at the same moment.",
+            "whyPlausible": "The teacher checked alone, so she did not test two visitors.",
+            "whyIncorrect": "The same wrong result comes back each time, and only for this one number.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the limited conclusion that one test with the failing file permits. The blind reviewer names the method, a change of computer with the same file, and the author names the result and its limit. The text tests this: the test separates the file from the customers' computers, and it leaves the size, the type and other scanners open.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The question asks \"What does your own test with the scan add to the report for the AI?\", and each answer is a conclusion from that one result, for example \"The fault comes with the file, and not with their computers\". The player says what the shown result supports and no more. The player does not show how a general idea works or where it stops.",
+          "suggestedFix": "Change the assessment type to evidence-interpretation. The question text can stay."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "sameConcept": true,
+      "reason": "Both objectives ask why two parts fail together after each one passed alone. The blind reviewer states the specific cause, a check with a different format from the real input, which is a narrower statement of the same concept. The player goes from the order April, August, December back to month names that the chart check never used, so diagnosis fits. The alphabet knowledge that this needs is in the written knowledge.",
+      "flags": []
+    }
+  ]
+}

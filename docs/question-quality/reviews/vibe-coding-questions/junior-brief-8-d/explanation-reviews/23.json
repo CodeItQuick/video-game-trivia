@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AsQPyBpn6xaj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Code makes a result from its input, so a report of a wrong result needs the input, the result and the expected result.",
+    "situation": "A generated mail filter put a message from a supplier in the spam folder. You have a screenshot of the folder with only the number of messages. The AI can read the filter rules.",
+    "action": "Send the sender, the subject and the text of that message, say that it went to spam, and say that it belongs in the inbox. After the repair, send the same message through the filter again.",
+    "difference": "The code sorts a text and calculates no amount. The missing fact is the content of a message that arrived, and not values that you typed in a form.",
+    "stopsWhere": "It is not sufficient when the same input gives different results, for example when two people save at the same moment. The input then does not repeat the fault, and the order of events is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with \"the daily price, the days and the discount, the AI can follow the same calculation\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two totals, the form, the 90 euros, the browser, the other invoices and the suspicion are all displayed in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that \"The code turns the values of the form into a total\" while the message holds only totals, so the input is the missing part.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the suspected code it says that \"nobody can check that line without the values\", so a player sees why the suspicion does not replace the input.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no research, only how a calculation in code works.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` holds no claim, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Send what went in, what came out and what you expected\" is a usable rule for each report, and it adds a repeat of the values after the repair.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that a form was filled in, that the picture shows nothing else and that the AI can read the code. The names of the form values are displayed in the marked answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding from research occurs in it, so no cause is claimed for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the idea, code turns form values into a total, to the deciding fact that the message holds only the two totals.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Input, output and expectation also decide what to send about a wrongly sorted message, where there is no calculation.", "suggestedFix": "" }
+  ]
+}

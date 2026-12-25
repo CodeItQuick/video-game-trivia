@@ -1,0 +1,7 @@
+{
+  "questionKey": "mvHeWTKlmBT3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives give the short time of an expert to the faults that only this expert can see. The question asks for exactly that, with \"mistakes that the developer cannot notice\". The player chooses an action in a 20-minute limit, so practical-application fits.",
+  "flags": []
+}

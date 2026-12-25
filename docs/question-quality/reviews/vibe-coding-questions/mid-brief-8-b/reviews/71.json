@@ -1,0 +1,44 @@
+{
+  "questionKey": "ciRh9HXxz7C3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An agent scored high on tasks with exact standards, but my project has only a vague page of wishes. Which afternoon trial best predicts how the agent does on my project?",
+  "inferredObjective": "The player can see how a benchmark differs from the real job and can design a small trial that covers that difference.",
+  "givenInformation": [
+    "The office gives one page of wishes, and nobody will write exact rules.",
+    "The app has accounts, bookings and a calendar.",
+    "The best agent solved 19 of 22 benchmark tasks of 1,000 to 10,000 lines.",
+    "Each benchmark task came with a precise official standard.",
+    "One afternoon is available for the trial."
+  ],
+  "explanationOnly": ["The name SWE-AGI and its year", "The exact score of 19 of 22"],
+  "selectedAnswer": "D",
+  "selectedReason": "The benchmark already shows work from exact standards. The open point is work from a loose page of wishes, and only the bookings trial uses that input.",
+  "confidence": 0.97,
+  "inferredConcept": "A trial must reproduce the condition in which the real work differs from the published evidence.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You must build from this page, because nobody will write exact rules", "each task came with a precise official standard"],
+  "assumedKnowledge": ["A benchmark result transfers only to work with similar conditions."],
+  "assumptions": [
+    { "text": "The real app must be built from the loose page and not from a specification.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A trial on a real part of the job predicts the job better than a trial under other conditions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The bookings part gives a useful result within one afternoon.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The trial must first check that the claim of the seller is true.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"for the boat rental app\", so the check of the claim is not the goal." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A seller made the claim, and a repeat at a realistic size shows if the score is real.", "assumptions": ["The truth of the score is the main doubt."], "contradictsScenario": true, "standing": "wrong", "reason": "The repeat again supplies a precise standard, which the office does not have.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Dates and prices are where booking software fails, and twenty samples give a broad result.", "assumptions": ["Short exact puzzles resemble work on an app from wishes."], "contradictsScenario": true, "standing": "wrong", "reason": "Short puzzles state their rules and leave out the interpretation of a vague page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app needs a calendar, so this trial produces a real part of it.", "assumptions": ["The office wishes can be replaced by an official standard."], "contradictsScenario": true, "standing": "wrong", "reason": "It matches the topic of the app but keeps the precise standard, so it repeats what the benchmark already shows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It uses the real input and a real part of the app, so it tests the one condition that the benchmark skipped.", "assumptions": ["The loose input is the important difference."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial with the loose page as its input.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How closely the trial matches the conditions of the boat rental app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

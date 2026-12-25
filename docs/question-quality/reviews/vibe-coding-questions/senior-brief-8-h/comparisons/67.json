@@ -1,0 +1,7 @@
+{
+  "questionKey": "2HsB07mRxnUB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates faults that one person can judge from faults that need two people. The reviewer describes the same gap between the check of the inspector and the check of the developer, with the missing value as the example. The player shows where separate checks stop, so conceptual-understanding fits. The setup gives the zero and the ice as separate facts, and the player must combine them with the sort order.",
+  "flags": []
+}

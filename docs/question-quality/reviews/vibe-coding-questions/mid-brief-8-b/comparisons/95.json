@@ -1,0 +1,7 @@
+{
+  "questionKey": "8jEGQ2UZAjzr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks which chats receive a rule from shared notes, and the reviewer asks which sessions hold a changed rule when they read the notes only at the start. This is one concept and one task. The setup gives a start state, a change at 10:00 and the time of each read, and the player works out the state at noon, so prediction fits. The player must follow several times, but each sentence is short and the order of the events is the concept itself.",
+  "flags": []
+}

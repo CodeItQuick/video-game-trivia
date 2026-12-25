@@ -1,0 +1,7 @@
+{
+  "questionKey": "EUS1cNmCUpxi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate what a failed build shows from what a passed build shows. The reviewer states it as a general rule about necessary checks, which is the same concept in wider words. The setup supplies the test result, and the player says what each build outcome supports, so evidence interpretation fits.",
+  "flags": []
+}

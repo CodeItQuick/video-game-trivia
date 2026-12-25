@@ -1,0 +1,114 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "questions": [
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "setup": "A blind developer asked an AI coding assistant for a script that makes the table plan of a wedding. She tells you that the plan is wrong. Studies from 2025 describe barriers of blind programmers with such assistants. Two of them are to tell the assistant what they want, and to follow the result across several views. You have her request and the finished plan in front of you. She has time for one question.",
+      "question": "What do you ask her, to find out if one of these two barriers is behind her complaint?",
+      "correctAnswer": "Which guest is at the wrong table, and which table is right?",
+      "wrongAnswers": [
+        "Which part of the request was hard to put into words?",
+        "Does the assistant make the same plan if you ask again?",
+        "Which view of the plan was hard to follow, and for what reason?"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-93",
+          "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
+          "grade": "moderate",
+          "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "setup": "In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before. A swim coach wants a spreadsheet for 40 swimmers. He types three lap times for each swimmer. One formula for each swimmer picks the best time, and one last formula adds the 40 best times. A friend plans six separate requests for it.",
+      "question": "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?",
+      "correctAnswer": "A chain of 2 calculations",
+      "wrongAnswers": [
+        "A chain of 41 calculations",
+        "A chain of 4 calculations",
+        "A chain of 161 calculations"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "setup": "An AI tool built your app that suggests exercises for back pain. A wrong exercise gives no error message. All 240 test cases pass, but no expert ever read their expected results. In a published case, an app that a clinician built with AI passed all 78 of its cases. A reviewer then corrected the expected results of 17 of them. You plan with the same share for your app. After an expert reads all your cases, she can correct five a day. Patients get the app after the last correction.",
+      "question": "How long do the corrections of the expert take in your plan?",
+      "correctAnswer": "About 10 days",
+      "wrongAnswers": [
+        "No time at all",
+        "About 3 days",
+        "About 48 days"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "setup": "In a benchmark, AI models found it easier to extend a stable reference app than to build the same app from zero. Four clubs each have a member list that works. Each club wants the same AI model to add event sign-up to its list.",
+      "question": "Which club gets the most support from this result for a plan to extend its list?",
+      "correctAnswer": "The club with the oldest list, where nobody changed anything for a year",
+      "wrongAnswers": [
+        "The club with the smallest list, where a developer changes the storage this month",
+        "The club with the newest list, where the last page was finished this morning",
+        "The club with the largest list, where two people add pages each week"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "correctAnswer": "A manager who gets the warning notices the critical flaws",
+      "wrongAnswers": [
+        "A manager who reads the warning trusts the AI less",
+        "A manager who ignores the warning misses critical flaws",
+        "A manager who learns to program needs no warning"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    }
+  ]
+}

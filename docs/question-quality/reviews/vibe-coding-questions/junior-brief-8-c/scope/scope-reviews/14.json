@@ -1,0 +1,100 @@
+{
+  "questionKey": "3DTRh3WipM/R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"A cook who cannot program\" wants to build an app with an AI tool.",
+      "inEvidence": "Learners without programming knowledge, 50 learners with ChatGPT, and 36 non-major students.",
+      "standing": "match",
+      "explanation": "The cook is a beginner without programming knowledge who builds with an LLM, as the studied learners were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An app with several steps: read a photo, change the amounts, print a list. She must choose the first request.",
+      "inEvidence": "People turn a software task into requests for ChatGPT.",
+      "standing": "match",
+      "explanation": "The choice of a first request for a task with three parts is an example of the step from a task to requests that the model can act on.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The player finds the request that covers one part with a result that she can compare.",
+      "inEvidence": "Success in software development with ChatGPT, predicted by the skill to break a task into parts.",
+      "standing": "match",
+      "explanation": "The question trains the skill that the claim names. The comparison with the recipe is a condition that the question itself sets, and the text states no measured benefit of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "One part at a time is a useful first request.",
+      "inEvidence": "\"The ability to break a task into parts predicts success\".",
+      "standing": "match",
+      "explanation": "Both treat the split of a task as favorable for the person who builds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no limit of the approach.",
+      "inEvidence": "ChatGPT of 2023, an experiment that its authors call limited, and small groups. Technical expertise also predicted success.",
+      "standing": "match",
+      "explanation": "The question does not say that the split is enough for success or that expertise is not needed, so these limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which first request asks for one part whose result she can compare with the recipe?\"",
+      "inEvidence": "Moderate grade, with a prediction and not a guarantee.",
+      "standing": "match",
+      "explanation": "The question asks which request has a property. The player can read that property in the option, and no result is promised.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The text states no effect of a small first request.",
+      "inEvidence": "The skill \"predicts\" success, which is an association.",
+      "severity": "none",
+      "explanation": "The question does not say that the split makes the app work, and it has no \"because\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The cook looks for a suitable request.",
+      "inEvidence": "Scores of groups of learners predicted success.",
+      "severity": "none",
+      "explanation": "No success or failure of this cook is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "There is no statement about how often the approach works.",
+      "inEvidence": "A prediction with moderate evidence.",
+      "severity": "none",
+      "explanation": "The question identifies a request and turns no chance into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed in the setup.",
+      "inEvidence": "The claim compares people, not failed tasks of a system.",
+      "severity": "none",
+      "explanation": "The app does not exist yet, so there is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person without programming skill plans one small app.",
+      "inEvidence": "Learners and students with ChatGPT.",
+      "severity": "none",
+      "explanation": "The question stays with a beginner. It does not extend the result to professional developers or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

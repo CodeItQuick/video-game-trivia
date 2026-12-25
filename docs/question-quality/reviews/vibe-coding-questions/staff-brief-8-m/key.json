@@ -1,0 +1,118 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203367548",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Equal Scores"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why equal scores on single functions did not show a difference on a whole app.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an app consists of functions that pass data to each other"
+        ],
+        "essentialContext": [
+          "Decisive clue: each function of the cheap version gives the correct result when it runs alone",
+          "the short tasks ask for one function",
+          "the app of the cheap version passes one of ten checks, and the app of the expensive version passes four",
+          "both versions got the same request and the same checks"
+        ],
+        "misconceptionTested": "almost equal scores on short tasks mean almost equal whole apps",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model with a high score on short tasks also builds an app that works, so a bad app means a wrong score.",
+            "whyPlausible": "A published score can be higher than the result on your own code.",
+            "whyIncorrect": "Each function of this app gives the correct result when it runs alone.",
+            "evidenceClaimId": "vibe_coding-64"
+          },
+          {
+            "optionId": "b",
+            "misconception": "A whole app fails only because small error rates add up.",
+            "whyPlausible": "With hundreds of functions, a rate of two percent does give some wrong ones.",
+            "whyIncorrect": "No function of this app is wrong, so there are no small errors to add.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A different result for the same request is a fault of the request.",
+            "whyPlausible": "The colleague did write the request for the expensive version.",
+            "whyIncorrect": "The functions are correct, so the cheap version understood what each one must do.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Open Checks"
+      ],
+      "intent": {
+        "learningObjective": "Choose the moment for a reminder from the place of the long waits in a session with an agent.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "a person can forget a plan during a break"
+        ],
+        "essentialContext": [
+          "Decisive clue: turns end quickly, and the long waits are pauses after them in which the user is idle",
+          "people know the check only when they see the change at the end of the turn",
+          "after a long wait, people often forget the check"
+        ],
+        "misconceptionTested": "the long wait in a session is the wait for the agent",
+        "evidenceClaimIds": [
+          "vibe_coding-49"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The long waits of a session are waits for the agent.",
+            "whyPlausible": "A person who waits for a tool does have time for a question.",
+            "whyIncorrect": "The turns end quickly, and the person cannot see the change before the turn ends.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only the long break of a night makes people forget.",
+            "whyPlausible": "A morning list does help many teams to start the day.",
+            "whyIncorrect": "The pauses between turns come back all day, and this reminder covers none of them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A reminder works best when the person is active again.",
+            "whyPlausible": "A person who types does look at the screen.",
+            "whyIncorrect": "The next message comes after the pause, when the check is often forgotten.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

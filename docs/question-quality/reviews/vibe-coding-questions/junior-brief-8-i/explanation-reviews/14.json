@@ -1,0 +1,26 @@
+{
+  "explanationKey": "drZh1lJwHLCf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Ask first for a single part of the idea, and pick a part whose output you can hold against something that you already trust.",
+    "situation": "A landlord wants a tool that reads bank statements, matches each payment to a tenant, and sends reminders for late rent. He has a paper ledger that shows which tenant made each payment last month. The bank already gives the statements as a clean table.",
+    "action": "Ask first only for the match of last month's payments to tenants, shown as a list, and compare the list with the ledger. Leave the reminders for a later request.",
+    "difference": "The first useful part is a match step and not the read step, and the trusted reference is a record of past decisions and not the input itself. The person must find which part has a reference.",
+    "stopsWhere": "It gives no advice when no part has a trusted reference, such as a forecast of next year's costs, or when the main risk is in how the parts work together.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A request that only reads the photo and shows the ingredients takes one of these parts\" directly supports the marked request.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three parts, the list for ten guests, the confirmation and the invented amounts all appear in the setup or the answers, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both reasons: the request takes one part of three, and \"The cook can compare its result with the recipe\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the list for ten guests it says that this \"needs all three parts, and its amounts are not the amounts in the recipe\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says that the experiment \"did not study which part comes first or how to check a part, so that is our practical advice\". The reported score result matches the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a small 2023 experiment with ChatGPT\" gives the size, the year and the tool. The other studies of the boundary are not used, so their limits change nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write down the parts of your idea, and ask for one part with a result that you can compare\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the app reads, changes and prints, and that the cook has the recipe and cannot program.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says only that the score predicted who was able to develop software, and does not say why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea of one part plus something to compare. The second lists the three things that the app does.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two conditions, one part and a reference, select the match step for the landlord, which is not the first step of his tool.", "suggestedFix": "" }
+  ]
+}

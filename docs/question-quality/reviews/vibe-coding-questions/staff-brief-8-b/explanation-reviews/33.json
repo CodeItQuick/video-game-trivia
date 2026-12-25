@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YzcbhrJCymBw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A success proves only the step that ran, in the place where it ran. Each later step stays untested.",
+    "situation": "A nightly job copies a customer database to a file and reports success each morning. Nobody ever loaded one of the files into a database. A manager wants to tell a client that lost data can come back within an hour.",
+    "action": "Do not make the promise yet. The job proves only that it wrote a file. Load one file into an empty database, check the records and measure the time.",
+    "difference": "The task is to decide on a promise about data recovery, and not to read a build result. The deciding fact is that no file was ever restored, and leftover packages play no part.",
+    "stopsWhere": "It gives no advice when the same step gives different results on different runs. One success of an unstable step does not even prove that step for the next run.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Each package for the build came through the project\" is the marked answer in other words, and no sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The build service, the laptop with packages from earlier projects, the phone and the ticket sale are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the service started with only the project files and the build tool, while on the laptop \"a package from an earlier project can fill a gap\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the start on a phone reads that the service \"only built the app, and it did not open it\", and that an empty machine does not change that.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write down which step ran and where it ran\", and then to install the result on a phone and buy one ticket.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The new machine, its content, the copied files and the missing phone test are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The causes describe how a build gets its packages, which is subject knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea, \"proves only the step that ran on it\". Sentence two gives the deciding fact, a start with only the project files and the build tool.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a success covers only the step that ran decides what to say about a backup that nobody restored.", "suggestedFix": "" }
+  ]
+}

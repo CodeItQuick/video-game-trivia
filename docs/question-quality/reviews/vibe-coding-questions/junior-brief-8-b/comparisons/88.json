@@ -1,0 +1,7 @@
+{
+  "questionKey": "JVyqv8LD2BMX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks for the missing evidence after two different results of one request, and the reviewer names that evidence: repeated runs of the same request. The reviewer is only more specific. The player judges which data answers the question of how often, so evidence interpretation fits.",
+  "flags": []
+}

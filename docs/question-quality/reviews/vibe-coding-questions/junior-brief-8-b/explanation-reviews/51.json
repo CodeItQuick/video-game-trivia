@@ -1,0 +1,26 @@
+{
+  "explanationKey": "zPIKibdRjPsp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Work that you hand over can depend on something that exists only with you. Find it with a start from the sent files alone, and send its form without your secret.",
+    "situation": "An analyst mails a sales workbook to the finance team. Its totals read a price table from the desktop of the analyst. The table has no secret data, and the finance team sees empty totals.",
+    "action": "Open the mailed workbook on another computer to find each missing source, and then send the price table inside the workbook.",
+    "difference": "The task is a repair of a workbook and not a handover of an app. The deciding fact is that the missing part is open data, so the analyst sends the real table and not a sample.",
+    "stopsWhere": "It gives no advice when the receiver has each setting and the app still fails, for example because the service blocks the country of the client.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The client needs the form of the settings file and a key of its own\" matches the sample file with the note about a key.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed options by content: your own file, the list of packages and the version without a key.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why a sample is enough: it \"shows the name and the place of the setting, and it holds no secret\", and the bill then goes to the client.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The own settings file is tempting because it works. The text admits this and adds that it \"gives away your key and sends the bill to you\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has only knowledge about keys and settings, with no research report.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"start the app from the sent files alone, and add a sample for each setting that you made by hand\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The handmade file, the error message and the owner who gets the bill are in the setup. The content of a sample file is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives causes for the behavior of an app only, and not for a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence names the two deciding facts, the local setting and the bill. The second gives the idea: pass on the form, and let the owner use its own key.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a part that exists only with the sender also repairs a workbook with a link to a local table.", "suggestedFix": "" }
+  ]
+}

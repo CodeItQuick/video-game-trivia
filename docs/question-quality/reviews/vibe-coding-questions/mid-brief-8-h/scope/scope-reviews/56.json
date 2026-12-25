@@ -1,0 +1,100 @@
+{
+  "questionKey": "5PY1ZDHYSOuG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "16 AI models that build whole web apps, and the choice between such models.",
+      "inEvidence": "Vibe Code Bench, 16 frontier models of 2026, and the applications that they generated.",
+      "standing": "match",
+      "explanation": "The setup names \"16 AI models\", and the correct answer is about \"which model to try first\". The model is also the unit that the benchmark compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI builds software and tests its own work while it builds. The player then selects a model for later work.",
+      "inEvidence": "Self-testing during generation of an application.",
+      "standing": "match",
+      "explanation": "The invoice export is one case of an AI that tests its own work. The correct answer does not apply the result to that export. It applies the result to the choice between models that differ in self-testing, which is the comparison in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Models that tested more \"tended to build more apps that worked\", scored \"from the outside\".",
+      "inEvidence": "Correlation of 0.72 with end-to-end accuracy, described as whether a generated application works.",
+      "standing": "match",
+      "explanation": "\"Apps that worked\" with a score from the outside is a plain description of end-to-end accuracy.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More self-testing goes with more working apps, so a model that tests more is a sensible first try.",
+      "inEvidence": "A positive Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "Both point the same way. A choice of model needs only a predictor, and the claim says that self-testing \"predicts\" the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result can guide a model choice. It cannot clear one unopened export, set a number of tests or select rows to check.",
+      "inEvidence": "Correlational, one benchmark, 16 models.",
+      "standing": "match",
+      "explanation": "The wrong answers are the uses that the boundary does not support: a verdict on one output, and the effect of more requested tests. The question teaches the limit and does not hide it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Tended to\", \"can guide\" and \"try first\".",
+      "inEvidence": "Moderate grade, correlational.",
+      "standing": "match",
+      "explanation": "The words are tentative. \"Try first\" is a starting point that the player can change, which agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Models that tested their own work more \"also tended to\" build more working apps.",
+      "inEvidence": "A correlation across models.",
+      "severity": "none",
+      "explanation": "The setup reports an association. The option that treats more tests as a remedy, \"How many tests to request\", is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result guides which model to try first, and not whether this export is good.",
+      "inEvidence": "A pattern across 16 models.",
+      "severity": "none",
+      "explanation": "The question rejects the use of the group result as a verdict on one export. For a model it gives only an order of trial.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Tended to build more apps that worked\".",
+      "inEvidence": "A correlation of 0.72, which is not perfect.",
+      "severity": "none",
+      "explanation": "\"Tended to\" and \"try first\" leave room for a model that tests a lot and still does worse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained. The export has no known fault.",
+      "inEvidence": "Scores across many benchmark tasks.",
+      "severity": "none",
+      "explanation": "The correct answer looks forward to a choice of model and gives no reason for a fault in one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A benchmark of 16 models guides the first choice of a model for the player's own work.",
+      "inEvidence": "One benchmark of web application generation with 16 frontier models.",
+      "severity": "none",
+      "explanation": "The setup names the benchmark, the number of models and the task. The answer uses the result only to select a first candidate, and does not promise the same result for all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

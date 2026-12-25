@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool does both jobs, and it starts from your last map"
+        },
+        {
+          "label": "B",
+          "text": "The tool lists the differences, and you write the instructions"
+        },
+        {
+          "label": "C",
+          "text": "You list the differences, and the tool writes the instructions"
+        },
+        {
+          "label": "D",
+          "text": "You list the differences, and you write shorter instructions"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "setup": "An AI built a page that shows the visits to a swimming pool. It adds up the daily counts from the door into one number for each month. The door counter was broken and sent nothing for a few full weeks this year. Nobody wrote down when. The chart still has a normal number for each of the twelve months, and its line is smooth. You must tell the city which months it cannot trust.",
+      "question": "What do you ask the page to show, to find the months that the city cannot trust?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The exact number of visits behind each month"
+        },
+        {
+          "label": "B",
+          "text": "The number of days with a door count in each month"
+        },
+        {
+          "label": "C",
+          "text": "The code that draws the line, with a comment on each step"
+        },
+        {
+          "label": "D",
+          "text": "The months that differ most from their neighbors"
+        }
+      ]
+    }
+  ]
+}

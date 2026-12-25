@@ -1,0 +1,41 @@
+{
+  "questionKey": "5O2y31DLaTJk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two parts need opposite values of one shared setting. The AI sets the value that the menu needs and leaves the search folder alone. Which parts work afterwards?",
+  "inferredObjective": "The player can predict that a limit on one folder does not protect a part that depends on a file outside it.",
+  "givenInformation": [
+    "The menu and the search read one wait time from a shared file.",
+    "The menu needs a long wait, and the search needs a short one.",
+    "The search works before the repair.",
+    "The request forbids changes in the search folder only.",
+    "The shared file is in another folder.",
+    "The AI sets a long wait."
+  ],
+  "explanationOnly": ["Three earlier repairs of one part broke the other"],
+  "selectedAnswer": "C",
+  "selectedReason": "The long wait is what the menu needs. The search reads the same value and works only with a short wait, so it breaks.",
+  "confidence": 0.98,
+  "inferredConcept": "A limit on where edits happen does not contain their effects when parts share a dependency.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["read the same wait time from a shared file", "the search works only with a short one", "The shared file is in another folder", "it sets a long wait again"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The long wait is written to the shared file, and both parts still read it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI gives the menu its own long wait and leaves the shared value short.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"read the same wait time\" and \"sets a long wait again\" point to the shared value of the earlier repairs." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The search worked before, and the AI respected the order not to touch its folder.", "assumptions": ["The search depends only on files in its folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The search also reads the wait time in the shared file, which changed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One value cannot suit two parts with opposite needs, so the conflict seems to harm both.", "assumptions": ["The new value suits neither part"], "contradictsScenario": true, "standing": "wrong", "reason": "The menu works with a long wait, and that is the new value.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new value is right for the menu and wrong for the search, whatever folder it is in.", "assumptions": ["Both parts read the changed value"], "contradictsScenario": false, "standing": "defensible", "reason": "It applies the stated needs of both parts to the stated new value.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The limit kept the working search safe, and a repair under such a limit can fail for the menu.", "assumptions": ["The limit covers the shared file"], "contradictsScenario": true, "standing": "wrong", "reason": "The shared file is outside the search folder, and the long wait makes the menu work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

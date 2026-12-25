@@ -1,0 +1,57 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A grant comes from two calculation steps, and some results are wrong. The question asks which one extra line on the page lets the worker find the step with the fault.",
+  "inferredObjective": "The player knows that a visible intermediate value lets a person check each step of a calculation apart.",
+  "givenInformation": [
+    "Step one subtracts an amount from the income for each child",
+    "Step two multiplies the rest by the rate of the region",
+    "Some grants are wrong",
+    "The worker knows both rules and sees the entries and the grant",
+    "The page has space for one more line"
+  ],
+  "explanationOnly": [
+    "The purpose of the grant",
+    "The general value of pages that show their work"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The worker can calculate the income after step one and compare it with the line. If it matches, the fault is in step two. If it does not match, step one is wrong.",
+  "confidence": 0.97,
+  "inferredConcept": "An intermediate result between two steps isolates the step that has the fault",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It subtracts an amount from the income for each child, and multiplies the rest by the rate of the region",
+    "The office worker knows both rules, and sees the entries and the grant",
+    "which of the two steps is wrong"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The worker can calculate the correct value of step one", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the worker knows both rules and sees the entries" },
+    { "text": "The new line shows the value that the page really uses", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An explanation from an AI is not a sure record of the calculation of the page", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The worker needs the rules to check the steps", "answer": "A", "removedByText": true, "resolvedBy": "The words \"The office worker knows both rules\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A worker who has the official amount and rate on the page can calculate the grant again and see that it is wrong.", "assumptions": ["The worker does not know the rules yet"], "contradictsScenario": true, "standing": "wrong", "reason": "The worker already knows both rules, so the line adds nothing about what the page did.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The value between the steps divides the calculation in two parts, and the worker can check each part.", "assumptions": ["The line shows the real value of the page"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only value that belongs to one step and that the worker does not see yet.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An explanation in words can name both steps with their numbers, and the worker can follow it.", "assumptions": ["The explanation reports the real numbers of the calculation"], "contradictsScenario": false, "standing": "wrong", "reason": "An AI can give a plausible text that does not match the calculation, so the actual value is better evidence.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A grant far from the average of similar families is a sign of a fault.", "assumptions": ["A comparison of final results points to a step"], "contradictsScenario": false, "standing": "wrong", "reason": "It shows at most that a grant is strange, and it does not separate the subtraction from the multiplication.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Answer C speaks of \"the AI\", but the setup names no AI. The player must guess if an AI built the page or if it calculates each grant.",
+      "recommendation": "Say in the first sentence of the setup that an AI tool built the page."
+    }
+  ],
+  "verdict": "keep"
+}

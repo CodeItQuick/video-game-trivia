@@ -1,0 +1,7 @@
+{
+  "questionKey": "WMOqD6fHIS0n",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the diagnosis of a fault that appears only when users overlap in time and that tests in a row miss. The reviewer names the shared state, which is the mechanism of the same fault. The answers are causes, and the gap of less than a second with the ten correct cards separates them, so diagnosis fits.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "GDOVoW9rxG4D",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "67 people who cannot program, and a workshop owner who cannot program.",
+      "inEvidence": "A controlled study of 67 non-programmers, and a user study of 10 low-code customers.",
+      "standing": "match",
+      "explanation": "The owner \"cannot program either\", so she belongs to the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person asks the owner which repairs belong on the list, and she answers that person.",
+      "inEvidence": "Non-programmers hit the barrier \"when they prompt a code model\".",
+      "standing": "wider",
+      "explanation": "The reaction that must show the barrier is an answer to a human and not a prompt to a model. The claim does not say that the same people also fail to state a rule when a person asks them.",
+      "suggestedFix": "Let the owner write her next request to the AI tool, and ask which request fits the barrier, for example: \"Show only the really finished ones.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "She knows which repairs are wrong, but she does not state the rule in words that a tool can use.",
+      "inEvidence": "They lack the shared vocabulary and technical understanding \"to say what they want in terms the model can act on\".",
+      "standing": "match",
+      "explanation": "The words \"really finished\" do not tell a model what to do, while the crossed-out repairs show that she has a clear wish. This is the gap between wish and words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person cannot express the need, so the result stays wrong.",
+      "inEvidence": "The lack of vocabulary and understanding creates the communication barrier.",
+      "standing": "match",
+      "explanation": "The problem starts with the expression of the person in both. The wrong answers move it to a clear request or to a conflict between two people.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a 2024 study\", with an AI model that was asked for code.",
+      "inEvidence": "Studies of 2024 with \"Pre-agent chat tools\".",
+      "standing": "match",
+      "explanation": "The question gives the year and asks only which reaction fits the barrier of that study. It does not say that the barrier is as large with current tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which reaction \"fits the barrier\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a fit with a description, and it does not predict how the owner will react.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The barrier is a lack of vocabulary and technical understanding.",
+      "inEvidence": "\"they lack the shared vocabulary and technical understanding to say what they want\"",
+      "severity": "none",
+      "explanation": "The setup repeats the explanation of the claim and adds no other cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Four possible reactions of one owner are compared with the barrier.",
+      "inEvidence": "A result about a group of non-programmers.",
+      "severity": "none",
+      "explanation": "The question does not say that this owner must have the barrier. Three of the options show an owner without it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"They met a barrier\".",
+      "inEvidence": "\"People who cannot program hit a communication barrier\".",
+      "severity": "none",
+      "explanation": "The strength of the statement is the same, and the question gives no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player recognizes the barrier in a described reaction.",
+      "inEvidence": "Studies with people, and not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question does not use a measured difference to explain why the AI tool made a wrong list.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A barrier between people and a model is recognized in a talk between two people.",
+      "inEvidence": "Prompts to a code model and to GPT-4 Turbo.",
+      "severity": "minor",
+      "explanation": "The evidence does not cover talks with a human. A player still learns the correct sign of the barrier, a wish without a usable rule, and would act in the same way.",
+      "suggestedFix": "Make the reaction a new request to the AI tool."
+    }
+  ]
+}

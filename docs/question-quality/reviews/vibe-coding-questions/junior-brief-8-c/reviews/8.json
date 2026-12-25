@@ -1,0 +1,95 @@
+{
+  "questionKey": "4L88Yxc22OEr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A service slows down a little each day while it runs, and a restart cures it on any day. The question asks which cause matches that pattern.",
+  "inferredObjective": "The player can tell a cause that a restart clears, such as growing memory, from causes that a restart leaves in place.",
+  "givenInformation": [
+    "The service sends train departures to station screens",
+    "It passes each functional test after a restart",
+    "It answers requests all week and becomes slower each day",
+    "A restart on any day makes it fast again"
+  ],
+  "explanationOnly": [
+    "The name for this fault is a memory leak",
+    "A long soak test finds a fault that a short functional test does not"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Old departures in memory pile up while the service runs, which explains the daily slowdown. A restart empties the memory, which explains the cure.",
+  "confidence": 0.96,
+  "inferredConcept": "State that accumulates in a running process and is cleared by a restart",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "it becomes slower each day",
+    "A restart of the service on any day makes it fast again"
+  ],
+  "assumedKnowledge": [
+    "A restart clears the memory of a program",
+    "A saved file stays after a restart"
+  ],
+  "assumptions": [
+    {
+      "text": "The memory of a process is lost at a restart, and a file on disk is not",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "More data in memory can make the service slower, for example because it searches all of it",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The restart does not also delete saved files",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A file that grows each day takes longer to read each day, which matches the gradual slowdown.",
+      "assumptions": ["The service empties the file when it starts"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A saved file is still as large after a restart, so the service stays slow, but the setup says it is fast again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The amount of kept data follows the running time, and both the slowdown and the cure follow from that.",
+      "assumptions": ["The service does work that grows with the kept data, or runs short of memory"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that explains the slow growth and also the effect of a restart on any day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More trains mean more work, so a service that starts on Monday is slower by Friday.",
+      "assumptions": ["Load goes back down at the time of the restart"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A restart late in the week does not remove trains from the timetable, but the service becomes fast.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The service is fine in tests and slow in the station, so the station computer is a natural suspect.",
+      "assumptions": ["The service is slow from the start on that computer"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A weak computer is equally weak after a restart, and it does not become weaker each day.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "VWczWtIFyq4Q",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Margin changes move the printed tag, but the print is always cut at 50 mm on a 60 mm roll. What causes a cut that does not move?",
+  "inferredObjective": "The player can see that a symptom which does not react to a series of repairs has its cause outside the thing that the repairs change.",
+  "givenInformation": [
+    "The roll is 60 mm wide",
+    "The right side of each tag is missing",
+    "Four repairs changed all four margins",
+    "Each repair moved the tag",
+    "The print still stops 50 mm from the left edge"
+  ],
+  "explanationOnly": ["The tags are for wine bottles"],
+  "selectedAnswer": "C",
+  "selectedReason": "The limit stays at 50 mm while the tag moves, so it does not come from the margins. It is 10 mm less than the roll, which fits a page width that is set too narrow.",
+  "confidence": 0.96,
+  "inferredConcept": "When the symptom stays constant while one variable changes, the cause is a fixed limit elsewhere and not that variable.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a roll that is 60 mm wide",
+    "Each repair moved the tag",
+    "the print still stops 50 mm from the left edge"
+  ],
+  "assumedKnowledge": ["A print system has a paper size setting, and it cuts content outside that size"],
+  "assumptions": [
+    { "text": "The cut stays at 50 mm while the content moves", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A paper size setting cuts the content that lies outside it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The right side is missing, and a large right margin takes space from exactly that side.", "assumptions": ["The repairs did not reduce the right margin enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The repairs changed the right margin, and the stop position did not change with it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A tag that is too wide loses its right side, and no margin change makes it fit.", "assumptions": ["The tag is wider than 60 mm"], "contradictsScenario": true, "standing": "wrong", "reason": "A tag that overruns the roll prints up to the roll edge at 60 mm. The print stops at 50 mm, with 10 mm of roll unused.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A paper width of 50 mm in the settings gives a fixed limit that no margin in the app can move.", "assumptions": ["The setting is about 50 mm"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the fixed position, the 10 mm difference and the failure of all margin repairs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI tools do sometimes undo earlier work, so four repairs can end with no progress.", "assumptions": ["Each repair is lost when the next one arrives"], "contradictsScenario": false, "standing": "wrong", "reason": "Each repair had a visible effect on the tag, and the cut did not react to any of them. Lost repairs do not explain a limit at 50 mm.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

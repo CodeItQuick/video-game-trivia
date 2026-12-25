@@ -1,0 +1,26 @@
+{
+  "explanationKey": "i4gipTNhTs43",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The person who notices a fault often cannot supply the fact that repairs it, so trace the wrong value to its source and ask the person who knows that source.",
+    "situation": "A sales clerk reports that some delivery dates in a web shop are one day early. The dates come from a carrier's feed. The clerk talks to customers each day, and a logistics colleague set up the feed and knows its time zone.",
+    "action": "Ask the logistics colleague in which time zone the feed gives its dates, and do not add one day to each date from the reports of the clerk.",
+    "difference": "The task is to repair dates from an external feed, and the deciding fact is a time zone. The question asks who knows the unit of stock counts.",
+    "stopsWhere": "It gives no advice when nobody who knows the source is available, because then the team must find the meaning from the data or the documents.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It points to Karl, who 'knows the system that the numbers come from', and rejects the other three sources.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The people, the bread and milk numbers and the 30 products are displayed. The factors 10 and 12 follow from the displayed counts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that the factors differ and that the old system 'seems to count something larger than one loaf', so the missing fact is what each old number counts.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the choice of Ines, it says that her counts 'show that a fault exists, but they cover only 20 of the 30 products'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says 'No study is behind this answer', so no advice can read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a step for work: 'follow a wrong number back to its source, and ask the person who knows that source'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Karl's knowledge, the copied numbers and the ten absent products are in the setup. The crate is only a possible example, marked by 'seems' and 'such as'.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The possible unit is an explanation of the numbers in the scenario and not of a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the difference between the person who sees a fault and the person who can correct it, and then gives Karl's knowledge of the source system.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The step back to the source selects the right person for a time zone fault in a carrier feed, which needs a different fact and a different repair.", "suggestedFix": "" }
+  ]
+}

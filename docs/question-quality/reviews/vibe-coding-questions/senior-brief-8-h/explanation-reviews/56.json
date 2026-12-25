@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yQQcIoLjoIqH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A failed repetition does not disprove a fault when the conditions were different. Look for the condition that separates the failures from the successes, and repeat that one.",
+    "situation": "A customer says that the invoice export is cut off. Support exports an invoice with 5 lines and it is complete. The customer sends two exports: one with 300 lines is cut off, and one with 20 lines is complete. Support wants to close the ticket.",
+    "action": "Keep the ticket open, and export an invoice with 300 lines, because the number of lines separates the bad export from the good ones.",
+    "difference": "The task is to decide if a support ticket closes, and the deciding condition is the amount of data. In the question, the task is to explain failed repetitions, and the time after the page opens decides.",
+    "stopsWhere": "It gives no advice when the report does not record its conditions, or when failures and successes happen under the same conditions, because then nothing separates them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the time of the press as the difference: \"after one second nothing happens, and after 20 seconds the form opens\". That supports a button that does not work at first.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The videos, both times, the reading of the page and the three other causes are all displayed, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects both sides: the tester failed early, and \"You read the page first, so you also pressed late\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the browser cause it says that such a browser \"also fails after 20 seconds\", and the videos show that the form opens then.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit for bug triage: \"copy the timing and the steps of a report before you call it false\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the player pressed late follows from the setup, which says that the player read the page first. No other new fact appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here, so no cause for one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a fault can be real \"under conditions that you did not repeat\", and the second gives the time that separates the videos.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the condition that was not repeated also tells support to test a large invoice before it closes a ticket.", "suggestedFix": "" }
+  ]
+}

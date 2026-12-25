@@ -1,0 +1,97 @@
+{
+  "questionKey": "dl5q5JZdP2nN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who \"cannot read code\" and who must choose between two AI-made versions of a dye calculator.",
+      "inEvidence": "Non-programmers who chose between candidate SQL programs, and 18 users who examined LLM data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "The player is a non-programmer with two candidate programs. A small calculation page is another concrete case of a program that its user cannot read.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two candidates give different amounts above 10 kg, and the player selects one input to try.",
+      "inEvidence": "People chose \"between the outputs of candidate SQL programs on chosen inputs\".",
+      "standing": "match",
+      "explanation": "Candidates whose outputs differ on a selected input are the studied situation. The paper table adds a known answer, which makes the judgment easier and not different.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The test tells the player which version to use.",
+      "inEvidence": "Accuracy of the choice between programs, compared with expert annotators.",
+      "standing": "match",
+      "explanation": "Both are about the selection of the correct program from its behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A concrete input with a checkable output helps the choice.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\".",
+      "standing": "match",
+      "explanation": "The benefit goes the same way. That 14 kg is the useful input follows from the setup, because it is above 10 kg and is in the table.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the paper table is correct, and does not mention an error rate for such judgments.",
+      "inEvidence": "75 percent accuracy, with small studies on SQL and data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "The error rate is about people who judge outputs themselves. Here a correct reference decides, so the missing number does not mislead the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which test tells \"the most\", and does not promise that the version is correct at 15 and 18 kg.",
+      "inEvidence": "Moderate grade and 75 percent accuracy.",
+      "standing": "match",
+      "explanation": "A comparison between four tests claims less than a proof, which agrees with an imperfect method.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"choosing between the outputs of candidate SQL programs on chosen inputs\" and tests that were \"shown visually improved detection of issues\" in a study of 18 users. The text does not describe how the conditions were assigned" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An input above 10 kg with a known answer separates the two versions.",
+      "inEvidence": "Concrete inputs let people judge programs, and shown tests improved detection.",
+      "severity": "none",
+      "explanation": "The question states no effect of a practice. The value of 14 kg comes from the numbers in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person makes one comparison.",
+      "inEvidence": "A 75 percent accuracy for a group.",
+      "severity": "none",
+      "explanation": "The answer is the most informative of four tests, and no success is promised to this person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The test \"tells you the most\".",
+      "inEvidence": "The method is right in most cases, not in all.",
+      "severity": "none",
+      "explanation": "\"The most\" is a ranking of information and not a claim that the test always finds the right version.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player looks for the version to use, with no cause for the difference.",
+      "inEvidence": "The studies measured judgment and issue detection.",
+      "severity": "none",
+      "explanation": "No study result is used to explain why a version is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person without code skill tests a small unit conversion page.",
+      "inEvidence": "Non-programmers with SQL candidates, and users with data-wrangling scripts.",
+      "severity": "none",
+      "explanation": "The person is of the studied kind, and the question makes no statement about all tools or all programs.",
+      "suggestedFix": ""
+    }
+  ]
+}

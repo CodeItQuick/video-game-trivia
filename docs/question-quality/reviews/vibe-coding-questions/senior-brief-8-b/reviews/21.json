@@ -1,0 +1,49 @@
+{
+  "questionKey": "k7P5orJwJuE2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A customer's scan fails for the customer but works when I upload it under a new name. Which false explanation will the AI draw from my successful upload?",
+  "inferredObjective": "The player sees that a reproduction with an unnoticed change (the new file name) points the diagnosis at the wrong difference, here the place of the upload.",
+  "givenInformation": [
+    "The site accepts a file only if its name ends in small letters.",
+    "I do not know about this rule.",
+    "The scanner writes names such as Scan7.PDF, and two customers with it get an error.",
+    "I save the emailed scan as test.pdf and upload it at my desk.",
+    "I tell the AI about the two errors and the result at my desk."
+  ],
+  "explanationOnly": [
+    "The rename removed the real cause from the test.",
+    "A report to an AI must name each difference between the failed case and the test."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "test.pdf obeys the rule, so the upload works. The same scan then fails for the customers and works at my desk, so the visible difference is the customers' side. The success also clears the content, the size and the type of the file.",
+  "confidence": 0.95,
+  "inferredConcept": "A reproduction that silently changes a condition blames the wrong variable.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "accepts a file only if its name ends in small letters",
+    "You save it as test.pdf, and you upload it at your desk"
+  ],
+  "assumedKnowledge": [
+    "When the same file works in one place and fails in another, people suspect the place."
+  ],
+  "assumptions": [
+    { "text": "The upload of test.pdf at the desk succeeds.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The rule about small letters, applied to the name test.pdf" },
+    { "text": "The AI does not learn that the file got a new name.", "kind": "stated", "changesAnswer": false, "resolvedBy": "The last sentence lists what the AI is told, and the name is not in it" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which wrong cause the two errors alone suggest, without the upload at the desk.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"does the result at your desk suggest\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The scan works for me and fails for them, so the machine that sends it looks guilty.", "assumptions": ["The upload at the desk works"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed cause that a success with the same scan leaves open.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only files of one scanner model fail, so the site possibly cannot read what this model writes.", "assumptions": ["The upload at the desk fails or is ignored"], "contradictsScenario": true, "standing": "wrong", "reason": "The site accepted this very scan at the desk, which speaks against an unreadable kind of file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scans are often large, and upload limits are a frequent cause of errors.", "assumptions": ["The saved copy is smaller than the original"], "contradictsScenario": true, "standing": "wrong", "reason": "A save under another name keeps the size, and the upload worked.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both customers share one scanner model, so the scanner possibly writes damaged files.", "assumptions": ["The upload at the desk does not count as a test of the file"], "contradictsScenario": true, "standing": "wrong", "reason": "The same content went through at the desk, so the result argues against damage.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

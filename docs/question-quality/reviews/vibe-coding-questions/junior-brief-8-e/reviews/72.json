@@ -1,0 +1,40 @@
+{
+  "questionKey": "F70ryBKXqd+l",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A demo succeeded in conditions unlike yours. With one afternoon, which experiment best predicts how the tool does on your stock code in a rare framework?",
+  "inferredObjective": "The player designs a small trial that keeps the conditions that matter in the real work.",
+  "givenInformation": [
+    "The demo was a photo blog in a popular framework.",
+    "The team must write stock server code in an old framework that few people know.",
+    "AI models failed more often in less popular frameworks.",
+    "The trial has one afternoon."
+  ],
+  "explanationOnly": ["The name of the benchmark and its failure rates"],
+  "selectedAnswer": "C",
+  "selectedReason": "It uses the real framework, the real type of task and a size that fits an afternoon.",
+  "confidence": 0.97,
+  "inferredConcept": "Evaluate a tool on a representative sample of the real work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["in an old framework that few people know", "failed more often in less popular frameworks", "one afternoon for a trial"],
+  "assumedKnowledge": ["Correct answers about a framework do not prove correct code in it."],
+  "assumptions": [
+    { "text": "The framework affects how often the tool fails.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A small service is possible in an afternoon.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second framework shows if the success of the demo was luck.", "assumptions": ["Results move from popular to rare frameworks."], "contradictsScenario": true, "standing": "wrong", "reason": "It changes neither the task nor the popularity, and popularity is the known risk.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The full stock logic is the actual job, so it reveals the hard business rules.", "assumptions": ["The framework matters little."], "contradictsScenario": true, "standing": "wrong", "reason": "It avoids the old framework, where the benchmark predicts more failures, and a whole service strains the afternoon.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A reduced version of the real job meets the real difficulty in the time available.", "assumptions": ["A small part resembles the full work."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial with both the task and the framework of the team.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Known answers give an exact score on the rare framework, and the test is fast.", "assumptions": ["Knowledge in answers predicts quality of code."], "contradictsScenario": false, "standing": "wrong", "reason": "The team needs written server code, and a set of questions does not show if the code works.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How closely the trial matches the warehouse work: the task, the framework and the time limit", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

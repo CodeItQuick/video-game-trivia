@@ -1,0 +1,100 @@
+{
+  "questionKey": "z3GLi31jLsqU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"A shop owner who cannot program\" asks an AI tool for a list.",
+      "inEvidence": "67 non-programmers, and 10 low-code customers who edited an app.",
+      "standing": "match",
+      "explanation": "The owner is a member of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The owner uses the word \"late\" in his own sense, and the app uses midnight.",
+      "inEvidence": "People who cannot program \"lack the shared vocabulary\" when they prompt a code model.",
+      "standing": "match",
+      "explanation": "One word with two meanings is a specific case of a vocabulary that the person and the model do not share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A sentence with a day and an hour makes the list follow the rule.",
+      "inEvidence": "The studies found that the barrier exists. No measure of a repair is reported.",
+      "standing": "wider",
+      "explanation": "The claim says that people have difficulty to say what they want \"in terms the model can act on\". It does not say that a concrete example removes the difficulty. That fact is missing from the claim.",
+      "suggestedFix": "Ask \"Which sentence tells the AI tool when his shop calls a rental late?\", so that the answer is about the statement of the rule and not about the result."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A request in unclear terms gives the wrong list, and clear terms help.",
+      "inEvidence": "Missing shared terms make a barrier between the person and the model.",
+      "standing": "match",
+      "explanation": "Both connect the terms of the request with the ability of the model to act on it, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI tool that builds an app.",
+      "inEvidence": "\"Pre-agent chat tools\", with GPT-4 Turbo in one study.",
+      "standing": "match",
+      "explanation": "The setup describes a plain request and a result, and does not depend on an agent. A clear statement of the rule stays the best option with a newer tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"so that the list follows his rule\" promises the result of the added sentence.",
+      "inEvidence": "Moderate grade, and no result about a request that was made clearer.",
+      "standing": "wider",
+      "explanation": "The words \"so that\" state success as certain. The evidence supports only that the terms of a request matter.",
+      "suggestedFix": "Replace \"does he add so that the list follows his rule\" with \"states his rule most clearly\"."
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added sentence makes the list follow the rule of the owner.",
+      "inEvidence": "A barrier in communication, with no test of a remedy.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change that the claim does not report. The player learns to state the exact day and hour, and the exact finding, that the model needs terms it can act on, leads to the same action.",
+      "suggestedFix": "Ask which sentence states the rule most clearly."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner has a misunderstanding about \"late\".",
+      "inEvidence": "Results for groups of people who cannot program.",
+      "severity": "none",
+      "explanation": "The setup shows the misunderstanding. The question does not derive it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no frequency for such misunderstandings.",
+      "inEvidence": "People \"hit a communication barrier\".",
+      "severity": "none",
+      "explanation": "There is no statement that each request of a non-programmer fails. The certain tone about the repair is reported under cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup itself says that the app calls a rental late from midnight.",
+      "inEvidence": "No benchmark difference.",
+      "severity": "none",
+      "explanation": "The reason for the wrong list is given to the player, so no corpus result explains it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A non-programmer with a small app and one AI tool.",
+      "inEvidence": "Non-programmers and low-code customers with chat tools.",
+      "severity": "none",
+      "explanation": "The question stays with the studied type of person and says nothing about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

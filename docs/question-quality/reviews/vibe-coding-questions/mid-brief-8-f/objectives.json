@@ -1,0 +1,469 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "setup": "A member of a seed club changes her address in the club app, and the page shows the new one. She reloads the page, and the old address is back. An hour later, the office prints a label from the app database. It has the new address. She reloads again, and the page still shows the old one.",
+      "question": "What do the label and both reloads show about her change?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app stored it late, because the label came after the first reload"
+        },
+        {
+          "label": "B",
+          "text": "The app stored it, but the reload put the old address back"
+        },
+        {
+          "label": "C",
+          "text": "The app did not store it, because a reload shows what is stored"
+        },
+        {
+          "label": "D",
+          "text": "The app stored it, but the page reads it from another place"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a page that does not read the stored data, although the save worked.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a database stores the data of an app",
+          "a page can show a copy of stored data"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can combine a view of the database with the behavior of a page to locate a fault in the read path and not in the save.",
+        "inferredConcept": "When the store is right and the display is wrong, the display reads from a different source, such as a copy or another field.",
+        "selectedReason": "The label proves that the database holds the new address. A reload after the label still gives the old one, so the page does not get its value from that stored address.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "the office prints a label from the app database. It has the new address",
+          "She reloads again, and the page still shows the old one"
+        ],
+        "assumedKnowledge": [
+          "A page can read a cached copy or a different field from the one that a save writes"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "setup": "You and Ines send the same request to an AI tool: \"Show the average score of each diver.\" You both enter the same score sheet, with four dives in the contest. Both pages show 7.5 for Mia, who did all four. Leo got 8 points for each of his first three dives, and he missed the last one. Your page shows 8.0 for him, and her page shows 6.0.",
+      "question": "What explains the two different averages for Leo?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request does not say how to round an average"
+        },
+        {
+          "label": "B",
+          "text": "One page divides his points by a wrong number of dives"
+        },
+        {
+          "label": "C",
+          "text": "The request does not say how a missed dive counts"
+        },
+        {
+          "label": "D",
+          "text": "One page reads a wrong score for one of his dives"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a difference between two results as a fact that the request leaves out.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an average is the sum divided by a count",
+          "the AI sees only the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace two different outputs to a case that the request leaves open, and not to a calculation fault.",
+        "inferredConcept": "When a request leaves a case open, each generated solution fills the gap with its own choice.",
+        "selectedReason": "24 points over three dives is 8.0, and over four dives is 6.0. Both follow the request, which does not say if a missed dive is skipped or counts as zero.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Show the average score of each diver.",
+          "he missed the last one",
+          "Your page shows 8.0 for him, and her page shows 6.0"
+        ],
+        "assumedKnowledge": [
+          "An average can skip an absent value or count it as zero"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "setup": "Your site for old maps accepts your own photos of 3 MB. Two customers get an error with their scans of 30 MB. Both scans come from the same model of scanner. On your own computer, you now upload two more files. A photo of 30 MB works. A scan of 3 MB from one of the customers gives the error.",
+      "question": "Which conclusion about the failed uploads do you put in the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The error follows the customers, because uploads failed for them and worked for you"
+        },
+        {
+          "label": "B",
+          "text": "The error has two causes, because a large scan and a small scan fail for different reasons"
+        },
+        {
+          "label": "C",
+          "text": "The error follows the size, because the customers sent much larger files than you did"
+        },
+        {
+          "label": "D",
+          "text": "The error follows the scanner, because its files fail at both sizes and photos do not"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose failed uploads by the one difference that the error follows.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a difference that is present in cases that work does not explain the failure alone"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use two control tests to separate factors that changed together, and report the one that agrees with every result.",
+        "inferredConcept": "When several factors change together, vary one at a time and keep the factor that agrees with all results.",
+        "selectedReason": "Photos work at 3 MB and 30 MB, and scans fail at both sizes. The scan also fails on your own computer, so neither the size nor the customer explains the error.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "A photo of 30 MB works",
+          "A scan of 3 MB from one of the customers gives the error",
+          "On your own computer"
+        ],
+        "assumedKnowledge": [
+          "Files from one device can share a format or property that a site does not accept"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "setup": "An AI tool built a page that adds up the hours of your saw. Three colleagues enter the same days of June last year, and each one sees 182 hours. They judge the total from memory. Two accept it, and one calls it too low. Last year, the mechanic added up each month by hand in a paper log.",
+      "question": "Which conclusion fits the three verdicts on the page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Three testers are too few, so ask ten more colleagues"
+        },
+        {
+          "label": "B",
+          "text": "The verdict depends on the tester, so compare 182 with the log"
+        },
+        {
+          "label": "C",
+          "text": "One colleague remembers June badly, so accept the 182 hours"
+        },
+        {
+          "label": "D",
+          "text": "The page loses some hours, so ask the AI tool to repair it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret different verdicts on the same result, and distinguish an opinion from a known answer.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a person can remember a total incorrectly"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can replace opinions about a result with a comparison against an independent known value.",
+        "inferredConcept": "A test needs an expected result from an independent source, not the opinion of the tester.",
+        "selectedReason": "The page gave the same total each time, so the verdicts differ only because the memories differ. The log has a total for June that does not depend on memory.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "each one sees 182 hours",
+          "They judge the total from memory",
+          "the mechanic added up each month by hand in a paper log"
+        ],
+        "assumedKnowledge": [
+          "A record made at the time is better evidence than a memory a year later"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "setup": "One request to an AI tool made a report for a food bank. It reads 240 deliveries, adds them for each village, and divides the total by the number of villages. The report shows only the last result, an average of 800 kg. By hand you get 900 kg for your eight villages. You ask the tool to show the steps between. The total is 7,200 kg, as on your paper, and the village table has nine rows.",
+      "question": "Which fault in the steps explains the low average of the food bank?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The second step puts one village into two rows"
+        },
+        {
+          "label": "B",
+          "text": "The first step misses some of the deliveries"
+        },
+        {
+          "label": "C",
+          "text": "The second step swaps the deliveries of two villages"
+        },
+        {
+          "label": "D",
+          "text": "The last step divides by deliveries and not by villages"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which step of a report is wrong from the results between the steps.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an average is the total divided by a count"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use intermediate results to find the step where a calculation departs from the correct one.",
+        "inferredConcept": "Visible intermediate values let a person clear the correct steps and isolate the faulty one.",
+        "selectedReason": "7,200 divided by 9 is 800, and divided by 8 is 900. The total is correct, so the extra row is the fault, and one village in two rows gives nine rows with an unchanged total.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "your eight villages",
+          "The total is 7,200 kg, as on your paper",
+          "the village table has nine rows"
+        ],
+        "assumedKnowledge": [
+          "One name in two spellings or forms can make two groups in a table."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "setup": "An AI tool built the sign-up form of your climbing gym. It passed ten tests, each with a new adult and a correct email address. Many of the customers on Monday already have an account. The desk can repair a bad account in a minute. Your insurance ends if the form gives a pass to anybody under 16.",
+      "question": "You have time for one more test, so whose sign-up do you try?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A customer who is fifteen years old"
+        },
+        {
+          "label": "B",
+          "text": "A customer who already has an account"
+        },
+        {
+          "label": "C",
+          "text": "Two customers who sign up at the same time"
+        },
+        {
+          "label": "D",
+          "text": "A customer who mistypes the email address"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the untested path whose fault costs the most.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a test with adults does not try the age rule",
+          "the loss of the insurance costs a gym more than minutes of desk work"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can rank untested cases by the damage of a failure and not only by how often they occur.",
+        "inferredConcept": "Limited test time goes to the untested case with the worst consequence that cannot be undone.",
+        "selectedReason": "A pass for a fifteen-year-old ends the insurance, which the desk cannot undo. The other faults leave a bad account that takes a minute to repair.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Your insurance ends if the form gives a pass to anybody under 16",
+          "The desk can repair a bad account in a minute",
+          "each with a new adult"
+        ],
+        "assumedKnowledge": [
+          "Risk combines the likelihood of a fault with its cost"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "setup": "Your team makes a tool that builds apps from plain requests. The next version is for shop owners who never programmed. To choose its first feature, the team reads ten of its own chats with an AI. Eight are from professional developers, and two are from students who learn to program. In a 2026 survey, non-developers, novices and professionals came to such tools for different reasons.",
+      "question": "How many of the ten chats can the team count as the voice of the shop owners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "None, because both groups can have other reasons than the owners"
+        },
+        {
+          "label": "B",
+          "text": "Two, because students are new to programming like the owners"
+        },
+        {
+          "label": "C",
+          "text": "All ten, because each writer built an app from plain requests"
+        },
+        {
+          "label": "D",
+          "text": "Eight, because professionals know best what such a tool needs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret how much of a planning record speaks for the people who will use the tool.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a novice is a person who starts to learn a skill"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player judges if a sample of users represents the target users before a product decision depends on it.",
+        "inferredConcept": "Evidence from one user group does not represent another group with different goals.",
+        "selectedReason": "The owners are non-developers. The students are novices and the others are professionals, and the survey separates all three groups by their reasons.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "shop owners who never programmed",
+          "two are from students who learn to program",
+          "non-developers, novices and professionals came to such tools for different reasons"
+        ],
+        "assumedKnowledge": [
+          "User research must sample the target users"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "setup": "Version 7 of your choir app can import singers from a spreadsheet. You ran the import one time, yesterday. Today the list page shows some singers twice. You kept version 6, and its list page shows them twice too. Both versions read the same singer data on one server.",
+      "question": "Which test shows if the import or an older fault in the list page doubles the singers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Version 6, with the data from before the import"
+        },
+        {
+          "label": "B",
+          "text": "Version 7, with the import switched off"
+        },
+        {
+          "label": "C",
+          "text": "Version 6, on a laptop that never ran version 7"
+        },
+        {
+          "label": "D",
+          "text": "Version 5, with the same steps as on version 6"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test that separates a fault in the old code from a fault that the new version wrote into shared data.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an import writes data that stays after the import ends",
+          "an old version of an app can read data that a newer version wrote"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that shared data spoils a comparison of versions, and isolates the cause with old code on old data.",
+        "inferredConcept": "A return to old code does not return old data, so a fair comparison must control the data too.",
+        "selectedReason": "Version 6 on the data from before the import removes the effect of the import. If singers still appear twice, the page has an older fault. If not, the import is the cause.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "You ran the import one time, yesterday",
+          "Both versions read the same singer data on one server"
+        ],
+        "assumedKnowledge": [
+          "An import writes lasting data that stays when the code goes back",
+          "A test must change the suspected cause and hold the rest"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "setup": "A boat rental office gives you one page of wishes for an app with accounts, bookings and a calendar. You must build from this page, because nobody will write exact rules. A seller shows you SWE-AGI, a 2026 benchmark. The best AI agent solved 19 of 22 tasks of 1,000 to 10,000 lines, and each task came with a precise official standard. You have one afternoon to try this agent.",
+      "question": "Which trial tells you the most about this agent for the boat rental app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Let it repeat a task of 5,000 lines from the benchmark"
+        },
+        {
+          "label": "B",
+          "text": "Let it solve twenty short puzzles about dates and prices"
+        },
+        {
+          "label": "C",
+          "text": "Let it build the calendar from a precise official calendar standard"
+        },
+        {
+          "label": "D",
+          "text": "Let it build the bookings from the page of the office"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a trial that has the same kind of input as the real work.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an AI agent must fill in what its input does not say"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see how a benchmark differs from the real job and can design a small trial that covers that difference.",
+        "inferredConcept": "A trial must reproduce the condition in which the real work differs from the published evidence.",
+        "selectedReason": "The benchmark already shows work from exact standards. The open point is work from a loose page of wishes, and only the bookings trial uses that input.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "You must build from this page, because nobody will write exact rules",
+          "each task came with a precise official standard"
+        ],
+        "assumedKnowledge": [
+          "A benchmark result transfers only to work with similar conditions."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "setup": "On your ferry page, the calendar is between the name field and the email field. The testers used a mouse, and they picked a day before they typed an email address. One regular customer uses only the keyboard, where the Tab key moves her to the next control. She types her name, presses Tab one time and types again. Her letters appear in the email field.",
+      "question": "What most likely keeps this customer from picking a day?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The calendar is not one of the controls that Tab stops at"
+        },
+        {
+          "label": "B",
+          "text": "The calendar opens with a click, but it ignores the Enter key"
+        },
+        {
+          "label": "C",
+          "text": "The calendar stays locked until the email field is filled in"
+        },
+        {
+          "label": "D",
+          "text": "The calendar has the focus, but the page does not show it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a keyboard user cannot use a control that each tester used with a mouse.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "typed letters go to the control that has the focus"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can diagnose from one observed key press that a control is outside the keyboard focus order.",
+        "inferredConcept": "A control that works with a mouse can be unreachable by keyboard if it is not in the focus order.",
+        "selectedReason": "One Tab lands on the email field, so the focus skipped the calendar. Mouse users reached it at the same point, so it was not locked.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "presses Tab one time and types again",
+          "Her letters appear in the email field",
+          "they picked a day before they typed an email address"
+        ],
+        "assumedKnowledge": [
+          "Typed letters go to the control that has the focus"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

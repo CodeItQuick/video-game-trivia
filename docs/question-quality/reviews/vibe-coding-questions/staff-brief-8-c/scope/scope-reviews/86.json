@@ -1,0 +1,100 @@
+{
+  "questionKey": "dPJXi2wazjFT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that builds websites and was tested in WebGen-Bench.",
+      "inEvidence": "Leading 2025 pairings of agent and model, with Bolt.diy on DeepSeek-R1 as the best.",
+      "standing": "match",
+      "explanation": "The setup puts the agent in the tested group (\"tested this agent and others\") and does not say that it was the best one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The second page is built \"with no old code\". The first trial only changed the look of an old page.",
+      "inEvidence": "Building a working website from scratch.",
+      "standing": "match",
+      "explanation": "The low result is in the from-scratch build, which is the studied situation. The claim has no result for a new look on old code, and the question does not credit the benchmark with one. It gives the trial result as a fact of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Tests of the filters and the form, with three of ten passed.",
+      "inEvidence": "Functional test cases, with 27.8 percent passed by the best pairing.",
+      "standing": "match",
+      "explanation": "Both measure if functions work. The setup separates this from the look of the page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Functions that the agent must build itself mostly fail.",
+      "inEvidence": "A from-scratch build \"failed most functional tests\".",
+      "standing": "match",
+      "explanation": "Three of ten is a failure of most tests, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup dates the benchmark to 2025.",
+      "inEvidence": "Both benchmarks are from 2025, and another claim holds the 2026 rates.",
+      "standing": "match",
+      "explanation": "The year is visible, and the answer is about what the trial asked for, not about a current pass rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What best explains\" the misleading trial.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best explanation, and the answer follows from what the trial did and did not include.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The trial promised too much since the filters and the form already existed.",
+      "inEvidence": "From-scratch builds pass few functional tests.",
+      "severity": "none",
+      "explanation": "The explanation is about the content of the trial, which the setup states. It does not add a cause for the benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One museum page passes three of ten tests.",
+      "inEvidence": "A pass rate over a set of tests.",
+      "severity": "none",
+      "explanation": "The result of this page is given and is not predicted from the 28 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The best one passed 28 percent of the benchmark tests.\"",
+      "inEvidence": "27.8 percent of test cases.",
+      "severity": "none",
+      "explanation": "The rate is rounded and stays a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player explains why one trial misled.",
+      "inEvidence": "Scores over many tasks.",
+      "severity": "none",
+      "explanation": "The question asks what \"best explains\" the trial, and it does not say which defect made the new filters or the new form fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is used for an agent that the benchmark tested.",
+      "inEvidence": "Several 2025 pairings of agent and model.",
+      "severity": "none",
+      "explanation": "The question names the benchmark, the year and the tested agent, and draws no rule for all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

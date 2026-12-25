@@ -1,0 +1,410 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798201012368",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:35:54.357Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "tags": [
+        "Whole-App Generation",
+        "Old Copy"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can combine a view of the database with the behavior of a page to locate a fault in the read path and not in the save.",
+      "inferredConcept": "When the store is right and the display is wrong, the display reads from a different source, such as a copy or another field.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the office prints a label from the app database. It has the new address",
+        "She reloads again, and the page still shows the old one"
+      ],
+      "assumedKnowledge": [
+        "A page can read a cached copy or a different field from the one that a save writes"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "tags": [
+        "Builders & Skills",
+        "Missing Value"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The sheet has an empty cell, and not a zero, for the missed dive",
+          "resolvedBy": "A statement of what the sheet holds for the missed dive"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace two different outputs to a case that the request leaves open, and not to a calculation fault.",
+      "inferredConcept": "When a request leaves a case open, each generated solution fills the gap with its own choice.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Show the average score of each diver.",
+        "he missed the last one",
+        "Your page shows 8.0 for him, and her page shows 6.0"
+      ],
+      "assumedKnowledge": [
+        "An average can skip an absent value or count it as zero"
+      ],
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The 3 MB scan comes from the same model of scanner as the 30 MB scans",
+          "resolvedBy": "A statement that the 3 MB scan comes from the same scanner"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can use two control tests to separate factors that changed together, and report the one that agrees with every result.",
+      "inferredConcept": "When several factors change together, vary one at a time and keep the factor that agrees with all results.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "A photo of 30 MB works",
+        "A scan of 3 MB from one of the customers gives the error",
+        "On your own computer"
+      ],
+      "assumedKnowledge": [
+        "Files from one device can share a format or property that a site does not accept"
+      ],
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Records"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can replace opinions about a result with a comparison against an independent known value.",
+      "inferredConcept": "A test needs an expected result from an independent source, not the opinion of the tester.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "each one sees 182 hours",
+        "They judge the total from memory",
+        "the mechanic added up each month by hand in a paper log"
+      ],
+      "assumedKnowledge": [
+        "A record made at the time is better evidence than a memory a year later"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "tags": [
+        "Builders & Skills",
+        "Hidden Steps"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The ninth row is a header or a total line, and the table has no fault.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The average of 800 kg from a total of 7,200 kg shows that the report divided by nine."
+        }
+      ],
+      "inferredObjective": "The player can use intermediate results to find the step where a calculation departs from the correct one.",
+      "inferredConcept": "Visible intermediate values let a person clear the correct steps and isolate the faulty one.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "your eight villages",
+        "The total is 7,200 kg, as on your paper",
+        "the village table has nine rows"
+      ],
+      "assumedKnowledge": [
+        "One name in two spellings or forms can make two groups in a table."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "tags": [
+        "Checking Unread Code",
+        "Cost of a Fault"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Test the case that the most customers will meet.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup gives the cost of each failure: a one-minute repair against the end of the insurance."
+        }
+      ],
+      "inferredObjective": "The player can rank untested cases by the damage of a failure and not only by how often they occur.",
+      "inferredConcept": "Limited test time goes to the untested case with the worst consequence that cannot be undone.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Your insurance ends if the form gives a pass to anybody under 16",
+        "The desk can repair a bad account in a minute",
+        "each with a new adult"
+      ],
+      "assumedKnowledge": [
+        "Risk combines the likelihood of a fault with its cost"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Beginners of every kind form one group, so the students stand for the owners",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The survey sentence lists non-developers and novices as separate groups with different reasons"
+        }
+      ],
+      "inferredObjective": "The player judges if a sample of users represents the target users before a product decision depends on it.",
+      "inferredConcept": "Evidence from one user group does not represent another group with different goals.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "shop owners who never programmed",
+        "two are from students who learn to program",
+        "non-developers, novices and professionals came to such tools for different reasons"
+      ],
+      "assumedKnowledge": [
+        "User research must sample the target users"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "tags": [
+        "Whole-App Generation",
+        "Shared Data"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "A copy of the data from before the import exists",
+          "resolvedBy": "Answer A itself supplies this data as a part of the test, and no other answer separates the causes without it"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Version 6 also shows the doubles, so the import is already cleared",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The sentence \"Both versions read the same singer data on one server\" shows that version 6 reads imported data too"
+        }
+      ],
+      "inferredObjective": "The player sees that shared data spoils a comparison of versions, and isolates the cause with old code on old data.",
+      "inferredConcept": "A return to old code does not return old data, so a fair comparison must control the data too.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "You ran the import one time, yesterday",
+        "Both versions read the same singer data on one server"
+      ],
+      "assumedKnowledge": [
+        "An import writes lasting data that stays when the code goes back",
+        "A test must change the suspected cause and hold the rest"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "tags": [
+        "Whole-App Generation",
+        "Exact Standard"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The trial must first check that the claim of the seller is true.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question says \"for the boat rental app\", so the check of the claim is not the goal."
+        }
+      ],
+      "inferredObjective": "The player can see how a benchmark differs from the real job and can design a small trial that covers that difference.",
+      "inferredConcept": "A trial must reproduce the condition in which the real work differs from the published evidence.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "You must build from this page, because nobody will write exact rules",
+        "each task came with a precise official standard"
+      ],
+      "assumedKnowledge": [
+        "A benchmark result transfers only to work with similar conditions."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Users"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Tab skips the calendar because it is disabled until an email address exists",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"they picked a day before they typed an email address\" remove it"
+        }
+      ],
+      "inferredObjective": "The player can diagnose from one observed key press that a control is outside the keyboard focus order.",
+      "inferredConcept": "A control that works with a mouse can be unreachable by keyboard if it is not in the focus order.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "presses Tab one time and types again",
+        "Her letters appear in the email field",
+        "they picked a day before they typed an email address"
+      ],
+      "assumedKnowledge": [
+        "Typed letters go to the control that has the focus"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

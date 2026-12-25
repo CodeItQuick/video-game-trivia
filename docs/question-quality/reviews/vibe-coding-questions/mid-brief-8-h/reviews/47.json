@@ -1,0 +1,52 @@
+{
+  "questionKey": "QnvHlNFeY8Oy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An import and a chart each work alone. Joined, they put 4 March at 3 April and lose 20 March. What mismatch between them causes this?",
+  "inferredObjective": "The player can recognize a swap of day and month from its symptoms, and can see that two correct parts can disagree on a format.",
+  "givenInformation": [
+    "The import list shows the same dates as the paper book",
+    "The chart places ten dates from a calendar correctly",
+    "The chart now gets its dates from the import",
+    "4 March appears at 3 April, and 5 March at 3 May",
+    "Visits on 20 March are missing"
+  ],
+  "explanationOnly": ["The practice is for physiotherapy"],
+  "selectedAnswer": "C",
+  "selectedReason": "4/3 read as month 4, day 3 is 3 April, and 5/3 becomes 3 May. 20/3 has no month 20, so the visit disappears. The day and the month change places between the parts.",
+  "confidence": 0.98,
+  "inferredConcept": "Parts that pass their own checks can still fail together when they do not agree on the format of the data that they exchange.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Visits on 4 March appear at 3 April",
+    "visits on 5 March appear at 3 May",
+    "visits on 20 March are missing"
+  ],
+  "assumedKnowledge": ["Some date formats put the day first and others put the month first"],
+  "assumptions": [
+    { "text": "Each part works correctly alone", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The parts exchange dates as numbers in a text form", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The chart drops a date with an impossible month", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A difference in time zone between two parts is a well-known cause of wrong dates.", "assumptions": ["The parts use different time zones"], "contradictsScenario": true, "standing": "wrong", "reason": "A time zone moves a date by one day at most, not by a month, and it does not remove 20 March.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chart worked with good dates and fails with the import's dates, so the import looks guilty.", "assumptions": ["The import reads the file incorrectly"], "contradictsScenario": true, "standing": "wrong", "reason": "The list of the import matches the paper book.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A swap of day and month gives all three symptoms, and neither part shows it alone.", "assumptions": ["One part puts the day first and the other the month first"], "contradictsScenario": false, "standing": "defensible", "reason": "It predicts the two wrong positions and the missing visit exactly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Dates that are kept as text sort in a wrong order, which puts points at wrong places on a chart.", "assumptions": ["The chart sorts text"], "contradictsScenario": false, "standing": "wrong", "reason": "A sort changes the sequence. It does not turn 4 March into 3 April or remove a visit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The two parts write a date in a different order\" is not exact. The chart reads the date that the import writes, and the answer does not say what is in a different order.",
+      "recommendation": "Say that the two parts put the day and the month in a different order only if this does not make the answer too easy. If it does, replace \"write\" with \"use\"."
+    }
+  ],
+  "verdict": "keep"
+}

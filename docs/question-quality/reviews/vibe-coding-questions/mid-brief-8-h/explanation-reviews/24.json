@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RNXGQOjVq8OY",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If you change one thing and the symptom does not react, the cause is in something that you did not change.",
+    "situation": "Uploads of large videos fail after exactly 30 seconds. The team made the upload code faster three times, and more data arrives before each failure, but the failure still comes at 30 seconds.",
+    "action": "Stop the work on the upload code. Look for a time limit of 30 seconds in a part that nobody changed, such as the proxy in front of the server.",
+    "difference": "The task is to find a time limit in a network path, and not a size setting for a printer. The deciding fact is a constant duration while the amount of data grows.",
+    "stopsWhere": "It misleads when the changes never took effect, for example when an old version still runs. The symptom then stays the same although the changed part is the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A setting that says '50 mm of paper' cuts each tag at that place\" describes a paper setting that is narrower than the 60 mm roll.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four repairs, the moved tag, the 50 mm limit and the 60 mm roll are in the setup. The 50 mm setting illustrates the marked answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the limit \"does not belong to the tag or to its margins\", and that a paper width cuts \"wherever the tag starts\". This connects the fixed limit to the setting.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who still blames the right margin reads \"The right margin already changed in one of the repairs, and the limit stayed at 50 mm\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph contains no research result that advice can be confused with.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The closing advice is usable: \"ask what stayed the same through all the failed repairs, and look there before you send the next request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each repair moved the tag, that the right margin was changed and that the print stops at 50 mm. The effect of a paper setting is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how a paper setting cuts a print. It explains the scenario and not a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"If you move one thing and the fault stays in its place, the fault belongs to something else\", and then says that the tag moved and the stopping place did not.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a symptom that does not react sends a team from its upload code to a fixed time limit, which is a different task with a different clue.", "suggestedFix": "" }
+  ]
+}

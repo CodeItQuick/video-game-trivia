@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Nh03ltFygSVs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "While a trusted old way still runs, put the new way on all the real work beside it, because each difference shows quickly and a fault costs little.",
+    "situation": "A support team wants an AI tool to sort incoming mail by urgency. Two experienced people sort the mail by hand until the end of the month, and then they leave the team. The tool sorted 15 old mails correctly.",
+    "action": "Let the tool sort every incoming mail now, while the two people still sort by hand, and look at each mail where the two results differ. Do not wait until the people leave.",
+    "difference": "The task is a judgment about mail and not a count of stock. The deciding fact is the date on which the people with the trusted judgment leave, and not a paper record that stays correct.",
+    "stopsWhere": "It gives wrong advice when both ways act on the world, such as two payment systems that each charge the customer. Then a run of both causes the damage that it must find.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With each sale in both, the staff sees each difference on the same evening\" supports the plan that records in both and compares.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The paper list, the one week, the 100 products a day and the ten more products are all in the displayed text. The other plans are named by content, such as \"the split plan\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both halves of the reason: the correct paper list makes a wrong number cheap, and the daily sales give a comparison of about 100 products a day.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The paper plan with ten tests is the safe and tempting one. The text admits that it is safe and says that ten products \"check far fewer products than the daily sales do\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to \"use the days in which the old way still works to check the new way on real work\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct list, the week, the sales rate and the free evening hour come from the setup. The statement that the tool alone leaves nothing to compare is a deduction.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, a correct list for one week, with the idea that a fault \"costs little while both exist\". The second adds that differences show the same evening.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an overlap with a trusted way also decides when to start an AI mail sorter before the experienced people leave.", "suggestedFix": "" }
+  ]
+}

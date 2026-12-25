@@ -1,0 +1,7 @@
+{
+  "questionKey": "nF9eSkFWM3/K",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks why wrong output stayed hidden behind passing tests. The reviewer names the reason behind it: a pass shows agreement with an expected value that can be wrong. This is one concept, stated once as a diagnosis and once as the idea. The answers are causes, so diagnosis fits. The player combines the comparison, the passes and the 17 wrong expected results, and the setup does not state the cause.",
+  "flags": []
+}

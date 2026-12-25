@@ -1,0 +1,26 @@
+{
+  "explanationKey": "r8878Oe9MvqJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An automatic check that something is present does not show that its content is good, so a clean result leaves work for a person.",
+    "situation": "A build rule rejects each pull request with an empty description. All 60 pull requests of the release passed it. A product manager wants to copy the descriptions into the release notes for customers, with no review.",
+    "action": "Read the descriptions before they go to customers, because the rule only shows that they are not empty.",
+    "difference": "The task is to decide if texts are ready to publish, not to scale a fault count. The deciding fact is what the build rule examines, and no rate from a study is involved.",
+    "stopsWhere": "It gives the wrong advice when the check does measure the thing that matters, such as a rule on the maximum size of a file. A manual look then adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"almost two on each page. For 20 pages, that is about 35\" gives the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The checker, the picture texts, the 541 faults, the 300 pages and the three other numbers are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It turns the total into a rate for each page and applies the rate to the 20 pages of the player.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"About 2 is the number for one page\" shows that the player stopped one step before the end of the calculation.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The study found 541 hidden faults in 300 pages\" matches the claim. The estimate for 20 pages and the plan to read the texts are clearly for the player's own pages.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2026 and the \"three commercial models\", and says that \"your own number can be different\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to reserve time to read the picture texts, and to \"do the manual steps that the AI names\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The skipped step, the clean report, the 20 pages and the study numbers are in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That a checker \"does not see that the text is useless\" is how such checkers work, and the claim says it too. It does not say why the models wrote faulty pages.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that a checker sees a text and not its use. The second gives the deciding rate of almost two faults on each page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between present and useful also decides whether descriptions that passed a build rule can go to customers.", "suggestedFix": "" }
+  ]
+}

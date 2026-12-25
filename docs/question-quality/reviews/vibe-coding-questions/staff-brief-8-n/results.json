@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:58:59.687Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "tags": [
+        "Iteration & Repair",
+        "New Error Text"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The guide is a firm limit, so no third repair is permitted",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"suggests a stop\" and \"it permits exceptions\""
+        }
+      ],
+      "inferredObjective": "The player can decide if another AI repair is worthwhile from the presence of new information, and not from the count of attempts alone.",
+      "inferredConcept": "Continue a repair loop when a new attempt has new evidence, and stop when it only repeats the same input.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "gave it feedback, and it solved 97% within seven attempts",
+        "a small program of the same kind",
+        "an error text names units.txt, a file that you did not know about",
+        "it permits exceptions"
+      ],
+      "assumedKnowledge": [
+        "An error text is useful feedback for a coding AI"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

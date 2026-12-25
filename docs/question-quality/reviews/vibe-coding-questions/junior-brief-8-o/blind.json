@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page has a fault on laptops too, which the eight missed"
+        },
+        {
+          "label": "B",
+          "text": "The page is fine, and one report against eight is an accident"
+        },
+        {
+          "label": "C",
+          "text": "The page has a fault on her phone, which laptops did not show"
+        },
+        {
+          "label": "D",
+          "text": "Her phone has a fault, which the eight good orders confirm"
+        }
+      ]
+    }
+  ]
+}

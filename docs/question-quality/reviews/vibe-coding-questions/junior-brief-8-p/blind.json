@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "setup": "An AI tool must build a new recipe app for each cooking school, always from the same request. You tried the request one time, and the app passed your check. A colleague sent the same request to the same tool. Her app lost each recipe after a restart.",
+      "question": "Which extra evidence best shows how often a school will get a broken app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score of the tool on a public test of many apps"
+        },
+        {
+          "label": "B",
+          "text": "The results of ten other requests, with one run for each"
+        },
+        {
+          "label": "C",
+          "text": "The differences between the code of your two apps"
+        },
+        {
+          "label": "D",
+          "text": "The results of ten more runs of this request"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "setup": "A museum page shows a smooth chart of visits. The line climbs evenly from 900 in March to 1,300 in July. The door counter was broken only in April, May and June. The AI code drew a straight line across these months, and the page does not say so.",
+      "question": "Which statement about the visits does the counter support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The visits rose in each month from March to July"
+        },
+        {
+          "label": "B",
+          "text": "The museum had about 1,100 visits in May"
+        },
+        {
+          "label": "C",
+          "text": "The museum had more visits in July than in March"
+        },
+        {
+          "label": "D",
+          "text": "The spring months had no sudden drop in visits"
+        }
+      ]
+    }
+  ]
+}

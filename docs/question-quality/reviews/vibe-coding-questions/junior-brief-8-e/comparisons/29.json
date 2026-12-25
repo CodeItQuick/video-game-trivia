@@ -1,0 +1,7 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say why one final number does not show the step that failed. The reviewer adds that visible results between the steps locate the fault, which is the other side of the same idea. The answers are causes of the situation \"What keeps you from seeing\", so diagnosis fits.",
+  "flags": []
+}

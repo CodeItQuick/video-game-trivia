@@ -1,0 +1,97 @@
+{
+  "questionKey": "T1fuo3pilIix",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Programming students in a 2025 study, and the students of the player.",
+      "inEvidence": "CS1 students, 80 with GPT-4o in 2025.",
+      "standing": "match",
+      "explanation": "The setup says \"programming students\", and the boundary says \"CS1 students\". The scenario also has students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The study had students who repaired faulty programs with AI explanations in two styles. The scenario has a vague message about a slow page.",
+      "inEvidence": "Six debugging tasks, with the expert style against the baseline GPT-4o.",
+      "standing": "match",
+      "explanation": "The vague message is a situation that the study did not cover, and the question asks the player to see exactly that gap. It does not transfer the finding to the slow page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Students \"were faster\" with the expert style. The study does not compare messages with and without facts about the fault.",
+      "inEvidence": "The expert style \"speeds novice repair\". The only comparison that the claim gives is between styles of explanation.",
+      "standing": "match",
+      "explanation": "The measure is repair speed in both. The claim names no comparison of the facts in a student's message, so the correct answer names a comparison that is absent from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The expert style is faster than the normal style.",
+      "inEvidence": "\"GPT-4o tuned to the expert style beat baseline GPT-4o in 2025\".",
+      "standing": "match",
+      "explanation": "Both give the advantage to the expert style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not say that students preferred the baseline, or that the task had more effect than the style on some measures.",
+      "inEvidence": "Students preferred the baseline, and the task affected reruns and failures more than the message style did.",
+      "standing": "match",
+      "explanation": "These limits do not change which comparison is missing. The answer itself makes the player limit the finding to explanation style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports one study result in the past tense, and the question says that it cannot support the colleague.",
+      "inEvidence": "Moderate grade, two within-subjects studies.",
+      "standing": "match",
+      "explanation": "The words \"In a 2025 study\" keep the result to one study, and the conclusion is cautious.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", with a tuned GPT-4o against a baseline GPT-4o" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students were faster when the AI used the expert style.",
+      "inEvidence": "A within-subjects comparison in which the expert style \"speeds novice repair\".",
+      "severity": "none",
+      "explanation": "The design supports an effect of the style, and the question refuses the further causal step of the colleague.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "No result is promised for one student or for this class.",
+      "inEvidence": "Results for a group of 80 students.",
+      "severity": "none",
+      "explanation": "The setup speaks of the students in the study as a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"They were faster\" is a summary of the study.",
+      "inEvidence": "The tuned model beat the baseline.",
+      "severity": "none",
+      "explanation": "The question does not say that the expert style is always faster.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The slow page has a stated condition, and the study does not explain it.",
+      "inEvidence": "The study gives no cause for a single failure.",
+      "severity": "none",
+      "explanation": "The question asks about the design of the study, and not about why an AI failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The colleague extends the result to a vague message, and the question rejects this.",
+      "inEvidence": "CS1 students, GPT-4o, six debugging tasks.",
+      "severity": "none",
+      "explanation": "The correct answer teaches the player not to extend the finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

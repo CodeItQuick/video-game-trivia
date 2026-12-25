@@ -1,0 +1,7 @@
+{
+  "questionKey": "wER+hfhi/ePO",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a proven gap in a test from an unproven fault in the original. The question \"says more than the two passes show\" also fits evidence-interpretation, but the player shows what a pass on a broken copy does and does not tell, so conceptual-understanding fits too. The four statements have a similar strength and form, and the player must test each one against the experiment.",
+  "flags": []
+}

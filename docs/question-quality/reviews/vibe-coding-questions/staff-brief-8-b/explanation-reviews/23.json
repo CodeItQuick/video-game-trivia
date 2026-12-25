@@ -1,0 +1,26 @@
+{
+  "explanationKey": "f68c/AfoPZqm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If one part uses the same source and gives a correct result, the source is good, and the fault is in what the wrong parts do differently.",
+    "situation": "A warehouse sends the same stock file to its web shop and to its printed price labels. The labels show the correct price for imported goods, and the web shop shows a price that is too low. A manager wants to correct the stock file by hand.",
+    "action": "Leave the stock file alone. Look at how the web shop handles the price of imported goods, and tell the developer that the labels are correct.",
+    "difference": "The task is to decide where to make a correction, and it has no date, hour or time zone. The deciding fact is that a second reader of the stock file gets the price right.",
+    "stopsWhere": "The correct part does not really use the same data, for example when it reads an older copy or a person corrects it by hand. Its correct result then says nothing about the source.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The list and the calendar convert the hour but leave the date as the organizers typed it\" states the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the email, the list, the calendar, the typed date and the repair, which the player sees. The talk at 9 pm is an example of the talks after 8 pm.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows a talk at 9 pm to \"the hour 1 am with the old date\", so the player sees how the typed date becomes one day early.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Old copies are tempting after a repair that did not help. The text rejects them because \"talks from after the repair have the same fault\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study, so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing in the evidence list needs a limit, because the list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to report the views that are right together with the views that are wrong.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct email, the correct hours, the four hours and the talks after the repair are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the fault in the scenario and not to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a working part shows where the fault is not. The second applies this to the correct day in the email.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The use of a correct part to clear the shared source also decides where to correct a price that only the web shop gets wrong.", "suggestedFix": "" }
+  ]
+}

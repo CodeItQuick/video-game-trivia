@@ -1,0 +1,7 @@
+{
+  "questionKey": "SR+Fj77ii6Ao",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to go from a symptom that grows with running time to its cause. The reviewer names the narrower case, a memory leak that a restart clears, and the written objective names the wider class, a fault that short tests after a restart do not show. The text gives both parts: the tests pass after a restart, and the memory grows all week. The answers are four causes, so diagnosis fits. The player needs to know that a restart clears memory and not a saved file, which is the written knowledge and separates the key from the growing file.",
+  "flags": []
+}

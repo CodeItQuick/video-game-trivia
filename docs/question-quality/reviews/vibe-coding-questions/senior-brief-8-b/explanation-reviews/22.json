@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9ynNRwMgvg0M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Code that runs and code that gives the correct result are separate successes, so evidence for the first says nothing about the second. Ask what was counted as success.",
+    "situation": "A vendor says that its AI migrated 300 database scripts with a success rate of 98%. The small print says that a script is a success when it finishes without an error. Your team must decide if it can skip the comparison of the migrated data.",
+    "action": "Do not skip the comparison. The rate counts scripts that finish, so check the migrated rows against the old data.",
+    "difference": "The task is to decide on a check after a migration, and the deciding fact is the definition of success in an offer of a vendor. No prompt and no student study is involved.",
+    "stopsWhere": "When the open problem is a crash, the count of code that runs is the correct measure, and the distinction gives no reason to reject the evidence.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The study counted the first one, and the invoice page already has it\" is the reason in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The invoice page, the picture, \"Fix this\" and the levels of knowledge are displayed. The year of the study is a detail of the finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates the two kinds of success and concludes that the study \"does not say if 'Fix this' leads to a correct total\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that an invoice is outside the study reads that \"The invoice page is a web page\" and that this point agrees with the study.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding stays a link with code that runs, as in the claim, and the advice starts separately with \"Next time\". The text does not claim that better messages were measured.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"One study from 2025 with students who used only an AI for their pages\" gives the number of studies, the year and the population. That models were not compared does not change the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask what a study counted as success, and to \"send the input and the expected result with a wrong total\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the page opens without an error, that the total is wrong and that the message has only a picture of the total.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the study \"showed a link and no cause\" and offers no story for the link.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general distinction. The second mentions the study, but it gives the deciding fact that the page already runs.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The distinction decides if a team can skip a data comparison after a migration, which is not a claim about a repair message.", "suggestedFix": "" }
+  ]
+}

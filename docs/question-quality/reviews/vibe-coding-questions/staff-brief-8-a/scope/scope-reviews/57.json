@@ -1,0 +1,100 @@
+{
+  "questionKey": "F3eAn584KO3a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"17 of 26 people stopped using the AI\", applied to course groups with an AI that has no name.",
+      "inEvidence": "26 participants who used ChatGPT, in \"one 2024 study with ChatGPT of that year\".",
+      "standing": "wider",
+      "explanation": "\"The AI\" hides that only ChatGPT of 2024 was studied, so the player reads the result as one about AI tools in general.",
+      "suggestedFix": "Write \"In a 2024 study with a complex web task, 17 of 26 people stopped using ChatGPT.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Beginners build a club app, and most exports still fail after five attempts.",
+      "inEvidence": "\"Persistent unhelpful responses\" in \"a complex web task\".",
+      "standing": "match",
+      "explanation": "Five failed attempts are an example of persistent unhelpful responses, and an app with an export is a plausible example of a complex task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Some groups can stop using the AI, so the plan must work without it.",
+      "inEvidence": "Abandonment of ChatGPT by 17 of 26 participants.",
+      "standing": "match",
+      "explanation": "The finding supports the risk that groups quit. The choice of the typed list then follows from facts in the setup: 30 members, one hour, and people who never wrote code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Unhelpful answers made stopping much more likely.",
+      "inEvidence": "Unhelpful responses \"raised the likelihood of abandonment by a factor of 11\".",
+      "standing": "match",
+      "explanation": "The direction is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup presents \"a study\", and it uses the result only to prepare for groups that quit.",
+      "inEvidence": "One study, one tool, one year.",
+      "standing": "match",
+      "explanation": "The limits do not change the plan, because the setup itself requires that it works without the AI. The missing tool name is counted under population.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan must \"also work for groups that stop\", which treats quitting as possible.",
+      "inEvidence": "Moderate grade, and a raised likelihood.",
+      "standing": "match",
+      "explanation": "The question does not say that the groups will quit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\": the claim counts what participants did, and it names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Unhelpful answers made this much more likely.\"",
+      "inEvidence": "\"Persistent unhelpful responses drive builders to give up\" and \"raised the likelihood\".",
+      "severity": "none",
+      "explanation": "The sentence reports the finding with the strength of the claim's own words, and it adds no new cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Some groups can stop.",
+      "inEvidence": "A count over 26 participants.",
+      "severity": "none",
+      "explanation": "No group is said to be certain to quit. The plan covers both cases.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Much more likely\".",
+      "inEvidence": "A factor of 11 on the likelihood.",
+      "severity": "none",
+      "explanation": "The setup keeps the finding as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for the failed exports.",
+      "inEvidence": "The study measured abandonment.",
+      "severity": "none",
+      "explanation": "The failures are a given fact of the case, and nobody has to explain them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The AI\" in the study, and then \"an AI\" in the course.",
+      "inEvidence": "ChatGPT of 2024 only.",
+      "severity": "minor",
+      "explanation": "The result moves from one tool to all tools. A teacher who knows the exact tool would still choose a plan that does not need the AI.",
+      "suggestedFix": "Name ChatGPT and 2024 in the first sentence."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "g1Jk//3qx0uR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Studies say that team organization and communication decided success, more than computing skill or access to AI. Which observation about the losing team fits that cause?",
+  "inferredObjective": "The player can apply a research result to a case and recognize a failure of communication among facts about tools and skill.",
+  "givenInformation": [
+    "Each student holds a different part of the knowledge",
+    "Tess writes the requests to the AI tool",
+    "In a similar hackathon, organization and communication decided success, and computing skill did not",
+    "In other tests, strong teamwork beat access to AI"
+  ],
+  "explanationOnly": [
+    "The length of the other hackathon"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Raj's knowledge never reached Tess, who writes the requests. That is a gap in communication, which the results name as decisive. The other facts are about tool access or skill.",
+  "confidence": 0.95,
+  "inferredConcept": "Knowledge that stays with one member does not help the team, so look at the flow of information before skill or tools.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Success there depended on how the teams were organized and how they communicated, and not on computing skill",
+    "strong teamwork beat access to AI",
+    "if she relies on these results"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The results of the other student teams apply to this team", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Tess needed the ticket codes for her requests", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The three days of Tess are a sign that she did not ask Raj, who knows the ticket system", "answer": "B", "removedByText": true, "resolvedBy": "Answer B names only the time for a technical task, while \"how they communicated\" matches directly the file that Tess never saw." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A tool that stops each afternoon takes hours from a team that builds with AI.", "assumptions": ["Access to AI decides the result"], "contradictsScenario": true, "standing": "wrong", "reason": "The cited tests put teamwork above access to AI.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Three days on one fault is a large loss, and Raj was able to help with the ticket code.", "assumptions": ["The delay came from silence between the two and not from lack of skill"], "contradictsScenario": false, "standing": "edge-case", "reason": "The fact describes slow technical work. It becomes a communication fact only with an added guess.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The person who knows the codes and the person who needs them did not share them.", "assumptions": ["The results apply to this team"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one fact that is itself a break in communication.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An app for tickets stores data, so a missing course on databases is a clear gap.", "assumptions": ["Computing skill decides the result"], "contradictsScenario": true, "standing": "wrong", "reason": "The results say that success did not depend on computing skill.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The cause that the cited results name as decisive", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,80 @@
+{
+  "questionKey": "Z1ZnzZGyaPDX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A trial with high scores did not predict that the controls on the real page are dead. What about the trial made it blind to that?",
+  "inferredObjective": "The player can find the mismatch between what an evaluation measures and the quality that matters in use.",
+  "givenInformation": [
+    "The trial used five shop pages with filters and forms.",
+    "The score was the closeness of each page to its picture.",
+    "All five scores were high.",
+    "The real page looks right.",
+    "The filters and the form of the real page do nothing."
+  ],
+  "explanationOnly": [
+    "The trial had exactly five pages."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A score of visual match cannot fall because a filter does nothing. The trial pages could have had the same fault with the same high scores.",
+  "confidence": 0.97,
+  "inferredConcept": "An evaluation gives information only about the property that its score measures.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "you scored how closely its page matched the picture",
+    "The page looks right, but the filters and the form do nothing"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Nobody recorded in the trial if the filters and forms worked.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names the match with the picture as the score."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A team that wants the tool to succeed can give generous scores.",
+      "assumptions": ["The scores were too high for what they measured."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An outsider with the same visual score also misses dead controls, and the real page does look right.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Trial pages are often easier than production pages, so faults first appear in production.",
+      "assumptions": ["The trial pages had no comparable controls."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The trial pages were shop pages with filters and forms, so they had the parts that fail now.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The measure was appearance, and the failure is behavior, so no trial result could show it.",
+      "assumptions": ["The score had no functional part."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the missing warning for any number of pages and any judge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Five pages are a small sample, and a fault with a low rate can be absent from it.",
+      "assumptions": ["The fault is rare.", "The score can detect it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More pages with the same visual score still do not show a dead filter.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

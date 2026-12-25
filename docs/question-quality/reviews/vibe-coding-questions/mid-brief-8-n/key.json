@@ -1,0 +1,61 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202371940",
+  "questions": [
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose how a report treats a missing value from two cases that you can work out by hand.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "how to calculate an average",
+          "the middle of a scale from 1 to 5 is 3"
+        ],
+        "essentialContext": [
+          "Decisive clue: the report shows 4.3 for 5, 5 and none, and 1.7 for 1, 1 and none",
+          "the ratings go from 1 to 5",
+          "the average of all classes is 3.9"
+        ],
+        "misconceptionTested": "a report with no error and a normal average treats each rating correctly",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A missing number always counts as 0.",
+            "whyPlausible": "Many programs do turn an empty cell into 0.",
+            "whyIncorrect": "With a 0, the bread class shows 3.3 and the soup class shows 0.7.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A report with no error skips a missing rating.",
+            "whyPlausible": "This is the correct treatment for most reports.",
+            "whyIncorrect": "Without the missing rating, the classes show 5.0 and 1.0.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Any value between the two classes explains the numbers.",
+            "whyPlausible": "Some reports do fill a gap with the overall average, and it pulls both classes in the right direction.",
+            "whyIncorrect": "With 3.9, the bread class shows 4.6 and the soup class shows 2.0.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

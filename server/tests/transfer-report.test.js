@@ -21,24 +21,24 @@ describe('transfer-report on the synthetic history', () => {
         expect(answers).toBe(7);
         expect(all).toEqual({
             firstAttempts: {
-                accuracy: { value: 0.3333333333333333, sample: 3, isEnough: false },
-                elapsed: { shortestMs: 172_800_000, medianMs: 172_800_000, longestMs: 172_800_000, sample: 1 },
-                exclusions: { 'cosmetic-duplicate': 1, repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
+                accuracy: { value: 0.5, sample: 4, isEnough: false },
+                elapsed: { shortestMs: 60_000, medianMs: 60_000, longestMs: 172_800_000, sample: 2 },
+                exclusions: { repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
             },
             transferAfterMiss: {
-                accuracy: { value: 1, sample: 1, isEnough: false },
-                elapsed: { shortestMs: 176_400_000, medianMs: 176_400_000, longestMs: 176_400_000, sample: 1 },
-                exclusions: { 'no-earlier-miss': 2, 'cosmetic-duplicate': 1, repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
+                accuracy: { value: 1, sample: 2, isEnough: false },
+                elapsed: { shortestMs: 60_000, medianMs: 60_000, longestMs: 176_400_000, sample: 2 },
+                exclusions: { 'no-earlier-miss': 2, repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
             },
             sameQuestionRepeats: {
                 accuracy: { value: 1, sample: 1, isEnough: false },
                 elapsed: { shortestMs: 3_600_000, medianMs: 3_600_000, longestMs: 3_600_000, sample: 1 },
                 exclusions: { 'not-a-repeat': 4, 'incompatible-revision': 1, unmapped: 1 },
             },
-            delayedOnNewScenario: {
+            delayedOnNewQuestion: {
                 accuracy: { value: 1, sample: 1, isEnough: false },
                 elapsed: { shortestMs: 172_800_000, medianMs: 172_800_000, longestMs: 172_800_000, sample: 1 },
-                exclusions: { 'no-earlier-answer': 2, 'cosmetic-duplicate': 1, repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
+                exclusions: { 'no-earlier-answer': 2, 'too-soon': 1, repeat: 1, 'incompatible-revision': 1, unmapped: 1 },
             },
             delayedOnSameQuestion: {
                 accuracy: { value: 'unknown', sample: 0, isEnough: false },

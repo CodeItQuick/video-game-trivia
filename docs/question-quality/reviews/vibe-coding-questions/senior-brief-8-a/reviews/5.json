@@ -1,0 +1,52 @@
+{
+  "questionKey": "zN+dH/9JYYyS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You have trusted amounts for an older powder, and the new one is twice as strong. Which input and expected result best check the calculator for the new powder?",
+  "inferredObjective": "The player can derive an expected result from trusted old data and a known change, and use it to check a tool without its code.",
+  "givenInformation": [
+    "The page turns pool size into grams of chlorine powder.",
+    "The player cannot read code.",
+    "A correct paper table from last month lists five pools.",
+    "The new powder is twice as strong.",
+    "The pools need the same treatment as before."
+  ],
+  "explanationOnly": [
+    "An AI tool built the page.",
+    "The powder was bought this week."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The table is correct for the old powder. A powder of double strength needs half the grams for the same treatment, so half the table amount is an independent and exact expected value.",
+  "confidence": 0.98,
+  "inferredConcept": "Adjust a trusted reference for a known change, then use it as an independent expected value.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Your correct paper table from last month",
+    "a powder that is twice as strong",
+    "The pools need the same treatment as before"
+  ],
+  "assumedKnowledge": [
+    "Double strength needs half the mass for the same effect."
+  ],
+  "assumptions": [
+    { "text": "The table gives amounts for the older, weaker powder.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The dose is inversely proportional to the strength.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Same treatment\" means the same number of grams.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"twice as strong\" and \"must calculate for it\" show that the grams must change." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger pool needs more powder, so a wrong order shows a fault.", "assumptions": ["The order of two amounts is enough"], "contradictsScenario": false, "standing": "wrong", "reason": "A page that still calculates for the old powder also gives more for the larger pool, so it passes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It compares the page with an exact value that comes from a correct source.", "assumptions": ["Half the grams give the same treatment"], "contradictsScenario": false, "standing": "defensible", "reason": "It fails if the page ignores the new strength or adjusts in the wrong direction.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The table is correct and the treatment is unchanged, so the page must agree with it.", "assumptions": ["The strength does not change the grams"], "contradictsScenario": true, "standing": "wrong", "reason": "The same grams of a powder that is twice as strong give double the treatment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A new pool tests a size that the table does not contain, and the tool knows the formula.", "assumptions": ["The tool that built the page is an independent check"], "contradictsScenario": false, "standing": "wrong", "reason": "The tool can repeat its own fault, and there is no trusted value to compare with.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How well the check separates correct amounts for the new powder from wrong ones.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

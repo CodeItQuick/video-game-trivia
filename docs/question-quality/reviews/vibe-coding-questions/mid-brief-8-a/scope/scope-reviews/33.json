@@ -1,0 +1,100 @@
+{
+  "questionKey": "fTrY1Kd09APS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A start file for an app and its database that an AI model wrote.",
+      "inEvidence": "Deployment configuration from LLMs: infrastructure templates, and Docker, Compose and Kubernetes tasks.",
+      "standing": "match",
+      "explanation": "A file that starts a database and then an app is a small case of deployment configuration that a model wrote.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first start on a new computer, where the database is not already on.",
+      "inEvidence": "Going live, with deployment on the first attempt and tasks that bring services up.",
+      "standing": "match",
+      "explanation": "The failure occurs when the services come up in a fresh environment, which is the step that the claim calls weak. The old computer with a database that is always on is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app stops because the database is not ready to answer.",
+      "inEvidence": "\"Service readiness the largest failure stage\".",
+      "standing": "match",
+      "explanation": "The failure is a service readiness failure. The claim does not give the fact that a missing wait is a usual reason for such failures, but the question does not say so. The setup itself proves the missing wait: ready ten seconds later, and then a good start with the same settings.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A gap in the generated start file leads to a failed start.",
+      "inEvidence": "Generated configuration often fails to deploy, most often at service readiness.",
+      "standing": "match",
+      "explanation": "Both go from the generated configuration to a service that is not ready.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app at home, with no rate and no claim about security.",
+      "inEvidence": "Cloud scenarios and container tasks of 2025 and 2026. Security compliance is left to another area.",
+      "standing": "match",
+      "explanation": "The question quotes no rate, so the limit to cloud and container tasks does not change the answer or its use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The start file certainly does not wait for the database.",
+      "inEvidence": "Moderate grade for the rates of failure.",
+      "standing": "match",
+      "explanation": "The certainty comes from the events in the setup and not from the rates, so it does not go above the grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing wait is the fault behind the failed start.",
+      "inEvidence": "Service readiness is the stage where most failures occur.",
+      "severity": "none",
+      "explanation": "The cause is part of the story and follows from the second start with the same settings. The question does not present it as a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One start file has one fault.",
+      "inEvidence": "Rates across models and tasks.",
+      "severity": "none",
+      "explanation": "The question applies no rate to this file. It uses only the events that the setup reports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This start failed once and then succeeded.",
+      "inEvidence": "Failures are frequent, not universal.",
+      "severity": "none",
+      "explanation": "Nothing in the text says that generated start files always lack a wait.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Which fault in the start file the old computer hid.",
+      "inEvidence": "Benchmarks that name service readiness as the largest failure stage across tasks.",
+      "severity": "none",
+      "explanation": "The question does diagnose one failure, but from its own evidence: \"ten seconds later, the database reports that it is ready\". The benchmark is not the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI model and one choir app.",
+      "inEvidence": "Six and seven LLMs on two benchmarks.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all models or all start files.",
+      "suggestedFix": ""
+    }
+  ]
+}

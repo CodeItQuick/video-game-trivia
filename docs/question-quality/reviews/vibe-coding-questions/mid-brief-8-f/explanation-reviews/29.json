@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SJW2IBjUtRMz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When each step of a chain shows its result, the first wrong result marks the step with the fault.",
+    "situation": "An AI tool wrote a script that takes a photo, cuts out the receipt, reads the text and files the receipt under a shop. A receipt lands under the wrong shop. The saved cut-out picture is clean, and the saved text has the shop name with two wrong letters.",
+    "action": "Repair or replace the step that reads the text. Leave the cutting step and the filing step alone, because the first wrong result comes from the reading.",
+    "difference": "The task is a chain of picture and text steps with no arithmetic. The deciding fact is a misread name in a saved text, not a count of rows against a correct total.",
+    "stopsWhere": "It gives no advice when nobody knows the correct result of a middle step. Then a person cannot say which visible result is the first wrong one.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"the second step made an extra row\" and that one village in two rows gives such a row.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The amounts, the eight villages, the nine rows and the 240 deliveries are displayed. The value of 30 kg is a calculation from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The two divisions, 7,200 by nine and by eight, connect the extra row to 800 kg and 900 kg.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Missing deliveries also give a low average, and the text answers this: \"the total would be too low\", while the total is correct.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument is arithmetic from the setup, with no study in it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question carries no evidence, so there is no limit to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a usable request: \"ask for a visible result after each step from the start\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two spellings of one name are new, but they come with \"for example\" and no conclusion depends on them. The deciding numbers are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is explained. The two spellings are ordinary knowledge of how tables group names.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first wrong result as a pointer comes first, and the correct total with nine rows for eight villages comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the first wrong result also finds the faulty step in a chain that reads receipts.", "suggestedFix": "" }
+  ]
+}

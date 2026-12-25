@@ -1,0 +1,100 @@
+{
+  "questionKey": "FBxVXzEF1hy/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that works with coding agents.",
+      "inEvidence": "Copilot traces of 3.2 million users, and 4,300 Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The team is a small example of the users of coding agents in the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Turns end quickly, and pauses of minutes follow while the user is idle. The team \"has the same pattern\".",
+      "inEvidence": "Agent turns complete quickly, and the gaps are \"user idle periods of minutes\".",
+      "standing": "match",
+      "explanation": "The setup repeats the studied timing and states that it holds for the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The place where people lose track of open checks.",
+      "inEvidence": "The place where the waiting time sits.",
+      "standing": "different",
+      "explanation": "The claim measures durations. It has no measure of what users forget, or of checks that stay open. The missing fact is that people lose their plans during idle minutes. The message \"Which check did I still want to do?\" is an invented fact of the case and not a finding.",
+      "suggestedFix": "Ask for the measured result: \"Where do the long waits of your team sit?\", with the answer \"In the pauses between the turns, when the user is idle\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The pauses are where the plans get lost.",
+      "inEvidence": "No effect of the pauses is given.",
+      "standing": "wider",
+      "explanation": "The claim locates the idle time and says nothing about what the idle time leads to. The question adds an effect.",
+      "suggestedFix": "Remove the effect on memory, and ask only where the idle time is."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In 2026 records of coding agents\".",
+      "inEvidence": "Production traces and sessions from 2026. Chat sessions of 2025 showed waiting for the model.",
+      "standing": "match",
+      "explanation": "The year and the kind of tool are in the setup, so a player does not carry the timing over to the older streamed chats.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most probably\" in the pauses.",
+      "inEvidence": "Moderate grade, for the timing only.",
+      "standing": "wider",
+      "explanation": "The hedge is right in form, but the evidence gives no probability for lost checks in any place. The confidence comes from the invented chat message alone.",
+      "suggestedFix": "Limit the question to the timing that the records show."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Checks get lost \"in the pauses, because the notes hold changes and no planned checks\".",
+      "inEvidence": "Logs of turn times and idle times.",
+      "severity": "material",
+      "explanation": "The logs do not show even an association between pauses and lost checks. The correct answer depends on this step, and a player learns that the records point to forgetting in pauses.",
+      "suggestedFix": "Ask where the long waits sit, and drop the reason about lost checks."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The timing is applied to one team.",
+      "inEvidence": "A pattern over millions of users.",
+      "severity": "none",
+      "explanation": "The setup says that the sessions of this team have the same pattern, so the timing is not inferred from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most probably\".",
+      "inEvidence": "Where the long waits sit.",
+      "severity": "none",
+      "explanation": "The question asks for the most probable place and does not state that checks always get lost there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks for the weak point in the work of a team.",
+      "inEvidence": "A corpus of traces, with no difference between systems.",
+      "severity": "none",
+      "explanation": "No failure of a system on a task is explained by a measured difference. The unsupported step is about cause, and it is recorded there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Records of coding agents are used for a team with coding agents.",
+      "inEvidence": "Three products: GitHub Copilot, Claude Code and Codex.",
+      "severity": "none",
+      "explanation": "The timing comes from several tools in real use, and the question stays with that kind of tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "BpdHVjrjQ0YW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers who code with AI, in a survey and in one lab.",
+      "inEvidence": "\"a 2025 survey of researchers who write code\", with 527 accounts.",
+      "standing": "match",
+      "explanation": "The four colleagues are researchers who use AI to write scripts, as in the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each researcher checked a script and says how sure he or she is.",
+      "inEvidence": "Accounts of how people check AI output, and of their confidence in the check.",
+      "standing": "match",
+      "explanation": "A note with a check and a level of confidence is the same kind of account that the survey collected.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The player must find the weakest check: a run with no error, against a comparison of results with a known source.",
+      "inEvidence": "Which checks people use, and what their confidence tracks. No measure of how strong each check is.",
+      "standing": "wider",
+      "explanation": "The claim supports that the player ignores \"I am very sure\". It does not rank a run below a comparison of results. The missing fact is that a run with no error does not show that the result is right.",
+      "suggestedFix": "Add one sentence to the setup: \"A script can run with no error and still give a wrong result.\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Confidence went with trust in the tool and in oneself, and not with the kind of check.",
+      "inEvidence": "\"confidence in the check tracks confidence in the tool and in oneself, not the strategy used\".",
+      "standing": "match",
+      "explanation": "The setup gives the same relation with the same two factors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the survey, its year and its group.",
+      "inEvidence": "Tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The limits that are left out do not change how a player reads the confidence in a note.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The confidence went with their trust\", in the past tense for one survey.",
+      "inEvidence": "Moderate grade, self-described accounts.",
+      "standing": "match",
+      "explanation": "The words \"described how they checked\" show that the result rests on accounts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"The confidence went with their trust in the tool and in themselves\".",
+      "inEvidence": "Confidence \"tracks\" the two other kinds of confidence.",
+      "severity": "none",
+      "explanation": "\"Went with\" states an association, as \"tracks\" does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player sets aside the confidence of four colleagues and compares their checks.",
+      "inEvidence": "A relation across 527 accounts.",
+      "severity": "none",
+      "explanation": "The question does not say why one colleague is sure. It uses the group result only as a reason to look at the check itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup gives a relation in the survey and no rule for all cases.",
+      "inEvidence": "Confidence tracks trust and not strategy.",
+      "severity": "none",
+      "explanation": "There is no \"always\" or \"never\" in the setup or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No script is said to have a fault.",
+      "inEvidence": "No measure of faults in scripts.",
+      "severity": "none",
+      "explanation": "The player selects a script for a second test, and the question gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Four researchers in one lab.",
+      "inEvidence": "Researchers who write code.",
+      "severity": "none",
+      "explanation": "The scenario stays inside the surveyed group and names no other profession.",
+      "suggestedFix": ""
+    }
+  ]
+}

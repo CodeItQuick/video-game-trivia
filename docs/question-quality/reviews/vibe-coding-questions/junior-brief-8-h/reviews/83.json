@@ -1,0 +1,97 @@
+{
+  "questionKey": "ScwqhrNOV1x9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Rosa cannot program and wants one AI-built page in use this month. Which page, with which check, is the sensible one to start with?",
+  "inferredObjective": "The player can choose a first AI-built project whose result the owner can judge with her own knowledge.",
+  "givenInformation": [
+    "Rosa cannot program.",
+    "She wants one page in use this month.",
+    "She sets the opening hours herself.",
+    "The accountant works out the wages and is away all month.",
+    "New overtime pay rules start this month."
+  ],
+  "explanationOnly": [
+    "The business is a cafe."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Rosa is the authority on the opening hours, so she can see each error on the card. Nobody is available to judge the wages, and last month had other overtime rules.",
+  "confidence": 0.97,
+  "inferredConcept": "Delegate to AI first the work whose output you can verify yourself against a source that you trust.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "She sets the opening hours herself",
+    "is away all month",
+    "New rules for overtime pay start this month"
+  ],
+  "assumedKnowledge": [
+    "An AI tool is not an independent check of its own output."
+  ],
+  "assumptions": [
+    {
+      "text": "Rosa cannot check the wages under the new rules herself.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup gives the wages to the accountant, who is away."
+    },
+    {
+      "text": "The approval of the AI tool is weaker than the comparison by Rosa.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The tool does not know the hours that Rosa planned."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Known correct wages from last month are a real test with expected results.",
+      "assumptions": ["The pay rules did not change."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The overtime rules changed this month, so a match with last month does not show correct wages now.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The project has low risk, and the tool can review its page fast.",
+      "assumptions": ["The tool knows the correct hours."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Rosa knows the hours and the tool does not, so her own comparison is a better check of the same page.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The explanation lets a person who cannot program follow the calculation of the wages.",
+      "assumptions": ["Rosa can judge from the explanation if the new rules are correct."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The explanation comes from the tool that wrote the code, and the person who knows wages is away.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The page is simple, its errors are visible, and Rosa holds the correct values.",
+      "assumptions": ["The plan of Rosa is correct."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair of page and check in which a person with the correct knowledge judges the result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The project that Rosa can use safely this month with the people who are available.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

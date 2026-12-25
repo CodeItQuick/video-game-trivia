@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PAso8k+YG9ZL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When two results show the same error, the error is probably in the part that feeds both, so correct that part and not the results.",
+    "situation": "A clinic app shows appointments one hour late in the reminder message and also in the wall display. Both read the time from one calendar import. A colleague wants to subtract one hour in the message and in the display.",
+    "action": "Check the calendar import first, correct the hour there, and leave the message and the display as they are.",
+    "difference": "The task is to find a time shift in imported data, not to work back through a tax calculation. The deciding fact is an equal shift in two displays with one source, and no price list or amount is involved.",
+    "stopsWhere": "Two parts can contain the same copied mistake and share no source. Then the shared input is correct, and each part needs its own correction.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the receipt and the report \"calculate correctly with a price that is $10 too high\", which leaves the price part as the one to correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The amounts $60 and $66, the 10% tax, the three parts and the eight types of lesson all match the displayed text. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works back from both results: $600 for ten lessons is $60 each, and \"$60 with 10% tax is $66\". Thus both later parts are correct and their input is wrong.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants to correct the receipt and the report reads that this \"changes two correct parts, and the price part stays wrong for the next part that uses it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only arithmetic and the stated structure of the app.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a practical step: \"check the part that other parts use before you build on it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The $60 price and the $10 difference come from the $600 total and the $50 list price in the setup. No new fact of the scenario appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea, \"look first at the part that feeds both\". The second gives the deciding fact, that both results contain a $60 price.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a shared source behind equal errors decides the action for a calendar import with a time shift, which is a different task.", "suggestedFix": "" }
+  ]
+}

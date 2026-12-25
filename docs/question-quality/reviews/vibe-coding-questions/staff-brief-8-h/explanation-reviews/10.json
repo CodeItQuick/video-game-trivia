@@ -1,0 +1,26 @@
+{
+  "explanationKey": "aJ7QuYoJ+Cmy",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "One total score can hide a weak part. When the easy part is perfect, all the failures of the total are in the other part, so measure the two parts apart.",
+    "situation": "A shop sees that 95 percent of its server requests succeed, and it wants to set an alert on that number. Automatic health checks are 90 percent of the requests, and they always succeed. The rest are payments.",
+    "action": "Do not set the alert on the total. All failures are in the payments, so half of the payments fail. Measure the payments alone and set the alert on that rate.",
+    "difference": "The task is the choice of a number for an alert, not a repair estimate for a form. The deciding fact is that automatic traffic dominates the total, not that a page looks finished.",
+    "stopsWhere": "When the easy part also has failures, or nobody knows its result, the total does not tell how many failures are in the hidden part. Then the principle gives no count.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calculates six passes at most, gives three of them to the page, and ends with \"at least four of the seven fail\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten checks, the 60 percent, the three page checks and the missing message are all in the setup. The \"three domains\" are a detail of the study and not of the form.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the full calculation: \"The page takes three of these six, so at most three checks behind the page pass\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked 3 of the 7 reads that three failures come from \"60 percent of the seven\", and that the page and the hidden work do not share the faults equally.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says that the study is \"descriptive of that sample\" and that 60 percent is \"a guess for a first plan\". The player sees that the count of four comes from the assumption and not from the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the six platforms, the three domains and the descriptive nature of the result, and it says that the number is no ceiling for this form.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: count the page checks and the checks behind the page apart from each other.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The number of checks, their equal weight, the perfect page and the 60 percent limit are all in the setup. The explanation adds only arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the builders scored low. The sentence about a perfect surface is arithmetic about a total and not a cause of the finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that a total hides the place of the faults and names the perfect surface. The second applies the limit of the scenario: six of ten checks.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a perfect easy part hides the failures of the other part decides which rate a shop must use for a payment alert.", "suggestedFix": "" }
+  ]
+}

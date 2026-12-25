@@ -1,0 +1,13 @@
+{
+  "questionKey": "Ji/rNu6sQH+A",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The reviewer states the concept more widely, as evidence for one outcome and a claim about another. The two outcomes are the ones of the written objective: code that runs and a result that is correct. The player needs that distinction to choose the key, so the concept is the same. The setup gives the result of the study, so no knowledge of the study is necessary.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Why does the study not support what the colleague says about the invoice total?\", and each answer names a limit of the study: \"It counted\", \"It included\", \"It looked at\". The player says what a shown result supports and what it does not, which is evidence interpretation and not conceptual understanding.",
+      "suggestedFix": "Change the assessment type to `evidence-interpretation`, and start the objective with \"Interpret\", for example a study that counted code that runs."
+    }
+  ]
+}

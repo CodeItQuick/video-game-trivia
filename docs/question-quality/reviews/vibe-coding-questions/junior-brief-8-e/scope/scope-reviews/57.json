@@ -1,0 +1,100 @@
+{
+  "questionKey": "ewmouh9wWFfq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who uses an AI in a code editor, and developers in a study of chats 'in such editors'.",
+      "inEvidence": "899 developers with Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "The tool in the setup is an AI in a code editor, which is the type of tool that the sessions came from.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The AI writes that all tests pass, and the user must decide how to check the export.",
+      "inEvidence": "Chat sessions in which developers handed validation to the AI.",
+      "standing": "match",
+      "explanation": "To accept the test report of the AI is a case of delegated validation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which step is a check of the output by the person, in place of a check by the AI.",
+      "inEvidence": "Whether developers delegate validation or check 'code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "The question asks for the opposite of the observed habit, and a look at the rows is a check of the output by the person. It does not say that the study measured fewer errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Developers hand checks to the AI, and the player must do the reverse.",
+      "inEvidence": "Developers delegate to the AI 'rather than checking code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "The setup repeats the habit in the same direction, and the answer names the part that the developers left out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The study is described only as 'a study of chats in such editors'.",
+      "inEvidence": "Sessions committed to public repositories, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The public source of the sessions does not change which of the four steps is a check by the person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Developers handed checks to the AI', in the past tense and with the study as the source.",
+      "inEvidence": "Moderate grade: developers 'delegate diagnosis, comprehension and validation to the AI'.",
+      "standing": "match",
+      "explanation": "The sentence reports the study at the strength of the claim and adds no rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup puts the file without addresses next to the earlier test report of the AI.",
+      "inEvidence": "The claim describes a habit and gives no effect of it.",
+      "severity": "none",
+      "explanation": "The bad file is an event in the story. The question does not say that the study linked the habit to defects.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The words 'this habit' apply to the way the player worked.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The setup gives the player the same situation as an example. It does not infer the habit of one person from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Developers 'handed checks to the AI'.",
+      "inEvidence": "Developers 'delegate' the checks, with no rate.",
+      "severity": "none",
+      "explanation": "The question adds no word such as 'always' or 'all'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It gives no reason why the export lost the addresses.",
+      "inEvidence": "A corpus of sessions about habits and not about faults.",
+      "severity": "none",
+      "explanation": "The question asks for a step before the next file, so the corpus is not used to explain the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Developers in chats 'in such editors'.",
+      "inEvidence": "Cursor and GitHub Copilot sessions.",
+      "severity": "none",
+      "explanation": "The words limit the finding to AI chat in code editors and do not extend it to all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

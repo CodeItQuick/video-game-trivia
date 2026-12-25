@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ViLdDxi5PtOZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When only the end of a chain is visible, faults in different steps look the same, so make the result of each step visible.",
+    "situation": "A web page takes six seconds to open. The request goes through a sign-in service, a search service and a price service. The team measures only the total time, and each service team says that its part is fast.",
+    "action": "Record the time after each service before anybody rewrites one. Then work on the service that takes the time.",
+    "difference": "The task is to find a delay, not a lost amount. The deciding fact is that time is measured only for the whole request, and every result on the page is correct.",
+    "stopsWhere": "It gives no answer when each step is correct alone and the fault comes from the way that they work together, or when a step cannot be opened, such as a closed service of a supplier.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"you see only the number after the last one\" says that the first two steps show nothing, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the import, the member totals, the last sum and the $840 from the setup, and the correct total, the second spreadsheet and the many steps from the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why hidden steps matter: a fault in any of the three \"gives the same $840\", and visible rows and member totals let you find the step.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts the true part of the many-steps answer and then rejects it: this \"can be a reason for a mistake, but it does not hide the place\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is named, and nothing in the text reads as a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no limit of a study is owed to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is one clear action: \"ask for a visible result after each step\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three steps and the single displayed total are in the setup. The ways to lose a payment are given as possibilities and not as events that occurred.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The possible faults of the import or the sums are about the spreadsheet.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the deciding fact, but sentence two only lists faults: \"The import can lose a payment, a member total can miss one, or the last sum can skip a member\". The idea that makes the fact decisive, that each of them gives the same end number, comes in sentence three.", "suggestedFix": "Put the idea in the second sentence, for example that a fault in any step can give the same last number, and list the three faults after it." },
+    { "check": "transfers", "passes": true, "reason": "The advice to make each step visible also tells a team to time each service of a slow page before they change one.", "suggestedFix": "" }
+  ]
+}

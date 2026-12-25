@@ -1,0 +1,7 @@
+{
+  "questionKey": "S2BfngtMTo9m",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a comparison that changes only the suspected line. The author says \"distinguish\" and the reviewer says \"design\", but the player does the same thing in both: pick the comparison with one difference. Evidence-interpretation fits, because the setup shows run results and two mixed changes. Conceptual-understanding also fits, because the player shows which comparison meets the idea of an isolated cause, so the written type can stay. The wrong answers are real comparisons that fail for a reason of substance.",
+  "flags": []
+}

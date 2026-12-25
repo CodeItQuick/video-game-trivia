@@ -1,0 +1,100 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A booking page that an AI tool built.",
+      "inEvidence": "Generated web apps, from 14 coding systems in VISTA and from 4 apps in FlowCheck.",
+      "standing": "match",
+      "explanation": "A booking page that \"an AI tool built\" is one specific case of \"a generated web app\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page is judged only by one picture against the design. Copies A and C have a broken behavior behind an unchanged look, and copy B has a changed layout.",
+      "inEvidence": "Apps were scored on visual match and on behavior, and audited deliveries had unresponsive controls and silent failures.",
+      "standing": "match",
+      "explanation": "The dead Cancel button is an unresponsive control, and the wrong saved day is a silent failure. The faults are planted by hand, but this only makes the gap between look and behavior visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A picture comparison reacts to a change in the look and does not react to a fault in behavior.",
+      "inEvidence": "Visual match and behavior are separate scores, and an app \"can look right and still fail in behavior\".",
+      "standing": "match",
+      "explanation": "The answer rests on the same separation of look and behavior. That the moved button changes the picture follows from the setup, not from an extra research fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look can be correct while the behavior is wrong, so the visual test passes copies A and C.",
+      "inEvidence": "13 of 14 systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "Both put the hidden fault on the behavior side and the good result on the visual side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no rate and names no tool.",
+      "inEvidence": "The rates come from 14 systems, 4 apps and 450 scripts in 2026.",
+      "standing": "match",
+      "explanation": "The limits apply to how often such faults occur. The answer uses only that they can occur, so no limit changes it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test rejects \"Copy B, and no other\".",
+      "inEvidence": "Moderate grade for the statement that an app \"can\" look right and still fail.",
+      "standing": "match",
+      "explanation": "The certain wording is about three fully described copies and one fully described test. It does not claim that generated apps always have such faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"14 coding systems in 2026 with a best joint score of 0.553 on web\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are observations of delivered apps."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The test result follows from what the test compares.",
+      "inEvidence": "Visual match and behavior differ in the scores and in the audits.",
+      "severity": "none",
+      "explanation": "The question gives no cause for the faults in generated apps. The person in the setup made the changes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result is for three copies of one page.",
+      "inEvidence": "Rates across systems, deliveries and apps.",
+      "severity": "none",
+      "explanation": "The setup states the fault in each copy. No group rate is used to predict a fault in this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question says nothing about how frequent such faults are.",
+      "inEvidence": "Unresponsive controls in 90.1 percent of audited deliveries, and a silent failure in each of four apps.",
+      "severity": "none",
+      "explanation": "No frequent result is turned into a rule that always holds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks which copies one test rejects.",
+      "inEvidence": "A benchmark gap between visual match and behavior across tasks.",
+      "severity": "none",
+      "explanation": "The question does not ask why a system failed, and the benchmark gap is not given as a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI tool built one web page.",
+      "inEvidence": "Several coding systems and several generated web apps.",
+      "severity": "none",
+      "explanation": "The case is inside the studied group, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

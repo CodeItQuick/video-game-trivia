@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IOtFLRtMiWsy",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test with a known answer proves only the steps of the rule that its input makes the program use, so the input must use the step that the real inputs need.",
+    "situation": "A freelancer gets an invoice page that must add a late fee after 30 days. She has ten old invoices with correct totals, and all were paid within two weeks. This month, she must bill three customers who are 45 days late.",
+    "action": "Do not rely on the ten old invoices. Work out the total of one invoice that is 45 days late by hand, and compare the page with it.",
+    "difference": "The deciding fact is a date condition that no old case triggers, not a rounding step that exact multiples avoid. The task is to judge whether a set of past records is enough proof for a new kind of bill.",
+    "stopsWhere": "It gives no advice when the person does not know the steps of the rule or cannot work out a correct result, because then no input with a known answer can be chosen.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A pony of 210 kg needs 4.2 scoops, and the rule makes that 5' matches the marked test and its expected value.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The table weights, 210 kg, 350 kg and the test for at least 4 scoops are all displayed, and the text names them by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that a page that rounds down or to the nearest scoop gives 4, so the comparison with 5 exposes both faults.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the correct table learns that its weights are exact multiples, so 'such a page passes with all of them'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. The text is arithmetic and test advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry. The text still says that one result at 210 kg is 'not proof for each weight'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to ask which step of the rule today's inputs need, and to work out one such case by hand.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule, the table and the weights come from the setup. The pages that round down or to the nearest scoop are possible faults, not new facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'A known answer tests only the part of a rule that its input uses', and then says that the table has only exact multiples of 50 kg.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle shows that old on-time invoices cannot prove a late fee, which is a different condition and a different decision.", "suggestedFix": "" }
+  ]
+}

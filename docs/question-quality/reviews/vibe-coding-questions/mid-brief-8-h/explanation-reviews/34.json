@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2ySpYdJKDQtE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A program with a fallback can hide a missing part. A run without an error is then no proof that the real work occurs, so follow one real case to its final result.",
+    "situation": "A backup job writes to a network drive. When the drive is not connected, the job writes to a temporary folder that is emptied each night, and it reports success. The drive was disconnected last week, and the job reports success each day.",
+    "action": "Do not trust the success report. Look for a recent file on the network drive and restore it, and make the job stop with a message when the drive is absent.",
+    "difference": "The task is to decide if a success report is reliable, and not to predict a sale. The deciding fact is a lost connection to a drive, and not a file that was left out of a delivery.",
+    "stopsWhere": "It does not apply when the fallback does the full work, such as a second server with the same data. A stop with an error then causes harm for no benefit.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"That mode accepts the card and moves no money\" leads directly to an accepted card and 20 euros that stay with the visitor.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The settings file, the key, the test mode, the theater and the visitor are all displayed. The remark \"no study is necessary\" is superfluous, but it adds nothing to the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the full chain: no settings file, so no key, so the test mode, so no movement of money.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Many people expect a missing key to stop the app. The text says that the app has \"a second way to continue\" and that \"No error appears\", which corrects that expectation.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no study, and it says that the result \"follows from how the app works\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty `evidence` list, no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"follow one real payment to the account\" and to \"let the app stop with a clear message when a key is missing\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the missing file, the switch to the test mode and what that mode does. The file \"that stayed on your computer\" follows from the fact that the theater did not get it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause of the silent sale is the described behavior of the app. No finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a second way to continue can hide a missing setting. The next one applies it: \"the app finds no key and uses the test mode\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about a silent second way also tells a person to distrust the success report of a backup job that lost its drive.", "suggestedFix": "" }
+  ]
+}

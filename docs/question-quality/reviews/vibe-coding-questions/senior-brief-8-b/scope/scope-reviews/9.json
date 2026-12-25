@@ -1,0 +1,100 @@
+{
+  "questionKey": "SB1nJ5JyXC3H",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The check-in app of a hotel, built by an AI tool.",
+      "inEvidence": "Generated service applications from Bolt and other LLM generation platforms, on BaxBench backend scenarios.",
+      "standing": "match",
+      "explanation": "A check-in app that serves guests all day is one example of a generated service application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app passed a test of each function after a start, then ran from Monday to Friday with no restart. The busy desk filled its memory and the quiet desk did not.",
+      "inEvidence": "Applications that pass their functional tests ran under sustained load for 48 to 50 hours.",
+      "standing": "match",
+      "explanation": "Both situations have passed functional tests followed by long work without a restart. The claim does not separate the amount of work from the elapsed time, but the setup does this with the data of desk B, so the 1,500 guests follow from the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Memory that fills up, together with a slow app.",
+      "inEvidence": "Applications 'degrade under sustained load' and 'memory grew steadily'.",
+      "standing": "match",
+      "explanation": "The question asks about memory growth, which is the measure that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More work without a restart gives more used memory, and a short function test does not show it.",
+      "inEvidence": "Memory grew during sustained load in applications that passed functional tests.",
+      "standing": "match",
+      "explanation": "The effect goes the same way: load without a pause exposes the growth that the functional test misses.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that an AI tool built the app. It does not compare the app with human-written code.",
+      "inEvidence": "Human-written implementations showed the same aging patterns, so the finding is that functional tests miss it.",
+      "standing": "match",
+      "explanation": "The question teaches which test finds the growth, and this is the reading that the boundary asks for. It does not say that generated code ages worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which test 'can show' that the new version still fills its memory.",
+      "inEvidence": "Moderate grade, with growth 'in most application and environment combinations'.",
+      "standing": "match",
+      "explanation": "'Can show' describes what a test is able to find. It does not promise that the new version has the fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'under sustained load: in 48- to 50-hour runs' across 'application and environment combinations': the researchers set the load, the applications and the environments."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The work of 1,500 guests without a restart brings back the memory growth of desk A.",
+      "inEvidence": "Controlled runs in which memory grew under a load that the researchers applied.",
+      "severity": "none",
+      "explanation": "The runs applied the load, and the contrast between desk A and desk B gives the rest of the support inside the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app at one hotel has growing memory.",
+      "inEvidence": "Growth in most combinations.",
+      "severity": "none",
+      "explanation": "The growth at desk A is an observed fact of the setup. It is not predicted from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The new version may or may not still have the fault.",
+      "inEvidence": "Growth in most, not all, combinations.",
+      "severity": "none",
+      "explanation": "The words 'can show' and 'still fills' leave the result of the test open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for a test, not for the reason of a failure.",
+      "inEvidence": "Results across many combinations.",
+      "severity": "none",
+      "explanation": "No corpus or benchmark number is used to explain why this app got slow.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One app from an unnamed AI tool.",
+      "inEvidence": "Bolt and other LLM generation platforms, two studies from one group.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools, and the claim covers more than one platform.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "8NGSoilyJBGx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A calendar app with a page, built by an AI tool.",
+      "inEvidence": "'A generated web app', from 14 coding systems and from 3 vibe coding systems.",
+      "standing": "match",
+      "explanation": "The calendar page is an ordinary example of a generated app with a user interface.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page equals the design in a picture test, and a user cannot delete an entry.",
+      "inEvidence": "Apps that 'look right and still fail in behavior'.",
+      "standing": "match",
+      "explanation": "The passed picture test is the correct look, and the report of Mia is the behavior failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A visible delete button that does nothing when a user presses it.",
+      "inEvidence": "Lower scores on behavior than on visual match, and 'unresponsive controls'.",
+      "standing": "match",
+      "explanation": "A button that starts no code is an unresponsive control, which the claim names directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look is correct and the behavior is wrong.",
+      "inEvidence": "13 of 14 systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "In both, the behavior is the side that falls short. The three wrong answers are visual faults, which the picture test can show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate, system or platform is given.",
+      "inEvidence": "Small audits, such as 23 failures across 4 apps, and scores for web and mobile.",
+      "standing": "match",
+      "explanation": "The limits concern how frequent the fault is. The answer needs only that such a fault can exist behind a correct picture.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks which fault 'fits' two given facts.",
+      "inEvidence": "Moderate grade: an app 'can look right and still fail in behavior'.",
+      "standing": "match",
+      "explanation": "'Fits' claims consistency with the facts and not a proven cause, which agrees with 'can'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web' is a benchmark. 'Audited deliveries' and 'FlowCheck, 23 failures across 4 apps' are observations of delivered apps."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A button without code is consistent with the complaint and the passed test.",
+      "inEvidence": "Unresponsive controls occur in generated apps.",
+      "severity": "none",
+      "explanation": "The question gives no causal effect from the research. It asks for a fault that agrees with the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One fault in one app.",
+      "inEvidence": "Rates and scores across systems and deliveries.",
+      "severity": "none",
+      "explanation": "The answer follows from the picture test and the words of Mia, and not from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often buttons fail.",
+      "inEvidence": "Unresponsive controls in 90.1 percent of audited deliveries.",
+      "severity": "none",
+      "explanation": "The question does not say that a good-looking app always has this fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It selects the fault among four that agrees with both facts.",
+      "inEvidence": "A gap between visual and behavior scores across many tasks.",
+      "severity": "none",
+      "explanation": "The facts of the case exclude the visual faults, so the diagnosis does not rest on the benchmark gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and a small personal app.",
+      "inEvidence": "14 coding systems, and 3 vibe coding systems in the smaller audit.",
+      "severity": "none",
+      "explanation": "The case stays with a generated app and does not extend the result to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

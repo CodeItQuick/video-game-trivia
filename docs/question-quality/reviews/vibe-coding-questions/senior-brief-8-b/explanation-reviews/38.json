@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AkJ/TnTwNQpx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Many tests of one smooth path show nothing about behavior under a condition that none of them had, so add a test of a different kind.",
+    "situation": "A photo upload in a travel app passed 50 tests, all with small photos on office wifi. Users on trains report half-finished albums. A colleague proposes 50 more small photos on the same wifi.",
+    "action": "Refuse the 50 equal tests. Do one upload in which the connection stops in the middle, and look at the album.",
+    "difference": "The task is to choose the next test for an upload, not to infer what customers did. The deciding fact is a connection that breaks, and no slow answer or second press is involved.",
+    "stopsWhere": "It does not say which of many untested conditions to try first when there is no report from users. It also does not help when a fault is rare on the smooth path itself, because then more equal tests can find it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a person who sees no change \"presses the button again\", which is the marked action.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten tests, the immediate answers, the eight seconds and the three seconds are all in the setup. The email, the address and the second device match the other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the form that does not change for eight seconds with a second press, and it uses the three seconds between payments to support this.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The corrected address is tempting because all tests used a correct one. The explanation rejects it on time: \"Three seconds is too short to open an email, to correct an address or to fill in the form on a second device\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study. The statement about people who press again is given as general knowledge and not as a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in the evidence, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a habit with an example: write \"one thing that none of them tried, such as a second press during a slow answer\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The first sign-up had not even finished\" follows from an eight-second answer and a three-second interval. That no tester had a reason to press again follows from answers that came at once.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the double payment in the scenario, and not for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that tests on \"one smooth path\" tell nothing about a slow path. The second gives the scenario fact that every test had an immediate answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of many tests of the same kind decides the next upload test for a travel app, where the missing condition is a broken connection.", "suggestedFix": "" }
+  ]
+}

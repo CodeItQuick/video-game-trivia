@@ -1,0 +1,40 @@
+{
+  "questionKey": "s+b6G4fZ+HaJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "In bright sun, drivers can read black text but not light gray text of the same size on one screen. Which cause fits all the observations?",
+  "inferredObjective": "The player compares observations to find low contrast as the cause of text that people cannot read in sunlight.",
+  "givenInformation": [
+    "The background is white.",
+    "The order number is black, and the address is light gray.",
+    "Both texts have the same size.",
+    "Testers read both in the office.",
+    "At noon outside, drivers read only the order number.",
+    "In the evening, drivers read both."
+  ],
+  "explanationOnly": ["An AI design tool made the screen."],
+  "selectedAnswer": "D",
+  "selectedReason": "The two texts differ only in color. Light gray on white has little contrast, and sunlight removes the rest of it.",
+  "confidence": 0.98,
+  "inferredConcept": "Text with low contrast fails first when the light is difficult, so test a design in the conditions of its use.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["the order number in black and the address in light gray", "both in the same size", "read the order number but not the address", "In the evening, they read both"],
+  "assumedKnowledge": ["Bright light on a screen lowers the contrast that a person sees."],
+  "assumptions": [
+    { "text": "The size of the text is not the difference between the two lines.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The words \"both in the same size\"." },
+    { "text": "Sunlight makes a small color difference harder to see than a large one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Larger letters are easier to read in the sun, so size contributes.", "assumptions": ["The address is smaller than the text that the drivers can read."], "contradictsScenario": true, "standing": "wrong", "reason": "The order number has the same size, and drivers read it at noon.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A dim screen loses against the sun, and the fault appears only at noon.", "assumptions": ["A dim screen affects only one of the two texts."], "contradictsScenario": true, "standing": "wrong", "reason": "The same screen shows a readable order number at noon, so brightness alone does not explain the difference.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The testers read both texts, and the drivers did not.", "assumptions": ["The groups differ in eyesight."], "contradictsScenario": true, "standing": "wrong", "reason": "The same drivers read both texts in the evening.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Color is the only difference between the line that works and the line that fails.", "assumptions": ["Strong light hides a small color difference."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the noon result, the evening result and the office result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

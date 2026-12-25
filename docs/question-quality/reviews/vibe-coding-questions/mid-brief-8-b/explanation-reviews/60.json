@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OzlW9NxgFw5d",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Compare each wrong result with the words of the instruction. If the result follows the words, the instruction is at fault. If it breaks the words, the work is at fault. One delivery can hold both.",
+    "situation": "A company buys 500 product photos from a studio. The contract asks for a white background and does not name a file size. Forty photos have a gray background, and all photos are too large for the web shop. The company must decide which rework it can demand for free.",
+    "action": "Demand the 40 gray photos again for free, because they break the contract. Pay for the smaller files, because the contract never asked for a size.",
+    "difference": "The task is to divide the cost of rework with a supplier, and not to explain the order of a list. The deciding fact is what a contract promises, and no sort rule or code is involved.",
+    "stopsWhere": "It gives no advice when the words can be read in two reasonable ways, because then nobody can say if the result followed them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives the request the fault for the first four (\"the missing words \\\"family name\\\" are the fault\") and gives the code the fault for bruno (\"the code put the small b after the capital Z\"), as the marked answer does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The names, the quoted words \"by name\" and the rule about small and capital letters are all in the setup. \"The answer that swaps the two sources\" describes a displayed answer by its content, not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a test, which is whether the code followed the words, and applies it to both parts of the list.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed only the request reads that the request already says that letter case does not count, \"So the request alone does not explain bruno\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time, compare each wrong result with the words of your request\" is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The family-name rule of the firm, the request and the displayed order all come from the setup. The place between Bella and Carl follows from the alphabet.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause of one. The small b after the capital Z is a visible effect in the list.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the test for the source of a fault, and the second gives the misplaced bruno, which shows that the code broke a stated rule.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of result against words also decides who pays for rework under a contract, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

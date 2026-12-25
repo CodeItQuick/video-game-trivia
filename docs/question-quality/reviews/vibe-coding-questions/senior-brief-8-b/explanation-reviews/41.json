@@ -1,0 +1,26 @@
+{
+  "explanationKey": "55srhlepKPuZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If an update also reverts something that it had no reason to touch, look at the version that the update was based on.",
+    "situation": "Two managers maintain a price spreadsheet. One of them uploads a file with new prices for shoes. After the upload, a phone number that a colleague corrected on another sheet yesterday is wrong again. The shoe prices are right.",
+    "action": "Ask which copy the manager edited before the upload, and compare the upload with yesterday's file. Do not look for a fault in the shoe prices.",
+    "difference": "The task is to explain one lost edit between two people who share a document. No repair alternates and no AI is involved. The deciding fact is an unrelated phone number that reverted after one upload.",
+    "stopsWhere": "It misleads when a separate process resets the unrelated value, such as a nightly import from another system. Then the base version of the edit is current and the value still reverts.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An old copy explains all of it\" names the marked cause. The words \"brings back everything that changed later\" are loose, but the sentence about the opening hour that \"returned to its old value\" makes the direction clear.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The menu, the search, the opening hour and the immediate view of each repair are all displayed. The other causes are named by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"each repair corrects one fault in that copy\" while the later changes are lost.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"One shared setting explains the menu and the search, but not the opening hour\" shows exactly where the setting theory fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare the new version with the last good one before you ask again\" and to make sure that the AI has the current page.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each reason uses a stated fact, such as the manual correction of the hour and the view of each repair at once.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule about \"a mistake in an unrelated place\", and the next sentence gives the opening hour that returned.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about an unrelated reversal finds the stale file in a shared spreadsheet.", "suggestedFix": "" }
+  ]
+}

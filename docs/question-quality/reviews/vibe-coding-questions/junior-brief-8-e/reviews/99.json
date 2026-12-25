@@ -1,0 +1,50 @@
+{
+  "questionKey": "a9S1RRhs6PUB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Some drivers can read black text but not light gray text on the same white screen. The question asks which design fault causes this.",
+  "inferredObjective": "The player can recognize low color contrast as the reason that some people cannot read a text that the testers can read.",
+  "givenInformation": [
+    "The background is white",
+    "The order number is black, and the address is light gray",
+    "Both are plain text in the same size",
+    "The testers read both texts",
+    "Some drivers can read the order number but not the address"
+  ],
+  "explanationOnly": [
+    "The contrast ratio that the WCAG guidelines ask for",
+    "The effect of sunlight or weak eyesight on the drivers"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The color is the only stated difference between the two texts. Light gray on white has little contrast, so people with weaker sight or in bright light cannot read it.",
+  "confidence": 0.98,
+  "inferredConcept": "Text needs enough contrast with its background for all of its users",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "On white, it shows the order number in black and the address in light gray",
+    "Both are plain text in the same size"
+  ],
+  "assumedKnowledge": [
+    "Light gray text on white is hard to read for some people"
+  ],
+  "assumptions": [
+    { "text": "The two texts differ in color and not in size", "kind": "stated", "changesAnswer": true, "resolvedBy": "The words \"in the same size\"" },
+    { "text": "Low contrast stops some people and not others", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "These drivers read the screen with their eyes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The drivers use a screen reader, and the address is not available to it", "answer": "D", "removedByText": true, "resolvedBy": "The words \"Both are plain text\", which a screen reader treats in the same way" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two lines with little space between them can run together, and a person then loses one of them.", "assumptions": ["The space between the lines is small"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives no such layout, and a small space makes both lines harder to read, not only the address.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Black on white has the highest contrast and light gray on white has a low one, which matches the text that the drivers miss.", "assumptions": ["Low contrast is a problem for some users"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the only difference between the readable and the unreadable text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small letters are a frequent reason that some people cannot read a text on a phone.", "assumptions": ["The address is smaller than the order number"], "contradictsScenario": true, "standing": "wrong", "reason": "The order number has the same size, and the drivers can read it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated screens often miss accessible labels, and that stops people who use a screen reader.", "assumptions": ["Plain text needs a label", "These drivers use a screen reader"], "contradictsScenario": true, "standing": "wrong", "reason": "A screen reader speaks plain text without a label, and it treats the order number in the same way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

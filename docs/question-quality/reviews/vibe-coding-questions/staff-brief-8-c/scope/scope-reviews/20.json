@@ -1,0 +1,97 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Scripts for a molecule simulation from the same eight AI models.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs in a molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "The lab 'sends the same models' its prompts, for the same kind of script.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "40 prompts 'that are just as complex' as the most complex prompt of the test.",
+      "inEvidence": "The result of 1 in 80 is for the most complex prompt.",
+      "standing": "match",
+      "explanation": "The setup ties the low share to the hardest prompt and keeps the lab's prompts at that level. It does not use the share for easy prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Scripts that the simulator reads with no error, against scripts that are fully correct.",
+      "inEvidence": "Passed the parser 91 percent of the time, yet only 1 of 80 was fully correct.",
+      "standing": "match",
+      "explanation": "The question keeps the two measures apart, and the plan uses the share of fully correct scripts. The hour for each repair is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean read by the simulator does not lower the repair work.",
+      "inEvidence": "Generated code that runs can still be scientifically wrong.",
+      "standing": "match",
+      "explanation": "Both say that acceptance by the program is no sign of a correct script.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Stays with simulation scripts in a lab.",
+      "inEvidence": "Domain-specific scientific code.",
+      "standing": "match",
+      "explanation": "The scenario does not leave the domain. All 40 lab scripts pass the parser, while the 80 are not said to have all passed, but the setup covers this with 'Suppose that the share of fully correct scripts is the same'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 40 hours' under a supposed share.",
+      "inEvidence": "Moderate grade, and 1 success in 80.",
+      "standing": "match",
+      "explanation": "At 1 in 80, about half a script in 40 is correct, so 'about 40' is a fair rounding. The word 'Suppose' keeps it a planning number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'molecular dynamics evaluation of eight state-of-the-art models' and 'a 2025 benchmark of open-source LLMs'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the faults is stated.",
+      "inEvidence": "Shares of parsed and of correct scripts.",
+      "severity": "none",
+      "explanation": "The complexity of the prompt only selects the share to use. The question does not say that complexity produces the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A repair budget for one batch of 40 scripts.",
+      "inEvidence": "A share over 80 scripts.",
+      "severity": "none",
+      "explanation": "The share is applied to a batch with 'about' and 'Suppose', and no single script is declared faulty from the share.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Nearly every script needs repair.",
+      "inEvidence": "79 of 80 were not fully correct.",
+      "severity": "none",
+      "explanation": "The number is almost the whole batch in the evidence also, so 'about 40 hours' does not raise a tendency to a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The chemist finds the faults by a comparison with a correct script.",
+      "inEvidence": "Scores of models on prompts.",
+      "severity": "none",
+      "explanation": "The benchmark sets the plan for the hours. It does not explain a fault in a script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The same models, the same kind of script and an equal level of difficulty.",
+      "inEvidence": "Eight models in one domain.",
+      "severity": "none",
+      "explanation": "Nothing extends the share to other models or to code outside this domain.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Yk1kVdhZ1+5S",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The correct size of a change is the smallest part that can pass a check without the remaining work.",
+    "situation": "A ticket has one item: rewrite the nightly import job. The job reads five file formats, each through its own reader, and a sample file exists for each format. A developer plans to replace the whole job in one step because the ticket lists one item.",
+    "action": "Split the single item. Replace the reader of one format, run its sample file, and then continue with the next format.",
+    "difference": "The task is to split one listed item, and not to group several. The deciding fact is that parts inside the item can each pass their own check, and not that two items depend on each other.",
+    "stopsWhere": "It gives no advice when no part can pass a check before the end, such as a change of a data format that all readers and writers must adopt at one moment. The smallest group is then the full work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The button and the confirmation page work only together, so they form one change\" and the map \"is the other one\" give the marked division.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each item that it discusses, the button, the confirmation page and the map, is in the setup. It describes the divisions in words and uses no letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the dependency of the payment items to the ability to pass a check, and the independence of the map to its own change.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose one change for each item reads that \"the button goes in without its page, and that check fails also when the button is correct\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and none of its sentences claims to be a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look for the smallest group of items that can pass a check without the rest, and add that group\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the two payment items do not work without each other. That the map works alone follows, because the setup names a dependency only for that pair.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The reasons are about how the parts of the site work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A small change helps only if it can pass a check\", and the next sentence gives the dependency between the button and its page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The smallest part that can pass a check also tells a developer to split one large ticket item, which is the opposite move from the question.", "suggestedFix": "" }
+  ]
+}

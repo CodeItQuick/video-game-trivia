@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UHVBppvp6jUT",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Two parts that are each correct can give a different meaning to the same value, so test the connection with known values from start to end.",
+    "situation": "A scale program sends parcel weights to a label program. Each one passed its own tests. A parcel of 2 kg from the scale gets a label that says 2 g, and the postage is too low.",
+    "action": "Do not repair the scale or the label program alone. Compare the unit that one sends with the unit that the other expects, agree on one, and send a few known parcels through both.",
+    "difference": "The task concerns a unit of weight and a wrong price, and not the order of the parts of a date. The deciding fact is a value that is wrong by a factor of 1000.",
+    "stopsWhere": "It does not find the fault when one part is wrong alone, or when the connection loses data because of a network failure. The meaning of the value is then not the problem.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The day and the month changed places\" between the import and the chart is the different date order of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three visit dates, the paper book, the import and the chart are in the setup. The form 04/03 is introduced with \"For example\", so it reads as an illustration.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It accounts for both symptoms: 04/03 becomes the third day of the fourth month, and 20 March disappears because \"the chart looks for a month with the number 20\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Dates that are treated as text are a familiar fault. The explanation says that such a sort gives \"a wrong order, but it does not turn 4 March into 3 April\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes no reference to research, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, and no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives one clear action after two parts are joined: \"send a few known values through both and compare the end result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The swapped dates and the missing visits are in the setup, and they are sufficient for the answer. The example notation only makes the swap visible.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause is how software reads a numeric date. There is no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with two parts that \"read the same value in different ways\", and it then gives the deciding pattern: \"In each wrong date, the day and the month changed places\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that two correct parts can read one value differently also finds a mismatch of kilograms and grams between a scale and a label program.", "suggestedFix": "" }
+  ]
+}

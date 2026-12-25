@@ -1,0 +1,7 @@
+{
+  "questionKey": "gJSi1AAH0z9s",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates faults that a check of one part shows from faults that need the output of the other part. The reviewer asks for the output of one part that the test of the next part never used. Both describe the same gap between separate checks. The question asks what the checks do not cover, so `conceptual-understanding` fits. The player must notice that the 24 typed weights include no empty hour, and the setup does not say this directly.",
+  "flags": []
+}

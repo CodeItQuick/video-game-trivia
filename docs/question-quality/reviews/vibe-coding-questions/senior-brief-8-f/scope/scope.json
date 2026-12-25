@@ -1,0 +1,196 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23,
+    25,
+    26,
+    27,
+    30,
+    31,
+    33,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    70,
+    71,
+    75,
+    76,
+    79,
+    81,
+    82,
+    83,
+    84,
+    86,
+    88,
+    89,
+    92,
+    94,
+    95,
+    96,
+    99,
+    100
+  ],
+  "questions": [
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "setup": "In a study, students built web pages, and an AI wrote all the code. Students who asked the AI to fix errors ended more often with code that ran, at each level of knowledge. Your students also build pages this way. One invoice page opens without an error, but its total is wrong. The student sends a picture of the total and writes: \"Fix this.\" A colleague says: \"The study shows that this message is enough to get a correct total.\"",
+      "question": "Why does the study not support what the colleague says about the invoice total?",
+      "correctAnswer": "It counted code that runs, and a page with a wrong total runs too",
+      "wrongAnswers": [
+        "It included beginners, and a beginner must write a longer message",
+        "It looked at web pages, and an invoice page works with numbers",
+        "It looked at code from an AI, and the picture shows no code"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-47",
+          "claim": "Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge",
+          "grade": "moderate",
+          "boundary": "One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "setup": "In a 2026 study, 14 AI models built games from written rules. Many more of the games ran than followed the rules. Your AI tool built a board game from your rules. It starts, shows the board and lets the players take turns. Nobody played it to the end. A colleague says that the hard part is done, because the game runs.",
+      "question": "Which reply to your colleague fits the study?",
+      "correctAnswer": "\"Running is the part that succeeds more often, so a wrong rule is still possible.\"",
+      "wrongAnswers": [
+        "\"A model that builds a running game understood the rules, so only small details are open.\"",
+        "\"A game with a wrong rule stops early in most cases, so our risk is now low.\"",
+        "\"A game that runs breaks a rule in most cases, so ours needs a new version.\""
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-97",
+          "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
+          "grade": "moderate",
+          "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "setup": "In a 2026 test, AI models built apps for OpenHarmony, a system for phones. At least 95 of 100 tasks gave an app that built with no error. Only 48 to 58 of 100 tasks gave an app that did its job. You use one of these models for 20 apps of the same kind. All 20 build with no error. Eight colleagues repeat the builds on the same kind of laptop, and see no error. Nobody has used an app on a phone.",
+      "question": "For how many of the 20 apps do you plan a repair after the first phone test?",
+      "correctAnswer": "About 9 apps",
+      "wrongAnswers": [
+        "About 1 app",
+        "About 4 apps",
+        "About 18 apps"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-98",
+          "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+          "grade": "moderate",
+          "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "setup": "Each student in your course built an app with an AI tool, and each one calls the app good. Nobody tested the apps. You want to show the ten best apps at a fair. You have a programming score and a writing score for each student. In a study of 100 students who built with AI, about 15 percent of the variation in their results went with the programming score. About 8 percent went with the writing score.",
+      "question": "Which conclusion about your two scores does the study of the 100 students support?",
+      "correctAnswer": "The two scores together are too weak to find the ten best apps",
+      "wrongAnswers": [
+        "The programming score alone is enough to find the ten best apps",
+        "The two scores together are enough to find the ten best apps",
+        "The two scores tell you nothing about the results to expect"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-95",
+          "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+          "grade": "moderate",
+          "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "setup": "In a 2026 experiment, learners built an app with an AI tool. Half of them had to explain the code before they could go on, and the others could let the tool write freely. The apps of both groups worked equally well. Then the tool was closed, and each learner got a maintenance task. In the free group 77 percent failed, and in the other group 39 percent. Your learners now build a ticket shop with the same step. One day the tool is closed, and a price must change.",
+      "question": "Which benefit of the explaining step does this experiment suggest for your ticket shop?",
+      "correctAnswer": "More builders who can change the shop without the tool",
+      "wrongAnswers": [
+        "Fewer hours without ticket sales while the tool is closed",
+        "More new members who can change the shop without the tool",
+        "Fewer faults in the shop on the day of its release"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "setup": "An agency built two parts for you: a chart for one meeting, and a rule that splits payments between partners. It says only: \"We vibe coded both.\" In interviews and videos from 2025, some vibe coders accepted the code of the AI tool unread. Others read it and changed it. A wrong bar in the chart costs you a minute. A wrong split costs real money, and nobody notices it until the end of the year. The agency sends a bill for each part that you ask about.",
+      "question": "What do you do with the two parts, to avoid a large loss and an unnecessary bill?",
+      "correctAnswer": "Use the chart, and ask who read the payment rule and how",
+      "wrongAnswers": [
+        "Use the chart, and refuse the payment rule because nobody read it",
+        "Use the chart and the payment rule, because an agency reads its code",
+        "Use neither part until you know who read the code of each one"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-01",
+          "claim": "Vibe coding is a spectrum of practice, not one practice: some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates",
+          "grade": "moderate",
+          "boundary": "Three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named in the abstracts"
+        }
+      ]
+    }
+  ]
+}

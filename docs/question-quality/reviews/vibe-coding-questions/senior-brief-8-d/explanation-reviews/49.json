@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tYz6KEsp+LmG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tool that finds something odd cannot know if it is a mistake or a wish. Without a stated goal it can remove a feature that the owner wants, so name the intended oddities first.",
+    "situation": "A team lets an AI agent clean up an old billing service. The agent can open changes without a person. One function rounds each invoice down, which looks like a bug, but a contract with a large customer requires it. The contract is not in the repository.",
+    "action": "Before the agent starts, write down that the rounding is intended and must stay. Do the same for each other odd rule that the team knows.",
+    "difference": "The task is to prepare an agent for a code cleanup, not to explain why a drawing moved away from a photo. The deciding fact is a contract rule outside the repository, not a visible shape in a source image.",
+    "stopsWhere": "It gives no advice when the owner does not know which odd details are intended, for example in old code whose authors left. Then somebody must first find the reason for each detail.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the owner wanted the crooked walls and that the request \"did not say so\". This is the missing knowledge in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The quoted request, the crooked wall, the straight wall on the next page and the two trials are all in the setup. No answer has a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: without a stated goal, \"The tool treated a real feature of the castle as a mistake.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that the tool did not see the crooked walls, it says \"The instruction in trial 1 names the crooked wall, so the tool saw it.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, and therefore no boundary that the player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is \"tell the tool which odd details are intended before you let it choose what to correct\", which a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the owner wanted the crooked walls follows from the instruction in trial 2, \"Bend it as in the photo.\" The one change in each round follows from one instruction for each round.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause belongs to the invented trials and is the subject of the question. It does not explain a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the idea that the goal says which side is wrong. Sentence two, \"The instruction in trial 1 names the crooked wall, so the tool saw it\", only removes a wrong answer. The deciding fact, that \"Draw this plan\" did not say that the crooked walls must stay, comes only in sentence five.", "suggestedFix": "Move the fact that the request \"Draw this plan\" did not say that the owner wanted the crooked walls to the second sentence." },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The idea tells a team to protect an odd but intended rounding rule before an agent cleans up code.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "setup": "An AI tool built a booking page. Its only test opens the page and compares one picture with the design. You change three copies. In copy A, the Cancel button looks the same, but a press on it does nothing. In copy B, this button moves below the calendar. In copy C, a press on Book saves the wrong day.",
+      "question": "Which copies does the test reject?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Copy A and copy C"
+        },
+        {
+          "label": "B",
+          "text": "Copy B, and no other"
+        },
+        {
+          "label": "C",
+          "text": "Copy A and copy B"
+        },
+        {
+          "label": "D",
+          "text": "Copy A, copy B and copy C"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which faults a test with one picture finds.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a picture test rejects a page that looks different from the design"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can predict which faults a picture comparison catches and which faults of behavior pass through it.",
+        "inferredConcept": "A check detects only the faults that change what the check observes.",
+        "selectedReason": "The test sees only the look of the page after it opens. Only copy B changes that look. The faults in A and C appear only after a press, and the test presses nothing.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Its only test opens the page and compares one picture with the design",
+          "looks the same",
+          "this button moves below the calendar",
+          "a press on Book saves the wrong day"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "setup": "A bakery gets 200 orders each evening, and a new app adds them up. You checked ten orders, all for whole loaves, and the app was right. Tonight 20 of the 200 orders are for cake by weight. The old way on paper is correct, and it stays for one more week. The staff has time for 40 orders on paper before the baking starts at two. A wrong sum means that a cafe gets the wrong goods.",
+      "question": "Which plan for tonight uses the app as widely as your check supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Paper for 40 orders picked by chance, and the app for the rest"
+        },
+        {
+          "label": "B",
+          "text": "Paper for the 40 largest orders, and the app for the rest"
+        },
+        {
+          "label": "C",
+          "text": "Paper for the 20 cake orders, and the app for the rest"
+        },
+        {
+          "label": "D",
+          "text": "The app for all orders, and paper for the 20 cake orders tomorrow"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose how much work a new tool does alone, by the kinds of cases that its check covered.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a sum of weights is a different calculation from a count of whole things",
+          "a pick by chance takes about the same share of each kind"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can limit the use of a new tool to the kind of input that was checked, and can send the unchecked kind through the trusted method.",
+        "inferredConcept": "Evidence from a sample supports a tool only for the kind of case that the sample contained.",
+        "selectedReason": "The check says nothing about cake by weight. Paper for those 20 orders fits in the limit of 40, and the app keeps the kind of order that the check covered.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "ten orders, all for whole loaves",
+          "20 of the 200 orders are for cake by weight",
+          "time for 40 orders on paper before the baking starts",
+          "as widely as your check supports"
+        ],
+        "assumedKnowledge": [
+          "A correct result on one kind of input does not show a correct result on a different kind."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "setup": "A nurse who cannot write code built a stock app for her clinic with an AI tool. It took her 13 hours. She wrote eight requirements from the daily work of her clinic. She tried each one on the real stock, and the app met all eight. Now a manager wants the app in six clinics on Monday. He says: \"It met every requirement, so it is ready for all of them.\"",
+      "question": "Which fact makes her check say less about the other five clinics than about hers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The nurse took the requirements from her daily work"
+        },
+        {
+          "label": "B",
+          "text": "The build of the app took only 13 hours"
+        },
+        {
+          "label": "C",
+          "text": "The nurse who tried the app cannot write code"
+        },
+        {
+          "label": "D",
+          "text": "The check covered only eight requirements"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the wrong step from a tool that fits one group to a release for more groups.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "clinics can have different daily work"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a requirements check is only as general as the source of its requirements, and can tell this apart from general doubts about the app.",
+        "inferredConcept": "A validation holds for the context that its criteria came from, and it does not carry over to other contexts by itself.",
+        "selectedReason": "The requirements describe the work of her clinic, so a pass shows a fit with that clinic. The other three facts weaken the check equally for all six clinics.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "from the daily work of her clinic",
+          "say less about the other five clinics than about hers"
+        ],
+        "assumedKnowledge": [
+          "Clinics can differ in how they work with their stock."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "setup": "An AI model built the member list of a garden club, and the list works. The club now wants event sign-up too. You let the model try the same ten small additions on two lists. On a list that a developer wrote, nine additions worked. On its own list, six worked. A colleague says: \"The model does worse on its own code, so one new app for both parts is the better plan.\"",
+      "question": "Which comparison does the colleague still need to support this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More additions to the list of the developer, against more to the list of the model"
+        },
+        {
+          "label": "B",
+          "text": "One large request for a new app, against several small requests for it"
+        },
+        {
+          "label": "C",
+          "text": "Additions to the list of the model, against a new app for both parts"
+        },
+        {
+          "label": "D",
+          "text": "Additions to the list of the developer, against a new app for both parts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the comparison that a trial made from the comparison that a plan needs.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a plan is better only in comparison with the other plan that is possible"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that evidence about one pair of options does not support a choice between a different pair, and can name the comparison that fits the decision.",
+        "inferredConcept": "A decision between two options needs evidence that compares those same two options.",
+        "selectedReason": "The real choice is to extend the present list, which the model wrote, or to build a new app. The trial never tried a new app, so the comparison of these two options is absent.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "An AI model built the member list of a garden club",
+          "tried",
+          "one new app for both parts is the better plan",
+          "to support this plan"
+        ],
+        "assumedKnowledge": [
+          "A weak result for one option does not show that an untested option is better."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

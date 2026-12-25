@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Qr+TMg5gkNEG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To discover a rule that a program does not show, compute what each candidate rule gives on a few tiny inputs, and keep the rule that matches all the outputs.",
+    "situation": "A shipping page charges 4 euros for a parcel of 1.0 kg, 8 euros for 1.2 kg and 8 euros for 2.0 kg. Nobody knows if it charges by exact weight, by the nearest kilogram or by each started kilogram.",
+    "action": "Compute the price of the three parcels under each rule. Exact weight gives 4.80 for 1.2 kg and the nearest kilogram gives 4, so only the charge for each started kilogram matches.",
+    "difference": "The task is to find how a price rounds a weight, and not how an average fills a gap. The deciding fact is the jump just above a whole kilogram, and no value is missing.",
+    "stopsWhere": "It gives no answer when the true rule is not among the candidates, or when two rules give the same result on the chosen cases. A different case is then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With a 3, the bread class gives 13 divided by 3, which is 4.3, and the soup class gives 5 divided by 3, which is 1.7\" is correct arithmetic, and it matches the report and the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The bread class, the soup class and the average of 3.9 are displayed. The other numbers, such as 3.3 and 2.0, are results of the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation that gives both displayed averages when the gap counts as 3, so the reason is more than a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The average of all classes is the most tempting wrong value, because it also lies between 1 and 5. \"The average of 3.9 gives 4.6 and 2.0\" shows that it does not match.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. All the claims are calculations or advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claims, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"pick two tiny cases with opposite values, work them out on paper, and compare them with the report\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The calculations use only the ratings and the averages in the setup. \"An opinion that no guest gave\" restates that a rating is missing.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text explains the output of the report by arithmetic, and it reports no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the general idea. The second, \"Work out both small classes by hand\", is an instruction and not the deciding fact. That fact, the bread class pulled down from 5 and the soup class pulled up from 1, comes only in the third sentence.", "suggestedFix": "Delete \"Work out both small classes by hand.\", so that the sentence about the bread class and the soup class becomes the second sentence." },
+    { "check": "transfers", "passes": true, "reason": "The test of each candidate rule on tiny cases also finds the rounding rule of a shipping price, where no value is missing.", "suggestedFix": "" }
+  ]
+}

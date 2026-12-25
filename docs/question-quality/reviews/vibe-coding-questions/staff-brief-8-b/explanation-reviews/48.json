@@ -1,0 +1,26 @@
+{
+  "explanationKey": "URk4PY6cH+5H",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a decision needs facts from two sides, let each side give the fact that it holds, and do not let one side decide alone.",
+    "situation": "A museum plans the loan of paintings for a summer show. The curator knows which paintings are too fragile to travel. The insurer knows which of the borrowing halls have a safe climate. The director wants to ask one of them to write the final loan list.",
+    "action": "Do not give the full list to one of them. Get the fragile paintings from the curator and the safe halls from the insurer, and then make the list from both.",
+    "difference": "Two people plan a loan, and there is no form, no AI tool and no threshold for a field. The deciding facts are the state of each painting and the climate of each hall.",
+    "stopsWhere": "It gives no advice when both sides know the same facts and disagree about the goal. Then the problem is a choice of priorities, and not a missing half.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One number from the driver lets the tool sort all 2,000 trees\" is the marked arrangement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 30 filled fields follow from 900 orders and 870 empty ones and are also in an answer. The line height, the tree heights and the field on each order are displayed too.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says which half each side holds: the driver knows \"how high the lines hang\", and the tool knows \"how tall each tree grows\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who lets the driver sort the shop gets a direct reply: she \"alone does not have the final heights of the trees\". The support for that reply is judged in adds-no-premise.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says \"No study is behind this answer\", so nothing reads as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, and the explanation says openly that no study supports it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Write down the facts of each side first. Then decide who gives the instruction\" is a usable step at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"The driver alone does not have the final heights of the trees\" is a new fact, and it is the only reason against the plan in which she goes through the shop. The setup says that the tool has the heights. It does not say that she lacks them or cannot read them in the shop.", "suggestedFix": "Replace that sentence with a reason from the setup, for example that the tool already has all 2,000 heights, so she does not have to go through the trees. As an alternative, say in the setup that the driver does not know the final heights." },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause for one appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"let each side supply its own half\" and continues with the fact that decides: the driver has the line height and the tool has the tree heights.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of two halves also tells a museum director not to let the curator or the insurer write a loan list alone.", "suggestedFix": "" }
+  ]
+}

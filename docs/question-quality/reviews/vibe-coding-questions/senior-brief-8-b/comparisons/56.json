@@ -1,0 +1,7 @@
+{
+  "questionKey": "N/GrGlwBnWK3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why a reported fault does not repeat by hand. The reviewer names the deciding condition, the timing, and the written objective stays wider. The text asks for a cause, so diagnosis fits, and the player finds it when they compare the press after one second with the press after 20 seconds.",
+  "flags": []
+}

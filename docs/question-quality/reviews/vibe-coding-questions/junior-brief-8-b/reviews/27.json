@@ -1,0 +1,35 @@
+{
+  "questionKey": "BjozS2f8e2sU",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The log grows by 1,000 entries each week for ten years, and the page always reads all of it. Which test copies the load of a visit at the end of that time?",
+  "inferredObjective": "The player can find which quantity grows over time and choose a test with that quantity at its future size.",
+  "givenInformation": ["The page reads the whole log at each visit", "The first week made 1,000 entries", "Each entry stays for ten years", "The number of staff and the weekly entries do not change"],
+  "explanationOnly": ["That an AI tool built the page"],
+  "selectedAnswer": "D",
+  "selectedReason": "1,000 entries a week for about 520 weeks is about 500,000 entries, and the number of visitors does not grow.",
+  "confidence": 0.98,
+  "inferredConcept": "Test with the data volume that the system will have, and not with the volume of today.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["reads the whole log at each visit", "1,000 entries of the first week", "keep each entry for ten years", "The number of staff and the entries per week stay the same"],
+  "assumedKnowledge": ["A year has about 52 weeks"],
+  "assumptions": [
+    { "text": "The log grows by about 1,000 entries each week and nothing is removed", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Invented names do not change the load of the page in an important way", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A load test with many users is the usual way to test for the future.", "assumptions": ["The number of visitors grows"], "contradictsScenario": true, "standing": "wrong", "reason": "The number of staff stays the same, while the log does not stay at 1,000 entries.", "resolvedBy": "" },
+    { "answer": "B", "argument": "In year ten the page shows entries that are ten years old.", "assumptions": ["The age of an entry affects the page"], "contradictsScenario": false, "standing": "wrong", "reason": "The date of an entry does not slow the read. The number of entries does, and here it is still that of week one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A long test with daily visits copies the use over time.", "assumptions": ["Repeated visits cause the wear"], "contradictsScenario": true, "standing": "wrong", "reason": "The log in this test does not grow, but the real log gains 1,000 entries each week.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It has the number of entries of year ten and one normal visitor.", "assumptions": ["Invented entries have a similar size"], "contradictsScenario": false, "standing": "defensible", "reason": "The calculated volume is about 520,000 entries, and only this test comes near it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "The match with the conditions of a visit in year ten: the size of the log and the number of staff, which follow from the setup", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

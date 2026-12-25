@@ -1,0 +1,35 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A three-step calculation shows only its final number, and that number is $60 too low. Why can I not tell where the loss happened?",
+  "inferredObjective": "The player knows that visible results between the steps are necessary to locate a fault in a chain of steps.",
+  "givenInformation": ["One request made the spreadsheet", "It imports payments, adds them for each member, then adds all members", "It shows one total of $840", "The hand calculation from the file gives $900"],
+  "explanationOnly": ["The step that really lost the money"],
+  "selectedAnswer": "C",
+  "selectedReason": "Only the last step shows a number. With the imported payments and the member sums hidden, the loss can be in any of the three steps.",
+  "confidence": 0.95,
+  "inferredConcept": "Observable intermediate results let you locate a fault in a sequence of steps.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["It imports the payments, adds them for each member, and then adds all members", "It shows one total of $840", "which step lost the $60"],
+  "assumedKnowledge": ["To locate a fault in a chain, you compare the result after each step"],
+  "assumptions": [
+    { "text": "The spreadsheet shows no imported rows and no sums for each member", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hand total of $900 is correct", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what caused the loss of the money, and not what hides its place", "answer": "A", "removedByText": true, "resolvedBy": "The words \"keeps you from seeing which step\" ask about the missing view of the steps." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One request for the whole chain gave no point at which to check a step.", "assumptions": ["Three steps are too many for one request"], "contradictsScenario": false, "standing": "wrong", "reason": "The number of steps does not hide the loss. The same single request with visible sums between the steps lets you find it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second spreadsheet gives a number to compare with.", "assumptions": ["The comparison shows each step"], "contradictsScenario": false, "standing": "wrong", "reason": "The hand total already gives a comparison. Another final total shows again that $60 is gone, not where.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the payments and member sums in view, you compare each with the file and find the first wrong one.", "assumptions": ["Only the final total is shown"], "contradictsScenario": false, "standing": "defensible", "reason": "The missing results are exactly the information that separates the three steps.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With the correct total, the AI could notice the difference itself.", "assumptions": ["The AI checks its result against the total"], "contradictsScenario": false, "standing": "wrong", "reason": "You know the correct total now, and you still cannot see the step. The total shows that a fault exists and not its place.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

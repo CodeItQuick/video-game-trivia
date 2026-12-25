@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FwiWldTYJnGD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "What people do with the software decides which evidence applies to it. Real dependence makes a use production, and the size of the audience does not.",
+    "situation": "A clinic has a prompt-built spreadsheet macro. A manager wants to demonstrate it in a webinar for 900 staff. One nurse wants to use it from Monday to calculate the stock order for medicine. The team has time to check only one of the two uses with care.",
+    "action": "Spend the careful check on the use by the one nurse, and keep the old stock method ready, because a real task depends on the result. Let the webinar go ahead as a demonstration.",
+    "difference": "The task is to assign scarce checking time, not to match a use with a body of evidence. The deciding fact is that a medicine order depends on the output of one person.",
+    "stopsWhere": "A demonstration that uses real personal data can cause harm although nobody depends on the software. The principle looks only at dependence, so it gives no warning there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that with twenty members who book each day \"the page is in production, and the review found the least evidence there\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twenty members, the vote with 2,000 members, the comparison of designs and the plan for next year are all displayed. The source counts are details of the research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the link between the answer and the evidence: members \"need the page each day\", so the use is production, which is the thin category.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the 2,000 members reads that the vote \"is much larger, but nobody depends on the page, so it is still a prototype\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are attributed with \"the review found\", and the conclusion starts with \"So the result does not forbid\". The advice stands apart after \"Next time\". Nothing exceeds the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 28 and 19 sources, the date of October 2025 and the 2026 study. It also gives the important limit: they \"do not say how often such software fails\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask if people will depend on the app\" and to keep own checks and a way back when the evidence is thin.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The daily sign-in for bookings and the invented names of the vote are in the answers, and the order of the evidence is in the setup. No new fact of the club appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports where evidence is plentiful and thin, and it does not say why researchers studied one use more than another.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that the kind of use decides and the number of people does not. Sentence two gives the deciding fact, the daily need of twenty members.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of dependence against audience size decides where a clinic spends its checking time, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

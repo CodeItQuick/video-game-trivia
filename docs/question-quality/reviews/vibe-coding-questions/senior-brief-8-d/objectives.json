@@ -1,0 +1,276 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "setup": "An AI tool built an app for one gym. Each night it copies its whole database, and you can put that copy back. Now a second gym uses the app, in the same database. Each page shows a gym only its own members. On Tuesday, gym A signs up 40 people. They pay at a card machine that has no link to the app. At five, gym B deletes its members by mistake. You put back the copy of Monday night.",
+      "question": "What does gym A find in its member list and in the records of its card machine after this repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No new members, and no payments"
+        },
+        {
+          "label": "B",
+          "text": "The 40 new members, and the 40 payments"
+        },
+        {
+          "label": "C",
+          "text": "The 40 new members, but no payments"
+        },
+        {
+          "label": "D",
+          "text": "No new members, but the 40 payments"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what a repair from a full copy does when a second customer shares the database.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a database copy that is put back replaces the present data with the data of the copy"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can work out what a full restore of a shared database does to another customer, and which records outside that database stay as they were.",
+        "inferredConcept": "A restore rolls back everything inside its scope for all tenants, and nothing outside its scope, so systems can disagree afterward.",
+        "selectedReason": "The restore returns every row of the shared database to Monday night, so the Tuesday members of gym A are gone. The card machine is a separate system, so it keeps the 40 payments.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "it copies its whole database",
+          "in the same database",
+          "a card machine that has no link to the app",
+          "You put back the copy of Monday night"
+        ],
+        "assumedKnowledge": [
+          "To put back a full copy replaces the current data, including rows added after the copy"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "setup": "A blind developer asked an AI coding assistant for a script that makes the table plan of a wedding. She tells you that the plan is wrong. Studies from 2025 describe barriers of blind programmers with such assistants. Two of them are to tell the assistant what they want, and to follow the result across several views. You have her request and the finished plan in front of you. She has time for one question.",
+      "question": "What do you ask her, to find out if one of these two barriers is behind her complaint?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which view of the plan was hard to follow, and for what reason?"
+        },
+        {
+          "label": "B",
+          "text": "Which part of the request was hard to put into words?"
+        },
+        {
+          "label": "C",
+          "text": "Which guest is at the wrong table, and which table is right?"
+        },
+        {
+          "label": "D",
+          "text": "Does the assistant make the same plan if you ask again?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the question that shows if the request left out a fact or if the result was misread.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an expected result can be compared with a request and with a plan"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose the one question whose answer, compared with the evidence at hand, separates two possible causes and also permits neither.",
+        "inferredConcept": "Ask for the concrete difference between expected and actual, then compare it with the evidence, and do not ask a question that presumes a cause.",
+        "selectedReason": "A concrete error can be checked against both documents. If the request never stated the seat, the first barrier is likely. If the plan already has the right seat, she misread it and the second barrier is likely. If the request states it and the plan breaks it, the assistant made the fault.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "You have her request and the finished plan in front of you",
+          "one question",
+          "one of these two barriers"
+        ],
+        "assumedKnowledge": [
+          "A specific expected-versus-actual report locates a fault better than a question that presumes a cause"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "setup": "By law, a food store must show for each fridge check of the last ten years if the temperature was allowed on that day. An AI tool built the log page. Each check stores the date, the fridge, the temperature and a staff number. When the page opens, it reads the highest allowed temperature and the staff names from the settings of today. You loaded ten years of invented checks. The page was fast, and each line was correct.",
+      "question": "Which event in the next ten years can make an old line of the fridge log wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new law lowers the highest allowed temperature"
+        },
+        {
+          "label": "B",
+          "text": "Ten new employees get staff numbers that nobody had before"
+        },
+        {
+          "label": "C",
+          "text": "A move gives one fridge a new place in the settings"
+        },
+        {
+          "label": "D",
+          "text": "A new rule asks the staff for a check every hour"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a change that only adds data from a change that alters the meaning of old data.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "settings hold values that apply to the whole app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a historical record that looks up a current value changes its meaning when that value changes.",
+        "inferredConcept": "Store or version the values that were valid at the time of an event, because a lookup of the current value rewrites history.",
+        "selectedReason": "The limit is not stored with the check. After a lower limit enters the settings, an old check that was allowed on its day can appear as not allowed.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "if the temperature was allowed on that day",
+          "it reads the highest allowed temperature and the staff names from the settings of today"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "setup": "A request for a bus seat plan grew to 20 lines. Line 4 keeps the wheelchair space free. Line 15 says that no space stays empty. The AI fills the wheelchair space in five of five runs. A new builder writes six other lines from the goal. Her plan keeps the space free in five of five runs, but it separates two families. A colleague says: \"Line 15 caused the fault with the wheelchair space.\"",
+      "question": "Which comparison tests what the colleague says about line 15?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The old request and the new request in more runs"
+        },
+        {
+          "label": "B",
+          "text": "The old request with and without line 15"
+        },
+        {
+          "label": "C",
+          "text": "The old request with and without line 4"
+        },
+        {
+          "label": "D",
+          "text": "The old request without line 15 and the new request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the comparison that isolates one suspected cause from comparisons that change more.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a comparison isolates a cause when only that cause differs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a controlled comparison that changes only the suspected line of a prompt.",
+        "inferredConcept": "To test a claim about one cause, change that factor alone and keep all others the same.",
+        "selectedReason": "The two versions differ only in line 15. If the fault goes away without it, the line caused the fault. The new request differs in every line, so it cannot isolate one.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Line 15 caused the fault with the wheelchair space.",
+          "writes six other lines from the goal"
+        ],
+        "assumedKnowledge": [
+          "A causal test changes one factor at a time"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool did not see that the walls in the photo are crooked"
+        },
+        {
+          "label": "B",
+          "text": "The tool did not limit each round to one change"
+        },
+        {
+          "label": "C",
+          "text": "The tool did not know that the crooked walls had to stay"
+        },
+        {
+          "label": "D",
+          "text": "The tool did not draw the walls in the way that its instructions asked"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which fact about the goal was missing when a tool directed its own rounds.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an AI tool knows only the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a tool that directs its own rounds follows its own idea of a good result when nobody states the intent, here that the irregular walls are wanted.",
+        "inferredConcept": "Unstated intent: an agent that directs itself optimizes for its own default idea of quality unless a person supplies the real goal.",
+        "selectedReason": "The tool saw the crooked wall and treated it as an error to repair. The short request never said that the crooked shape was part of the goal, so each round corrected the drawing away from the photo.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The left wall is crooked in the photo. Straighten it.",
+          "The next page has a straight left wall.",
+          "one instruction for each round",
+          "Draw this plan."
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A manager who reads the warning trusts the AI less"
+        },
+        {
+          "label": "B",
+          "text": "A manager who ignores the warning misses critical flaws"
+        },
+        {
+          "label": "C",
+          "text": "A manager who learns to program needs no warning"
+        },
+        {
+          "label": "D",
+          "text": "A manager who gets the warning notices the critical flaws"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a warning about mistakes from a check that finds them.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a backup is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a study finding to the exact claim that it refutes, and see that a general warning does not make people find faults.",
+        "inferredConcept": "Awareness of a risk is not detection: a general caution does not replace a concrete check.",
+        "selectedReason": "The study shows people who had the warning and still missed critical flaws. That is the direct opposite of the belief that the warning makes a manager notice them.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "were warned that the AI makes mistakes",
+          "They still missed critical flaws in its code"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

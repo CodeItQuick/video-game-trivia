@@ -1,0 +1,349 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202207399",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:45:32.656Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "tags": [
+        "Checking Unread Code",
+        "Repeated Rating"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can work back from a wrong output to the hidden rule that produced it.",
+      "inferredConcept": "Infer a hidden default from outputs, and use the case where the candidate rules give different results.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "1, 4, none and 5, and it shows 3.5",
+        "in the order of arrival"
+      ],
+      "assumedKnowledge": [
+        "How to calculate an average"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "tags": [
+        "Builders & Skills",
+        "Order of Steps"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recompute the prices and trace a difference between two outputs to the one rule that the request left open.",
+      "inferredConcept": "When operations do not commute, a specification that omits their order permits several different results.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Members get 10% off. A voucher takes $10 off.",
+        "your page shows $50.80, and his shows $51.80"
+      ],
+      "assumedKnowledge": [
+        "A percentage discount and a fixed discount give different totals in a different order."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "tags": [
+        "Prototype to Production",
+        "Shared Data"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace a sequence of actions by two users and find state that they wrongly share.",
+      "inferredConcept": "State that is shared between concurrent users is overwritten by the last writer",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Ana types her name, and then Ben types his",
+        "The list shows Ben at ten and at eleven",
+        "one person at a time booked"
+      ],
+      "assumedKnowledge": [
+        "A program can keep a value for each visitor or one value for all"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "tags": [
+        "Builders & Skills",
+        "Plan Before Prompt"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The student with the worst result needs help first",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"if you go by this study\" and the link to planning before the prompts"
+        }
+      ],
+      "inferredObjective": "The player can apply a reported link to cases and look at the order of the work, and not at the result or the number of prompts.",
+      "inferredConcept": "Apply a finding through the variable that it measured, and not through a more visible symptom",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "planned more before they prompted",
+        "sent five requests and then wrote a neat plan"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "tags": [
+        "Checking Unread Code",
+        "Unfinished Game"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.92,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"At work\" means at the workplace of the builder, so the question is about where the builder saw the rules",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"members of your club\" and \"its builder never saw\" show that the rules are at work inside the game"
+        }
+      ],
+      "inferredObjective": "The player asks for evidence of how far a manual run went, because the depth of the run shows which behavior stayed unseen.",
+      "inferredConcept": "Ask for the coverage of a test and not only for its existence",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "They mostly checked an app by running it",
+        "starts and lets the players take turns",
+        "find the rules that its builder never saw"
+      ],
+      "assumedKnowledge": [
+        "Some rules of a board game apply only late in the game"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "tags": [
+        "Builders & Skills",
+        "Split Facts"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can give the judgment to the person with the knowledge and the application of the rule to the tool with the data.",
+      "inferredConcept": "Let the domain expert set the rule, and let the machine apply it to the data that it already has.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "I need the answer only for trees that can grow into a line",
+        "She knows how high the lines hang in this town",
+        "The tool has the final height of each of the 2,000 trees"
+      ],
+      "assumedKnowledge": [
+        "A manual pass over 2,000 items costs much more than one threshold."
+      ],
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "tags": [
+        "Builders & Skills",
+        "Team Facts"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The three days of Tess are a sign that she did not ask Raj, who knows the ticket system",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "Answer B names only the time for a technical task, while \"how they communicated\" matches directly the file that Tess never saw."
+        }
+      ],
+      "inferredObjective": "The player can apply a research result to a case and recognize a failure of communication among facts about tools and skill.",
+      "inferredConcept": "Knowledge that stays with one member does not help the team, so look at the flow of information before skill or tools.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Success there depended on how the teams were organized and how they communicated, and not on computing skill",
+        "strong teamwork beat access to AI",
+        "if she relies on these results"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "tags": [
+        "Builders & Skills",
+        "Silent Users"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which group is not present in any chat that the team reads",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"about the coding feature\" ask for the subject, and \"Now it also reads\" shows that the coding chats of women are included."
+        }
+      ],
+      "inferredObjective": "The player can see that more voices in a sample do not help when those voices speak about another subject than the decision.",
+      "inferredConcept": "To be present in the data is not the same as to give evidence on the question that the data must answer.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "No chat mixes the two subjects",
+        "about the coding feature in these chats",
+        "Your team first read only the coding chats"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "tags": [
+        "Iteration & Repair",
+        "Small Edits"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The weakness is that a count of finished pages misses edits that were overwritten.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"short repairs near the end\" place most edits late, so few later prompts can replace them."
+        }
+      ],
+      "inferredObjective": "The player can see that a share of lines measures volume and not how often or how importantly people step in.",
+      "inferredConcept": "A measure of volume does not show the frequency or the value of small actions.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "short repairs near the end, often of one line",
+        "students typed 2 percent of them by hand",
+        "They almost never repair code by hand here"
+      ],
+      "assumedKnowledge": [
+        "A share of lines and a number of repairs are different measures"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "/CajSFLAn7fp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "50 senior students with an AI coding assistant, and the students of a course.",
+      "inEvidence": "'50 senior students in 2025', together with eighth graders and novices in other studies.",
+      "standing": "match",
+      "explanation": "The number, the level and the year agree with the boundary, and the course also has students who build with AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students plan before they prompt, and the course considers a written plan for everybody.",
+      "inEvidence": "Planning before prompting with an AI coding assistant.",
+      "standing": "match",
+      "explanation": "The required plan is a new step that the study did not test. The question treats it as open and asks what result can support it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study links coping with setbacks to planning. Correct apps are the result that the colleague predicts.",
+      "inEvidence": "'High-resilience students planned significantly more'.",
+      "standing": "match",
+      "explanation": "The setup gives 'coped better with setbacks' for resilience and does not say that the study measured correct apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The students who coped better 'also planned more'. Whether the plan leads to better apps is the open point.",
+      "inEvidence": "Planning 'marks the students who succeed'.",
+      "standing": "match",
+      "explanation": "'Also' and 'marks' both describe a link without a cause. The draw in the correct answer is there to test the direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One study that 'watched' 50 students.",
+      "inEvidence": "Observed groups and logs, with models mostly not named.",
+      "standing": "match",
+      "explanation": "The word 'watched' tells the player that nobody assigned the plans, and this is the limit that the answer needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which result is 'the best support' for the colleague.",
+      "inEvidence": "Moderate grade for a difference between groups of students.",
+      "standing": "match",
+      "explanation": "The question does not say that plans work. It ranks possible results by the support that they give.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'high-resilience students planned significantly more', '21 observed novices' and 'A 2025 log study': groups are compared by their traits, and no assigned plan is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague says that 'the plan itself leads to more correct apps'.",
+      "inEvidence": "An association between resilience and planning.",
+      "severity": "none",
+      "explanation": "The causal statement belongs to the colleague and is what the player must test. The setup reports the study only as a link.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Compares groups of students in a course.",
+      "inEvidence": "Differences between groups of students.",
+      "severity": "none",
+      "explanation": "No statement is made about what a plan does for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The students who coped better 'planned more'.",
+      "inEvidence": "They 'planned significantly more'.",
+      "severity": "none",
+      "explanation": "The setup reports a difference in amount and does not say that each good student plans.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed app is explained.",
+      "inEvidence": "Studies of students, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The recipe app is only the task on which plans are compared.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A study of students is considered for a course.",
+      "inEvidence": "Senior students, eighth graders and novices.",
+      "severity": "none",
+      "explanation": "The finding stays with students, and the player learns to test it locally before a rule is made.",
+      "suggestedFix": ""
+    }
+  ]
+}

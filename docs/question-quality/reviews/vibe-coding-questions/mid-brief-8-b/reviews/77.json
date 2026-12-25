@@ -1,0 +1,42 @@
+{
+  "questionKey": "T+c5Ir5Ccx2A",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Explanations speed up the repair of only one program of six, and each repair takes ten minutes now. What is the upper limit of the time saved?",
+  "inferredObjective": "The player can turn a result that is limited to one case into an upper limit for the total gain, and does not use the feeling of clarity as a speed gain.",
+  "givenInformation": [
+    "The explanations made the repair faster in only one of six programs.",
+    "The explanations felt clearer than compiler messages.",
+    "The class repairs the same six programs in ten minutes each.",
+    "The class is assumed to match the study."
+  ],
+  "explanationOnly": ["The year of the study", "The name GPT-4"],
+  "selectedAnswer": "A",
+  "selectedReason": "Only one program becomes faster, and it takes ten minutes now. The saving cannot be larger than its whole time.",
+  "confidence": 0.97,
+  "inferredConcept": "The total gain cannot be larger than the present cost of the part that improves.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["they made the repair faster in only one program", "in ten minutes each", "at most"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The result of the study holds for the class.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other five programs save no time.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a realistic saving and not for the upper limit.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"at most\" ask for the upper limit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One program improves, so its ten minutes are all that can disappear.", "assumptions": ["No other program becomes faster."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from one faster program at ten minutes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Clear explanations help in most cases, and one program is the exception.", "assumptions": ["Five programs became faster."], "contradictsScenario": true, "standing": "wrong", "reason": "It reverses the result, because one program became faster and five did not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Clearer text saves a few minutes of reading in every program.", "assumptions": ["Each program gains a little."], "contradictsScenario": true, "standing": "wrong", "reason": "Five programs showed no faster repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students called the explanations clearer, so a large cut of each repair looks possible.", "assumptions": ["Clarity turns into speed in each program."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup separates the feeling of clarity from the speed, which rose in one program only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "at most", "decidedBy": "The present time of the programs that become faster", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

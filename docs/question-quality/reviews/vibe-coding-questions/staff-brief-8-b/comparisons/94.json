@@ -1,0 +1,7 @@
+{
+  "questionKey": "5lbc8v1g22bw",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks which source still teaches an old fact, and the reviewer asks for the source of outdated context from an experiment with one change. That is one task. The answers are four possible sources of a symptom, so diagnosis fits. The player must conclude from the removal of the pages that they are the source, which is sound reasoning from the setup.",
+  "flags": []
+}

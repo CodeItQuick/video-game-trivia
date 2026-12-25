@@ -1,0 +1,81 @@
+{
+  "explanationKey": "KrF1m+XJx9U0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A good rating is evidence of quality only when the rater is able to notice the kind of fault that matters.",
+    "situation": "A team must choose which of two approvals can release a Japanese translation of its payment terms. A sales lead who reads no Japanese approved the layout and the text after two careful passes. A support agent who reads Japanese looked at a third of the text and listed two wrong amounts.",
+    "action": "Do not count the approval of the sales lead for the text. Give the remaining two thirds to the support agent before the release.",
+    "difference": "The task is to choose which review can carry a release and who does the remaining work, not to explain a past rating. The deciding fact is which reviewer can read the language, with a trade against how much each one covered, and no hidden data exposure is involved.",
+    "stopsWhere": "It gives no advice when the rater has the skill but the fault occurs only under conditions that nobody produced, such as heavy load. Then the test conditions are the limit, and not the ability of the rater.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"What she did not have is the skill to see from the outside that the storage was open\" supports the marked answer that the vet could not tell that the storage had the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The full day, the ten minutes, the first rule and the tested storage are all in the setup. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It removes time, concern and the tested part as causes, and it gives the missing skill as what remains. The first sentence says why that skill decides the worth of a rating.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who thinks that she tested the wrong part reads \"The fault was in the storage, which is the part that she tested\". The time and the seriousness answers also get a direct reply.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"A 2026 survey of 162 vibe coders found\" marks the finding, and its content agrees with the claim. The advice starts separately with \"Next time\" and does not read as a result of the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the 162 vibe coders, and the limit that the survey \"asked people about their work, and it did not test them\". The think-aloud study is not used, so its limit changes nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a practical step: \"give each part to a person who can recognize its faults, and treat a rating from another person as an opinion\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "Each scenario fact that it uses is in the setup. The missing skill is a conclusion from a vet \"who cannot program\" and from the quick find by the developer, not a new fact.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports the survey result with no story about why experience changes the capacity to evaluate. The only cause that it gives is for the case of the vet.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea about the ability of the rater. The second gives the deciding contrast of a full day against ten minutes for the same fault. The survey comes later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a rating is worth only as much as the ability of the rater decides a different task, the choice of which translation approval can carry a release.",
+      "suggestedFix": ""
+    }
+  ]
+}

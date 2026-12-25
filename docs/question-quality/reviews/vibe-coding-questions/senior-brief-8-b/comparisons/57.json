@@ -1,0 +1,7 @@
+{
+  "questionKey": "BE+Wgomd9HXy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the result of a check whose source follows the same outdated rule as the function. The question asks which trips will differ, so prediction fits. The player must apply the rule of last year to the fares and to the function, and no answer is stated in the setup.",
+  "flags": []
+}

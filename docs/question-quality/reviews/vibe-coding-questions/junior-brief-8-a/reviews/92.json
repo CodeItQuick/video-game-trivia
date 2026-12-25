@@ -1,0 +1,49 @@
+{
+  "questionKey": "ny1FThj5DI5n",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A grant comes from a subtraction and then a multiplication. What one extra line lets a worker who knows the rules find the step that fails?",
+  "inferredObjective": "The player chooses an intermediate result as the thing to show, so that a person can check each step of a calculation.",
+  "givenInformation": [
+    "Step one subtracts an amount for each child from the income.",
+    "Step two multiplies the rest by the rate of the region.",
+    "Some grants are wrong.",
+    "The worker knows both rules and sees the entries and the grant.",
+    "There is space for one more line."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The worker can calculate the income after the subtraction and compare it. If it matches, the multiplication is wrong. If it does not match, the subtraction is wrong.",
+  "confidence": 0.93,
+  "inferredConcept": "A visible intermediate value locates the fault in a calculation with several steps.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["which of the two steps is wrong", "knows both rules, and sees the entries and the grant"],
+  "assumedKnowledge": ["A value between two steps splits the search for a fault."],
+  "assumptions": [
+    { "text": "The worker can repeat the subtraction by hand.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the worker knows both rules and sees the entries." },
+    { "text": "The formula line repeats the general rules and does not show the wrong amount or rate that the code uses.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the formula line shows, for example the rules in words." }
+  ],
+  "otherReadings": [
+    { "reading": "\"The formula that the page uses\" is the real calculation of the code, with its amounts and its rate. The worker compares it with the known rules and sees the wrong step.", "answer": "B", "removedByText": false, "resolvedBy": "Answer B must say that the line gives the official rules, which the worker already knows." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A comparison with similar families shows that a grant is unusual.", "assumptions": ["An unusual grant points to a step."], "contradictsScenario": false, "standing": "wrong", "reason": "It shows at most that the result is wrong, and not which step made it wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The worker knows the correct rules. The formula that the page really uses shows a wrong amount or a wrong rate directly, and each belongs to one step.", "assumptions": ["The line shows the formula as the code runs it, with its numbers."], "contradictsScenario": false, "standing": "defensible", "reason": "The words \"that the page uses\" describe the real formula, and a difference from a known rule identifies the step as well as an intermediate value does.", "resolvedBy": "Change B to a line that repeats the official rules, so that it adds nothing for this worker." },
+    { "answer": "C", "argument": "One value between the steps separates them, and the worker can check both sides of it.", "assumptions": ["The worker can calculate both steps."], "contradictsScenario": false, "standing": "defensible", "reason": "It tests the first step for the exact family, and the grant then tests the second one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explanation in words can mention each step.", "assumptions": ["The explanation reports what the code did."], "contradictsScenario": false, "standing": "wrong", "reason": "An AI explanation can sound correct and differ from the real calculation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"The formula that the page uses for each family\" can mean the real calculation, with its amounts and its rate. A worker who \"knows both rules\" compares it with the rules and sees the wrong step, so B also answers the question.",
+      "recommendation": "Make B a line that shows only the official rules in words, which the worker already knows."
+    }
+  ],
+  "verdict": "reword"
+}

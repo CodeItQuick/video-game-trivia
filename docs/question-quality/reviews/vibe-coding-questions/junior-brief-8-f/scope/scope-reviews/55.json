@@ -1,0 +1,100 @@
+{
+  "questionKey": "TPyDwSIG0pyh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI that works on a small club app, with a benchmark result about AI models.",
+      "inEvidence": "Models that extend a reference codebase or build an application from zero in the ViBench study.",
+      "standing": "match",
+      "explanation": "The question names \"AI models\" in \"a benchmark\", and the club app is one example of an application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A stable member list from a developer exists, and the club wants sign-up added in the same app.",
+      "inEvidence": "The starting point is a \"stable reference codebase\", compared with \"the same application from zero\".",
+      "standing": "match",
+      "explanation": "The setup says that the list \"is stable\", and both routes end in the same app with two parts. This is the comparison of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"the easier way to the app that the club wants\".",
+      "inEvidence": "Extension \"is easier for a model\".",
+      "standing": "match",
+      "explanation": "The question asks about ease for the AI and adds no other benefit, such as cost or security.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "To add the sign-up to the present list is easier than a new app.",
+      "inEvidence": "To extend is easier than to build from zero.",
+      "standing": "match",
+      "explanation": "The same option wins in both. The three wrong answers each start with a new build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The codebase is stable, and the source is a benchmark.",
+      "inEvidence": "One 2026 study, with a stable reference codebase as the condition.",
+      "standing": "match",
+      "explanation": "The important limit, a stable start, is in the setup. The boundary points to another entry for more details, and no detail that is visible here changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"is likely to give the AI the easier way\".",
+      "inEvidence": "Moderate grade from one study.",
+      "standing": "match",
+      "explanation": "\"Likely\" and \"in a benchmark\" keep the certainty at the level of one moderate result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"The same 2026 ViBench study\", with a comparison of extension from a \"reference codebase\" and a build from zero"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The request to extend likely gives an easier route.",
+      "inEvidence": "Models found extension easier than the same application from zero.",
+      "severity": "none",
+      "explanation": "The study compared the two starting points directly, and the question predicts only a likely ease between those same two.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The advice is for one club app.",
+      "inEvidence": "A result across benchmark applications.",
+      "severity": "none",
+      "explanation": "The word \"likely\" leaves room for a case that differs from the average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"likely to give\"",
+      "inEvidence": "\"is easier for a model\"",
+      "severity": "none",
+      "explanation": "The question is no stronger than the claim, and it does not promise success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "A difference in ease between two task types.",
+      "severity": "none",
+      "explanation": "The question is about a choice before the work starts, so there is no failed task to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI models\" in a benchmark, applied to the AI of the club.",
+      "inEvidence": "\"a model\" in the ViBench study.",
+      "severity": "none",
+      "explanation": "The setup reports the source as a benchmark, and the player applies it to a likely result for an app of the same type.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the silent rule for missing data from small cases that a person can calculate by hand. The text tests this, because only a 3 for the empty rating gives both 4.3 and 1.7. The player goes from displayed averages back to the rule that produced them, so diagnosis fits. The player needs only the calculation of an average, which the written knowledge names.",
+      "flags": []
+    }
+  ]
+}

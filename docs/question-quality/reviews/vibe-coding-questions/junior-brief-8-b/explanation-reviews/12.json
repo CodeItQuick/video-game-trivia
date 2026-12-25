@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eJ5VLA7ygtF6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A correction or a wish shows one solution, and the need behind it stays valid when the circumstances change. Ask for the need and write that down.",
+    "situation": "A customer asks for a button that exports the sales table to a spreadsheet. She says only that she wants it each Monday. You do not know what she does with the file.",
+    "action": "Ask what the file must give her before you build the button. If she looks only for products with low sales, a list of those products can serve her better.",
+    "difference": "The task is to decide on a new feature, not to repair the next plan. The deciding fact is a wish that names a tool, with no manual correction and no change of place.",
+    "stopsWhere": "It gives the wrong advice when the exact form is itself the rule, for example a legal text that must appear word for word. The need behind it does not permit another form.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"you need the reason behind the chair\" leads to the question about what Ana needs from her seat.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The back row, the door, the height, the other hall and the old chair are in the displayed text. The place near the door is given as a possible reason only.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the reason lets the request \"state a rule that works in each hall\", and a single chair cannot do that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected a wrong height reads that the height does not explain the move, \"because she stayed in the back row\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It is reasoning about the leader and the hall, with no research in it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence supports or limits this question, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit for work: when a person corrects a result by hand, \"ask what the result must give them, and put that in the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the list holds voices and heights, that Ana moved along the back row and that the next hall is another one. Other chairs in another hall are general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It mentions no finding, so it gives no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the unknown fact about Ana and the change of hall. Sentence two gives the idea that the reason is needed and not the chair.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to ask what a result must give a person also decides the first step for a customer who asks for an export button.", "suggestedFix": "" }
+  ]
+}

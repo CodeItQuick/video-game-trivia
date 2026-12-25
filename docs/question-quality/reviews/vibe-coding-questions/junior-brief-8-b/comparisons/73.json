@@ -1,0 +1,7 @@
+{
+  "questionKey": "+dTmkfkXQb+f",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks why tests pass when code and tests hold one wrong idea. The reviewer says that a passed test proves only agreement with an expected value that can be wrong. This is the same concept. The question goes from a missing warning back to its cause, so diagnosis fits. The setup shows the price rule and the test but does not say that the test is wrong, so the player must compare them.",
+  "flags": []
+}

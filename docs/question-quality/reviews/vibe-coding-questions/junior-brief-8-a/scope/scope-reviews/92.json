@@ -1,0 +1,100 @@
+{
+  "questionKey": "ny1FThj5DI5n",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An office worker who checks a grant calculation on a page. The AI origin shows only in a wrong answer.",
+      "inEvidence": "People who check AI-generated data analysis.",
+      "standing": "match",
+      "explanation": "A two-step calculation on case data is a small case of a generated analysis, and the worker is a person who checks it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The worker sees only the entries and the grant. One line can show the value between the two steps.",
+      "inEvidence": "Step-wise decomposition and helper columns, compared with 'a chat reply with raw code'.",
+      "standing": "match",
+      "explanation": "The income after the first step does the work of a helper column: it makes the value between the steps visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The worker sees which step is wrong.",
+      "inEvidence": "Visible steps 'made errors easier to find'.",
+      "standing": "match",
+      "explanation": "To find the wrong step is to find the error, which is the measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A visible step helps the check.",
+      "inEvidence": "Visible steps help people check the analysis.",
+      "standing": "match",
+      "explanation": "Both say that more visibility of the steps makes the check easier.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A worker who knows both rules gets one value.",
+      "inEvidence": "Small studies of prototypes, and a survey in which step formatting helped business users only partly.",
+      "standing": "match",
+      "explanation": "The setup gives the worker the knowledge to check the step: 'knows both rules'. The question asks which line helps and does not promise that each error is found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which line helps the worker see', in one case with two steps.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The word 'helps' is as strong as the claim, which also says 'helps people check it'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'Four small within-subjects studies from 2023 to 2025' and 'a 2025 survey'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The line with the middle value helps the worker.",
+      "inEvidence": "Within-subjects studies in which visible steps made errors easier to find.",
+      "severity": "none",
+      "explanation": "The within-subjects studies compared the displays, so they support the effect that the word 'helps' names.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One worker with one page.",
+      "inEvidence": "Results of small groups.",
+      "severity": "none",
+      "explanation": "The question asks for the best of four lines and does not predict that this worker will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The line helps.",
+      "inEvidence": "Errors were easier to find.",
+      "severity": "none",
+      "explanation": "The question does not say that a visible step always shows the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The worker must find the wrong step, and the question does not name it.",
+      "inEvidence": "No failure rate per step.",
+      "severity": "none",
+      "explanation": "The question gives a means to diagnose, and it gives no diagnosis from the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One grant page in an office.",
+      "inEvidence": "Research prototypes, not commercial builders.",
+      "severity": "none",
+      "explanation": "The question names no commercial builder and no class of tools. It uses the display principle that the prototypes tested.",
+      "suggestedFix": ""
+    }
+  ]
+}

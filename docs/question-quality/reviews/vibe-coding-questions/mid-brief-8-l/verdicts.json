@@ -1,0 +1,34 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: question: The question asks for a \"decision\", but answers B (\"works better for a customer\") and D (\"gave the correct rating\") are judgments of fact. Only A and C are decisions about an action."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

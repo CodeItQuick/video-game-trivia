@@ -1,0 +1,42 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: The text first gives one customer and her rules for the app of both tables, and then says that table 2 has 'no customer'. I read this twice to see that she is the customer of table 1 only.",
+        "Question clarity: minor: setup: The last sentence, 'This fits a 2026 survey', repeats the goals that the setup already gives for each table. The answer does not need it.",
+        "Distractor quality: major: answers: The setup says that the novices 'want to practice code repair themselves'. This drops C and D at once, because both give the repair at table 2 to the tool. Only A stays as a wrong answer that a person with some knowledge can pick."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

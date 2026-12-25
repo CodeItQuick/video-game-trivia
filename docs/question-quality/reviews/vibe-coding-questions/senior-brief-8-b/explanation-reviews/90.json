@@ -1,0 +1,26 @@
+{
+  "explanationKey": "F22n9zyWjeI9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A sign-off carries only as much weight as the understanding of the person who signs.",
+    "situation": "A sales manager signs each supplier contract before it goes out. The contracts contain liability clauses in legal language. In a conversation, the manager cannot say what two of these clauses oblige the company to do. The director treats the signature as proof that the risk was checked.",
+    "action": "Do not count the signature as a risk check. Ask the manager to state the obligation of each clause, or send the clauses to a person who can.",
+    "difference": "The task is a legal commitment and not a check of AI code. The deciding fact is a direct observation of one signer's gap, not a rate from a study of beginners.",
+    "stopsWhere": "It gives no advice when the approval only records who is responsible or that a step occurred, because understanding is not the purpose of such a signature.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Many approvals come from a person who does not know what the query does\" supports weak evidence, and no sentence favors another conclusion.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 32 students, the 160 cases, the one third and the unused sentences, all of which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the finding to the answer by a reason: \"An approval is only as strong as the understanding behind it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The one third is a share of cases, and not a share of students who can read all code\" corrects the exact misreading.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The step to the office is conditional, \"If the office students read code in the same way\", and the text says what the study counted and what it did not.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 32 beginners, 160 cases and 2025, and it excludes a forecast for experienced developers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can \"ask an approver to say what the query keeps and removes, and compare that with the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the office students read code before approval, and that nobody uses the sentences, is in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the students understood so little. It does not even use the automation bias that the claim names.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The general idea about approval comes first. The second sentence is a study result, but the setup states it and it is the fact that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The link between sign-off and understanding decides how much a contract signature is worth.", "suggestedFix": "" }
+  ]
+}

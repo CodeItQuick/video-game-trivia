@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RN/0FgMQ2jPW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An improvement to one part of the work cannot save more than the time that this part takes now.",
+    "situation": "A team wants features to reach customers sooner and has budget for one change. A feature waits eight days for approval, and its automatic tests run for twenty minutes. One offer makes the tests ten times faster. The other offer cuts the wait for approval by a quarter.",
+    "action": "Choose the change to the approval, because it saves two days. The faster tests can never save more than twenty minutes.",
+    "difference": "The task is a choice between two investments, not an estimate from a study. The deciding fact is the unequal size of the two parts, not the number of tasks in which a tool helped.",
+    "stopsWhere": "It gives a wrong limit when a faster part changes other parts. Very fast tests can make people test more often and find faults earlier, so the gain appears elsewhere.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the saving stays below ten minutes\" supports ten minutes as the upper limit that the question asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The six programs, the ten minutes and the savings of 20, 30 and 50 minutes are displayed. The 106 students are a detail of the study and not of the class.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the limit as a reason: only one program was faster, and the class \"spends ten minutes on it\", so no more time is there to save.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A small gain in each program is rejected with \"needs faster repairs in several programs, and the study did not see that\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is marked with \"The study compared\" and stays at one of six tasks. The calculation for the class and the advice after \"Next time\" do not read as results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 106 students, 2024 and GPT-4, and says \"That is one model and one group, so another class can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is to \"plan the time for the repair itself, also when the error is already clear\", which is more than the score of a tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the one faster program and the ten minutes for each program, and these two facts decide the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"The program stays broken until somebody changes it\" is a general fact about repair. The text does not present it as the reason for the result in five programs.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the limit on a saving, and the second gives the one program and its ten minutes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit decides which of two investments shortens a delivery, and the player does not need the study for it.", "suggestedFix": "" }
+  ]
+}

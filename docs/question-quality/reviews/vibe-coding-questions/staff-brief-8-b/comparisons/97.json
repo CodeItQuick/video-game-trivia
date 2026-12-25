@@ -1,0 +1,7 @@
+{
+  "questionKey": "8m217cpxMdAb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both name the gap between a lower count of accessibility faults and a task that people can finish. The question asks why a known result occurred, so diagnosis fits. The setup gives the shared calendar, but the player must still connect it to the faults that disappeared.",
+  "flags": []
+}

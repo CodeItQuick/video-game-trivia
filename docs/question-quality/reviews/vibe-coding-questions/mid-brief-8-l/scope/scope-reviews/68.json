@@ -1,0 +1,100 @@
+{
+  "questionKey": "v432rbLE/b+E",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two students in a student course, Mara and Leo, who differ in their computer science grade.",
+      "inEvidence": "A preregistered 2026 study of 100 tertiary students.",
+      "standing": "match",
+      "explanation": "The setup is about students and cites \"a 2026 study of 100 students\", which is the group in the boundary. The question does not extend the finding to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student built a shop app from requests to an AI. They write equally well, and nobody tested the apps yet.",
+      "inEvidence": "Students worked in a vibe coding environment that mirrors commercial tools. Writing skill and computer-science achievement both predicted performance.",
+      "standing": "match",
+      "explanation": "An app built \"from requests to an AI\" is a case of vibe coding. The equal writing skill holds the other named predictor constant, so the grade is the remaining difference that the finding covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Higher achievement went with \"better results in such work\". The grade can set the test order, but it does not show which app works better.",
+      "inEvidence": "Computer-science achievement predicted vibe coding performance.",
+      "standing": "match",
+      "explanation": "\"Better results in such work\" restates \"predicted performance\". The correct answer uses the grade only to choose a first test, and it leaves the quality of each app to that test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Higher computer science achievement went with better results.",
+      "inEvidence": "Computer-science achievement predicted performance and stayed significant after a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "Both state a positive relation between achievement and results. The answer does not name which app goes first, so it adds no other direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The grade alone supports only the order of the tests. It does not support a verdict on an app, a release without a test or a verdict on a rating.",
+      "inEvidence": "One study of 100 tertiary students, with a prediction of performance across the group.",
+      "standing": "match",
+      "explanation": "The setup gives the year, the sample size and the student group. The answer keeps the group-level prediction away from a conclusion about one app, so no missing limit misleads the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Went with better results\", and a decision with a low cost: which app gets the first test.",
+      "inEvidence": "Moderate grade, from a preregistered study in which achievement was a significant predictor.",
+      "standing": "match",
+      "explanation": "The words report an association from one study, and the answer lets it decide only an order. That is not more certainty than a moderate grade supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"both writing skill and computer-science achievement predicted performance\", \"after controlling for general cognitive skills\" and \"A 2025 case study\". The words show measured traits and a prediction, with no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Higher achievement in computer science \"went with\" better results.",
+      "inEvidence": "Achievement predicted performance in an observational design.",
+      "severity": "none",
+      "explanation": "\"Went with\" reports an association as a result of the study. The question does not say that a higher grade makes an app better.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The grades do not settle which of the two apps works better or which student rated correctly.",
+      "inEvidence": "A prediction across 100 students.",
+      "severity": "none",
+      "explanation": "The options that apply the group result as a fact about Mara or Leo are wrong answers. The correct answer still needs a test of the app itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The grade helps to choose the first test, and the result of that test stays open.",
+      "inEvidence": "Achievement was a significant predictor of performance, not a guarantee.",
+      "severity": "none",
+      "explanation": "The question never says that the student with the higher grade always has the better app. It treats \"can go online without a test\" as wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No app failed, and the question asks for no cause of a failure.",
+      "inEvidence": "The claim compares performance between students and does not score systems on a benchmark.",
+      "severity": "none",
+      "explanation": "\"Nobody tested the two apps yet\", so there is no failure that the question explains with a corpus or benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A teacher applies the study to two students in a course.",
+      "inEvidence": "Tertiary students in one vibe coding environment that mirrors commercial tools.",
+      "severity": "none",
+      "explanation": "The case stays with students, and the setup names the study group. It makes no statement about professionals, enterprise products or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

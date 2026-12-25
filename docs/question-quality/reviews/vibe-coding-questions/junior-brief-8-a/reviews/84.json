@@ -1,0 +1,96 @@
+{
+  "questionKey": "SCEvQP5Hm21v",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The calculations of the page are right, but a stranger has the saved samples. What did the chemist fail to check that accounts for this?",
+  "inferredObjective": "The player can see that a test of correct results says nothing about who can read the stored data.",
+  "givenInformation": [
+    "The page converts lab units and saves each sample.",
+    "The chemist gave the AI tool only the formulas.",
+    "Fifty hand calculations match the page.",
+    "A stranger sent her a correct list of her saved samples."
+  ],
+  "explanationOnly": [
+    "The email came a month later."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The stranger has the saved data, so other people can reach it. Her check covered the calculated values and not access to the page.",
+  "confidence": 0.97,
+  "inferredConcept": "Correct output and controlled access are separate properties, and each one needs its own check.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "saves each sample",
+    "She gave the tool only the formulas",
+    "a stranger emails her a correct list of her saved samples"
+  ],
+  "assumedKnowledge": [
+    "A web page can expose its saved data to other visitors."
+  ],
+  "assumptions": [
+    {
+      "text": "The stranger got the list through the page.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The page is the only named place that holds the saved samples."
+    },
+    {
+      "text": "The AI tool did not get the samples from her.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that she gave the tool only the formulas."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Fifty samples are few, and a rare fault can stay hidden.",
+      "assumptions": ["The email reports a wrong conversion."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list is correct, and a conversion error does not give data to a stranger.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A page that saves data without an access limit lets a visitor read it, which is what the email shows.",
+      "assumptions": ["The list came from the page."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only gap that concerns how another person reaches the saved samples.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Her hand results use the same formulas, so an error in a formula stays hidden.",
+      "assumptions": ["The email is about a wrong formula."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The source of a formula has no link to who holds the list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "AI tools can keep data that users give them, and the data can reach other users.",
+      "assumptions": ["The tool received the samples."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool received only the formulas, and the page is what saves the samples.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only D is a wrong answer that a person with some knowledge can pick. A (\"a rare error\") and C (\"the formulas against a second source\") concern wrong calculations, but the question asks why a stranger has the samples. A reader sees at once that they do not touch that problem.",
+      "recommendation": "Replace A or C with a gap that also concerns the saved samples or the stranger but does not explain the leak under the stated facts."
+    }
+  ],
+  "verdict": "reword"
+}

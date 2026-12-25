@@ -1,0 +1,33 @@
+{
+  "questionKey": "re17mZrTu96y",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "From two class averages that each include one absent rating, work out what value the report puts in place of the absent rating.",
+  "inferredObjective": "The player can recalculate small cases by hand to discover how a report handles missing data.",
+  "givenInformation": ["Ratings go from 1 to 5", "The average for all classes is 3.9", "Bread has 5, 5 and none, and shows 4.3", "Soup has 1, 1 and none, and shows 1.7"],
+  "explanationOnly": ["The report shows no error", "The overall average looks normal"],
+  "selectedAnswer": "C",
+  "selectedReason": "With 3 in the gap, bread is 13 / 3 = 4.3 and soup is 5 / 3 = 1.7. Both match the report.",
+  "confidence": 0.99,
+  "inferredConcept": "A hand calculation on a small known case reveals a hidden rule in a computed result.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["ratings 5, 5 and none, and the report shows 4.3", "1, 1 and none, and the report shows 1.7"],
+  "assumedKnowledge": ["How to calculate an average"],
+  "assumptions": [
+    { "text": "The report rounds to one decimal", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The report treats the missing rating the same way in both classes", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Software often reads an empty cell as 0, and that lowers the bread class below 5.", "assumptions": ["The sum with 0 gives the shown averages"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 3.3 for bread and 0.7 for soup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To leave out a missing value is the usual correct method for an average.", "assumptions": ["The report uses the correct method"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 5.0 for bread and 1.0 for soup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The value 3 pulls bread down and soup up by the exact amounts in the report.", "assumptions": ["The report rounds to one decimal"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives 4.3 and 1.7, which are the two shown values.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An overall average is a common fill value, and it also pulls bread down and soup up.", "assumptions": ["The direction of the change is enough proof"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 4.6 for bread and 2.0 for soup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

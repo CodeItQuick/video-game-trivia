@@ -1,0 +1,7 @@
+{
+  "questionKey": "PMV1WoSslc3W",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the cause that keeps a keyboard user from a control that works with a mouse. The reviewer names the cause more narrowly, as a control outside the focus order. The answers are causes and the letters in the email field are the symptom, so diagnosis fits. The setup explains the Tab key, so no term decides the answer, and each wrong cause needs its own argument.",
+  "flags": []
+}

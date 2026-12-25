@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mAv8h4e8hobx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When groups have different sizes, the average of the group averages is not the average of all values, because a small group counts as much as a large one.",
+    "situation": "A dashboard shows the error rate of a service on two servers. Server one failed 1 of 10 requests, and server two failed 10 of 10,000. The dashboard shows a total error rate of 5.05%, and a manager wants to roll back the release because of it.",
+    "action": "Divide all failures by all requests, which gives about 0.11%, and do not roll back because of the 5.05%.",
+    "difference": "The task is a decision about a release and not the source of a number in a report. The deciding fact is the number of requests behind each rate, and there are no missing values.",
+    "stopsWhere": "When each group must count the same on purpose, for example one vote for each region, the average of the averages is the wanted number. The explanation calls the average of all values the correct way and does not cover this case.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The one rating of Ana counts as much as the eight ratings of Ben\" is the marked answer, the same weight for both drivers, and the middle of 5.0 and 3.5 is 4.25.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "One rating for Ana, eight for Ben, 5.0, 3.5 and 4.25 are all in the setup. The 33 points follow from 5 plus eight times 3.5. No answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation that gives exactly 4.25 and says why unequal group sizes make it differ from the average of all ratings.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the report leaves out the empty trips reads that this way \"divides 33 points by nine ratings, which gives about 3.7\", so it cannot give 4.25. The results for 5 and 0 are also there and are correct.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test a total with two groups of very different sizes, and work out the answer on paper first\" is an action for any report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each number that it uses is in the setup or is calculated from it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea about averages of averages, and sentence two gives the deciding fact: \"Ana has one rating and Ben has eight\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle about group sizes decides a rollback question about error rates, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

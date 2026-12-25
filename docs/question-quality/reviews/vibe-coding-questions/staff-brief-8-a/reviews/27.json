@@ -1,0 +1,41 @@
+{
+  "questionKey": "MaL/VYNAfyng",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Some of the remaining work is familiar, and some was never tried. What do you commit to when the client needs dates tomorrow and each late part costs you money?",
+  "inferredObjective": "The player can give a firm estimate for work with a known pace and delay the estimate for untried work until a trial.",
+  "givenInformation": [
+    "Eight screens took one day each, with invented data",
+    "Four similar screens are left",
+    "Two links and the release are left, and nobody tried them",
+    "Product teams named such work as the main obstacle after a first version",
+    "The shop plans with your dates from tomorrow",
+    "The shop accepts a separate date for each part",
+    "You pay for each late part"
+  ],
+  "explanationOnly": ["The source of the obstacle claim is interviews"],
+  "selectedAnswer": "D",
+  "selectedReason": "The pace of the screens is known and applies to four similar ones. The links and the release have no pace yet. The shop accepts separate dates, so one part gets a date now and the rest gets a date after a trial.",
+  "confidence": 0.96,
+  "inferredConcept": "Commit to estimates only where past evidence applies, and reduce uncertainty before a commitment to the rest",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Four similar screens are left", "Nobody has tried these three", "It accepts a separate date for each part", "Tomorrow, the shop starts to plan with your dates"],
+  "assumedKnowledge": ["The pace of screens with invented data does not predict the pace of integrations"],
+  "assumptions": [
+    { "text": "The shop needs at least one date tomorrow", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A short trial gives a better estimate for untried work", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Eight screens in eight days is a real record, and one date is simple for the shop.", "assumptions": ["Links and a release go as fast as a screen"], "contradictsScenario": true, "standing": "wrong", "reason": "The record covers screens with invented data only, and a late part costs money.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A trial comes before the promise, so the date has evidence behind it.", "assumptions": ["The shop can wait for its first date"], "contradictsScenario": true, "standing": "wrong", "reason": "The shop starts to plan tomorrow, and this promise gives it no date, although the screens can have one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Double time is a common reserve for unknown work.", "assumptions": ["The untried work takes at most two times as long"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact supports the factor of two for work that nobody tried, and the penalty makes a guess costly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It gives the shop a date that it can use and does not guess the rest.", "assumptions": ["Later dates are acceptable for the other parts"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the known pace where it applies, meets the start of the plan and avoids a penalty on a guess.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

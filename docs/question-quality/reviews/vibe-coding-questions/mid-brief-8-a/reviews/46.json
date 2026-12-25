@@ -1,0 +1,40 @@
+{
+  "questionKey": "wMzkZ8oi3Gzv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app met all the requirements that a nurse took from her own clinic. Why does that not show that it is ready for six clinics?",
+  "inferredObjective": "The player sees that requirements from one place do not show fitness for other places.",
+  "givenInformation": ["The nurse cannot write code", "The build took 13 hours", "The eight requirements came from the daily work of her clinic", "She tried each one on real stock, and all were met", "The manager wants the app in six clinics on Monday and argues from the met requirements"],
+  "explanationOnly": ["The number of hours", "The day of the planned start"],
+  "selectedAnswer": "B",
+  "selectedReason": "The manager moves from \"it met every requirement\" to \"ready for all clinics\". The requirements came from one clinic, so they say nothing about the needs of the others.",
+  "confidence": 0.98,
+  "inferredConcept": "A result holds only for the context that its criteria came from.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["She wrote eight requirements from the daily work of her clinic", "ready for all of them"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Other clinics can work in a different way.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Thirteen hours leaves little time for security, backup and care for errors.", "assumptions": ["Build time decides quality"], "contradictsScenario": true, "standing": "wrong", "reason": "The app works on the real stock, and the manager does not argue from build time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The proof covers one clinic, and the claim covers six.", "assumptions": ["Clinics differ"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between the evidence and the conclusion.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Someone who cannot read code misses faults that do not show in use.", "assumptions": ["Only the code shows if an app works"], "contradictsScenario": true, "standing": "wrong", "reason": "She judged the app against her own work on real stock, and this needs no code knowledge.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An app for one place often has fixed local assumptions.", "assumptions": ["Such an app can never be adapted or happen to fit"], "contradictsScenario": false, "standing": "wrong", "reason": "It can fit the other clinics. The fault is that nobody showed it, not that it is impossible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, B stands out. It is a modest statement of fact, while the others are sweeping general claims: \"too short to build an app that works\", \"cannot judge if an app works\", \"cannot serve six\". A player who drops exaggerations has B without the scenario.",
+      "recommendation": "Give the wrong answers the same modest, specific form as B, for example a claim about the eight checks or about the real stock, and remove \"cannot\" from C and D."
+    }
+  ],
+  "verdict": "reword"
+}

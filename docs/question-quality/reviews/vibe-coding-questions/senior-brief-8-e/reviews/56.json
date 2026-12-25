@@ -1,0 +1,102 @@
+{
+  "questionKey": "N/GrGlwBnWK3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI tester reports a dead Register button three times, but the button works when you try it. What difference between its attempts and yours accounts for that?",
+  "inferredObjective": "The player can compare the conditions of a failed and a successful attempt, and find the timing condition before the player rejects a bug report.",
+  "givenInformation": [
+    "Three reports say that the Register button does nothing.",
+    "In the videos of these reports, the press comes one second after the page opens, and no form appears.",
+    "In the other videos, the press comes after 20 seconds, and the form opens.",
+    "You read the page before you press the button.",
+    "Nobody changed the page."
+  ],
+  "explanationOnly": [
+    "The page is for swimming lessons.",
+    "The tester sent twelve reports, and you followed four."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The same tester fails at one second and succeeds at 20 seconds. You pressed late because you read first. The time since the page opened is the difference that fits all attempts.",
+  "confidence": 0.97,
+  "inferredConcept": "A failure that does not reproduce often depends on a condition, such as timing, that the second attempt did not repeat.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the tester presses the button one second after the page opens, and no form appears",
+    "the tester presses it after 20 seconds, and the form opens",
+    "You read the page first, and then you press the button"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "To read the page takes clearly longer than one second.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page was the same for the tester and for you.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"Nobody changed the page\"."
+    },
+    {
+      "text": "A page can show a button before its script is ready to react.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "AI testers do report faults that do not exist, and three of the four reports that you followed did not reproduce.",
+      "assumptions": ["The reports have no evidence behind them."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The videos show the press and the missing form, so the fault occurred.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A fault that one person sees and another does not is often a browser difference.",
+      "assumptions": ["The browser of the tester never opens the form."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The form opens for the same tester after 20 seconds, so its browser can run the button.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Only the early presses fail. Your press was late, so it had the condition of the successful videos.",
+      "assumptions": ["Your reading took more than a moment."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the failed videos, the successful videos and your own attempts, and each other option contradicts one of them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sites do use bot protection, and a press after one second looks like a bot.",
+      "assumptions": ["The page refuses the tester each time."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page opens the form for the tester in the other videos, so it does not block the tester.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The explanation that agrees with all the videos and with your own attempts.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

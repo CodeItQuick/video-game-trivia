@@ -1,0 +1,43 @@
+{
+  "questionKey": "+PTQwKpYgSQH",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two classes each have two real ratings and one blank. From the averages that the report shows, work out which value the report uses for the blank.",
+  "inferredObjective": "The player can recompute a small result by hand to discover a silent rule for missing data.",
+  "givenInformation": [
+    "Ratings go from 1 to 5",
+    "The average of all classes is 3.9 and looks normal",
+    "Bread has 5, 5 and none, and shows 4.3",
+    "Soup has 1, 1 and none, and shows 1.7",
+    "The report shows no error"
+  ],
+  "explanationOnly": ["An AI tool built the report"],
+  "selectedAnswer": "A",
+  "selectedReason": "With a blank of 3, bread is 13 / 3 = 4.3 and soup is 5 / 3 = 1.7. Both match the report. No other option gives these two values.",
+  "confidence": 0.99,
+  "inferredConcept": "A plausible total can hide a silent substitution for missing data, and a few small cases with a known answer expose it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The bread class has the ratings 5, 5 and none, and the report shows 4.3",
+    "The soup class has 1, 1 and none, and the report shows 1.7"
+  ],
+  "assumedKnowledge": ["How to compute an average"],
+  "assumptions": [
+    { "text": "The number for each class is the mean of its ratings", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The report rounds to one decimal", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The report uses the same rule for both classes", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A blank of 3 pulls the high class down to 4.3 and the low class up to 1.7, which are exactly the numbers shown.", "assumptions": ["The class number is a mean over three guests"], "contradictsScenario": false, "standing": "defensible", "reason": "13 / 3 and 5 / 3 round to the two reported values.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To fill a gap with the overall mean is a common method, and it also pulls both classes toward the center.", "assumptions": ["The report fills blanks with 3.9"], "contradictsScenario": true, "standing": "wrong", "reason": "Bread is then 13.9 / 3 = 4.6 and soup is 5.9 / 3 = 2.0, which do not match.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many programs turn an empty cell into zero, and that lowers the bread average below 5.", "assumptions": ["Blanks become 0"], "contradictsScenario": true, "standing": "wrong", "reason": "Bread is then 3.3 and soup 0.7, which do not match.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To skip a missing rating is the usual correct treatment, and the report shows no error.", "assumptions": ["Only real ratings count"], "contradictsScenario": true, "standing": "wrong", "reason": "Bread is then 5 and soup 1, which do not match.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

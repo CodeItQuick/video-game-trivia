@@ -1,0 +1,97 @@
+{
+  "questionKey": "mMp8o0l9ibhH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team of developers who use an AI in the code editor.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, with commits to public repositories.",
+      "standing": "match",
+      "explanation": "The team is one example of developers who work through IDE chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Finished export changes with a ticked box, built with the AI in the editor.",
+      "inEvidence": "\"real IDE chat sessions\" in which developers delegate validation.",
+      "standing": "match",
+      "explanation": "The check of an export is a case of validation. The ticked box is an added detail, and the answer claims only that it proves nothing about who looked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who does the check: the AI or the person.",
+      "inEvidence": "Delegation of \"diagnosis, comprehension and validation to the AI\".",
+      "standing": "match",
+      "explanation": "The answer stays with who looked at the file. It says nothing about the quality of the check, which the claim does not measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Developers hand checks to the AI \"rather than look at the output themselves\".",
+      "inEvidence": "\"rather than checking code and outputs themselves\".",
+      "standing": "match",
+      "explanation": "The setup repeats the finding in almost the same words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"You have no other result from the study.\"",
+      "inEvidence": "Sessions of developers with public repositories, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The setup tells the player to conclude no more than the one result allows. The public repositories do not change that a tick is weak proof.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A tick \"is no proof\" that a person looked.",
+      "inEvidence": "Moderate grade, a pattern in many sessions.",
+      "standing": "match",
+      "explanation": "The answer denies a proof and does not assert that nobody looked, so it needs only that delegation occurs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\", with \"a 2025 grey literature review\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer gives no cause for the lost rows.",
+      "inEvidence": "A description of what developers delegate.",
+      "severity": "none",
+      "explanation": "The option that the exports lost rows \"because the AI checked them\" is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The ticks of this team do not prove a look by a person.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The option that says what the team's developers did is a wrong answer, so the group result is not made certain for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"developers hand checks to the AI\".",
+      "inEvidence": "\"Developers in real IDE chat sessions delegate\".",
+      "severity": "none",
+      "explanation": "The setup has the same general form as the claim and adds no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Two exports lost rows, with no stated reason.",
+      "inEvidence": "A corpus of sessions with no data on lost rows.",
+      "severity": "none",
+      "explanation": "The correct answer is about the meaning of a tick and does not explain the two failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"chats in such editors\".",
+      "inEvidence": "Two editor tools, Cursor and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The setup limits the finding to AI chat in code editors, which is what the two tools are.",
+      "suggestedFix": ""
+    }
+  ]
+}

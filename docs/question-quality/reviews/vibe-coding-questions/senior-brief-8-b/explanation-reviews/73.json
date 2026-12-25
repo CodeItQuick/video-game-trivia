@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0KvSZUqDfLKR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "First ask if the data is about your kind of case. A large amount of data about another kind of case only gives certainty about another question.",
+    "situation": "A team must decide if a new checkout form is usable for blind customers with a screen reader. Analytics from 50,000 sighted mouse users show few abandoned carts. Three of four blind testers could not finish the form.",
+    "action": "Do not use the 50,000 sessions to call the form usable for blind customers. Treat the four testers as a relevant but small signal, and test with more screen reader users.",
+    "difference": "The task is a judgment of accessibility and not a choice between coding tools. The deciding fact is that the large group uses another way of input, and not that benchmark tasks use other frameworks.",
+    "stopsWhere": "It gives no advice when both sets are equally like your work. Then the number of cases is what matters, and the larger set is the better guide.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"More data of the wrong kind makes you more certain about a different question\" supports the reply that the number of tasks does not change their kind.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 2,000 tasks, the seven against four, the average and the colleague. The benchmark name and the 12 domains are presented as details of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts what is measured with what is needed: the tasks \"measure general coding, and your work is in an old framework\". This shows why the quantity does not help.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the ten tasks prove B reads that seven against four \"can change with ten other tasks, so it proves nothing yet\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It states the finding narrowly, \"the leaders did not consistently lead\", and denies the stronger reading. The use for this team is worded as \"a reason not to carry the general order over\", which is a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"ten models and 12 application domains\" and keeps \"not consistently\". The missing years do not change the reply, because the reply depends on the kind of the tasks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear: \"ask first if the tasks are like yours, and only then ask how many there were\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The old framework, the general tasks and the size of the trial are all in the setup. The advice to run more tasks is not a scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that general leaders did not consistently lead and offers no story about the reason.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening is the idea about data of the wrong kind. The next sentence gives the deciding fact, general tasks against an old framework. The number 2,000 only identifies the ranking.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Relevance before quantity also decides an accessibility question with many sessions of sighted users and few blind testers.", "suggestedFix": "" }
+  ]
+}

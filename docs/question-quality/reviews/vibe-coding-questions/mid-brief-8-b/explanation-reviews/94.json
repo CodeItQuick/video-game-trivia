@@ -1,0 +1,26 @@
+{
+  "explanationKey": "n1Ek2I+OCiMQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a fact changes, find and correct each rule that was true only because of that fact.",
+    "situation": "A nightly job sent sales files at 2:00, and an alert fires when no file arrives by 3:00. The team moved the job to 5:00 because the source system is now slower. The alert text and its limit still use the old hour.",
+    "action": "Do not change only the schedule. Look for each rule that depended on the 2:00 start, and move the limit of the alert to a time after 5:00.",
+    "difference": "The task is to repair a monitoring limit after a schedule change, not to edit instructions for a chat. The deciding fact is the order of two clock times, not a missing field in a record.",
+    "stopsWhere": "It gives no advice when the dependent rules are not written anywhere, because a person cannot find them when they read the note.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"the second sentence became wrong together with the first\", which supports the change of both the clinic count and the booking fields.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three fields, the card sentence, the opening date and the removal of the clinic sentence are all in the displayed text. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"With two, a booking must say where the owner goes\", and the rule of exactly three fields has no clinic.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer corrects only the count. The text answers it: \"If you change only the number, each chat still follows the rule of three fields.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a clear action: \"read the whole note and look for each sentence that depended on the old fact\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The second clinic, the exact field list and the payment by card are in the setup. That a booking must name its place is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea, that a rule built on a changed fact can become wrong. Sentence two gives the deciding fact, three fields without the clinic.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of dependent rules also decides what to do with an alert limit after a schedule change, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

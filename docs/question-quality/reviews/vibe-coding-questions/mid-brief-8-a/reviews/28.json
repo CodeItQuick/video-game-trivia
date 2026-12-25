@@ -1,0 +1,110 @@
+{
+  "questionKey": "joQKriTtQ6om",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A log page downloads everything before it filters by lift. Which redesign keeps the download small after ten years, and still gives the technician the newest entry and the inspector any year on the spot?",
+  "inferredObjective": "The player can move the filter before the transfer and limit its size, and can check the design against each user need.",
+  "givenInformation": [
+    "The page sends the whole log, and the lift number is typed afterwards.",
+    "There are 400 lifts.",
+    "Entries stay available for ten years.",
+    "A technician needs an entry from one hour ago.",
+    "An inspector at the lift can ask for any year of that lift."
+  ],
+  "explanationOnly": [
+    "The law as the reason for the ten years"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "With the lift number first, the server sends the entries of one lift only, and the small parts limit each transfer. New entries and old years are both available from the live log.",
+  "confidence": 0.98,
+  "inferredConcept": "Filter and page data at the source, so that the cost of a request follows what the user needs and not the total that is stored.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "sends the whole log to the phone, and the technician then types a lift number",
+    "the entry that a colleague wrote an hour ago",
+    "can ask for any year of that lift"
+  ],
+  "assumedKnowledge": [
+    "A server can select the entries of one lift without a transfer of the full log."
+  ],
+  "assumptions": [
+    {
+      "text": "Both people need the entries of one lift at a time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The server can find the entries of one lift quickly in a log of ten years.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The parts can be requested in a useful order or by year, so that the user reaches a new or an old entry.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Availability by law means only that the entries are kept somewhere, so an archive is enough.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that an inspector \"who stands there can ask for any year of that lift\", and the question says \"at the lift\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The transfer covers one of 400 lifts and arrives in parts, so ten years of data do not slow the first view. Nothing is removed or late.",
+      "assumptions": [
+        "The selection occurs on the server."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that meets the speed, the recent entry and the old years together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A local copy makes each search fast, also in a shaft with no signal.",
+      "assumptions": [
+        "No one needs an entry from the current day."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A copy from the night does not hold the entry that a colleague wrote an hour ago.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Compression makes text much smaller, and the newest entry is visible at once.",
+      "assumptions": [
+        "The compressed log of ten years stays small."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page still sends all lifts and all years, so the transfer grows each year.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One month is a limited size, it holds the recent entry, and the office keeps the older years as the law requires.",
+      "assumptions": [
+        "The inspector can wait for the office."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The inspector asks at the lift for any year, and the page does not have the older years.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

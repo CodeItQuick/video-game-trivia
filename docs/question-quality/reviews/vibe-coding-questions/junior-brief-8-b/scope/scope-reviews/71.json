@@ -1,0 +1,100 @@
+{
+  "questionKey": "iYmb5yvmS9Vi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The best of 16 models in RAL-Bench, used inside an AI tool.",
+      "inEvidence": "\"16 frontier models in 2026\" in RAL-Bench.",
+      "standing": "match",
+      "explanation": "The setup names the benchmark, the year and the number of models, and it places the model of the player among them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complete rental app from one first request.",
+      "inEvidence": "Application-level generation, zero-shot.",
+      "standing": "match",
+      "explanation": "\"each built whole apps from one request\" and \"after the first request\" are the zero-shot condition in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the tests of what the app does that fail.",
+      "inEvidence": "\"no model of 16 exceeded a 45 percent functional score\".",
+      "standing": "match",
+      "explanation": "Tests of what the app does are the functional score. The question reads the score as a share of passed tests. The claim does not spell out how the score is calculated, but the plain meaning of a functional score in percent supports this reading.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A near-perfect puzzle score goes with a much lower score for a whole app.",
+      "inEvidence": "\"Near-saturated function-level scores do not carry over to whole applications\".",
+      "standing": "match",
+      "explanation": "The drop from 99 percent to 45 percent or less has the same direction as the claim, and the option \"About one in a hundred\" is the error that the claim corrects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The estimate is for the first request, in the case that the app goes as in the benchmark.",
+      "inEvidence": "Zero-shot, one benchmark of 2026. The 99.4 percent comes from HumanEval.",
+      "standing": "match",
+      "explanation": "The question keeps the limit of one request and names the source, so a player does not apply the number to an app after many repairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"If your app goes as in RAL-Bench\", slightly more than half of the tests fail.",
+      "inEvidence": "Moderate grade, with 45 percent as the upper limit of the scores.",
+      "standing": "match",
+      "explanation": "The question is conditional and the answer is approximate. The setup keeps \"no more than 45 percent\", so 55 percent failed tests is the least that follows, and \"slightly more than half\" is the nearest reading for the best model.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason for the lower score is given.",
+      "inEvidence": "A difference between function-level and application-level scores.",
+      "severity": "none",
+      "explanation": "The question does arithmetic with a reported score and says nothing about what drives it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One rental app, under the condition that it goes as in the benchmark.",
+      "inEvidence": "Scores across the applications of a benchmark.",
+      "severity": "none",
+      "explanation": "The word \"If\" makes the number a projection and not a certain result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An approximate share under a stated condition.",
+      "inEvidence": "No model exceeded 45 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that each app always fails more than half of its tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question predicts a share and explains no failure.",
+      "inEvidence": "A benchmark difference across many tasks.",
+      "severity": "none",
+      "explanation": "The benchmark difference is not used to say why the rental app fails a test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The tool uses the best model of the benchmark.",
+      "inEvidence": "16 frontier models.",
+      "severity": "none",
+      "explanation": "The question stays with a model that was tested and does not speak of all models or tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

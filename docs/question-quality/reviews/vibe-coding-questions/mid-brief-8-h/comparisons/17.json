@@ -1,0 +1,7 @@
+{
+  "questionKey": "y8OQoUw4BuBD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to compare two installs of the same files and to find why a package is missing. The reviewer names the wrong dependency group, which is a narrower statement of the same concept. The answers are causes, so diagnosis fits. The result of Ana rules out the three wrong causes, and the player needs only the idea that an install fetches the listed packages.",
+  "flags": []
+}

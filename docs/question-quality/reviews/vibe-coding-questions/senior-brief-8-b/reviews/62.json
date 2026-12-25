@@ -1,0 +1,51 @@
+{
+  "questionKey": "L8ps3WFTYDnx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Which day is right for the handover of the app, when damage can stay hidden for three days and the only person who can reverse it soon becomes unreachable?",
+  "inferredObjective": "The player schedules a risky change while the person who can reverse it is available for the whole detection period, although the period is busy.",
+  "givenInformation": [
+    "Ines leaves in two weeks and is then unreachable",
+    "Only Ines can undo the move",
+    "The crew notices damage within three days",
+    "The crew can use paper for one day",
+    "The station is busy before she leaves and quiet after",
+    "Tom can start on any day"
+  ],
+  "explanationOnly": ["Forty people use the app each day", "The app was built with an AI tool"],
+  "selectedAnswer": "C",
+  "selectedReason": "A start this week leaves more than three days to notice damage while Ines can still undo the move. After a later start, nobody can restore the app.",
+  "confidence": 0.96,
+  "inferredConcept": "Make a risky change while there is still time to detect a failure and somebody can roll it back.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["In two weeks she leaves for a ship without phone or internet", "the crew notices it within three days", "Only Ines can undo the move"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Ines is reachable until she leaves", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Damage can stay hidden for up to three days", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ines needs less than one day to undo the move", "kind": "missing", "changesAnswer": false, "resolvedBy": "The time that an undo takes. No other listed day becomes better without it." }
+  ],
+  "otherReadings": [
+    { "reading": "The quiet period decides, because fewer people suffer from a failure", "answer": "D", "removedByText": true, "resolvedBy": "\"Only Ines can undo the move\" and her departure without phone or internet" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Do not touch a working app before there is a need.", "assumptions": ["The first repair comes well before Ines leaves"], "contradictsScenario": false, "standing": "wrong", "reason": "The day is unknown and can fall after the departure, when no undo is possible.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ines is still there on that day, and the busy period is almost over.", "assumptions": ["The crew sees damage on the same day"], "contradictsScenario": true, "standing": "wrong", "reason": "Damage can show up to three days later, when Ines is at sea.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The three days of detection fit before the departure, and paper covers the day of the repair.", "assumptions": ["Ines can act before she leaves"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that surely keeps the undo available after the damage shows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Teams normally move a system when few people depend on it.", "assumptions": ["Somebody can undo the move in that week"], "contradictsScenario": true, "standing": "wrong", "reason": "The one person who can undo it is unreachable.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["must be back within a day"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"must be back within a day\" does not say when the day starts. The crew can need three days to notice damage, so a day that starts at the damage is impossible to promise. The answer stays the same.",
+      "recommendation": "Say that the app must be back within a day after the crew notices the damage."
+    }
+  ],
+  "verdict": "keep"
+}

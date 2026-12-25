@@ -1,0 +1,56 @@
+{
+  "questionKey": "keZTLP712/4+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An address edit never reaches the server. Which proposed change hides this from the member after a reload, while the server and the printed labels keep the old address?",
+  "inferredObjective": "The player can recognize a change that hides a symptom in the browser and leaves the server data wrong.",
+  "givenInformation": [
+    "The page shows the new address after the edit, and the old one after a reload.",
+    "The page changes only its own text and sends nothing to the server.",
+    "The office prints labels from the address on the server."
+  ],
+  "explanationOnly": [
+    "The user is a member of a tool library.",
+    "The AI tool offers four changes, and one can be accepted."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An edit that stays in the browser survives a reload there, so the page looks correct. The server never receives it, so the labels keep the old address.",
+  "confidence": 0.98,
+  "inferredConcept": "A local copy can hide a missing write to the source of truth.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it sends nothing to the server",
+    "The office prints its labels from the address on the server",
+    "makes the reload look correct while the labels stay wrong"
+  ],
+  "assumedKnowledge": [
+    "A browser can store data that survives a reload."
+  ],
+  "assumptions": [
+    { "text": "The member reloads in the same browser that holds the edit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No other change sends the address to the server.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which change you must accept to repair the fault.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"while the labels stay wrong\" ask for the change that does not repair it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It makes the reload correct, because the server then has the new address.", "assumptions": ["The labels stay wrong after the server is updated"], "contradictsScenario": true, "standing": "wrong", "reason": "The labels come from the server, so this change corrects them too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It leaves the server unchanged, so the labels stay wrong.", "assumptions": ["The server returns the new address"], "contradictsScenario": true, "standing": "wrong", "reason": "The server has only the old address, so the page shows the old one and the reload does not look correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A green message makes the member believe that the edit was saved, and the labels stay wrong.", "assumptions": ["The message matters more than the address on the page"], "contradictsScenario": true, "standing": "wrong", "reason": "The reload brings back the old address immediately, so the fault is still visible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The browser shows the kept edit on each visit, and the server still has the old address.", "assumptions": ["The member uses the same browser"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that meets both halves of the question.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and you can accept one\" adds no fact that the answer needs. It also suggests a choice of the best repair, but the question asks for the change that hides the fault.",
+      "recommendation": "End the sentence after \"The AI tool offers four changes\"."
+    }
+  ],
+  "verdict": "keep"
+}

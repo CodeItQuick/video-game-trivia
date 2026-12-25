@@ -1,0 +1,26 @@
+{
+  "explanationKey": "kBPMyt8ygzIf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Put the careful checks where results depend on earlier results, because one mistake there reaches everything after it. Size and repetition alone do not show this risk.",
+    "situation": "A team has one reviewer for two AI-made changes. One corrects the same label on 80 screens. The other changes how a customer number is made, and the invoices, the reminders and the monthly report then use that number in turn.",
+    "action": "Give the reviewer the change of the customer number, and look at only a few of the 80 labels.",
+    "difference": "The task is to assign a code review and not to choose how to build a spreadsheet. The deciding fact is which later parts of a system use one value, not the order of formulas in a sheet.",
+    "stopsWhere": "If one independent item can do great damage alone, such as a wrong medicine dose in a list, the length of the chain gives the wrong priority.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"In the ticket price, a mistake in the tax reaches the costs, the loan and the price\" identifies the marked spreadsheet as the long chain.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the ticket price, the 900 food items, the 12 pages and the six discounts, which are all displayed. The 18 agents belong to the research finding and not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the sequence matters: each later amount waits for an earlier one, so an early mistake travels to the price.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The 900 items look like the largest job. The text says that they \"need one multiplication each and a total\", so the chain is short.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It marks the border directly: \"The test did not compare small steps with one request, so the split is practical advice and not its finding.\" The reported result, below professional standards, is in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 18 AI agents and the finance spreadsheets are given, together with the fact that small steps were not tested. These are the limits that matter for this choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Draw the chain of each spreadsheet before you choose\" is something that a player can do at work, and it is not a score from a study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answers already show which amounts depend on others, and the setup defines a chain. The explanation adds no new fact about the festival.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The spread of a mistake is described for the ticket price, as knowledge of how calculations work. The text does not say that this is why the agents in the test got worse results.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence connects risk with results that wait for an earlier result, and the second applies it to the tax, the costs, the loan and the price. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Dependence instead of size also decides which of two code changes gets the only reviewer, so the principle works outside spreadsheets.", "suggestedFix": "" }
+  ]
+}

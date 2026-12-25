@@ -1,0 +1,50 @@
+{
+  "questionKey": "U6CrWzZmM2Ti",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A log gives the start and end of three AI turns. Which statement can a reader draw from those times and not only guess?",
+  "inferredObjective": "The player can add up durations from a log, and can tell a supported conclusion from a cause that the log does not prove.",
+  "givenInformation": [
+    "A turn starts with the message of the user and ends when the AI is done",
+    "The turns are 10:00 to 10:02, 11:05 to 11:08 and 11:30 to 11:34",
+    "Each turn made a different change",
+    "The message at 11:05 asks which page the user still wanted to test"
+  ],
+  "explanationOnly": [
+    "The total of the turns is 9 minutes of 94"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The turns take 2, 3 and 4 minutes, which is 9 of 94 minutes. For the other 85 minutes the tool had no turn, so it waited for the user.",
+  "confidence": 0.96,
+  "inferredConcept": "Timestamps support a conclusion about duration, but a sequence or a coincidence in a log does not prove a cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "starts with your message and ends when the AI is done",
+    "10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34",
+    "Each turn made a different change"
+  ],
+  "assumedKnowledge": [
+    "A trend in a few different tasks does not prove a cause"
+  ],
+  "assumptions": [
+    { "text": "The tool does not work between turns", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The three turns are all the turns in this period", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the full log suggests, with the text of the message, and not what the times support", "answer": "D", "removedByText": true, "resolvedBy": "The words \"do the times in this log support\" limit the evidence to the times." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The log runs from 10:00 to 11:34 with turns at the start, the middle and the end, so the tool looks busy.", "assumptions": ["The tool also works between the turns"], "contradictsScenario": true, "standing": "wrong", "reason": "The turns add up to 9 minutes, which is far below half of the period.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The turns take 2, 3 and then 4 minutes, and a longer chat gives a model more text to process.", "assumptions": ["The three changes have the same size"], "contradictsScenario": true, "standing": "wrong", "reason": "Each turn made a different change, so the work itself can explain the longer times. The log does not show the cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The gaps of 63 and 22 minutes hold no turn, so the tool waited for 85 of 94 minutes.", "assumptions": ["No turn is absent from the log"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the times and the definition of a turn, with no claim about a cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The question about the page comes directly after a gap of 63 minutes, and a long break makes people lose their place.", "assumptions": ["The user knew the page before the break", "The break and nothing else caused the loss"], "contradictsScenario": false, "standing": "wrong", "reason": "The evidence for the lost page is the message and not the times, and nothing shows that the break caused it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most of the time", "decidedBy": "More than half of the 94 minutes from 10:00 to 11:34", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

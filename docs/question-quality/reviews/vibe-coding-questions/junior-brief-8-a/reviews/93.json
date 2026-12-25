@@ -1,0 +1,39 @@
+{
+  "questionKey": "cGfVoy8HL3ft",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A long chat is full of messages about a page that no longer exists, and corrections failed. What is the right first move for a task that needs the current page list?",
+  "inferredObjective": "The player starts a clean chat when old context misleads the AI, and gives it the current facts that it needs.",
+  "givenInformation": [
+    "The chat has 200 messages, and many describe the dropped page Offers.",
+    "Two corrections did not stop the links to Offers.",
+    "A file on the laptop has the current pages.",
+    "The menu must have all pages.",
+    "The AI sees only its own chat."
+  ],
+  "explanationOnly": ["The project dropped the page yesterday."],
+  "selectedAnswer": "B",
+  "selectedReason": "A new chat removes the old messages about Offers. The pasted list gives the AI the pages, which it cannot see on the laptop.",
+  "confidence": 0.98,
+  "inferredConcept": "Replace stale context with a fresh context that holds only the current facts.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You corrected the AI twice, and it still links to Offers", "A file on your laptop lists the current pages", "The AI sees only its own chat"],
+  "assumedKnowledge": ["Old messages in a chat continue to influence the answers of the AI."],
+  "assumptions": [
+    { "text": "A new chat does not contain the messages of the old one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The AI sees only its own chat." },
+    { "text": "Many old messages can outweigh a short correction.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The clean chat has no trace of Offers, and the request is clear.", "assumptions": ["The AI can find the list of pages."], "contradictsScenario": true, "standing": "wrong", "reason": "The AI sees only its chat, so it must invent the pages.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It removes the wrong information and supplies the right information in one step.", "assumptions": ["The file is up to date."], "contradictsScenario": false, "standing": "defensible", "reason": "It solves both problems of the setup: the old messages and the missing list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The chat knows the rest of the project, and a firmer correction can work.", "assumptions": ["The third correction differs from the first two."], "contradictsScenario": true, "standing": "wrong", "reason": "Two corrections already failed, and the messages about Offers stay in the chat.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The new chat keeps every earlier decision of the project.", "assumptions": ["The new chat ignores the old descriptions of Offers."], "contradictsScenario": true, "standing": "wrong", "reason": "The paste brings back the same messages that caused the wrong links.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

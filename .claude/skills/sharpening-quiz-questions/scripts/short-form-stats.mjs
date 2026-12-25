@@ -97,6 +97,9 @@ function synonymGroupOf(word) {
 // a head and mean opposite things, and a head noun repeated across all four is
 // the parallelism the format is after. What collapses two options is the words
 // that DIFFER meaning the same thing.
+//
+// The same words in another order can be one answer ("The data of the test", "The test data")
+// or two opposite ones ("Fewer pictures, more texts"). No word list decides that, so it is advice.
 function synonymPairs(options) {
     const pairs = [];
     const entries = Object.entries(options);
@@ -111,7 +114,10 @@ function synonymPairs(options) {
             const rightOnly = rightWords.filter(w => !leftWords.includes(w));
 
             if (leftOnly.length === 0 && rightOnly.length === 0) {
-                pairs.push(`${leftLetter}/${rightLetter} are the same answer ("${left}" / "${right}")`);
+                const isSameOrder = leftWords.join(' ') === rightWords.join(' ');
+                pairs.push(isSameOrder
+                    ? { level: 'flag', text: `${leftLetter}/${rightLetter} are the same answer ("${left}" / "${right}")` }
+                    : { level: 'warning', text: `${leftLetter}/${rightLetter} have the same words in another order ("${left}" / "${right}")` });
                 continue;
             }
             // Every word that separates them is a synonym of a word on the other
@@ -121,7 +127,7 @@ function synonymPairs(options) {
                 return group === -1 || !rightOnly.some(rw => synonymGroupOf(rw) === group);
             });
             if (!separated && leftOnly.length && rightOnly.length) {
-                pairs.push(`${leftLetter}/${rightLetter} are near-synonyms ("${left}" / "${right}")`);
+                pairs.push({ level: 'flag', text: `${leftLetter}/${rightLetter} are near-synonyms ("${left}" / "${right}")` });
             }
         }
     }
@@ -163,7 +169,7 @@ export function shortFormReasons(question, budgets) {
     const split = isShort ? categorySplit(options) : null;
     if (split) reasons.push(advice(split));
 
-    reasons.push(...synonymPairs(options).map(flag));
+    reasons.push(...synonymPairs(options));
 
     const sentences = sentencesOf(question.question);
     if (sentences.length > 1) reasons.push(flag(`stem is ${sentences.length} sentences`));

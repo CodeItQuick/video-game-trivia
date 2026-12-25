@@ -1,0 +1,39 @@
+{
+  "questionKey": "fTrY1Kd09APS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app fails on its first start on a new computer and works on the second. What mistake in the start file stayed invisible on the old computer?",
+  "inferredObjective": "The player can diagnose a startup race from the order of events, and see why an always-running service masked it.",
+  "givenInformation": [
+    "The start file starts the database and then the app.",
+    "The database always runs on the old computer.",
+    "On the new computer the app stops with \"no database answers\".",
+    "The database is ready ten seconds later.",
+    "A second start with the same settings works."
+  ],
+  "explanationOnly": ["The app is for a choir", "An AI model wrote the start file"],
+  "selectedAnswer": "A",
+  "selectedReason": "The only thing that changed between the failed and the good start is that the database became ready. The start file launched the app too early.",
+  "confidence": 0.98,
+  "inferredConcept": "To start a dependency is not the same as to have it ready, and a dependency that already runs hides the difference.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Ten seconds later, the database reports that it is ready", "You start the app again with the same settings, and it works", "the database runs day and night"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Nothing but the readiness of the database changed between the two starts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A database needs some time after its launch before it accepts connections.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app asked before the database was ready. On the old computer the database was always ready, so the gap never appeared.", "assumptions": ["The database start takes longer than the app start"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the first failure, the later success and the silence of the old computer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A move to a new computer often breaks a fixed address, and the message fits an unreachable database.", "assumptions": ["The address is wrong on the new computer"], "contradictsScenario": true, "standing": "wrong", "reason": "The second start used the same settings and reached the database.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A new computer can get a newer database version than the old one had.", "assumptions": ["The app and the database do not match"], "contradictsScenario": true, "standing": "wrong", "reason": "A version conflict does not go away after ten seconds, and the app then worked.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The old computer can have a package that the new one lacks.", "assumptions": ["The package is absent on the new computer"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody installed anything before the successful second start.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "fUsVBqrxZhhg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To choose between two candidates, use a case where they disagree and where a trusted result exists.",
+    "situation": "A support team compares two spam filters. Both give the same verdict on most mails. The team has 500 mails that staff sorted by hand and time to read 20 of them.",
+    "action": "Run both filters on the 500 sorted mails, pick mails on which the verdicts differ, and count which filter agrees with the staff.",
+    "difference": "The person must first find the disagreements in a large set and judge a rate of errors, not one amount. The deciding fact is the little time for reading, not a known limit at one weight.",
+    "stopsWhere": "It gives no advice when both candidates make the same error, because they never disagree there and the error stays hidden.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It picks the 14 kg order, because that order 'shows a difference between the versions, and the paper says which amount is right'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 10 kg limit, the paper table and the weights 8, 14, 15 and 18 kg match the displayed words. The database queries belong to the cited study only.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two requirements, a difference and a known correct result, and shows that only one order in the table meets both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The 15 kg test is tempting because it is an order of today. The text says that 'no trusted amount exists' for it and that the word of an AI tool is not a record.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'In a 2022 study' opens the finding, and the 75 percent matches the claim. The comment 'That is help, and not certainty' and the advice after it stand apart from the result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the database queries and the Codex model, so the player sees that the study was not about a dye page. The 2025 study is not cited, so its limit is not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The practical step is to 'find out where two versions disagree, and then look for a trusted record in that range'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the range of the disagreement and calls the paper table correct. The explanation needs no other fact of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the accuracy and what the people looked at, and it does not say why they reached 75 percent.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The rule for a test between two versions comes first, and the 10 kg limit with the one useful paper amount follows. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Disagreement plus a trusted result also tells a team which sorted mails to read when it compares two filters.", "suggestedFix": "" }
+  ]
+}

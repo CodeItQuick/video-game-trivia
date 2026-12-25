@@ -1,0 +1,48 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test only compares one picture of the opened page with the design. Which of three deliberate faults does it catch: a Cancel button without code, a moved button, or a wrong saved day?",
+  "inferredObjective": "The player can predict which faults a screenshot comparison detects and which behavior faults it misses.",
+  "givenInformation": [
+    "The test opens the page, takes one picture and compares it with the design.",
+    "In copy A, the visible Cancel button loses its code.",
+    "In copy B, the button moves below the calendar.",
+    "In copy C, a press on Book saves the wrong day."
+  ],
+  "explanationOnly": ["An AI tool built the page"],
+  "selectedAnswer": "C",
+  "selectedReason": "Only a changed position alters the picture. I read copy A as a button that still shows but does nothing, and the test never presses Book.",
+  "confidence": 0.88,
+  "inferredConcept": "A test detects only faults that change what it observes, so an appearance check misses broken behavior.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["takes one picture and compares it with the design", "visible Cancel button", "moves below the calendar"],
+  "assumedKnowledge": ["A button can show on a page and have no action behind it"],
+  "assumptions": [
+    { "text": "In copy A, the button still shows after it loses its code.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the button still looks the same but does nothing when it is pressed." },
+    { "text": "The test does not press any button.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The code of the button includes the code that draws it, so the button that was visible disappears in copy A.", "answer": "D", "removedByText": false, "resolvedBy": "Say that the Cancel button in copy A still shows but does nothing after a press." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "These are the two copies with truly broken functions, and a test exists to reject broken functions.", "assumptions": ["The test uses the buttons"], "contradictsScenario": true, "standing": "wrong", "reason": "The test only takes a picture, and it would see the moved button of copy B.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each copy differs from the original, so a comparison with the design seems to catch all three.", "assumptions": ["The comparison covers behavior"], "contradictsScenario": true, "standing": "wrong", "reason": "The wrong saved day appears only after a press that the test does not make.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Only the move changes the look of the page. The Cancel button is called visible, so it loses only its action.", "assumptions": ["Lost code means lost action"], "contradictsScenario": false, "standing": "defensible", "reason": "The word \"visible\" favors a button that stays on the page, and then only copy B changes the picture.", "resolvedBy": "" },
+    { "answer": "D", "argument": "On a web page a button is itself code. If the visible button loses its code, nothing draws it, and the picture lacks it.", "assumptions": ["Lost code includes the markup of the button"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when \"its code\" means the markup too, which the text neither says nor excludes clearly.", "resolvedBy": "Say that the button in copy A still shows." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the visible Cancel button loses its code"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The visible Cancel button loses its code\" has two readings. The button can stay on the page with no action, or it can disappear because its markup is code too. The second reading leads to \"Copy A and copy B\".",
+      "recommendation": "Say that in copy A the Cancel button still shows, but a press on it does nothing."
+    }
+  ],
+  "verdict": "reword"
+}

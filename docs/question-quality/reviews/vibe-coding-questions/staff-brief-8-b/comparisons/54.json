@@ -1,0 +1,7 @@
+{
+  "questionKey": "crHlx0PHjzOc",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives go from a false report back to what the tester could observe. The reviewer names the missing feedback of the page, which is the cause that the written objective leads to. The answers are causes, so diagnosis fits. The stored accounts, the repeated empty form and the screen-only view each exclude a wrong cause, and the setup does not state the key.",
+  "flags": []
+}

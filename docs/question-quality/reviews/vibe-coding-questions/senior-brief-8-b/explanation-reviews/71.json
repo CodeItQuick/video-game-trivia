@@ -1,0 +1,26 @@
+{
+  "explanationKey": "wbl53B4wleKl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The newest change can expose a fault that was there before. Test the older version under the same conditions, because a return to it can only delay the fault.",
+    "situation": "A web shop fails on the first day of a sale, some hours after a new payment library went live. The team wants to restore the old library. A load test of the old library with the traffic of the sale also runs out of database connections.",
+    "action": "Do not count the restore as a repair. Raise or free the connections, because the old library fails when the same traffic arrives.",
+    "difference": "The task is to choose a repair during an outage, not to predict the day of a failure. The deciding fact is a shared limit under heavy traffic, not a total of stored entries that grows each day.",
+    "stopsWhere": "It gives no advice when the older version passes the same steps. Then the new change is the likely cause, and the return is a real repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the list holds 100 after five days, and on day six it starts to hide some\" gives the same time as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The numbers 90, 100, 130 and 20 and the two versions are all displayed, and no answer is named by its place.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the day: a list that stops at 100, with 20 more each day, is full after five days. The tests entered all bookings at one time, so they alone do not separate a total from a daily count, but a limit on what the list shows is the plain reading.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that typed bookings are safe reads that \"Version 6 shows 100 of 130 bookings with no import at all, so the import is not the cause\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research and says that the conclusion \"follows from the three tests\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"repeat the failing steps on the version that you kept\" is a clear step before or after a return to an old version.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The typed test in version 6, the empty start and the 20 bookings each day come from the setup. The fifth day is arithmetic on them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here, only reasoning about the tests of the app.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A new feature can reveal an old fault\", and the second sentence gives the decisive test of version 6 without an import.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea also tells a team that a restored payment library does not repair a connection limit that both libraries reach.", "suggestedFix": "" }
+  ]
+}

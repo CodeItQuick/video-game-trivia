@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0RHEk8vUtU0v",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To know that a safety action works, do the action and look at the result, in a place where a failure harms nobody.",
+    "situation": "A web shop has a script that moves all traffic to a second data center when the first one fails. The author says that it works. A failed move during the day stops the sales, and the company has a full test environment.",
+    "action": "Stop the first site in the test environment, run the script, and place an order on the second site with your own hands.",
+    "difference": "The task is a move of traffic and not the return of files. The deciding fact is the loss of sales in a failed move, and no older copy overwrites new work.",
+    "stopsWhere": "It gives incomplete advice when the safe place differs from production in the part that fails, such as real traffic volume. Then a safe test can pass and the real action can still fail.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"When you restore to an empty server and open the documents, you see the output yourself, and no lawyer loses work\" supports the marked step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The noon restore, the second AI and the equal size are displayed answers. The number of sessions and the tool names describe the study that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the step to both parts of the question: a real recovery tests the claim, and the person sees the documents and not a statement by the AI.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The restore on the live server is rejected with its harm: it \"replaces the changes of the morning with older copies\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It found that developers hand checks to the AI, and this step is our advice\" draws the line in plain words.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the sessions, the 899 developers, the two tools and the years. That their repositories were public does not change how a player tests a backup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask what must be seen with the own eyes, and to find a safe place for it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that a restore replaces each document and that the lawyers change documents all day. These facts carry the rejection of the noon restore.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It states the habit of the developers and gives no reason for it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with a recovery as the test of a recovery claim in a harmless place, and then applies this to the empty server and the lawyers.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides how to test a script that moves traffic between data centers, which has a different action and a different harm.", "suggestedFix": "" }
+  ]
+}

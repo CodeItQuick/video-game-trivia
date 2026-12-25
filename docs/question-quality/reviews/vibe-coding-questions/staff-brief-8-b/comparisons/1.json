@@ -1,0 +1,7 @@
+{
+  "questionKey": "QE8nu/qqy85U",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find why a booking disappeared after it was stored. The reviewer states it more widely, as a test of each fault against the observations, but the picked reason is the written one: 52 was stored, and the failed mail then led to its removal. The answers are causes, so diagnosis fits. The player must join the sighting on the other computer with the mistyped address, and each wrong cause contradicts a stated fact.",
+  "flags": []
+}

@@ -1,0 +1,46 @@
+{
+  "questionKey": "1VkSzDiA+JxE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The driver list has the wrong order. For each wrong place, is the unclear request or the code that ignores a clear request to blame?",
+  "inferredObjective": "The player can separate a fault that an unclear request causes from a fault where the code breaks a clear instruction.",
+  "givenInformation": [
+    "The request asks for a list by name from A to Z",
+    "The request says to treat small and capital letters the same",
+    "The app shows Adam Young, Bella Archer, Carl Moss, Zoe Cole, bruno Dahl",
+    "The firm always sorts by family name"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The first four follow the first name, which \"by name\" allows, so the request left out the family name. bruno is last although the request says to ignore the letter case, so the code is wrong there.",
+  "confidence": 0.95,
+  "inferredConcept": "Compare the output with the words of the specification: a gap in the words is a fault of the specification, and a broken clear rule is a fault of the implementation",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["by name, from A to Z", "Treat small and capital letters the same", "The firm always sorts by family name", "Zoe Cole, bruno Dahl"],
+  "assumedKnowledge": ["Many sort functions put small letters after capital letters"],
+  "assumptions": [
+    { "text": "The request does not mention the family name", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"By name\" can mean the first name or the family name", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A list of people by name normally uses the family name, so the request is clear and the code breaks both rules.", "assumptions": ["\"By name\" has one meaning"], "contradictsScenario": false, "standing": "wrong", "reason": "The request does not say which name counts, and the rule of the firm is not in it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The order by first name fits the words of the request, but the place of bruno breaks the rule about letters.", "assumptions": ["The request is the only information that the code had"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches each wrong place with the sentence of the request that is unclear or broken.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The unclear word \"name\" moves nearly all the drivers.", "assumptions": ["The place of bruno follows from the first name too"], "contradictsScenario": true, "standing": "wrong", "reason": "By first name, bruno belongs between Bella and Carl. The request covers the letter case, so the code is at fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both sources have a part, and the code did produce the order of the four.", "assumptions": ["The request says nothing about small letters"], "contradictsScenario": true, "standing": "wrong", "reason": "It reverses the sources. The rule for bruno is clear, and the rule for the other four is not.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["From the request for the first four"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In B and D, \"From the request for the first four\" and \"from the code for bruno\" first read as a request about four drivers and as code written for bruno. The words mean the source of the wrong places of these drivers.",
+      "recommendation": "Put the drivers first in B and D, for example \"The first four from the request, and bruno from the code\"."
+    }
+  ],
+  "verdict": "keep"
+}

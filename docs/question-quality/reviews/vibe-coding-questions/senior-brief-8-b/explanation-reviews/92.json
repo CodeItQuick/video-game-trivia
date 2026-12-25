@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cYPPm1FF7+6s",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Show a value that lies after the possible fault and that the reader can compare with something known from elsewhere.",
+    "situation": "A delivery firm sends customers an automatic arrival time. The system sometimes takes the wrong address from an old order, then calculates distance, route and time. Customers know where they live, but they do not know the depot, the distance or the route.",
+    "action": "Put the address that the system selected in the message, not the distance or the route number, so that the customer can notice a wrong one.",
+    "difference": "The task is to expose a wrong record that a system selected, not a wrong unit in a calculation. The deciding fact is the customer's own knowledge of an address, with no number or document to compare.",
+    "stopsWhere": "It gives no advice when the reader knows none of the values after the fault. A check by the system or by a specialist is then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the yearly income \"is then far too low, and a parent can compare it with the tax letter\", which is the case for the marked line.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The entered amount, the income after the child amounts, the rate and the tax letter are all on the screen of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two conditions, after the fault and possible to judge, and shows that the yearly income meets both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that the income after the child amounts \"contains the fault\" and then says that \"the parents do not know these amounts\", so they cannot judge it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and the text states that \"the order of the steps decides it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look for the first value after a doubtful step that your reader already knows from another source\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the order of the steps, the weekly pay read as monthly pay, the letter at hand and what the parents do not know. The low income follows by arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is that of the fault in the page, which the setup states. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule for a useful line, and the next sentence locates the fault at the change to a yearly income.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two conditions select the address, and not the route, for a delivery message.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Sl4qfPmQn8eB",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A label that each person understands differently cannot carry the fact that a decision needs, so ask for that fact directly.",
+    "situation": "A support team wakes the on-call engineer only for tickets marked \"urgent\". Nobody defined the word. One agent marks each angry message as urgent, and another uses the word only when a customer phones. A ticket about lost orders arrives by email and gets no mark.",
+    "action": "Replace the label with a direct question that decides the call, such as \"Does a customer lose data or money now?\", and wake the engineer on that answer.",
+    "difference": "The task is to decide when to wake an engineer, and not which code gets a reader. The deciding fact is the present harm to a customer, and not who read a file.",
+    "stopsWhere": "It gives no advice when the label has one agreed meaning and people still apply it falsely, for example to avoid work. A clearer question does not help there, and an independent control is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Lou accepts the payment rule unread\" and \"the second developer never sees it\" lead directly to the marked file.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Kim, Lou, the chart, the payment rule and the second developer are all in the setup. The studies are support for the two ways of working, which the setup also mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: Lou does not read his code, and he does not label the payment rule because it \"is not throwaway work\". So neither reader looks at the file.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the chart from Lou reads that it \"is throwaway work, so it gets the label and a reader\". The files from Kim are also covered.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"They found that some builders rely on the AI almost entirely without a look at the code, while others read and adapt it\" agrees with the claim. The prediction for the team and the advice are outside that sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the number of studies, the year and the qualitative sources: \"sessions, videos, interviews and forum posts\". The unnamed models do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a better question for a review rule: \"Who read this code?\" and not \"Did you vibe code this?\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the use of the label by each person and the purpose of each file. That a payment rule for a shop is not throwaway work is common knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the two ways of working exist and does not say why builders work in one way or the other.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A label with no agreed meaning cannot tell you who read the code\" and then the deciding fact that Lou accepts the rule unread. The studies come much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to replace an undefined label with the fact that matters decides the on-call case, which has no code review.", "suggestedFix": "" }
+  ]
+}

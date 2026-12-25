@@ -1,0 +1,7 @@
+{
+  "questionKey": "1VkSzDiA+JxE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to assign each wrong result to an incomplete request or to code that breaks a clear instruction. The text tests this, because the first four names follow \"by name\" and bruno breaks the rule on small and capital letters. The answers are sources of a fault, so diagnosis fits.",
+  "flags": []
+}

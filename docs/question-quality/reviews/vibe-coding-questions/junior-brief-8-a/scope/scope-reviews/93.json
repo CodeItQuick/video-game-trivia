@@ -1,0 +1,100 @@
+{
+  "questionKey": "cGfVoy8HL3ft",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder who works on a project of several pages through an AI chat.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, and one developer with a long build.",
+      "standing": "match",
+      "explanation": "The player is a person who builds with an AI chat, as the developers in the sessions did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Within one chat of 200 messages, the AI keeps a dropped page after two corrections.",
+      "inEvidence": "Developers start new sessions to refresh context, and agents lost coherence across sessions. 'drift within one conversation belongs to `prompting`'.",
+      "standing": "wider",
+      "explanation": "The new chat and the written list agree with the claim. But the event that makes the player leave the chat, an old fact that survives two corrections, is drift within one conversation, and the boundary puts that outside this claim.",
+      "suggestedFix": "Replace 'You corrected the AI twice, and it still links to Offers' with 'You now start a new part of the project', and change the first wrong answer to 'Stay in this chat, and ask for a menu with all pages'."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way to start the next task: a new chat plus the written list of pages.",
+      "inEvidence": "The practice of developers, and a build in which coherence was lost 'until project knowledge was written down'.",
+      "standing": "match",
+      "explanation": "The question asks for a way of working, and the claim describes the same two habits with their purpose, 'to refresh context'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A fresh chat with written facts is better than a chat without them.",
+      "inEvidence": "Coherence was lost until the knowledge was written down.",
+      "standing": "match",
+      "explanation": "In both, the written project facts keep the AI in line with the project.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The list is pasted, because the AI sees only its own chat.",
+      "inEvidence": "The form of the plan file belongs to `agent_specs`.",
+      "standing": "match",
+      "explanation": "The question gives no rule for how to write the file. The sentence about what the AI sees explains why the list must be pasted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One recommended start for one task.",
+      "inEvidence": "Moderate grade, from recorded practice and one experience report.",
+      "standing": "match",
+      "explanation": "The answer gives an action and does not promise that the menu will be correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player opens a new chat and pastes the list.",
+      "inEvidence": "Developers do this on purpose. No comparison of its effect was made.",
+      "severity": "none",
+      "explanation": "The question names no measured effect and has no 'because'. It recommends the habit that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One project and one task.",
+      "inEvidence": "Practice of many developers, and one build.",
+      "severity": "none",
+      "explanation": "The question predicts no result for this project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that long chats always fail.",
+      "inEvidence": "A practice, with no failure rate.",
+      "severity": "none",
+      "explanation": "The repeated link to Offers is an event in this chat only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the wrong link is not stated.",
+      "inEvidence": "No corpus difference between tasks.",
+      "severity": "none",
+      "explanation": "The question asks for the next action and not for the cause of the failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI chat with no product name.",
+      "inEvidence": "Cursor and GitHub Copilot sessions, and one developer's build.",
+      "severity": "none",
+      "explanation": "The setup limits the case to an AI that 'sees only its own chat', and it does not speak of all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

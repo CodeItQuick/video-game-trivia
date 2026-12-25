@@ -1,0 +1,94 @@
+{
+  "questionKey": "ZZzYD/MTr5ES",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A bookkeeper recalculates the tax of ten real sales by hand and compares it with the page. Which kind of defect can that comparison reveal?",
+  "inferredObjective": "The player knows which defects a comparison of real outputs with expert calculations can find, and which are outside the sample or visible only in code.",
+  "givenInformation": [
+    "The bookkeeper knows the tax rules, cannot read code and has one hour.",
+    "She gets ten paid sales of last week with the tax from the page.",
+    "Some sales have a discount or a delivery fee.",
+    "She calculates each tax on paper."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The sample has sales with a discount. A wrong order of discount and tax gives a different amount from her own calculation, so the comparison shows it.",
+  "confidence": 0.96,
+  "inferredConcept": "A comparison of outputs with an independent calculation finds only faults that change the results in the sample.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "ten paid sales of last week, each with the tax from the page",
+    "Some have a discount",
+    "cannot read code"
+  ],
+  "assumedKnowledge": [
+    "A percentage tax on the price before a discount differs from a tax on the price after it."
+  ],
+  "assumptions": [
+    {
+      "text": "At least one sale in the sample has a discount.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tax rules want the tax on the price after the discount.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A fixed rate in the code is a real maintenance problem, and a review of the page must report it.",
+      "assumptions": [
+        "The reviewer can see the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She cannot read code, and the place of the rate does not change any amount of last week.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "She knows the rules for returns, so she can recognize a wrong refund.",
+      "assumptions": [
+        "The sample contains a return."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sample holds ten paid sales with their tax and no refund.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Her paper result for a discounted sale differs from the amount on the page.",
+      "assumptions": [
+        "The difference is larger than a rounding error."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that changes an amount in the ten sales.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A tax expert knows that rates change, so she thinks of this fault.",
+      "assumptions": [
+        "The sample contains a sale after the change."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "All sales are from last week, when the old rate was still right.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

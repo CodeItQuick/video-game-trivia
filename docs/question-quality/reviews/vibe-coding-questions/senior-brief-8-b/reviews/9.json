@@ -1,0 +1,49 @@
+{
+  "questionKey": "SB1nJ5JyXC3H",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app slowly filled its memory at the busy desk and not at the quiet one. Which test of the new version can reveal the same growth before the release?",
+  "inferredObjective": "The player can design a test that reproduces accumulated load without a restart to reveal a memory leak.",
+  "givenInformation": [
+    "The app passed a test of each function right after a start.",
+    "Desk A served 300 guests a day, and desk B served 30.",
+    "Both desks ran from Monday to Friday with no restart.",
+    "The memory at desk A was almost full on Friday.",
+    "The memory use at desk B stayed as low as on Monday."
+  ],
+  "explanationOnly": [
+    "An AI tool built the app.",
+    "The app was slow at desk A."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Both desks ran for the same time, so the difference is the number of guests. Five days at 300 guests are 1,500 check-ins with no restart, and this test repeats that total.",
+  "confidence": 0.97,
+  "inferredConcept": "A fault that accumulates with work done appears only under the same total work without a reset.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Desk A then served 300 guests a day, and desk B served 30",
+    "Both desks ran the app from Monday to Friday with no restart",
+    "At desk B, the memory use was still as low as on Monday"
+  ],
+  "assumedKnowledge": [
+    "A restart empties the memory of an app.",
+    "An app can keep memory that it no longer needs after each operation."
+  ],
+  "assumptions": [
+    { "text": "The memory grows with the total number of check-ins and not with time.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tester looks at the memory use during the test.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It has the same duration as the real failure, with no restart.", "assumptions": ["The memory fills with time"], "contradictsScenario": true, "standing": "wrong", "reason": "Desk B already ran five days at this pace, and its memory use stayed low.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many repeats of each function give more chances to see a fault.", "assumptions": ["The growth survives a restart"], "contradictsScenario": true, "standing": "wrong", "reason": "Each restart clears the memory, and a test right after a start already passed before.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repeats the total work of desk A in one run.", "assumptions": ["The growth depends on the number of guests"], "contradictsScenario": false, "standing": "defensible", "reason": "It repeats the two conditions of the failure: the 1,500 guests and the run with no restart.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A busy desk suggests that high load is the cause, and this test gives high load.", "assumptions": ["The memory fills because of simultaneous guests"], "contradictsScenario": false, "standing": "wrong", "reason": "The memory filled over a week at 300 guests a day. One hundred guests are only a third of one day, so the growth can stay unnoticed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

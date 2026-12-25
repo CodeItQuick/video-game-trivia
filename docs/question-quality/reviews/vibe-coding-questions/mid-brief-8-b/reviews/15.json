@@ -1,0 +1,35 @@
+{
+  "questionKey": "BofIsq8EYmyf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A new dashboard shows clients that nobody entered. Which of the team's four statements claims more than the evidence supports?",
+  "inferredObjective": "The player can tell a supported conclusion from a claim that needs a test first.",
+  "givenInformation": ["In a test, agents often wrote only the visible pages, and effects hid missing storage", "An agent built the clinic dashboard", "It shows twelve clients and smooth charts on its first day", "The clinic entered no client and connected no records", "Nobody has tested the dashboard"],
+  "explanationOnly": ["The year of the test"],
+  "selectedAnswer": "D",
+  "selectedReason": "Sample clients on the page do not show whether storage exists. The test says \"often\", so it does not prove a fact about this dashboard.",
+  "confidence": 0.95,
+  "inferredConcept": "A frequent pattern and a warning sign justify a suspicion, but not a certain claim about one case.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["They often wrote only the visible pages", "the clinic entered no client and connected no records yet", "before anybody tests the dashboard"],
+  "assumedKnowledge": ["An app can show sample data and still have working storage"],
+  "assumptions": [
+    { "text": "A dashboard with invented clients can still have a place to store real ones", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other route brought clinic records into the dashboard", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the clinic entered no client and connected no records." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Nobody tested the dashboard, so the source of the twelve clients is not proved.", "assumptions": ["Clinic records reached the tool by an unmentioned route"], "contradictsScenario": true, "standing": "wrong", "reason": "No client was entered and no records were connected, so this statement follows from the facts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The test was about websites, and its effects are not the same thing as these charts.", "assumptions": ["The test tells nothing about what a chart can hide"], "contradictsScenario": false, "standing": "wrong", "reason": "The statement claims only a possibility. The test showed that visual polish can exist without storage.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Clients on the screen look like a sign that the dashboard holds client data.", "assumptions": ["Visible clients must come from storage"], "contradictsScenario": true, "standing": "wrong", "reason": "The clinic never entered the clients, so their display proves nothing about storage. The statement stays inside the facts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It states a definite absence, and no one looked for the storage or tested it.", "assumptions": ["Sample data and working storage can exist together"], "contradictsScenario": false, "standing": "defensible", "reason": "It turns a frequent failure of other sites into a fact about this one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "further than", "decidedBy": "Whether the given facts support the statement", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

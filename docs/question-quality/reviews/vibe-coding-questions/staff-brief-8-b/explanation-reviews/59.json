@@ -1,0 +1,26 @@
+{
+  "explanationKey": "j9ZUULgklY1F",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A right result does not prove the rule behind it, because a wrong rule can agree with the right one for some data. Test with data for which the two rules differ.",
+    "situation": "A shop gives free delivery for orders of more than 50 euros after the discount. A developer shows three correct orders as proof. None of the three has a discount, and the code possibly uses the amount before the discount.",
+    "action": "Do not accept the three orders as proof. Test an order of 55 euros with a discount of 10 euros, for which the two readings give different results.",
+    "difference": "The task is to accept or reject a proof before release, not to explain a wrong page. The deciding fact is that no example has a discount, and no order of names is involved.",
+    "stopsWhere": "It gives no advice when nobody can name a second reading of the rule, because then no one knows which data separates the readings.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the coaches follow their first names and that for the members the \"first names and family names happen to give one order\", as the key does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Eva, Finn, Gina and Hugo stand in the displayed order, and the quoted word \"name\" is in the displayed request. Each rejected cause is a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the coaches to find the rule and the shared function to apply it to the members, so the right page becomes a coincidence of the data.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the page that shows its list before the sort, it says that such a list \"has no reason to follow the first names from A to Z\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"test a sort with data for which each reading of the request gives another order\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two lists, the shared function that gets only the list and the family name rule of the club are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause of one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a wrong rule can give a right result, and sentence two gives the first-name order of the coaches that shows the rule.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for data that separates two rules decides whether three correct orders prove a delivery rule.", "suggestedFix": "" }
+  ]
+}

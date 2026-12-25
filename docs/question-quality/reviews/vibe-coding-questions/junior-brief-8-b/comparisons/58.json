@@ -1,0 +1,13 @@
+{
+  "questionKey": "FvKBGL9igLAf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements say that false reports from an AI tester do not permit a team to drop its unchecked reports. The player does the same thing in both: find what is wrong with the deletion of the last eight. Only the written type does not fit the text.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"What is the mistake in the plan of your colleague?\" has no symptom and no failure to trace back to a cause. The player reads the result of four checks, one real and three false, and says what it supports about \"the last eight reports\". That is the work of evidence-interpretation.",
+      "suggestedFix": "Change the assessment type to evidence-interpretation, and start the objective with \"Interpret\" in place of \"Diagnose\"."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "l5mQv6oX5j9R",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask if a record from some users represents the people who will use the tool. The player must see that the owners are non-developers and that no chat comes from that group.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup gives no size of an effect. It says only that the three groups \"came to such tools for different reasons\". The player does not turn a measured size into an amount, but says what ten chats from other groups support, and the answers are conclusions with a \"because\". A sample that differs from the target users is a case of evidence interpretation.",
+      "suggestedFix": "Change the assessment type to evidence-interpretation, and change the verb of the objective from \"Estimate\" to \"Interpret\"."
+    }
+  ]
+}

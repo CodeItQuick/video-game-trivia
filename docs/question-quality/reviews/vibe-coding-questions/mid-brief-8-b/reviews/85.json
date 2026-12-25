@@ -1,0 +1,36 @@
+{
+  "questionKey": "VbmRP3V9MMKQ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A developer checks a chart by eye against numbers that she knows, and checks a fee rule by a full read of its code. Which error can she not detect with those checks?",
+  "inferredObjective": "The player can find the gap in a review: code that reads well can still disagree with a requirement that the reviewer never saw.",
+  "givenInformation": ["She knows last month's sales of all four shops", "She looks at the chart but not at its code", "She reads every line of the fee rule", "The accountant has the contract with the fees", "She did not see the contract"],
+  "explanationOnly": ["The chart is for one meeting"],
+  "selectedAnswer": "B",
+  "selectedReason": "The correct fee is only in the contract, which she did not see. A wrong amount in the code therefore looks as good as a right one.",
+  "confidence": 0.96,
+  "inferredConcept": "A review detects only the errors for which the reviewer has a source of truth.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The accountant has the contract with the fees, and she did not see it", "She knows last month's sales of all four shops by heart", "She reads every line of the fee rule"],
+  "assumedKnowledge": ["A developer who reads a rule sees which bills it applies to"],
+  "assumptions": [
+    { "text": "She does not know the contract fee from another source", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The chart shows last month's sales", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A careful read of the rule reveals a missing test for late payment", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The unread code is the unchecked part, so a chart mistake passes", "answer": "A", "removedByText": true, "resolvedBy": "The words \"She knows last month's sales of all four shops by heart\" and \"looks at the finished chart\" remove it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She reads none of the chart code, and two swapped labels still make a tidy chart.", "assumptions": ["She does not compare the values with her memory"], "contradictsScenario": true, "standing": "wrong", "reason": "She knows the sales of each shop, so swapped values are visible to her.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code is clear and consistent, and nothing in it shows that the amount is wrong.", "assumptions": ["She has no other source for the fee"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only mistake that needs a document that she did not see.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Something absent is harder to notice than something wrong.", "assumptions": ["She does not count the shops"], "contradictsScenario": true, "standing": "wrong", "reason": "She knows all four shops, and three marks on a small chart are easy to see.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Reviewers do miss a wrong condition, also when they read each line.", "assumptions": ["Her read is careless"], "contradictsScenario": false, "standing": "wrong", "reason": "The condition is in the lines that she reads, and a late fee on a punctual bill is wrong by its name. She needs no contract to see it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

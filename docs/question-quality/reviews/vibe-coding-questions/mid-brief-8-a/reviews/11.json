@@ -1,0 +1,37 @@
+{
+  "questionKey": "8tGjLLFHHlnW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The bar's Friday can end at midnight or at 2 am. Which of four sales lists has the same content under both definitions?",
+  "inferredObjective": "The player can find which outputs an unstated definition of a business day changes, and which it does not.",
+  "givenInformation": ["The bar is open from 6 pm to 2 am each day", "People order until it closes", "The owner counts a sale at 1 am on Saturday as Friday", "The owner does not explain his meaning to the tool", "The tool can start a new day at midnight"],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The hours from 8 pm to 11 pm on Friday are before midnight, so both definitions put them on the same Friday. Each other list has sales between midnight and 2 am that change day or month.",
+  "confidence": 0.97,
+  "inferredConcept": "An ambiguous term matters only for the cases where its possible meanings disagree.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["open from 6 pm to 2 am each day", "a sale at 1 am on Saturday belongs to Friday", "start a new day at midnight"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Sales occur between midnight and 2 am, also on the last night of a month", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that people order until the bar closes each day." },
+    { "text": "A month is made of days, so the sales after midnight on its last night move to the next month", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The definition of a day has no effect on a total for a month", "answer": "B", "removedByText": true, "resolvedBy": "The words \"open from 6 pm to 2 am each day\" show that the last night of a month crosses into the next month." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The window ends before midnight, so no sale in it has a disputed day.", "assumptions": ["Both meanings agree on the evening hours"], "contradictsScenario": false, "standing": "defensible", "reason": "8 pm to 11 pm on Friday is Friday under both meanings.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A month is much larger than a day, so moves between days cancel inside it.", "assumptions": ["No sale occurs after midnight on the last night of a month"], "contradictsScenario": true, "standing": "wrong", "reason": "The bar sells until 2 am each night, so sales on the last night change month.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list names its exact hours, so the tool has a clear window.", "assumptions": ["The tool treats the window as one continuous night"], "contradictsScenario": true, "standing": "wrong", "reason": "With a new day at midnight, the sales from midnight to 2 am belong to Saturday.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The bar opens at 6 pm, so the first sale on Friday comes soon after that.", "assumptions": ["No sale occurs early on Friday after midnight"], "contradictsScenario": true, "standing": "wrong", "reason": "With a new day at midnight, the first Friday sale is from the end of the Thursday night.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["can also start a new day at midnight"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"The tool can also start a new day at midnight\" reads at first as an extra feature of the tool. It means that the tool possibly uses a different definition of a day.", "recommendation": "Say that the tool possibly counts each day from midnight instead." }
+  ],
+  "verdict": "keep"
+}

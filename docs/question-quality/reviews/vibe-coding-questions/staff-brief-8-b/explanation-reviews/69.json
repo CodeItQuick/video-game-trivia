@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eBCVZKteFLqG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Regular use of a tool does not show that a person knows how it produces its results. A person who can explain a wrong result shows that knowledge.",
+    "situation": "A team needs an owner for a slow production database. One candidate wrote SQL reports each day for six years. Another wrote fewer queries, but explains why an index did not help a query that reads most of a table.",
+    "action": "Give the work to the second candidate, or ask both to explain one slow query before the choice.",
+    "difference": "The task is the repair of slow queries and not the writing of requests to an AI. The deciding fact is an explanation of index behavior, and no study result is given.",
+    "stopsWhere": "It gives the wrong advice when the job needs only fluent routine use, such as fast data entry in a known form. There, practice counts more than an explanation of the internals.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The student with the missing number explains what the model does\" supports the marked sentence, and the finding keeps its direction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the missing number and of the tools, the market and the effects on society, which are the four displayed sentences. It uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism that the student describes: the model \"writes likely text, also when a fact is absent\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The daily user of five tools is covered by \"The other three know the tools\" and \"That is general familiarity, and it does not explain a wrong answer\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies have their own sentences, with \"went with better prompts\" and not a stronger claim. The interview question comes after \"Next time\" as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"Three small studies\", gives 45, 36 and 33 students and the years, and adds that no professional developers were tested.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to ask a person why the tool gives a certain wrong answer, which is usable in an interview or in a team.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The four sentences and the finding are in the setup and the answers. That a model writes likely text is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that knowledge of the technology went with better prompts, and it does not say why. The sentence on likely text describes how a model works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the difference between being at home with a tool and knowing how it produces answers, and then names the student who shows the second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between use and understanding decides the choice of an owner for a slow database, where no AI tool is involved.", "suggestedFix": "" }
+  ]
+}

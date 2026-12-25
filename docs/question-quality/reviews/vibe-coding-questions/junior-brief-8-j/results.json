@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:16:48.640Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "tags": [
+        "Builders & Skills",
+        "Word Meanings"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The word \"late\" in answer B already means after closing at 6 pm, so one hour late is 7 pm",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says \"The app calls a rental late from midnight\", so the tool counts the hour from midnight."
+        }
+      ],
+      "inferredObjective": "The player can replace a vague business word with a concrete example that has a day and a time.",
+      "inferredConcept": "Define an ambiguous term of the business with a concrete example",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "His shop closes at 6 pm, and he gives people one more hour",
+        "The app calls a rental late from midnight"
+      ],
+      "assumedKnowledge": [
+        "An AI tool does not know a private rule that the request does not state"
+      ],
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

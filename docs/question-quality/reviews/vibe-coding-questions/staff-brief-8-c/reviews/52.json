@@ -1,0 +1,95 @@
+{
+  "questionKey": "BpdHVjrjQ0YW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four notes state a confidence and a check. Which note describes the check that says the least about correct results?",
+  "inferredObjective": "The player ranks checks by the evidence that they give, and ignores the stated confidence and the raw count.",
+  "givenInformation": [
+    "Confidence went with trust and not with the kind of check.",
+    "A script can run with no error and still give a wrong result.",
+    "Harm is equal for the four scripts.",
+    "Only one script can be tested again, and the target is the weakest check.",
+    "Three notes compare results with a reference, and one note reports runs with no error."
+  ],
+  "explanationOnly": [
+    "The survey is from 2025 and asked researchers who code with AI."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Eight runs with no error compare no result with a known value. The other three notes compare results with a separate source.",
+  "confidence": 0.95,
+  "inferredConcept": "A check has value only when it can show a wrong result, whatever the confidence of the person.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "A script can run with no error and still give a wrong result",
+    "you want the one with the weakest check"
+  ],
+  "assumedKnowledge": [
+    "A match with an independent reference is evidence of a correct result."
+  ],
+  "assumptions": [
+    {
+      "text": "The manual, the paper log and the own calculation are sources separate from the script.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The harm of a wrong result does not set the priority.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Test the script whose author is unsure and has the smallest number of matches.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that confidence did not go with the kind of check, and it asks for the weakest check."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Four matches is the smallest sample, and the author has doubts.",
+      "assumptions": ["Sample size and doubt measure the strength of a check."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Four matches with a printed reference still test the results. Runs with no error test none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The author is very sure from only six matches, and an old paper log can hold errors.",
+      "assumptions": ["The paper log is unreliable."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing suggests a bad log, and six matches with it say more than a run that does not stop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An own calculation can repeat the same misunderstanding that went into the script, and the author is unsure.",
+      "assumptions": ["The calculation and the script share an error."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A second calculation can still expose a wrong value, which eight clean runs cannot do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No error is only proof that the script finished. The high confidence hides that no result was compared.",
+      "assumptions": ["The note lists the whole check."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup says that such a run can still give a wrong result, and no other note has this gap.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

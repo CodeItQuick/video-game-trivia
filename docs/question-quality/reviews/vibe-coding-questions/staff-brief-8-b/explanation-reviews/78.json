@@ -1,0 +1,26 @@
+{
+  "explanationKey": "D+j7lKO4PD1p",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An explanation of a fault is only a claim. Compare it with what was requested, find which part is wrong, and change that part.",
+    "situation": "A sales manager says that refunds are missing from a weekly report. The AI that built the report explains: \"Your request says to show paid orders only, so I left out the refunds.\" You read the request, and it does say \"paid orders only\". The manager needs the refunds.",
+    "action": "Accept the explanation, because the request confirms it. Change the request so that it includes refunds, and then build the report again.",
+    "difference": "The task is to correct what a report contains, not to repair a discount. The deciding fact is that the request itself is wrong and the explanation is true, so the repair goes into the request and not into the code.",
+    "stopsWhere": "It gives no decision when the request says nothing about the case. Then the comparison finds no wrong part, and the owner of the rule must first decide.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the code breaks a request that is already right\" supports a correction of the code and an unchanged request.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Mia, the card number, the full price and the rule for members are all displayed. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the action: the request covers each valid number, Mia entered one, and the price is still full, so the fault is in the code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It rejects a rule for members with a reason: \"the page knows only the card number and cannot see who is a member\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no research result and tells the player that no study is behind the answer.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim here, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to read the request again after an AI explains a fault, \"and then change the part that is wrong\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the number is all that the page knows, that the number of Mia is valid and that the page did not change.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported. It also does not guess why the AI gave a wrong reason.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"a claim that you check against your request, and it repairs nothing\". The second sentence gives the deciding words of the request about a valid card number.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison with the request also decides a case where the explanation is true and the request needs the change.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A customer got a success message for a booking, but neither the owner nor the phone of the customer shows it later. Where did the booking go?",
+  "inferredObjective": "The player can use observations from two devices to decide if data reached the server, stayed on the device or was never stored.",
+  "givenInformation": [
+    "The customer saw a green confirmation on the phone.",
+    "The owner looks at the list of all bookings on another computer the next day.",
+    "The boat booking is not in that list.",
+    "A booking that the owner typed in at home is in that list.",
+    "\"My bookings\" on the same phone is empty."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The home booking shows that shared storage works. The boat booking is absent there and also absent on the phone, so no place holds it, and the green text proved nothing.",
+  "confidence": 0.93,
+  "inferredConcept": "A success message is not proof of storage. Only a later read from each possible place shows where data is.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The booking is not there", "a booking that the owner typed in at home is", "on the same phone, and it is empty"],
+  "assumedKnowledge": ["An app can keep data in the browser of one device or on a shared server.", "A page can show a success message although no save occurred."],
+  "assumptions": [
+    { "text": "\"My bookings\" shows the bookings that the phone or the server holds for this customer.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The browser data of the phone was not erased between the two days.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The booking stayed local to the phone, because the owner cannot see it.", "answer": "A", "removedByText": true, "resolvedBy": "The last sentence says that \"My bookings\" on the same phone is empty." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated apps often store data in the browser, which explains why the owner does not see the booking.", "assumptions": ["The browser lost its data overnight, or the page does not read it."], "contradictsScenario": true, "standing": "edge-case", "reason": "A local copy normally appears on the same phone, and that page is empty. Erased browser data is possible, but the setup gives no sign of it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A cached list on the computer of the owner can miss a recent booking.", "assumptions": ["The list is old, and the page of the customer fails for a separate reason."], "contradictsScenario": true, "standing": "wrong", "reason": "An old list of the owner does not explain why the customer also sees nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One cause explains every observation: the message appeared with no save behind it.", "assumptions": ["The message does not depend on the result of a save."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the absence in both places and needs no second fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong customer on the record explains why \"My bookings\" is empty.", "assumptions": ["The owner overlooked the booking under the other name."], "contradictsScenario": true, "standing": "wrong", "reason": "The owner opens the list of all bookings, so the boat booking appears there under any name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains all observations of the setup with no additional fault.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

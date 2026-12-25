@@ -1,0 +1,7 @@
+{
+  "questionKey": "HrMAn2G0ItLT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the check that makes a hidden failure happen again, and the reviewer names a deliberate repeat of the failure that must trigger the error. That is one concept and one task. The four answers are actions, so practical-application fits. The player needs to know that a wrong password causes a refusal, which the author lists as expected knowledge, and each wrong check is a plausible test of something else.",
+  "flags": []
+}

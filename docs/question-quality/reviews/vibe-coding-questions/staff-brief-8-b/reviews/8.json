@@ -1,0 +1,33 @@
+{
+  "questionKey": "4M86Fz3mC/TC",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague wants a handwritten rewrite, released after the same functional tests, to cure memory growth. What do the reported studies say about that plan?",
+  "inferredObjective": "The player can apply study findings to a rewrite decision, and see that short functional tests do not cover slow resource growth.",
+  "givenInformation": ["The app passes functional tests after each restart but uses more memory each day", "The rewrite would be released after the same tests", "AI-built services passed functional tests, and memory then grew in most runs of about 50 hours", "Services that people wrote showed the same pattern"],
+  "explanationOnly": ["A long run under load with memory measurement is the test that fits this fault"],
+  "selectedAnswer": "A",
+  "selectedReason": "Human-written services had the same growth, so a rewrite is not a cure by itself. Services passed functional tests and still grew, so those tests do not reveal the fault.",
+  "confidence": 0.97,
+  "inferredConcept": "A check gives evidence only about the behavior it exercises, and a change of author does not remove a class of fault.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["passed functional tests and then ran for about 50 hours", "Services that people wrote showed the same pattern", "to release it after the same tests"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "'The same pattern' covers both the passed tests and the memory growth.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The functional tests of the port are short, like the tests in the studies.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both halves repeat what happened in the studies: growth in human code, and tests that passed before it.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only what is possible, and the evidence supports both parts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team keeps its tests, and a tested release seems safe against a known fault.", "assumptions": ["Functional tests measure memory over time"], "contradictsScenario": true, "standing": "wrong", "reason": "The current app passes these tests and still grows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A careful developer can write code that releases its memory, and the tests give a final check.", "assumptions": ["Human code is free of the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "The studies found the growth in human-written services too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It sees correctly that the tests say nothing about memory.", "assumptions": ["Human code is free of the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "Its first half contradicts the last sentence of the setup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

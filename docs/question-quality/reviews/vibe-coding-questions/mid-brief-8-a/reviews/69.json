@@ -1,0 +1,44 @@
+{
+  "questionKey": "BBOrvC1sB6ub",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three parts go live in weekly versions. Which split makes every live version workable for members and still keeps each version small enough to find a fault?",
+  "inferredObjective": "The player splits work into small releases, where each release is a complete usable flow.",
+  "givenInformation": [
+    "The parts are a lend button, a page that ends a loan, and photos",
+    "The button and the photos are on the same page",
+    "A tool is blocked for others until its loan ends in the app",
+    "A loan lasts one day, and versions are one week apart",
+    "Each version goes live after its check"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Without the page that ends a loan, each borrowed tool stays blocked for a week. The button and that page must go live together. The photos can wait, which keeps the versions small.",
+  "confidence": 0.95,
+  "inferredConcept": "Slice work by complete user flow: keep dependent parts together and release independent parts apart.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["nobody else can borrow it until the loan ends in the app", "the next version follows one week later", "lets members use each version, and leaves few possible causes"],
+  "assumedKnowledge": ["A smaller release has fewer possible causes for a fault"],
+  "assumptions": [
+    { "text": "Only the new page can end a loan", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A version that blocks each tool after one loan is not usable for members", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The photos are not necessary to borrow a tool", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A version is usable when a member can do one action in it, such as one loan", "answer": "B", "removedByText": true, "resolvedBy": "The facts about the one-day loan, the blocked tool and the gap of one week show that lending stops after the first loan" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Members get the whole flow on the first day, with photos.", "assumptions": ["The number of causes does not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "All three parts are suspects when the check fails, and the question asks for few causes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One part in each version leaves the fewest possible causes.", "assumptions": ["Members can use the button without a way to end a loan"], "contradictsScenario": true, "standing": "wrong", "reason": "In the first week each borrowed tool stays blocked, because no page ends the loan.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The button and the photos share a page, so it is natural to build them together.", "assumptions": ["The place on the site decides the split"], "contradictsScenario": true, "standing": "wrong", "reason": "The first version has two parts and still no way to end a loan, so tools stay blocked for a week.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first version is a full loan from start to end, and the second adds only the photos.", "assumptions": ["Members can choose a tool without a photo"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan with more than one version where each version works for the members.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "few", "decidedBy": "The number of new parts in a version, after the condition that members can use each version", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

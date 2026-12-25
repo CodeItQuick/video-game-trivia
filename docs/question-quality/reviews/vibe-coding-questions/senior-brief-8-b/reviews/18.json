@@ -1,0 +1,38 @@
+{
+  "questionKey": "PoJHK7GqCabW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The shop discounts an order when all candles together reach ten. The page discounts only when a single color reaches ten. Which order gets different prices from the two rules?",
+  "inferredObjective": "The player chooses the test input that separates the intended rule from the built rule.",
+  "givenInformation": [
+    "The shop takes 10% off for ten or more candles, with all colors together",
+    "The page takes 10% off only if one color reaches ten",
+    "Tests with three, ten and forty red candles gave correct prices"
+  ],
+  "explanationOnly": ["The earlier tests used one color only, so they could not show the fault"],
+  "selectedAnswer": "D",
+  "selectedReason": "Six and six are twelve candles, so the shop gives the discount. No color reaches ten, so the page does not give it.",
+  "confidence": 0.99,
+  "inferredConcept": "A test finds a misread rule only if the correct rule and the wrong rule give different results for its input.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["All colors count together", "only if one color reaches ten"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The discount of the page applies to the whole order when one color reaches ten", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The page discounts only the candles of the color that reaches ten", "answer": "B", "removedByText": true, "resolvedBy": "The words \"takes 10% off an order\" say that the whole order gets the discount" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It mixes two colors, and mixed orders were never tested.", "assumptions": ["A mixed order is enough to show the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "Nine candles get no discount under either rule, so the price is right.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It has a second color next to a color that reaches ten, so the page can treat the blue candle wrongly.", "assumptions": ["The page leaves the blue candle out of the discount"], "contradictsScenario": true, "standing": "wrong", "reason": "Red reaches ten, so the page takes 10% off the order, as the shop does for eleven candles.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All tests used red candles, so blue is a color without a test.", "assumptions": ["The rule of the page depends on red"], "contradictsScenario": true, "standing": "wrong", "reason": "Any one color that reaches ten gets the discount, and ten candles also reach the limit of the shop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The sum passes ten and no single color does, which is exactly the gap between the rules.", "assumptions": ["Both rules work as described"], "contradictsScenario": false, "standing": "defensible", "reason": "The shop owes a discount on twelve candles, and the page gives none.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

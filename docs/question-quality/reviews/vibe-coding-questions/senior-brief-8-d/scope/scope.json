@@ -1,0 +1,54 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "questions": [
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "setup": "A blind developer asked an AI coding assistant for a script that makes the table plan of a wedding. She tells you that the plan is wrong. Studies from 2025 describe barriers of blind programmers with such assistants. Two of them are to tell the assistant what they want, and to follow the result across several views. You have her request and the finished plan in front of you. She has time for one question.",
+      "question": "What do you ask her, to find out if one of these two barriers is behind her complaint?",
+      "correctAnswer": "Which guest is at the wrong table, and which table is right?",
+      "wrongAnswers": [
+        "Which part of the request was hard to put into words?",
+        "Does the assistant make the same plan if you ask again?",
+        "Which view of the plan was hard to follow, and for what reason?"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-93",
+          "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
+          "grade": "moderate",
+          "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "correctAnswer": "A manager who gets the warning notices the critical flaws",
+      "wrongAnswers": [
+        "A manager who reads the warning trusts the AI less",
+        "A manager who ignores the warning misses critical flaws",
+        "A manager who learns to program needs no warning"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    }
+  ]
+}

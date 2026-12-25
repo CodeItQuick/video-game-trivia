@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2MhBakCwtpVG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A person can see that a result is wrong and still not state the rule. A stronger form of the same word adds no rule, so ask for the fact that separates a yes from a no.",
+    "situation": "A team guide says that risky pull requests need a second reviewer. Two experienced developers sort the same ten pull requests differently. The lead wants to change the guide to \"truly risky\". All the disputed ones change the login code.",
+    "action": "Do not add \"truly\". Ask which fact makes a pull request risky, and write it in the guide, for example a change to the login code.",
+    "difference": "The task is to write a rule for a team of experts, and not to recognize a barrier in a request to an AI tool. The deciding fact is that two readers sort the same cases differently, and not that a payment rule is absent from a request.",
+    "stopsWhere": "It gives no advice when no single fact separates the cases, such as a choice between two logo designs. There, examples help more than a yes-or-no fact.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the request for the \"really finished\" repairs shows the mistake but does \"not tell the tool that payment decides\", and it calls that the barrier.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each request that it discusses is one of the displayed answers, and it identifies them by their content: the forgotten rule, the open bills and the two lists.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the words hold no rule: she \"sees the mistake\", but the tool does not learn that payment decides.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the request with the forgotten rule it says that the owner \"has the words, and she only forgot them the first time\". That separates a slip from the barrier.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the barrier and the 67 people. The advice about a repeated word starts with \"Next time\" and does not read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the study \"used chat tools of that time\" and does not say that each such person meets the barrier. The population and the year are there too.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a question to ask when a request only gets more forceful: \"which fact makes one case a yes and another case a no\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that payment makes a repair finished and that the list shows unpaid ones. The forgotten rule comes from the text of an answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation reports the barrier and gives no story about why the people in the study lacked the words.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the person who knows what is wrong and has \"no words for the rule behind it\", and then shows this in the words \"really finished\". The study comes third.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to find the separating fact, and not a stronger word, also decides how a team lead corrects a vague review guide.", "suggestedFix": "" }
+  ]
+}

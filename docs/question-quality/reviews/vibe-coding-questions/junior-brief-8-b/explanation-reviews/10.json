@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OZpc6P61oD9j",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When a request does not fix the point at which a step occurs, two pages can follow it and give different amounts. State the point in the request.",
+    "situation": "You write the rules for a shop checkout. Orders of $50 or more ship free, and a coupon takes $10 off. A customer has a cart of $55 and a coupon. The draft does not say which rule applies first.",
+    "action": "State in the draft if the $50 limit uses the amount before or after the coupon, before anybody builds the checkout.",
+    "difference": "The task is to complete a draft before any result exists, not to explain two totals. The deciding fact is the order of a coupon and a limit, and no rounding takes place.",
+    "stopsWhere": "It does not help when the order of the steps cannot change the result, for example with two fixed amounts that are both added. An extra rule is then only more text.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"both follow the request, because it does not say when to round\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The amounts of 36, 34.8 and 35 cents follow from the three lines of $1.16 and the 10% in the setup. Each wrong cause is treated by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates both taxes, 36 cents from three roundings and 35 cents from one, so the player sees that the time of the rounding makes the cent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the inexact addition, it says that the addition is exact, \"because three times 12 cents is 36 cents\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It has arithmetic and advice only, with no report of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so nothing limits the answer in that way.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to say in the request \"if each line or only the total is rounded\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The place of the tax on each page is in the setup. The 11.6 and 34.8 cents are calculations, not new facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the two pages of the scenario, and no research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are calculations: \"The tax on one line is 11.6 cents\" and \"10% of $3.48, which is 34.8 cents\". The deciding gap in the request, and the idea that both pages can follow it, come only in sentence three.", "suggestedFix": "Move the sentence \"Both pages use 10%, and both follow the request, because it does not say when to round\" to the start, before the two calculations." },
+    { "check": "transfers", "passes": true, "reason": "The idea of an unstated point for a step also shows the gap in a draft with a coupon and a limit for free shipping.", "suggestedFix": "" }
+  ]
+}

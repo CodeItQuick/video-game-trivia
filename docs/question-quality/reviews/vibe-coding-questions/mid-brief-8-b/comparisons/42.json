@@ -1,0 +1,7 @@
+{
+  "questionKey": "yIqMg+GrWc0v",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a smaller goal that meets the deadline without the broken part, and the reviewer asks for a small manual step around a broken feature that meets the real need. These are the same concept and the same choice. The player selects a plan under a deadline, a privacy limit and a failed export, which fits practical-application. The wrong plans fail on these stated limits and not on their style.",
+  "flags": []
+}

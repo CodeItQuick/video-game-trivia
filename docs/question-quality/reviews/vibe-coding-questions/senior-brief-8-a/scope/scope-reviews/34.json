@@ -1,0 +1,100 @@
+{
+  "questionKey": "EZfPgLrFE0OC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 small programs that AI coding agents wrote for a print shop.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "The programs come from coding agents, as in the study, and the question adds 'If his 30 programs behave like those in the study'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The programs move to 'a new, empty computer' with no file changed.",
+      "inEvidence": "Artifacts ran 'out of the box in a clean environment'.",
+      "standing": "match",
+      "explanation": "An empty computer is a clean environment, and unchanged files are the 'as delivered' state.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of programs that still fail when missing packages and settings are added.",
+      "inEvidence": "68.3 percent ran, and half of the failures were missing dependencies and configuration.",
+      "standing": "match",
+      "explanation": "About 32 percent of 30 is close to 10 failures. The half with other causes, about 5, is what the packages and settings do not touch. Both numbers come from the measured outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing packages and settings stop a program from starting.",
+      "inEvidence": "Half of the failures 'were missing dependencies and configuration rather than faulty code'.",
+      "standing": "match",
+      "explanation": "Both name the missing parts as the source of half of the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The languages of the 30 programs are not given.",
+      "inEvidence": "One study. 'Java ran at 44 percent'.",
+      "standing": "match",
+      "explanation": "The Java rate would change the number for a set of Java programs, but the condition 'behave like those in the study' fixes the overall rate for this calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'If his 30 programs behave like those in the study', 'About 5'.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The condition and the word 'About' make the number an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2026 study of 300 artifacts from three coding agents', which counted how many ran and sorted the failures by cause"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added packages and settings repair every program that failed for that reason.",
+      "inEvidence": "The study sorted the failures by cause. The claim does not report that a repair was tried.",
+      "severity": "minor",
+      "explanation": "'how many still fail after his work today' predicts the effect of a repair. A program can have a second fault behind the missing package. The player still learns the exact finding: this work reaches only half of the failures.",
+      "suggestedFix": "Ask 'how many fail for a reason that his work today does not touch?'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The rate of the study is used for one set of 30 programs.",
+      "inEvidence": "A rate across 300 artifacts.",
+      "severity": "none",
+      "explanation": "The 'If' in the question makes the transfer an assumption, and the answer is an approximate count for the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 68 percent ran as delivered.'",
+      "inEvidence": "68.3 percent ran out of the box.",
+      "severity": "none",
+      "explanation": "The setup keeps the rates as rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The first program does not start, and the setup gives no cause for it.",
+      "inEvidence": "Causes are shares across all failures.",
+      "severity": "none",
+      "explanation": "The question asks for a count over 30 programs, and does not say why the first one failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The setup speaks of '300 programs from such agents'.",
+      "inEvidence": "Three coding agents and three languages.",
+      "severity": "none",
+      "explanation": "The finding is reported as the result of one study, and its use depends on the stated condition of similar behavior.",
+      "suggestedFix": ""
+    }
+  ]
+}

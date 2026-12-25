@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KH++GOkqRNnm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a decision needs facts that two sides hold separately, ask each side only for its own fact, and combine the facts.",
+    "situation": "A clinic must pick a start time for a nightly database copy. The head nurse knows that the night staff enter no records between 02:00 and 04:00. The operations script has the measured duration of each earlier copy, and the longest took 70 minutes.",
+    "action": "Ask the nurse for the quiet period only, and let the script pick a start time at which its longest copy still ends inside that period. Do not ask the nurse to plan the copy, and do not let the script guess the quiet period.",
+    "difference": "The task is to schedule a maintenance job, not to decide which products show a form field. The deciding facts are a quiet period and a duration that must fit in it, not a limit that sorts a list of items.",
+    "stopsWhere": "It gives no advice when the two sides hold conflicting facts about the same thing, for example two different quiet periods, because then the problem is which source to trust and not how to combine halves.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One number from the driver lets the tool sort all 2,000 trees\" is the marked arrangement: she names a height and the tool applies it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The driver, the line height, the 2,000 trees and the 30 filled fields are all in the setup or the answers. No answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason for the split: \"The driver knows how high the lines hang, and the tool knows how tall each tree grows\", so one number completes the decision.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who sent the driver through the shop reads that \"The tool already has all the heights, so the driver does not have to go through the shop\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research and says so: \"No study is behind this answer.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time, write down the facts of each side first. Then decide who gives the instruction\" is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that she knows the height of the lines and that the tool has the final height of each tree. The 30 fields follow from 900 orders and 870 empty ones.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea, \"let each side supply its own half\", and sentence two gives the deciding fact about the driver and the tool.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of two halves also decides the start time of a database copy, where one side holds a quiet period and the other holds a duration.", "suggestedFix": "" }
+  ]
+}

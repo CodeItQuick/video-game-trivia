@@ -1,0 +1,100 @@
+{
+  "questionKey": "9jSejruLo8fa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One user of an \"AI coding tool\" and the log of three turns.",
+      "inEvidence": "Traces of 3.2 million GitHub Copilot users, and 4,300 Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The tools of the evidence are AI coding tools that work in turns, so this log is one example of the studied sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Turns of 2, 3 and 4 minutes, with gaps of 63 and 22 minutes between them.",
+      "inEvidence": "Agent turns that \"complete quickly\", and gaps between turns that are user idle periods of minutes.",
+      "standing": "match",
+      "explanation": "Short turns and longer gaps are the studied pattern. The gap of 63 minutes is long, but it is one specific case and it is still a gap that the user makes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the time in which the tool worked or waited for the next message.",
+      "inEvidence": "Where the long waits are: in the turn of the agent or at the user.",
+      "standing": "match",
+      "explanation": "Of 94 minutes, the turns take 9 and the gaps take 85. Work time against waiting time is what the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The tool waited for the user.",
+      "inEvidence": "\"The long waits sit at the user.\"",
+      "standing": "match",
+      "explanation": "In both, the side that waits is the tool and the side that is idle is the user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A turn starts with the message and ends \"when the AI is done\". No wait for an answer in a streamed chat is described.",
+      "inEvidence": "Agent workloads of 2026. The older result about waiting for the model in 2025 chat sessions is a separate claim.",
+      "standing": "match",
+      "explanation": "The setup defines a turn of an agent, so it stays on the correct side of the limit against the 2025 chat sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which conclusion do the times in this log support?\"",
+      "inEvidence": "Moderate grade, from large production traces.",
+      "standing": "match",
+      "explanation": "The conclusion is limited to \"this time\" in this log, and the times themselves prove it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The correct answer says where the time went. It does not say why the user was away.",
+      "inEvidence": "Measured gaps between turns, in traces.",
+      "severity": "none",
+      "explanation": "The two options that name a cause (\"made you forget\", \"made each turn slower\") are wrong answers, so the question rejects a causal reading of the log.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about one session of one user.",
+      "inEvidence": "A pattern over many users and sessions.",
+      "severity": "none",
+      "explanation": "The conclusion comes from the times of this session, and not from the pattern over all users.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of this time\".",
+      "inEvidence": "Long waits at the user in 2026 agent workloads.",
+      "severity": "none",
+      "explanation": "\"This\" limits the answer to the log. The question does not say that each session looks the same.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No task failed, and each turn made its change.",
+      "inEvidence": "Traces of use, without scores of tasks.",
+      "severity": "none",
+      "explanation": "There is no failure for the question to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Your AI coding tool\", with no name.",
+      "inEvidence": "Three tools: GitHub Copilot, Claude Code and Codex.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one coding tool, and the answer speaks only of the tool in the log.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "JMltnAutwuGU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person and an AI tool that redraws a map as a web page.",
+      "inEvidence": "737 participants in 20 vibe coding experiments.",
+      "standing": "match",
+      "explanation": "A person who steers an AI tool through instructions to make a web page does vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repeated rounds, where either the tool or the person writes the instruction for each round.",
+      "inEvidence": "'Human-led instruction' compared with 'AI-led instruction', and hybrids of the two.",
+      "standing": "match",
+      "explanation": "Trial 1 is the AI-led condition and trial 2 is the human-led condition. The time for each instruction is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How close the map comes to the print.",
+      "inEvidence": "'Performance' in vibe coding. The measure itself is not named.",
+      "standing": "match",
+      "explanation": "Closeness to the target is a plain form of performance for this task, and the setup supplies the results of both trials.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Instructions from the person improve the map, and instructions from the tool make it worse.",
+      "inEvidence": "Human-led instruction 'beats' AI-led instruction, and AI-provided instructions 'often collapsed performance'.",
+      "standing": "match",
+      "explanation": "The order of the two sides is the same, and the decline in trial 1 agrees with the collapse in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The options include two mixed forms where the tool writes some of the instructions.",
+      "inEvidence": "Hybrids did best 'when humans gave the instructions and the AI evaluated'. The models are not named.",
+      "standing": "match",
+      "explanation": "The best hybrid still has a human who writes the instructions, so the claim supports neither mixed option.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The person is the one to write, 'because your slow rounds go the correct way'.",
+      "inEvidence": "Moderate grade, and 'often' for the collapse.",
+      "standing": "match",
+      "explanation": "The reason points to the observed result of trial 2 from the same first version. It does not claim a rule for all tasks.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'20 experiments with 737 participants'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The writer of the instructions decides whether the map comes closer.",
+      "inEvidence": "Experiments compared who gave the instructions.",
+      "severity": "none",
+      "explanation": "The design is experimental, and it can support an effect of the instruction source on performance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice for one person in trial 3.",
+      "inEvidence": "Results across many participants.",
+      "severity": "none",
+      "explanation": "The choice rests on the two earlier trials of the same person, which agree with the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The slow rounds 'go the correct way'.",
+      "inEvidence": "AI instructions 'often' collapsed performance.",
+      "severity": "none",
+      "explanation": "The words describe what trial 2 showed. They do not say that human instructions always succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the decline in trial 1.",
+      "inEvidence": "Experiments and not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "The question asks for the next step and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI tool for one map.",
+      "inEvidence": "'Models not named in the abstract'.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to each tool, and the setup shows how this tool behaved.",
+      "suggestedFix": ""
+    }
+  ]
+}

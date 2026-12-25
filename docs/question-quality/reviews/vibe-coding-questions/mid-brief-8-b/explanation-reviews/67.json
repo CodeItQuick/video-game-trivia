@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uJlGlYfZWDZu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault is visible only to a person who knows the right result, so scarce expert time goes to the results that only the expert can judge.",
+    "situation": "A company translates its help pages into Finnish with a tool. One Finnish speaker from the sales team has half an hour. The web team can check links and layout, but nobody in it reads Finnish.",
+    "action": "The Finnish speaker reads the translated text of important pages and leaves the links and the layout to the web team.",
+    "difference": "The task is the review of a translation, not the check of a danger order in an app. The deciding fact is who reads the language, not who knows the correct order of known cases.",
+    "stopsWhere": "It gives no advice when no person in the team knows the right result, or when two experts can judge the same output and the risk of each fault must set the order.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The guide can see that mistake without a line of code, because she knows the hikes\" supports the comparison with ten hikes that she knows.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The snow, the broken buttons, the open addresses, the rules and the full day of the developer are all in the displayed text. No answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: a dangerous hike in a safe place \"looks normal\" to the developer, and only a person who knows the hikes sees it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the second read of the rules learns that clearer rules \"show only what she asked for\" and that the app can still order the hikes in another way.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says \"No study decides this question\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells a team to spend short expert time \"on the results that only this expert can judge\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the ignorance of the developer about snow, his full day and the rules of the guide. The marked answer itself says that she knows the ten hikes.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a person must know the right result. Sentence two gives the deciding fact, \"The developer knows nothing about snow\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides how a Finnish speaker uses half an hour on translated pages, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "ewmouh9wWFfq",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a direct look at the real output in place of a report from the AI that made it. The four answers are steps before the file goes to the print shop, so the application type fits.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The setup names the habit as 'handed checks to the AI instead of checking the output themselves', and the question asks which step 'replaces this habit'. The text thus states the rule that the player must find, to check the output yourself, and only 'Open the file, and read the rows of three members' matches those words.",
+      "suggestedFix": "Remove the sentence about the study from the setup, and ask which step comes before the next file goes to the print shop. The file with no addresses still gives the reason."
+    }
+  ]
+}

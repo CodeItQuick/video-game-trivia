@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "explanationKey": "k8q1xeNBrzPu",
+      "setup": "You can edit the code of a museum ticket page by hand. Your request to the AI says: \"A visitor with a valid card number pays 10 percent less.\" The number is all that the page knows about a visitor. Mia is a member of the museum. She enters a valid number, and the page still charges the full price. You ask the AI why. It answers clearly: \"Mia is a member, and your request has no rule for members.\"",
+      "question": "What do you do next so that Mia pays the right price?",
+      "correctAnswer": "Correct how the code treats a valid card number, and leave the request as it is",
+      "wrongAnswers": {
+        "a": "Add a rule for members to the request, and let the AI build the page again",
+        "b": "Ask the museum if members get the discount, and then add its answer to the request",
+        "e": "Give the AI the card number of Mia, and ask it to explain her price again"
+      },
+      "explanation": "A clear explanation of a fault is a claim that you check against your request, and it repairs nothing. The request gives the discount to each visitor with a valid card number. Mia entered one, so the code breaks a request that is already right. Her membership changes nothing, because the request does not depend on it. A rule for members does not help, because the page knows only the card number and cannot see who is a member. The museum does not need to decide about members for the same reason. A second explanation can be even clearer, and the page still charges the full price. In the 2025 studies, builders who only prompted could not rely on a repair, and debugging led them back to the code. These were small studies of a few builders, so your request and your page decide here. Next time the AI explains a fault, read your request again, and then change the part that is wrong.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-23",
+          "claim": "Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice",
+          "grade": "moderate",
+          "boundary": "A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor. Models not named"
+        }
+      ]
+    }
+  ]
+}

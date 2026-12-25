@@ -1,0 +1,418 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    13,
+    19,
+    29,
+    37,
+    45,
+    54,
+    56,
+    59,
+    65,
+    69,
+    84,
+    87,
+    100
+  ],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators\", and a \"study of 18 users in which tests ... shown visually improved detection of issues\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time\", \"evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 8,
+      "questionKey": "4L88Yxc22OEr",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"under sustained load: in 48- to 50-hour runs\", with \"application and environment combinations\" that the researchers set up on \"BaxBench backend scenarios\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The service becomes slower each day, and data that stays in memory is the cause.",
+          "inEvidence": "The applications \"degrade\", and the measure that the claim names is memory that \"grew steadily\".",
+          "standing": "wider",
+          "explanation": "The claim supports the growth of memory. It does not report slower answers, and it does not say that memory growth makes a service slow. The missing fact is a measured link between memory growth and response time.",
+          "suggestedFix": "Make the symptom the measured one: \"In the station it answers requests from the screens all week, and it uses more memory each day. A restart brings the memory back down.\" Ask which cause fits the growth."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Old departures in memory cause the slower answers.",
+          "inEvidence": "Sustained load goes with memory growth. The claim gives no effect of that growth on speed.",
+          "severity": "minor",
+          "explanation": "The step from memory growth to slowness is not in the claim. A player still learns to suspect memory growth in a service that runs for days after passed tests, which is what the exact finding teaches.",
+          "suggestedFix": "Replace \"it becomes slower each day\" with \"it uses more memory each day\", and adapt the question to the memory growth."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A sentence with a day and an exact hour tells the tool the rule.",
+          "inEvidence": "The studies found a communication barrier. The claim reports no wording that removes it.",
+          "standing": "wider",
+          "explanation": "The claim supports that vague terms are a problem. The player also learns a remedy, a concrete example with a time, and the claim does not say that such an example was tested. The missing fact is a result about concrete examples in prompts.",
+          "suggestedFix": "Ask for the barrier and not for the remedy, for example \"What did his request leave out?\" with the answer \"The hour from which his shop calls a rental late\". Or add a claim about concrete examples in prompts."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The booking of the customer is gone, but a booking that the owner typed in at home shows on another computer.",
+          "inEvidence": "Agents \"tend to generate the frontend only\", with missing data processing and storage.",
+          "standing": "wider",
+          "explanation": "The booking of the owner moved from one computer to another, so this site has storage that works for one path. The claim describes sites where the part behind the page is missing. It does not report sites that save one kind of booking and lose another.",
+          "suggestedFix": "Remove the booking of the owner: \"The next day, the owner opens the list of all bookings on another computer, and it is empty.\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', with a measured share that 'ran out of the box in a clean environment'. No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web' is a benchmark. 'Audited deliveries' and 'FlowCheck, 23 failures across 4 apps' are observations of delivered apps."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students'. The claim reports what they did, and names no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'20 experiments with 737 participants'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "fP8jFV9Ogm6r",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'The same 2026 ViBench study', with a result about what is 'easier for a model' across two forms of the same application task."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "The request 'gives the AI the easier way' in this one project.",
+          "inEvidence": "Moderate grade, from one benchmark study.",
+          "standing": "wider",
+          "explanation": "The setup reports the result correctly, but the question then states it as a fact for this app. Only the benchmark supports that step, because the setup gives no result for the club app itself.",
+          "suggestedFix": "Ask 'Which request is likely to give the AI the easier way to the app that the club wants?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "individual",
+          "inQuestion": "The request 'gives' the easier way for this club app.",
+          "inEvidence": "A result across the tasks of a benchmark.",
+          "severity": "minor",
+          "explanation": "The word 'gives' makes a benchmark result certain for one project. A player with the exact finding makes the same request, so the choice does not change.",
+          "suggestedFix": "Replace 'gives the AI' with 'is likely to give the AI' in the question."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 60,
+      "questionKey": "ja7KlKPb+2Bk",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'2,636 sessions from 917 introductory students in a 2026 prompt-centered course'. The bugs were injected, but no assignment of students to conditions is named."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "What the student must correct 'to get the order that your club uses'.",
+          "inEvidence": "What learners tend to do next. Success on the next attempt is given only for the direct code edit of a runnable bug.",
+          "standing": "wider",
+          "explanation": "The claim says that a prompt-caused fault 'leads them to refine the prompt', which is a behavior. The question presents that step as the one that gets the correct result. The missing fact is how often a refined prompt succeeds.",
+          "suggestedFix": "Ask 'Where is the gap that gave the wrong order?', so that the answer names the source of the fault and not a step that works."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", which compared explanations with compiler messages in six tasks. The boundary does not give the assignment in the 2026 crowdsourced study"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey in which step formatting helped business users only partly\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "An office worker who checks \"a page\" that calculates a housing grant. The setup does not say who or what made the page.",
+          "inEvidence": "People who check \"AI-generated data analysis\", in four small studies with code generators.",
+          "standing": "wider",
+          "explanation": "The finding is about calculations that an AI generated. The setup says only \"A page calculates a housing grant\", and AI appears first in a wrong answer. A player learns the statement for any calculation page.",
+          "suggestedFix": "Start the setup with \"A page that an AI tool built calculates a housing grant.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The finding is applied to a finished page in an office.",
+          "inEvidence": "\"Research prototypes, not commercial builders\".",
+          "severity": "minor",
+          "explanation": "The studies did not test a finished office page, and the question does not say so. A player who learns the exact finding also shows the middle value of a calculation, so the belief and the action stay the same.",
+          "suggestedFix": "Say in the setup that an AI tool built the page, and that the team tests a first version of it."
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions over 70 days\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "9jSejruLo8fa",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\", \"five AI design tools with 50 UIs in 2025\" and \"three generative website builders tested with a screen reader\": the researchers examined generated artifacts"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

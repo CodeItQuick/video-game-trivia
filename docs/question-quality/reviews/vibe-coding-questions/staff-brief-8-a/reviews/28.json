@@ -1,0 +1,48 @@
+{
+  "questionKey": "bA8Od7Vy2vMI",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Repairs older than one year take twelve hours to come back. Which user needs an old repair sooner than that?",
+  "inferredObjective": "The player can compare the retrieval time of a storage choice with the age of the data and the deadline of each user.",
+  "givenInformation": [
+    "The log must stay for ten years",
+    "Repairs older than one year go to an archive",
+    "The archive needs twelve hours to return a repair",
+    "The page with newer repairs stays fast"
+  ],
+  "explanationOnly": ["The page was fast with the first week of repairs"],
+  "selectedAnswer": "C",
+  "selectedReason": "A repair from 2 years ago is in the archive, and a mechanic beside a stopped truck cannot wait twelve hours.",
+  "confidence": 0.96,
+  "inferredConcept": "A storage tier must match how quickly its data is needed, and not only how old the data is",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["older than one year", "twelve hours to return a repair", "beside a stopped truck", "from 2 years ago"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The mechanic needs the repair at once", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The six months of the manager are the latest six months", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in answer D of which six months the manager counts" }
+  ],
+  "otherReadings": [
+    { "reading": "The manager counts six months from an earlier year and needs the result before lunch, so the archive is too slow for this person too", "answer": "D", "removedByText": false, "resolvedBy": "Say \"the last six months\" in answer D" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An 8-year-old repair is certainly in the archive, and a legal case is important.", "assumptions": ["Twelve hours is too long for the lawyer"], "contradictsScenario": true, "standing": "wrong", "reason": "The lawyer has until next week, and twelve hours fits in that time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The driver needs the repair at once.", "assumptions": ["A new repair is in the archive"], "contradictsScenario": true, "standing": "wrong", "reason": "A repair from an hour ago is on the fast page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The repair is old enough for the archive, and the need is immediate.", "assumptions": ["The truck cannot wait half a day"], "contradictsScenario": false, "standing": "defensible", "reason": "Both conditions for a failure are stated: age over one year and no time to wait.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The deadline is before lunch, and the text does not say which six months, so they can be older than one year.", "assumptions": ["The six months are more than a year ago"], "contradictsScenario": false, "standing": "edge-case", "reason": "The natural reading is the latest six months, which are on the fast page. The words do not rule out an older period.", "resolvedBy": "Name the last six months" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the repairs of six months before lunch"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"Counts the repairs of six months before lunch\" does not say which six months. If they are from an earlier year, the archive misses the deadline, and D is correct too. The words also join \"six months\" and \"before lunch\", so a player reads them twice.",
+      "recommendation": "Write \"A manager who must count the repairs of the last six months by lunch\"."
+    }
+  ],
+  "verdict": "reword"
+}

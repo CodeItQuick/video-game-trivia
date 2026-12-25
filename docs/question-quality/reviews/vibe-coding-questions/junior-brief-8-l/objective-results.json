@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to go from a symptom that grows with running time to its cause. The reviewer names the narrower case, a memory leak that a restart clears, and the written objective names the wider class, a fault that short tests after a restart do not show. The text gives both parts: the tests pass after a restart, and the memory grows all week. The answers are four causes, so diagnosis fits. The player needs to know that a restart clears memory and not a saved file, which is the written knowledge and separates the key from the growing file.",
+      "flags": []
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "sameConcept": true,
+      "reason": "The written objective is to find a request with two meanings behind a wrong order. The reviewer describes the same act: compare the output with the request and find the ambiguous word. The question asks \"Why does the list not have the order that your club uses?\" and the answers are causes, so diagnosis fits. The player must see that Adam, Bella, Zoe is an order by first name, and that \"sorted by name\" permits it. The setup does not state that the request is ambiguous, and each wrong answer falls on a fact of the list or the request, so the answer comes from sound reasoning.",
+      "flags": []
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to select the intermediate value that lets a person check two steps apart and locate a fault. The text tests this: the worker sees the entries and the grant, and must learn \"which of the two steps is wrong\". The player chooses one line to show, under the limit \"One more line fits on the page\", so practical application fits. The choice needs the idea that a value between the steps can be calculated again, which is the written knowledge. The wrong lines are plausible aids for the worker, and they fail on substance because none shows what the page calculated in the first step.",
+      "flags": []
+    }
+  ]
+}

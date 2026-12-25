@@ -1,0 +1,44 @@
+{
+  "questionKey": "p76mAKuwLFqm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A small first release to twenty people went well, but 15 percent of the old members then failed. Why did the first group not show the problem?",
+  "inferredObjective": "The player can see that a trial group must contain the kinds of users that the full release contains.",
+  "givenInformation": [
+    "The 2,000 members have accounts from an old system.",
+    "The twenty trial members came from 50 people who joined in the new app.",
+    "The twenty signed in daily for two weeks without a problem.",
+    "The same 300 old members fail at each try, also at night with no other users."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The trial held only people with new accounts, and the failures are among accounts from the old system. The group could not show a fault that its accounts do not have.",
+  "confidence": 0.96,
+  "inferredConcept": "A sample reveals only the problems of the population that it represents.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "accounts from its old system",
+    "50 new people joined in the new app, and you opened the new sign-in page to 20 of them",
+    "also at night when nobody else is there"
+  ],
+  "assumedKnowledge": [
+    "Accounts that moved from an old system can differ from accounts that the new app created."
+  ],
+  "assumptions": [
+    { "text": "The failure depends on a property of the old accounts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "None of the twenty trial members had an old account.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Sign-in pages often break when thousands of people arrive together, and twenty people never cause that.", "assumptions": ["Load causes the failures."], "contradictsScenario": true, "standing": "wrong", "reason": "The same 300 people fail at night when nobody else uses the page.", "resolvedBy": "" },
+    { "answer": "B", "argument": "New people have accounts from the new app, so the trial never touched an old account.", "assumptions": ["Old accounts carry the fault."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the split between the trial group and the group that fails.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some sign-in faults appear only after a session or a password expires.", "assumptions": ["The fault needs more than two weeks to appear."], "contradictsScenario": true, "standing": "wrong", "reason": "The 300 failed at the first try, so a longer trial of the same people changes nothing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Twenty is one percent of the members, and a small sample often misses a fault.", "assumptions": ["The fault is rare."], "contradictsScenario": true, "standing": "wrong", "reason": "The fault hits 15 percent of the old members. Twenty old members show about three failures, so the choice of people and not the number is the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

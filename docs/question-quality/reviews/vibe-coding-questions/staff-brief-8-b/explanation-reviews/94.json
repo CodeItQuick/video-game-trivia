@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LjmJbPifZUyl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An AI session follows all the material that it reads, so old examples can win against a corrected instruction. Remove one source at a time to find the one that teaches the old behavior.",
+    "situation": "A support team gives an AI a new instruction to write replies without an apology. The prompt also contains five sample replies, and each sample starts with an apology. The new replies still apologize.",
+    "action": "Run the prompt one time without the samples. If the apology disappears, replace the samples or say in the instruction that their opening is not a model.",
+    "difference": "The task is to correct the tone of written replies, not to change a business fact in generated pages. The deciding fact is a conflict inside one prompt between samples and an instruction, with no experiment done yet.",
+    "stopsWhere": "It gives no clear source when two sources each teach the old behavior alone. The removal of one then changes nothing, although that source also carries the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The idea of one store therefore comes from those pages\" names the same source as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The old pages, the project file, the old chats and the habit of the AI are all in the displayed words, and no answer is named by its position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the logic of the test: \"only the old pages were gone, and the new session built for two stores\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected the project file learns that an old sentence there was \"still there during the test\" and predicts a page for one store, which did not occur.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says \"No study is behind this answer\", so no advice can read as a result of research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim behind the question, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to start a session that sees the note without the old code, and then to write which old pages are no longer a model.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the pages were moved out and that \"you change nothing else\". The statement that the other sources stayed follows from that.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The statement that a session learns from what it reads is knowledge of how the tool works. No finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a correct note can lose against old code. Sentence two gives the deciding fact, the test in which only the pages were gone.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The conflict between an instruction and old examples, with the test that removes the examples, decides what to do with the sample replies.", "suggestedFix": "" }
+  ]
+}

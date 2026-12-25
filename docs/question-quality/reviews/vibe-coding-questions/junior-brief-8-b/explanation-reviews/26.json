@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uSS4I07oQPne",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Plan the case in which an outside system is silent. Compare the cost of a guess with the time that people can wait, and complete the missing step later if they can wait.",
+    "situation": "A car rental app asks a state service if a driving license is valid. The service is down for the afternoon. A customer stands at the counter and needs the car now, and a car for a person with no license costs the firm its insurance.",
+    "action": "Do not guess, because a wrong guess is expensive. A later answer is too late for this customer, so plan another way now, such as a check by an employee who calls the office.",
+    "difference": "The customer cannot wait, so the stored order of the question does not work here. The task is a permission and not a price.",
+    "stopsWhere": "If no answer is safe, no delay is possible and no second source exists, the principle only shows the conflict. It does not say who must carry the loss.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The app can store the order and ask for the payment later\" is the marked action.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The hour, the 5 euros, the day of patience, the average price and the lost carts all match the displayed words.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: a guess can cost more than the shop earns, and the buyers can wait for the real price.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that the message about tomorrow \"is honest\" and then gives the loss: \"the shop loses most of these carts\". That follows from the few buyers who return.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All statements come from the story or from common sense, and none is presented as research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim stands behind the question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write, for each outside system, what the app does \"when no answer comes\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The costs, the profit, the patience and the behavior of the buyers are in the setup. That few people watch a page for an hour is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The one \"because\" about the demo repeats the setup and explains no study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences weigh the cost of a guess against the time that the buyers have. Those are the deciding facts and the idea behind them.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same two tests, cost of a guess and time to wait, lead to a different action at the rental counter.", "suggestedFix": "" }
+  ]
+}

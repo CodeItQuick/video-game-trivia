@@ -1,0 +1,46 @@
+{
+  "questionKey": "4k0K72GPTNAQ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague thinks that a running game is almost finished. Which reply agrees with a study where more games ran than obeyed their rules, and claims no more than that?",
+  "inferredObjective": "The player can use a general finding to correct the belief that a program that runs is also correct, without an overstated conclusion about one program.",
+  "givenInformation": [
+    "Many more of the games in the study ran than followed the rules.",
+    "Your game starts, shows the board and lets players take turns.",
+    "Nobody played the game to the end.",
+    "The colleague says that the hard part is done because the game runs."
+  ],
+  "explanationOnly": ["The study had 14 models", "The year of the study"],
+  "selectedAnswer": "B",
+  "selectedReason": "The study shows that a game can run and still break its rules. Your game only shows that it runs, so a wrong rule stays possible.",
+  "confidence": 0.95,
+  "inferredConcept": "A program that runs is not evidence that it does what the specification says.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Many more of the games ran than followed the rules", "Nobody played it to the end"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Some games in the study ran and still broke a rule.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The share of the running games that broke a rule is not known to be more than half.", "kind": "study-result", "changesAnswer": false, "resolvedBy": "The two shares of the study: the games that ran and the games that followed the rules." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A serious rule error can cause a crash, and this game already survives the start and some turns.", "assumptions": ["Rule errors usually stop the game"], "contradictsScenario": true, "standing": "wrong", "reason": "The study found many games that ran and did not follow the rules, so a wrong rule often does not stop a game.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It repeats the direction of the study and applies it to this game with a careful conclusion.", "assumptions": ["The game is similar to those in the study"], "contradictsScenario": false, "standing": "defensible", "reason": "Both parts follow from the given facts, and it corrects the error of the colleague.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The gap was large, so most running games possibly broke a rule, and a new version is the safe choice.", "assumptions": ["More than half of the running games broke a rule", "A likely fault is enough reason to replace the game"], "contradictsScenario": false, "standing": "wrong", "reason": "The text does not give \"most cases\". Also, a rate for other games does not show that this game is wrong. A full play comes before a new version.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Turns and a board need some knowledge of the rules, so the model clearly read them.", "assumptions": ["A running game proves that the model understood the rules"], "contradictsScenario": true, "standing": "wrong", "reason": "The gap in the study is direct evidence against this assumption.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Many more of the games ran than followed the rules\" gives a direction and no size. A player cannot check the claim \"in most cases\" of answer C. That answer still fails, because its demand for a new version does not follow for one unchecked game.",
+      "recommendation": "Give the two shares in the setup, so that the first half of answer C can be checked."
+    }
+  ],
+  "verdict": "keep"
+}

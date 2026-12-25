@@ -1,0 +1,7 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to check the explanation of the AI against the request and then to repair the code. The text tests this, because the request already covers a valid card number and the page cannot know about membership. The four answers are next actions, so practical application fits. The answer follows from the stated facts and not from a term or a hard sentence.",
+  "flags": []
+}

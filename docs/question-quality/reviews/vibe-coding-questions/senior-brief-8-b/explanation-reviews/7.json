@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5QEe1HnTqKEp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An unclear point in a request matters only for the inputs where its possible readings give different results.",
+    "situation": "A bakery launches an order app tonight. The request does not say if a discount of 10 percent is rounded up or down to a full cent. Every price in the shop is a whole number of dollars. The owner asks if the launch must wait for an answer.",
+    "action": "Launch tonight, because 10 percent of a whole dollar price is always a full number of cents and both readings agree. Record the rounding rule before a price such as $2.95 appears.",
+    "difference": "The task is to decide if a gap blocks a launch, not to find a case that shows it. The deciding fact is that no present input separates the readings, and there are no days or limits.",
+    "stopsWhere": "It gives no help with a gap that nobody noticed, because a person must know the possible readings before they can compare their results.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It finds two possible fees, \"$15 or $10\", for the return from Saturday to Tuesday, and equal fees for the others.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The closed Monday, the $20 limit and all four rental periods are displayed, and the periods are named by their days or length.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is complete: the period contains the unclear Monday, and three or two days both stay below the limit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the week with a Monday in it reads that seven or six days both reach $20, \"so the limit hides the gap\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It works only with the numbers of the request and makes no claim about a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question rests on no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two actions: test a case that has the unclear day and stays below each limit, and write in the request how that day counts.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The daily charge, the limit, the return day rule and the closed Monday are in the quoted request. The explanation only counts days.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding in the text, so there is no unsupported cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says when a gap changes a result, and the second names the gap: the request \"does not say if the closed Monday adds to the fee\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of two readings also decides if an unclear rounding rule must delay a launch.", "suggestedFix": "" }
+  ]
+}

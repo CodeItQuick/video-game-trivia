@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WrHV9oJw1P0G",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A score is evidence for work that shares the conditions of its test. One shared condition, such as size, is not enough.",
+    "situation": "A vendor shows that its database answers 50,000 reads per second on a data set that fits in memory. Your data set has the same number of rows, but half of your traffic is writes, and the data is four times larger than the memory.",
+    "action": "Do not plan the capacity from the vendor number. List the read share and the memory fit as different conditions, and run a load test with your own traffic.",
+    "difference": "The task is capacity planning for a database and not the choice of a job for an AI agent. The deciding facts are the write share and the memory fit, and not a specification.",
+    "stopsWhere": "It does not say which conditions matter. A difference with no effect, such as the color of the server rack, is also a different condition, and the principle alone does not remove it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the reader for calendar files has both\" selects the marked job.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the wishes of the owner, the calendar in existing code and the old invoices, which are the displayed jobs. The model name describes the benchmark run.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two conditions, a complete program and a precise standard, and shows that the reader meets both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the calendar in the old app it says that the job has a standard, \"but it must fit code that exists, and the benchmark tasks did not ask for that\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark facts agree with the claim, and \"19 of 22 is still no promise for your reader\" keeps the conclusion modest. The advice stands after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year, the model and the large budgets, which are the limits that change the trust of a company in the score.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to list the conditions of a score and to try the own work where a condition differs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The complete programs, the standard and the equal size of about 3,000 lines are all in the setup, and the job facts are in the answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the 19 solved tasks. The large budgets appear as a limit and not as the cause of the score.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a score speaks best for work with the conditions of the test. Sentence two uses the equal size of the four jobs to remove size as the decider.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match of conditions also decides if a vendor number for reads can support a capacity plan with many writes.", "suggestedFix": "" }
+  ]
+}

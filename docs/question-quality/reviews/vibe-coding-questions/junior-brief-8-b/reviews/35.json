@@ -1,0 +1,38 @@
+{
+  "questionKey": "n47t7cEs4Cmx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Identical folders behave differently on two computers, so the cause is outside the folder. In which other case is that outside thing also absent?",
+  "inferredObjective": "The player can infer that an app needs something on the computer outside its folder, and can predict where else it fails.",
+  "givenInformation": ["The new computer has the same system", "The two folders are identical", "The app fails on the new computer", "The app starts on the old computer each morning after it is switched on"],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The old computer has something outside the folder that the app needs. Only the laptop of the client is another computer that received nothing but the folder.",
+  "confidence": 0.95,
+  "inferredConcept": "When identical files behave differently on two machines, the difference is in the environment of the files.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["A comparison finds no difference between the two folders", "On the old one, it still starts each morning after you switch the computer on"],
+  "assumedKnowledge": ["An app can depend on programs or settings that are installed outside its folder"],
+  "assumptions": [
+    { "text": "The copy is complete and undamaged", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "What the app needs survives a shutdown of the old computer", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The laptop of a client normally does not have the development tools of the builder", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The app needs a program that was running on the old computer and that a restart ends", "answer": "A", "removedByText": true, "resolvedBy": "\"it still starts each morning after you switch the computer on\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A restart ends every running program, and the app perhaps needs one that somebody started by hand.", "assumptions": ["The needed thing does not survive a restart"], "contradictsScenario": true, "standing": "wrong", "reason": "The app starts each morning after the computer was off, so a restart does not hurt it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Her laptop gets the folder and nothing else, exactly as the new computer did.", "assumptions": ["Her laptop lacks the thing that only the old computer has"], "contradictsScenario": false, "standing": "defensible", "reason": "It repeats the failing condition: the same files on a computer without the setup of the old one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A change to an app can break it, and then it does not start.", "assumptions": ["The text change introduces a fault"], "contradictsScenario": false, "standing": "wrong", "reason": "Such a failure has a different cause, and the old computer still has everything that the app needs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The copy failed once, so the same folder can fail again after it moves back.", "assumptions": ["The copy step damages the folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The folders are identical, and the old computer runs those files.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "probably", "decidedBy": "The case that repeats the condition of the failed start: the same folder on another computer", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

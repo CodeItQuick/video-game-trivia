@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9SBq4/IvGzcu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The real cost of work includes the repair of the share that fails, so a plan that counts only first tries is wrong.",
+    "situation": "A company must pick one of two suppliers for translated help pages. The first asks 10 euros for a page, and half of its pages need a correction of 30 euros. The second asks 18 euros for a page, and one page in twenty needs that correction.",
+    "action": "Compare the price with the corrections included. The first costs about 25 euros for a page and the second about 19.50, so pick the second.",
+    "difference": "The task is a choice between two suppliers, not a count of work in a fixed time. The deciding fact is that the lower price has the higher total cost.",
+    "stopsWhere": "It gives the wrong plan when a failed item can be dropped at no cost, because then no repair time is needed. It also needs a failure rate that is near your own.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Ten requests take ten hours, and seven repairs take 14 hours, so the 24 hours are full\" gives about 10 additions.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The hours, the 24 additions and the 30 percent match the setup. The other plans are named by their number of additions, which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation step by step and the reason for it: the plan \"must count the time for the requests that fail\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose seven reads that this plan \"counts only the additions that work at once, but a repair also finishes an addition\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gives only the rate of 29.94 percent. The hours for a repair come from the setup, and \"Your own rate can differ\" separates the plan from the result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names \"two agent frameworks with four leading models of 2025\" and tells the player to correct the plan with the own rate.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"plan time for the repairs\" and to correct the plan after a few additions, which is more than a benchmark score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "One hour for a request, two hours for a repair, 24 hours in total and the success rate are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It describes how FeatBench worked and does not say why the pairs failed on most tasks.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule to count time for failed requests. The second sentence turns the given rate into the deciding fact that about seven of ten additions need a repair.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to include the cost of failures reverses the choice between the two suppliers, which is not a question of a schedule.", "suggestedFix": "" }
+  ]
+}

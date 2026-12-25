@@ -1,0 +1,97 @@
+{
+  "questionKey": "+pPQUIYEsOJB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sales manager who cannot program, and sales and marketing people in a study.",
+      "inEvidence": "\"marketing and sales professionals\", business users who cannot program.",
+      "standing": "match",
+      "explanation": "The manager belongs to the group that was surveyed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The manager gets a warning, then reads and approves AI tests in plain sentences.",
+      "inEvidence": "Business users \"warned that the AI errs\" judged AI-generated code, and \"step-by-step reformatting helped only partly\".",
+      "standing": "match",
+      "explanation": "The warning and the review of AI output are the same. Plain sentences are easier to read than code, but the claim says that an easier form helped only partly and that many missed flaws needed no technical knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A wrong bonus rule that the manager can miss although he knows the rule.",
+      "inEvidence": "Users \"still missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "A wrong holiday bonus is a critical fault that a sales manager can judge with no technical knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A warning does not remove the risk that the manager misses the fault.",
+      "inEvidence": "Warned users still missed flaws.",
+      "standing": "match",
+      "explanation": "Both say that faults pass in spite of the warning. The part about the tests follows from the setup, because a test that expects the wrong bonus does not fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not say that a step-by-step form helped in part.",
+      "inEvidence": "\"step-by-step reformatting helped only partly\".",
+      "standing": "match",
+      "explanation": "Partial help leaves faults that pass, so the limit does not change which fault can pass.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which fault can still get past\" the tests and the manager?",
+      "inEvidence": "Moderate grade. Such users \"cannot reliably verify\" AI code.",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possibility, and that is what an unreliable check means.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 survey study of marketing and sales professionals\", with no assigned conditions named in the boundary" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The people got a warning and \"still missed\" faults.",
+      "inEvidence": "Business users who were warned \"still missed critical flaws\".",
+      "severity": "none",
+      "explanation": "The setup reports the finding and does not say that a lack of skill or the warning produced the misses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A fault \"can\" get past \"a manager like this one\".",
+      "inEvidence": "A result for a group of professionals.",
+      "severity": "none",
+      "explanation": "The question asks what is possible for a person of this kind, and does not say that he misses the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The people in the study \"missed critical faults\", and \"many\" needed no technical knowledge.",
+      "inEvidence": "The same finding, with \"many\".",
+      "severity": "none",
+      "explanation": "The setup does not say that they missed all faults or always missed them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The bonus fault is a possible fault, and no failure occurred.",
+      "inEvidence": "No difference between systems is measured.",
+      "severity": "none",
+      "explanation": "The question does not explain why the AI wrote a wrong bonus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to a sales manager who reviews AI output.",
+      "inEvidence": "Marketing and sales professionals, with consistent results for beginners.",
+      "severity": "none",
+      "explanation": "The manager is in the studied profession, so the finding is not moved to another group.",
+      "suggestedFix": ""
+    }
+  ]
+}

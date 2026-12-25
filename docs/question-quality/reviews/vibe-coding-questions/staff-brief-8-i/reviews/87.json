@@ -1,0 +1,103 @@
+{
+  "questionKey": "jOjnnBRaaoek",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two AI versions score almost the same on single-function tasks, but both do badly on a full app, and the cheap one does worst. Its functions are correct one by one. What did the single-function tasks fail to measure?",
+  "inferredObjective": "A player who answers correctly can tell that a benchmark of isolated functions does not measure how the pieces of an app work together.",
+  "givenInformation": [
+    "The short tasks ask for one function each.",
+    "The scores on them are 99 and 98 percent.",
+    "The app of the expensive version passes four of ten checks.",
+    "The app of the cheap version passes one of ten checks from the same request.",
+    "Each function of the cheap app gives the correct result alone."
+  ],
+  "explanationOnly": [
+    "The team took the cheap version because of the small gap."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each function is correct alone, yet the app fails nine checks. The fault is therefore in how the functions work together, and a task that asks for one function cannot show that.",
+  "confidence": 0.96,
+  "inferredConcept": "A test of isolated units gives no evidence about the integration of those units.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "short tasks that ask for one function",
+    "You run each of its functions alone, and each one gives the correct result"
+  ],
+  "assumedKnowledge": [
+    "Correct functions can still fail when they are combined."
+  ],
+  "assumptions": [
+    {
+      "text": "The functions of the failed app are correct in isolation.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "each one gives the correct result"
+    },
+    {
+      "text": "An app can fail through the connections between correct functions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how a gap of one point can grow into a gap of three checks.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"each one gives the correct result\" shows that no function error exists that can add up."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An app has many functions, so a small error rate for each function gives a high chance that at least one is wrong.",
+      "assumptions": [
+        "Some functions in the app are wrong."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The player ran each function and found no wrong one, so the failures do not come from accumulated function errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request was first used with the expensive version, and a prompt that suits one model can suit another one less.",
+      "assumptions": [
+        "The request was tuned for the expensive version and this caused the failures."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The expensive version also failed six checks with this request, and nothing says that it was tuned. The mismatch does not account for correct functions in a failed app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tasks stop at one function, and the app fails only when its functions run together.",
+      "assumptions": [
+        "The checks exercise the app as a whole."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with correct single functions and nine failed checks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The cheap version did much worse on the app, so its high score can conceal a real rate of function errors.",
+      "assumptions": [
+        "The cheap version wrote wrong functions in this app."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Every function was correct alone, and the 98 percent score reports the error rate openly.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

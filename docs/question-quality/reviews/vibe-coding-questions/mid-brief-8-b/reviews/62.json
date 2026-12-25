@@ -1,0 +1,42 @@
+{
+  "questionKey": "fbSGpjDxLCJf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A faulty billing app ran from Monday to Wednesday noon. After the return to the old app, which copies of the wrong bills are out of the company's reach and stay wrong?",
+  "inferredObjective": "The player separates effects that a rollback can repair from effects that already left the system, with the use of a timeline.",
+  "givenInformation": [
+    "The new app starts on Monday morning and every bill is wrong",
+    "Each bill goes on a web page at once and into a letter",
+    "The letters of the day go to the post at six",
+    "The rollback happens on Wednesday at noon",
+    "The old app corrects every bill that the company can still change"
+  ],
+  "explanationOnly": ["The app writes 100 bills a day"],
+  "selectedAnswer": "C",
+  "selectedReason": "The letters of Monday and Tuesday left at six on those days. The Wednesday letters are still in the building at noon, and the company controls its web pages.",
+  "confidence": 0.93,
+  "inferredConcept": "A rollback repairs only the state that you still control, and not effects that were already released.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a driver takes the letters of the day to the post at six", "On Wednesday at noon", "It corrects every bill that the company can still change"],
+  "assumedKnowledge": ["A posted letter cannot be changed", "A company can change its own web pages"],
+  "assumptions": [
+    { "text": "Six is six in the evening, after the bills of the day are written", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company cannot call back a posted letter", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The correction is complete by Wednesday afternoon", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Six is six in the morning, so the Wednesday letters already left", "answer": "A", "removedByText": true, "resolvedBy": "\"The letters of the day\" cannot leave before the bills of that day exist, and the app starts on \"Monday morning\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The faulty app also wrote bills on Wednesday morning, and those went into letters.", "assumptions": ["The Wednesday letters are out of reach at noon"], "contradictsScenario": true, "standing": "wrong", "reason": "The driver leaves at six, so at noon the company still holds the Wednesday letters and corrects them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rollback puts the correct app back, and it corrects the bills.", "assumptions": ["Every bill is still in the company's control"], "contradictsScenario": true, "standing": "wrong", "reason": "Two days of letters are already in the post, and the setup limits the correction to bills that the company can still change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Only the letters of two evenings left the company. All web pages and the letters of Wednesday are still changeable.", "assumptions": ["A posted letter cannot be changed"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the timeline and the limit on the correction.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Customers could see the wrong web pages of both days, so that damage was public too.", "assumptions": ["A published page cannot be corrected"], "contradictsScenario": true, "standing": "wrong", "reason": "The company can change its own web page, so the page shows the correct amount after the rollback.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

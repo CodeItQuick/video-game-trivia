@@ -1,0 +1,48 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A grant comes from a subtraction and then a multiplication, and some results are wrong. Which one additional line on the page lets a worker who knows the rules find the faulty step?",
+  "inferredObjective": "The player can select the intermediate value that lets a person check each step of a calculation apart.",
+  "givenInformation": [
+    "Step one subtracts an amount from the income for each child",
+    "Step two multiplies the rest by the rate of the region",
+    "Some grants are wrong",
+    "The worker knows both rules, and sees the entries and the grant",
+    "One more line fits on the page"
+  ],
+  "explanationOnly": [
+    "An AI tool built the page"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The income after the first step is the output of step one and the input of step two. The worker checks it against the entries, and then checks the grant against it.",
+  "confidence": 0.97,
+  "inferredConcept": "Show the intermediate result between two steps, so that a person can check each step and locate a fault.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "multiplies the rest by the rate of the region",
+    "The office worker knows both rules, and sees the entries and the grant",
+    "which of the two steps is wrong"
+  ],
+  "assumedKnowledge": [
+    "The value between two steps divides a calculation into parts that a person can check"
+  ],
+  "assumptions": [
+    { "text": "The worker knows the amount for each child and the rate of the region", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The entries include the income, the number of children and the region", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The line shows the value that the page calculated", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A grant that is far from the average of similar families gets attention, so the worker finds suspicious cases.", "assumptions": ["The worker needs to find the wrong grants and not the wrong step"], "contradictsScenario": true, "standing": "wrong", "reason": "An average compares final results only. It says nothing about the subtraction or the multiplication.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One value tests both steps: a wrong value points to the subtraction, and a correct value with a wrong grant points to the multiplication.", "assumptions": ["The page shows its own calculated value"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only line that shows what the page did between the entries and the grant.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the rules on the page, a worker can calculate the grant by hand and compare.", "assumptions": ["The worker does not know the rules"], "contradictsScenario": true, "standing": "wrong", "reason": "The worker already knows both rules, so the line adds no information about the calculation of the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explanation can describe each step in words, and the worker can look for the error there.", "assumptions": ["The explanation reports the values that the code really calculated"], "contradictsScenario": false, "standing": "edge-case", "reason": "Text from an AI can describe the correct rules when the code does something different. It helps only if it holds the real value between the steps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "hE3oljbIngcP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Three students build a festival app at a hackathon\" with an AI tool.",
+      "inEvidence": "Student hackathon teams and student design teams that build with generative AI.",
+      "standing": "match",
+      "explanation": "A student team at a hackathon is the group that was studied, and the boundary \"Teams, not solo builders\" holds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One member writes all requests, and another member holds knowledge that does not reach her.",
+      "inEvidence": "Teams whose success \"depended on team structure and communication\".",
+      "standing": "match",
+      "explanation": "The scenario is one specific case of weak communication in a team with divided roles.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app fails at its first test at the entrance.",
+      "inEvidence": "Hackathon success and the results of teams.",
+      "standing": "match",
+      "explanation": "A product that blocks its users is an example of a poor team result. The claim does not measure single defects, but the scenario only illustrates the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A conversation that did not happen leads to a worse app.",
+      "inEvidence": "Communication and structure decide the result more than expertise or AI access.",
+      "standing": "match",
+      "explanation": "In both, poor communication goes with a poor result. The app did what the request said, so the AI is not the weak point.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small student team, with no statement about solo builders or companies.",
+      "inEvidence": "Students, small samples, and models mostly not named.",
+      "standing": "match",
+      "explanation": "The scenario stays with students at a hackathon, so no limit is crossed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which missing conversation \"best explains\" the event.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "\"Best explains\" asks for the best of the given options, and does not claim proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon\" and \"ten design teams of 40 students\" are observed teams, and \"team experiments of 47 students\" is experimental."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing talk between Mia and Lea explains the blocked entrance.",
+      "inEvidence": "Success \"depended on\" communication, and strong teamwork beat AI access \"in team experiments\".",
+      "severity": "none",
+      "explanation": "The setup gives the facts for the link: Mia knows the entrance, Lea writes the requests, and the app follows the request. The claim also has an experimental part.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team and one event.",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "The question asks what \"best explains\" the event from the facts of this team, and predicts nothing from a group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The event happened in the story.",
+      "inEvidence": "Communication decides results more than expertise.",
+      "severity": "none",
+      "explanation": "No words say that a missing conversation always breaks an app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It explains one failure of one app.",
+      "inEvidence": "Team studies, and no benchmark score.",
+      "severity": "none",
+      "explanation": "The explanation comes from who knew what in the setup, and it is asked as the best explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students at a hackathon.",
+      "inEvidence": "Students at a hackathon and in design teams.",
+      "severity": "none",
+      "explanation": "The question does not move the finding to professionals or to a company.",
+      "suggestedFix": ""
+    }
+  ]
+}

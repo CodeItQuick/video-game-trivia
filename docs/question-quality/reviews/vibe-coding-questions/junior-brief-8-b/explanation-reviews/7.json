@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HgFQ32g6nVAZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The point where a fault begins is a clue. The true cause must explain that point and also the cases that stay correct.",
+    "situation": "Small exports finish, and each export that runs longer than 30 seconds fails. The request passes a gateway with a limit of 30 seconds, an app server with a limit of 60 seconds and a database with a limit of 120 seconds.",
+    "action": "Look at the gateway first, because its limit is the only one that begins at 30 seconds and leaves the short exports correct.",
+    "difference": "The task is to locate one of three components in a chain, with no dates and no cities. The deciding fact is a length of time that matches a configured limit, not a distance to midnight.",
+    "stopsWhere": "It gives no advice for a fault that occurs at random, because such a fault has no point where the wrong cases begin.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The app still lists the day of the organizers, so the viewers see it one day early\" states the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four hours, the start at eight, the morning talks and the three other causes are all displayed. The talk at nine is a plain example of a talk after eight.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that eight plus four hours is midnight, so a later talk is on the next day for the viewers and a morning talk is not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It tests the double shift with a talk at nine, which \"still lands on the correct next day\". That contradicts the observed fault.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph is a calculation with clock times and reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"report which cases are correct and where the wrong ones begin\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The explanation reads eight in the evening on the clock of the organizers. The setup supports this, because it says that the talks are entered in their local time and gives no other time for a talk.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern the behavior of the app and the clock. No research finding needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one links the start of the fault to midnight. Sentence two gives the idea behind it: one moment can be on two different days in two cities.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The use of the starting point of a fault, together with the correct cases, also finds which limit stops a long export.", "suggestedFix": "" }
+  ]
+}

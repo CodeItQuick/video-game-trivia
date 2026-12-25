@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:21:17.100Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "tags": [
+        "Iteration & Repair",
+        "Return to Work"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the full log suggests, with the text of the message, and not what the times support",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"do the times in this log support\" limit the evidence to the times."
+        }
+      ],
+      "inferredObjective": "The player can add up durations from a log, and can tell a supported conclusion from a cause that the log does not prove.",
+      "inferredConcept": "Timestamps support a conclusion about duration, but a sequence or a coincidence in a log does not prove a cause.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "starts with your message and ends when the AI is done",
+        "10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34",
+        "Each turn made a different change"
+      ],
+      "assumedKnowledge": [
+        "A trend in a few different tasks does not prove a cause"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203539303",
+  "questions": [
+    {
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "setup": "A clinician with little coding experience built a stock app for one clinic with an AI tool. In a 2026 report, the clinician says that the work took about 13 hours, and that the app met all eight requirements. The report ends there. Your hospice wants a small ride planner like it. A driver with the same background can work on it for two days, and then he moves away. Forty drivers need the planner for three years.",
+      "question": "Which part of your plan does this report say nothing about?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A build that takes only two days"
+        },
+        {
+          "label": "B",
+          "text": "A check against written requirements"
+        },
+        {
+          "label": "C",
+          "text": "A builder with little coding experience"
+        },
+        {
+          "label": "D",
+          "text": "The care of the planner after the build"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "setup": "An AI tool built an app for an animal clinic. A vet who cannot program tests the storage of the phone numbers for a full day. Her first written rule is: \"No stranger can see a number.\" At the end she gives the storage nine of ten. All that day, strangers could open the numbers. The next morning, a developer reads her rule and finds this fault in the storage in ten minutes. In a 2026 survey, non-coders and professional developers rated such software alike, but their capacity to check it differed.",
+      "question": "What best explains the high rating for a storage with a serious fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The vet did not think that such a fault was serious"
+        },
+        {
+          "label": "B",
+          "text": "The vet had too little time to come across the fault"
+        },
+        {
+          "label": "C",
+          "text": "The vet tested a part that did not contain the fault"
+        },
+        {
+          "label": "D",
+          "text": "The vet could not tell that this storage had the fault"
+        }
+      ]
+    }
+  ]
+}
