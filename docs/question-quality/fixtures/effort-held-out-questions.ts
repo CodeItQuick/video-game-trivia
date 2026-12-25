@@ -7,7 +7,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/senior.ts#98",
         "kind": "unnatural",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"The hidden text, which blind visitors hear\" goes around the established term \"alt text\". Each developer who builds pages knows the term, and here the reader must work out which text is meant.",
@@ -34,7 +34,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/junior.ts#36",
         "kind": "unnatural",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"A press on the delete button starts no code\" and \"the words of Mia\" are not the words of a developer. A developer says \"the delete button has no click handler\" and \"Mia's report\". The key is harder to read than the fault that it names.",
@@ -61,7 +61,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#67",
         "kind": "disguised",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Each answer combines two groups and two uses of the tool, so the player solves a set puzzle in words. The idea under it is simple: a person who does not use a feature is not in its data.",
@@ -88,7 +88,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/mid.ts#46",
         "kind": "verbose",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The text has 120 words. The 13 hours, the number of requirements and the words of the manager change no step of the reasoning. One sentence says it: an app met the requirements of one clinic, and five more clinics want it.",
@@ -115,7 +115,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/concurrency-questions/principal-systems-engineer.ts#70",
         "kind": "implausible",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Faster build times\", \"Shorter log output\" and \"Lower memory use\" have no link to a concurrency fix. No wrong answer is a belief that a developer holds, so the key is the only answer about the subject.",
@@ -141,7 +141,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/concurrency-questions/principal-systems-engineer.ts#36",
         "kind": "concise",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "37 words. The player must know that an epoch advances only after each reader leaves it, so one stalled reader stops all reclamation. The terms are correct for the principal tier.",
         "defects": [],
         "setup": "Your lock-free C++ map uses epoch-based reclamation to free removed nodes. One reader thread stalls for minutes.",
@@ -161,7 +161,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/senior.ts#50",
         "kind": "verbose",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The text has 150 words. The player must remember three persons and their roles, four stock numbers and ten empty products. The one idea is that the unit of the old numbers is unknown.",
@@ -188,7 +188,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/agent-specs-questions/mid.ts#69",
         "kind": "ambiguous",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"What else do you check besides question quality?\" states no goal that decides. A team can also check the number of questions, the response time or the token cost, so each answer is defensible.",
@@ -214,7 +214,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/api-design-questions/api-consumer.ts#34",
         "kind": "term",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "\"Idempotency key\" is the established name. A plain substitute is longer and less exact.",
         "terms": [
             "idempotency key"
@@ -237,7 +237,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#35",
         "kind": "long",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "A data problem that survives a rollback. It needs technical knowledge, and one answer is correct.",
         "lengthReason": "128 words. The three fields that version 4 reads remove the answer about the owner, and the result of the rollback removes the answers about the login and the list. Without one of these facts, a second answer is defensible.",
         "defects": [],
@@ -259,7 +259,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/llm-apis-questions/junior.ts#4",
         "kind": "concise",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "66 words. The player must know that a cache matches an identical prefix, and must see that the timestamp at the start breaks it. Each sentence is necessary.",
         "defects": [],
         "setup": "You turn on provider prompt caching, which reuses work for an identical prompt prefix. Your system prompt starts with the current timestamp.",
@@ -279,7 +279,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/devops-questions/sre.ts#55",
         "kind": "term",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "The four answers are the established names of four release methods. The question tests them.",
         "terms": [
             "canary release",
@@ -304,7 +304,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/mid.ts#62",
         "kind": "disguised",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The player must track three days, two kinds of output, a driver at six and a switch at noon. Then the answer needs only one simple fact: a letter in the post cannot change. The text is hard, and the knowledge is not.",
@@ -331,7 +331,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/junior.ts#79",
         "kind": "statistics",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The question asks the player to multiply 61 percent by 20. The study, its 19 students and its year only supply this number. No decision about the app depends on the result.",
@@ -358,7 +358,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/vibe-coding-questions/senior.ts#82",
         "kind": "long",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "A keyboard trap in a date picker. It needs knowledge of accessible controls, and one answer is correct.",
         "lengthReason": "146 words. The path of the Tab key with an open calendar and with a closed calendar is the evidence. Each path removes one wrong answer.",
         "defects": [],
@@ -380,7 +380,7 @@ const effortHeldOutQuestions = [
         "source": "domain/src/agent-specs-questions/mid.ts#54",
         "kind": "statistics",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup gives a year and 21,120 runs, and the question asks what the study found. A player can only remember or guess the result. The two numbers do not help.",

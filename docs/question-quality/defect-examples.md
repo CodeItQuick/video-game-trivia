@@ -1,6 +1,6 @@
 # Examples of long, shallow and unnatural questions
 
-**The user did not confirm these examples yet.** Say yes or no to each number. Each entry has its text, its
+**The user confirmed all 32 examples on 2026-12-25.** Each entry has its text, its
 expected result and the reason. ✔ marks the key. QUIZ-1341 wrote the results before a rule or a reviewer read the examples.
 
 - **Part 1**, numbers 1 to 16, is for tuning. Everybody can read it.

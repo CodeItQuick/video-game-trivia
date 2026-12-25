@@ -4295,7 +4295,11 @@ No present question states the fields, so no share has a value yet.
 - The rubric says that a rare term or a longer text does not raise the level
 
 ### QUIZ-1341 · Keep examples of long, shallow and unnatural questions as fixed tests
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. 32 examples in two halves of 16, with expected results from before the first run. The user confirmed all of them. The
+rules name 6 of the 20 known defects, all by length, and no rule flags one of the four examples with technical terms. `reviewer-brief-8` finds 6 of
+the 20 as serious. It finds no unnatural words and no simple question in complicated words, and it rejects 7 of the 12 good questions. The section
+"The effort group" of `docs/question-quality/regression-set.md` holds the counts.
 **Covers:** 14.1 to 14.7
 **Discovered by:** the user on 2026-12-25. The 106 judged questions of E101 have no example of a simple question in complicated words.
 
@@ -4308,11 +4312,6 @@ No present question states the fields, so no share has a value yet.
 - Each example has its expected result and the reason, written before any reviewer reads it. The user confirms them
 - Half of the examples are for measurement only, as `docs/question-quality/regression-set.md` says
 - The present rules and `reviewer-brief-8` run on the group one time. The ticket records what they miss
-
-**Progress, 2026-12-25:** the 32 examples, their expected results and the first run are done, in two halves of 16. **One criterion is open: the
-user confirms the examples** in `docs/question-quality/defect-examples.md`. The rules name 6 of the 20 known defects, all by length. The blind
-review finds 6 of the 20 as serious. It finds no unnatural words and no simple question in complicated words, and it rejects 7 of the 12 good
-questions. No rule flags a correct technical term. The section "The effort group" of `regression-set.md` holds the counts.
 
 ### QUIZ-1342 · Review the reading effort and the technical depth apart
 **Type:** Feature | **Priority:** P1
@@ -4611,7 +4610,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |

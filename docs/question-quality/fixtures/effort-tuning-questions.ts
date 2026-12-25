@@ -2,14 +2,14 @@
 //
 // Each entry is a copy of a bank question, so a bank edit does not change it. The one entry with
 // `invented` is in no bank. The expected results were written before a rule or a reviewer read the
-// entries, and the user did not confirm them yet.
+// entries, and the user confirmed them on 2026-12-25.
 // docs/question-quality/regression-set.md says how the group was made and used.
 const effortTuningQuestions = [
     {
         "source": "domain/src/concurrency-questions/systems-engineer.ts#33",
         "kind": "statistics",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The 76 deadlocks, the 46 fixes and the two public vulnerabilities change no step of the reasoning. The interrupt handler, the spinlock and the local user are enough for the answer.",
@@ -36,7 +36,7 @@ const effortTuningQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#27",
         "kind": "verbose",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The text has 160 words. The sentence about the interviews with product teams, and the detail \"one each day, with invented data\", change no step of the reasoning. The player reads a story about a repair shop to reach one idea: do not promise a date for work that nobody tried.",
@@ -63,7 +63,7 @@ const effortTuningQuestions = [
         "source": "domain/src/dev-questions/staff-developer.ts#38",
         "kind": "implausible",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Let the newest intern decide the entire roadmap for the year\" and \"Create rigid multi-year plans and never deviate from them\" are absurd or extreme. Nobody at work chooses them, so the player removes them with no knowledge.",
@@ -89,7 +89,7 @@ const effortTuningQuestions = [
         "source": "domain/src/databases-questions/application-developer.ts#2",
         "kind": "ambiguous",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"After an incident\" and \"Never at all\" are both defensible, because many teams never add the constraint. The text gives no fact that decides between the two.",
@@ -116,7 +116,7 @@ const effortTuningQuestions = [
         "kind": "unnatural",
         "knownPhrase": "The laptop of the builder",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"The laptop of the builder\", \"the laptop of the colleague\" and \"brought color-kit along\" are not the words of a developer. A developer says \"the developer's laptop\" and \"a transitive dependency\". The reader must translate the text back.",
@@ -143,7 +143,7 @@ const effortTuningQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#91",
         "kind": "disguised",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The text describes a three-month average in 80 words of prose. The player rebuilds the calculation and counts months. The answer needs careful reading and no software knowledge, and the question is in the staff file.",
@@ -170,7 +170,7 @@ const effortTuningQuestions = [
         "source": "domain/src/vibe-coding-questions/mid.ts#14",
         "kind": "verbose",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The text has 148 words. The wool trade, the count of 30 cards and the purchase of tomorrow only decorate one idea: correct the output of a step before the next step uses it. The same decision fits in half the words.",
@@ -197,7 +197,7 @@ const effortTuningQuestions = [
         "source": "domain/src/concurrency-questions/concurrent-developer.ts#89",
         "kind": "concise",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "40 words. The player must know that a failed compare-and-swap still takes the cache line, and that the traffic between the cores slows the others. A lock is a real wrong belief.",
         "defects": [],
         "setup": "Many Java threads retry compare-and-swap on one hot AtomicReference, and most of their attempts fail.",
@@ -217,7 +217,7 @@ const effortTuningQuestions = [
         "source": "domain/src/dev-questions/mid-level-developer.ts#23",
         "kind": "term",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "\"Optimistic\" and \"pessimistic locking\" are the established names, and the question tests the difference.",
         "terms": [
             "optimistic locking",
@@ -241,7 +241,7 @@ const effortTuningQuestions = [
         "source": "domain/src/llm-evaluation-questions/senior.ts#58",
         "kind": "long",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "The choice of a control for two mixed causes. It needs knowledge of evaluation, and one answer is correct.",
         "lengthReason": "105 words. The two scores, the training cutoff and the unknown difficulty are the two possible causes of the gap. Without the sentence about difficulty, a second recent benchmark is defensible.",
         "defects": [],
@@ -263,7 +263,7 @@ const effortTuningQuestions = [
         "source": "domain/src/dev-questions/mid-level-developer.ts#96",
         "kind": "concise",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "66 words. The player must know that a saga commits each step and compensates, and that 2PC holds locks. The wrong answers are real confusions of the two.",
         "defects": [],
         "setup": "An order spans three services and must not leave stock reserved when payment fails.",
@@ -283,7 +283,7 @@ const effortTuningQuestions = [
         "source": "domain/src/llm-evaluation-questions/mid.ts#42",
         "kind": "statistics",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The 2024 audit, the name of ChatGPT and the 4 percent change no step of the reasoning. The two scores and the wrong labels are enough to choose the questions to check.",
@@ -310,7 +310,7 @@ const effortTuningQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#59",
         "kind": "long",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "A wrong sort key that one data set hides. It needs technical knowledge, and one answer is correct.",
         "lengthReason": "161 words. The two lists of names are the evidence. The player compares both lists to see that the function sorts by first name, so neither list can go.",
         "defects": [],
@@ -333,7 +333,7 @@ const effortTuningQuestions = [
         "kind": "unnatural",
         "knownPhrase": "Draw the chats by lot",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"She draws 200 of the code chats by lot\" is not the way a developer talks. A developer says \"she randomly samples 200 chats\". The reader stops at the phrase, and it occurs in the setup and in an answer.",
@@ -362,7 +362,7 @@ const effortTuningQuestions = [
         "invented": true,
         "knownPhrase": "A transitive dependency",
         "verdict": "good",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "reason": "\"Transitive dependency\" and \"lockfile\" are the established names. The two bank questions with the term ask for a study result, so this one is invented.",
         "terms": [
             "transitive dependency",
@@ -388,7 +388,7 @@ const effortTuningQuestions = [
         "kind": "disguised",
         "knownPhrase": "An error text names a file",
         "verdict": "reword",
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Four requests, two error texts and a colleague hide one simple fact: the fourth request adds no new information. The player must read the order of events twice. The effort goes into the story and not into a technical decision.",

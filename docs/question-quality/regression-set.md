@@ -159,7 +159,7 @@ the least certain labels, so look here first when a measurement surprises you.
 the group on 2026-12-25 for the criteria 14.1 to 14.8 of [E106](e106-acceptance-criteria.md). It is a separate group, so it
 changes no number of the 106 questions. [defect-examples.md](defect-examples.md) shows each example with its expected result.
 
-**The user did not confirm the expected results yet.** Until then, each entry has `acceptedByUser: false`.
+**The user confirmed all 32 expected results on 2026-12-25**, with no change.
 
 | File in `fixtures/` | Questions | Use |
 |---|---|---|
