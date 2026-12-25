@@ -58,8 +58,12 @@ the role and the mistakes that you can see in the project. Mark a guess about th
 ### 2. Keep two or three for each category
 
 Keep a decision that comes back on the next project with different facts. Drop a decision that only
-a person who read the paper can make. Ten to fifteen good objectives are sufficient for one bank. Do not
-write one for each claim.
+a person who read the paper can make. Do not write one for each claim. The size depends on the work:
+
+| Work | Objectives | Situations for each |
+|---|---|---|
+| A round of new questions in a bank | 10 to 15 | Two or more |
+| A replacement of tiers with 100 questions each | 20 | Five, because each tier uses each situation one time (`docs/question-quality/remediation.md`) |
 
 ### 3. Write each objective
 
@@ -70,7 +74,7 @@ write one for each claim.
 - **Limits:** where the principle stops. If you cannot find one, the principle is too wide.
 - **Takeaway:** what the player does on the next project.
 
-### 4. Write two situations that differ
+### 4. Write situations that differ
 
 A new name, a new number or a new trade is not a new situation. Change the failure, the constraint or
 the shape of the exercise, so that a player who remembers the first answer must still think. Give each
@@ -137,7 +141,7 @@ Both are in `docs/learning-objectives/vibe_coding.json`.
   `supports` links: `vibe_coding-44`, `-37` and `-12`. They come from different studies and give one decision.
 - **One finding in several objectives.** `vibe_coding-19` is about silent faults. It is background for a
   check with a known answer, it supports the gap that a passed check leaves, and it supports a release
-  decision as an inference. The six situations are all different.
+  decision as an inference. Their situations all differ.
 
 `vibe_coding.give-direction-to-the-one-with-the-facts` shows the three bases together. The result of
 `vibe_coding-29` is an unscored prediction, and its missing cause is a separate link.

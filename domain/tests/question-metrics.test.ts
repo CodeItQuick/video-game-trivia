@@ -90,9 +90,9 @@ describe('distractorsOf', () => {
 
         const distractors = distractorsOf(answers);
         expect(distractors).toEqual([
-            { answer: 'A longer password', share: 0.3, isRare: false },
-            { answer: 'A firewall', share: 0.025, isRare: true },
-            { answer: 'A backup', share: 0, isRare: true },
+            { answer: 'A longer password', share: 0.3, sample: 40, isRare: false },
+            { answer: 'A firewall', share: 0.025, sample: 40, isRare: true },
+            { answer: 'A backup', share: 0, sample: 40, isRare: true },
         ]);
     });
 
@@ -106,9 +106,9 @@ describe('distractorsOf', () => {
 
         const distractors = distractorsOf(answers);
         expect(distractors).toEqual([
-            { answer: 'A longer password', share: 0, isRare: false },
-            { answer: 'A firewall', share: 1, isRare: false },
-            { answer: 'A backup', share: 0, isRare: false },
+            { answer: 'A longer password', share: 0, sample: 1, isRare: false },
+            { answer: 'A firewall', share: 1, sample: 1, isRare: false },
+            { answer: 'A backup', share: 0, sample: 1, isRare: false },
         ]);
     });
 });

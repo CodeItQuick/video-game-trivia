@@ -55,7 +55,7 @@ A question that is new, or that has other words, another objective or other clai
 
 | Rule | Fails when | Repair |
 |---|---|---|
-| QQ034 | The area has a catalogue in `docs/learning-objectives/`, and its mapping has no entry for the question, or an entry of older words | Add the entry, or correct its version |
+| QQ034 | The area has a catalogue in `docs/learning-objectives/`, and its mapping has no entry for the question, or an entry of an older question sentence or older answers. A change of the setup alone does not make an entry old | Add the entry, or correct its version |
 | QQ035 | No finished review approves the present words, objective, claims and explanation with the present brief and rubric | Finish the review |
 | QQ036 | The review asks for a revision, a replacement or a person | Revise the question and review it again, or ask the user |
 
@@ -226,9 +226,10 @@ the output with no Warning line. `questions:lint` prints the Warnings.
 
 ## What `questions:check` does not run
 
-`short-form-stats.mjs`, `question-friction.mjs`, `answer-length-stats.mjs`,
-`option-parallelism.mjs` and `stem-stats.mjs` flag old questions in most banks, so a whole check
-would always fail. An author runs them on one file, as [the workflow](workflow.md) says. The rules
+These five scripts do not run: `short-form-stats.mjs`, `question-friction.mjs`, `answer-length-stats.mjs`,
+`option-parallelism.mjs` and `stem-stats.mjs`. On 2026-12-25 `short-form-stats.mjs` fails six banks and
+`option-parallelism.mjs` fails one, so a whole check fails on questions that nobody changed. The other three fail no
+bank. An author runs all five on one file, as [the workflow](workflow.md) says. The rules
 QQ008, QQ015 and QQ016 measure the length of a key, the sentences and the word budgets in each run.
 
 `npm run build` in `domain/` runs a smaller set on what changed: `domain/scripts/check-changes.mjs`.

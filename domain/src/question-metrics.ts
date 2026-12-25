@@ -16,7 +16,10 @@ A number and the count behind it. The value is absent when nothing gives one.
 */
 export type Metric = { value: number | undefined; sample: number; isEnough: boolean };
 
-export type AnswerShare = { answer: string; share: number; isRare: boolean };
+/**
+The share of one wrong answer. The sample is the count of the answers that the share divides.
+*/
+export type AnswerShare = { answer: string; share: number; sample: number; isRare: boolean };
 
 export type QuestionMetrics = {
     questionerType: string;
@@ -117,7 +120,7 @@ export function distractorsOf(answers: readonly AnswerEvent[]): AnswerShare[] {
     const wrong = options.filter(answer => !correct.has(answer));
     return wrong.map(answer => {
         const share = counted.length === 0 ? 0 : counted.filter(one => one === answer).length / counted.length;
-        return { answer, share, isRare: counted.length >= ENOUGH && share < RARE_SHARE };
+        return { answer, share, sample: counted.length, isRare: counted.length >= ENOUGH && share < RARE_SHARE };
     });
 }
 
