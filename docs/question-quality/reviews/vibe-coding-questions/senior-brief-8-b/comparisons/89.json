@@ -1,0 +1,7 @@
+{
+  "questionKey": "JO2qDDZt2J65",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find the rows that show a failed match. The reviewer adds the derivation from the join rule, which is a wider statement of the same concept. The question asks which rows to open, so the player chooses an action and practical-application fits. The player must combine unique names, exact matching and kept rows to reject repeated names, and no term or study result is necessary.",
+  "flags": []
+}

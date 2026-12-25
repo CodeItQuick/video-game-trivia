@@ -1,0 +1,81 @@
+{
+  "explanationKey": "emVZ3LPHJ3NY",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a test gives different results for different groups, use the result of the group that your case belongs to, and do not read a gain from one good sign without a comparison.",
+    "situation": "A vendor report says that a new cache made read-heavy services faster and gave write-heavy services no gain. A team runs a service that records sensor data and almost never reads it. The team must decide if it pays for the cache.",
+    "action": "Expect no gain, because the service belongs to the write-heavy group, and do not pay for the cache on the strength of the other result.",
+    "difference": "The task is a purchase decision for infrastructure, not an expectation about the accessibility of a page. The deciding fact is the ratio of writes to reads, not the type of AI tool.",
+    "stopsWhere": "It gives no advice when the own case belongs to no tested group, or to two groups at once, such as a design tool that uses a chat model inside. Then neither result clearly applies.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that for design tools \"the request did not make the pages meet the rules better\" and that \"The labels prove no gain\". Both halves of the marked answer are supported.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The design tool, ChatGPT and Claude, the labels and the untested use without a screen are all in the setup. The name WCAG 2.1 is a detail of the evidence and not a claimed part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason for the choice of result: the page \"comes from a design tool, so the result for design tools fits it better\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The better result with some barriers left is a true finding for the wrong tools. The explanation says that \"The smaller number of faults belongs to ChatGPT and Claude\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings match the claim, and the application is worded as a judgment, \"fits it better\". The advice starts with \"Next time\", so it does not read as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names the two 2025 evaluations and WCAG 2.1, and says that \"they cover the tools of that year\". That is the full boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to see which kind of tool a result is about, and to have a person do the main task without the screen. This is more than a ranking of tools.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The remark that there is no page without the sentence to compare follows from the setup, which describes one page made with the sentence. The type of tool is stated there too.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It does not say why the request helped with chat models and not with design tools. It reports the difference only.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence is a general rule on results for different kinds of tools, and the second gives the fact that the page comes from a design tool. The study details come later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The rule to use the result of the matching group decides the purchase of a cache for a write-heavy service.",
+      "suggestedFix": ""
+    }
+  ]
+}

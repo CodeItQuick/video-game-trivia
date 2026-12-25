@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Zj0kx0Gh2TnN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A comparison can reveal an error only when the thing that you compare with does not share that error.",
+    "situation": "A warehouse doubts its stock count. A colleague proposes a second count by another team with the same scanners. The scanners silently skip boxes with a damaged label.",
+    "action": "Do not accept an equal second count as proof. Count some shelves by eye, because that method does not skip the damaged labels.",
+    "difference": "The task is to choose a method for a recount, and the deciding fact is a shared tool that skips items. The question predicts the result of a comparison with old fares, and an old rule decides it.",
+    "stopsWhere": "It gives wrong advice for random slips. Two people who type the same list with the same method make different slips, so the second list does find errors.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The function and the old fares agree for every trip\" is the marked answer, no trip with a difference.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the harbor of arrival, the trips of last year and the change in January, all from the setup. \"The other three answers\" names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the function counts the harbor of arrival, \"and that was the correct rule for each trip of last year\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a difference for a holiday at one harbor learns the slip: that answer compares \"with the new rule, but the customers of last year paid by the old one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and \"the two rules decide it\" gives the true basis.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in the evidence, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask which rule a record followed before you use it as a check\" is a practical step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The old rule, the new rule and the rule in the function are all in the setup. The origin of the records follows from \"fares that customers paid last year\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause for one appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the idea of a second source with the same mistake. Sentence two says that the rule of the function was the rule of last year.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a shared mistake rejects a recount with the same faulty scanners, which has no old and new rule.", "suggestedFix": "" }
+  ]
+}

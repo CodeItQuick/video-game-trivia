@@ -1,0 +1,100 @@
+{
+  "questionKey": "KVJhYPhoB6KD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A customer dashboard that an AI app builder made.",
+      "inEvidence": "The output of six AI app builder platforms in three domains.",
+      "standing": "match",
+      "explanation": "The setup names the same kind of tool, an 'AI app builder', and one app from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A new app shows photos and smooth charts, while its customer table never held a row.",
+      "inEvidence": "'Polished user interfaces over absent or broken backends'.",
+      "standing": "match",
+      "explanation": "Photos and smooth charts are the polished interface, and the screen without a link to its table is the broken backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The screen looks finished, but it does not read the stored data.",
+      "inEvidence": "Backends that are absent or broken, and low scores on engineering quality.",
+      "standing": "match",
+      "explanation": "A dashboard that never reads its table is a concrete form of a backend that does not work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The good look of the screen hides a missing link to the data.",
+      "inEvidence": "The interface is polished and the backend is the weak part.",
+      "standing": "match",
+      "explanation": "The strong part and the weak part are the same in the question and in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One bike workshop app, with no rate and no statement about all builders.",
+      "inEvidence": "18 evaluation cells, and the authors call the result 'descriptive of the sample'.",
+      "standing": "match",
+      "explanation": "The question gives no number and no general rule, so the small sample does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One fault 'explains both' observations.",
+      "inEvidence": "Moderate grade for the general pattern.",
+      "standing": "match",
+      "explanation": "The certainty comes from the test with Mr. Lund in the setup, which rules out the empty-table fallback. It does not come from the study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'none scored above 60 percent on engineering quality' and 'Six platforms, three domains and 18 evaluation cells'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Examples in the code cause the twelve customers on the screen.",
+      "inEvidence": "The study describes interfaces over absent or broken backends.",
+      "severity": "none",
+      "explanation": "The cause is found with the empty table and the added row. No correlation from the study is used as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This one app has the fault.",
+      "inEvidence": "A pattern across six platforms.",
+      "severity": "none",
+      "explanation": "The setup shows the fault in this app directly, so the group pattern does not have to carry it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often builders make this fault.",
+      "inEvidence": "Low scores, described for the sample.",
+      "severity": "none",
+      "explanation": "The question has no 'always', no 'usually' and no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks which fault explains two observations in one app.",
+      "inEvidence": "Scores over 18 evaluation cells.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on a check of the database and a reload, not on the scores of the platforms.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI app builder.",
+      "inEvidence": "Six platforms in 2026.",
+      "severity": "none",
+      "explanation": "The setup is one example and does not extend the fault to all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

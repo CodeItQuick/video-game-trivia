@@ -1,0 +1,49 @@
+{
+  "questionKey": "zilGg6iruqBq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app shows 4 for 40 loaves and 5 for 60 bottles. Which person knows what is needed to convert the copied numbers of all 30 products?",
+  "inferredObjective": "The player can identify the missing domain fact, here the unit of the source data, and the person who holds it.",
+  "givenInformation": [
+    "The app must show single loaves, bottles or bags.",
+    "It copies its numbers from the old stock system.",
+    "Bread shows 4 for 40, and milk shows 5 for 60.",
+    "Ten of 30 products are not on the shelf today.",
+    "Karl knows the old system, and Ines knows the visitors and counted two products.",
+    "The next request must correct all products."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The old numbers count packs of different sizes: ten for bread and twelve for milk. The meaning of each number comes from the old system, and Karl knows that system.",
+  "confidence": 0.95,
+  "inferredConcept": "Before data is converted, get the meaning and the unit of each value from the person who knows the source.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Karl knows the old stock system",
+    "It copies its numbers from the old system.",
+    "Ten of the 30 products are not on the shelf today.",
+    "The next request must correct the numbers of all products."
+  ],
+  "assumedKnowledge": [
+    "Stock systems often count packs and not single items."
+  ],
+  "assumptions": [
+    { "text": "The difference comes from a pack size and not from an old or wrong entry.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Knowledge of the old system includes the unit of each product.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The request must only set the right numbers of today, and an absent product simply has zero.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"It copies its numbers from the old system\" show that the app takes the wrong units again after a one-time count." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Bread fits a factor of ten exactly, so one rule can repair the list.", "assumptions": ["All products share one factor."], "contradictsScenario": true, "standing": "wrong", "reason": "Milk needs a factor of twelve.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The app only copies the numbers, so the person who knows their meaning can give the size of each pack.", "assumptions": ["Karl knows the units in the system."], "contradictsScenario": false, "standing": "defensible", "reason": "It covers all 30 products, also the ten that nobody can count today.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool can divide each count by its number and find the factor.", "assumptions": ["A count exists for each product."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives two counts, and ten products cannot be counted today.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Her counts found the fault, and a real count is the best evidence of the stock.", "assumptions": ["A count of today is enough for all products."], "contradictsScenario": true, "standing": "wrong", "reason": "A count gives no factor for the ten absent products, and it does not correct the numbers that the app copies later.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

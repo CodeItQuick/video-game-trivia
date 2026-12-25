@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Y/34+RaYvmas",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A replacement is good only for a limited time, so set that limit, decide what happens after it, and test a failure that is longer.",
+    "situation": "A clinic keeps vaccines in a refrigerator. A battery takes over when the power fails, and it has energy for four hours. The staff tested it with a power cut of ten minutes. Storms in the area can stop the power for two days.",
+    "action": "Write the limit of four hours, plan where the vaccines go before it ends, and do a test that lasts longer than the battery.",
+    "difference": "The task is to prepare for a power failure and not to find a missing rule after a loss. The deciding fact is a battery that becomes empty, and not a stored number that becomes old.",
+    "stopsWhere": "Some replacements do not become worse with time, such as a stored list of the chemical elements. A limit on the age there stops a service with no benefit.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With a limit on the age, the app stops the use of that rate\" supports the marked rule directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks about the test of five minutes, the silent bank, the last rate and the three other rules, and the player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the rate was no longer close after three days, and that \"nothing in the app asked how old the rate was\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The second request fails \"because the app already asked again at each order and got no answer\", which agrees with the setup.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence claim, and so no boundary to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to write how old a stored value can be, and to test a failure that lasts longer.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"so the test passed\" is not stated in the setup, but it only explains why the test showed no problem. The answer needs only the days without a rate and the use of the Tuesday rate, and both are given.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern the app of the shop, and none belongs to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the contrast of a short and a long failure for a replacement value, and then gives the short test of five minutes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limited life of a replacement also decides the plan for a battery, where no data becomes old.", "suggestedFix": "" }
+  ]
+}

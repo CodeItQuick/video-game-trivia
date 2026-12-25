@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mhxSWPh+ToQn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "More data from an uneven source gives a more exact picture of that uneven source, so it does not bring in the people who are missing.",
+    "situation": "A team measures page speed only from visitors whose browser finishes loading the page. Visitors on slow phones often leave before that. The average looks good, and a manager wants a month of data in place of a day to be sure.",
+    "action": "Do not wait for the month. Record the visits that end before the page loads, because a longer period leaves out the same visitors.",
+    "difference": "The task is to measure performance, not to choose a feature by votes. The deciding fact is that slow visits never enter the data, not that one group writes fewer entries.",
+    "stopsWhere": "It gives the wrong advice when the source is even and the first sample is only small. There a larger sample does correct an unlucky result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"ten times more chats do not bring the share to half\" agrees with a share that stays far below half.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The draw by lot, the code chats and the share of the women are the displayed facts. The 2025 study is presented as support and not as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the draw \"follows the mix of all code chats, and women start far fewer of them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea that a larger draw evens out bad luck gets a direct reply: \"Bad luck in the first draw is not the main problem\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding begins with \"A 2025 study ... found that\" and matches the claim for code, prototypes and API work. The sentence on \"reported use, and not votes or finished apps\" keeps the prediction apart from it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single hackathon and the reported use. The Norwegian survey and the unnamed models do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask who is missing from a chat log before it chooses the next feature, and ask those people directly\" is a step to do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The lower number of chats from women and the draw by lot are both in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the gap in use and gives no reason why women used the tools less for code.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A larger sample from an uneven source copies the uneven source more exactly\", and the next sentence gives the uneven mix of the chats.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea shows that a longer period of page-speed data does not repair a measurement that leaves out slow visits.", "suggestedFix": "" }
+  ]
+}

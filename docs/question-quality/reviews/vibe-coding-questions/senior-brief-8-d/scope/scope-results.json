@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "results": [
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

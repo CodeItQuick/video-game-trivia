@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xqqYYPpe/Enc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Measure the final result that you need. An earlier step can improve while the final result stays the same.",
+    "situation": "A support team wants fewer customers to contact it twice about the same problem. It tries new reply templates. Agents now send the first reply sooner, and customers rate the replies as friendlier.",
+    "action": "Compare how many customers return with the same problem under the old and the new templates. Do not decide from the speed or the rating of the first reply.",
+    "difference": "The task is customer support and not the repair of programs in a class. The deciding fact is that the goal is a count of repeated contacts, and not a time until a lab ends.",
+    "stopsWhere": "It gives poor advice when the final result comes too late or too rarely to measure, such as a yearly contract renewal. Then an earlier step with a known link to the result is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the marked measure: \"the time until they pass their tests is the measure\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The labs, the passed tests and the three earlier steps are displayed. The number of students and GPT-4 are details of the reported study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the measure to the goal: \"A lab ends when the programs work\". The setup makes a repaired program the condition for the end.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A first change can look like the start of a repair. The text says that a student can change the line \"and still have a broken program\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is under \"In a 2024 study of 106 students\". The conclusion uses \"can therefore\", which claims a possibility and not a general law.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year, the 106 students, GPT-4 and the six tasks. The second study in the boundary points the same way, so its absence does not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It says to measure the needed result, and to \"run the program before you call the error repaired\". Both are usable at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that labs end late because each student must hand in a repaired program. The explanation only applies this fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports clearer errors without faster repair and does not say why this occurred in the study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"Measure the result that you need, and not a step on the way to it\". The second sentence gives the deciding fact about the end of a lab.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea selects repeated contacts as the measure for a support team, against reply speed and ratings.", "suggestedFix": "" }
+  ]
+}

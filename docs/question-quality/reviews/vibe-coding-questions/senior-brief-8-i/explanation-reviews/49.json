@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1Gy4r5FwExVE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To see a deviation is not to know which side is wrong. Only the goal decides that, so state which odd details are intended before somebody corrects on their own judgment.",
+    "situation": "An analyst hands a sales export to a new colleague with the request \"Clean this data\". The colleague will choose the cleaning rules alone. The export has 300 negative amounts, and only the analyst knows that these are refunds.",
+    "action": "Tell the colleague before the work starts that the negative amounts are refunds and must stay, and then let the colleague choose the other rules.",
+    "difference": "The task is to hand over data work without a loss, not to explain a drawing that already went wrong. The deciding fact is the business meaning of negative amounts, which the file does not show, and not a visible shape in a photo.",
+    "stopsWhere": "It gives no help when the owner does not know which odd details are intended, for example in an old system that nobody remembers. Then somebody must first find out the meaning.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the owner wanted the crooked walls and that the request \"did not say so\", which is the marked missing knowledge.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes the displayed request \"Draw this plan\" and uses the instruction and the straight wall of trial 1. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the tool \"treated a real feature of the castle as a mistake\", because the goal did not tell it which side was wrong.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that the tool missed the crooked walls reads that the instruction \"names the crooked wall, so the tool saw it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses only the two trials of the setup and says \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is a concrete step: \"tell the tool which odd details are intended before you let it choose what to correct\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The wish of the owner for crooked walls is visible in the setup, where the owner writes \"Bend it as in the photo\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the trial in the scenario. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a tool can correct in the wrong direction because the goal decides which side is wrong. Sentence two gives the wish that the request left out.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to name intended oddities also protects refunds in a data file that a new colleague cleans.", "suggestedFix": "" }
+  ]
+}

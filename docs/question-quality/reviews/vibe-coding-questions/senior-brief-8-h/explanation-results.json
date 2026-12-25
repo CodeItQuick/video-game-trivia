@@ -1,0 +1,91 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "explanationKey": "M16lecnonNJR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The number of parts in a job is not the length of its longest line of dependent parts. A limit on chain length applies only to the dependent line.",
+        "situation": "A release has 30 database migration scripts. Each script changes its own table and needs only the backup that runs first. Each script takes 5 minutes, the server can run all of them at once, and the maintenance window is 20 minutes. A manager says that 30 scripts cannot fit in the window.",
+        "action": "Find the longest dependent line, which is the backup and then one script. Run the scripts at the same time, and compare that short line with the window instead of the total of 30 scripts.",
+        "difference": "The task is to schedule work in a time window, not to judge if a test result applies to a spreadsheet. The deciding fact is that the scripts need only the backup and can run at once, not which cells a formula reads.",
+        "stopsWhere": "It gives the wrong advice when the total amount matters, for example when the server can run only one script at a time. Then 30 independent scripts still take 30 turns.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "explanationKey": "+vpt8PCk1AMP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A passing comparison proves only agreement with a reference, and the reference can be wrong. To size the repair, carry over the share of errors from a similar case and not the count.",
+        "situation": "A new payroll system gives the same net pay as the old one for all 600 employees. Both systems read the tax rates from one table that a trainee typed last month, and nobody compared the table with the published rates. The team wants to switch off the old system today.",
+        "action": "Do not take the 600 matches as proof of correct pay. Compare the rate table with the published rates before the switch.",
+        "difference": "The task is to decide if a system switch is safe, not to calculate the days of a correction phase. The deciding fact is a shared source that nobody verified, not an error share and a daily rate.",
+        "stopsWhere": "It gives no advice on the amount of work when no similar case exists, because then there is no share to carry over. It also adds nothing when an independent expert already verified the reference.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "explanationKey": "yQQcIoLjoIqH",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A failed repetition does not disprove a fault when the conditions were different. Look for the condition that separates the failures from the successes, and repeat that one.",
+        "situation": "A customer says that the invoice export is cut off. Support exports an invoice with 5 lines and it is complete. The customer sends two exports: one with 300 lines is cut off, and one with 20 lines is complete. Support wants to close the ticket.",
+        "action": "Keep the ticket open, and export an invoice with 300 lines, because the number of lines separates the bad export from the good ones.",
+        "difference": "The task is to decide if a support ticket closes, and the deciding condition is the amount of data. In the question, the task is to explain failed repetitions, and the time after the page opens decides.",
+        "stopsWhere": "It gives no advice when the report does not record its conditions, or when failures and successes happen under the same conditions, because then nothing separates them.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "explanationKey": "PtTQ0VPv/1eS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Separate checks by two specialists miss a fault that shows only when the knowledge of both comes together. Let them share the meaning of odd values before each checks alone.",
+        "situation": "A warehouse team approves a new label layout, and an API team approves its new order endpoint. The API team notes that it now sends weights in grams. The warehouse team notes that its label printer expects kilograms. Each note is only in the document of its own team, and the launch is tomorrow.",
+        "action": "Do not launch on two separate approvals. Bring both teams together today to compare what the weight field means on each side.",
+        "difference": "The task is a launch decision between two teams, not the search for the fault that two checks miss. The deciding fact is a different unit on each side of an interface, not the treatment of an empty value.",
+        "stopsWhere": "It adds nothing when one person has all the knowledge that the fault needs, such as a login that lets strangers in. Then the check of that one person is enough.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "explanationKey": "dGPMOVQxnA7c",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The checks of an expert cover only the kind of input that the expert produces. Correct results there say nothing about people who enter things in another way, so let such people try it.",
+        "situation": "A radio host tests a voice assistant for a recipe site with 200 commands, and it understands each one. She records all of them in a quiet studio. The site plans to sell the assistant for use in restaurant kitchens, where fans and dishes are loud.",
+        "action": "Do not take the 200 commands as proof for kitchens. Let cooks speak the same commands in a working kitchen before the sale starts.",
+        "difference": "The task is to decide if a product is ready for a new place, not to find the gap behind a known wrong result. The deciding fact is background noise in speech, not the character in a typed decimal.",
+        "stopsWhere": "It gives no help when the subject knowledge itself is wrong, for example when the expert uses a wrong conversion factor. Then other people get the same wrong result for each kind of input.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

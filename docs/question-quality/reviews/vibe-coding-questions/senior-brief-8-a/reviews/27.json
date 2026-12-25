@@ -1,0 +1,54 @@
+{
+  "questionKey": "8pLMYavg7d1E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The log judges old checks with the limit and names that are in the settings now. Which future event makes a past line show something false?",
+  "inferredObjective": "The player finds a historical record that depends on a current setting and predicts which change breaks it.",
+  "givenInformation": [
+    "The law wants to know if the temperature was allowed on the day of the check.",
+    "A check stores the date, the fridge, the temperature and a staff number.",
+    "The page reads the highest allowed temperature and the staff names from the settings of today.",
+    "A test with ten years of invented checks was fast and correct."
+  ],
+  "explanationOnly": [
+    "The repair is to store the limit with each check, or to keep limits with their dates.",
+    "A test with much data but constant settings does not show this fault."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A lower limit goes into the settings, and the page then marks old checks as not allowed although they were allowed on their day.",
+  "confidence": 0.98,
+  "inferredConcept": "A historical record must keep the values that were valid at its time.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "if the temperature was allowed on that day",
+    "it reads the highest allowed temperature and the staff names from the settings of today"
+  ],
+  "assumedKnowledge": [
+    "A change of a shared setting also changes how old records appear."
+  ],
+  "assumptions": [
+    { "text": "The store enters the new limit in the settings.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Some old checks have a temperature between the new and the old limit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Checks each hour bring far more lines than the test had, and an overloaded page can fail.", "assumptions": ["More lines change the content of old lines"], "contradictsScenario": false, "standing": "wrong", "reason": "More lines can make the page slow, but they do not change an old line.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More fridges bring more data than the test covered.", "assumptions": ["New fridges affect the lines of old fridges"], "contradictsScenario": false, "standing": "wrong", "reason": "Each check stores its fridge, and the same type keeps the same limit.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The staff names come from the settings of today, so a change in the staff can put a wrong name on an old line.", "assumptions": ["A new employee gets the number of a former one"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody had the new numbers before, so no old check points to them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The page applies the new limit to checks from before the law.", "assumptions": ["The settings hold only one limit"], "contradictsScenario": false, "standing": "defensible", "reason": "It changes one of the two values that the page takes from today for old lines.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks what makes an old line wrong. Answers A (\"check each fridge every hour\") and B (\"buys thirty more fridges of the same type\") only add new lines, and a person with some knowledge sees at once that they touch no old line. Only C uses the settings and can attract such a person.",
+      "recommendation": "Replace A or B with an event that changes a stored or a current value but leaves old lines correct, such as a changed value in the settings that the log page does not read."
+    }
+  ],
+  "verdict": "reword"
+}

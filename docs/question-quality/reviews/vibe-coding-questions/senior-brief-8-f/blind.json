@@ -1,0 +1,319 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798201681805",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "R/gs88KU83Mz",
+      "setup": "For a dentist, a patient is new again after three years without a visit. She asks an AI tool for a list of new patients, and she does not explain the word. The app calls a patient new if its records hold no earlier visit. The records start in January 2024, and older visits are only on paper. It is now March 2026, and four patients come back.",
+      "question": "For which returning patient do the dentist and the app disagree about the word \"new\"?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The patient whose only earlier visit was in May 2019"
+        },
+        {
+          "label": "B",
+          "text": "The patient whose earlier visits were in May 2019 and May 2025"
+        },
+        {
+          "label": "C",
+          "text": "The patient whose only earlier visit was in May 2023"
+        },
+        {
+          "label": "D",
+          "text": "The patient whose only earlier visit was in May 2024"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "setup": "In a study, students built web pages, and an AI wrote all the code. Students who asked the AI to fix errors ended more often with code that ran, at each level of knowledge. Your students also build pages this way. One invoice page opens without an error, but its total is wrong. The student sends a picture of the total and writes: \"Fix this.\" A colleague says: \"The study shows that this message is enough to get a correct total.\"",
+      "question": "Why does the study not support what the colleague says about the invoice total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It counted code that runs, and a page with a wrong total runs too"
+        },
+        {
+          "label": "B",
+          "text": "It included beginners, and a beginner must write a longer message"
+        },
+        {
+          "label": "C",
+          "text": "It looked at web pages, and an invoice page works with numbers"
+        },
+        {
+          "label": "D",
+          "text": "It looked at code from an AI, and the picture shows no code"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "OZQL33omZFcx",
+      "setup": "Your invoice app stops at the start if it cannot read a mail key. The key is in a settings file that you made by hand. The file is in your personal folder, and not in the project. Your cloud account keeps your personal folder the same on each computer that you use. You want to know if the project alone is enough for a client, so you plan a test start. Each test computer gets the project and the packages.",
+      "question": "On which test computer does the app start, although the client will not get the settings file?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A laptop of a colleague, who uses the same packages"
+        },
+        {
+          "label": "B",
+          "text": "A rented server, where a colleague logs in"
+        },
+        {
+          "label": "C",
+          "text": "A new laptop, where you log in as usual"
+        },
+        {
+          "label": "D",
+          "text": "A reset laptop, where you use a guest account"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "BEoANcgm8067",
+      "setup": "An AI tool built your tea shop page. An automatic check passes, because each picture has a text label. Every label is the word \"image\". Some visitors use a screen reader, a program that reads the text and the picture labels of a page aloud. Each tea has its name and price as text below its picture. In the basket, the buttons to pay, to remove a tea and to empty the basket are pictures with no other text. These visitors must be able to order today, and you have time to correct a few labels.",
+      "question": "Which labels do you correct today?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The labels of the pictures in the basket"
+        },
+        {
+          "label": "B",
+          "text": "The labels of the photos on the front page"
+        },
+        {
+          "label": "C",
+          "text": "The labels of the pictures of the best teas"
+        },
+        {
+          "label": "D",
+          "text": "The labels of one picture on each page"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "wER+hfhi/ePO",
+      "setup": "An AI tool built your calendar. Its only test compares a picture of the page with the design, and the test passes. You make a copy, and you remove the code behind the Delete button of the copy. The test passes for the copy too. Four colleagues say what these two passes show.",
+      "question": "Which colleague says more than the two passes show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"A change behind a button can get past this test\""
+        },
+        {
+          "label": "B",
+          "text": "\"The original can have a dead button and still pass\""
+        },
+        {
+          "label": "C",
+          "text": "\"Another run of this test cannot tell us if Delete works\""
+        },
+        {
+          "label": "D",
+          "text": "\"This test hides a fault in the original calendar\""
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "setup": "In a 2026 study, 14 AI models built games from written rules. Many more of the games ran than followed the rules. Your AI tool built a board game from your rules. It starts, shows the board and lets the players take turns. Nobody played it to the end. A colleague says that the hard part is done, because the game runs.",
+      "question": "Which reply to your colleague fits the study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"A game with a wrong rule stops early in most cases, so our risk is now low.\""
+        },
+        {
+          "label": "B",
+          "text": "\"Running is the part that succeeds more often, so a wrong rule is still possible.\""
+        },
+        {
+          "label": "C",
+          "text": "\"A game that runs breaks a rule in most cases, so ours needs a new version.\""
+        },
+        {
+          "label": "D",
+          "text": "\"A model that builds a running game understood the rules, so only small details are open.\""
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "zilGg6iruqBq",
+      "setup": "Three volunteers build an app for a food bank. Ines knows the visitors, Karl knows the old stock system, and Lea writes the requests to the AI tool. The app must show how many loaves, bottles or bags are left of each product. It copies its numbers from the old system. For bread it shows 4, and Ines counts 40 loaves. For milk it shows 5, and she counts 60 bottles. Ten of the 30 products are not on the shelf today. The next request must correct the numbers of all products.",
+      "question": "Who can give Lea the fact that is missing for the next request about the stock?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nobody, because Lea can ask for the number times ten"
+        },
+        {
+          "label": "B",
+          "text": "Karl, because he knows what each old number counts"
+        },
+        {
+          "label": "C",
+          "text": "The AI tool, because it can compare the numbers with the counts"
+        },
+        {
+          "label": "D",
+          "text": "Ines, because she can count what is really on the shelf"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "setup": "In a 2026 test, AI models built apps for OpenHarmony, a system for phones. At least 95 of 100 tasks gave an app that built with no error. Only 48 to 58 of 100 tasks gave an app that did its job. You use one of these models for 20 apps of the same kind. All 20 build with no error. Eight colleagues repeat the builds on the same kind of laptop, and see no error. Nobody has used an app on a phone.",
+      "question": "For how many of the 20 apps do you plan a repair after the first phone test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 4 apps"
+        },
+        {
+          "label": "B",
+          "text": "About 1 app"
+        },
+        {
+          "label": "C",
+          "text": "About 18 apps"
+        },
+        {
+          "label": "D",
+          "text": "About 9 apps"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "L8ps3WFTYDnx",
+      "setup": "Ines built the shift app of a lifeboat station with an AI tool, and forty people use it each day. In two weeks she leaves for a ship without phone or internet. The station is very busy until then, and quiet after that. The app must move to the account of Tom, who can start the move on any day. If the move damages the app, the crew notices it within three days. Only Ines can undo the move. The crew can work from a paper list for one day.",
+      "question": "When does Tom start the move, if a damaged app must be back within a day?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On the day when the app needs its first repair"
+        },
+        {
+          "label": "B",
+          "text": "On the last day before Ines leaves"
+        },
+        {
+          "label": "C",
+          "text": "On one of the busy days this week"
+        },
+        {
+          "label": "D",
+          "text": "In the first quiet week after Ines leaves"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "setup": "Each student in your course built an app with an AI tool, and each one calls the app good. Nobody tested the apps. You want to show the ten best apps at a fair. You have a programming score and a writing score for each student. In a study of 100 students who built with AI, about 15 percent of the variation in their results went with the programming score. About 8 percent went with the writing score.",
+      "question": "Which conclusion about your two scores does the study of the 100 students support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two scores together are enough to find the ten best apps"
+        },
+        {
+          "label": "B",
+          "text": "The programming score alone is enough to find the ten best apps"
+        },
+        {
+          "label": "C",
+          "text": "The two scores together are too weak to find the ten best apps"
+        },
+        {
+          "label": "D",
+          "text": "The two scores tell you nothing about the results to expect"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "setup": "In a 2026 experiment, learners built an app with an AI tool. Half of them had to explain the code before they could go on, and the others could let the tool write freely. The apps of both groups worked equally well. Then the tool was closed, and each learner got a maintenance task. In the free group 77 percent failed, and in the other group 39 percent. Your learners now build a ticket shop with the same step. One day the tool is closed, and a price must change.",
+      "question": "Which benefit of the explaining step does this experiment suggest for your ticket shop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fewer hours without ticket sales while the tool is closed"
+        },
+        {
+          "label": "B",
+          "text": "More builders who can change the shop without the tool"
+        },
+        {
+          "label": "C",
+          "text": "Fewer faults in the shop on the day of its release"
+        },
+        {
+          "label": "D",
+          "text": "More new members who can change the shop without the tool"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "setup": "An agency built two parts for you: a chart for one meeting, and a rule that splits payments between partners. It says only: \"We vibe coded both.\" In interviews and videos from 2025, some vibe coders accepted the code of the AI tool unread. Others read it and changed it. A wrong bar in the chart costs you a minute. A wrong split costs real money, and nobody notices it until the end of the year. The agency sends a bill for each part that you ask about.",
+      "question": "What do you do with the two parts, to avoid a large loss and an unnecessary bill?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Use the chart and the payment rule, because an agency reads its code"
+        },
+        {
+          "label": "B",
+          "text": "Use the chart, and refuse the payment rule because nobody read it"
+        },
+        {
+          "label": "C",
+          "text": "Use neither part until you know who read the code of each one"
+        },
+        {
+          "label": "D",
+          "text": "Use the chart, and ask who read the payment rule and how"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "H9pjwQQagecg",
+      "setup": "Each new AI session for a bike rental follows the project file exactly. The file said \"We have one station\", so sessions still built for one station after a second one, South, opened next to North. You now write a new file. In spring a third station, West, opens with the same rules as the other two. Nobody plans to edit the file then.",
+      "question": "Which sentence in the new file misleads the sessions after West opens?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app reads the station names from the database"
+        },
+        {
+          "label": "B",
+          "text": "A rider can return a bike at any station"
+        },
+        {
+          "label": "C",
+          "text": "Each rental starts at one station"
+        },
+        {
+          "label": "D",
+          "text": "The home page shows the bikes at North and South"
+        }
+      ]
+    }
+  ]
+}

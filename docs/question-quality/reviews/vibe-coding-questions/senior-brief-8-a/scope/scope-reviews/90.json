@@ -1,0 +1,100 @@
+{
+  "questionKey": "obkDVB/RxGmJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students from a first programming course",
+      "inEvidence": "32 CS1 students",
+      "standing": "match",
+      "explanation": "A first programming course is CS1, so the reviewers in the office are the studied kind of reader.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students read the code of a query that an AI wrote, and then approve it",
+      "inEvidence": "Comprehension of LLM-generated code that the builder did not write",
+      "standing": "match",
+      "explanation": "A query is one example of generated code, and the students did not write it. The setup says that the step sentences are not in use, so the condition stays code reading.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "An approval that rests on reading is weak evidence for the query",
+      "inEvidence": "Whether the students understood what the code does",
+      "standing": "match",
+      "explanation": "The study did not measure approvals, but the approval here rests only on reading the code. When readers understand the code in one third of the cases, their approval says little. The answer claims no rate of wrong queries.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Low understanding makes the approval weak",
+      "inEvidence": "\"in only 32.5 percent of task instances, with automation bias among the causes\"",
+      "standing": "match",
+      "explanation": "Low comprehension and automation bias both point to an approval that deserves less trust.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives 32 students, 160 cases and the year 2025",
+      "inEvidence": "32 students on 160 task instances, 2025",
+      "standing": "match",
+      "explanation": "The size and the unit of the count are printed. A wrong answer even separates cases from students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"weak evidence\", as a conclusion that the study supports",
+      "inEvidence": "Moderate grade",
+      "standing": "match",
+      "explanation": "The answer does not call the approval worthless or the query wrong, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"32 CS1 students on 160 task instances\", with a measured rate of understanding and no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the low understanding is stated",
+      "inEvidence": "A measured rate, with automation bias named among the causes",
+      "severity": "none",
+      "explanation": "The question uses the rate to judge how much an approval is worth, and does not explain the rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"The approval of a student is weak evidence\"",
+      "inEvidence": "A rate across 32 students",
+      "severity": "none",
+      "explanation": "The answer weighs an approval from this group. It does not say that a certain student failed to understand a certain query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"in about one third of 160 cases\"",
+      "inEvidence": "32.5 percent of task instances",
+      "severity": "none",
+      "explanation": "The rate is stated as a rate, and \"weak\" leaves room for correct approvals.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed query is described",
+      "inEvidence": "A rate across task instances",
+      "severity": "none",
+      "explanation": "The question judges a review step and explains no single fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students of a first course check queries in an office",
+      "inEvidence": "Beginning programmers in a study",
+      "severity": "none",
+      "explanation": "The place is an office, but the readers are still beginners. The result is not moved to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

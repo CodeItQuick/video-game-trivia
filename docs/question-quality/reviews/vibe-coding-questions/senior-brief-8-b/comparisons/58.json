@@ -1,0 +1,7 @@
+{
+  "questionKey": "l/b5/OY3E9e5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives leave a repair loop for another way to the goal and add a check for its weak point. The reviewer calls that check completeness, which is the weak point of this copy. The answers are plans under a time limit, so practical application fits. The typing speed and the loading during a scroll rule out the wrong plans on substance.",
+  "flags": []
+}

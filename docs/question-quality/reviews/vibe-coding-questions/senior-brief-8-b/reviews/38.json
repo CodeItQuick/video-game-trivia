@@ -1,0 +1,47 @@
+{
+  "questionKey": "Qg6zFrWadA3Y",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The form is slow and shows no progress, and some customers pay twice within three seconds. Which untested action explains this?",
+  "inferredObjective": "The player can connect a slow response without feedback to a repeated submission, and can see that the tests never covered it.",
+  "givenInformation": [
+    "Ten tests passed, each with a new person, a correct address and an immediate answer.",
+    "On the busy day an answer takes eight seconds, and the form does not change in that time.",
+    "Some customers pay two times, three seconds apart."
+  ],
+  "explanationOnly": ["The form belongs to a dance school"],
+  "selectedAnswer": "C",
+  "selectedReason": "The second payment comes three seconds after the first, while the form still waits and shows nothing. A second press of the same button fits that time and that lack of feedback.",
+  "confidence": 0.97,
+  "inferredConcept": "Users repeat an action when a system is slow and gives no feedback, so a test must include repeated requests.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["an answer takes eight seconds, and the form does not change during that time", "with three seconds between the payments"],
+  "assumedKnowledge": ["People press a button again when nothing seems to occur"],
+  "assumptions": [
+    { "text": "A press of the sign-up button also starts the payment.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The form accepts a second press while it waits.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A confirmation email with a link can lead a customer to a second sign-up.", "assumptions": ["The email arrives and the customer completes the form in three seconds"], "contradictsScenario": true, "standing": "wrong", "reason": "The first answer needs eight seconds, and a new sign-up from an email does not fit in three.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No test used one person on two devices, and two devices can send two payments.", "assumptions": ["The customer completed the form on both devices at almost the same time"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs unusual preparation, and nothing in the setup suggests a second device. The frozen form gives a much simpler cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The customer sees no change after the first press, thinks that it failed, and presses again.", "assumptions": ["The button also sends the payment"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the short interval, the slow day and the pass of all tests, where the answer came at once.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All tests used a correct address, so a wrong one that a customer corrects is also untested.", "assumptions": ["The customer sees the error and corrects it in three seconds"], "contradictsScenario": true, "standing": "wrong", "reason": "The form does not change for eight seconds, so no message about the address appears before the second payment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the three-second interval and with the form that does not change", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup calls it a \"sign-up form\" and first mentions money in \"Some new customers pay two times\". The reader must infer that the form also takes the payment. The answer stays the same.",
+      "recommendation": "Say in the first sentence that the form also takes the payment."
+    }
+  ],
+  "verdict": "keep"
+}

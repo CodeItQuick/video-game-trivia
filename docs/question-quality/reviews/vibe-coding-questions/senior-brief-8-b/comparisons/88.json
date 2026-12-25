@@ -1,0 +1,7 @@
+{
+  "questionKey": "dPTgCGzLUPZf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates tries that a check can sort from tries that nobody can sort. The reviewer says that attempts help only when the selection can detect the fault. This is one concept, and the pick by look tests it. The answers are results with reasons, so prediction also fits, but the question asks for a consequence of the idea and where it stops, so conceptual-understanding fits too. The player reasons from the identical screens and the missing restart to an unchanged rate, which the setup does not state.",
+  "flags": []
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "uYYcsE+zANLd",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A benchmark favored extension over a new build under certain conditions. Which of the four clubs is in the situation closest to those conditions?",
+  "inferredObjective": "The player applies a benchmark result only as far as its test conditions match the own case.",
+  "givenInformation": [
+    "The result concerns the extension of a stable reference app",
+    "The models had not written that app",
+    "All four lists work",
+    "The clubs differ in the author of the list and in the stability of the list",
+    "The same model adds the same feature for each club"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "This list matches both conditions: the model did not write it, and it is stable. Each other club differs in at least one condition.",
+  "confidence": 0.96,
+  "inferredConcept": "Evidence transfers best to the case that shares the conditions under which it was measured.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a stable reference app", "The models had not written the reference app", "most support from this result"],
+  "assumedKnowledge": ["A result says less about a case that differs from the tested one"],
+  "assumptions": [
+    { "text": "A list that ran unchanged for a year counts as stable, and a change of the storage makes it not stable", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The benchmark did not test apps that the model wrote", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which club has the easiest extension in practice, because the model knows its own code", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for \"support from this result\", and the models had not written the reference app" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stable list by another author is the same setting as in the benchmark.", "assumptions": ["Stable means no recent change"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only club that meets both named conditions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model wrote the list, and a developer now improves it.", "assumptions": ["Author and stability do not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "It misses both conditions of the benchmark.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list is stable, and a model probably continues its own style with ease.", "assumptions": ["The result also covers code of the model itself"], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark used an app that the models had not written, so it says less about this club.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A developer wrote the list, as in the benchmark, and she knows it well.", "assumptions": ["A storage change does not affect the extension"], "contradictsScenario": true, "standing": "wrong", "reason": "A list whose storage changes this month is not a stable base.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most support", "decidedBy": "The number of benchmark conditions that the club shares: a stable app, and an author other than the model", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

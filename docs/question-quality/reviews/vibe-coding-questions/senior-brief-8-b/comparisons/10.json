@@ -1,0 +1,7 @@
+{
+  "questionKey": "M004a9/MgvNm",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author says \"missing rule\" and the reviewer says \"the point that a request leaves open\". Both ask the player to go back from two different prices to that gap. The player must calculate $100 and $160 under two readings of the free distance, and the other trips rule out the other gaps. The answers are causes, so diagnosis fits.",
+  "flags": []
+}

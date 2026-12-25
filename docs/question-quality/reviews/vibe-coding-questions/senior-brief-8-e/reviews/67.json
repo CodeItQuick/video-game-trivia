@@ -1,0 +1,88 @@
+{
+  "questionKey": "2HsB07mRxnUB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two people with different expertise each checked the bridge list. Which problem stays hidden because neither check covers it?",
+  "inferredObjective": "The player can find the gap between a domain check and a code check, where one person knows what a missing value means and the other knows how the code treats it.",
+  "givenInformation": [
+    "The list puts the bridge with the highest risk on top.",
+    "The order that the inspector made from crack widths agrees with the app for 20 bridges.",
+    "The developer tested the login and that saved bridges stay.",
+    "The code counts an empty crack size as zero, and the developer sees nothing wrong in it.",
+    "Inspectors leave the size empty when ice hides a crack.",
+    "The two never talk about empty sizes."
+  ],
+  "explanationOnly": [
+    "An AI tool helped to build the list."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A crack under ice has an empty size, the code makes it zero, and zero sorts as the lowest risk. The inspector compared measured widths, and the developer accepted the zero, so neither one stops it.",
+  "confidence": 0.98,
+  "inferredConcept": "Separate checks by two specialists miss a fault that needs the knowledge of both, such as the meaning of a missing value.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the code counts an empty crack size as zero, and this looks normal to him",
+    "Inspectors leave the size empty when ice hides a crack",
+    "The two never talk about empty sizes"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "A smaller crack size gives a lower place in the list.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The order from wide to narrow cracks is the same as the order of the app."
+    },
+    {
+      "text": "The 20 bridges of the inspector had measured cracks, because the inspector sorted them by width.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The words \"from wide to narrow cracks\", and that the two never talk about empty sizes."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The inspector sorted only 20 bridges, so a wrong order can still exist among bridges outside the sample.",
+      "assumptions": ["The code sorts some measured sizes in a different way from the 20 that agreed."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The order of measured cracks is exactly what the inspector checked, and nothing in the setup suggests a sort fault there.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The inspector looked only at the order, so an open list passes that check.",
+      "assumptions": ["The developer did not test access."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developer tested that the list opens only with a login, so the fault does not pass both checks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The inspector does not know that the code uses zero, and the developer does not know that empty means hidden. A dangerous bridge can sink with no alarm.",
+      "assumptions": ["Zero sorts below each measured crack."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The given code behavior produces this fault, and neither described check covers an empty size.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Lost records are a common fault of generated apps, and the inspector did not look for them.",
+      "assumptions": ["The developer did not test saved data."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developer tested that saved bridges stay on the list.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,75 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:46:38.061Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "tags": [
+        "Builders & Skills",
+        "Compare Two Trials"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a tool that directs its own rounds follows its own idea of a good result when nobody states the intent, here that the irregular walls are wanted.",
+      "inferredConcept": "Unstated intent: an agent that directs itself optimizes for its own default idea of quality unless a person supplies the real goal.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The left wall is crooked in the photo. Straighten it.",
+        "The next page has a straight left wall.",
+        "one instruction for each round",
+        "Draw this plan."
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "tags": [
+        "Checking Unread Code",
+        "Warnings"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can match a study finding to the exact claim that it refutes, and see that a general warning does not make people find faults.",
+      "inferredConcept": "Awareness of a risk is not detection: a general caution does not replace a concrete check.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "were warned that the AI makes mistakes",
+        "They still missed critical flaws in its code"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

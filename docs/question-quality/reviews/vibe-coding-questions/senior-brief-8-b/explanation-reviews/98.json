@@ -1,0 +1,81 @@
+{
+  "explanationKey": "KTEO7fv/k/t7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When people skip a step, another reminder does not help. Use an automatic stop that detects the exact sign of the skipped step.",
+    "situation": "Engineers must remove test payment keys from the settings before a deployment. The deployment page already shows a reminder, and test keys still reached production twice. Each test key starts with the same prefix.",
+    "action": "Make the deployment fail when a setting contains the test prefix, and do not add a second reminder.",
+    "difference": "The task is to protect a deployment from wrong secrets, not to keep example text for blind visitors off a page. The deciding fact is a common prefix on the keys and two past failures of a reminder.",
+    "stopsWhere": "It gives no help when the skipped step leaves no sign that a program can find, such as a picture text that a developer replaced with the useless word \"photo\". A person must judge that.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"the script can find it and hold the release\", which is the marked rule.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It covers the displayed example text, note, list of steps, checker and script. The 20 developers and GitHub Copilot are details of the study that the setup mentions, and they are presented as such.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives two reasons: the text is the same sentence on each picture, so a search finds it, and the stop does not depend on a person who remembers the step.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The checker is also an automatic gate, so it is the closest rival. The explanation says that it \"reports only a picture that has no text\" and that the example text counts as a text, \"so the checker is silent\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports only that the novice developers skipped manual steps, and then says \"The study did not test your rule\". The line between finding and advice is explicit.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the 20 novice developers and GitHub Copilot. The omitted 2024 study and the single research group do not change the use of the answer, because the question already assumes the same behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells the player to turn a note of the assistant into something that stops the release. This is an action, not a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The identical sentence, the behavior of the checker and the power of the script to search and stop are all in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It says that the developers skipped the steps and does not say why. The claim contains the skipped steps.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence contrasts a reminder with a stop for a step that people skip. The second gives the deciding fact, one identical sentence that the script can find. The study comes later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The contrast between a reminder and a stop decides how to keep test payment keys out of production.",
+      "suggestedFix": ""
+    }
+  ]
+}

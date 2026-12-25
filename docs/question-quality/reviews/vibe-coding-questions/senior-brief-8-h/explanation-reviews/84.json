@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dGPMOVQxnA7c",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The checks of an expert cover only the kind of input that the expert produces. Correct results there say nothing about people who enter things in another way, so let such people try it.",
+    "situation": "A radio host tests a voice assistant for a recipe site with 200 commands, and it understands each one. She records all of them in a quiet studio. The site plans to sell the assistant for use in restaurant kitchens, where fans and dishes are loud.",
+    "action": "Do not take the 200 commands as proof for kitchens. Let cooks speak the same commands in a working kitchen before the sale starts.",
+    "difference": "The task is to decide if a product is ready for a new place, not to find the gap behind a known wrong result. The deciding fact is background noise in speech, not the character in a typed decimal.",
+    "stopsWhere": "It gives no help when the subject knowledge itself is wrong, for example when the expert uses a wrong conversion factor. Then other people get the same wrong result for each kind of input.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"other people type in other ways\" and points to the comma of the student, which is the marked gap.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed \"2,5\", the 7.62 and the half feet. The other causes appear by their content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the input to the result: 7.62 is ten times too high, \"so the page seems to read \\\"2,5\\\" as 25\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the formula between whole numbers reads that it works there \"because the teacher checked half feet\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no study result and states that none is behind the answer.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"let people from other places type the same values in their own way\", beside the check of the expert.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The comma is in the photo of the setup. That people in Germany write decimals this way is general knowledge, and \"seems to read\" marks the 25 as an inference.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how the page reads a number, which is software knowledge and not a story about a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence limits expert checks to the input that the expert types, and the second gives the decimal comma of the student.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea stops a sale that relies on studio recordings when the users work in loud kitchens.", "suggestedFix": "" }
+  ]
+}

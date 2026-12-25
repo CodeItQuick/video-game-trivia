@@ -1,0 +1,26 @@
+{
+  "explanationKey": "y5DnQL67llpV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Text that copies the present names or counts becomes false when they change, and text that states the rule stays true. Write the rule, or name who updates the copy.",
+    "situation": "An on-call guide says \"If the payment service fails, call Priya or Sam\". The team changes its rota each quarter, and a rota page always shows the person on duty. The guide is printed one time a year.",
+    "action": "Replace the two names with the instruction to call the person on the rota page.",
+    "difference": "The task is to repair an emergency guide for people, not to find a bad sentence in a file for AI sessions. The deciding fact is a quarterly change of staff against a yearly print.",
+    "stopsWhere": "It gives the wrong advice when the exact present list is the purpose of the text, such as a record of who attended a meeting. A rule there loses the needed fact.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"North and South\" is a list of today, and that a spring session \"leaves West out of the home page\". This is the marked sentence.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the home page, the start of a rental, the return rule and the database, which are the four displayed sentences, and it quotes them correctly.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that a list of present stations gets old when a new one opens, while a rule does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that \"One station\" only \"looks like the old mistake\", and that it is \"a rule for one rental\" that stays true with three stations.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so there is nothing to separate from the view of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"look for names and counts that can change\" in a project file, and to write the rule or plan a correction.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The opening of West in spring and the exact obedience of the sessions are in the setup. That a database can hold a new station is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation contains no research finding that could get a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one contrasts a note on the present state with a rule. Sentence two shows that \"North and South\" is such a list and that West is missing from it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between a copied list and a rule tells the author of the on-call guide what to replace.", "suggestedFix": "" }
+  ]
+}

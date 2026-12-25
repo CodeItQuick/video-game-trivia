@@ -1,0 +1,26 @@
+{
+  "explanationKey": "izKEjf6o90hJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Find every place that contains a fault, correct all of them, and leave the places that do not contain it.",
+    "situation": "Two of three sales dashboards show a total that is too high. All three read the same database view, and the view is correct. Each of the two wrong dashboards has its own filter that counts refunds as sales.",
+    "action": "Correct the filter in the two dashboards, and do not touch the view or the third dashboard.",
+    "difference": "The task is to repair reports that already run, with no later generation. The deciding fact is that separate copies hold the fault while their shared source is clean. In the question, a source that will be used again holds one of the faults.",
+    "stopsWhere": "It gives incomplete advice when a place without the fault still needs a guard, for example a clean request that lets the AI make the same slip often. A new sentence in the request can then help.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the wrong word \"only in the code\" and the email fault \"in the request and in the code\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The button text, the email, the nine more hotels and the form of today are in the setup, and each rejected plan is a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives each correction from the place of the fault: the request \"already says 'Save draft'\" and \"also asks for the email\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who changes the email rule in the request alone reads that \"today's form still emails each draft\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no research result, so nothing can be mistaken for one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence and therefore no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a habit: \"compare each fault with the words of your request before you decide where to correct it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The player can see the quoted request, the misspelled button and the plan for nine hotels before the answer. The explanation adds no other fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The origin of the email fault is visible in the quoted request.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"A fault needs a correction in each place that holds it\" comes first, and the correct word in the request comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about places that hold a fault decides which dashboards to change and protects the correct view.", "suggestedFix": "" }
+  ]
+}

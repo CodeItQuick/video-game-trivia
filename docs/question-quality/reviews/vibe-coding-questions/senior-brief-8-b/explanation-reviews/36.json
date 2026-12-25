@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yMzppStREx+M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check of form does not read meaning, so spend limited time where the missing meaning harms a user most and nothing else replaces it.",
+    "situation": "A form check confirms that every error message in a banking app has text. Each message says \"Error\". You can rewrite two today. A failed search shows an empty list as well, but a failed transfer shows only \"Error\", and people send the money again.",
+    "action": "Rewrite the message for the failed transfer first, because its lack of meaning costs money and the screen gives no other help.",
+    "difference": "The task is to rewrite error messages for all users, not picture labels for a screen reader. The deciding fact is a repeated money transfer after an unclear message.",
+    "stopsWhere": "It does not decide when two places have an equal cost, or when nobody knows the cost. Then data about the users is necessary first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the highest cost in the basket, where a visitor \"hears \\\"image\\\" three times\" and cannot tell paying from emptying.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The word \"image\", the three basket buttons, the tea text, the front page and one label on each page all come from the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the effect on the user: \"One press pays, and another press empties the basket. No other text tells them apart.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the tea pictures it admits \"the same bad label\" and then says that \"the text below it gives the name and the price\", so the visitor loses less there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation contains no study and claims no measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With empty evidence, no limit of a study is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can do this at work: \"write down what a passed check did not read, and correct the part that stops a user first\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup lists the three buttons, says that they have no other text, and says that the visitors must order today. The explanation only applies these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what a label check does and does not see, which is knowledge of the subject. No finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the idea. The second, \"The check saw that labels exist, and it did not see that they say nothing\", is true for every label and does not choose between the answers. The deciding fact, that no other text tells the basket buttons apart, comes only in the fifth sentence.", "suggestedFix": "Put the fact that the basket buttons have no other text in the second sentence, and move the sentence about what the check saw after it." },
+    { "check": "transfers", "passes": true, "reason": "The idea of the highest cost behind a check of form decides which error message to rewrite first, without screen readers or labels.", "suggestedFix": "" }
+  ]
+}

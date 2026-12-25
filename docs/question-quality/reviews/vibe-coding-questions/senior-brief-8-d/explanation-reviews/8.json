@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cw3CHPZKMZQI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A recovery step acts on everything that its stored copy holds, so it also reverts the good work of others who share that store. What each person sees on a page does not limit it.",
+    "situation": "Three teams keep their feature switches in one shared configuration file. Team X publishes a bad switch at noon. The release tool can only return the whole file to its version of the morning. Team Y turned off a broken payment method in the same file at eleven.",
+    "action": "Do not return the whole file. Change only the switch of team X, or put the change of team Y back immediately after the return.",
+    "difference": "The task is to choose a rollback method for a configuration file, not to predict the records after a database repair. The deciding fact is a safety change by another team that the rollback turns on again, not a set of customer rows and a separate payment system.",
+    "stopsWhere": "It gives no advice when each customer has a separate database, because a copy of one then holds nothing of the others. It also does not say what to do when the shared data is so damaged that a full return is the only choice.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the copy \"takes the Tuesday members of gym A away\" and that \"The payments stay\". Together these are the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two gyms, the Monday copy, the page filter, the card machine and the 40 people are all in the setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: the copy \"holds both gyms as they were on Monday night\", and the card machine \"keeps no data in the app\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who keeps the 40 members probably thinks that the repair touches only gym B. The sentence about the filter, which \"does not limit what a copy brings back\", corrects that idea.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and the evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives two things to do: \"try the repair in a test with two customers\" and ask for a way to bring back the data of only one.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared database, the nightly full copy and the missing link of the card machine are in the setup. That the app does not know the 40 people is a result of these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The causes in the text tell how a full copy and a page filter work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a repair for one customer can undo the work of another in the same database. Sentence two gives the deciding fact, that the copy holds both gyms as of Monday night.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The idea that a return reverts everything in its store decides how to undo one switch in a shared configuration file.", "suggestedFix": "" }
+  ]
+}

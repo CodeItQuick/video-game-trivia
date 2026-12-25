@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QXXebB9me/nR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A doubt that applies equally to all options cannot choose between them. Choose by what a fault costs and how soon somebody sees it.",
+    "situation": "A team can add an alert to only one of two nightly jobs this week. One job fills the menu page that all employees open each morning. The other job makes the backup, and nobody opens a backup before data is lost. Both jobs fail about equally often.",
+    "action": "Put the alert on the backup job, because its fault stays hidden and then costs the data. The employees report an empty menu page themselves.",
+    "difference": "The task is to place one alert on jobs that already run, and not to permit a start. The deciding fact is that users already report one of the faults, and no published opinion takes part.",
+    "stopsWhere": "If a fault is expensive but also visible at once, cost and visibility point in different directions. The principle does not say which of the two counts more.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The laugh at the quiz and the possible months of damage to the paintings support a start of the quiz only, for the reason in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The quiz, the front desk, the locked room and the general reports are displayed. The 47 sources belong to the research and not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the doubt is equal for both programs, \"so the cost of a fault must decide between them\", and then compares the two costs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The answer about fewer doubts is refused with the words \"they say nothing special about a quiz\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports the finding of the reviews and then says \"The decision by cost is our advice, and not a result of the reviews\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives October 2025, the 47 sources of one review, and that these are judgments of builders without a measurement of the software.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for each program \"what a fault costs and who sees it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the laugh, the report to the front desk and the months without a visitor in the room. \"The same day\" is a small addition that the answer does not need.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what the builders worried about, which is in the claim, and it gives no cause for their opinion.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says why cost decides under a general doubt, and the second gives the low cost and the fast report of a quiz fault. The reviews come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Cost and visibility of a fault also decide where a single alert goes, which is not a decision about a start.", "suggestedFix": "" }
+  ]
+}

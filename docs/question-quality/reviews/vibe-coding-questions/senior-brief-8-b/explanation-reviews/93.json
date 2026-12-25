@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YNciz2eBUeFS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A report supports a conclusion only about the kind of situation that it observed, even when another problem looks similar.",
+    "situation": "A shop reads a case report: customers who had never bought from a store returned after a welcome discount. The shop loses customers who bought for years and then stopped. A manager wants to cite the report for a discount to these former customers. The shop also has many first-time visitors.",
+    "action": "Use the report as support for a trial of a discount for first-time visitors. Do not cite it for the former customers, and look for other evidence about them.",
+    "difference": "The task is to select a customer group for a discount, with no AI, chat or project memory. The deciding fact is the purchase history of the group, not the border between one session and the next.",
+    "stopsWhere": "It is too strict when a known mechanism is the same in both situations. A report about one kind of steel beam can then inform a decision about a similar beam that nobody tested.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So it supports a list for the next chat\" is the marked conclusion. The later \"possible for your colleague and not certain\" limits its strength and does not reverse it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The old name, the pasted list, the one long chat and the files all appear in the question. The year 2026 and the part-time work are details of the report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It matches the report's situation, \"the step from one session to the next\", with the colleague's next chat.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"It does not say why one long chat repeats an old name\" answers the player who blames the 200 messages.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says what the report describes, lists three things that it does not show, and gives the transfer to the colleague as possible and not certain.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states that the report is from 2026 and covers one part-time developer, which is the limit that matters for this colleague.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time you open a new chat, give it the current facts of the project\" is a direct habit for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The lost sessions, the files, the single chat and the list are all in the setup, and no new scenario fact carries the reasoning.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That written facts helped is in the claim. The text gives no reason for the loss and says that the report does not explain the old name in one chat.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about what a report supports, and the second gives the deciding fact that this one is about new sessions.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The match between the observed situation and the claim decides which customer group the case report covers.", "suggestedFix": "" }
+  ]
+}

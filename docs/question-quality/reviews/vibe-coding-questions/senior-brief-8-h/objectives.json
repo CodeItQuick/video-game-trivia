@@ -1,0 +1,234 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "setup": "In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before. A swim coach wants a spreadsheet for 40 swimmers. He types three lap times for each swimmer. One formula for each swimmer picks the best time, and one last formula adds the 40 best times. He plans one request for the whole spreadsheet, and a friend fears that its chain is too long.",
+      "question": "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A chain of 4 calculations"
+        },
+        {
+          "label": "B",
+          "text": "A chain of 2 calculations"
+        },
+        {
+          "label": "C",
+          "text": "A chain of 161 calculations"
+        },
+        {
+          "label": "D",
+          "text": "A chain of 41 calculations"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the length of a chain of calculations, to judge if a test result applies.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "a typed number is not a calculation"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell the depth of a dependency chain from the number of formulas, and so can judge if a research limit applies to a task.",
+        "inferredConcept": "Dependency depth is different from the total count of steps: parallel steps add width and not depth.",
+        "selectedReason": "The 40 best-time formulas read typed values and do not use each other. The sum uses their results. The longest line of dependence is therefore best time, then sum, which is two calculations.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "In a chain, each calculation uses the result of the one before",
+          "One formula for each swimmer picks the best time",
+          "one last formula adds the 40 best times"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "setup": "An AI tool built your app that suggests exercises for back pain. A wrong exercise gives no error message. All 240 test cases pass, but no expert ever read their expected results. In a published case, an app that a clinician built with AI passed all 78 of its cases. A reviewer then corrected the expected results of 17 of them. One case gives no usual share, but you use its share as a first guess for your app. After an expert reads all your cases, she can correct five a day. Patients get the app after the last correction.",
+      "question": "How long do the corrections of the expert take in your plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 days"
+        },
+        {
+          "label": "B",
+          "text": "About 3 days"
+        },
+        {
+          "label": "C",
+          "text": "No time at all"
+        },
+        {
+          "label": "D",
+          "text": "About 48 days"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the correction work before a release from the share of wrong expected results in a similar case.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "a test case compares the app with an expected result",
+          "how to apply a share to another total"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can scale a published error rate to an own test suite and turn it into a time estimate, and does not take passing tests as proof of correct expected results.",
+        "inferredConcept": "Apply a reference rate, and not a reference count, to a different total to estimate the work.",
+        "selectedReason": "17 of 78 is about 22 percent. That share of 240 is about 52 cases, and 52 at five a day is a little more than 10 days.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "All 240 test cases pass",
+          "corrected the expected results of 17 of them",
+          "you use its share as a first guess for your app",
+          "she can correct five a day"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "setup": "An AI tester sends twelve bug reports about a sign-up page for swimming lessons. You follow four reports by hand, and three of them do not happen. Each of these three says that the Register button does nothing. In their videos, the tester presses the button one second after the page opens, and no form appears. In the other videos, the tester presses it after 20 seconds, and the form opens. You read the page first, and then you press the button. Nobody changed the page.",
+      "question": "What most likely explains why the three faults did not happen for you?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The three reports describe a fault that the tester invented"
+        },
+        {
+          "label": "B",
+          "text": "The button fails in the browser that the tester uses"
+        },
+        {
+          "label": "C",
+          "text": "The button does not work in the first moments of a visit"
+        },
+        {
+          "label": "D",
+          "text": "The page blocks the AI tester, but it accepts a person"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a reported fault does not happen in a check by hand.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "parts of a page can become ready at different times"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare the conditions of a failed and a successful attempt, and find the timing condition before the player rejects a bug report.",
+        "inferredConcept": "A failure that does not reproduce often depends on a condition, such as timing, that the second attempt did not repeat.",
+        "selectedReason": "The same tester fails at one second and succeeds at 20 seconds. You pressed late because you read first. The time since the page opened is the difference that fits all attempts.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "the tester presses the button one second after the page opens, and no form appears",
+          "the tester presses it after 20 seconds, and the form opens",
+          "You read the page first, and then you press the button"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "setup": "A bridge inspector and a developer build a list with an AI tool. The bridge with the highest risk stands on top. The inspector sorts 20 bridges by hand, from wide to narrow cracks, and the app gives the same order. The developer tests that the list opens only with a login, and that saved bridges stay on it. He also reads that the code counts an empty crack size as zero, and this looks normal to him. Inspectors leave the size empty when ice hides a crack. The two never talk about empty sizes.",
+      "question": "Which fault can pass the check of the inspector and the check of the developer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A bridge with a measured wide crack stands below one with a narrow crack"
+        },
+        {
+          "label": "B",
+          "text": "A stranger opens the list of bridges without a password"
+        },
+        {
+          "label": "C",
+          "text": "A bridge with a crack under ice stands near the bottom"
+        },
+        {
+          "label": "D",
+          "text": "A bridge disappears from the list after somebody saves it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that one person can judge from a fault that needs the knowledge of two people.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a crack size of zero means the lowest risk in a list that sorts by crack size",
+          "a test of a login shows if a person gets in without a password"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the gap between a domain check and a code check, where one person knows what a missing value means and the other knows how the code treats it.",
+        "inferredConcept": "Separate checks by two specialists miss a fault that needs the knowledge of both, such as the meaning of a missing value.",
+        "selectedReason": "A crack under ice has an empty size, the code makes it zero, and zero sorts as the lowest risk. The inspector compared measured widths, and the developer accepted the zero, so neither one stops it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "the code counts an empty crack size as zero, and this looks normal to him",
+          "Inspectors leave the size empty when ice hides a crack",
+          "The two never talk about empty sizes"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "setup": "A sailing teacher in Boston builds a web page with an AI tool. It converts feet to meters. She works out 80 depths by hand, some of them with half feet, and each result of the page matches. A student in Berlin converts two and a half feet. The page shows 7.62 meters each time that he tries, and 0.76 is correct. His photo of the page shows \"2,5\" in the box. His results for 2 feet and 3 feet are correct.",
+      "question": "Which part did the 80 checks leave out, so that they missed the wrong result of the student?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The formula for depths between two whole numbers"
+        },
+        {
+          "label": "B",
+          "text": "The other ways in which people type a number"
+        },
+        {
+          "label": "C",
+          "text": "The rounding of a long result to two decimals"
+        },
+        {
+          "label": "D",
+          "text": "The result when two people use the page at once"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that the subject knowledge of the builder did not cover.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "some countries write a decimal with a comma, and the United States uses a point",
+          "25 is ten times 2.5",
+          "a clash between two visitors depends on the moment"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can diagnose an input format fault from a wrong result, and can see that many checks of values do not cover a variation in how users enter them.",
+        "inferredConcept": "Many tests of one kind of input give no evidence about another kind, so coverage depends on variety and not on count.",
+        "selectedReason": "7.62 meters is 25 feet, so the page dropped the comma of \"2,5\". The teacher typed half feet with a point, so her checks never used the decimal comma that is normal in Germany.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "His photo of the page shows \"2,5\" in the box",
+          "some of them with half feet, and each result of the page matches",
+          "The page shows 7.62 meters each time that he tries, and 0.76 is correct"
+        ],
+        "assumedKnowledge": [
+          "People in Germany write a decimal comma, and people in the United States write a decimal point."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

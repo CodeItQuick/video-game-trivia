@@ -1,0 +1,100 @@
+{
+  "questionKey": "Vq24nAJ0Ioiu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sales manager who cannot judge the code of the AI, and marketing and sales people in the study.",
+      "inEvidence": "\"Marketing and sales professionals\" who cannot program.",
+      "standing": "match",
+      "explanation": "The manager belongs to the studied professions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The correct answer is about \"A manager who expects mistakes\".",
+      "inEvidence": "Users were \"warned that the AI errs\". The claim does not say if the warned users then expected mistakes.",
+      "standing": "wider",
+      "explanation": "The study set a warning and not a state of mind. If the users ignored the warning, the study does not contradict a belief about people who expect mistakes. The missing fact is whether the warning changed what the users expected.",
+      "suggestedFix": "Change the correct answer to \"A manager who gets the warning notices the critical mistakes\"."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If the manager notices critical mistakes.",
+      "inEvidence": "Users \"still missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "Both are about finding critical flaws in what the AI made. A backup that does not work is an example of such a flaw.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The warning does not lead to the discovery of the critical flaws.",
+      "inEvidence": "Warned users still missed them.",
+      "standing": "match",
+      "explanation": "The study result goes against the hope of the colleague, as the question says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that many flaws, not all, needed no technical knowledge.",
+      "inEvidence": "\"Many needing no technical knowledge\". Reformatting into steps helped only partly.",
+      "standing": "match",
+      "explanation": "The word \"many\" is kept. The partial help from reformatting is about another remedy and does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The study \"contradicts\" a general belief.",
+      "inEvidence": "Moderate grade, with consistent results for beginners in 2024 and 2025.",
+      "standing": "match",
+      "explanation": "A result in which warned people still missed critical flaws is enough to contradict a general belief that a warning solves the problem.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Warned people \"still missed critical flaws\".",
+      "inEvidence": "Warned users still missed critical flaws.",
+      "severity": "none",
+      "explanation": "The question does not say that the warning had no effect at all or that it caused the misses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A belief about \"a manager\" that the study contradicts.",
+      "inEvidence": "A group result.",
+      "severity": "none",
+      "explanation": "The player rejects a general belief. The player does not learn that this one manager will certainly miss a flaw.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The belief that a manager notices the critical mistakes is wrong as a rule.",
+      "inEvidence": "People who cannot program \"cannot reliably verify\" the code.",
+      "severity": "none",
+      "explanation": "To reject \"notices\" as a rule is the same as \"not reliably\". It does not say that managers always miss them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup does not say that the backup failed.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "No single failure gets a reason from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A sales manager with an AI tool.",
+      "inEvidence": "Marketing and sales professionals.",
+      "severity": "none",
+      "explanation": "The finding is applied to the studied group, and the setup names the study and the year.",
+      "suggestedFix": ""
+    }
+  ]
+}

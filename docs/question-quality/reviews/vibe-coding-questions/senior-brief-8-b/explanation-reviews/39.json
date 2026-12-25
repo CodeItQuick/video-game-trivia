@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eizXinqdAzuS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When a job has an easy part and a hard part, evidence about the easy part says nothing about the hard part, so check the hard part directly.",
+    "situation": "A team restored a customer database from last night's backup. The restore command ended with no error and the database accepts connections. Nobody compared the row counts or opened a recent order. The manager wants to report that the recovery exercise passed.",
+    "action": "Do not report a pass yet. List what the successful command did not show, such as complete and recent data, and check those points against the source. Do not declare the backup bad either.",
+    "difference": "The task is the acceptance of a data recovery and not the judgment of a generated program against its rules. The deciding fact is that nobody examined the completeness of the data.",
+    "stopsWhere": "It gives no help when nobody knows which part of the job is the harder one, or when the easy check cannot succeed unless the hard part is also correct, as with a checksum over the full content.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a wrong rule does not have to stop a game\" and \"the part that succeeds more often\" both support the marked reply.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"a start, a board and turns\" are the three things that the setup reports. The project count and the hardest parts are presented as study details.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the observed behavior belongs to the easier part, so the rules remain untested.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The reply that wants a new version overstates the study. The explanation says \"The study also does not prove a fault in your game, so a new version before a test is too early.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the study\" and \"there\" mark the findings, \"So\" marks the conclusion, and \"Next time\" marks the advice. The claim supports each reported result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names Spec2Game, 14 models and 3,330 projects, the setup gives 2026, and the text says that the study does not prove a fault in this game.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"list the rules that nobody saw at work, and play a game to its end\" is a concrete step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The start, the board, the turns and the gap between running and rules are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that rules and endings were the hardest parts, and it does not say why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about the easier and the harder part. The second gives the deciding fact, which the setup also states: games ran and did not follow their rules.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an easy check that leaves the hard part open decides the case of a database restore.", "suggestedFix": "" }
+  ]
+}

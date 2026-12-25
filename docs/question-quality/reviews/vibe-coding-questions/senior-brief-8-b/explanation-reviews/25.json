@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6gmZ3zQvW9ow",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Software acts on a fixed timer and people do not, so an exact interval points to a program. A program that acts again before the first action ends can do the work twice.",
+    "situation": "An account of an accountant has a failed login every 60 seconds, day and night, since she changed her password. The security team must decide whether to treat this as a person who guesses the password.",
+    "action": "Look first for a program with the old password, such as a mail client or a script, because no person tries at an exact interval all night.",
+    "difference": "The task is to classify failed logins and not to explain double records. The deciding fact is a changed password with a regular attempt, and no slow reply takes part.",
+    "stopsWhere": "A program can add a random delay between its attempts. Then the irregular interval does not prove that a person acted, and the principle gives the wrong suspect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A timer in the software does\" and \"the second request left before the first reply arrived\" both describe an app that sends the order again.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 60 pairs, the five seconds, the eight seconds and the demo with one buyer all come from the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the exact gap to a timer, and the slow reply of eight seconds to the moment when that timer ends first.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the impatient buyers it says that \"people do not press or reload with such a regular delay\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no limit is necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two actions: \"make the replies slow in a test\", and ask that the server saves a repeated order one time.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Its reasons are the equal gap, the reply times and the two received requests, and the setup states each of them. The timer is the conclusion.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The repeated request is a fact about how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one tells how a repeat after a fixed wait doubles work, and sentence two gives the gap of exactly five seconds.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between a regular timer and irregular people also helps to classify failed logins, where no order and no slow server exist.", "suggestedFix": "" }
+  ]
+}

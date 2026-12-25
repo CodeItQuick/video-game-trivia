@@ -1,0 +1,48 @@
+{
+  "questionKey": "zWpC2VRMno5H",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two AI-built programs passed one short test. One fails cheaply and in public, the other fails unseen near valuable paintings. Which start decision, with its reason, follows from the facts?",
+  "inferredObjective": "The player decides how much proof a program needs from the cost of a fault and the time until somebody sees it, and not from general opinions about AI-built software.",
+  "givenInformation": [
+    "Visitors laugh at a wrong quiz answer and report it.",
+    "The other program controls the humidity in a locked room with old paintings that nobody enters for months.",
+    "Both passed the same short test.",
+    "The reports hold opinions about such software in general, mostly \"fast but flawed\".",
+    "The decision is which program starts today."
+  ],
+  "explanationOnly": [
+    "The reports go up to 2025.",
+    "The humidity program needs an alarm and a longer test before it starts."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A quiz fault costs a laugh and reaches the front desk at once. A humidity fault can damage paintings for months with no witness, and one short test is weak proof for that.",
+  "confidence": 0.97,
+  "inferredConcept": "The proof that a system needs grows with the cost of a fault and the delay before somebody finds it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Visitors laugh at a wrong answer and tell the front desk",
+    "a locked room with old paintings, which nobody enters for months",
+    "opinions about such software in general"
+  ],
+  "assumedKnowledge": [
+    "Wrong humidity damages old paintings."
+  ],
+  "assumptions": [
+    { "text": "Wrong humidity over months causes expensive damage.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No alarm reports a humidity fault.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Builders themselves call such software flawed, so caution covers both programs.", "assumptions": ["A possible flaw is a reason to stop any program"], "contradictsScenario": false, "standing": "wrong", "reason": "A flaw in the quiz costs almost nothing, and general opinions say nothing about this quiz.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Opinions are not measurements, and both programs passed their test.", "assumptions": ["No measured fault means low risk"], "contradictsScenario": false, "standing": "wrong", "reason": "Weak evidence of faults is not evidence of safety, and a hidden humidity fault is expensive.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It reaches the sensible decision to start only the quiz.", "assumptions": ["The reports judge quizzes apart from other software"], "contradictsScenario": true, "standing": "wrong", "reason": "The reports speak of such software in general, so the given reason is false.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The two programs differ in the price of a fault and in how soon people see it, and that difference decides.", "assumptions": ["Visitors use the quiz and speak up"], "contradictsScenario": false, "standing": "defensible", "reason": "The decision and its reason both come from the description of the two programs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

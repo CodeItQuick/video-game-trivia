@@ -1,0 +1,46 @@
+{
+  "questionKey": "Ookj9TKfP4mi",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The report has four steps and shows only the end. Two small inputs give $360 and $270. Which broken step produces both numbers?",
+  "inferredObjective": "The player uses two small inputs that differ in one point to find the faulty step in a chain of calculations.",
+  "givenInformation": [
+    "The steps are import, sum for each artist, sum of all artists, and minus 10%.",
+    "Only the last amount is visible, and it is too low.",
+    "$100 and $300 by one artist give $360.",
+    "$100 and $300 by two artists give $270."
+  ],
+  "explanationOnly": [
+    "Visible amounts after each step make such a fault easy to find.",
+    "One request for the whole report hid the steps."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The correct result is $360 for both files. The first is correct, so the import, the sum of one artist and the 10% work. $270 is $300 minus 10%, so the $100 of the other artist is lost in the sum of all artists.",
+  "confidence": 0.98,
+  "inferredConcept": "Inputs that differ in one condition isolate the faulty step of a pipeline.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "With sales of $100 and $300 by one artist, it shows $360",
+    "With sales of $100 and $300 by two artists, it shows $270"
+  ],
+  "assumedKnowledge": [
+    "How to take 10% off an amount."
+  ],
+  "assumptions": [
+    { "text": "In the second file, one artist has the sale of $100 and the other has the sale of $300.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One fault causes both results.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without the first sale of $100, the second file gives $270, exactly as shown.", "assumptions": ["The first file also loses its first sale"], "contradictsScenario": true, "standing": "wrong", "reason": "The first file then gives $270 too, but it shows $360.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second artist lowers the result, so a deduction for each artist looks possible.", "assumptions": ["The report takes 10% off the whole amount two times"], "contradictsScenario": true, "standing": "wrong", "reason": "Two deductions from $400 leave $324, and 10% of each artist's own sum leaves $360. Neither is $270.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With one artist nothing is lost, and with two artists only the $300 remains before the 10%.", "assumptions": ["The kept artist is the one with $300"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives $360 and $270 exactly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The error appears only with two artists, so a mix between them seems likely.", "assumptions": ["A mix loses money"], "contradictsScenario": true, "standing": "wrong", "reason": "Sales under the wrong artist still add up to $400, so the last amount stays $360.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

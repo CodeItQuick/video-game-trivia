@@ -1,0 +1,95 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "explanationKey": "M16lecnonNJR",
+      "setup": "In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before. A swim coach wants a spreadsheet for 40 swimmers. He types three lap times for each swimmer. One formula for each swimmer picks the best time, and one last formula adds the 40 best times. He plans one request for the whole spreadsheet, and a friend fears that its chain is too long.",
+      "question": "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?",
+      "correctAnswer": "A chain of 2 calculations",
+      "wrongAnswers": {
+        "a": "A chain of 41 calculations",
+        "b": "A chain of 4 calculations",
+        "e": "A chain of 161 calculations"
+      },
+      "explanation": "The size of a job and the length of its longest chain are two different measures. Here the last formula uses the 40 best times, and each best time uses only typed numbers. So the longest chain has two calculations, and the test gives no reason for this fear. The 40 formulas for the swimmers stand side by side, and none of them uses the result of another. The number 41 counts all formulas, and 161 also counts the 120 typed times. The number 4 counts three typed times as calculations. The 2026 test had 18 agents on finance spreadsheets, which also fell short of professional standards, so check the swim spreadsheet with a few times that you add by hand. Next time, count how many results depend on each other before you plan a split.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "explanationKey": "+vpt8PCk1AMP",
+      "setup": "An AI tool built your app that suggests exercises for back pain. A wrong exercise gives no error message. All 240 test cases pass, but no expert ever read their expected results. In a published case, an app that a clinician built with AI passed all 78 of its cases. A reviewer then corrected the expected results of 17 of them. One case gives no usual share, but you use its share as a first guess for your app. After an expert reads all your cases, she can correct five a day. Patients get the app after the last correction.",
+      "question": "How long do the corrections of the expert take in your plan?",
+      "correctAnswer": "About 10 days",
+      "wrongAnswers": {
+        "a": "No time at all",
+        "b": "About 3 days",
+        "e": "About 48 days"
+      },
+      "explanation": "A test that passes only shows that the app agrees with the expected result, and the expected result can be wrong too. In the published case, 17 of 78 is a bit more than one in five. The same share of your 240 cases is about 52, and five corrections a day take about 10 days. Three days covers only 17 cases, so it moves the number and not the share to a larger set. With 48 days, you plan a correction for each case, although most expected results in the published case stayed. No time fits only if each passing case is correct, and there all 78 passed too. The case is a 2026 report on one app that a clinician built, so your real share can differ, and you adjust the plan after the first cases. Next time, let an expert read the expected results before a release where a wrong answer looks normal.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "explanationKey": "yQQcIoLjoIqH",
+      "setup": "An AI tester sends twelve bug reports about a sign-up page for swimming lessons. You follow four reports by hand, and three of them do not happen. Each of these three says that the Register button does nothing. In their videos, the tester presses the button one second after the page opens, and no form appears. In the other videos, the tester presses it after 20 seconds, and the form opens. You read the page first, and then you press the button. Nobody changed the page.",
+      "question": "What most likely explains why the three faults did not happen for you?",
+      "correctAnswer": "The button does not work in the first moments of a visit",
+      "wrongAnswers": {
+        "a": "The page blocks the AI tester, but it accepts a person",
+        "b": "The three reports describe a fault that the tester invented",
+        "e": "The button fails in the browser that the tester uses"
+      },
+      "explanation": "A fault that you cannot repeat can still be real under conditions that you did not repeat. The time of the press separates the videos: after one second nothing happens, and after 20 seconds the form opens. You read the page first, so you also pressed late. A page that blocks the tester, or a browser that cannot use the button, also fails after 20 seconds. The videos show the press and no form, so the tester did not invent the fault. No study is behind this answer, because the videos decide it. Next time, copy the timing and the steps of a report before you call it false.",
+      "evidence": []
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "explanationKey": "PtTQ0VPv/1eS",
+      "setup": "A bridge inspector and a developer build a list with an AI tool. The bridge with the highest risk stands on top. The inspector sorts 20 bridges by hand, from wide to narrow cracks, and the app gives the same order. The developer tests that the list opens only with a login, and that saved bridges stay on it. He also reads that the code counts an empty crack size as zero, and this looks normal to him. Inspectors leave the size empty when ice hides a crack. The two never talk about empty sizes.",
+      "question": "Which fault can pass the check of the inspector and the check of the developer?",
+      "correctAnswer": "A bridge with a crack under ice stands near the bottom",
+      "wrongAnswers": {
+        "a": "A bridge with a measured wide crack stands below one with a narrow crack",
+        "b": "A bridge disappears from the list after somebody saves it",
+        "e": "A stranger opens the list of bridges without a password"
+      },
+      "explanation": "When two people each check their own part, a fault that needs the knowledge of both can pass. The developer sees that an empty size counts as zero, and he does not know that ice can hide a crack. The inspector knows about the ice, and she does not know what the code does with an empty size. So a bridge with a hidden crack gets the risk of a bridge with no crack. The inspector finds a wrong order of wide and narrow cracks, because she compares 20 of them. The developer finds a lost bridge and an open list, because he tests the saving and the login. No study is behind this answer. Next time, ask both people what an empty or strange value means, before each one checks alone.",
+      "evidence": []
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "explanationKey": "dGPMOVQxnA7c",
+      "setup": "A sailing teacher in Boston builds a web page with an AI tool. It converts feet to meters. She works out 80 depths by hand, some of them with half feet, and each result of the page matches. A student in Berlin converts two and a half feet. The page shows 7.62 meters each time that he tries, and 0.76 is correct. His photo of the page shows \"2,5\" in the box. His results for 2 feet and 3 feet are correct.",
+      "question": "Which part did the 80 checks leave out, so that they missed the wrong result of the student?",
+      "correctAnswer": "The other ways in which people type a number",
+      "wrongAnswers": {
+        "a": "The formula for depths between two whole numbers",
+        "b": "The rounding of a long result to two decimals",
+        "e": "The result when two people use the page at once"
+      },
+      "explanation": "Knowledge of a subject checks the results for the input that the expert types, and other people type in other ways. The student writes the decimal with a comma, as people in Germany do. The result 7.62 is ten times too high, so the page seems to read \"2,5\" as 25. The formula works between whole numbers, because the teacher checked half feet. Rounding changes the last decimal, and it does not move a result by a factor of ten. A clash between two visitors does not come back each time, only with this one kind of number. No study is behind this answer. Next time, let an expert check the results, and let people from other places type the same values in their own way.",
+      "evidence": []
+    }
+  ]
+}

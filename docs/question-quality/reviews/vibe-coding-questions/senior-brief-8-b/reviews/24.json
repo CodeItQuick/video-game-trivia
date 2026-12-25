@@ -1,0 +1,57 @@
+{
+  "questionKey": "qjdwBwE6eWj8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "If 40% of all prompts are repeats and each of 60 goals has one first prompt, how many prompts are there in total?",
+  "inferredObjective": "The player uses a share of the whole correctly: the first prompts are the other 60% of the total, and the repeats are not 40% on top.",
+  "givenInformation": [
+    "The app has 60 goals.",
+    "The first prompt for a goal is new, and later ones are repeats.",
+    "Almost 40% of all prompts of some builders were repeats.",
+    "The plan uses the same share for the whole app."
+  ],
+  "explanationOnly": [
+    "The study is from 2025 and had seven builders.",
+    "One goal already needed four prompts."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The 60 first prompts are about 60% of all prompts, so the total is about 100, with about 40 repeats.",
+  "confidence": 0.96,
+  "inferredConcept": "A percentage of the total has another base than a percentage of a part.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "60 goals",
+    "The first prompt for a goal is new",
+    "almost 40% of all prompts"
+  ],
+  "assumedKnowledge": [
+    "How to get a total from a part and its percentage."
+  ],
+  "assumptions": [
+    { "text": "Each goal gets at least one prompt, and each prompt belongs to one goal.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 40% has all prompts as its base.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The repeats are 40% of the 60 first prompts, so 24 more prompts.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"of all prompts\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "60 divided by 0.4 is 150.", "assumptions": ["The 60 first prompts are the 40% share"], "contradictsScenario": true, "standing": "wrong", "reason": "The 40% are the repeats, and first prompts are not repeats.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One prompt for each goal gives 60.", "assumptions": ["No goal needs a repeat"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan includes repeats, and one goal already had four prompts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "60 new prompts are the remaining 60% of the total.", "assumptions": ["Each goal has exactly one first prompt"], "contradictsScenario": false, "standing": "defensible", "reason": "100 prompts with 40 repeats leave exactly 60 first prompts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "60 plus 40% of 60 is 84.", "assumptions": ["The share counts from the first prompts"], "contradictsScenario": true, "standing": "wrong", "reason": "With 85 prompts, 25 repeats are only about 29% of all prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"One goal is \\\"print inside the paper\\\", and four prompts asked for it already\" gives a number that the calculation does not use. The next sentence already defines a repeat.",
+      "recommendation": "Delete the sentence about the goal \"print inside the paper\"."
+    }
+  ],
+  "verdict": "keep"
+}

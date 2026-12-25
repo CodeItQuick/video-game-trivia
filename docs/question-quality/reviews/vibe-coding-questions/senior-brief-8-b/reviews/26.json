@@ -1,0 +1,47 @@
+{
+  "questionKey": "97JWcccZapZ8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The shop kept using an old exchange rate for days because the bank was silent. Which rule was absent that would have stopped this?",
+  "inferredObjective": "The player sees that a fallback to a saved value needs a limit on how old that value can be.",
+  "givenInformation": [
+    "The app asks for the rate at each order and uses the last received rate if no answer comes.",
+    "The test had the bank off for five minutes.",
+    "The bank answered no request from Tuesday evening to Friday.",
+    "Each order used the rate of Tuesday.",
+    "The real rate moved each day, and the shop lost money."
+  ],
+  "explanationOnly": [
+    "A short test does not show faults that need days to grow.",
+    "An alarm for the operator is another possible protection."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The app accepted a rate of any age. A maximum age stops the use of the Tuesday rate early. The other rules need an answer from the bank, and none came.",
+  "confidence": 0.98,
+  "inferredConcept": "A fallback to stale data needs an expiry.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the bank answered no request from Tuesday evening to Friday",
+    "each one used the rate of Tuesday"
+  ],
+  "assumedKnowledge": [
+    "A saved value can get an expiry time, after which the app refuses it."
+  ],
+  "assumptions": [
+    { "text": "When the rate is too old, the app stops the order or asks a person.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No request got an answer in the whole period.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A slow bank looks like a silent bank when the app gives up too early.", "assumptions": ["The bank answers late"], "contradictsScenario": true, "standing": "wrong", "reason": "The bank answered no request, so a longer wait ends in the same fallback.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A comparison of rates shows when the market moves away from the saved value.", "assumptions": ["New rates arrive"], "contradictsScenario": true, "standing": "wrong", "reason": "No new rate arrived before Friday, so there was nothing to compare.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A repeat is the usual protection against a failed request.", "assumptions": ["The failure is short"], "contradictsScenario": true, "standing": "wrong", "reason": "Orders every hour already sent new requests for days, and all failed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With a limit of some hours, the app refuses the Tuesday rate on Wednesday.", "assumptions": ["The limit is shorter than the outage"], "contradictsScenario": false, "standing": "defensible", "reason": "It acts with no answer from the bank and removes the direct cause of the continued loss.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

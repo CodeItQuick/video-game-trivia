@@ -1,0 +1,98 @@
+{
+  "questionKey": "1tltwfBFIlky",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three additions must fit in two test rounds. Which split makes a wrong score easiest to trace to one addition?",
+  "inferredObjective": "The player can group changes into test rounds so that two changes to the same behavior never arrive together.",
+  "givenInformation": [
+    "Three additions are needed: several judges, saved scores and a countdown",
+    "Each addition works without the other two",
+    "Judges and saved scores both change how a score is kept",
+    "The countdown touches no score",
+    "There is time for two test rounds"
+  ],
+  "explanationOnly": [
+    "The app is for a baking contest",
+    "The deadline is Friday"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only judges and saved scores can break a score. Plan A puts them in different rounds, so each round has one new suspect. The countdown adds no suspect.",
+  "confidence": 0.96,
+  "inferredConcept": "Isolate changes that affect the same behavior, and combine only independent ones.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Judges and saved scores both change how the app keeps a score",
+    "touches no score",
+    "two test rounds"
+  ],
+  "assumedKnowledge": [
+    "A new fault after a passed round usually comes from what was added since that round"
+  ],
+  "assumptions": [
+    {
+      "text": "The countdown cannot cause a wrong score",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "touches no score"
+    },
+    {
+      "text": "Faults of round one are repaired before round two starts",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Each round contains exactly one addition that changes the score, so a wrong score points at it.",
+      "assumptions": ["The countdown is independent of the score"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "One suspect per round is the minimum that two rounds allow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Related work goes together and gets the earliest test, which leaves the most time to repair the score.",
+      "assumptions": ["Early feedback matters more than isolation"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong score in round one has two suspects.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The safe, separate screen goes first, and the two linked parts are tested as a unit.",
+      "assumptions": ["The linked parts need a joint first test"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Round two has two suspects, and the setup says that each addition works without the others.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Everything gets tested together, and a full second round remains for the repairs.",
+      "assumptions": ["The cause is easy to find in round one"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both score changes arrive at once, so the first wrong score has two suspects.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "fewest",
+      "decidedBy": "The number of new additions in a round that can change a score",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

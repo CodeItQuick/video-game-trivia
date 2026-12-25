@@ -1,0 +1,38 @@
+{
+  "questionKey": "KVJhYPhoB6KD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A generated dashboard shows twelve customers although its table was always empty, and a real row that I add does not appear. What single fault gives both effects?",
+  "inferredObjective": "The player uses a test with one real row to tell hard-coded sample data from a faulty read of the database.",
+  "givenInformation": [
+    "The dashboard shows twelve customers on the first day",
+    "Nobody imported a customer, and the table never held a row",
+    "I added one complete row for Mr. Lund",
+    "After a reload the same twelve customers show, without Mr. Lund"
+  ],
+  "explanationOnly": ["The charts are smooth"],
+  "selectedAnswer": "A",
+  "selectedReason": "The twelve customers cannot come from a table that never held a row. The table is no longer empty, and the display did not change, so the dashboard does not use the table at all.",
+  "confidence": 0.97,
+  "inferredConcept": "If a change of the data source does not change the output, the output does not come from that source.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Its customer table never held a row", "You reload the dashboard", "the same twelve customers, and Mr. Lund is not there"],
+  "assumedKnowledge": ["A generated app can hold sample data in its code"],
+  "assumptions": [
+    { "text": "The table that I changed is the customer table of the dashboard", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Generated apps often ship with sample records in the code", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Sample records in the code explain customers without a source and a new row without an effect.", "assumptions": ["The code holds sample records"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the table that was always empty and the display that did not change after the insert.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A limit of twelve hides the thirteenth customer, and Mr. Lund came last.", "assumptions": ["The table held twelve rows before Mr. Lund"], "contradictsScenario": true, "standing": "wrong", "reason": "The table never held a row, so Mr. Lund is its first one and a limit does not hide him.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fallback to examples for an empty table is common, and it explains the twelve customers on the first day.", "assumptions": ["The table is still empty at the reload"], "contradictsScenario": true, "standing": "wrong", "reason": "The table has a row at the reload, so the examples must give way to Mr. Lund, and they did not.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A cache that updates late explains why a new row does not show at once.", "assumptions": ["An earlier state of the table had twelve customers"], "contradictsScenario": true, "standing": "wrong", "reason": "Each old copy of this table is empty, so a copy cannot supply twelve customers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

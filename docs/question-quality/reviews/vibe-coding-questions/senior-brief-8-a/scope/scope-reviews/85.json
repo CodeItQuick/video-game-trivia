@@ -1,0 +1,100 @@
+{
+  "questionKey": "ypZGVQ0Up56/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An agency that says \"We vibe coded both\"",
+      "inEvidence": "Builders who vibe code, seen in sessions, videos, interviews and forum posts",
+      "standing": "match",
+      "explanation": "The agency is one example of a builder who uses the term. The question does not say which kind of builder an agency is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The buyer knows only the label \"vibe coded\" and not how the code was read",
+      "inEvidence": "Practice under this one label goes from no inspection to reading and adapting",
+      "standing": "match",
+      "explanation": "The finding applies directly to a case in which the label is the only information.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether somebody read the code of the payment rule is open, so the buyer must ask",
+      "inEvidence": "Whether builders inspect the generated code",
+      "standing": "match",
+      "explanation": "Both concern the reading of code. The costs of a wrong bar and a wrong split are given facts of the scenario, not findings.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The label does not show if the code was read",
+      "inEvidence": "\"a spectrum of practice, not one practice\"",
+      "standing": "match",
+      "explanation": "The answer assumes neither end of the spectrum. The two wrong answers that assume one end go against the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In interviews and videos from 2025, some vibe coders ...\"",
+      "inEvidence": "Three qualitative studies from 2025, with unnamed models",
+      "standing": "match",
+      "explanation": "The setup names the source type and the year, and it gives no share of builders. The unnamed models do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"some\" accepted the code unread, \"others\" read it",
+      "inEvidence": "Moderate grade, \"some builders\" and \"others\"",
+      "standing": "match",
+      "explanation": "The wording has the same strength as the claim, and the answer asks a question instead of stating a fact about the agency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of reading on faults is stated",
+      "inEvidence": "A description of practices",
+      "severity": "none",
+      "explanation": "The question uses only the existence of two practices, and gives the possible costs as scenario facts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The practice of this agency is unknown",
+      "inEvidence": "Practices differ between builders",
+      "severity": "none",
+      "explanation": "The correct answer is to ask, which avoids a conclusion about this one agency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"some\" and \"others\", with no rate",
+      "inEvidence": "No rate is given",
+      "severity": "none",
+      "explanation": "The question does not say that unread code is usual or certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault occurred, so none is explained",
+      "inEvidence": "Qualitative descriptions",
+      "severity": "none",
+      "explanation": "The player decides about a risk before a failure exists.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The spectrum is a reason to ask an agency about its practice",
+      "inEvidence": "Builders in qualitative studies of 2025",
+      "severity": "none",
+      "explanation": "The question does not state that agencies follow the studied mix. It treats the practice of the agency as open.",
+      "suggestedFix": ""
+    }
+  ]
+}

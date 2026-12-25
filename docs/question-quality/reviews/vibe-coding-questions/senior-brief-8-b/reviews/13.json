@@ -1,0 +1,40 @@
+{
+  "questionKey": "ol/mUn1DUVcP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A café owner wants to close on the workday between a holiday and a weekend, but she writes \"long weekends\" in English. The page opens on such a Friday and closes on a Saturday before a Monday holiday. What one cause gives both errors?",
+  "inferredObjective": "The player traces wrong behavior back to a translated term that covers other cases than the original term.",
+  "givenInformation": [
+    "The café closes on Sundays, holidays and a single workday between a holiday and a weekend",
+    "Dutch has one word for that workday",
+    "The request says \"Closed on Sundays, holidays and long weekends\"",
+    "The page accepts guests on the Friday after a Thursday holiday",
+    "The page refuses guests on the Saturday before a Monday holiday",
+    "All other dates in the two weeks are right"
+  ],
+  "explanationOnly": ["The café is in Belgium"],
+  "selectedAnswer": "C",
+  "selectedReason": "\"Long weekend\" names the free days Saturday to Monday, so the page closes the Saturday. The phrase does not name the workday after a Thursday holiday, so the page leaves the Friday open. The Dutch word names exactly that Friday.",
+  "confidence": 0.96,
+  "inferredConcept": "A loose translation of a domain term changes the set of cases that a rule covers.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a single workday between a holiday and a weekend", "holidays and long weekends", "it refuses guests for the Saturday", "The page is right about all other dates in these two weeks"],
+  "assumedKnowledge": ["A long weekend is a weekend with a free day next to it"],
+  "assumptions": [
+    { "text": "The page takes \"long weekend\" as the weekend that a Monday holiday extends", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The café is normally open on a Saturday", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Belgium has its own holidays, and a foreign list gives wrong closing days.", "assumptions": ["The page knows other holidays than the café"], "contradictsScenario": true, "standing": "wrong", "reason": "The page is right about the Thursday and the Monday, so it knows both holidays.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Without the last rule, the page has no reason to close on the Friday, which matches the first error.", "assumptions": ["Only the Friday needs an explanation"], "contradictsScenario": true, "standing": "wrong", "reason": "Sundays and holidays alone do not close a Saturday, so the second error has no cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The English phrase covers the Saturday of a three-day weekend and misses the workday that the Dutch word names.", "assumptions": ["The page follows the common meaning of the English phrase"], "contradictsScenario": false, "standing": "defensible", "reason": "It accounts for the open Friday and for the closed Saturday with one cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both errors look like a closed day on the wrong side of the holiday.", "assumptions": ["The Saturday counts as the day before the Monday holiday"], "contradictsScenario": true, "standing": "wrong", "reason": "The page then closes the Wednesday before the Thursday holiday, but all other dates are right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

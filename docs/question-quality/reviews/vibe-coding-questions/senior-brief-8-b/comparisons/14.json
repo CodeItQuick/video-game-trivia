@@ -1,0 +1,7 @@
+{
+  "questionKey": "KVJhYPhoB6KD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author names a dashboard that is not connected to its stored data, and the reviewer names sample data in the code against a faulty read of the database. This is one concept with the same task. The player uses the table without rows and the reaction to one real row to separate four faults, so diagnosis fits. No study result is necessary.",
+  "flags": []
+}

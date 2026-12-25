@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6pdiw0nN1vOi",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A trusted old result still gives an expected value after a change, if you calculate the effect of the change yourself first.",
+    "situation": "A company moves its orders to a new database. The trusted March report of the old system shows 500 orders. The plan was to leave out 40 test orders of March. The new report shows 460, and a manager wants to stop the move because the numbers differ.",
+    "action": "Calculate 500 minus 40 before the comparison. The new number equals the expected 460, so the difference is no reason to stop the move.",
+    "difference": "The task is to judge a mismatch that somebody already sees, not to select an input for a check. The deciding fact is a known removal of records, not a new strength in a formula.",
+    "stopsWhere": "It gives no expected value when nobody can calculate the effect of the change, such as a new ranking of search results. It also fails when the old record was wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"the same pool needs half the grams\", which is the expected value in the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The paper table, the powder of double strength and the confirmation by the AI tool are all displayed. The extra test of the smallest and largest pool is clearly advice.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows where the expected number comes from and why it is independent: \"You know that number without the page.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It warns that a player who expects the old amount accepts \"a page that still calculates for the old powder\", with twice the chlorine as the result.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It is arithmetic and advice, and it attributes nothing to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed. The text still adds the useful limit that one pool checks one case.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The practical habit is to \"write the new expected answers on paper before you open the app\" when a rule changes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the correct table, the double strength and the equal treatment, and these are the facts that the reasoning needs.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The remark that an AI tool can repeat its own mistake is general knowledge and does not explain a reported finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of a trusted record that a known change moves. Sentence two gives the fact that the table is correct for the old powder, and the strength follows immediately.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "An expected value from an old record plus a known change also settles a dispute about a report after a data move.", "suggestedFix": "" }
+  ]
+}

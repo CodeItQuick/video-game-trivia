@@ -1,0 +1,111 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "If your 240 unchecked test cases need corrections at the same rate as 17 in 78, and the expert corrects five a day, how many days must you plan for corrections?",
+  "inferredObjective": "The player can scale a published error rate to an own test suite and turn it into a time estimate, and does not take passing tests as proof of correct expected results.",
+  "givenInformation": [
+    "All 240 test cases pass, but no expert read their expected results.",
+    "A reviewer corrected 17 of 78 cases of another app that also passed all of them.",
+    "The plan uses that share as a first guess.",
+    "The expert corrects five cases a day after she reads all of them."
+  ],
+  "explanationOnly": [
+    "The app suggests exercises for back pain.",
+    "A wrong exercise gives no error message.",
+    "Patients get the app after the last correction."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "17 of 78 is about 22 percent. That share of 240 is about 52 cases, and 52 at five a day is a little more than 10 days.",
+  "confidence": 0.97,
+  "inferredConcept": "Apply a reference rate, and not a reference count, to a different total to estimate the work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "All 240 test cases pass",
+    "corrected the expected results of 17 of them",
+    "you use its share as a first guess for your app",
+    "she can correct five a day"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The share of wrong expected results is the same as in the published case.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"you use its share as a first guess for your app\"."
+    },
+    {
+      "text": "The time to read the cases does not count as correction time.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The words \"After an expert reads all your cases\" and the question about \"the corrections\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The same number of cases, 17, needs a correction in your app.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The text says that you use the share, and not the count."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "About 52 of the 240 cases need a correction at the published share, and that is just over ten days of work.",
+      "assumptions": ["The published share applies to this app."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The plan states the share, the total and the speed, and they give 10.5 days. No other option is near this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The reviewer corrected 17 cases, and 17 at five a day takes a bit more than three days.",
+      "assumptions": ["The count of corrections does not grow with the number of cases."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The suite has about three times as many cases, and the plan uses the share.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Every test passes, so nothing is there to correct.",
+      "assumptions": ["A passing test has a correct expected result."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The other app also passed all its cases, and 17 of them still needed a correction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No expert saw any of the 240 results, so plan for all of them at five a day.",
+      "assumptions": ["Each case needs a correction."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The speed of five a day is for corrections, and only about a fifth of the cases need one in the plan.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["One case gives no usual share, but you use its share"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The word \"case\" has two meanings in adjacent sentences. \"78 of its cases\" and \"17 of them\" are test cases, and then \"One case gives no usual share\" is the published example. A player first reads \"One case\" as one test case and must go back. The term \"usual share\" is also new at that point, because no sentence names a share before it.",
+      "recommendation": "Use another noun for the published example, such as \"One app does not show what is usual, but you use its share of corrected cases as a first guess\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Patients get the app after the last correction\" adds no fact that the calculation needs.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "reword"
+}

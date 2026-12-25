@@ -1,0 +1,110 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "explanationKey": "cw3CHPZKMZQI",
+      "setup": "An AI tool built an app for one gym. Each night it copies its whole database, and you can put that copy back. Now a second gym uses the app, in the same database. Each page shows a gym only its own members. On Tuesday, gym A signs up 40 people. They pay at a card machine that has no link to the app. At five, gym B deletes its members by mistake. You put back the copy of Monday night.",
+      "question": "What does gym A find in its member list and in the records of its card machine after this repair?",
+      "correctAnswer": "No new members, but the 40 payments",
+      "wrongAnswers": {
+        "a": "The 40 new members, and the 40 payments",
+        "b": "No new members, and no payments",
+        "e": "The 40 new members, but no payments"
+      },
+      "explanation": "A repair that was harmless for one customer can undo the work of another customer who shares the same database. The copy holds both gyms as they were on Monday night, so it also takes the Tuesday members of gym A away. The filter on each page decides what a gym sees, and it does not limit what a copy brings back. The payments stay, because the card machine keeps no data in the app. So 40 people paid, and the app does not know them. Next time a second customer joins, try the repair in a test with two customers, and ask for a way to bring back the data of only one.",
+      "evidence": []
+    },
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "explanationKey": "vcYH6e3xwoTH",
+      "setup": "A blind developer asked an AI coding assistant for a script that makes the table plan of a wedding. She tells you that the plan is wrong. Studies from 2025 describe barriers of blind programmers with such assistants. Two of them are to tell the assistant what they want, and to follow the result across several views. You have her request and the finished plan in front of you. She has time for one question.",
+      "question": "What do you ask her, to find out if one of these two barriers is behind her complaint?",
+      "correctAnswer": "Which guest is at the wrong table, and which table is right?",
+      "wrongAnswers": {
+        "a": "Which part of the request was hard to put into words?",
+        "b": "Does the assistant make the same plan if you ask again?",
+        "e": "Which view of the plan was hard to follow, and for what reason?"
+      },
+      "explanation": "To find where a wish got lost, get the expected result and compare it with each step. If the guest already sits at the correct table in the plan, the trouble started when she followed the result. If the plan has another table and the request does not name the rule, the trouble started in the request. If the request does name the rule, the assistant made the mistake. A question about hard words or a hard view finds an effort, and a hard step can still end well. A second plan shows if the assistant repeats itself, and it does not show what she wanted. In 2025, a task study, a two-week study of 16 screen reader programmers with GitHub Copilot, and 39 interviews described these barriers next to gains in speed and access. The studies did not test this question, so it is practical advice. Next time, ask for one wrong result and the result that the person wanted before you change the request.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-93",
+          "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
+          "grade": "moderate",
+          "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "explanationKey": "IoftnOrKC7Lm",
+      "setup": "By law, a food store must show for each fridge check of the last ten years if the temperature was allowed on that day. An AI tool built the log page. Each check stores the date, the fridge, the temperature and a staff number. When the page opens, it reads the highest allowed temperature and the staff names from the settings of today. You loaded ten years of invented checks. The page was fast, and each line was correct.",
+      "question": "Which event in the next ten years can make an old line of the fridge log wrong?",
+      "correctAnswer": "A new law lowers the highest allowed temperature",
+      "wrongAnswers": {
+        "a": "A move gives one fridge a new place in the settings",
+        "b": "Ten new employees get staff numbers that nobody had before",
+        "e": "A new rule asks the staff for a check every hour"
+      },
+      "explanation": "Ten years bring changed rules, and not only more data. The page judges each old check by the settings of today. After a new law, a check that was allowed on its day can appear as too warm. The page does not show the place of a fridge, so a move changes no line. New employees and checks every hour only add new entries. Your test had ten years of entries but only one set of rules, so it covered the speed and not this change. The page needs the limit that applied on the day of each check. Next time, list which settings can change while old data must stay correct, and change one of them in the test.",
+      "evidence": []
+    },
+    {
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "explanationKey": "69+NOHTjyWSb",
+      "setup": "A request for a bus seat plan grew to 20 lines. Line 4 keeps the wheelchair space free. Line 15 says that no space stays empty. The AI fills the wheelchair space in five of five runs. A new builder writes six other lines from the goal. Her plan keeps the space free in five of five runs, but it separates two families. A colleague says: \"Line 15 caused the fault with the wheelchair space.\"",
+      "question": "Which comparison tests what the colleague says about line 15?",
+      "correctAnswer": "The old request with and without line 15",
+      "wrongAnswers": {
+        "a": "The old request without line 15 and the new request",
+        "b": "The old request and the new request in more runs",
+        "e": "The old request with and without line 4"
+      },
+      "explanation": "A comparison can test one suspect only if nothing else differs between its two sides. The old request with and without line 15 differs in that line alone, so a free wheelchair space without it supports the colleague. The two requests differ in their length, their words and their builder, and more runs only repeat this mix. The old request without line 15 and the new request still differ in all their other lines, so each of them can be the reason. Line 4 is the line that protects the space, and line 15 stays on both sides of that comparison. Next time, when a fresh request removes a fault, remove one suspect from the old request before you name the cause.",
+      "evidence": []
+    },
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "explanationKey": "tYz6KEsp+LmG",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "correctAnswer": "The tool did not know that the crooked walls had to stay",
+      "wrongAnswers": {
+        "a": "The tool did not see that the walls in the photo are crooked",
+        "b": "The tool did not draw the walls in the way that its instructions asked",
+        "e": "The tool did not limit each round to one change"
+      },
+      "explanation": "A tool can see a difference and still correct it in the wrong direction, because the goal says which side is wrong. The instruction in trial 1 names the crooked wall, so the tool saw it. The next page has a straight wall, so the tool also did what the instruction asked. Both trials changed one thing in each round, so the size of the steps does not separate them. What separates them is that the owner wanted the crooked walls, and the request \"Draw this plan\" did not say so. The tool treated a real feature of the castle as a mistake. No study is behind this answer. Next time, tell the tool which odd details are intended before you let it choose what to correct.",
+      "evidence": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "explanationKey": "JPARNnC5walA",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "correctAnswer": "A manager who gets the warning notices the critical flaws",
+      "wrongAnswers": {
+        "a": "A manager who reads the warning trusts the AI less",
+        "b": "A manager who ignores the warning misses critical flaws",
+        "e": "A manager who learns to program needs no warning"
+      },
+      "explanation": "To know that mistakes exist is not the same as to find them. The people in the study got the warning, and they still missed critical flaws. That contradicts the belief that a person who gets the warning also notices the critical flaws. The result does not say how much these people trusted the AI, so lower trust stays possible. It does not contradict that people who ignore a warning miss flaws. It also does not say what people need after they learn to program. The 2025 study asked marketing and sales professionals to judge AI code, and it did not test a backup. Next time, do not stop at a warning. Give the person a step with a result to see, such as one customer that comes back from the backup.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    }
+  ]
+}

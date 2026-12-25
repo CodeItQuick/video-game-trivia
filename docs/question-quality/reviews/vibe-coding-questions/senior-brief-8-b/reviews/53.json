@@ -1,0 +1,86 @@
+{
+  "questionKey": "To6zTfkzO2Bg",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three experiments each remove one of three additions. Which cause of the missing visits agrees with every result?",
+  "inferredObjective": "The player can read the results of removal experiments and recognize a fault that needs two changes at once.",
+  "givenInformation": [
+    "Version 4 showed the visits and version 5 does not",
+    "Version 5 added a login, a color theme and a date format",
+    "The visits return when the login is removed",
+    "The visits return when the date format is removed",
+    "The visits stay hidden when the theme is removed"
+  ],
+  "explanationOnly": [
+    "The app is for a dog salon"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The copy without the login still has the date format and works, and the copy without the date format still has the login and works. So neither one is enough, and both are needed.",
+  "confidence": 0.97,
+  "inferredConcept": "When the removal of either of two factors cures a fault, the fault is an interaction of both.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The visits return without the login, and also without the date format",
+    "Without the theme, they stay hidden"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Each copy lacks exactly one addition and keeps the other two",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "take one addition out of each"
+    },
+    {
+      "text": "The fault gives the same result on each run",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The visits are hidden exactly in the builds that hold both the login and the date format: version 5 and the copy without the theme.",
+      "assumptions": ["The copies differ only by the removed addition"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It predicts all three results correctly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each of the two removals brought the visits back, so each of the two looks guilty.",
+      "assumptions": ["A cure by removal means that the part is enough to cause the fault"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "If each one hid the visits alone, the other one would keep them hidden in both of those copies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The removal of the date format restored the visits, and a format change can break the reading of dates.",
+      "assumptions": ["The date format is enough without the login"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The copy without the login still has the date format, and it shows the visits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The removal of the login restored the visits, and a login commonly limits which records a user sees.",
+      "assumptions": ["The login is enough without the date format"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The copy without the date format still has the login, and it shows the visits.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

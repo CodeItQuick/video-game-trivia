@@ -1,0 +1,100 @@
+{
+  "questionKey": "or7q++MszWua",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four students in a course who use an AI for a program.",
+      "inEvidence": "37 students with ChatGPT, 30 novices with GPT-4o, and engineering students with generated MATLAB code.",
+      "standing": "match",
+      "explanation": "Students who work on generated code are the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two repairs failed, and the error text names a file that nobody knew about.",
+      "inEvidence": "'a task that the AI cannot solve outright'",
+      "standing": "match",
+      "explanation": "Two failed repairs show that the AI did not solve the task directly. The file name is a scenario detail that gives the students something to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Cem hands over the failed program and wants it corrected.",
+      "inEvidence": "'submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault'",
+      "standing": "match",
+      "explanation": "Cem does both parts of the loop: he submits wrong code and asks for a fix. The newer AI changes the receiver of the code and not the behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The loop takes the place of a search for the cause.",
+      "inEvidence": "The loop occurs 'instead of diagnosing the fault'.",
+      "standing": "match",
+      "explanation": "Both set the request for a fix against the diagnosis. Ada, Ben and Dana each look for information about the error, so they are on the other side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the task was one 'that their AI tool could not solve directly'.",
+      "inEvidence": "The boundary has the same limit, and also reports 'repeated prompting instead of independent debugging'.",
+      "standing": "match",
+      "explanation": "The main limit is in the setup. Dana prompts a third time, but she asks for the content of the file and submits no code for a fix, so the loop as the setup defines it does not include her.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Some got into a loop.'",
+      "inEvidence": "Novices 'fall into a loop', moderate grade.",
+      "standing": "match",
+      "explanation": "'Some' is more careful than the claim, and the question only asks which behavior fits the description.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A description of the loop.",
+      "inEvidence": "Observed behavior of novices.",
+      "severity": "none",
+      "explanation": "The question asks who shows the behavior, and does not say what produces it or what it leads to.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Cem is in the loop.",
+      "inEvidence": "The pattern of a group of novices.",
+      "severity": "none",
+      "explanation": "Cem is classified by what he does in the scenario, and not by a rate of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Some' students got into the loop.",
+      "inEvidence": "Novices fell into the loop, with no rate given.",
+      "severity": "none",
+      "explanation": "The setup does not say that all students do this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the failed program stays open.",
+      "inEvidence": "No benchmark difference is reported.",
+      "severity": "none",
+      "explanation": "The question judges the next step of each student, and not the reason for the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is used for students in a course.",
+      "inEvidence": "Students and novices.",
+      "severity": "none",
+      "explanation": "The question keeps the finding with students and does not move it to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

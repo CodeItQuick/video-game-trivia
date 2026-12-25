@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202562635",
+  "questions": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "setup": "In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before. A swim coach wants a spreadsheet for 40 swimmers. He types three lap times for each swimmer. One formula for each swimmer picks the best time, and one last formula adds the 40 best times. He plans one request for the whole spreadsheet, and a friend fears that its chain is too long.",
+      "question": "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A chain of 4 calculations"
+        },
+        {
+          "label": "B",
+          "text": "A chain of 2 calculations"
+        },
+        {
+          "label": "C",
+          "text": "A chain of 161 calculations"
+        },
+        {
+          "label": "D",
+          "text": "A chain of 41 calculations"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "setup": "An AI tool built your app that suggests exercises for back pain. A wrong exercise gives no error message. All 240 test cases pass, but no expert ever read their expected results. In a published case, an app that a clinician built with AI passed all 78 of its cases. A reviewer then corrected the expected results of 17 of them. One case gives no usual share, but you use its share as a first guess for your app. After an expert reads all your cases, she can correct five a day. Patients get the app after the last correction.",
+      "question": "How long do the corrections of the expert take in your plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 days"
+        },
+        {
+          "label": "B",
+          "text": "About 3 days"
+        },
+        {
+          "label": "C",
+          "text": "No time at all"
+        },
+        {
+          "label": "D",
+          "text": "About 48 days"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "setup": "An AI tester sends twelve bug reports about a sign-up page for swimming lessons. You follow four reports by hand, and three of them do not happen. Each of these three says that the Register button does nothing. In their videos, the tester presses the button one second after the page opens, and no form appears. In the other videos, the tester presses it after 20 seconds, and the form opens. You read the page first, and then you press the button. Nobody changed the page.",
+      "question": "What most likely explains why the three faults did not happen for you?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The three reports describe a fault that the tester invented"
+        },
+        {
+          "label": "B",
+          "text": "The button fails in the browser that the tester uses"
+        },
+        {
+          "label": "C",
+          "text": "The button does not work in the first moments of a visit"
+        },
+        {
+          "label": "D",
+          "text": "The page blocks the AI tester, but it accepts a person"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "setup": "A bridge inspector and a developer build a list with an AI tool. The bridge with the highest risk stands on top. The inspector sorts 20 bridges by hand, from wide to narrow cracks, and the app gives the same order. The developer tests that the list opens only with a login, and that saved bridges stay on it. He also reads that the code counts an empty crack size as zero, and this looks normal to him. Inspectors leave the size empty when ice hides a crack. The two never talk about empty sizes.",
+      "question": "Which fault can pass the check of the inspector and the check of the developer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A bridge with a measured wide crack stands below one with a narrow crack"
+        },
+        {
+          "label": "B",
+          "text": "A stranger opens the list of bridges without a password"
+        },
+        {
+          "label": "C",
+          "text": "A bridge with a crack under ice stands near the bottom"
+        },
+        {
+          "label": "D",
+          "text": "A bridge disappears from the list after somebody saves it"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "setup": "A sailing teacher in Boston builds a web page with an AI tool. It converts feet to meters. She works out 80 depths by hand, some of them with half feet, and each result of the page matches. A student in Berlin converts two and a half feet. The page shows 7.62 meters each time that he tries, and 0.76 is correct. His photo of the page shows \"2,5\" in the box. His results for 2 feet and 3 feet are correct.",
+      "question": "Which part did the 80 checks leave out, so that they missed the wrong result of the student?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The formula for depths between two whole numbers"
+        },
+        {
+          "label": "B",
+          "text": "The other ways in which people type a number"
+        },
+        {
+          "label": "C",
+          "text": "The rounding of a long result to two decimals"
+        },
+        {
+          "label": "D",
+          "text": "The result when two people use the page at once"
+        }
+      ]
+    }
+  ]
+}

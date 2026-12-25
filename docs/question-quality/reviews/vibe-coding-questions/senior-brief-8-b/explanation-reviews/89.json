@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8tf7pKpWGpgu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A surplus after two sources are combined can come from items that failed to pair, and each such item shows itself by the half that is missing.",
+    "situation": "A finance clerk matches bank payments to invoices by the exact reference text. The report lists more open items than there are invoices. Each payment and each invoice has a unique reference, and the report keeps items that found no match.",
+    "action": "Open the items that have a payment without an invoice or an invoice without a payment, and compare their references, instead of a search for payments that were booked twice.",
+    "difference": "The task is the reconciliation of money, where the result is a decision about which debts are really open. The deciding fact is a reference that a customer typed differently, not the spelling of a member's name in two club lists.",
+    "stopsWhere": "It misleads when keys repeat inside one source. Extra rows then come from one item that paired many times, and those rows have no empty field.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a row with no partner \"has only half of the data\" and ends with \"look at the rows with an empty field\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 80 names, the 86 rows, the ages and the insurance numbers are those of the setup, and each rejected option is described by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the answer: unique names exclude double partners, the code keeps unmatched rows, and six members with two half rows give 86.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A search for the same name two times finds nothing, because the two spellings differ\" corrects the player who looks for repeated names.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no research: \"No study is behind this answer, because the rule of the join decides it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and so no limit to carry over.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Look at the rows with an empty field before you trust a joined list\" is a concrete check for any later join.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The exact match, the unique names and the kept rows are in the setup. The two spellings are offered as \"a likely reason\" and follow from the same 80 members failing an exact match.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how the join works, which is subject knowledge and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that extra rows can come from \"entries that did not meet\", and the second gives the deciding fact that all 80 names in each list are different.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of unpaired items with a missing half tells a clerk which open payments to inspect.", "suggestedFix": "" }
+  ]
+}

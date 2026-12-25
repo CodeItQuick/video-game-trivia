@@ -1,0 +1,26 @@
+{
+  "explanationKey": "euZTfRbzkaLO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Give a tool work whose result you can compare with something that you know is correct. An easy look is not a reason to trust it.",
+    "situation": "An archive wants an AI to transcribe old handwritten letters. Volunteers already transcribed and proofread 200 letters in German. Nobody at the archive reads the Hungarian letters, which are shorter and have clearer handwriting. The archive can start with one group.",
+    "action": "Start with the German letters and compare the AI text with the 200 proofread ones. Leave the Hungarian letters until somebody can check them, although they look easier.",
+    "difference": "The task is to pick material for a transcription, not a page for a beginner to build. The deciding fact is the existing proofread text in one language, and there is no calculation or private data.",
+    "stopsWhere": "It gives weak advice when the known results cover only ordinary cases. A match on them does not show faults in a rare case, such as a new pay rule next month.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The explanation says that Petra \"can enter each slip and compare the amounts\", which is possible only for the pay before tax.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the slips, the tax, the bus times and the allergies, and each is in the setup and in an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is concrete: the 40 slips hold the inputs and the correct pay before tax, the rules are the same, and the comparison needs no knowledge of code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The pay after tax is the near neighbor of the key. \"The slips do not show the tax, so she has no correct amount\" says why it fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a question to ask before a first project: what the builder can compare the result with.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The slip contents, the unchanged rules and the bus company that tells only its drivers are given. That a page can expose private data unseen is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening asks for \"something correct to compare the result with\", and the second sentence shows that the slips are that thing.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a known correct result decides which letters an archive gives to an AI first, against the appeal of the easier ones.", "suggestedFix": "" }
+  ]
+}

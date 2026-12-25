@@ -1,0 +1,7 @@
+{
+  "questionKey": "To6zTfkzO2Bg",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives describe a fault that needs two changes at once, found from copies that each lack one change. The player goes from the results of the three copies back to the cause, so the text tests this diagnosis.",
+  "flags": []
+}

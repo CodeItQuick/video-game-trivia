@@ -1,0 +1,26 @@
+{
+  "explanationKey": "fUBbxvnvwNTL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A repeated procedure is only safe when each run starts from the result of the run before it, so one successful run does not prove it.",
+    "situation": "An operator raises a memory limit directly on a running server, and the service recovers. A week later a scheduled job rebuilds the server from a stored template, and the service fails for lack of memory again.",
+    "action": "Put the new limit into the template, then rebuild twice and check that the limit is still there.",
+    "difference": "Nobody follows written notes or uploads files. The task is to make a server setting last, and the deciding fact is that an automatic rebuild reads a template that never got the change.",
+    "stopsWhere": "It gives no advice when two people change the same source at the same time. Both start from the latest result, and one can still overwrite the other.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Nobody put her Monday work there\" states the same gap as the marked answer: the edited files never reach the shared folder.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the shared folder, Monday, Tuesday, the phone number and the address, which the player sees. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the mechanism: a new download, an old file under the edit, and then \"put the old phone number online with it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the browser copy, it says that a stored page shows \"an older page as a whole\", while \"The new address is visible, so the page is new\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so nothing can be mistaken for a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"let a second person make two changes from your notes on two days, and check that both are still there\" is a concrete test of a procedure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The second download follows from \"she follows the same notes\" and the first step in the setup. The missing return to the folder is the gap that the player must infer, not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, and the causes given are about how files and pages work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that \"each change must start from the result of the last one\". Sentence two gives the deciding fact, the new download on Tuesday.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea also explains a server setting that disappears after a rebuild from a template, where no person repeats any notes.", "suggestedFix": "" }
+  ]
+}

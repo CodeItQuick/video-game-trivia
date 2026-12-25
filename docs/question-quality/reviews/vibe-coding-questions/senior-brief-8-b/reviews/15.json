@@ -1,0 +1,39 @@
+{
+  "questionKey": "3vxrBxVWx4L+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A form puts messages on a list, and a separate mail program that takes them off is stopped. Only the form gets a new error for a failed add. What does the next visitor see, and where does the message end up?",
+  "inferredObjective": "The player follows a message through two separate steps and sees that a fix in the first step does not repair or report a failure in the second.",
+  "givenInformation": [
+    "The form adds a message to the list and then says \"Thank you\"",
+    "A second program takes messages from the list and mails them",
+    "The second program stopped on Friday and nobody noticed",
+    "The change on Monday touches only the form",
+    "The new error shows only if the add to the list fails"
+  ],
+  "explanationOnly": ["The business is a locksmith"],
+  "selectedAnswer": "C",
+  "selectedReason": "The add to the list still works, so the form says \"Thank you\". The program that empties the list is still stopped, so the message waits there.",
+  "confidence": 0.97,
+  "inferredConcept": "A success message at a handover confirms only the handover, not the work that comes after it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the AI tool changes only the form", "shows an error if it cannot add a message to the list", "The second program stopped on Friday"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The second program is still stopped when the visitor sends the message", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The list in the database still accepts messages while the second program is stopped", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The office never gets the mail, so from its side the message is gone although the visitor saw a thank-you.", "assumptions": ["A message that is not mailed is lost"], "contradictsScenario": true, "standing": "wrong", "reason": "Only the second program takes messages from the list, and it does not run. The message is still in the database.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The fix added an error, and the delivery is broken, so the visitor now learns about the fault.", "assumptions": ["The form can see that the mail program stopped"], "contradictsScenario": true, "standing": "wrong", "reason": "The error depends only on the add to the list, and that add succeeds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each part does what the setup says: the form adds and thanks, and nothing collects.", "assumptions": ["Nobody restarted the second program"], "contradictsScenario": false, "standing": "defensible", "reason": "The add works, and the only program that removes messages is stopped.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A form that reports a failure can also undo the entry, as a transaction does.", "assumptions": ["The add fails or the form rolls it back"], "contradictsScenario": true, "standing": "wrong", "reason": "No add fails here, and the setup gives the form no step that removes a message.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

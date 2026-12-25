@@ -1,0 +1,7 @@
+{
+  "questionKey": "BeISptYSfCSQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the one question whose answer separates a gap in the request from a wrong reading of the result. The reviewer states it more generally, as expected against actual, and also permits that neither barrier is the cause. The player picks an action under a limit, \"She has time for one question\", so practical-application fits. The setup gives the two barriers from the studies, so no knowledge of a study is necessary.",
+  "flags": []
+}

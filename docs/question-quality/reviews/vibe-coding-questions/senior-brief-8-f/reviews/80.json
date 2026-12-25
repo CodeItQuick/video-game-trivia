@@ -1,0 +1,111 @@
+{
+  "questionKey": "/00xqpQeM2jR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Learners who had to explain the code failed less often when they later worked without the tool. Which advantage can you expect from that step in your own project?",
+  "inferredObjective": "The player transfers a result to a new project and claims only the outcome and the people that the experiment covered.",
+  "givenInformation": [
+    "Half of the learners had to explain the code before they could go on",
+    "The apps of both groups worked equally well",
+    "Without the tool, 77 percent of the free group and 39 percent of the explaining group failed a maintenance task",
+    "Your learners build a ticket shop with the same step",
+    "One day the tool is closed, and a price must change"
+  ],
+  "explanationOnly": [
+    "The year of the experiment",
+    "The idea that an explanation builds a mental model of the code"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The experiment measured whether the people who built the app could maintain it with the tool closed. The explaining group failed about half as often, which matches this benefit.",
+  "confidence": 0.95,
+  "inferredConcept": "Apply an experimental result only to the outcome that it measured and to the people who had the treatment.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Then the tool was closed, and each learner got a maintenance task",
+    "In the free group 77 percent failed, and in the other group 39 percent",
+    "The apps of both groups worked equally well"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The builders of the shop are the learners who did the explaining step.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A price change is a maintenance task of a similar kind.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "A small change to existing code is ordinary maintenance."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The explanations stay with the project and help a person who joins later.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that 'each learner got a maintenance task', so the experiment tested only people who built the app."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If more people can change the price without the tool, the repair of the shop takes less time.",
+      "assumptions": [
+        "Ticket sales stop while the tool is closed"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The experiment measured failed tasks and no hours, and a closed coding tool does not stop a running shop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The same step with the same type of person led to more successful maintenance without the tool.",
+      "assumptions": [
+        "The result transfers to this project"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the outcome, the condition and the people of the experiment.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People who explain code look at it more closely and can see faults earlier.",
+      "assumptions": [
+        "The explaining group built better apps"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The apps of both groups worked equally well, so the experiment shows no advantage at release.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A team that understands its code can teach a new person, and the condition without the tool is the same.",
+      "assumptions": [
+        "Understanding passes to people who did not do the step"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "New people did not explain the code, and the experiment did not test them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words 'new members' do not say what these people join. The setup names learners and a ticket shop, but no team, so a player can also think of members of the shop.",
+      "recommendation": "Write 'More people who join the team later and can change the shop without the tool', or name the group in the setup."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "1tltwfBFIlky",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to group changes into too few test rounds. The reviewer adds the rule for the grouping, that two changes to the same behavior stay apart. The question asks for exactly this plan, with three additions and two rounds.",
+  "flags": []
+}

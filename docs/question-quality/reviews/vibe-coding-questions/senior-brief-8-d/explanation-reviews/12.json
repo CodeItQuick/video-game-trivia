@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vcYH6e3xwoTH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Get one concrete expected result and compare it with each step between the wish and the outcome. The first step that does not agree with it is where the fault started.",
+    "situation": "A finance team says that the monthly revenue report is wrong. The number passes from an order export to a currency conversion and then to a chart. An engineer can open the output of each stage, but does not know which stage to repair.",
+    "action": "Ask for one order with the amount that finance expects. Follow this order through the export, the conversion and the chart, and repair the first stage that shows a different amount.",
+    "difference": "The task is to find a faulty stage in a data pipeline, not to choose an interview question about an accessibility barrier. The deciding fact is the first stage output that differs, not whether a request names a rule or a person misread a view.",
+    "stopsWhere": "It gives no advice when nobody can say what the correct result is, for example for a forecast. It also does not help when the steps between are not visible.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It tells the player to \"get the expected result and compare it with each step\". The question about the wrong guest and the right table gets exactly that result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The guest, the table, the plan and the request are in the question. The hard words, the hard view and the second plan are the wrong answers, and none has a letter. The study details support the barriers in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Three conditions show what the answer separates: a correct table in the plan, a rule that the request does not name, and a rule that the assistant broke.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The hard view repeats a barrier of the setup, so it attracts players. The text says that such a question \"finds an effort, and a hard step can still end well\", so it does not connect the barrier to the complaint.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says what the studies described, and then \"The studies did not test this question, so it is practical advice.\" The barriers and the gains in speed and access agree with the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the task study, the two weeks, the 16 screen reader programmers with GitHub Copilot and the 39 interviews. These are the limits in the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action for work: ask for \"one wrong result and the result that the person wanted\" before a change of the request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the request and the plan are in front of the player. The explanation puts the unknown states of both in conditions with \"If\", so it adds no fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that studies described the barriers and gives no cause for them. The reasons in the text are about the diagnostic question.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the general idea of a comparison with each step. Sentence two applies it to the finished plan that the player has. The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The kind is new-situation. The comparison of one expected result with each step finds the faulty stage of a report pipeline.", "suggestedFix": "" }
+  ]
+}

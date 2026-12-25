@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/s+gd8H/dUNJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Extra candidates improve a result only when the selection can see the quality that matters. If it cannot, the pick is random for that quality.",
+    "situation": "A company gets many job applications for a support role that needs fluent Spanish. The recruiter plans to advertise more widely to double the number of applicants. The shortlist uses only the layout of the CV, and no step asks about or tests Spanish.",
+    "action": "Add a short Spanish call to the selection before money goes to more advertisements, because a larger pool does not raise the share of Spanish speakers on the shortlist.",
+    "difference": "The task is the hiring of people from a pool, not the generation of copies of one app. The deciding fact is a missing language test, not a data loss that shows only after a restart.",
+    "stopsWhere": "It gives the wrong advice when the visible trait is linked to the hidden one. If broken apps also tend to look worse, a pick by look does lower the fault rate.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The pick is then like a blind draw, and about four in ten museums still get a broken app\" is the marked answer with its rate.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the designer, the look, the museums and the three apps that the player sees. The words \"this key\" are author language, but they do not refer to an unseen fact or to a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: broken apps look the same as correct ones, and the designer picks by look.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It concedes that three broken apps in a row are rare, then shows that a correct app among the three does not help if the pick cannot find it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study supports this key, because it follows from the ten runs and the way of the pick\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"add the check that finds the known fault, here a restart, before you pay for more tries\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Four broken of ten, the identical screens and the missing restart are all in the setup. \"Four in ten museums\" is a calculation from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"More tries help only if something tells the good results from the bad ones\", and the second sentence applies the scenario's failure rate to the three apps. The indistinct look follows directly, and no study or history comes first.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that selection must see the wanted quality decides what to do in a hiring process.", "suggestedFix": "" }
+  ]
+}

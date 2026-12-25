@@ -1,0 +1,26 @@
+{
+  "explanationKey": "M16lecnonNJR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The number of parts in a job is not the length of its longest line of dependent parts. A limit on chain length applies only to the dependent line.",
+    "situation": "A release has 30 database migration scripts. Each script changes its own table and needs only the backup that runs first. Each script takes 5 minutes, the server can run all of them at once, and the maintenance window is 20 minutes. A manager says that 30 scripts cannot fit in the window.",
+    "action": "Find the longest dependent line, which is the backup and then one script. Run the scripts at the same time, and compare that short line with the window instead of the total of 30 scripts.",
+    "difference": "The task is to schedule work in a time window, not to judge if a test result applies to a spreadsheet. The deciding fact is that the scripts need only the backup and can run at once, not which cells a formula reads.",
+    "stopsWhere": "It gives the wrong advice when the total amount matters, for example when the server can run only one script at a time. Then 30 independent scripts still take 30 turns.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says \"the longest chain has two calculations\", which is the marked answer, and no sentence supports another length.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 40 best times, the last formula, the friend's fear and the numbers 41, 161 and 4 are all on the screen. Answers are named by their number and not by a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the two steps: \"the last formula uses the 40 best times, and each best time uses only typed numbers\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked 41 reads that this number \"counts all formulas\" and that the 40 formulas \"stand side by side\". The sentence about 4 is less exact, because three typed times plus both formulas make five, but 4 is not the strongest wrong answer.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The chain count is reasoning about the swim spreadsheet, and the finding is tied to \"The 2026 test\". The shortfall against professional standards is in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 18 agents and the finance spreadsheets, and it tells the player to check the swim spreadsheet because of them.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action before a split: \"count how many results depend on each other\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The 120 typed times follow from 40 swimmers with three times each, and the structure of the formulas is in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the agents did worse on longer chains. It only reports the test and its setting.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one separates the size of a job from its longest chain, and sentence two gives the deciding fact about what each formula reads.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between total parts and dependent parts also decides if independent migration scripts fit in a maintenance window.", "suggestedFix": "" }
+  ]
+}

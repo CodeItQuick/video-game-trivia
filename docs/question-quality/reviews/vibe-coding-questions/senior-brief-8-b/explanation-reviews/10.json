@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sw1LAp5AOTzC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To find a cause, compare the cases that agree with the case that differs, and keep only an explanation that touches the differing case alone.",
+    "situation": "An import of 400 customer addresses works, except for nine rows that the mail service rejects. All rows have the same columns and the same country. The nine rejected rows are the only ones with a postal code that starts with zero, and the file passed through a spreadsheet.",
+    "action": "Look at what the spreadsheet does to a leading zero, and drop causes that touch all 400 rows, such as the country or the column order.",
+    "difference": "One system rejects damaged data, and no request with two readings exists. The deciding fact is a property of the rejected rows, and not a rule that somebody left out.",
+    "stopsWhere": "It gives no advice when the failure is random, because the same case then passes one time and fails the next time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says \"The request did not say how often the free distance applies\", which is the marked answer in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each trip and price that it uses is displayed: 150 km for $100, three days with one price, and 160 km in two days. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates both readings: free km for each day leave nothing extra to pay, and free km for the whole trip leave 60 km for $60.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the start of a second day, it says that both people enter the number of days and that the trip of three days has one price. So that gap cannot make the prices differ.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the agreeing cases with the differing one, and to \"write the missing rule into the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two readings are deductions from the displayed prices. The entry of the number of days is in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause of one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence tells the player to look for a rule that matters only in the differing case. The second applies it to the deciding trip of 160 km in two days.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of agreeing and differing cases also finds the damaged postal codes in an import, where no request is ambiguous.", "suggestedFix": "" }
+  ]
+}

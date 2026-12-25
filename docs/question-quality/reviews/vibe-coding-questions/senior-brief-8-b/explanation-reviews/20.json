@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XDOkonYADAh4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Agreement between two results is a check only if one of them was known before and has a separate source. Results that share an origin can share a mistake.",
+    "situation": "An AI writes a function for shipping fees and also writes its unit tests from the same ticket. All tests pass. The ticket has an unclear sentence about islands, and the carrier publishes a price table.",
+    "action": "Do not count the green tests as proof. Take some prices from the table of the carrier and compare the function with them.",
+    "difference": "The task is to decide if passing tests permit a merge. The deciding fact is that the tests and the code come from one ticket, and not that two apps show one amount.",
+    "stopsWhere": "For a problem with no known answer, such as a new forecast, nobody has a value from before. There, two methods that are truly independent still give some support, and the strict \"only\" of the principle rejects it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The analysts held a known value next to the result of the AI\" and the colleague has two new results, so she still needs an amount from outside the apps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed request, the two apps and the three other options. The 22 analysts and the year are details of the research finding, which this check permits.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the outside amount matters: both apps follow her request, so a mistake in it \"can give the same wrong amount two times\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A request from another person looks independent. The text says that it gives \"more results from apps, and still no value that she already knows\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study part is limited to what the analysts did, and \"It describes what they did, and not how well it worked\" keeps the general rule apart from the finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2024, the 22 analysts and the tool, and the setup calls the study small. The second study with 8 users changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time two apps agree, ask which number you knew before you opened them\" is a habit for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one request, the two apps and the known values are in the setup. The bank deposits are an example of a possible source, and the answer does not depend on them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the analysts compared with known values. The shared mistake is a statement about the two apps and not about the finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the condition that makes agreement a check, and the second sentence gives the known value that the analysts had. The details of the study come late.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The principle decides what to do with tests and code that come from one ticket, a different task from a comparison of two apps.", "suggestedFix": "" }
+  ]
+}

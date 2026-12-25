@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SB+qOUbRosk7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "More repetitions of one check add no knowledge about the things that the check does not look at.",
+    "situation": "Five reviewers each read the text of a contract form for spelling errors and find none. Nobody compared the amounts in the form with the price list. The form goes to customers tomorrow.",
+    "action": "Do not ask a sixth person to read for spelling. Ask one person to compare the amounts with the price list before the form goes out.",
+    "difference": "The task is to choose the next review step for a document, and not to estimate a number of repairs. The deciding fact is that no reviewer compared the amounts, and not a success rate from a test.",
+    "stopsWhere": "It gives no advice when the check itself is unreliable. If one reader often misses spelling errors, a second reader of the same kind does add knowledge.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It tells the player to plan \"a little under half of your 20 apps, which is about nine\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 apps, the eight colleagues and the shares of the test are in the setup, and the rejected numbers one, four and eighteen are all displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the number to the test result, where about half of the tasks gave an app that did its job \"although almost all apps built\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that one app is the number to expect \"if a clean build means a working app\", and it already said that a build does not show this.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the test\" marks the finding, and \"So plan a repair\" marks the advice. The finding is not larger than the 48 to 58 percent of the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names OpenHarmony Bench, the year 2026 and the eight models, and it warns that \"other systems and models can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear and does not depend on the benchmark: \"count the kinds of checks that passed, and not the people who ran them\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that nobody used an app on a phone and that the colleagues only repeated the builds.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what a build can show, which is knowledge of software. It does not say why the models made apps that failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are both general: one about a repeated check, and one about what a build shows. The facts that decide the number, about half of the tasks with a working app and no phone test of the 20 apps, come only after them.", "suggestedFix": "Join the first two sentences, and make the second one the fact of the case: nobody used one of the 20 apps, and only about half of the tasks in the test gave an app that did its job." },
+    { "check": "transfers", "passes": true, "reason": "The idea about a repeated check also decides the next review step for a contract form that five people read only for spelling.", "suggestedFix": "" }
+  ]
+}

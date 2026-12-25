@@ -1,0 +1,7 @@
+{
+  "questionKey": "jwzFXjw2k0/k",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks which fact about the goal was missing when the tool directed itself. The reviewer calls it unstated intent, with the wanted crooked walls as the missing fact, so the concept and the task agree. The answers are four causes for a known bad result, which is a diagnosis. The instruction \"Straighten it\" and the straight wall on the next page rule out causes on substance, and the player still has to infer what the tool did not know.",
+  "flags": []
+}

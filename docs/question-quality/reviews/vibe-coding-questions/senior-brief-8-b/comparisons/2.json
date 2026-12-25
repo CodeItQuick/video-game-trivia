@@ -1,0 +1,7 @@
+{
+  "questionKey": "nXw7qEYEs1KN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the check that makes two offline changes to one count meet. The reviewer describes a test that reproduces concurrent offline edits and reads the result after they synchronize, which is the same task in wider words. The player chooses an action within a limit of ten minutes and four bottles, so practical application fits. Each wrong check lacks one condition of tonight, and the player must reason about which one matters.",
+  "flags": []
+}

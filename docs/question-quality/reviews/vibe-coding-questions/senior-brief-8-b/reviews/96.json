@@ -1,0 +1,49 @@
+{
+  "questionKey": "It6TryjS/5kc",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI keeps changing forms while you are away, and its log has numbers but no times. What do you write down so that note and log together identify every form with an open check?",
+  "inferredObjective": "The player can record a review state that stays valid while the reviewed items continue to change.",
+  "givenInformation": [
+    "The AI can change a form many times, also during breaks",
+    "The log has a number and a form for each change, and no time",
+    "Each form is compared with a paper original",
+    "A changed form needs a new check",
+    "The reviewer forgets which checks are open"
+  ],
+  "explanationOnly": [
+    "The clinic and the number of forms"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "For each form, a higher number in the log than in the note means a change after the check. A form that is not in the note was never checked. The two cases cover every open check.",
+  "confidence": 0.95,
+  "inferredConcept": "Record the version that was reviewed for each item, so that a later version shows that the review is out of date",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "also during your breaks",
+    "A log gives the number and the form of each change, but no time",
+    "A changed form needs a new check"
+  ],
+  "assumedKnowledge": [
+    "Change numbers rise in the order of the changes"
+  ],
+  "assumptions": [
+    { "text": "The change numbers increase in order", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The note covers all checked forms, so a missing form is an unchecked form", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only which forms changed during the break", "answer": "B", "removedByText": true, "resolvedBy": "The words \"which forms need a check\" and \"which checks are open\" include the checks that were open before the break" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It ties each check to a version, so the log answers the question for each form.", "assumptions": ["Numbers are in order"], "contradictsScenario": false, "standing": "defensible", "reason": "It finds forms changed after a check and forms never checked.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each later entry in the log is a change from the break, so those forms need a check.", "assumptions": ["No check was open when the break started"], "contradictsScenario": false, "standing": "edge-case", "reason": "It loses the checks that were still open before the break.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is a direct list of the open work, and the log adds the rest.", "assumptions": ["The log shows which changes came during the break"], "contradictsScenario": true, "standing": "wrong", "reason": "The log has no time and the note has no number, so changes during the break cannot be separated from older ones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All forms outside the list are open, and the log shows changes to the others.", "assumptions": ["The log shows if a change came after the check"], "contradictsScenario": true, "standing": "wrong", "reason": "Without a number or a time, a change before the check looks the same as a change after it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

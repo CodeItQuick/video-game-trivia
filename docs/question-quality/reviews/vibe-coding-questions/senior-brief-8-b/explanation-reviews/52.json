@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AE0fXCC4X4ky",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When changes must share a test, combine those that cannot cause the same fault, and separate those that can.",
+    "situation": "A shop has two weeks for trials on its live site. It wants to try a new price display, a new discount text and a new font on the help page. The price display and the discount text can both change the number of sales. The help page has its own measure, the number of support calls.",
+    "action": "Try the price display and the help page font in week one, and the discount text in week two, so that a change in sales has one new candidate in each week.",
+    "difference": "The task is to plan trials that measure the behavior of customers, and not to find a defect. The deciding fact is which business measure each change can move, and not which code keeps a score.",
+    "stopsWhere": "It gives no advice when all changes touch the same thing and there are too few rounds. Then the person needs a smaller scope or a way to switch each change off.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the countdown with the judges and leaves the saved scores for round two, as the marked plan does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses only the three additions and the two rounds of the setup, and it describes each rejected plan by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces both rounds: a wrong score in round one \"points to the judges\", and one that first appears in round two \"points to the saved scores\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It names the attraction of a separate round for the countdown, and says that this \"leaves the two suspects together\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It claims no research result: \"No study supports this key, because it follows from what each addition touches\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"list what each addition touches before you decide which ones share a test\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says which additions change the score and that the countdown \"touches no score\". The word \"easy\" for the countdown is a comment, and the argument does not depend on it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains suspects in the scenario, and it has no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule for changes that share a test. The second gives the deciding fact, that judges and saved scores both change how the score is kept.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same grouping rule decides which trials a shop can run in the same week.", "suggestedFix": "" }
+  ]
+}

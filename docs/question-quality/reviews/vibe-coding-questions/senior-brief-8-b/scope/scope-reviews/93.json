@@ -1,0 +1,100 @@
+{
+  "questionKey": "rKNokzLE+Upj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer with a large app in 283 sessions, and a colleague with a project of several pages",
+      "inEvidence": "An experience report of 283 sessions by one developer, and chat sessions from 899 developers",
+      "standing": "match",
+      "explanation": "The setup names the single developer. The colleague is another builder who works with AI chats, as the developers in the claim do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleague will go from the present chat to a next chat",
+      "inEvidence": "\"agents lost coherence across sessions until project knowledge was written down\"",
+      "standing": "match",
+      "explanation": "The correct answer concerns the start of a new session, which is the studied change. The old name inside one long chat is drift within one conversation, which the boundary excludes, and only wrong answers use it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The next chat keeps track of the pages",
+      "inEvidence": "Agents keep coherence about the project",
+      "standing": "match",
+      "explanation": "The current list of pages is one piece of project knowledge, and to keep track of it is a case of coherence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Written facts help a new session to know the project",
+      "inEvidence": "Coherence was lost until the knowledge was written down",
+      "standing": "match",
+      "explanation": "Both go from written knowledge to a session that keeps track.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"a report by one developer who built a large app\"",
+      "inEvidence": "One experience report, 108,000 lines, 70 days of part-time work",
+      "standing": "match",
+      "explanation": "The setup shows that the source is one person and one large app. The player can see how narrow the support is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which conclusion \"gets support from this report\"",
+      "inEvidence": "Moderate grade, one report",
+      "standing": "match",
+      "explanation": "The question asks for support and not for proof. This softens the word \"needs\" in the answer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"My next chat needs the list to keep track of the pages\"",
+      "inEvidence": "In one build, coherence was lost until the knowledge was written down",
+      "severity": "minor",
+      "explanation": "\"Needs\" predicts an effect of the list from one report without a comparison. The question asks only for support, and a player would do the same with the exact finding: give the list to the next chat.",
+      "suggestedFix": "Change the correct answer to \"My next chat will probably need the list to keep track of the pages\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about the next chat of one colleague",
+      "inEvidence": "An experience of one developer and logs of many",
+      "severity": "none",
+      "explanation": "The question asks which conclusion the report supports, so it does not present the result as certain for the colleague.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"New sessions lost track of the project until he wrote its facts in files\"",
+      "inEvidence": "\"agents lost coherence across sessions until project knowledge was written down\"",
+      "severity": "none",
+      "explanation": "The setup repeats the finding in the past tense, for one project, and adds no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The old page name in the present chat gets no confirmed cause",
+      "inEvidence": "Drift within one conversation is outside this claim",
+      "severity": "none",
+      "explanation": "The answer that blames the 200 messages is wrong, so the question refuses the unsupported diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One report is a support for a conclusion about another project",
+      "inEvidence": "One 108,000-line build, plus logs of developers who keep plans in files",
+      "severity": "none",
+      "explanation": "The setup keeps the source visible as one developer, and the question does not extend the result to all tools or all projects.",
+      "suggestedFix": ""
+    }
+  ]
+}

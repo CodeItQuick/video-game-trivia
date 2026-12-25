@@ -1,0 +1,7 @@
+{
+  "questionKey": "H9pjwQQagecg",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a line that copies the present state from a line that stays true. The reviewer states it as the instruction that goes stale after a known change, which is the same skill in the form of the question. The text tests it: \"at North and South\" is a present list, and \"Each rental starts at one station\" is a rule that only resembles one. Conceptual understanding fits, because the player shows where the idea of a stale note applies and where it stops. The player needs only the stated facts and simple knowledge of a database.",
+  "flags": []
+}

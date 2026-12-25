@@ -1,0 +1,98 @@
+{
+  "questionKey": "IqR3PDzypWgF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "All 20 generated apps build. From the published rates, about how many will turn out not to do their job on a phone?",
+  "inferredObjective": "The player can apply a known rate of working apps to a plan, and does not let more successful builds lower the estimate.",
+  "givenInformation": [
+    "At least 95 of 100 tasks gave an app that built",
+    "48 to 58 of 100 tasks gave an app that did its job",
+    "The same kind of model made 20 apps, and all of them build",
+    "Eight colleagues repeated the builds with no error",
+    "Nobody has used an app on a phone"
+  ],
+  "explanationOnly": [
+    "The name OpenHarmony",
+    "The year of the test"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Of about 95 to 100 apps that build, 48 to 58 work. So roughly 40 to 50 percent of apps that build fail, which is 8 to 10 of 20. Only 9 is in that range.",
+  "confidence": 0.95,
+  "inferredConcept": "Estimate from the base rate of the outcome that matters, and ignore repeated evidence about a different outcome.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Only 48 to 58 of 100 tasks gave an app that did its job",
+    "All 20 build with no error",
+    "Nobody has used an app on a phone"
+  ],
+  "assumedKnowledge": [
+    "A repeated build gives no new evidence about behavior on a phone"
+  ],
+  "assumptions": [
+    {
+      "text": "The 20 apps resemble the apps of the test, so its rates apply",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "You use one of these models for 20 apps of the same kind"
+    },
+    {
+      "text": "Each app that does not do its job needs a repair",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The apps passed many builds, so they are better than average and a fifth is a careful reserve.",
+      "assumptions": ["Repeated clean builds reduce the rate of apps that do not work"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nearly all apps of the test built too, and about half still failed, so clean builds barely move the rate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "At most 5 of 100 tasks failed in the build, which is one app of 20.",
+      "assumptions": ["The build rate is the rate that matters on a phone"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It uses the build failures, and all 20 apps already passed that step.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nobody tried an app on a phone, so nearly every one will need some work at first contact.",
+      "assumptions": ["Untested apps nearly always fail"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "In the test about half of the apps did their job, far more than 2 of 20.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The test gives a failure rate near 45 percent for apps that build, which is about 9 of 20.",
+      "assumptions": ["The rates of the test carry over"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number inside the range of 8 to 10 that the data gives.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["of the same kind"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"20 apps of the same kind\" does not say if the apps are like each other or like the apps of the test. The estimate depends on the second meaning, though no answer fits better under the first.",
+      "recommendation": "Write \"20 apps like those in the test\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,38 @@
+{
+  "questionKey": "R/gs88KU83Mz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The dentist calls a patient new after three years without a visit. The app calls a patient new when it has no visit on record since January 2024. Which of four patients gets a different label from each?",
+  "inferredObjective": "The player applies two definitions of the same word to concrete cases and finds the case where they give different results.",
+  "givenInformation": [
+    "The dentist treats a patient as new after three years without a visit",
+    "The app treats a patient as new if its records hold no earlier visit",
+    "The records start in January 2024 and older visits are only on paper",
+    "The date is March 2026"
+  ],
+  "explanationOnly": ["The dentist did not explain the word to the AI tool"],
+  "selectedAnswer": "C",
+  "selectedReason": "A visit in May 2023 is less than three years before March 2026, so the dentist does not call the patient new. The visit is before January 2024, so the app has no record of it and calls the patient new.",
+  "confidence": 0.98,
+  "inferredConcept": "An unexplained domain term gets a different meaning in the software, and a boundary case shows the difference.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["new again after three years without a visit", "The records start in January 2024", "It is now March 2026"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The app sees no visit from before January 2024", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The three years count back from March 2026", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app misses the visit from 2019 because it is only on paper, so the app has incomplete data on this patient.", "assumptions": ["Missing data alone makes the two labels differ"], "contradictsScenario": true, "standing": "wrong", "reason": "Almost seven years passed, so the dentist also calls the patient new. Both agree.", "resolvedBy": "" },
+    { "answer": "B", "argument": "There is a gap of six years between the visits, and the app does not know the first one.", "assumptions": ["The old gap still counts in March 2026"], "contradictsScenario": true, "standing": "wrong", "reason": "The visit in May 2025 is recent and on record, so neither of them calls the patient new.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The visit is recent enough for the dentist and too old for the records of the app.", "assumptions": ["Paper visits are not in the app"], "contradictsScenario": false, "standing": "defensible", "reason": "Two years and ten months is below three years, and May 2023 is before the start of the records.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Almost two years passed since the only visit, so a person can expect a different treatment of this patient.", "assumptions": ["Two years are enough for the dentist"], "contradictsScenario": true, "standing": "wrong", "reason": "The visit is on record and is less than three years old, so both say that the patient is not new.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

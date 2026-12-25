@@ -1,0 +1,38 @@
+{
+  "questionKey": "BEoANcgm8067",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "All picture labels are useless, and you can correct only a few. Which ones stop a screen reader user from an order?",
+  "inferredObjective": "The player can put accessibility repairs in order by the task that they block, and does not trust a check that only looks for the presence of a label.",
+  "givenInformation": [
+    "Each label is the word \"image\", and the automatic check passes.",
+    "Each tea has its name and price as text below the picture.",
+    "The basket buttons are pictures with no other text.",
+    "Screen reader users must be able to order today, and there is time for a few labels."
+  ],
+  "explanationOnly": ["The automatic check passes", "An AI tool built the page"],
+  "selectedAnswer": "A",
+  "selectedReason": "A screen reader says only \"image\" for the pay, remove and empty buttons, so the visitor cannot tell them apart. The tea pictures have text beside them that gives the necessary facts.",
+  "confidence": 0.97,
+  "inferredConcept": "With limited time, repair first the fault that blocks the main task and has no alternative.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["are pictures with no other text", "Each tea has its name and price as text below its picture", "must be able to order today"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "A visitor uses the basket to complete an order.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The time is enough for the three button labels.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three identical spoken buttons, one of which pays and one of which empties the basket, block the order.", "assumptions": ["The order goes through the basket"], "contradictsScenario": false, "standing": "defensible", "reason": "These pictures are the only ones in the setup with a necessary function and no text that replaces the label.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each visitor meets the front page first, so its labels reach the most people.", "assumptions": ["Reach matters more than the order"], "contradictsScenario": true, "standing": "wrong", "reason": "The goal is an order today, and these photos do not repair the buttons that pay.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The best teas give most orders, so a good description of them helps most buyers.", "assumptions": ["The tea picture is the only source of the product name"], "contradictsScenario": true, "standing": "wrong", "reason": "The name and the price are already text below each tea, and the pay button stays unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One good label on each page spreads the short time over the full visit.", "assumptions": ["One label on a page makes the page usable"], "contradictsScenario": true, "standing": "wrong", "reason": "In the basket, two of the three buttons keep the label \"image\", so the risk of a wrong press stays.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

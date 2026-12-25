@@ -1,0 +1,111 @@
+{
+  "questionKey": "c1WEaNz+FU8B",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "How many calculations in the swim spreadsheet depend on each other in a row, so that you can hold that number against the threshold of the test?",
+  "inferredObjective": "The player can tell the depth of a dependency chain from the total number of formulas, and so apply a finding to a new case correctly.",
+  "givenInformation": [
+    "Results got worse when a spreadsheet chained more than a few calculations",
+    "In a chain, each calculation uses the result of the one before",
+    "Three lap times are typed for each of 40 swimmers",
+    "One formula for each swimmer picks the best time",
+    "One last formula adds the 40 best times"
+  ],
+  "explanationOnly": [
+    "The test is from 2026 and used finance spreadsheets",
+    "A friend plans six separate requests"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The 40 best-time formulas do not use each other. The longest path is one best-time formula and then the sum, which is two calculations. Typed times are not calculations.",
+  "confidence": 0.95,
+  "inferredConcept": "The difficulty measure is sequential depth and not total volume: parallel steps do not lengthen a chain.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "In a chain, each calculation uses the result of the one before",
+    "One formula for each swimmer picks the best time",
+    "one last formula adds the 40 best times"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Typed lap times do not count as calculations",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "He types three lap times"
+    },
+    {
+      "text": "The sum is one calculation and not 40 additions",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "one last formula adds the 40 best times"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Count every formula of the spreadsheet",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The definition of a chain asks that each calculation uses the result of the one before"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The spreadsheet has 40 best-time formulas and one sum, and the sum depends on all of them.",
+      "assumptions": [
+        "Every formula adds to the length of the chain"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The formulas of two swimmers do not use each other, so they are side by side and not in a chain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The path of one swimmer has three lap times and more steps after them, so about four cells matter.",
+      "assumptions": [
+        "Lap times count as calculations"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The lap times are typed, and none of them uses another one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "All 120 typed times, 40 best times and the sum feed into the final number.",
+      "assumptions": [
+        "Each filled cell is a step of the chain"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This counts cells. The definition counts calculations that follow one another.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "First the best time, then the sum: no path through the spreadsheet is longer.",
+      "assumptions": [
+        "Each formula is one calculation"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the given definition and the two formula types.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A friend plans six separate requests for it\" adds no fact that the answer needs, and no answer uses the number six.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

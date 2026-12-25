@@ -1,0 +1,41 @@
+{
+  "questionKey": "GazXLDK6KFT5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The request got a new age but kept the old reference day. Does the updated page let Tim sign up on June 1, and does the real track rule let him race on June 20?",
+  "inferredObjective": "The player sees that a one-number edit of a request leaves another outdated condition in it, and can trace a concrete case through both versions of the rule.",
+  "givenInformation": [
+    "The request accepts a driver who has the minimum age on the day of the signup",
+    "The new rule asks for 18 on the day of the race",
+    "Only the number 16 changes to 18 in the request",
+    "The page matches the request exactly",
+    "Tim turns 18 on June 10, signs up on June 1 and races on June 20"
+  ],
+  "explanationOnly": ["The months in which the page was built and the rule changed"],
+  "selectedAnswer": "C",
+  "selectedReason": "The edited request still measures age on the signup day. Tim is 17 on June 1, so the page refuses him. He is 18 on June 20, so the rule allows him.",
+  "confidence": 0.98,
+  "inferredConcept": "When a requirement changes in two ways, an update of only one part leaves a specification that differs from the real rule.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["on the day of the signup", "at least 18 on the day of the race", "You change 16 to 18 in the request", "Tim turns 18 on June 10"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The words \"on the day of the signup\" stay in the request", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page does exactly what the request says", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The edit brings the whole new rule into the request, the race day included", "answer": "B", "removedByText": true, "resolvedBy": "\"You change 16 to 18 in the request\" names the only edit" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A page that is too loose is the common result of an outdated rule.", "assumptions": ["The page still uses 16, and the rule counts the age on the signup day"], "contradictsScenario": true, "standing": "wrong", "reason": "The page now asks for 18 on June 1, and Tim is 18 on the race day.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The request was updated for the new rule, so page and rule agree that Tim can race.", "assumptions": ["The page counts the age on the race day"], "contradictsScenario": true, "standing": "wrong", "reason": "The reference day in the request did not change, so the page sees a driver of 17.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The page compares 18 with the age on June 1 and refuses. The track compares 18 with the age on June 20 and allows.", "assumptions": ["Only the number changed"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from the dates and the two texts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Tim is 17 when he signs up, so he does not qualify anywhere.", "assumptions": ["The track rule counts the signup day"], "contradictsScenario": true, "standing": "wrong", "reason": "The new rule names the day of the race, when Tim is 18.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

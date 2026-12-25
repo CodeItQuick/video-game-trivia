@@ -1,0 +1,110 @@
+{
+  "questionKey": "Vq24nAJ0Ioiu",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague thinks that a warning on the screen solves the problem. Which idea behind that plan does the study show to be false?",
+  "inferredObjective": "The player names the hidden assumption of a warning as a control and sees which finding goes against it.",
+  "givenInformation": [
+    "The manager accepts the third yes of the AI about the backup",
+    "The colleague proposes a warning that the AI makes mistakes",
+    "Marketing and sales people in a study got such a warning",
+    "They still missed critical flaws in the code",
+    "Many of the flaws needed no technical knowledge to see"
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of times that the manager asks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The plan works only if a person who knows about mistakes then finds the critical ones. The warned people in the study did not find them.",
+  "confidence": 0.93,
+  "inferredConcept": "Awareness of a risk is not the same as the ability or the habit to detect it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "were warned that the AI makes mistakes",
+    "They still missed critical flaws"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "A person who got the warning expects mistakes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The purpose of the warning in the setup is to create this expectation."
+    },
+    {
+      "text": "The study reports missed flaws and no change in trust.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The warned people missed flaws, so the warning did not lower their trust.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup reports only that they 'still missed critical flaws', and it reports nothing about trust."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The colleague hopes that the warning leads to found flaws. Warned people of the same type missed critical flaws.",
+      "assumptions": [
+        "The warning creates an expectation of mistakes"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The reported outcome is the direct opposite of this belief.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Critical flaws were missed by people from sales and marketing, so programming skill can seem to be the subject.",
+      "assumptions": [
+        "The study compared people with and without programming skill"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The study reports nothing about people who learned to program, so it cannot contradict this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The flaws were missed although a warning was given, so the act of ignoring it can seem to be the point.",
+      "assumptions": [
+        "The study separated people who ignored the warning"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Missed flaws agree with this belief and do not contradict it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People with less trust look more carefully, and the warned people did not look carefully enough.",
+      "assumptions": [
+        "Missed flaws prove unchanged trust"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "People can trust the AI less and still miss a flaw, so the reported result does not contradict it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'She asks three times if the backup works, and she accepts the third yes' is not used. The question is about the warning and the study only.",
+      "recommendation": "Shorten the sentence to the fact that the manager accepts the word of the AI that the backup works."
+    }
+  ],
+  "verdict": "keep"
+}

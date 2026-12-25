@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HxWIPgdaA5s5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A learning step benefits the people who did it. It does not benefit the product, or people who did not do the step.",
+    "situation": "A company makes its three current database administrators rehearse a restore from backup by hand. A manager now wants to cancel the written restore guide, because \"the team is trained\". Two of the three administrators leave next month, and their replacements did not rehearse.",
+    "action": "Keep the guide and let each replacement rehearse, because the skill left with the people who practiced.",
+    "difference": "The task is to decide whether to keep a guide during a staff change, not to read the benefit of an experiment. The deciding fact is that the trained people leave, and no app is built with an AI tool.",
+    "stopsWhere": "It gives the wrong advice when the step also leaves something behind, such as written explanations that a newcomer can read. Then people who did not do the step can benefit too.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the benefit is for the builders\" supports the marked answer, and the direction of the finding is correct: fewer of the explaining learners failed.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "New members, faults and ticket sales without the tool each match a displayed answer. The 78 learners are a detail of the study and not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the measured people to the answer: those who explained the code are the same people who took the maintenance task, and fewer of them failed.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The answer about new members differs from the key only in who benefits. \"A new member explained nothing, and the experiment did not test one\" settles that difference.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are told as results of the learners, \"So the benefit is for the builders\" is marked as a conclusion, and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"78 learners, one AI tool and short tasks\" and says that the experiment \"does not show months of upkeep\". These are the limits that matter for a shop.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask who can change the app without the tool, and to let that person try before the day comes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the step, both failure rates and the equal apps. That a new member did not do the step follows from the word \"new\" in the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": false, "reason": "\"A step that makes people understand their code helps those people\" gives understanding as the reason for the lower failure rate. The claim says only that the group with an explanation gate failed less often. It did not say that understanding was the cause.", "suggestedFix": "In the first sentence, replace \"makes people understand their code\" with \"makes people explain their code\"." },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says whom such a step helps. The second gives the deciding fact, that the explaining learners failed the maintenance task less often.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that the gain stays with the people who did the step decides a staffing case about database restores.", "suggestedFix": "" }
+  ]
+}

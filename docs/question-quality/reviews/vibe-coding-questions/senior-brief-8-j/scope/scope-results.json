@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study as `-15`\", with a claim that compares how easy two kinds of build task are \"for a model\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "questionKey": "kUSdZyf56BsJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You must find out if staff numbers arrive intact in the payroll program. Which check gives real evidence of that?",
+  "inferredObjective": "The player can choose a check that uses the real receiver of a file, and can reject a tool that changes the data it displays.",
+  "givenInformation": [
+    "An AI built the export and says that all tests pass",
+    "The payroll office reads the file with a program",
+    "A trial run returns a PDF list of what was read",
+    "The spreadsheet removes zeros at the start of a number",
+    "Some staff numbers start with zero"
+  ],
+  "explanationOnly": [
+    "The firm is a cleaning firm"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The PDF shows what the payroll program itself read, and the staff list is an independent source of the correct numbers.",
+  "confidence": 0.97,
+  "inferredConcept": "Verify an output at its real consumer against an independent source of truth.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "returns a PDF list of what it read",
+    "Your spreadsheet removes zeros at the start of each number"
+  ],
+  "assumedKnowledge": [
+    "Tests by the author of the code can share its wrong assumption"
+  ],
+  "assumptions": [
+    {
+      "text": "The trial run reads the file in the same way as the real run",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The staff list holds the correct numbers with their zeros",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It compares what the receiver read with what the numbers must be, so a lost zero shows at once.",
+      "assumptions": ["The trial run represents the real one"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that observes the payroll side.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person who reads the test can see if it covers a number with a zero at the start, and a new run confirms the result.",
+      "assumptions": ["The payroll program reads the file as the test does"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The test covers the export code and says nothing about what the payroll program reads.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The AI can read the raw file and show zeros that a spreadsheet drops.",
+      "assumptions": ["The AI reads the file as the payroll program does"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI is a different reader, so the result on the payroll side stays unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A direct comparison of the file with the staff list checks every number by eye.",
+      "assumptions": ["The spreadsheet shows the file unchanged"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The spreadsheet drops the zeros, so a correct file looks wrong there.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["It offers a trial run"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"It offers a trial run\", the word \"It\" can mean the payroll office or the program. The next \"it\" in \"what it read\" repeats the doubt, although the answer stays the same.",
+      "recommendation": "Write \"The office offers a trial run, which returns a PDF list of what the program read\"."
+    }
+  ],
+  "verdict": "keep"
+}

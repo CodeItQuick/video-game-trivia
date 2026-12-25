@@ -1,0 +1,90 @@
+{
+  "questionKey": "/Y8qqTVeu30Z",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One form has a misspelled label and an unwanted email. Nine more forms will come from the same request. What must you change in the code, and what in the request?",
+  "inferredObjective": "The player can separate a slip in the output from a fault in the instruction, and correct each one at its source.",
+  "givenInformation": [
+    "The request spells \"Save draft\" correctly",
+    "The request says \"It emails the booking to the hotel\"",
+    "The button says \"Save darft\" and emails each draft",
+    "No hotel wants an email for a draft",
+    "The code of this form is edited by hand",
+    "Tomorrow the AI builds nine forms from the request only"
+  ],
+  "explanationOnly": [
+    "The form is for hotel bookings"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The present form needs both corrections in its code. The request already has the correct word, but its email sentence causes the fault and will cause it again nine times.",
+  "confidence": 0.95,
+  "inferredConcept": "Correct a fault in the instruction that caused it as well as in the output, and correct a slip only where it occurred.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "\"Add a Save draft button to the booking form. It emails the booking to the hotel.\"",
+    "You edit the code of this form by hand",
+    "It then sees only your request, and none of your code"
+  ],
+  "assumedKnowledge": [
+    "A misspelling that the request does not contain is a chance slip of the AI"
+  ],
+  "assumptions": [
+    {
+      "text": "The AI does not change the present form tomorrow",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "You edit the code of this form by hand, and the AI builds the form for nine more hotels"
+    },
+    {
+      "text": "The misspelling is a chance slip, so the correct word in the request is enough",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Both faults are visible in the code, and the code is what runs.",
+      "assumptions": ["The nine new forms start from the corrected code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI sees none of the code, so the nine new forms email each draft.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The email rule comes from the request, so the source is the place to correct it.",
+      "assumptions": ["A change of the request also changes the present form"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The present form is edited by hand, so it continues to email drafts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The present form gets both corrections, and the request loses the one sentence that misleads the AI.",
+      "assumptions": ["The word in the request is already right"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers all ten forms and contains no step without an effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Everything that went wrong is corrected in both places, so nothing can be forgotten.",
+      "assumptions": ["The request has a wrong word to correct"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request already says \"Save draft\", so there is no word to correct, and the question asks for what is necessary.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KHQZ2tnVOafB",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A change of a rule can touch several parts of it, so compare the old and the new text part by part and not only the most visible part.",
+    "situation": "A weather provider releases a new version of its interface. The field \"wind\" is now \"wind_speed\", and the notes also say that the value is in meters per second and no longer in kilometers per hour. A developer renames the field, and the app runs without an error.",
+    "action": "Put the old and the new description of the field side by side, find the changed unit, and convert the value before the release.",
+    "difference": "The task is to adapt code to a new interface, and a changed unit decides it. The question predicts how a page treats one person, and the day on which an age counts decides it.",
+    "stopsWhere": "It gives no advice when the old and the new sentence are equal but the meaning of a word changed elsewhere, because a comparison side by side then shows no difference.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Tim is 17 on June 1, so the page refuses him. He is 18 on June 20, so the rule allows him to race\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each date, each age and the edit of the request are the ones that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why the two results differ: the request \"got the new age, but it still counts on the day of the signup\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the rule also keeps Tim out learns that the track \"also changed the day that counts\" and that he is 18 on the day of the race.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All of its statements come from the dates and the two rules. It mentions no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence stands behind the question, so no boundary is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Put the old and the new sentence side by side, and compare each part\" is a concrete step for the next change of a rule.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two ages follow from \"Tim turns 18 on June 10\", and the setup gives both rules and the edit.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding of a study, so it cannot invent a cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that each part can be out of date, and the second says that the track changed the age and the day.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "A comparison of each part finds the changed unit in the weather interface, a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

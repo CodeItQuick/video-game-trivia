@@ -1,0 +1,100 @@
+{
+  "questionKey": "iQsrVoiPojaU",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The log page judges old fridge checks with the current settings. Which future change makes the page show something false about a check from the past?",
+  "inferredObjective": "The player can see that a historical record that looks up a current value changes its meaning when that value changes.",
+  "givenInformation": [
+    "Each line must show if the temperature was allowed on the day of the check",
+    "A check stores the date, the fridge, the temperature and a staff number",
+    "The page reads the highest allowed temperature and the staff names from the settings of today",
+    "A load test with ten years of invented checks was fast and correct"
+  ],
+  "explanationOnly": [
+    "An AI tool built the page"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The limit is not stored with the check. After a lower limit enters the settings, an old check that was allowed on its day can appear as not allowed.",
+  "confidence": 0.97,
+  "inferredConcept": "Store or version the values that were valid at the time of an event, because a lookup of the current value rewrites history.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "if the temperature was allowed on that day",
+    "it reads the highest allowed temperature and the staff names from the settings of today"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The store puts the new legal limit into the settings",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "A store that follows the law updates its limit"
+    },
+    {
+      "text": "The page does not read the place of a fridge from the settings",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names only the limit and the staff names as values from the settings"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Any change of the settings alters old lines, so a new fridge place does too",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The page reads only the highest allowed temperature and the staff names from the settings"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The page compares a stored temperature with the current limit, so a lower limit changes the verdict on past days.",
+      "assumptions": [
+        "The new limit is entered in the settings"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It changes a value that the page applies to every old line, and the law asks for the limit of that day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The page gets the staff names from the current settings, so changes in the staff can touch old lines.",
+      "assumptions": [
+        "A new employee gets a number that an old check already uses"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody had the new numbers before, so no old check points to them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The settings change for a fridge that old checks refer to, so its old lines can show the new place.",
+      "assumptions": [
+        "The page shows the place of the fridge"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page takes the limit and the staff names from the settings, and not the place. The check still names the same fridge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Under an hourly rule, old days with few checks look incomplete.",
+      "assumptions": [
+        "The log judges how often a check took place"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule adds future checks. It changes no value that an old line shows.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

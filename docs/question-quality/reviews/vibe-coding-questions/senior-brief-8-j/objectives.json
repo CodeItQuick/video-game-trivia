@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "wBNT5FJ+dm/q",
+      "setup": "In a benchmark, AI models found it easier to extend a stable reference app than to build the same app from zero. Your choir needs an app with three parts: a member list, event sign-up and a photo page. You have nothing yet. A neighbor choir offers a copy of its member list, which works and which nobody changes now.",
+      "question": "Which plan does the result of the benchmark support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Take the copy of the member list, then ask the AI for the other parts"
+        },
+        {
+          "label": "B",
+          "text": "Ask the AI for a new member list first, then build the other parts on it"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI for all three parts in one request, then repair what fails"
+        },
+        {
+          "label": "D",
+          "text": "Ask three AI models for the whole app, then keep the best of the three"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a working base to extend before a build from zero, when a stable base is available.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a copy of a working app is a starting point that an AI tool can extend"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can carry a benchmark result over to a real plan, and sees that a working app from someone else can serve as the stable base.",
+        "inferredConcept": "Give an AI model a stable, working base to extend in place of a start from nothing.",
+        "selectedReason": "The offered member list works and does not change, so it plays the role of the stable reference app. The AI then extends it with two parts, which is the condition that went better in the benchmark. The other three plans begin from zero.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "easier to extend a stable reference app than to build the same app from zero",
+          "offers a copy of its member list, which works and which nobody changes now"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

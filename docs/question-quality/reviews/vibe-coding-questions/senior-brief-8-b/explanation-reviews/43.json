@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GCXp/oMEPl7F",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Two records that share a source will agree about an error in that source, so agreement proves only the steps after the source. An independent record must start earlier.",
+    "situation": "Two analysts each calculate the average response time of a service with their own script. Both read the same log export, and both get 120 ms. Requests that time out never reach the log. The team wants to publish the number because two people agree.",
+    "action": "Do not take the agreement as proof of the input. Count the requests at a point before the log, such as the load balancer, and compare that count with the export.",
+    "difference": "The task is to judge a performance number from two independent calculations, and not to retire a manual record. The deciding fact is that timed-out requests are absent from the log export.",
+    "stopsWhere": "It gives no advice when the two sides have independent sources and still agree on a wrong value, for example because both people misread the same requirement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the tool loses a sale before the list, the paper misses that sale too\" is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The list, the clerk, the paper stock and the evening comparison are displayed. \"The other three faults\" refers to the answers with no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why the fault is invisible: both stocks end \"too high by the same amount\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a double subtraction, the list is still right, so the clerk lowers the paper \"one time\" and the tool \"differs that evening\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no reported research to separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, because `evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to record sales \"at the counter, before the tool sees them\", which makes the comparison independent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the clerk reads the tool's list and makes no mistakes. The counter appears only in the advice.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the stock arithmetic of the scenario and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"A comparison cannot find a fault that reaches both sides\" is the idea, and the next sentence gives the shared source of the paper stock.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The shared-source idea decides how much two equal averages from one log prove.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "questionKey": "NEel6X1ku586",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The work is half done, and a new chat sees only the code and one note. Which note gives it both the decision and the open work?",
+  "inferredObjective": "The player writes a handover note that holds the decision and the remaining work, because the code alone shows two conflicting ways.",
+  "givenInformation": [
+    "The decision is to round only the total, and no longer each call",
+    "The bill page is changed",
+    "The export file still rounds each call",
+    "The new chat reads the code and the note",
+    "The new chat cannot see the chat from Friday"
+  ],
+  "explanationOnly": [
+    "Why the rounding of each call and of the total give different sums"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "It states the rule as an instruction and names the place that does not follow it. The new chat needs nothing from Friday.",
+  "confidence": 0.96,
+  "inferredConcept": "A handover must state the intent and the open work, because the present state of the code does not show which version is intended.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "round only the total, and no longer each call",
+    "the export file, which still rounds each call",
+    "It cannot see the chat from Friday"
+  ],
+  "assumedKnowledge": [
+    "Half-changed code does not show which of its two ways is the new one"
+  ],
+  "assumptions": [
+    {
+      "text": "The new chat knows only the code and the note.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new chat cannot safely infer from two different rounding ways which one is the decision.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "General knowledge of code settles it, because a present state does not give an intent."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "An exact description of the present state is enough, because the new chat can see the difference.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a finish 'as you decided on Friday', and a description of the state does not say which way was decided."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It gives the rule for all places and the one place that is still open.",
+      "assumptions": [
+        "The export file is the known open place"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It holds the decision and the open work, and it depends on nothing that the new chat cannot see.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It is accurate and names both files with their exact behavior.",
+      "assumptions": [
+        "The new chat guesses that the bill page is the model to follow"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It gives no decision, so the new chat can also change the bill page back or leave the difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The code is the most reliable source, and a careful reader checks it first.",
+      "assumptions": [
+        "The code shows one way"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code shows two ways, one in the bill page and one in the export file.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It says that the work is not finished and refers to the correct decision.",
+      "assumptions": [
+        "The new chat knows the decision from Friday"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The new chat cannot see the chat from Friday, so the reference leads to nothing.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In a text about rounding, 'in each place' can also mean a decimal place. The next sentence about the export file shows the intended meaning, so the answer does not change.",
+      "recommendation": "Replace 'in each place' with 'everywhere in the code'."
+    }
+  ],
+  "verdict": "keep"
+}

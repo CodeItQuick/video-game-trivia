@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9ynNRwMgvg0M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A result supports only the kind of success that was counted, so ask what was counted before you use it for another kind of success.",
+    "situation": "A vendor reports that teams with its review bot merge pull requests faster. Your team already merges quickly, but many defects reach the customers. Your manager wants to buy the bot to reduce the defects.",
+    "action": "Tell the manager that the report counted merge speed and not defects. Ask for a result on defects, or run a trial that counts them.",
+    "difference": "The task is a purchase decision for a team, and the deciding fact is that speed was counted in place of defects. The question is about a repair message for one page and code that runs.",
+    "stopsWhere": "It gives no clear advice when the counted success is known to predict the wanted one, because then the result gives some support although the two are not the same.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the study counted code that runs and that 'the invoice page already has it', which is the point of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The invoice page, the picture, the message 'Fix this' and the levels of knowledge are all displayed. The year and the limits of the study are research facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates 'code that runs' from 'code that gives the correct result' and concludes that the study is silent on a correct total.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the answer about beginners, it says 'The link held at each level of knowledge, so the beginners are not the reason.'", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is described as 'a link and no cause', and the advice starts with 'Next time', so it does not read as a result of the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says 'one study from 2025 with students who used only an AI for their pages', which covers the number of studies, the year and the population.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'ask what a study counted as success' and to send the input and the expected result with a wrong total.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer needs only the outcome of the study and a page that opens with a wrong total, and the setup gives both. The missing input numbers follow from 'a picture of the total' and are a side point.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the better result of the students who asked for error repairs, and it says that the study showed no cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'two different successes', and then says which one was counted and that the page already has it. The study appears only as the deciding fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of what was counted as success decides a purchase that rests on merge speed, which is a different task from the repair of a total.", "suggestedFix": "" }
+  ]
+}

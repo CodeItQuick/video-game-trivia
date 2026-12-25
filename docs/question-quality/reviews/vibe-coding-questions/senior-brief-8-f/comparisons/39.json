@@ -1,0 +1,13 @@
+{
+  "questionKey": "4k0K72GPTNAQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two objectives name one idea: a generated program that runs is not proof that it follows its specification. The question shows the result and asks which reply it supports, so evidence interpretation fits. The defect is in the words of the key and not in the concept.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The key starts with 'Running is the part that succeeds more often', which repeats the setup sentence 'Many more of the games ran than followed the rules'. It is also the only careful reply: it says 'still possible', while the others claim 'understood the rules', 'our risk is now low' and 'needs a new version'. A player can match the words or pick the mild reply without an interpretation of the result.",
+      "suggestedFix": "Remove the repeated finding from the key, and let the key say what remains open for this game, such as the rules that nobody saw in play. Give at least one wrong reply the same careful strength."
+    }
+  ]
+}

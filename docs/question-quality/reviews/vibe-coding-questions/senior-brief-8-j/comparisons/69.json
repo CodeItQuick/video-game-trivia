@@ -1,0 +1,7 @@
+{
+  "questionKey": "wBNT5FJ+dm/q",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to choose a working base to extend before a build from zero. The reviewer names the same idea, a stable base for the AI in place of a start from nothing, and adds the step from the benchmark to the plan. The text asks for that choice: one plan uses the neighbor's working member list, and three begin from zero. The answers are plans, so practical-application fits, although the words \"does the result of the benchmark support\" also fit evidence-interpretation. The setup gives the result, so no knowledge of the study is needed. The player must still see that the member list plays the part of the reference app, and the plan with a new AI member list is a plausible rival.",
+  "flags": []
+}

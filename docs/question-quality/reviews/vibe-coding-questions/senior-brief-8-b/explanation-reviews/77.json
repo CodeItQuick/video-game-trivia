@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Mbd+X2hZa8XN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To find where a fault started, use a fact that is different between the possible origins. A symptom that both origins share does not help. Compare the result with what was asked.",
+    "situation": "A customer receives a blue chair and wanted a green one. The order passed through a web form and then a packing team. The parcel is undamaged, and the label has the right address.",
+    "action": "Read the color in the stored order. If it says green, correct the packing. If it says blue, look at the form or the entry of the customer.",
+    "difference": "The task is to trace a delivery mistake through people and a form, and no generated code or prompt exists. The deciding fact is the color in the stored order between two stages of work.",
+    "stopsWhere": "It gives no clear advice when the request never mentioned the value. Then the request does not contradict the result, and both an unclear request and a wrong guess are possible.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It decides both cases from the price in the prompt: \"If the prompt says 18, the code is wrong\" and \"If the prompt says 8, the code did what he asked\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The prices 18 and 8, the one wrong line and the missing error message fit the displayed page of Leo. The 917 students belong to the study report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that the two possible values in the prompt lead to two different repairs, so this fact separates the cases.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The missing error message seems to point to code that ran with a bug. The text says that both cases give \"no error message\", so it does \"not separate them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is under \"In a 2026 study\" and keeps the word \"tended\". It also says that the study \"does not prove which method is better\", so the advice does not borrow its authority.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 917 students and the first programming course. The injected bugs and the unnamed models do not change how Leo finds the origin.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action for work: \"read your prompt again before you edit or generate\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The content of the prompt appears only as two conditions. The explanation does not claim to know which one is true.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the habits of the students. That they chose their own method is a limit on the conclusion and not a cause of the result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one turns the attention to where a fault started and away from its size. Sentence two uses the price in the prompt to find that origin. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a fact that separates two origins also solves a wrong delivery, with no prompt and no code.", "suggestedFix": "" }
+  ]
+}

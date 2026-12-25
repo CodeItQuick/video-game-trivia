@@ -1,0 +1,103 @@
+{
+  "questionKey": "c1WEaNz+FU8B",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The test says that AI-built spreadsheets got worse when calculations depended on each other in a long line. How long is that line of dependence in the swim spreadsheet?",
+  "inferredObjective": "The player can tell the depth of a dependency chain from the number of formulas, and so can judge if a research limit applies to a task.",
+  "givenInformation": [
+    "Results got worse when a spreadsheet chained more than a few calculations.",
+    "In a chain, each calculation uses the result of the one before.",
+    "There are 40 swimmers with three typed lap times each.",
+    "One formula for each swimmer picks the best time.",
+    "One last formula adds the 40 best times."
+  ],
+  "explanationOnly": [
+    "The test is from 2026 and used finance spreadsheets.",
+    "The coach plans one request for the whole spreadsheet."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The 40 best-time formulas read typed values and do not use each other. The sum uses their results. The longest line of dependence is therefore best time, then sum, which is two calculations.",
+  "confidence": 0.96,
+  "inferredConcept": "Dependency depth is different from the total count of steps: parallel steps add width and not depth.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "In a chain, each calculation uses the result of the one before",
+    "One formula for each swimmer picks the best time",
+    "one last formula adds the 40 best times"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The length of a chain counts only calculations that depend on each other.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The sentence that defines a chain."
+    },
+    {
+      "text": "A typed lap time is an input and not a calculation.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The words \"He types three lap times\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The length is the total number of formulas in the spreadsheet.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"each calculation uses the result of the one before\" exclude the 40 independent formulas from one chain."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One swimmer has three times and one formula, so four items lead to a best time.",
+      "assumptions": ["Typed values count as calculations and stand in a line."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The three times are typed, and none of them uses the one before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each path through the sheet goes from typed times to a best time and then to the total, so it holds two calculations.",
+      "assumptions": ["Chain length is the longest path of dependent calculations."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only count that agrees with the given definition of a chain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The AI must produce 120 inputs, 40 formulas and one total, so the whole sheet has 161 cells.",
+      "assumptions": ["The size of the sheet is the length of the chain."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It counts all cells, and most of them are inputs with no dependence on each other.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The sheet has 40 best-time formulas and one sum, and the sum depends on all of them.",
+      "assumptions": ["All formulas that feed one result form one line."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The best time of one swimmer does not use the best time of another swimmer, so the 40 formulas are side by side.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "worse",
+      "decidedBy": "The outcome of the test: more than a few chained calculations.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

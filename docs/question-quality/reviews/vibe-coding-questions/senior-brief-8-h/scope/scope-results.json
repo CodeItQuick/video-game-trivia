@@ -1,0 +1,42 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    56,
+    67,
+    84
+  ],
+  "results": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks', with a study of GPT models on 'small problem statements and the Wall task' and an 'evaluation of ChatGPT on spreadsheet modeling assessments'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Two 2026 single-case reports', in which an 'independent review corrected 17 expected results'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

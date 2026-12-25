@@ -1,0 +1,26 @@
+{
+  "explanationKey": "jOuO3RuedHvI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Judge a result by what its real user receives, and not by what the maker reports or what your own tool displays.",
+    "situation": "A team sends a password reset mail. The mail service logs each message as sent, and the preview in the editor looks correct. Customers read the mail on their phones, and some say that they see no button.",
+    "action": "Open the received mail on a phone of the kind that the customers use, and look for the button there.",
+    "difference": "The task is to examine a message for people, and not the data in a file for a program. The deciding fact is the display on the phone of the customer, and not zeros that a spreadsheet removes.",
+    "stopsWhere": "It gives no advice when the receiver cannot show what it got, or when a trial does damage, such as a real payment. Then the person needs a copy of the receiver or a written format.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the payroll program as the user of the file, and says that \"the PDF list shows which staff numbers it read\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The PDF list, the spreadsheet, the AI and the test are the objects of the four displayed answers, and none is called by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the list comes from the program that uses the file, so it shows the numbers as payroll receives them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A list from the AI is \"one more report from the builder of the export, and it does not show what the payroll program reads\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses no study, and it says that \"the facts of the case decide it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence attached, no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use the last sentence at once: \"ask the receiver of a file what it read, and compare that with your own list\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The behavior of the spreadsheet and the trial run are in the setup. That a test of the export runs before the file reaches another office is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research result here, so no cause is added to one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the view of \"the person or program that uses it\", and the next sentence names the payroll program and its PDF list.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The view of the real user also decides how to examine a mail that customers open on a phone.", "suggestedFix": "" }
+  ]
+}

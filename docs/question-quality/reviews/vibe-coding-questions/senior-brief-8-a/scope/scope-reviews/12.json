@@ -1,0 +1,100 @@
+{
+  "questionKey": "hhjcauLBAX8a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind developer who uses an AI assistant.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers, and 39 interviews with blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "The person in the setup belongs to the group that the studies describe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She asked an AI assistant for the table plan of a wedding.",
+      "inEvidence": "The use of 'AI code assistants', such as GitHub Copilot, for programming.",
+      "standing": "wider",
+      "explanation": "A table plan for a wedding is not a programming task, and nothing in the setup says that code was made. The setup also shortens 'AI code assistants' to 'AI assistants', so the player applies the two barriers to any AI output.",
+      "suggestedFix": "Let her ask an AI coding assistant for a small app or script that makes the table plan, and write 'AI coding assistants' in the sentence about the studies."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Trouble to tell the assistant what is wanted, and trouble to follow the result across several views.",
+      "inEvidence": "'They struggle to convey intent and to interpret output across views'.",
+      "standing": "match",
+      "explanation": "The two places are a plain rewording of two barriers in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Either barrier can leave the developer with a plan that she calls wrong.",
+      "inEvidence": "The barriers are difficulties that these programmers meet when they use the assistant.",
+      "standing": "match",
+      "explanation": "The question keeps the barriers as difficulties of use and does not reverse them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The plan went wrong in one of 'the two places'.",
+      "inEvidence": "The claim also names a flood of suggestions and more exposure to hallucinations.",
+      "standing": "wider",
+      "explanation": "The question treats two barriers as the full list. A clear request with a plan that breaks it is an error of the assistant, and the claim names hallucinations as a separate barrier. A player learns to sort such a case into one of two places that do not fit it.",
+      "suggestedFix": "Add to the setup that the assistant did exactly what her request says, or ask which of the two places is more likely."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'In studies from 2025, blind programmers had trouble with AI assistants in two places.'",
+      "inEvidence": "Moderate grade, from a task study, a two-week study and interviews in 2025.",
+      "standing": "match",
+      "explanation": "The setup reports the barriers as what the studies found and gives their year. It gives no rate and no promise.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 task study', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews'. No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks in which place the plan went wrong, and finds this with the request, the plan and her answer.",
+      "inEvidence": "Reported and observed barriers.",
+      "severity": "none",
+      "explanation": "The question looks for the cause with evidence from the case. It does not turn an association from the studies into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The words 'in which of the two places this plan went wrong' take it as certain that this case is one of the two group barriers.",
+      "inEvidence": "Barriers found across groups of programmers, with hallucinations as one more barrier.",
+      "severity": "minor",
+      "explanation": "The group finding does not fix the cause for one developer. The player still asks the same useful question, because her answer can be compared with the request and with the plan in each case.",
+      "suggestedFix": "State in the setup that the assistant followed the words of her request."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Blind programmers 'had trouble' in two places.",
+      "inEvidence": "'They struggle to convey intent and to interpret output across views'.",
+      "severity": "none",
+      "explanation": "The setup reports the trouble in the past tense for the studies, without 'always' or a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "One wrong plan is checked with one question.",
+      "inEvidence": "Studies with people, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "No measured difference across tasks is used to explain the wrong plan.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding about code assistants is applied to an assistant that plans wedding tables.",
+      "inEvidence": "AI code assistants, with GitHub Copilot as the named tool.",
+      "severity": "minor",
+      "explanation": "The step from coding tools to all AI assistants is not in the evidence. The correct answer rests on the comparison of request, plan and expectation, so the player acts the same with the exact finding.",
+      "suggestedFix": "Use an AI coding assistant that builds a table plan app or script."
+    }
+  ]
+}

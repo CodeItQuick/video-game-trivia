@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tke3qitThjXt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault that grows with the amount of use depends on the total use since the last reset, and not on the time that passed.",
+    "situation": "A label printer service in a warehouse is restarted each Sunday. In quiet months it prints 2,000 labels a week without a problem. In December it prints 2,000 labels a day, and it stops each Wednesday. The operator must set a restart rule until the supplier repairs the service.",
+    "action": "Restart the service after a safe number of labels, and not on a fixed weekday.",
+    "difference": "The task is to set a rule for the operation of a faulty service, and not to choose a test before a release. The fact that decides it is the number of labels at which the service stops, against a calendar rule.",
+    "stopsWhere": "It gives the wrong advice for a fault that needs many users at the same moment, because a slow run with the same total never causes that fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Desk A served about 1,500 guests without a restart, and a test with that many guests can bring the growth back\" supports the marked test directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two desks, the five days, the 100 guests and the 50 restarts are all in the displayed text. The 1,500 guests follow from 300 a day for five days.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the desks: the same five days, but only the busy one filled its memory. So the total number of guests is the condition that the test must repeat.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the five-day run learns that \"Five days at the pace of desk B already showed no growth\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study part starts with \"Two studies from one group\" and reports only the memory growth, the passed tests and the human-written versions. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the single group, the years 2025 and 2026, the server apps, and the same pattern in versions that people wrote. The last limit stops the conclusion that only generated code has the fault.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"count what a busy week brings, and send that amount through one run\" is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The guest numbers, the days without a restart and the memory at each desk are in the setup. That a restart empties memory is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation reports that memory grew in the studies and gives no cause for that growth.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about a fault that builds up with use. The second gives the deciding fact: equal days, but only the busy desk filled its memory.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that total use drives the fault also decides a restart rule for a printer service, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

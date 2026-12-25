@@ -1,0 +1,100 @@
+{
+  "questionKey": "o54Zw+3JRi7/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "New developers without accessibility training",
+      "inEvidence": "Developers without accessibility training, with 20 novice developers in the 2025 study",
+      "standing": "match",
+      "explanation": "The team has the same experience level and the same lack of training as the participants.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI assistant inserts example alt text and leaves a note to replace it",
+      "inEvidence": "Manual steps that the assistant suggests, \"such as replacing placeholder alt text\"",
+      "standing": "match",
+      "explanation": "The scenario is almost the literal example of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The example text stays in the page unless something other than the developer stops it",
+      "inEvidence": "Developers skip the suggested manual steps",
+      "standing": "match",
+      "explanation": "The study did not test a release script. The effect of the script follows from the setup, which says that it can search the files and stop a release. The finding only rules out the answers that depend on a manual step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A note or a list does not make the developers do the step",
+      "inEvidence": "The step is skipped although the assistant suggests it",
+      "standing": "match",
+      "explanation": "Suggested steps are left undone in both, so an automatic stop is the consistent choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"If your developers act like those in the study\"",
+      "inEvidence": "GitHub Copilot, 16 and 20 developers, one research group",
+      "standing": "match",
+      "explanation": "The condition in the question limits the use of the result to a team that behaves in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The behavior is an assumption of the question, and the stop is a property of the script",
+      "inEvidence": "Moderate grade",
+      "standing": "match",
+      "explanation": "The firm word \"keeps\" rests on the script and not on the study, and the behavior is conditional.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"novice developers skipped manual steps like this one\"",
+      "inEvidence": "Developers \"skip the manual steps it suggests\"",
+      "severity": "none",
+      "explanation": "The setup reports the behavior and gives no cause for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"If your developers act like those in the study\"",
+      "inEvidence": "Behavior of a small group",
+      "severity": "none",
+      "explanation": "The \"if\" makes the behavior of this team an assumption and not a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Novice developers skipped such steps in the study",
+      "inEvidence": "The claim says \"they skip the manual steps\", without a rate",
+      "severity": "none",
+      "explanation": "The past tense for one study is not stronger than the claim, and the question does not say that all developers skip each step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a rule before a release",
+      "inEvidence": "Studies of developer behavior, with no benchmark",
+      "severity": "none",
+      "explanation": "No failure of a system is explained with a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI assistant\", with no name",
+      "inEvidence": "GitHub Copilot only",
+      "severity": "none",
+      "explanation": "The assistant in the scenario acts as the studied one did, and the condition limits the result to similar behavior. The question makes no statement about all assistants or trained professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

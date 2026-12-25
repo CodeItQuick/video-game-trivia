@@ -1,0 +1,45 @@
+{
+  "questionKey": "y922yjEPZ73Z",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The tool wants to remove a form field, and an absent expert wants to keep it for one type of pump. Whose advice is right, and for which reason?",
+  "inferredObjective": "The player can test the advice of an expert against current facts and choose the side whose reason still holds.",
+  "givenInformation": [
+    "97 of 100 forms leave the field empty.",
+    "The mechanic needs the field only for Delta pumps, and he is on leave since January.",
+    "The current list shows that the last Delta pump was scrapped in May.",
+    "The service repairs only listed pumps and accepts no new Delta pumps."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The only reason for the field is the Delta pump, and no such pump can come in for a repair. The current list shows this, and the mechanic left before the change.",
+  "confidence": 0.95,
+  "inferredConcept": "Advice is as good as the facts under it, so expert advice loses its force when its stated condition no longer exists.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "I need it for Delta pumps, and for nothing else.",
+    "the last Delta pump was scrapped in May",
+    "it accepts no new Delta pumps",
+    "The mechanic went on leave in January."
+  ],
+  "assumedKnowledge": [
+    "Low use alone does not prove that a field has no value."
+  ],
+  "assumptions": [
+    { "text": "The mechanic does not know that the last Delta pump is gone.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The list of pumps is correct and current.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "97 empty fields in 100 forms show that the field costs more than it gives.", "assumptions": ["Low use proves that a field is not needed."], "contradictsScenario": false, "standing": "wrong", "reason": "The three filled forms can be the important ones. The figure does not answer the objection of the mechanic, and the list of pumps does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The person who does the work knows best which facts he needs.", "assumptions": ["His need still exists."], "contradictsScenario": true, "standing": "wrong", "reason": "He names Delta pumps as his only need, and none is left.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list is from now, and it removes the one case that the mechanic gives for the field.", "assumptions": ["The list is right."], "contradictsScenario": false, "standing": "defensible", "reason": "Its reason meets the objection of the mechanic directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A field for a rare case can prevent an expensive error, so low use is a poor reason to cut it.", "assumptions": ["The rare case can still occur."], "contradictsScenario": true, "standing": "wrong", "reason": "The principle is sound, but the rare case cannot occur any more.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

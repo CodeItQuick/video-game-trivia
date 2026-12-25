@@ -1,0 +1,7 @@
+{
+  "questionKey": "rKNokzLE+Upj",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the conclusion that fits what the report observed. The answers are conclusions from a shown report, so evidence-interpretation fits. The key is near to the sentence \"New sessions lost track of the project until he wrote its facts in files\", but the player must still map the list to the files and the next chat to a new session. The wrong answer about one chat also uses \"keeps track\", so a match of words does not decide it.",
+  "flags": []
+}

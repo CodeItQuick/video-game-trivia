@@ -1,0 +1,7 @@
+{
+  "questionKey": "W8FKPpvo4mUr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives predict when an old fault returns after a team goes back to an earlier version. The player finds the limit of 100 from the typed test in version 6 and then counts 20 bookings each day, so prediction fits. The setup never names the limit or the day, so the player reaches the answer by reasoning and simple arithmetic.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "b9n8QmjsrLyE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check speaks only for the step that it watches, so a good result says nothing about a later step.",
+    "situation": "A nightly job writes a backup file and reports success if the file exists. An auditor asks if the company can recover its orders after a disk failure. Nobody has ever loaded one of the files into a database.",
+    "action": "Do not answer yes from the success reports. Restore one file into an empty database, look for the orders, and add a regular check of the restore.",
+    "difference": "The task is to judge what evidence supports a promise to an auditor, and not to predict a screen message. The deciding fact is that nobody tried a restore, and no program is known to be stopped.",
+    "stopsWhere": "It gives no advice when the check watches the right step but tests it badly, for example when it accepts an empty file.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the visitor sees \"Thank you\" and that the message does not disappear, which are the two parts of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the form, the list, the stopped program and the office, and the setup names all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The form watches only the step that adds the message, and that step works. The message stays because \"only the second program takes messages from the list\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected an error learns that the stopped program is a later step and that \"The form does not know this, so it shows no error\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text explains a small system and refers to no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, and so no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two actions: follow a test message to its last receiver, and add a warning for the step that can stop silently.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the second program stopped, that the AI tool changed only the form, and what the new error check covers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Its causes concern how the form and the list work, and not a finding of a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"An error check reports only the step that it watches\" is the general idea, and the next sentence names the one step that the form watches.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit of a check to its own step also shows why a success report for a backup file does not prove a recovery.", "suggestedFix": "" }
+  ]
+}

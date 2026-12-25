@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RqXPpplVei9d",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A change can remove the symptom that a test looks at while the fault remains, so check the result at a place that depends on the real repair.",
+    "situation": "A nightly job sends a sales file to the accountant, and it raised an error alert each night. The AI tool wrapped the job in code that catches every error. Last night there was no alert.",
+    "action": "Do not accept the silent night as proof. Open the file that the accountant received and see if it is complete.",
+    "difference": "The task is to decide if a repair can be accepted, and the deciding fact is that the change silences an error. No data is kept in a browser, and no reload is involved.",
+    "stopsWhere": "It does not help when the symptom is the whole fault, such as a wrong label color. A look at the page is then sufficient, and a search for a second place wastes time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that if the browser keeps the edit, \"the reload shows the new address\" while the server \"still has the old one\". This is the asked combination.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The server, the office print, the green message and the reload are all on the screen, and each option is described by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces both outcomes: the browser supplies the address on a reload, and the office prints from a server that never got the edit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who asks the server again, it says that \"the old address returns, so the reload still looks wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains only reasoning about the app and advice, with no reported research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty, so this check has nothing to demand.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to look for the data \"in a second browser or in the place where somebody else uses it\" after such a fix.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the page sends nothing to the server and that the labels come from the server. The explanation uses only these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes describe how a browser and a server store data. None of them explains a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a change can satisfy a test and leave the fault. The second gives the decisive fact that \"the server never gets the edit\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a satisfied test and a removed fault also decides what to inspect after an alert becomes silent.", "suggestedFix": "" }
+  ]
+}

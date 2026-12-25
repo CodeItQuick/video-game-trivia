@@ -1,0 +1,39 @@
+{
+  "questionKey": "X3I9mNRdluWg",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app moved to a new host, but its job list still points at photos on the old platform. What does an old job look like the day after the old platform deletes everything?",
+  "inferredObjective": "The player can see that an exported list with web addresses does not contain the photos themselves, and can predict what breaks when the old account closes.",
+  "givenInformation": [
+    "The export holds the code and the list of repair jobs",
+    "Each job has a text and the web address of a photo on the platform",
+    "The exported app runs at another company from 1 June with the exported list",
+    "Old jobs show their photos for four weeks while the old account is open",
+    "On 30 June the account closes and the platform deletes everything in it"
+  ],
+  "explanationOnly": ["The platform doubles its price"],
+  "selectedAnswer": "B",
+  "selectedReason": "The text is in the exported list at the new company. The photo exists only at the address on the old platform, and that platform deleted it on 30 June.",
+  "confidence": 0.97,
+  "inferredConcept": "A copied reference is not a copy of the thing that it points to, so a migration is complete only when it works without the old source.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the web address of a photo on the platform", "with the exported list", "the platform deletes everything in it"],
+  "assumedKnowledge": ["A page loads a picture from its web address each time that it shows the picture"],
+  "assumptions": [
+    { "text": "The photos were not part of the export", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that she exports the code and the list, and that the list holds only the address" },
+    { "text": "A missing picture does not stop the rest of the page", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new app showed each old job with its photo for four weeks, so the move looks complete.", "assumptions": ["The photos moved with the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The photos came from the old platform for those four weeks, and it deleted them on 30 June.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The text sits in the exported list, and only the photo depended on the closed account.", "assumptions": ["A dead picture address leaves the text visible"], "contradictsScenario": false, "standing": "defensible", "reason": "It keeps what moved and loses exactly what stayed behind.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app came from the platform, so the end of the account can take the app down.", "assumptions": ["The app still runs on the old platform"], "contradictsScenario": true, "standing": "wrong", "reason": "The app runs at another company since 1 June, and a dead picture address does not normally stop a page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The platform deletes everything, and the old jobs began there.", "assumptions": ["The new app reads the jobs from the old platform"], "contradictsScenario": true, "standing": "wrong", "reason": "The new app started with the exported list, so the jobs are at the new company.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

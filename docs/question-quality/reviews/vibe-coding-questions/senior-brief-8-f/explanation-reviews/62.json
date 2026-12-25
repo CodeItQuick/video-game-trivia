@@ -1,0 +1,26 @@
+{
+  "explanationKey": "J1CFra7AiCVF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Take a risky step while the person who can reverse it is available for long enough to see the damage and repair it, also when the moment is inconvenient.",
+    "situation": "A company must change the tax rounding in its payroll system. Errors appear only in the monthly pay run. The contractor who wrote the module is the only person who can restore the old rounding, and her contract ends in seven weeks. The finance team asks to wait until its audit ends in eight weeks.",
+    "action": "Change the rounding before the next pay run, during the audit, so that the contractor is still there when an error appears.",
+    "difference": "The task is a change of a calculation, not a transfer of an app to a new owner. The deciding fact is a monthly cycle that shows the damage against the end of a contract.",
+    "stopsWhere": "It gives no advice when anybody can reverse the step, for example with a tested one-click rollback. Then the availability of one person does not decide the date, and a quiet period can be better.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A move this week leaves her enough time\" supports a busy day this week and no other date.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses Ines, Tom, the three days, the paper list, the quiet week, the last day and the first repair. The player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts into a reason: damage shows \"within three days\", and \"only Ines can undo the move\", so an early start keeps her within reach.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It admits that a quiet week \"looks safer because fewer people need the app\", and then says that \"nobody can undo the damage\" at that time.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can read as a result of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an order of work: \"ask first who can undo a step and until when, and only then look for a quiet day\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The departure, the three days, the sole power to undo and the paper list are in the setup. \"Fewer people need the app\" only restates that the station is quiet.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule to do the risky part \"while the person who can undo it is still there\". The next sentence gives the three days and the fact that only Ines can undo the move.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule on the availability of the person who can undo a step sets the date of the payroll change, where the task and the timing fact are different.", "suggestedFix": "" }
+  ]
+}

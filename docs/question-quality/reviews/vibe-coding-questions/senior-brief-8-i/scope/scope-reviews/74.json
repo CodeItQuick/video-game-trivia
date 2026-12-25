@@ -1,0 +1,100 @@
+{
+  "questionKey": "4KedSUosUBFG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sales manager who lets an AI build a backup, and the marketing and sales people of the study.",
+      "inEvidence": "\"business users\", from a \"survey study of marketing and sales professionals\".",
+      "standing": "match",
+      "explanation": "A sales manager belongs to the group of sales professionals that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person who relies on AI-built software gets a warning that the AI makes mistakes.",
+      "inEvidence": "Business users \"warned that the AI errs\" judged AI-generated code.",
+      "standing": "match",
+      "explanation": "The proposed screen text gives the same message as the warning in the study. The three questions to the AI are background, and the correct answer depends only on the warning and the flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If a warned manager notices critical flaws.",
+      "inEvidence": "Warned users \"still missed critical flaws\".",
+      "standing": "match",
+      "explanation": "To notice or to miss critical flaws is the measure in both. The answer about trust is a different measure, and the question correctly treats it as not contradicted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The study contradicts the belief that a warned manager notices the flaws.",
+      "inEvidence": "The warning was present and the flaws were still missed.",
+      "standing": "match",
+      "explanation": "The finding is the direct opposite of the belief, so \"contradict\" is the right relation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that many of the flaws needed no technical knowledge, and it leaves out the reformatting result.",
+      "inEvidence": "\"many needing no technical knowledge, and step-by-step reformatting helped only partly\"",
+      "standing": "match",
+      "explanation": "The limit that matters for a warning is in the setup. The partial help of step-by-step reformatting is about another measure and does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which belief of your colleague about the warning does this study contradict?\"",
+      "inEvidence": "Moderate grade, with consistent results for beginners in other studies.",
+      "standing": "match",
+      "explanation": "The question ties the contradiction to \"this study\" and does not say that a warning never helps.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "People were warned and \"still missed critical flaws\".",
+      "inEvidence": "The same finding, with no comparison to people without a warning in the claim.",
+      "severity": "none",
+      "explanation": "The question does not say that the warning has no effect or that it causes missed flaws. It says only that warned people missed them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"A manager who gets the warning notices the critical flaws\" is a contradicted belief.",
+      "inEvidence": "A result about a group of professionals.",
+      "severity": "none",
+      "explanation": "The phrase is a general belief about managers, and a group that missed flaws contradicts it. The question does not predict that this sales manager will miss one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Warned people missed critical flaws in the study.",
+      "inEvidence": "Such users \"cannot reliably verify\" AI-generated code.",
+      "severity": "none",
+      "explanation": "The question rejects reliance on the warning. It does not state that each warned person misses each flaw.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup does not say that the backup failed.",
+      "inEvidence": "A survey study, no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question is about a belief on a remedy, and it gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The study of marketing and sales people is used for a sales manager.",
+      "inEvidence": "Marketing and sales professionals, with similar results for beginners.",
+      "severity": "none",
+      "explanation": "The scenario stays with the professional group of the study, and the setup names that group.",
+      "suggestedFix": ""
+    }
+  ]
+}

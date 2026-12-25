@@ -1,0 +1,104 @@
+{
+  "questionKey": "W8FKPpvo4mUr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The older version also shows no more than 100 bookings. The team restarts it empty and adds 20 bookings each day without removal. What happens to the list over time?",
+  "inferredObjective": "The player sees from a control test that the fault is older than the new feature, and predicts when real use reaches the limit.",
+  "givenInformation": [
+    "Version 7 added a file import",
+    "In version 7, 90 imported bookings all show, and 130 show only 100",
+    "In version 6, 130 typed bookings also show only 100",
+    "Version 6 restarts with an empty list",
+    "Staff type 20 bookings each day",
+    "The app never removes a booking"
+  ],
+  "explanationOnly": [
+    "The likely cause, such as a fixed page size or query limit of 100 rows"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Version 6 shows at most 100 bookings, also when they are typed. At 20 each day with no removal, the list holds 100 after day five, so later bookings push it over the limit.",
+  "confidence": 0.97,
+  "inferredConcept": "A rollback does not remove a defect that the older version already has, and accumulated data decides when a fixed limit appears.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "You type the same 130 bookings into an empty copy of version 6, and it shows 100 too",
+    "with an empty list",
+    "20 new bookings each day",
+    "the app never removes a booking"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Version 6 shows at most 100 bookings in total, whatever way they enter the app.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The limit counts all stored bookings and not the bookings of one day.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the list shows 100 of 130 and that the app never removes a booking."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The limit applies to the bookings that staff add in one day.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words 'it shows 100 too' describe what the list shows, and 'the app never removes a booking' makes the count grow."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The failed test entered 130 bookings in one go, so a colleague can think that only a large single batch triggers the fault.",
+      "assumptions": [
+        "The limit restarts each day"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tests show a limit on displayed bookings, and nothing in the setup resets a count each day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The list shows 100 at most, and five days of 20 bookings reach exactly 100. The sixth day passes the limit.",
+      "assumptions": [
+        "The limit is on the total in the list"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the test of version 6 and the daily count.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The import was the new part of version 7, so its removal can look like the repair.",
+      "assumptions": [
+        "The import causes the fault"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The 130 bookings in version 6 were typed, and 30 of them did not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Version 6 has the fault, so a colleague can expect it immediately.",
+      "assumptions": [
+        "The fault does not depend on the number of bookings"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The first day has only 20 bookings, which is far below 100.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "gJSi1AAH0z9s",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The import was checked with real data that has gaps. The chart was checked with 24 typed weights and no gap. Which error did neither check exclude?",
+  "inferredObjective": "The player can find the input that one part produces and that the test of the next part never used.",
+  "givenInformation": [
+    "The import matches the sensor for a month, and hours without a measurement are empty in both.",
+    "The chart drew 24 typed weights at the right hour and height.",
+    "The two parts are not connected yet."
+  ],
+  "explanationOnly": [
+    "The user is a beekeeper."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The import gives empty hours, but the chart only got hours with a weight. Its behavior for an empty hour is untested.",
+  "confidence": 0.96,
+  "inferredConcept": "Two parts that pass alone can still fail together when one emits a value that the other never received in its test.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the hours when the sensor was off are empty in both",
+    "You typed 24 weights",
+    "You did not connect the two parts yet."
+  ],
+  "assumedKnowledge": [
+    "Software can treat an empty value as zero."
+  ],
+  "assumptions": [
+    { "text": "The 24 typed weights had no empty hour.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checks of the import and of the chart hold for other data of the same kind.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The hours without a measurement have no weight in the import, so the import lacks them.", "assumptions": ["An empty hour is the same as a missing hour, and it is a fault."], "contradictsScenario": true, "standing": "wrong", "reason": "The comparison found these hours in the import as empty entries that match the sensor.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No check gave the chart an empty hour, and a line that falls to zero is a common result.", "assumptions": ["The chart was never tested with a gap."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fault that the two checks do not exclude.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many imports fill a gap with the last value, and the result looks normal.", "assumptions": ["The month of the comparison had no gap."], "contradictsScenario": true, "standing": "wrong", "reason": "The month had gaps, and the import left them empty.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A shift by one hour is a usual fault with times and is easy to miss.", "assumptions": ["The check looked at the heights only."], "contradictsScenario": true, "standing": "wrong", "reason": "Each typed point had the right hour.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"leaves out the hours\" is close to \"are empty in both\" in the setup. A player can read it as a description of the correct behavior and not as the loss of whole entries.",
+      "recommendation": "Write that the import has no entry at all for the hours when the sensor was off."
+    }
+  ],
+  "verdict": "keep"
+}

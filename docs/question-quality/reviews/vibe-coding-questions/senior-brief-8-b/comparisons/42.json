@@ -1,0 +1,7 @@
+{
+  "questionKey": "or7q++MszWua",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate another blind repair request from a step that investigates the fault, also when the tool changes. The setup defines the loop, and the player must see that a newer AI does not end it while a third message to the same AI can. That is the limit of an idea in a case, so `conceptual-understanding` fits. The setup gives the study result that the player needs.",
+  "flags": []
+}

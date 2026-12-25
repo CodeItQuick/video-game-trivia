@@ -1,0 +1,55 @@
+{
+  "questionKey": "keKFT/YIgSh2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You added an accessibility sentence to a request to an AI design tool. Given a test of such sentences on two kinds of AI tool, what can you expect the sentence to have done for your page?",
+  "inferredObjective": "The player can apply the result for the matching type of tool and not be misled by one visible good sign.",
+  "givenInformation": [
+    "The page came from an AI design tool in 2025",
+    "The request included \"Make it accessible\"",
+    "The page has labels",
+    "Nobody tested the page without looking at the screen",
+    "With ChatGPT and Claude, the request reduced faults and left some barriers",
+    "With five AI design tools, the request did not help the pages to meet the accessibility rules"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The page came from a design tool, and for that group the request did not help. The labels show nothing about the effect of the sentence, because there is no version without it.",
+  "confidence": 0.92,
+  "inferredConcept": "Apply the evidence from the group that matches your case, and do not treat one visible feature as proof of an effect",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "you asked an AI design tool for a booking page",
+    "With five AI design tools, the request did not help the pages to meet the accessibility rules"
+  ],
+  "assumedKnowledge": [
+    "Labels are only one part of accessibility"
+  ],
+  "assumptions": [
+    { "text": "Your design tool behaves like the five tools of the test", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"did not help the pages to meet the accessibility rules\" means no improvement", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The design tools reduced some faults, but the pages still did not meet the rules", "answer": "D", "removedByText": true, "resolvedBy": "The contrast with \"With ChatGPT and Claude, the request led to fewer accessibility faults\" removes it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Design tools did worse than the chat tools, so the page suffers from the choice of tool.", "assumptions": ["The sentence itself caused harm"], "contradictsScenario": true, "standing": "wrong", "reason": "The results show no help, and they do not show harm from the sentence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Labels are a real accessibility feature, and the page has them.", "assumptions": ["The labels exist because of the sentence"], "contradictsScenario": true, "standing": "wrong", "reason": "There is no page without the sentence to compare, and the design tool result points the other way.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The result for the same type of tool is no help, and labels alone do not change that.", "assumptions": ["The tool is similar to the five"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the result of the matching group and claims no more.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same request reduced faults and left barriers in a test of that year.", "assumptions": ["The page came from ChatGPT or Claude"], "contradictsScenario": true, "standing": "wrong", "reason": "That result belongs to the chat tools, and the setup says design tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The two results use different measures: \"fewer accessibility faults\" for the chat tools and \"did not help the pages to meet the accessibility rules\" for the design tools. The answer \"No better result\" is clear only through the contrast, because a page can have fewer faults and still not meet the rules.",
+      "recommendation": "Use one measure for both groups, for example that the request did not reduce the faults with the five design tools, if the study supports that."
+    }
+  ],
+  "verdict": "keep"
+}

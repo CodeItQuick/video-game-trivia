@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DTxuCXiDHtQz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A repair for one cause removes only the failures with that cause, so estimate and plan for the rest.",
+    "situation": "A web shop gets 40 complaints about late parcels each week. The records show that a quarter come from wrong addresses, and the rest come from a slow carrier. The manager buys an address checker and promises that the complaints will stop.",
+    "action": "Expect about 30 complaints a week after the address checker, and plan separate work on the carrier before a promise is made.",
+    "difference": "The task is to judge a promise about customer complaints, not to move programs to a new computer. The deciding fact is the share of complaints that come from the carrier, which no package list touches.",
+    "stopsWhere": "It gives a wrong estimate when one failure has two causes at the same time. Then the repair of one cause does not remove even its own share.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The calculation goes from about 10 failures to a repair of half of them, and ends with \"About 5 still fail\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 68 percent, 30 programs and half of the failures. \"The answer 1\", \"The answer 10\" and \"the answer 15\" name answers by their content and not by a position. The languages are a detail of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both steps: about 10 programs fail, and \"Half of these need a package or a setting, and the work of today repairs them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who stopped at the first step reads that \"The answer 10 forgets the repair\". The other two numbers also get their error named.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentence with 300 programs and 68.3 percent, as in the claim. The estimate for the owner is conditional, and the advice after \"Next time\" does not read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the three languages, \"It is one study, and Java programs did worse\", and tells the player to use the number only for a first plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action: \"keep some hours for the failures that a complete package list does not repair\". It is not a score from the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rate, the split of the causes, the number of programs and the planned work are all in the setup. The rounded 68.3 percent and the languages are not needed for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause for failures is missing packages and settings, which the claim contains. It does not say why Java did worse.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a repair for one cause \"leaves the failures that have another cause\". The second sentence applies the stated rate to the 30 programs and gives the 10 failures that the repair acts on.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about the remaining causes decides what a manager can promise about parcel complaints, without any result from the study.", "suggestedFix": "" }
+  ]
+}

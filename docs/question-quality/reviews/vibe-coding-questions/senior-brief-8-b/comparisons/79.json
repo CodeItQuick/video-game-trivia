@@ -1,0 +1,7 @@
+{
+  "questionKey": "NEel6X1ku586",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player for a handover note that holds the decision and the open work. The question tests this, because the code shows two ways of rounding and the new chat cannot see which one was chosen.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "uYYcsE+zANLd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI models in a benchmark, and one AI model that extends a small club app.",
+      "inEvidence": "Models in the 2026 ViBench study that extend or build an application.",
+      "standing": "match",
+      "explanation": "The club list is a specific case of an application that a model extends.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The setup says as a fact of the benchmark that \"The models had not written the reference app\". The correct answer needs both a stable list and a developer as its author.",
+      "inEvidence": "Only \"a stable reference codebase\". The claim and the boundary do not say who wrote it.",
+      "standing": "wider",
+      "explanation": "The word \"stable\" supports the choice of a list that is unchanged for a year. The author of the reference code is a fact that the claim does not give. Without it, the claim gives equal support to the wrong answer \"This model wrote the list, and it has run unchanged for a year\".",
+      "suggestedFix": "Add the author of the reference app to the claim if the study states it. If not, delete the sentence about the author and replace the two answers in which the model wrote the list."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How easy it was for the models to extend an app, compared with a build from zero.",
+      "inEvidence": "Extending \"is easier for a model than building the same application from zero\".",
+      "standing": "match",
+      "explanation": "The setup repeats the same comparison and the same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Extension of a stable app is the easier task.",
+      "inEvidence": "Extension of a stable reference codebase is easier.",
+      "standing": "match",
+      "explanation": "The direction is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result gives less support when the storage of the list changes this month.",
+      "inEvidence": "The finding is about a \"stable\" codebase.",
+      "standing": "match",
+      "explanation": "The question uses the limit \"stable\" as the reason to prefer an unchanged list, which is the limit that the claim states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which club \"gets the most support from this result\".",
+      "inEvidence": "Moderate grade, one benchmark study.",
+      "standing": "match",
+      "explanation": "The question asks for relative support and does not promise that the extension succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"The same 2026 ViBench study\", in which a model extends a reference codebase or builds \"the same application from zero\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Models \"found it easier\" to extend a stable app.",
+      "inEvidence": "A difference between two kinds of task for the same application.",
+      "severity": "none",
+      "explanation": "The setup reports the result as found, and it does not say why extension was easier.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Which of four clubs gets the most support from the result.",
+      "inEvidence": "A result across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question compares support for a plan and does not say that one club will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The most support\" for a plan.",
+      "inEvidence": "Extension is easier than a build from zero.",
+      "severity": "none",
+      "explanation": "No outcome is presented as certain or as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "A benchmark difference between kinds of task.",
+      "severity": "none",
+      "explanation": "The question is about a future plan and not about why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is used to compare four small club apps.",
+      "inEvidence": "One benchmark with more than one application setting not described in the boundary.",
+      "severity": "none",
+      "explanation": "The question asks how well each club fits the studied case, so it treats the transfer of the result as limited.",
+      "suggestedFix": ""
+    }
+  ]
+}

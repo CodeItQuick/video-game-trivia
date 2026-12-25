@@ -1,0 +1,26 @@
+{
+  "explanationKey": "v9USnUBpGB5o",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A total that matches can hide opposite mistakes that cancel. Look at the identity of the items and not only at their number.",
+    "situation": "A stock check finds 500 boxes on the shelves, and the system also shows 500. Customers complain that one product is sold out although the system shows 20 of it. Another product has more boxes than the system shows.",
+    "action": "Do not accept the equal total. Compare the count of each product with the system, and look for boxes that were booked as the wrong product.",
+    "difference": "The task is a physical stock check and not a data step. The deciding fact is an excess of one product that hides a shortage of another, with no lost or repeated record.",
+    "stopsWhere": "It gives no advice when the identities all match but a value inside a record is wrong, such as a wrong amount. A count of different numbers does not see that.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It derives both halves of the marked answer: \"six repairs are gone\" and \"six rows must repeat repairs that are already in the list\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The counts 200 and 194 are displayed. The count 206 is the calculated result of a displayed wrong answer and is marked with \"If\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It goes from 200 different repairs to 194 for the loss, and from the unchanged 200 rows for the repeats. Each half has its own reason.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose only repeats reads \"If the step only repeated six repairs, the list has 206 rows\", which conflicts with the 200 rows.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. The text says that \"the counts decide it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"count the different numbers after each step, and not only the rows\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the repeated repairs cost more than the lost ones follows from the high total in the setup. The answer does not depend on it, because the counts already decide.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern the report of the shop. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea of two mistakes that cancel. The second gives the deciding fact, 200 different repairs before the step and 194 after it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Opposite errors behind an equal total also decide a stock check with an excess of one product and a shortage of another.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "QrlYVGiteG1r",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to recalculate the total and find that the report averages the two driver averages. The question asks how the report gets a known wrong number, so diagnosis fits. The player needs only the ratings in the setup and the calculation of an average, and each wrong answer falls by its own result.",
+  "flags": []
+}

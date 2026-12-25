@@ -1,0 +1,7 @@
+{
+  "questionKey": "W/CVrUmP6Hk7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives trace a wrong result to an exact rule in the request that the code obeyed. The question asks why the name stands in the wrong place, so diagnosis fits. The setup gives the rule and the way she writes her name, but the player must still use the shown order to clear the code and the list.",
+  "flags": []
+}

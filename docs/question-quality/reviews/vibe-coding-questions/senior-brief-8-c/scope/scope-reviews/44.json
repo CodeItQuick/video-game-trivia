@@ -1,0 +1,100 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-built app that suggests exercises for back pain to patients.",
+      "inEvidence": "\"deployed AI-built tools\", with a clinician-built app as one of the two cases.",
+      "standing": "match",
+      "explanation": "The exercise app is an AI-built health tool, close to the clinician-built app of the report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All test cases pass, a wrong exercise gives no error message, and no expert read the expected results before.",
+      "inEvidence": "The app \"passed all 78 automated cases\", and then an independent review corrected 17 expected results. The defects are silent.",
+      "standing": "match",
+      "explanation": "The scenario repeats the studied sequence: all cases pass, and a person who did not check them before reviews the expected results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of expected results that an expert must correct, changed into days at five a day.",
+      "inEvidence": "\"independent review corrected 17 expected results\" of 78 cases.",
+      "standing": "match",
+      "explanation": "The measure is the same, corrected expected results. The speed of five a day is a given of the scenario: 17 of 78 on 240 cases is about 52 corrections, or about 10 days.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Tests that all pass can still hold wrong expected results, and an expert finds them.",
+      "inEvidence": "The app passed all cases, \"yet independent review corrected 17 expected results\".",
+      "standing": "match",
+      "explanation": "Both say that a full pass does not show that the expected results are right.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player plans \"with the same share\" for another app with 240 cases.",
+      "inEvidence": "\"Two 2026 single-case reports\". The 17 of 78 comes from one app.",
+      "standing": "wider",
+      "explanation": "The setup says \"a published case\", but it does not say that one case gives no usual share. A player can learn to use 17 of 78 as a planning rate for other apps, and the report does not support that use.",
+      "suggestedFix": "Change \"You plan with the same share for your app\" to \"One case gives no usual share, but you use its share as a first guess for your app\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"in your plan\" and \"About 10 days\"",
+      "inEvidence": "Moderate grade, single cases.",
+      "standing": "match",
+      "explanation": "The question asks for the number in a plan with a stated assumption, and the answer says \"about\". It does not say that the corrections will take 10 days.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An app passed its cases and a reviewer then corrected expected results.",
+      "inEvidence": "The same sequence of events in a case report.",
+      "severity": "none",
+      "explanation": "The setup tells what happened in the case. It does not say that the AI tool caused the wrong expected results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Your app gets the share of the published app in the plan.",
+      "inEvidence": "A count from one app, not an average of a group.",
+      "severity": "none",
+      "explanation": "The share is a stated assumption with \"You plan with\". The question does not present it as the certain result for your app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The plan expects corrections after a full pass.",
+      "inEvidence": "Corrections occurred in the one reported case.",
+      "severity": "none",
+      "explanation": "The words \"In a published case\" keep it to one event. No sentence says that this happens often or always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the exercise app is explained.",
+      "inEvidence": "Case reports, no benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for a duration and not for the reason of a defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The share of one clinician-built app sets the time for a different app.",
+      "inEvidence": "One app with 78 cases, and models that are not named.",
+      "severity": "minor",
+      "explanation": "The transfer from one app goes further than a single-case report. It is an open planning assumption, and the practical lesson stays the same: reserve time for an expert to correct expected results before patients get the app.",
+      "suggestedFix": "Say in the setup that the share is only a first guess from one app."
+    }
+  ]
+}

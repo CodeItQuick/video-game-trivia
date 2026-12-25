@@ -1,0 +1,50 @@
+{
+  "questionKey": "xka1J3xr1jjE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two pages share dates as text. New dates are misread since Monday and old ones are not. Which unannounced change explains all the symptoms?",
+  "inferredObjective": "The player can locate the side of a shared data format that changed, from the pattern of correct and incorrect records.",
+  "givenInformation": [
+    "Mia's page writes each delivery date as text in a shared table",
+    "Your page reads the text and shows the date in words",
+    "Since Monday, a new April 5 shows as May 4",
+    "A new April 25 is rejected",
+    "Each older delivery still shows correctly"
+  ],
+  "explanationOnly": [
+    "Two separate AI chats do not share a decision about a format"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "New rows with the day first, 05/04 and 25/04, give May 4 and an invalid month 25 to a reader that expects the month first. Old rows are untouched and stay correct, so only the writer of new rows changed.",
+  "confidence": 0.96,
+  "inferredConcept": "When only new records fail, the producer changed the format, and the consumer and the stored records did not change",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "shows a new delivery of April 5 as May 4",
+    "it rejects one of April 25",
+    "It still shows each older delivery correctly"
+  ],
+  "assumedKnowledge": [
+    "Date text can have the month first or the day first",
+    "A month number above 12 is invalid"
+  ],
+  "assumptions": [
+    { "text": "Your page reads each stored date again when it shows a delivery", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One change explains all the symptoms", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player looks only at the new deliveries, so a changed reader explains them too", "answer": "A", "removedByText": true, "resolvedBy": "The sentence \"It still shows each older delivery correctly\" removes it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A reader that expects the day first turns 04/05 into May 4 and rejects 04/25.", "assumptions": ["Older rows are not read by the new code"], "contradictsScenario": true, "standing": "wrong", "reason": "The same reader handles the older rows, and those then fail too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new word order can make a date look swapped.", "assumptions": ["Only the display changed"], "contradictsScenario": true, "standing": "wrong", "reason": "An order of words does not change the month from April to May and does not reject a date.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Only rows saved after the change carry the new order, which matches the split between new and old.", "assumptions": ["Your page still expects the month first"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the swap, the rejection and the correct older rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A conversion of the table gives day-first text to a month-first reader.", "assumptions": ["Older rows are not part of the table"], "contradictsScenario": true, "standing": "wrong", "reason": "A conversion of each date breaks the older deliveries, which are correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

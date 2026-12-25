@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "explanationKey": "1Gy4r5FwExVE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "To see a deviation is not to know which side is wrong. Only the goal decides that, so state which odd details are intended before somebody corrects on their own judgment.",
+        "situation": "An analyst hands a sales export to a new colleague with the request \"Clean this data\". The colleague will choose the cleaning rules alone. The export has 300 negative amounts, and only the analyst knows that these are refunds.",
+        "action": "Tell the colleague before the work starts that the negative amounts are refunds and must stay, and then let the colleague choose the other rules.",
+        "difference": "The task is to hand over data work without a loss, not to explain a drawing that already went wrong. The deciding fact is the business meaning of negative amounts, which the file does not show, and not a visible shape in a photo.",
+        "stopsWhere": "It gives no help when the owner does not know which odd details are intended, for example in an old system that nobody remembers. Then somebody must first find out the meaning.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "explanationKey": "JPARNnC5walA",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Awareness that errors exist does not make people find a specific error. Give them a step that shows a result, and not only a caution.",
+        "situation": "After an outage from a wrong timeout value, a team lead wants to close the review with an email that reminds the engineers to be careful with configuration. All of the engineers already knew that a wrong value can stop the service. The deploy tool does not show the values that change.",
+        "action": "Do not close the review with the email. Make the deploy tool show the old and the new value, and let the engineer confirm them before the deploy.",
+        "difference": "The task is to choose the follow-up of an outage for engineers, not to find the belief that a study contradicts. The deciding fact is that the engineers already knew the risk and could not see the changed value, not a measured result about warned people.",
+        "stopsWhere": "It gives the wrong advice when people do not know that a danger exists and can avoid it completely, such as a closed road. Then the warning alone is enough, because nobody has to find anything.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

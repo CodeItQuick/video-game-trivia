@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZG9dYalfHJBj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a course who each built an app with an AI tool.",
+      "inEvidence": "\"100 tertiary students\" in a preregistered 2026 study.",
+      "standing": "match",
+      "explanation": "Both groups are students who build with AI, and the setup states the size of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A programming score and a writing score are known, and the apps are not tested.",
+      "inEvidence": "CS achievement and writing skill were compared with vibe coding performance.",
+      "standing": "match",
+      "explanation": "The teacher has the same two predictors as the study and wants to infer the same kind of result from them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The variation in the results of building with AI, used to rank apps.",
+      "inEvidence": "\"Vibe coding performance\", with r = .39 for CS achievement and r = .29 for writing skill.",
+      "standing": "match",
+      "explanation": "The squares of the correlations are about 15 and 8 percent, as the setup says. App quality in the course is an example of performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Both scores go with the results, the programming score more than the writing score.",
+      "inEvidence": "\"Programming knowledge outweighs writing\".",
+      "standing": "match",
+      "explanation": "The order of the two scores is kept, and the wrong answer that they \"tell you nothing\" is correctly rejected by the two positive correlations.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The two scores together leave too much open to select ten apps.",
+      "inEvidence": "Separate correlations. The claim does not give the variance that both scores explain together, or a test of a selection of the best.",
+      "standing": "match",
+      "explanation": "The missing joint figure does not change the use of the answer. Correlations of .39 and .29 leave most of the variation unexplained, and the advice is to not rely on the scores.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which conclusion ... does the study of the 100 students support?\"",
+      "inEvidence": "Moderate grade, one preregistered study for these two correlations.",
+      "standing": "match",
+      "explanation": "The question ties the conclusion to one named study, and the conclusion itself is a cautious one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"CS achievement correlated at r = .39 and writing skill at r = .29\" is a correlation in 100 students, and \"rewrote 164 HumanEval prompts at CEFR levels across several models\" scores models on fixed tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Variation in the results \"went with\" each score.",
+      "inEvidence": "Correlations between skill and performance.",
+      "severity": "none",
+      "explanation": "The words \"went with\" state an association and no effect of skill on the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The scores cannot pick out the ten best apps.",
+      "inEvidence": "Moderate correlations across a group.",
+      "severity": "none",
+      "explanation": "The correct answer warns against the step from a group correlation to single students.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The scores are \"too weak\" for this selection.",
+      "inEvidence": "Most of the variation does not go with either score.",
+      "severity": "none",
+      "explanation": "The answer does not present a tendency as a certain result. It says that the tendency is not strong enough to rely on.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "The prompt rewrite part of the claim is a benchmark, and the question does not use it.",
+      "severity": "none",
+      "explanation": "The question asks what two scores can predict and gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A course with students.",
+      "inEvidence": "Tertiary students.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students and not to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "w+H6JTsqurR1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A reader who cannot program checks a chart that an AI made",
+      "inEvidence": "\"people\" in four small studies, and business users in a survey",
+      "standing": "match",
+      "explanation": "The claim does not give the programming skill of the study participants. The reader is still a person who checks an AI data analysis, and the survey covers business users, whom step formatting helped in part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The code filled three empty months with a guess, and the page hides this",
+      "inEvidence": "AI-generated data analysis, shown in visible steps or as a chat reply with raw code",
+      "standing": "match",
+      "explanation": "The filled months are a hidden step of a data analysis, which is the thing that the studies made visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reader can see which months are a guess",
+      "inEvidence": "Errors were easier to find",
+      "standing": "match",
+      "explanation": "To see that a month has no gate count is to find the problem in the analysis. The answer resembles the \"helper columns\" of the claim, because it puts the source value beside the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A visible intermediate value helps, and the full code does not help this reader",
+      "inEvidence": "Visible steps made errors easier to find \"than a chat reply with raw code\"",
+      "standing": "match",
+      "explanation": "The preferred form and the weaker form are the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In four small studies\", with no word on the partial help for business users",
+      "inEvidence": "Small studies with research prototypes, and a survey in which step formatting helped business users only partly",
+      "standing": "match",
+      "explanation": "The partial result concerns the format of steps, and it still points the same way. The question asks which addition shows the hidden step, not how many readers find it, so the missing limit does not change the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"more easily\", from \"four small studies\"",
+      "inEvidence": "Moderate grade, n=18, 24, 12 and 18",
+      "standing": "match",
+      "explanation": "The setup states the small size and a comparison, and it does not promise that each reader finds each error.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "People found errors more easily with visible steps",
+      "inEvidence": "Within-subjects studies in which visible steps \"made errors easier to find\"",
+      "severity": "none",
+      "explanation": "The setup reports the finding, and the within-subjects comparison supports an effect of the format.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An addition that gives \"this reader\" the visible step",
+      "inEvidence": "Results across small groups",
+      "severity": "none",
+      "explanation": "The question asks what the page shows to the reader. It does not state that this reader is certain to notice the guess.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Errors were found \"more easily\"",
+      "inEvidence": "Errors were \"easier to find\"",
+      "severity": "none",
+      "explanation": "The comparative form is the same as in the claim, with no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup gives the cause of the smooth chart as a fact",
+      "inEvidence": "Studies of how people check an analysis",
+      "severity": "none",
+      "explanation": "The filled months are part of the scenario and are not derived from the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The principle is applied to one page with a chart",
+      "inEvidence": "Research prototypes, not commercial builders",
+      "severity": "none",
+      "explanation": "The question makes no statement about a commercial builder. It takes the visible step as a design idea for one page.",
+      "suggestedFix": ""
+    }
+  ]
+}

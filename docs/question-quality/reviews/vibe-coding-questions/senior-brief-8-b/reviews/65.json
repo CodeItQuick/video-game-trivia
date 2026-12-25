@@ -1,0 +1,42 @@
+{
+  "questionKey": "OlkoaCoImx9R",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The tool broke the rule with the smallest percentage of deviation. Which missing fact does it need before that choice counts as the best one for the seller?",
+  "inferredObjective": "The player sees that a measured size of a deviation does not say how important the broken rule is to the person who set it.",
+  "givenInformation": [
+    "The list has three rules: 40 mm width, 5 mm letters, one line for the name",
+    "The list says nothing more",
+    "One name cannot meet all three rules",
+    "The tool measures correctly and picks the smallest percentage"
+  ],
+  "explanationOnly": ["The shop sells cheese"],
+  "selectedAnswer": "D",
+  "selectedReason": "Percentages compare sizes only. The list gives no priority between the rules, so the tool does not know which break costs the shop the least.",
+  "confidence": 0.95,
+  "inferredConcept": "When requirements conflict, the choice needs their relative importance, and a common numeric scale does not supply it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["The list says nothing more", "because that is the smallest percentage", "the best choice for this shop"],
+  "assumedKnowledge": ["An equal percentage of deviation can have a very different effect for different rules"],
+  "assumptions": [
+    { "text": "The list has no order of importance for the rules", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Best means the least harm for the shop", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The tool must learn if the new letters are still readable, so it needs their height", "answer": "B", "removedByText": true, "resolvedBy": "The tool measures correctly and already worked out the percentage, so it has the height" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The habit of the trade shows which compromise customers accept.", "assumptions": ["Other shops have the same needs and limits"], "contradictsScenario": false, "standing": "wrong", "reason": "The question asks about this shop, and a habit elsewhere does not show what each break costs here.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Below some height nobody can read the label, so the exact height matters.", "assumptions": ["The tool does not know the height"], "contradictsScenario": true, "standing": "wrong", "reason": "The percentage comes from that height, so the tool already has the number.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the other labels all follow the rules, one that differs looks odd.", "assumptions": ["A uniform look is the main need"], "contradictsScenario": false, "standing": "wrong", "reason": "The count is the same whichever rule breaks on this label, so it does not separate the three choices.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A label that is too wide can fail to fit its holder, while small letters can be hard to read. Only the effect in the shop ranks these.", "assumptions": ["The rules do not matter equally by percentage"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact that compares the three possible breaks by their value to the seller.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The value of the choice for this shop, which the question asks the player to identify", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

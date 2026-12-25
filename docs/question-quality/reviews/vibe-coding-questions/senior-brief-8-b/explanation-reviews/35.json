@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ona3isNe0C8+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test is clean only when nothing that belongs to the author can reach it, also not through an account.",
+    "situation": "You want to know if a shared report link opens for customers. You open it in a browser that you never used before, but the browser signs you in with your company account. The report opens.",
+    "action": "Do not accept this result. Sign out, or use an account outside the company, and open the link again.",
+    "difference": "The task is to check access rights on a link, not to find a missing file at the start of an app. The deciding fact is a sign-in that gives permission, and no folder or setting is copied.",
+    "stopsWhere": "It gives no advice when the gap is in the machine and not in the author's things, such as an older operating system at the client.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that on the new laptop \"your usual login brings your personal folder\" and that \"The app then finds the mail key\", so the app starts there.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The new laptop, the guest account, the colleague with the packages and the server login are the four displayed cases, and each is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the chain from the login to the personal folder, to the settings file, to the mail key.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the laptop with the same packages it says that a colleague \"can have each package and still not have your file\", which separates packages from the settings file.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, so there is no finding to separate from the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to test \"with an account that never held your files\" and to give the client a list of the settings.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says where the file is and that the cloud account keeps the folder the same on each computer. The effect of a guest account is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Its causes describe how a login and a synchronized folder work, and not why a study found something.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the idea, but the second gives only the wrong impression: \"The new laptop looks the cleanest, because nobody used it before\". The deciding fact, \"your usual login brings your personal folder\", comes in the third sentence.", "suggestedFix": "Move the sentence about the usual login and the personal folder to the second position, and put the sentence about the clean look after it." },
+    { "check": "transfers", "passes": true, "reason": "\"Only if nothing of yours reaches it\" decides a check of a shared link, where a sign-in and not a file hides the problem.", "suggestedFix": "" }
+  ]
+}

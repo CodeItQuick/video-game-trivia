@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RWJ/HOjCruaP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Each part that a person can enter with one input method needs an exit with the same method, and only a complete run with that method shows a missing exit.",
+    "situation": "A museum app has a full-screen photo view. Visitors open it with a voice command. The view closes only with a swipe. A visitor who cannot use her hands opens a photo and cannot return to the ticket page. The team tested the voice commands one at a time.",
+    "action": "Add a voice command that closes the photo view, and test a complete ticket purchase by voice only.",
+    "difference": "The task is to choose a repair and a test, not to find the cause. The input method is voice, and the deciding fact is that the exit is a gesture. No circle of focus gives the clue.",
+    "stopsWhere": "It gives no advice when a person cannot enter the part at all, such as a menu that opens only when a mouse is above it. The missing piece is then the entrance.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The missing keyboard exit and \"The testers clicked beside the calendar\" both support the answer that only a mouse click closes it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The circle through the days, 4 July in the date field and the Send button are all on display. Answers are named by what they say.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two observations: Tab \"goes in a circle through the days\", and the mouse users left with a click that she cannot make.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A booking page often needs a last day, so that answer is tempting. The explanation refutes it: \"The testers sent a booking with the day of arrival only\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research, only the behavior of the page.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"do the whole main task with the keyboard, from the first field to the last button\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The click beside the calendar, the loop from 31 July to 1 July and the closed-calendar visit are in the setup. That no tester noticed the need for the click is a conclusion from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the fault of a page and not the result of a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The rule about \"a way out with the keyboard\" comes first, and the guest who circles through the days comes directly after it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of an exit for each input method decides a repair for voice users in a museum app.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8ckXgZbt4o95",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trial speaks only for the kinds of people in it, so choose the participants by kind and not only by number.",
+    "situation": "A company wants feedback on a new expense form. It interviews 30 office employees, who all like it. The 400 field technicians file expenses by phone, often with no network, and nobody interviewed them. The company plans to remove the paper form for all staff.",
+    "action": "Keep the paper form for now, and add field technicians to the interviews before the decision. More office interviews do not help.",
+    "difference": "The task is to plan research before a decision, and not to explain failures after a release. The deciding fact is a work condition, the phone with no network, and not the origin of an account.",
+    "stopsWhere": "It does not help when the trouble comes from the total number of users, such as an overloaded server. A group with every kind of person in it still shows nothing then.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"All twenty made their accounts in the new app\" while the failing people came from the old system, which is the difference that the marked answer names.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The numbers 300, 2,000 and twenty and the failures at night are all in the setup. \"Three in twenty\" is a correct reduction of 300 in 2,000.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the origin of the accounts to the silence of the trial: a group warns only about people like itself.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The size theory gets a calculation: at three in twenty, \"twenty old members very likely include one\". So the number was sufficient and the selection was not.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses the facts of the library and cites no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim supports the question, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"pick the first group so that each kind of account is in it\" is a direct instruction for a staged release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the twenty joined in the new app and that the 300 are old members. The explanation adds no other event.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No study result appears. The technical reason for the failed sign-in is not guessed either.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The general limit of a small group comes first, and the contrast between new and old accounts follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of participants by kind settles whom to interview about an expense form.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to measure the length of a dependent chain and to use it to judge if the test result applies. The reviewer adds the contrast with the total number of formulas, which is the same idea in more detail. The answers are sizes on one scale that the player holds against a published range, so research-calibration fits. The setup defines a chain and gives the test result, so no memory of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "sameConcept": true,
+      "reason": "The written objective and the inferred one both apply the share of wrong expected results from one case to a different total, and turn it into work before a release. The reviewer also names the false comfort of passing tests, which the answer \"No time at all\" covers. The player turns a measured size into an amount of days, so the type is research-calibration. The text gives 17 of 78, the 240 cases and the five a day.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "N/GrGlwBnWK3",
+      "sameConcept": true,
+      "reason": "Both statements ask why a reported fault does not repeat by hand. The reviewer names the timing condition, which is the specific cause in this case, so that statement is only narrower. The four answers are causes for an observed symptom, and this is a diagnosis. The player must compare one second, 20 seconds and the own late press, and the setup does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "2HsB07mRxnUB",
+      "sameConcept": true,
+      "reason": "The written objective separates faults that one person can judge from faults that need two people. The reviewer describes the same gap between the check of the inspector and the check of the developer, with the missing value as the example. The player shows where separate checks stop, so conceptual-understanding fits. The setup gives the zero and the ice as separate facts, and the player must combine them with the sort order.",
+      "flags": []
+    },
+    {
+      "position": 84,
+      "questionKey": "AucozupjPTuS",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the diagnosis of a fault that the checks of the builder could not show. The written one calls the gap missing subject knowledge, and the reviewer calls it a variation in how users enter a value, which is the narrower form of the same gap. The player goes from the wrong 7.62 and the photo back to the cause, so the type is diagnosis. The decimal comma is expected knowledge in the written intent, and the photo shows it.",
+      "flags": []
+    }
+  ]
+}

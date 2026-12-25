@@ -1,0 +1,34 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "questions": [
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "correctAnswer": "A manager who gets the warning notices the critical flaws",
+      "wrongAnswers": [
+        "A manager who reads the warning trusts the AI less",
+        "A manager who ignores the warning misses critical flaws",
+        "A manager who learns to program needs no warning"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    }
+  ]
+}

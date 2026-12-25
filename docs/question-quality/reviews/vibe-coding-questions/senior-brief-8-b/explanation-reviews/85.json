@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Xp3d1b8hb1n+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The name of a method does not tell you how well the result was checked. Pay to find out only where a hidden fault costs more than the question.",
+    "situation": "You buy a used van and a used radio from a dealer, who calls both \"inspected\". A report on what the inspection covered costs 60 euros for each item. A dead radio costs 20 euros to replace. Worn brakes on the van can cause a crash, and you do not feel the wear until then.",
+    "action": "Buy the report for the van and ask what was measured on the brakes. Take the radio without a report.",
+    "difference": "The task is a purchase of used goods, with no code and no agency. The deciding fact is the unclear word \"inspected\" together with a danger to people, and not an accounting loss.",
+    "stopsWhere": "It gives no advice when you cannot estimate the loss, or when many cheap faults add up. One small fault is then not the correct measure.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the answer about the payment rule \"is worth a bill\" and that a question about the chart \"costs more than it saves\". Both halves match the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The chart, the split, the bill and the sentence of the agency are displayed. The forum posts are a detail of the research and not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It weighs each loss against the bill, and shows that the sentence of the agency leaves the reading of the payment rule open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The careful player who holds back both parts learns that \"A wrong chart costs a minute\", so the question about it is the unnecessary bill.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The range of habits is given as the finding of three studies. The conclusion starts with \"So\", and the text adds that the studies \"do not say which amount of reading is correct\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names three studies, their sources and the year 2025. The unnamed models change nothing for a player who decides whom to ask.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask who read the expensive part and what they compared it with.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The cost of each fault, the late discovery and the bill for each question are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that habits differ and gives no reason why they differ.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives a general idea, but the second is already \"Three studies of sessions, videos, interviews and forum posts\". The facts that decide the answer, a loss of a minute against a large hidden loss, come only in the fifth and sixth sentences.", "suggestedFix": "Move \"A wrong split is expensive and stays hidden for months, so that answer is worth a bill\" to the second place, before the studies." },
+    { "check": "transfers", "passes": true, "reason": "The two ideas, an unclear label and a price for the question, decide which report to buy for used goods.", "suggestedFix": "" }
+  ]
+}

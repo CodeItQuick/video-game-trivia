@@ -1,0 +1,26 @@
+{
+  "explanationKey": "oujMpsfTCGYE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If you change a source and the output does not react, the output does not come from that source.",
+    "situation": "A team gets a status page with a green light for its payment service. Before the launch, an engineer stops the payment service in the test environment and waits longer than the check interval. The light stays green.",
+    "action": "Do not trust the light for the launch. Find out what it really checks, connect it to the payment service, and repeat the stop.",
+    "difference": "The task is to accept or refuse a monitor before a launch, and not to find the origin of displayed records. The deciding fact is a stopped service with an unchanged signal, and no stored data is part of it.",
+    "stopsWhere": "It gives the wrong advice when a cache updates later. The output does come from the source then, but it reacts only after a delay.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the customers \"come from another place, such as the code of the page\" and that the dashboard did not react to the new row. Both halves of the marked answer have support.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twelve customers, the table without rows and Mr. Lund are displayed facts. The platforms of 2026 appear as a study, and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two facts lead to the answer: the table never held the twelve customers, and the real row changed nothing on the screen.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea of examples for an empty table gets a direct reply: such a page \"changes when the first row arrives\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In a 2026 study of six AI app builder platforms\" and stays within the claim about polished screens and backends. The test with one record is separate advice after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the six platforms and \"The authors describe only their own sample\". The number of evaluation cells changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"change one stored record and see if the screen follows\" is a quick check for any generated dashboard.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the table never held a row, that you added one customer, and that the reload changed nothing.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that polished screens stood over weak backends, and it does not say why the platforms produce them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the rule about a screen that does not react to stored data. The next sentence gives the fact that the table never held the twelve customers. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a change without a reaction also exposes a status light that does not watch its service.", "suggestedFix": "" }
+  ]
+}

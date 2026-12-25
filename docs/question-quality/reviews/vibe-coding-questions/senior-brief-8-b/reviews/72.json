@@ -1,0 +1,112 @@
+{
+  "questionKey": "+kfQukQjYKCY",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The study measured only code that a model wrote while a platform handled the server. Which small test checks the model on the server part that the office also needs?",
+  "inferredObjective": "The player finds the part of a task that a benchmark did not measure and picks a test that exercises that part.",
+  "givenInformation": [
+    "The model wrote the code, and a platform did all the server work",
+    "The code worked for 71 percent of the requests",
+    "The office wants the app on its own server",
+    "The model must set up the server, because nobody in the office can"
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The 89 percent for code by people"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The study excluded the server work. Only this trial makes the model do that work on the real server and then checks the result by use.",
+  "confidence": 0.95,
+  "inferredConcept": "A benchmark result covers only the work that it measured, so a trial must exercise the unmeasured part under real conditions.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a platform did all the server work",
+    "The model must also set up this server",
+    "nobody in the office can do it"
+  ],
+  "assumedKnowledge": [
+    "A review of written steps by people without the skill does not show that the steps work"
+  ],
+  "assumptions": [
+    {
+      "text": "The server work is the part that the 71 percent does not include.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "To put a page on the office server, the model must do the setup work of that server.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The setup gives the server work to the model."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Written instructions for the server count as a trial of the server work.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words 'nobody in the office can do it' show that the staff cannot judge the steps."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model does the server work itself, and staff see if the page opens. A small page keeps the test cheap.",
+      "assumptions": [
+        "The page reaches the server through the work of the model"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only trial in which the model performs the omitted work and a result shows success.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The trial uses the real server, and an expert lowers the risk of a bad setup.",
+      "assumptions": [
+        "The office can hire an expert for the server"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The expert does the server work, so the ability of the model for it stays untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model must show its knowledge of the server, and a missing step appears before any damage.",
+      "assumptions": [
+        "Staff can see a missing step"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody runs the steps, and the staff do not have the skill to judge them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Real requests from this office are closer to its needs than the requests of the study.",
+      "assumptions": [
+        "The type of request is the gap"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The platform again does the server work, so the trial repeats the condition of the study.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words 'against 89 percent for code by people' give a comparison that no answer uses. The question is only about what the 71 percent omits.",
+      "recommendation": "Delete the words 'against 89 percent for code by people'."
+    }
+  ],
+  "verdict": "keep"
+}

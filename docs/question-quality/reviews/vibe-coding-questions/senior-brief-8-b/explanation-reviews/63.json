@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dumFXjj/HhwQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Decide on upkeep from the time that people will still depend on a thing, not from its age or from the reason that it was made.",
+    "situation": "A team has budget to write operating instructions for one of two internal scripts. One script moved customer data for three years, and its last run is next Friday. The other was written for a demo, and the finance team now runs it at each month end with no planned stop.",
+    "action": "Write the instructions for the demo script, because people will depend on it for longer.",
+    "difference": "The task is to spend documentation time, not to hire a person for repairs. The deciding fact is a planned last run against an open-ended monthly process, and no builder without training or expert dependence is involved.",
+    "stopsWhere": "It gives poor advice when a short remaining life still holds a very expensive failure, such as a payroll run that happens one last time. There the cost of one failure can matter more than the time that is left.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the club uses it each month after that\" supports the voting app, and \"its work ends in two weeks\" speaks against the order app.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The party, the monthly use, the past year and the two weeks are all in the setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the need for upkeep comes from \"how long people will still depend on an app\", and the voting app is the one with a future.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the order app for the cost of a wrong order reads that it \"sounds more serious, but its work ends in two weeks\" and that \"the cost of an order\" does not change that.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is marked with \"it found that release and long-term maintenance stayed dependent on technical expertise\", which matches the claim. The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 85 users, the 39 interviews and \"tools of 2025 to 2026\". The hackathon and the first-person account in the boundary change nothing for this choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"write an end date beside each app, and arrange help for the ones that have none\" is an action that a player can do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact in the reasoning, such as the monthly votes and the closing shop, comes from the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that maintenance stayed dependent on expertise and does not say why the study found this.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea of remaining dependence. The second gives the deciding fact, that the club uses the voting app each month after the party.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Remaining dependence also decides which script gets operating instructions, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

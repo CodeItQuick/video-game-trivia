@@ -1,0 +1,44 @@
+{
+  "questionKey": "cRzTNQ4vksmV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Petra cannot read code and has no helper. For which of four possible pages does she already hold the means to see that the result is wrong?",
+  "inferredObjective": "The player can choose a first AI-built project by whether its owner has known correct results to compare with the output.",
+  "givenInformation": [
+    "Petra cannot program, and nobody can help her this month",
+    "She has 40 wage slips with the hours, the bonus and the pay before tax",
+    "The slips do not show the tax",
+    "The pay rules did not change",
+    "The bus company tells only its drivers about a changed time",
+    "Parents want to send allergies through a web page"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The 40 slips give both the inputs and the correct pay before tax, so she can compare each result of the page with a known one. She has no such reference for the other pages.",
+  "confidence": 0.96,
+  "inferredConcept": "Give a generator the task whose output you can check against independent known answers.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Each slip shows the hours, the bonus and the pay before tax, but not the tax", "The rules for the pay did not change", "so that Petra can notice a fault herself"],
+  "assumedKnowledge": ["A page that collects health data can have faults, such as a leak, that its owner does not see on the screen"],
+  "assumptions": [
+    { "text": "The slips of the accountant are correct", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Petra can notice a fault only where she has a correct result to compare with", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first page is the one that people need most", "answer": "B", "removedByText": true, "resolvedBy": "The words \"so that Petra can notice a fault herself\" give the criterion" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She enters the hours and the bonus of 40 slips and compares the page with the printed pay.", "assumptions": ["The rules of last month still apply"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives inputs, correct outputs and unchanged rules for this page only.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Parents ask for it, and she can send a test entry and see if it arrives.", "assumptions": ["Each important fault shows in a test entry"], "contradictsScenario": false, "standing": "wrong", "reason": "A test entry does not show who else can read the health data or which real entry got lost, and she cannot read the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is a small page with public data and little harm.", "assumptions": ["She learns when a time is wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The company tells only its drivers about a change, so she does not notice an old time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The staff want the final amount, and she has 40 slips to compare with.", "assumptions": ["The slips show the pay after tax"], "contradictsScenario": true, "standing": "wrong", "reason": "The slips do not show the tax, so the last step has no reference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "first", "decidedBy": "Whether Petra can notice a fault in the page herself", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

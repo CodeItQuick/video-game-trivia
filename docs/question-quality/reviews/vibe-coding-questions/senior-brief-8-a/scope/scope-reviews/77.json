@@ -1,0 +1,100 @@
+{
+  "questionKey": "LT5X0cGu8+dm",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who work with prompts. Leo is one of them.",
+      "inEvidence": "\"917 introductory students in a 2026 prompt-centered course\".",
+      "standing": "match",
+      "explanation": "The setup describes the studied course and puts Leo in it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A page runs, and one price in the code is wrong. The cause is the code or the prompt.",
+      "inEvidence": "\"A runnable bug in generated code\", or \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "The page of Leo runs with a wrong value, so it fits one of the two studied cases. The price in the prompt shows which one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which of two repairs, an edit or a better prompt, fits the page.",
+      "inEvidence": "Learners edit the code and \"succeed more often next attempt\", or refine the prompt.",
+      "standing": "match",
+      "explanation": "The question sorts the page into the two cases of the finding. It does not claim a success rate for the better prompt, which the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The source of the error decides the kind of repair.",
+      "inEvidence": "A bug in the code goes with an edit, and a cause in the prompt goes with a refined prompt.",
+      "standing": "match",
+      "explanation": "Each cause is linked to the same repair in the setup and in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A wrong price of an unknown origin.",
+      "inEvidence": "The bugs were injected, and the models are not named.",
+      "standing": "match",
+      "explanation": "An injected bug is an error that the prompt did not cause. The check of the prompt separates that case from the other, so the limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The students \"tended to\" edit or refine.",
+      "inEvidence": "\"Tend to edit the code directly\", moderate grade.",
+      "standing": "match",
+      "explanation": "The setup keeps the word for a tendency. The correct answer names a fact to look at and does not promise a result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students\" that show what learners \"tend to\" do. The bugs were injected, but the boundary names no assigned groups"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"If their prompt caused the wrong program, they tended to refine the prompt.\"",
+      "inEvidence": "\"A wrong program caused by the prompt leads them to refine the prompt\".",
+      "severity": "none",
+      "explanation": "The setup reports behavior in each case, and its words are weaker than \"leads\" in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Which fact tells Leo what kind of case his page is.",
+      "inEvidence": "Tendencies across many sessions.",
+      "severity": "none",
+      "explanation": "The answer comes from the prompt of Leo and not from an average. The question does not predict what he does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Tended to\" appears for both repairs.",
+      "inEvidence": "\"Tend to\".",
+      "severity": "none",
+      "explanation": "The tendency is not changed into a rule about what students always do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The source of the wrong price is open until Leo reads his prompt.",
+      "inEvidence": "No corpus or benchmark difference is given as a reason.",
+      "severity": "none",
+      "explanation": "The question asks for direct evidence from this one case, which is the opposite of a diagnosis from group data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student in a first programming course.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The question does not move the finding to professionals or to another kind of product.",
+      "suggestedFix": ""
+    }
+  ]
+}

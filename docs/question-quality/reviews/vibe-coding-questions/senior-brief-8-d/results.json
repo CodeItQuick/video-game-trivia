@@ -1,0 +1,240 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798202166429",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:42:30.962Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 8,
+      "questionKey": "u8hyNlSK0fxE",
+      "tags": [
+        "Prototype to Production",
+        "Shared Database"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The repair touches only the members of gym B, because each page separates the gyms",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The copy is of the whole database, and both gyms are in the same database"
+        }
+      ],
+      "inferredObjective": "The player can work out what a full restore of a shared database does to another customer, and which records outside that database stay as they were.",
+      "inferredConcept": "A restore rolls back everything inside its scope for all tenants, and nothing outside its scope, so systems can disagree afterward.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "it copies its whole database",
+        "in the same database",
+        "a card machine that has no link to the app",
+        "You put back the copy of Monday night"
+      ],
+      "assumedKnowledge": [
+        "To put back a full copy replaces the current data, including rows added after the copy"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "tags": [
+        "Builders & Skills",
+        "Asking The Builder"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Ask her directly about the experience of one barrier",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question covers both barriers, and there is time for one question only"
+        }
+      ],
+      "inferredObjective": "The player can choose the one question whose answer, compared with the evidence at hand, separates two possible causes and also permits neither.",
+      "inferredConcept": "Ask for the concrete difference between expected and actual, then compare it with the evidence, and do not ask a question that presumes a cause.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "You have her request and the finished plan in front of you",
+        "one question",
+        "one of these two barriers"
+      ],
+      "assumedKnowledge": [
+        "A specific expected-versus-actual report locates a fault better than a question that presumes a cause"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 27,
+      "questionKey": "iQsrVoiPojaU",
+      "tags": [
+        "Prototype to Production",
+        "Changing Rules"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Any change of the settings alters old lines, so a new fridge place does too",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The page reads only the highest allowed temperature and the staff names from the settings"
+        }
+      ],
+      "inferredObjective": "The player can see that a historical record that looks up a current value changes its meaning when that value changes.",
+      "inferredConcept": "Store or version the values that were valid at the time of an event, because a lookup of the current value rewrites history.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "if the temperature was allowed on that day",
+        "it reads the highest allowed temperature and the staff names from the settings of today"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 40,
+      "questionKey": "S2BfngtMTo9m",
+      "tags": [
+        "Iteration & Repair",
+        "One Change"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Find out which request is the better one to use",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a test of what the colleague says about line 15"
+        }
+      ],
+      "inferredObjective": "The player can design a controlled comparison that changes only the suspected line of a prompt.",
+      "inferredConcept": "To test a claim about one cause, change that factor alone and keep all others the same.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Line 15 caused the fault with the wheelchair space.",
+        "writes six other lines from the goal"
+      ],
+      "assumedKnowledge": [
+        "A causal test changes one factor at a time"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "tags": [
+        "Builders & Skills",
+        "Compare Two Trials"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a tool that directs its own rounds follows its own idea of a good result when nobody states the intent, here that the irregular walls are wanted.",
+      "inferredConcept": "Unstated intent: an agent that directs itself optimizes for its own default idea of quality unless a person supplies the real goal.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The left wall is crooked in the photo. Straighten it.",
+        "The next page has a straight left wall.",
+        "one instruction for each round",
+        "Draw this plan."
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "tags": [
+        "Checking Unread Code",
+        "Warnings"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can match a study finding to the exact claim that it refutes, and see that a general warning does not make people find faults.",
+      "inferredConcept": "Awareness of a risk is not detection: a general caution does not replace a concrete check.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "were warned that the AI makes mistakes",
+        "They still missed critical flaws in its code"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

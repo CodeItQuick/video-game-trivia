@@ -1,0 +1,7 @@
+{
+  "questionKey": "N/GrGlwBnWK3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask why a reported fault does not repeat by hand. The reviewer names the timing condition, which is the specific cause in this case, so that statement is only narrower. The four answers are causes for an observed symptom, and this is a diagnosis. The player must compare one second, 20 seconds and the own late press, and the setup does not state the cause.",
+  "flags": []
+}

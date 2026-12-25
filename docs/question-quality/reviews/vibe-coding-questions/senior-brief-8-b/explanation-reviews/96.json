@@ -1,0 +1,81 @@
+{
+  "explanationKey": "yooY9ciRK7Pf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An approval belongs to one version of a thing, so record the version with the approval and compare it with the present version later.",
+    "situation": "A lawyer approved the privacy text of an app by e-mail. The text is in version control, and marketing edited it twice this month. The release manager must decide if the approval still covers the text that ships today. The e-mail names the commit that the lawyer read.",
+    "action": "Compare the commit in the e-mail with the latest commit of the text. If the text has a later commit, ask the lawyer again before the release.",
+    "difference": "The task is a release decision on one legal approval by another person, not the design of a note for a personal list of checks. The deciding fact is an edit after a named commit, not an absent time in a log.",
+    "stopsWhere": "It gives no answer when the checked thing depends on something with no version of its own, such as a live price from a supplier. The version of the page stays the same while the correct content changes.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"a note on a check needs the version too\" and uses \"the name and the number\" together, which is the content of the marked note.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the displayed log, the break and the four displayed notes. It identifies each note by its content, such as \"A list of open forms\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It shows how the note works: a higher number in the log for that form means a new check, and a form with no note also needs one. The two rules cover every form.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A list of the open checks sounds like the direct answer. The explanation says that it \"misses the forms that changed during the break\", and an earlier sentence says that the log gives no time, so the log alone cannot fill the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It cites no research, so advice cannot be confused with a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "There is no evidence entry for this question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a habit: when you check a part, \"write its name and its version at once\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "Changes during breaks, repeated changes to one form, and a log with numbers and no time are all in the setup. That later changes have higher numbers is ordinary knowledge of a log.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It explains how a log and a note work together, and no research finding is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence says that a check is valid only for the checked version. The second gives the deciding fact, that the AI can change a form after the check.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The link between a check and a version decides if an old legal approval still covers an edited text, which is a different decision.",
+      "suggestedFix": ""
+    }
+  ]
+}

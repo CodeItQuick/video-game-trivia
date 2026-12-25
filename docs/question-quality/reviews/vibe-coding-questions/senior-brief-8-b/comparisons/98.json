@@ -1,0 +1,7 @@
+{
+  "questionKey": "o54Zw+3JRi7/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a release rule that does not depend on a skipped manual step, and the reviewer asks for an automatic gate that detects the real fault. Both name the same choice. The setup states what the script can do, but it also offers a checker, and the player must see that the checker accepts \"Describe this picture\" as hidden text. So the key is not free. The study result is in the setup, and the answers are rules to adopt, which fits practical application.",
+  "flags": []
+}

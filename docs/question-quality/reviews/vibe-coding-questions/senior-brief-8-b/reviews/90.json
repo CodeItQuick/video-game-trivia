@@ -1,0 +1,37 @@
+{
+  "questionKey": "obkDVB/RxGmJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Beginners approve AI queries after they read the code. A study says that similar beginners understood AI code in only a third of the cases. What can you conclude for the office?",
+  "inferredObjective": "The player can apply a study result to a review process and not claim more than the study measured.",
+  "givenInformation": [
+    "Students from a first programming course read each query and approve it",
+    "In the study, 32 students from such a course understood the code in about one third of 160 cases",
+    "The tool can show the steps as sentences, and nobody uses this yet"
+  ],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "A reader who often does not understand the code cannot vouch for it, so an approval after such a read says little about the query.",
+  "confidence": 0.96,
+  "inferredConcept": "An approval is only as good as the understanding of the reviewer, and a measured rate supports claims about what was measured only.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["They read the code of a query, and then they approve it", "They understood what the code does in about one third of 160 cases", "nobody uses this yet"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The office students are like the students of the study", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person must understand a query to judge it from its code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The check is a read of the code, and similar students understood such code in a minority of cases.", "assumptions": ["Office queries are not much easier than the code of the study"], "contradictsScenario": false, "standing": "defensible", "reason": "It makes a cautious claim that follows from the measured understanding.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Plain sentences remove the difficulty with code, so the students can judge the steps.", "assumptions": ["The study tested the sentences"], "contradictsScenario": true, "standing": "wrong", "reason": "The study as described covers only the understanding of code, and nobody uses the sentences yet.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two thirds of the cases went badly, and an AI wrote the code.", "assumptions": ["Not understood means wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The rate measures the understanding of the students and not the errors of the AI.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One third success looks like one third of the people with enough skill.", "assumptions": ["Each student understood all of the code or none"], "contradictsScenario": true, "standing": "wrong", "reason": "The third is a share of 160 cases and not of the 32 students.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,103 @@
+{
+  "questionKey": "4KedSUosUBFG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague expects a warning text to protect a manager from a bad AI result. Which part of that expectation do the reported study findings speak against?",
+  "inferredObjective": "The player can match a study finding to the exact claim that it refutes, and see that a general warning does not make people find faults.",
+  "givenInformation": [
+    "The manager accepts the third yes of the AI about the backup.",
+    "The colleague wants a warning on the screen as the solution.",
+    "The people in the study got a warning that the AI makes mistakes.",
+    "They still missed critical flaws in the code.",
+    "Many of the flaws needed no technical knowledge to see."
+  ],
+  "explanationOnly": [
+    "The study is from 2025.",
+    "The manager asked three times."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The study shows people who had the warning and still missed critical flaws. That is the direct opposite of the belief that the warning makes a manager notice them.",
+  "confidence": 0.96,
+  "inferredConcept": "Awareness of a risk is not detection: a general caution does not replace a concrete check.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "were warned that the AI makes mistakes",
+    "They still missed critical flaws in its code"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The people in the study got the same kind of warning that the colleague proposes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study, as the setup reports it, says nothing about the level of trust.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People who miss flaws after a warning seem to trust the AI as much as before, so the warning did not lower their trust.",
+      "assumptions": [
+        "A missed flaw shows unchanged trust"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports missed flaws and no measure of trust. A person can trust less and still not see a flaw.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The study shows that flaws are missed even with the warning, so to ignore it is not the cause.",
+      "assumptions": [
+        "The belief says that only people who ignore the warning miss flaws"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The statement does not say \"only\". Missed flaws after an ignored warning agree with the finding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many flaws needed no technical knowledge, so programming skill seems not to be the protection.",
+      "assumptions": [
+        "The study says something about people who can program"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The study covered marketing and sales people, so it does not test a manager who learned to program.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The colleague needs the warning to lead to detection, and the study observed a warning without detection.",
+      "assumptions": [
+        "The two warnings are alike"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The warned people missed the critical flaws, which denies this belief directly.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"She asks three times if the backup works, and she accepts the third yes\" adds a detail that no answer uses. The question needs only the proposed warning and the finding.",
+      "recommendation": "Shorten the sentence to say that she accepts the word of the AI that the backup works."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,57 @@
+{
+  "questionKey": "w+H6JTsqurR1",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A chart hides that three of its months are invented. Which extra item on the page lets a person who cannot program see which months those are?",
+  "inferredObjective": "The player can choose the evidence that exposes filled-in values to a reader without programming skill.",
+  "givenInformation": [
+    "The chart shows monthly visitors to a bird reserve",
+    "The code filled three empty months with a guess",
+    "The page does not tell the reader about the guess",
+    "The reader cannot program",
+    "The reader must see which months are a guess"
+  ],
+  "explanationOnly": [
+    "Four small studies found that visible steps made errors in an AI data analysis easier to find than a chat reply and raw code"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The source count next to the chart value shows a gap for each of the three months, so the reader sees the exact months where the chart has a value and the source has none.",
+  "confidence": 0.94,
+  "inferredConcept": "Show the source data beside the derived output, so that a reader can see where the output was invented",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The code filled three empty months with a guess",
+    "a reader who cannot program",
+    "see which months are a guess"
+  ],
+  "assumedKnowledge": [
+    "A count at a gate is the raw source of visitor numbers"
+  ],
+  "assumptions": [
+    { "text": "The gate counts are the source data of the chart, and the three empty months have no gate count", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "A setup sentence that says that a counter at the gate records the visitors" },
+    { "text": "The reader cannot use the code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The visible step is a list of the processing steps, as the study sentence suggests", "answer": "B", "removedByText": true, "resolvedBy": "The words \"see which months are a guess\" remove it, because the listed steps name no month and no guess" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two values for each month let anyone compare them, and a month with no gate count stands out at once.", "assumptions": ["The gate count is the raw data"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only addition that works month by month and needs no code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Plain words suit a reader who cannot program, and the studies favor visible steps.", "assumptions": ["The word \"clean\" tells the reader about the guess"], "contradictsScenario": true, "standing": "wrong", "reason": "The list hides the fill behind \"clean them\" and does not identify the three months.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Summary numbers let a reader compare the chart with a known yearly total.", "assumptions": ["The reader has a total from another source"], "contradictsScenario": true, "standing": "wrong", "reason": "A total mixes the guessed values with the real ones and points to no month.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The code contains the fill step, so nothing stays hidden.", "assumptions": ["The reader can read code"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the reader cannot program.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["The count from the gate"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The count from the gate\" refers to a gate that the setup never mentions. The player reads it twice and must infer that a gate counter is the source of the chart and has no value for the three empty months.",
+      "recommendation": "Say in the setup that a counter at the gate records the visitors and has no count for three months."
+    }
+  ],
+  "verdict": "reword"
+}

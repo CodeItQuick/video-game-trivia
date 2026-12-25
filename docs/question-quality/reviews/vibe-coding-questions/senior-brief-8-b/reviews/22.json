@@ -1,0 +1,49 @@
+{
+  "questionKey": "Ji/rNu6sQH+A",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study found that requests to fix errors go with code that runs. Why is that no evidence that a short \"Fix this\" yields a correct invoice total?",
+  "inferredObjective": "The player compares what a study measured with what somebody claims from it.",
+  "givenInformation": [
+    "Students built web pages with code that an AI wrote.",
+    "Students who asked for fixes ended more often with code that ran, at each level of knowledge.",
+    "The invoice page opens without an error, and its total is wrong.",
+    "The student sends a picture of the total and the words \"Fix this.\"",
+    "The colleague claims that the study shows this message is enough for a correct total."
+  ],
+  "explanationOnly": [
+    "The AI needs the expected total or the rule of the calculation to correct the fault.",
+    "The name of the study."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The outcome in the study is code that ran. This page already runs and is still wrong, so that outcome says nothing about a correct total.",
+  "confidence": 0.96,
+  "inferredConcept": "Evidence for one outcome does not support a claim about a different outcome.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "ended more often with code that ran",
+    "opens without an error, but its total is wrong"
+  ],
+  "assumedKnowledge": [
+    "Code can run without an error and still give a wrong result."
+  ],
+  "assumptions": [
+    { "text": "The study measured if the code ran and did not report correct results.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A program that runs can calculate a wrong value.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks why the message itself is too weak for the AI, and not why the study gives no support.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"Why does the study not support\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The colleague swaps \"runs\" for \"is correct\", and this page shows that the two differ.", "assumptions": ["The measured outcome is code that ran"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from the setup, and together they break the claim.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Beginners describe problems badly, so a result with beginners in it possibly does not cover a two-word message.", "assumptions": ["The effect depended on the level of knowledge"], "contradictsScenario": true, "standing": "wrong", "reason": "The effect held at each level of knowledge, so the beginners do not weaken it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A page with calculations is another task than a simple page, so the finding possibly does not transfer.", "assumptions": ["The pages in the study had no calculations"], "contradictsScenario": true, "standing": "wrong", "reason": "The invoice is a web page built in the same way, so the kind of product matches.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI in the study worked on code, and here it gets only a picture.", "assumptions": ["The AI cannot see the code of the page"], "contradictsScenario": false, "standing": "wrong", "reason": "An AI wrote this code too, and a picture without code does not explain the gap between code that runs and a correct total.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

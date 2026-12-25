@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XAZuVlKBiNhF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When you cannot see the steps of a process, keep the input equal except for one thing. The step that handles this thing is the suspect if the result changes.",
+    "situation": "A web page of a shop is slow for some customers. The page loads the products, the prices and the recommendations, and it shows no times. You open the same page on the same computer, one time as a guest and one time with a login. Only a customer with a login gets recommendations, and only that page is slow.",
+    "action": "Examine the recommendations first, because the login is the only change and that step reacts to it. Then let the page record the time of each step.",
+    "difference": "The task is to find the source of a delay and not of a wrong amount. The deciding fact is a step that runs only after a login, and no calculation of a lost value is possible.",
+    "stopsWhere": "A fault that needs two conditions together, such as a login and a full cart, does not appear when only one thing changes. The test then clears a step that is defective.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The $100 of the other artist is missing, so the sum of all artists holds one artist\" is the marked fault, and $300 less 10% is $270.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The amounts $360 and $270 and the sales of $100 and $300 are the displayed ones, and $400 and $320 follow from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that both files must give $360, that only the number of artists changed, and that the result equals the sales of one artist less the fee.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The skipped first sale fits the second file, but the text says that it \"also shows $270 for the file with one artist\", where the report shows $360.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is named, so nothing can read as its result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence claim.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test with small files that differ in one thing, and to let each part of a report show its result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order of the steps, the 10% and the two results are in the setup. Each further amount is a calculation from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a fault in a calculation and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the method of one change in the input. Sentence two gives the equal $400 of both files, which makes the different results decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "One controlled change also finds a slow step in a web page, where the symptom is time and not money.", "suggestedFix": "" }
+  ]
+}

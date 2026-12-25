@@ -1,0 +1,104 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "R/gs88KU83Mz",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to apply two meanings of one word to cases and find the case where they differ. The text tests this with the three-year rule of the dentist and the records of the app. The player works out the result from the dates, and the conceptual type fits because the question asks where two meanings part.",
+      "flags": []
+    },
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "sameConcept": true,
+      "reason": "The written objective is a narrower form of the inferred one: a result on code that runs does not support a claim on a correct result. The setup gives the finding, and the player says why it does not reach the invoice total. That is evidence interpretation, and no unseen result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 35,
+      "questionKey": "OZQL33omZFcx",
+      "sameConcept": true,
+      "reason": "Both statements are about a test computer that looks clean but receives personal files of the builder. The player must connect the usual login with the synchronized folder to see that the new laptop is not clean. The question also has the form of a prediction, but the difference between new and clean decides it, so the written conceptual type fits too.",
+      "flags": []
+    },
+    {
+      "position": 36,
+      "questionKey": "BEoANcgm8067",
+      "sameConcept": true,
+      "reason": "Each objective asks for the first repair among label faults that a passed check missed, by the harm to the user. The player compares the tea pictures, which have text below them, with the basket buttons, which have none. The answers are actions under a time limit, so practical application fits, and the setup explains the screen reader.",
+      "flags": []
+    },
+    {
+      "position": 37,
+      "questionKey": "wER+hfhi/ePO",
+      "sameConcept": true,
+      "reason": "Both objectives separate a proven gap in a test from an unproven fault in the product. The player must judge which statement goes past two passes, and three statements stay within the gap. The question is close to evidence interpretation, but it also asks what a gap does and does not mean, so the conceptual type is defensible.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "sameConcept": true,
+      "reason": "The two objectives name one idea: a generated program that runs is not proof that it follows its specification. The question shows the result and asks which reply it supports, so evidence interpretation fits. The defect is in the words of the key and not in the concept.",
+      "flags": [
+        {
+          "kind": "giveaway",
+          "explanation": "The key starts with 'Running is the part that succeeds more often', which repeats the setup sentence 'Many more of the games ran than followed the rules'. It is also the only careful reply: it says 'still possible', while the others claim 'understood the rules', 'our risk is now low' and 'needs a new version'. A player can match the words or pick the mild reply without an interpretation of the result.",
+          "suggestedFix": "Remove the repeated finding from the key, and let the key say what remains open for this game, such as the rules that nobody saw in play. Give at least one wrong reply the same careful strength."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "zilGg6iruqBq",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the person who holds the missing fact, and the reviewer also names that fact as the unit of the old numbers. The player must see that the factors for bread and milk differ and that ten products cannot be counted today. The player chooses whom to ask under these limits, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "sameConcept": true,
+      "reason": "Both objectives ask for an estimate of failing apps from the known rate, without a lower number for the repeated builds. The answers are four sizes on one scale, and the setup gives the rate of 48 to 58 of 100, so research-calibration fits. The player needs only a share of 20 and the difference between a build and a used app.",
+      "flags": []
+    },
+    {
+      "position": 62,
+      "questionKey": "L8ps3WFTYDnx",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both let the availability of the only person who can undo the move decide its date. The reviewer adds the time to notice damage, which is a more detailed statement of the same idea. The answers are dates for an action under stated limits, so practical-application fits. The quiet week is a real temptation, and the player must join the three days with the departure to reject it.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to judge how much a weak predictor says about single untested results. The reviewer states it for any predictor, and the author for the knowledge of a builder. The setup shows the 15 and 8 percent, and the answers are conclusions from them, so evidence-interpretation fits. The understanding of a share of variation is the tested concept and not only a term.",
+      "flags": []
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "sameConcept": true,
+      "reason": "Each objective limits the result to the people who did the explaining step and to the outcome that was measured. The wrong answers test that limit with new members, faults at release and lost sales hours. The player says what the shown data supports, so evidence-interpretation fits. The failure rates are in the setup, and the player must still separate builders from new members.",
+      "flags": []
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "sameConcept": true,
+      "reason": "The author asks which part needs proof of reading, and the reviewer asks for verification where a failure is expensive and hidden. This is one decision. The reviewer also names the unclear label, which the text needs to rule out the answers that assume a read or an unread rule. The answers are actions under a cost limit, so practical-application fits. The setup explains the two habits, so the term alone decides nothing.",
+      "flags": []
+    },
+    {
+      "position": 94,
+      "questionKey": "H9pjwQQagecg",
+      "sameConcept": true,
+      "reason": "To find the instruction that goes stale, the player must separate a copied list of stations from a rule, which is the written objective. The reviewer names the same contrast of rules and current values. The player shows where a note stops being true, so conceptual-understanding fits. The answer \"Each rental starts at one station\" resembles the old mistake, so a match of words does not find the key.",
+      "flags": []
+    }
+  ]
+}

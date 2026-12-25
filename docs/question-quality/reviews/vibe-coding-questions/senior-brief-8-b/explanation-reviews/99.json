@@ -1,0 +1,81 @@
+{
+  "explanationKey": "C5Zd+NISXYNh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Success under each condition alone does not show success under all of them at once, so test the combination that occurs in real use.",
+    "situation": "A ticket shop passed a load test with many buyers on a normal day. It also passed a test of the nightly backup with no buyers. The next sale starts at midnight, when the backup runs.",
+    "action": "Treat the sale as untested. Run one load test while the backup runs, or move the backup, before the sale.",
+    "difference": "The task is to decide if a server is ready for a sale, not to interpret a readability test with people. The deciding fact is that two jobs share the server at midnight, not a screen in sunlight.",
+    "stopsWhere": "It gives poor advice when the conditions cannot affect each other, such as the language of the user and the color of the phone case, or when there are too many combinations to test all of them. It does not say which to select.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that the pickers have both conditions \"at the same moment, and no tester had that\", so the results give no yes and no clear no. That is the marked answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The office test, the noon test, the brighter phones and the former work of the testers are all displayed. No answer has a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It shows what was easy in each test: weak light for the old phones, and a bright screen for the sun. So neither test had the two difficulties together.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who added the two passes together reads that \"the two good results do not add up to a yes\", with the reason in the sentence before it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The only tests in the text are those of the scenario. No research is reported.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The question has no evidence entry, so the check passes by its rule.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells the player to write down all conditions that the user has at the same moment and to test them together one time.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "\"The weak light of the office\" is common knowledge in comparison with full sun at noon. The other facts, such as the new text and the same fields, are in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "No study finding appears, so there is no unsupported cause for one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "It opens with \"Two conditions that each pass alone can still fail together\", and the second sentence shows how the two tests separated the conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The same idea decides that a server with separate passes for load and for backup is not yet proven for a sale during the backup.",
+      "suggestedFix": ""
+    }
+  ]
+}

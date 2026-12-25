@@ -1,0 +1,26 @@
+{
+  "explanationKey": "MQXaru8FEoES",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Agreement on many cases does not prove that two meanings are the same. Only a case where they must give different results shows the gap.",
+    "situation": "A tester checks if a new import reads dates with the day first, as the supplier writes them. Her sample file holds 03/03, 07/07 and 11/11, and the import shows each date correctly. She can add one more row before the release.",
+    "action": "Add a date such as 04/09, because the two readings give different days there. The present rows pass with both readings.",
+    "difference": "The task is to choose test data for a file format, and not to classify people by a business word. The deciding fact is that the present samples are symmetric, and not a time limit or a missing record.",
+    "stopsWhere": "It gives no advice about which meaning is the right one when the case shows a gap. A person who owns the rule must decide that.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the dentist does not call the patient of May 2023 new and that the app \"finds no earlier visit and says new\". This is the disagreement of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": false, "reason": "\"The visit of May 2025 gives the same result for the last patient\" names an answer by its position. The player sees the answers in a random order, so the last patient on the screen can be a different one.", "suggestedFix": "Replace \"the last patient\" with \"the patient with two earlier visits\"." },
+    { "check": "explains-key", "passes": true, "reason": "It applies both meanings to May 2023: an absence of less than three years for the dentist, and a visit that is only on paper for the app.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the visit of May 2019 learns that this patient \"is new for both, but for two different reasons\", so there is no disagreement.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study appears in the explanation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so it has no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to write the meaning in days or years, and to test a case near the limit and a case from the old records.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three-year rule, the start of the records in January 2024, the paper visits and the present month are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only the results of the two definitions, and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that one differing case shows the gap between two meanings. Then it gives the absence of less than three years for the patient of May 2023.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a case where two meanings must differ also selects a useful date for an import test.", "suggestedFix": "" }
+  ]
+}

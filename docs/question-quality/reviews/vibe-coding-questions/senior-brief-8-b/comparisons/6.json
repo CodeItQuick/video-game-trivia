@@ -1,0 +1,7 @@
+{
+  "questionKey": "Hyxi8+VO1V+v",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author names a repair that fixed the reported cases and not the rule. The reviewer names a repair that fixed one value in place of a calculation, which is the same fault in more specific words. The player goes from the one wrong hour back to its cause, so diagnosis fits. The hour arithmetic is listed as required knowledge, and it serves the diagnosis because it shows which fault leaves only the games from 7 to 8 pm wrong.",
+  "flags": []
+}

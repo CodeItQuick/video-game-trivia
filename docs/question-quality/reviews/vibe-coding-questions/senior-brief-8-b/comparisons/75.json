@@ -1,0 +1,7 @@
+{
+  "questionKey": "Nd9NBARaHbjh",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements direct the time of an expert to cases outside the rules that the builder supplied. The question asks for the use of one hour, so it is a choice of an action under a limit. The player needs to see that four confirmed rules are not necessarily all the rules, and the written knowledge includes this. The wrong answers are real checks that stay inside the known rules.",
+  "flags": []
+}

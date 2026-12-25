@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Vn/WOPD8KpnE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A label for a method is no evidence of how well the result was checked. Pay for that evidence only where a hidden fault costs more than the question.",
+    "situation": "A supplier says that two data sets are \"cleaned\". One fills a demo screen for an afternoon. The other sets the drug doses in a trial, where an error appears only after months. Each audit report from the supplier takes a week of work.",
+    "action": "Use the demo data as it is, and order the audit report for the dose data before the trial uses it.",
+    "difference": "The task is the acceptance of data, not of generated code. The deciding facts are the harm of a late dose error and the week that a report takes, and the unclear word is \"cleaned\".",
+    "stopsWhere": "It gives no clear advice when the cost of a fault is unknown, because the comparison of the loss with the price of the question then has no input.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An answer about the split is worth a bill\" and the opposite judgment on the chart support a question about the rule only.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The split, the chart, the minute, the bill and the sentence of the agency are all displayed. Forum posts occur only as a source of the studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the hidden, expensive fault of the split with a fault that \"costs a minute\", and says that the label leaves the reading open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who held back both parts learns that \"a question about the chart costs more than it saves\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The range of habits is given as what three studies found. \"So the sentence of the agency does not show\" then marks the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025 and the kinds of sources, and says that the studies \"do not say which amount of reading is correct\". The unnamed models change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player leaves with a question to ask: \"who read the expensive part and what they compared it with\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The cost of each fault, the late discovery and the bill for each question are in the setup. \"Hidden for months\" restates that nobody notices until the end of the year.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that some builders read the code and others do not, and it offers no reason for the difference.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a name \"does not say how closely somebody checked the result\", and the next sentence gives the unequal costs of the two faults. The studies come third.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The distrust of a label, with the weight on the expensive fault, decides which data set needs an audit.", "suggestedFix": "" }
+  ]
+}

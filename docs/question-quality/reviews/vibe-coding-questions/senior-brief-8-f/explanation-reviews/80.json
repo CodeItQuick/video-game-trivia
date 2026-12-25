@@ -1,0 +1,26 @@
+{
+  "explanationKey": "wDgzARzbRaDC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A practice that changes what people can do gives its benefit to the people who did it. Do not expect it in the product or in people who did not take part.",
+    "situation": "A hospital IT group lets its night staff rehearse a manual failover each month. Their recovery time falls. The day staff never rehearse. A manager now wants to promise a short recovery time for all hours, and fewer outages.",
+    "action": "Promise the short recovery only for the night shift, let the day staff rehearse before the promise covers them, and promise no drop in the number of outages.",
+    "difference": "The task is a service promise for the operation of a system, not the benefit of a step during a build. The deciding fact is which shift rehearsed.",
+    "stopsWhere": "It gives the wrong advice when the practice leaves something that others can use, such as a written runbook. Then people who did not take part can benefit too.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the benefit is for the builders\" supports the answer on more builders who can change the shop without the tool.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "New members, faults, ticket sales and the closed tool are all in the displayed answers or the setup. The 78 learners are a detail of the experiment.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the people who explained the code were the same people who then did the maintenance task, \"and fewer of them failed\". That connects the step to its benefit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the answer on new members it says: \"A new member explained nothing, and the experiment did not test one.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are told as what the learners did, and the general sentence says only that such a step \"can help those people\". Nothing goes past the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"78 learners, one AI tool and short tasks\", and says that months of upkeep were not shown.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to ask who can change the app without the tool, and to \"let that person try it before the day comes\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal quality of the apps, the maintenance task and the failure rates come from the setup. That a finished shop runs without the tool is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that fewer explaining learners failed, and gives no mechanism such as better memory or deeper understanding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates help for the people from a change in the app. The second gives the deciding fact, that the learners who explained the code did the maintenance task.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a practice helps those who did it limits the recovery promise to one shift, in a task without any build.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23,
+    25,
+    26,
+    27,
+    30,
+    31,
+    33,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    70,
+    71,
+    75,
+    76,
+    79,
+    81,
+    82,
+    83,
+    84,
+    86,
+    88,
+    89,
+    92,
+    94,
+    95,
+    96,
+    99,
+    100
+  ],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "SB1nJ5JyXC3H",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'under sustained load: in 48- to 50-hour runs' across 'application and environment combinations': the researchers set the load, the applications and the environments."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "KVJhYPhoB6KD",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'none scored above 60 percent on engineering quality' and 'Six platforms, three domains and 18 evaluation cells'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "3MRa2y2VTuBO",
+      "claimIds": [
+        "vibe_coding-72"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "claimIds": [
+        "vibe_coding-47"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'were more likely to end with runnable code when their queries asked it to fix errors': the students chose their queries, and the claim names no assigned groups."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 24,
+      "questionKey": "qjdwBwE6eWj8",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 28,
+      "questionKey": "zWpC2VRMno5H",
+      "claimIds": [
+        "vibe_coding-08"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources', with 'Self-report, not measurement'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 29,
+      "questionKey": "/CajSFLAn7fp",
+      "claimIds": [
+        "vibe_coding-85"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'high-resilience students planned significantly more', '21 observed novices' and 'A 2025 log study': groups are compared by their traits, and no assigned plan is named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "EZfPgLrFE0OC",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', which counted how many ran and sorted the failures by cause"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The added packages and settings repair every program that failed for that reason.",
+          "inEvidence": "The study sorted the failures by cause. The claim does not report that a repair was tried.",
+          "severity": "minor",
+          "explanation": "'how many still fail after his work today' predicts the effect of a repair. A program can have a second fault behind the missing package. The player still learns the exact finding: this work reaches only half of the failures.",
+          "suggestedFix": "Ask 'how many fail for a reason that his work today does not touch?'"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Spec2Game, 14 LLMs and 3,330 generated projects' and 'GameXpert-Bench, 97 games across 11 genres'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 42,
+      "questionKey": "or7q++MszWua",
+      "claimIds": [
+        "vibe_coding-89"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting', with no assigned conditions named"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 51,
+      "questionKey": "EUS1cNmCUpxi",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'OpenHarmony Bench in 2026 with eight LLMs' and 'the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'OpenHarmony Bench in 2026 with eight LLMs', scored on built apps and completed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 63,
+      "questionKey": "Wqa4MaZTMVSE",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "ohj+2gKMyJ3E",
+      "claimIds": [
+        "vibe_coding-70"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\" with \"Self-reported use\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "claimIds": [
+        "vibe_coding-95"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"CS achievement correlated at r = .39 and writing skill at r = .29\" is a correlation in 100 students, and \"rewrote 164 HumanEval prompts at CEFR levels across several models\" scores models on fixed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "+kfQukQjYKCY",
+      "claimIds": [
+        "vibe_coding-35"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Working code for \"71.47 percent of real prompts\", \"88.99 percent for humans\", and another platform that \"reached 14.55 percent on the same prompts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 73,
+      "questionKey": "HntYmA5GeiWr",
+      "claimIds": [
+        "vibe_coding-81"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH in 2026\", with \"34.2 percent on domain-specific project tasks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 77,
+      "questionKey": "LT5X0cGu8+dm",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2,636 sessions from 917 introductory students\" that show what learners \"tend to\" do. The bugs were injected, but the boundary names no assigned groups"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "b8/iOiKCLk/u",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations were compared with compiler messages in six tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", with \"a 2026 mixed-methods study\". The figures in the question come from the experiment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "claimIds": [
+        "vibe_coding-01"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 87,
+      "questionKey": "UmTuzi7FS6eL",
+      "claimIds": [
+        "vibe_coding-62"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"E2E-SWE with 13 models in 2026, ViBench in 2026\", and a prompting study that counted how many of 16 requested functions each model built"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "obkDVB/RxGmJ",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"32 CS1 students on 160 task instances\", with a measured rate of understanding and no assigned conditions named"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 91,
+      "questionKey": "w+H6JTsqurR1",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 93,
+      "questionKey": "rKNokzLE+Upj",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "\"My next chat needs the list to keep track of the pages\"",
+          "inEvidence": "In one build, coherence was lost until the knowledge was written down",
+          "severity": "minor",
+          "explanation": "\"Needs\" predicts an effect of the list from one report without a comparison. The question asks only for support, and a player would do the same with the exact finding: give the list to the next chat.",
+          "suggestedFix": "Change the correct answer to \"My next chat will probably need the list to keep track of the pages\"."
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "keKFT/YIgSh2",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "o54Zw+3JRi7/",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "3vxrBxVWx4L+",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern an error check in the first step that does not report a failure in a later step. The reviewer also follows the message itself, which the second half of each answer asks for, so that statement is only wider. The player goes from a stated change to its result, so prediction fits. The setup gives the parts of the system, and the player must combine them to get the result.",
+  "flags": []
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "Wqa4MaZTMVSE",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two amateur-built apps have different futures. Which one needs a professional on call for the remaining months?",
+  "inferredObjective": "The player decides on expert support from the remaining life of an app, not from its age or its first purpose.",
+  "givenInformation": [
+    "The voting app starts at a party and then runs each month",
+    "The order app ran for a year and its shop closes in two weeks",
+    "Both makers cannot program",
+    "In the study, such people needed experts to keep an app running for a long time"
+  ],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "The voting app has months of use ahead, and the order app has two weeks. Long use is where people without training still need an expert.",
+  "confidence": 0.96,
+  "inferredConcept": "Spend maintenance effort in proportion to the future life of a system, not to its past.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["then the club uses it for a vote each month", "the shop closes for good in two weeks", "To keep an app running for a long time, they still depended on technical experts"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The order app has no use after the shop closes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The study finding applies to these two makers", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The voting app is a throw-away tool for one party", "answer": "B", "removedByText": true, "resolvedBy": "\"and then the club uses it for a vote each month\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Monthly votes go on through the year, and the maker has no training to maintain the app.", "assumptions": ["The club keeps its monthly votes"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only app with a long future, which is the case where the study saw a need for experts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app in weekly use for a year proved that it is a long-lived system.", "assumptions": ["The use continues"], "contradictsScenario": true, "standing": "wrong", "reason": "The use ends in two weeks, so support for the rest of the year has no purpose.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Orders move real money, so a fault there does more damage.", "assumptions": ["The shop keeps sending orders"], "contradictsScenario": true, "standing": "wrong", "reason": "After the closure there are no orders to get wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI tool that writes an app can often fix it too, without the cost of a developer.", "assumptions": ["The makers can direct long-term repairs alone"], "contradictsScenario": true, "standing": "wrong", "reason": "The study says that such people still depended on experts for long use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

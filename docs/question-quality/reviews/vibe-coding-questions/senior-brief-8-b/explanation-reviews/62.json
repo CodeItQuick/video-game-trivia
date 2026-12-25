@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PevW71EIeF02",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Take a risky step while the ability to reverse it still exists, with enough time left to notice the damage. A calm moment is less important.",
+    "situation": "A shop wants to delete old customer records from its database. Its backups are kept for seven days and then erased. The monthly report, which is the first thing to show a wrong deletion, runs on the first day of the month. A colleague proposes a deletion on the 10th, because few orders arrive then.",
+    "action": "Delete a few days before the first day of the month, so that the report runs while the backup still exists, although the shop is busier then.",
+    "difference": "The task is a deletion of data, and the life of a backup against the date of a report decides it. No person leaves and nothing moves to another owner.",
+    "stopsWhere": "It gives no advice for a step that nobody can ever undo. The time then does not matter, and the person needs a rehearsal or a smaller step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A move this week leaves her enough time to do that\" supports a busy day this week.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the three days, the paper list, the quiet week, the last day and the first repair, all of which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the two deciding facts: damage \"shows itself within three days, and only Ines can undo the move\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It admits the attraction of the quiet week, \"fewer people need the app\", and gives the defect: \"then nobody can undo the damage\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses only the scenario and presents no statement as a research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask first who can undo a step and until when\" is a question that a player can use in a plan.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "Against the wait for the first repair, it says \"and she is away\" as a fact. The setup does not say when the first repair comes, and it can come in the two weeks before Ines leaves.", "suggestedFix": "Change \"and she is away\" to \"and she can be away by then\"." },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause of a finding appears.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general rule about the person who can undo a step, and the second gives the three days and the role of Ines.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a limited time to undo chooses the date of a deletion, where a backup and not a person gives the way back.", "suggestedFix": "" }
+  ]
+}

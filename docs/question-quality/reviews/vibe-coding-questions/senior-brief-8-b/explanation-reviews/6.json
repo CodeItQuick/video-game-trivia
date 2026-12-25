@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RbEC3bc4WaJg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A repair can match only the reported examples, so state the rule that connects them and test with a value outside the report.",
+    "situation": "A customer named O'Brien cannot register at a gym site. The AI tool offers a repair that adds the name O'Brien to a list of permitted names. You must accept or reject it.",
+    "action": "Reject it. Tell the AI that a name can contain an apostrophe, and test the next repair with D'Angelo.",
+    "difference": "The task is to review a proposed repair before release, and the deciding fact is a list with one name in it. There is no time calculation and no later change that exposes the fault.",
+    "stopsWhere": "It gives the wrong advice when the reported case is a true exception, such as one contract with its own price. A general rule then changes cases that were correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"a fixed limit at 8 pm was correct for four hours\" and now misses one hour, which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The differences of four and five hours, the 8 pm limit and each rejected calculation match the screen. The afternoon games are a consequence of an option and not a new scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates that 7 pm is midnight for the viewers now, so a limit at 8 pm leaves the games from 7 to 8 pm on the earlier day.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the day of the organizers learns that it makes \"every game from 7 pm wrong, and not only one hour\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has clock arithmetic and advice only, and it refers to no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no entry in `evidence`, there is no population or year to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It advises the player to give the AI \"the rule that connects the cases\" and to test the repair with another value.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The time differences, the May repair and the one wrong hour are in the setup. The midnight at 7 pm is a calculation from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the fault in the app, not to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the repair that fits reported cases and misses \"the rule behind them\", followed by the decisive fact that a 7 pm game now starts at midnight.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between cases and rule also decides the review of a repair that permits one surname.", "suggestedFix": "" }
+  ]
+}

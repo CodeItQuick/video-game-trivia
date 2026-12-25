@@ -1,0 +1,100 @@
+{
+  "questionKey": "IqR3PDzypWgF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "20 OpenHarmony apps from 'one of these models', 'of the same kind' as in the test.",
+      "inEvidence": "OpenHarmony apps from eight LLMs.",
+      "standing": "match",
+      "explanation": "The scenario uses a tested model, the tested system and the same kind of app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 20 apps build, and nobody used one on a phone.",
+      "inEvidence": "Apps 'built in 95 to 100 percent of tasks'.",
+      "standing": "match",
+      "explanation": "Nearly all apps in the test built, so a set in which all build is close to the studied set. The repeated builds of eight colleagues add no information about the function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of apps that do not do their job and need a repair.",
+      "inEvidence": "'only 48 to 58 percent completed the task'",
+      "standing": "match",
+      "explanation": "42 to 52 percent did not complete the task, which is about 8 to 10 of 20. A correction for the few failed builds moves this only a little, and 9 stays inside the range.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many apps that build still fail on the phone.",
+      "inEvidence": "'A successful build hides whether a generated mobile app works'",
+      "standing": "match",
+      "explanation": "Both say that success in the build is higher than success in the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The numbers are given for OpenHarmony only.",
+      "inEvidence": "The Android benchmark had a best of 18.8 percent, and SWE-Bench Mobile a best of 12 percent.",
+      "standing": "match",
+      "explanation": "The lower rates of the other benchmarks would point to a higher count such as 18, but the setup fixes the system, the model and the kind of app to the OpenHarmony test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'do you plan a repair' and 'About 9 apps'.",
+      "inEvidence": "A range of 48 to 58 percent, moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a planning number, and the answer is approximate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'OpenHarmony Bench in 2026 with eight LLMs', scored on built apps and completed tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Two rates and an expected count.",
+      "inEvidence": "The same two rates.",
+      "severity": "none",
+      "explanation": "The question does not say what makes the apps fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The rate is used for one set of 20 apps.",
+      "inEvidence": "Rates across the tasks of the benchmark.",
+      "severity": "none",
+      "explanation": "The player plans for an expected number, and no single app is named as broken.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 9' of 20 need a repair.",
+      "inEvidence": "42 to 52 percent of tasks were not completed.",
+      "severity": "none",
+      "explanation": "The count is the middle of the measured range, and is not given as a sure result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred yet.",
+      "inEvidence": "Benchmark scores.",
+      "severity": "none",
+      "explanation": "The question looks forward to a phone test, and explains no fault in an app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is used for the same system, a tested model and the same kind of app.",
+      "inEvidence": "Eight LLMs on OpenHarmony.",
+      "severity": "none",
+      "explanation": "'You use one of these models for 20 apps of the same kind' keeps the case inside the benchmark.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "questionKey": "Z8p8hdtjKQ8a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The page takes 1 s at 90 orders and 9 s at both 110 and 900 orders. Which suspected cause produces a jump and then a flat line?",
+  "inferredObjective": "The player reads the shape of measured times and matches it to a cause: a fixed cost behind a threshold, and not a cost that grows with the data.",
+  "givenInformation": [
+    "The page always shows every order.",
+    "90 orders take one second.",
+    "110 orders and 900 orders each take nine seconds.",
+    "The orders are all of the same kind."
+  ],
+  "explanationOnly": [
+    "The first prompt was vague and brought a list of guesses.",
+    "Measurements at several sizes separate causes that look alike at one size."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The extra eight seconds appear between 90 and 110 orders and do not grow up to 900. Extra work that starts only for long lists and has a fixed size gives this. The other three costs grow with the number of orders.",
+  "confidence": 0.95,
+  "inferredConcept": "The growth of a cost with input size identifies its cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "one second with 90 orders, nine seconds with 110 orders and nine seconds with 900 orders",
+    "always shows every order"
+  ],
+  "assumedKnowledge": [
+    "Work done for each order grows with the number of orders, and work on pairs grows faster."
+  ],
+  "assumptions": [
+    { "text": "The page handles all 900 orders, with no split into pages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A chart of the year costs about the same for 110 and for 900 listed orders.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One database request for each order is the classic reason for a slow list page.", "assumptions": ["The time grows with the number of orders"], "contradictsScenario": true, "standing": "wrong", "reason": "Eight times more orders from 110 to 900 add no time, and 20 more orders from 90 add eight seconds.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Short lists have no chart. Past some length the chart appears, with one cost for the whole year.", "assumptions": ["The limit for a long list is between 90 and 110"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this cause gives both the jump and the flat part.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Photos in sequence are slow, and more orders bring more photos.", "assumptions": ["Orders have photos of similar size"], "contradictsScenario": true, "standing": "wrong", "reason": "900 orders need far longer than 110 with this cause, and the times are equal.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Comparison of all pairs makes the time rise suddenly when the list grows.", "assumptions": ["The jump after 90 is the start of steep growth"], "contradictsScenario": true, "standing": "wrong", "reason": "Steep growth continues to 900 orders, but the time stays at nine seconds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

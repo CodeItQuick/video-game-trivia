@@ -1,0 +1,100 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An app for back pain exercises, and 'a similar app' in a published case.",
+      "inEvidence": "A 'clinician-built app' in a single-case report. The claim does not say what the app does.",
+      "standing": "wider",
+      "explanation": "'similar' tells the player that the two apps are alike, which makes the borrowed share look better founded. The claim does not give the purpose of the app, which is the fact that is necessary for 'similar'.",
+      "suggestedFix": "Replace 'a similar app' with 'an app that a clinician built with AI'."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 240 cases pass, and no expert read the expected results.",
+      "inEvidence": "The app 'passed all 78 automated cases', and then 'independent review corrected 17 expected results'.",
+      "standing": "match",
+      "explanation": "Both have a full pass before an independent person reads the expected results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of expected results that need a correction, turned into days.",
+      "inEvidence": "17 corrected expected results with 78 cases.",
+      "standing": "match",
+      "explanation": "17 of 78 is about 22 percent, so about 52 of 240 cases, and five a day gives about 10 days. The speed of the expert is a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Passed tests do not show that the expected results are right.",
+      "inEvidence": "The app passed all cases, 'yet' the review found results to correct.",
+      "standing": "match",
+      "explanation": "Both say that the errors were there although the tests passed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'In a published case' and 'You plan with the same share'.",
+      "inEvidence": "'Two 2026 single-case reports.'",
+      "standing": "match",
+      "explanation": "The setup shows that the share comes from one case, and gives the use of that share as an assumption of the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 10 days' 'in your plan'.",
+      "inEvidence": "Moderate grade from single cases.",
+      "standing": "match",
+      "explanation": "The answer is the length of a plan and not a forecast that the evidence must prove.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Two 2026 single-case reports'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A review found wrong expected results in tests that passed.",
+      "inEvidence": "The case report says the same.",
+      "severity": "none",
+      "explanation": "The setup reports what happened in order, and names no cause for the wrong results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of 17 in 78 is used for the 240 cases of your app.",
+      "inEvidence": "The share of one app.",
+      "severity": "none",
+      "explanation": "'You plan with the same share' marks the number as a planning assumption, so the question does not call it certain for your app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A plan with 'About 10 days' of corrections.",
+      "inEvidence": "One case with 17 corrections.",
+      "severity": "none",
+      "explanation": "The setup does not say that a review always or usually finds this share.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of your app is explained.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "The question calculates work time, and does not give a reason for a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate of one published app is carried to another app that is called 'similar'.",
+      "inEvidence": "A single-case report, with 'Models not named'.",
+      "severity": "minor",
+      "explanation": "One case does not give a general rate. The setup says that it is one case and that the share is an assumption, so the player learns to reserve time for corrections, which the case supports.",
+      "suggestedFix": "Remove the word 'similar', and write 'You have no better number, so you plan with the same share'."
+    }
+  ]
+}

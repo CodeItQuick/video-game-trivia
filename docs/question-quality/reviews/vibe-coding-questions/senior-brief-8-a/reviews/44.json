@@ -1,0 +1,58 @@
+{
+  "questionKey": "ds4yxYnVwiMG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Apply the share of wrong expected results from a published case to 240 cases, then divide by five corrections a day.",
+  "inferredObjective": "The player can plan expert time for test cases that pass but have unreviewed expected results.",
+  "givenInformation": [
+    "The app has 240 cases, and all pass.",
+    "No expert read the expected results.",
+    "In a similar app, 17 of 78 expected results needed a correction.",
+    "The plan uses the same share.",
+    "The expert corrects five cases a day after she read all of them."
+  ],
+  "explanationOnly": [
+    "A wrong exercise gives no error message.",
+    "Patients get the app after the last correction."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "17 of 78 is about 22 percent. That share of 240 is about 52 cases, and 52 divided by five is about 10 days.",
+  "confidence": 0.97,
+  "inferredConcept": "A passing test proves only agreement with its expected result, so the review of expected results needs its own estimate.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "corrected the expected results of 17 of them",
+    "You plan with the same share for your app",
+    "she can correct five a day"
+  ],
+  "assumedKnowledge": [
+    "Proportional calculation."
+  ],
+  "assumptions": [
+    { "text": "The share of 17 in 78 applies to the 240 cases.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The time to read the cases is not part of the answer.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The expert handles each of the 240 cases at five a day.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"After an expert reads all your cases, she can correct five a day\" limit the rate to corrections." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The reviewer corrected 17 cases, and 17 at five a day is a little more than three days.", "assumptions": ["The number 17 and not the share carries over."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan uses the same share, and this app has three times as many cases.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All 240 cases pass, so there is nothing to correct.", "assumptions": ["A pass proves that the expected result is right."], "contradictsScenario": true, "standing": "wrong", "reason": "The published app also passed every case and still had 17 wrong expected results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "About 52 cases need a correction, which is ten and a half days of work.", "assumptions": ["The stated share holds."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only value that follows from the share and the daily rate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An expert must handle every case, and 240 divided by five is 48.", "assumptions": ["Each case needs a correction."], "contradictsScenario": true, "standing": "wrong", "reason": "Only the wrong share needs a correction, and the question asks for corrections only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"A wrong exercise gives no error message.\" and \"Patients get the app after the last correction.\" change nothing in the calculation.",
+      "recommendation": "Delete the two sentences, or let the question ask for the release delay so that the last one matters."
+    }
+  ],
+  "verdict": "keep"
+}

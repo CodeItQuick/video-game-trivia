@@ -1,0 +1,227 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "R/gs88KU83Mz",
+      "explanationKey": "X4IK9PvrMX5w",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Two definitions of one word can give the same result for most cases, so only a case where they differ, often near a limit or outside the stored data, tests which definition is in use.",
+        "situation": "A manager asks for a report of overdue support tickets. For her, a ticket is overdue after two working days. The report counts 48 hours. Each ticket in the sample was opened on a Monday, and the report looks right to her.",
+        "action": "Do not accept the sample as proof. Write the meaning of overdue in working days, and test the report with a ticket that was opened on a Friday.",
+        "difference": "The task is to choose a test case for a report that already looks right, and the deciding fact is the weekend. The question asks for a sort of given patients by an absence and a start date of the records.",
+        "stopsWhere": "It gives no advice about which meaning is the right one when two departments both need their own meaning, because it only shows that the meanings differ.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "Ji/rNu6sQH+A",
+      "explanationKey": "9ynNRwMgvg0M",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A result supports only the kind of success that was counted, so ask what was counted before you use it for another kind of success.",
+        "situation": "A vendor reports that teams with its review bot merge pull requests faster. Your team already merges quickly, but many defects reach the customers. Your manager wants to buy the bot to reduce the defects.",
+        "action": "Tell the manager that the report counted merge speed and not defects. Ask for a result on defects, or run a trial that counts them.",
+        "difference": "The task is a purchase decision for a team, and the deciding fact is that speed was counted in place of defects. The question is about a repair message for one page and code that runs.",
+        "stopsWhere": "It gives no clear advice when the counted success is known to predict the wanted one, because then the result gives some support although the two are not the same.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 35,
+      "questionKey": "OZQL33omZFcx",
+      "explanationKey": "z9uaLR38jQ5o",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A test of what others will get is valid only when nothing personal of the builder reaches the test place, and a personal login can bring such things.",
+        "situation": "You share a report by a link and want to know if customers can open it. You open the link in a private window, but you sign in with your company account when the page asks. The report opens.",
+        "action": "Do not count this as proof. Open the link with no company account, because your sign-in brought access rights that a customer does not have.",
+        "difference": "The task is a check of access to a shared document, and the deciding fact is a permission of an account. The question is about a settings file that a synchronized folder copies to a computer.",
+        "stopsWhere": "It gives no advice when the product must work with the state of the user, such as an upgrade that must keep old settings, because an empty account then misses the fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 36,
+      "questionKey": "BEoANcgm8067",
+      "explanationKey": "2hE0iOz2rJqE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check of form can pass while the content is useless, so find what the check did not read and repair first the place where that gap stops a user.",
+        "situation": "A check passes because each error in a payment service has a message. Every message is 'Something went wrong'. One error occurs on a decorative chart that has its own caption. Another occurs when a bank rejects a transfer, and support staff have no other information. There is time to rewrite one message.",
+        "action": "Rewrite the message for the rejected transfer, because the staff cannot act without it and nothing else gives them the reason.",
+        "difference": "The task is to improve error messages for support staff, and the deciding fact is the lack of another source for the reason of a rejection. The question is about picture labels and buttons that a screen reader reads.",
+        "stopsWhere": "It gives no advice when two gaps both stop a user and only one can be repaired, because it does not say how to compare the number of users with the size of the loss.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "wER+hfhi/ePO",
+      "explanationKey": "MTyYPifCuU+a",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Proof that a check is blind to a fault shows that the fault is possible, not that it is present, so inspect the thing itself before you call it faulty.",
+        "situation": "You learn that the nightly backup job reports success also when the disk is full and it writes an empty file. A colleague wants to tell the customers that last month's backups are lost.",
+        "action": "Do not announce a loss yet. Open or restore the backups of last month to see if they hold data, and then report what you find.",
+        "difference": "The task is to decide on a message to customers, and the deciding fact is a status report that ignores an empty file. The question asks for the statement that goes past two passes of a picture test.",
+        "stopsWhere": "It gives wrong advice when a wait for the inspection is dangerous, such as a blind smoke alarm in an occupied building, because action must then come before proof of a fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "4k0K72GPTNAQ",
+      "explanationKey": "eizXinqdAzuS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Success on the easier part of a job says little about the harder part, so list what nobody saw at work and test that part.",
+        "situation": "A team moves customer data to a new database. The import finishes without an error and the row count is right. Nobody compared the converted dates and currencies with the old records. The project lead wants to switch off the old database tonight.",
+        "action": "Keep the old database for now. List the converted fields that nobody compared, and compare a sample of them before the switch.",
+        "difference": "The task is a decision to retire a system after a data move, and the deciding fact is unchecked field conversion. The question is about a reply on a generated game and its written rules.",
+        "stopsWhere": "It gives no advice when nobody knows which part of the job is the harder one, because the principle needs that order to say where to look.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 50,
+      "questionKey": "zilGg6iruqBq",
+      "explanationKey": "i4gipTNhTs43",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The person who notices a fault often cannot supply the fact that repairs it, so trace the wrong value to its source and ask the person who knows that source.",
+        "situation": "A sales clerk reports that some delivery dates in a web shop are one day early. The dates come from a carrier's feed. The clerk talks to customers each day, and a logistics colleague set up the feed and knows its time zone.",
+        "action": "Ask the logistics colleague in which time zone the feed gives its dates, and do not add one day to each date from the reports of the clerk.",
+        "difference": "The task is to repair dates from an external feed, and the deciding fact is a time zone. The question asks who knows the unit of stock counts.",
+        "stopsWhere": "It gives no advice when nobody who knows the source is available, because then the team must find the meaning from the data or the documents.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "IqR3PDzypWgF",
+      "explanationKey": "AhXjcqZgDAEo",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "More passes of one kind of check add no knowledge about a property that this check never looks at, so the estimate for that property stays at its known rate.",
+        "situation": "A team restores customer records from a backup. Five engineers each confirm that the backup file has the correct checksum. Nobody has loaded it into a database. In earlier drills, one of three files with a correct checksum did not load. A manager wants to cancel the spare day in the migration plan.",
+        "action": "Keep the spare day and load the file one time, because five checksum passes are one kind of check and say nothing about the load.",
+        "difference": "The task is a decision about reserve time in a data migration, not a count of app repairs. The deciding fact is that a checksum does not show that a file loads, not that a build does not show app behavior.",
+        "stopsWhere": "It gives no advice when the repeated check is itself unreliable, such as a test that fails at random. There, more runs of the same check do add information.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "L8ps3WFTYDnx",
+      "explanationKey": "J1CFra7AiCVF",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Take a risky step while the person who can reverse it is available for long enough to see the damage and repair it, also when the moment is inconvenient.",
+        "situation": "A company must change the tax rounding in its payroll system. Errors appear only in the monthly pay run. The contractor who wrote the module is the only person who can restore the old rounding, and her contract ends in seven weeks. The finance team asks to wait until its audit ends in eight weeks.",
+        "action": "Change the rounding before the next pay run, during the audit, so that the contractor is still there when an error appears.",
+        "difference": "The task is a change of a calculation, not a transfer of an app to a new owner. The deciding fact is a monthly cycle that shows the damage against the end of a contract.",
+        "stopsWhere": "It gives no advice when anybody can reverse the step, for example with a tested one-click rollback. Then the availability of one person does not decide the date, and a quiet period can be better.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "ZG9dYalfHJBj",
+      "explanationKey": "+Wog8zjoMXe2",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A sign that goes with a small part of the differences can direct attention, but it cannot replace a direct look at each case, also when it is the best sign that you have.",
+        "situation": "A support lead must close the 30 tickets that customers no longer need. The age of a ticket explains about 12 percent of the variation in whether the customer still needs it, more than any other field. A short message to each customer costs little.",
+        "action": "Use the age to choose whom to message first, and close a ticket only after the customer answers.",
+        "difference": "The task is to close requests, where an error harms a customer, and not to select winners. The deciding fact is the weak link of ticket age with need, together with a cheap way to ask directly.",
+        "stopsWhere": "It gives no advice when no direct check is possible and a choice is due now. Then a weak sign is still better than a random choice, and the principle does not say how to use it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 80,
+      "questionKey": "/00xqpQeM2jR",
+      "explanationKey": "wDgzARzbRaDC",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A practice that changes what people can do gives its benefit to the people who did it. Do not expect it in the product or in people who did not take part.",
+        "situation": "A hospital IT group lets its night staff rehearse a manual failover each month. Their recovery time falls. The day staff never rehearse. A manager now wants to promise a short recovery time for all hours, and fewer outages.",
+        "action": "Promise the short recovery only for the night shift, let the day staff rehearse before the promise covers them, and promise no drop in the number of outages.",
+        "difference": "The task is a service promise for the operation of a system, not the benefit of a step during a build. The deciding fact is which shift rehearsed.",
+        "stopsWhere": "It gives the wrong advice when the practice leaves something that others can use, such as a written runbook. Then people who did not take part can benefit too.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 85,
+      "questionKey": "ypZGVQ0Up56/",
+      "explanationKey": "Vn/WOPD8KpnE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A label for a method is no evidence of how well the result was checked. Pay for that evidence only where a hidden fault costs more than the question.",
+        "situation": "A supplier says that two data sets are \"cleaned\". One fills a demo screen for an afternoon. The other sets the drug doses in a trial, where an error appears only after months. Each audit report from the supplier takes a week of work.",
+        "action": "Use the demo data as it is, and order the audit report for the dose data before the trial uses it.",
+        "difference": "The task is the acceptance of data, not of generated code. The deciding facts are the harm of a late dose error and the week that a report takes, and the unclear word is \"cleaned\".",
+        "stopsWhere": "It gives no clear advice when the cost of a fault is unknown, because the comparison of the loss with the price of the question then has no input.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 94,
+      "questionKey": "H9pjwQQagecg",
+      "explanationKey": "y5DnQL67llpV",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Text that copies the present names or counts becomes false when they change, and text that states the rule stays true. Write the rule, or name who updates the copy.",
+        "situation": "An on-call guide says \"If the payment service fails, call Priya or Sam\". The team changes its rota each quarter, and a rota page always shows the person on duty. The guide is printed one time a year.",
+        "action": "Replace the two names with the instruction to call the person on the rota page.",
+        "difference": "The task is to repair an emergency guide for people, not to find a bad sentence in a file for AI sessions. The deciding fact is a quarterly change of staff against a yearly print.",
+        "stopsWhere": "It gives the wrong advice when the exact present list is the purpose of the text, such as a record of who attended a meeting. A rule there loses the needed fact.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

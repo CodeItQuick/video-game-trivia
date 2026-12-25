@@ -1,0 +1,100 @@
+{
+  "questionKey": "qjdwBwE6eWj8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "'Seven builders with AI tools', and a player who builds a label app with prompts.",
+      "inEvidence": "'7 live-streamed sessions and 254 prompts' of vibe coding builders.",
+      "standing": "match",
+      "explanation": "The player does the same kind of work as the builders. The boundary counts seven sessions and not seven builders, but this wording does not change the share or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An app with 60 goals, where some goals need more than one prompt.",
+      "inEvidence": "Vibe coding sessions in which prompts repeated an earlier intent.",
+      "standing": "match",
+      "explanation": "The goal 'print inside the paper' with four prompts is an example of a repeated intent. The step from a session to a whole app is stated as the assumption of the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of all prompts that repeat an earlier goal.",
+      "inEvidence": "'Nearly 40 percent of prompts repeated an earlier intent'.",
+      "standing": "match",
+      "explanation": "The base of the percentage is all prompts in both texts, so 60 first prompts are about 60% of the total, which gives about 100.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repeats add prompts above the number of goals.",
+      "inEvidence": "Much of a session is waiting and repetition.",
+      "standing": "match",
+      "explanation": "The question counts repetition as extra prompts, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Gives the year, the number seven and the words 'some builders'.",
+      "inEvidence": "'Small sample', with a share that held 'for some participants'.",
+      "standing": "match",
+      "explanation": "The setup shows the player that the study is small and that the share is not the share of each builder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'You plan with the same share', and the answer is 'About 100'.",
+      "inEvidence": "Moderate grade, one grounded-theory study.",
+      "standing": "match",
+      "explanation": "The share is a stated planning assumption and the result is approximate. The question does not say that the app will need this number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the repeats is named.",
+      "inEvidence": "A description of sessions.",
+      "severity": "none",
+      "explanation": "The question asks for a calculation from a share and says nothing about why prompts repeat.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of some builders is used to plan one app.",
+      "inEvidence": "A share that was seen for some participants.",
+      "severity": "none",
+      "explanation": "'You plan with the same share' makes it a choice for an estimate. The question does not state it as the certain share of this builder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Almost 40% of all prompts of some builders were repeats.'",
+      "inEvidence": "'For some participants nearly 40 percent of prompts repeated an earlier intent'.",
+      "severity": "none",
+      "explanation": "Both 'almost' and 'some builders' are kept, so the share is not made more frequent than it was.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Prompts from streamed sessions.",
+      "severity": "none",
+      "explanation": "The four prompts for the paper goal only show what a repeat is.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The study covers 'seven builders with AI tools'.",
+      "inEvidence": "'The tools are those streamers chose in 2025'.",
+      "severity": "none",
+      "explanation": "The setup ties the share to the study and makes no rule for all tools or all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

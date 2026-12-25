@@ -1,0 +1,114 @@
+{
+  "questionKey": "VZidii6SgIN7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "AI models did better when they extended an app whose code stays the same. Which of the four club lists is most like that app?",
+  "inferredObjective": "The player can match the condition of a benchmark result to a real project, and can ignore size and age as reasons.",
+  "givenInformation": [
+    "Models found it easier to extend a stable reference app than to build it from zero.",
+    "A list is stable when its code stays the same.",
+    "All four lists work, and each club wants the same feature from the same model.",
+    "Each answer gives the size or age of a list and its recent changes."
+  ],
+  "explanationOnly": [
+    "The feature is event sign-up."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup defines stable as code that stays the same. Only this list had no change for a year, and the other three are in change or were just finished.",
+  "confidence": 0.98,
+  "inferredConcept": "A research result supports a decision only as far as the situation meets the condition of the study.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a list is stable when its code stays the same",
+    "easier to extend a stable reference app"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Stability, and not size or age, is the condition of the result.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"extend a stable reference app\"."
+    },
+    {
+      "text": "A year with no change predicts that the code also stays the same during the extension.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which list is the easiest to extend in general, so a small code base wins.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"support from this result\", and the definition of stable."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A large list gives the model many existing patterns to copy, and an active team can help.",
+      "assumptions": ["The amount of code matters more than stability."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Two people change this code each week, so it does not meet the stated definition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The list is complete, so no more work is open, and its code is modern.",
+      "assumptions": ["A list that was finished today now stays the same."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The code changed this morning, so it has no record of stability, and another club has a full year of it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model can read a small list completely, so an extension is simple.",
+      "assumptions": ["Size decides how much the result applies."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The storage changes this month, below the feature that the model must add.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No change for a year is the clearest match to a stable reference app, and the list works.",
+      "assumptions": ["No change is planned."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only list that meets the given definition over a period of time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most support",
+      "decidedBy": "How well the list meets the condition \"stable\" of the result.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [
+    {
+      "kind": "leaked-key",
+      "explanation": "The setup says that stable means \"its code stays the same\", and answer D says \"nobody changed anything for a year\". These are the same statement in other words, and each other answer names a recent or current change. The player matches words and does not have to reason about the result.",
+      "resolvedBy": "Remove the definition from the setup, or describe each list by facts from which the player must deduce its stability."
+    }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The sentence \"a list is stable when its code stays the same\" gives the test for the answer, and answer D repeats it as \"nobody changed anything for a year\". The other answers openly say that somebody adds pages, changes the storage or finished a page today. The player finds the answer with a match of words.",
+      "recommendation": "Delete the definition of stable, so that the player must decide which fact about each list matters. Or make the state of change in each answer something to deduce."
+    }
+  ],
+  "verdict": "reword"
+}

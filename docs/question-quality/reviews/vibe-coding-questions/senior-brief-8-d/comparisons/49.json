@@ -1,0 +1,7 @@
+{
+  "questionKey": "jwzFXjw2k0/k",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about an intent that nobody stated to a tool that directs its own rounds, here that the crooked walls are wanted. The player goes from the symptom, a drawing that moved away from the photo, back to its cause, so diagnosis fits. The quoted instruction and the straight wall on the next page rule out two causes, and the equal rounds in both trials rule out the third. This is reasoning from the stated symptoms, and the setup does not state the cause.",
+  "flags": []
+}

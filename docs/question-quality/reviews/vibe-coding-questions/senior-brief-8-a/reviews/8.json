@@ -1,0 +1,67 @@
+{
+  "questionKey": "KKg3QE/3Zw5Y",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two gyms share a database. You restore the whole copy of Monday night to help gym B. What happens to the members that gym A added on Tuesday, and to the money that they paid outside the app?",
+  "inferredObjective": "The player can predict that a full restore of a shared database removes newer data of every customer, and does not change outside systems.",
+  "givenInformation": [
+    "The nightly copy holds the whole database.",
+    "Both gyms use the same database.",
+    "Each page shows a gym only its own members.",
+    "Gym A signed up 40 people on Tuesday.",
+    "They paid at a card machine with no link to the app.",
+    "The copy of Monday night was put back after the mistake of gym B on Tuesday."
+  ],
+  "explanationOnly": [
+    "An AI tool built the app.",
+    "The repair worked in the demo."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The restore returns the whole shared database to Monday night, so the 40 members of Tuesday disappear. The card payments are outside the app, so the restore does not remove them.",
+  "confidence": 0.96,
+  "inferredConcept": "A restore rewinds everything inside its boundary and nothing outside it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it copies its whole database",
+    "in the same database",
+    "a card machine that has no link to the app",
+    "You put back the copy of Monday night"
+  ],
+  "assumedKnowledge": [
+    "To put a full copy back replaces all newer data."
+  ],
+  "assumptions": [
+    { "text": "The restore replaces the whole database and not only the rows of gym B.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The card payments already reached the bank account when gym A looks.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The time when gym A looks at its account, or a question about the records of the card machine." }
+  ],
+  "otherReadings": [
+    { "reading": "Gym A looks on Tuesday evening, directly after the repair, before the card company pays out.", "answer": "A", "removedByText": false, "resolvedBy": "Ask about the records of the card machine, or say that gym A looks a week later." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The sign-ups are gone, and card payments of the same day are usually not in a bank account yet.", "assumptions": ["Gym A looks directly after the repair", "The payout takes a day or more"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if gym A looks before the payout, and the text gives no time. The restore itself removes no payment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The restore rewinds the shared database, and the card system is separate from it.", "assumptions": ["The payout arrived"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the whole-database copy and from the card machine that has no link to the app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The mistake was made by gym B, so the members of gym A are safe.", "assumptions": ["The restore changes gym B only", "The payments are in the app"], "contradictsScenario": true, "standing": "wrong", "reason": "Both gyms are in one database, and the payments are not in it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each gym sees only its own members, so a repair for gym B leaves gym A alone.", "assumptions": ["Separate pages mean separate data"], "contradictsScenario": true, "standing": "wrong", "reason": "The copy holds the whole shared database, so the Tuesday data of gym A is replaced too.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks what gym A finds \"on its bank account after this repair\". The sign-ups and the repair are on the same Tuesday, and card payments often reach a bank account one or more days later. A player who knows this can pick \"No new members, and no payments\".",
+      "recommendation": "Replace \"on its bank account\" with \"in the records of its card machine\", or say that gym A looks one week later."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In the demo, this repaired a mistake.\" adds no fact that the answer needs.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "reword"
+}

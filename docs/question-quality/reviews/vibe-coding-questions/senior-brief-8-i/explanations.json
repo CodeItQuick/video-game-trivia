@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "jwzFXjw2k0/k",
+      "explanationKey": "1Gy4r5FwExVE",
+      "setup": "An AI tool draws the plan of an old castle as a web page, from a photo. The owner starts both trials with the same short request: \"Draw this plan.\" In trial 1, the tool writes one instruction for each round, such as: \"The left wall is crooked in the photo. Straighten it.\" The next page has a straight left wall. In trial 2, the owner writes one instruction for each round, such as: \"The left wall is straight on the page. Bend it as in the photo.\" After ten rounds, only trial 2 looks like the photo.",
+      "question": "What best explains why trial 1 moved away from the photo of the castle plan?",
+      "correctAnswer": "The tool did not know that the crooked walls had to stay",
+      "wrongAnswers": {
+        "a": "The tool did not see that the walls in the photo are crooked",
+        "b": "The tool did not draw the walls in the way that its instructions asked",
+        "e": "The tool did not limit each round to one change"
+      },
+      "explanation": "A tool can see a difference and still correct it in the wrong direction, because the goal says which side is wrong. The owner wanted the crooked walls, and the request \"Draw this plan\" did not say so. The instruction in trial 1 names the crooked wall, so the tool saw it. The next page has a straight wall, so the tool also did what the instruction asked. Both trials changed one thing in each round, so the size of the steps does not separate them. In trial 1, the tool treated a real feature of the castle as a mistake. No study is behind this answer. Next time, tell the tool which odd details are intended before you let it choose what to correct.",
+      "evidence": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "explanationKey": "JPARNnC5walA",
+      "setup": "A sales manager lets an AI build a backup of the customer list. She asks three times if the backup works, and she accepts the third yes. Your colleague wants to solve this with a warning on the screen: \"The AI makes mistakes.\" In a 2025 study, marketing and sales people were warned that the AI makes mistakes. They still missed critical flaws in its code. Many of these flaws needed no technical knowledge to see.",
+      "question": "Which belief of your colleague about the warning does this study contradict?",
+      "correctAnswer": "A manager who gets the warning notices the critical flaws",
+      "wrongAnswers": {
+        "a": "A manager who reads the warning trusts the AI less",
+        "b": "A manager who ignores the warning misses critical flaws",
+        "e": "A manager who learns to program needs no warning"
+      },
+      "explanation": "To know that mistakes exist is not the same as to find them. The people in the study got the warning, and they still missed critical flaws. That contradicts the belief that a person who gets the warning also notices the critical flaws. The result does not say how much these people trusted the AI, so lower trust stays possible. It does not contradict that people who ignore a warning miss flaws. It also does not say what people need after they learn to program. The 2025 study asked marketing and sales professionals to judge AI code, and it did not test a backup. Next time, do not stop at a warning. Give the person a step with a result to see, such as one customer that comes back from the backup.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    }
+  ]
+}

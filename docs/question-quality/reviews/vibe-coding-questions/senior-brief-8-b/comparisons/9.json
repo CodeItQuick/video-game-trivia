@@ -1,0 +1,7 @@
+{
+  "questionKey": "SB1nJ5JyXC3H",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a test that repeats the use that fills the memory, with no restart between. The text tests this: the desks differ only in the number of guests, and the player chooses the run that reaches the total of desk A. The answers are test actions, so practical-application fits.",
+  "flags": []
+}

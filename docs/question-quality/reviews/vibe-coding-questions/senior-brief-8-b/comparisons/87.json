@@ -1,0 +1,7 @@
+{
+  "questionKey": "UmTuzi7FS6eL",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a trial that matches the plan in the tool and in the size of the work, and the text tests this: the plan is the free version for the whole app, and no earlier attempt has both. The answers are actions under the limit of one more trial, so practical-application fits. The study result is given in the setup, and the wrong trials each miss one half of the plan.",
+  "flags": []
+}

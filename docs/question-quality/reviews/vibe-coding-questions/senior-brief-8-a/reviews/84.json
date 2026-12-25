@@ -1,0 +1,48 @@
+{
+  "questionKey": "C7ZqvGnQsUdq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A converter passed 80 checks in Boston and fails for a student in Berlin who types a decimal comma. What did the 80 checks not cover?",
+  "inferredObjective": "The player can find the untested input format behind a wrong result, although many checks of the calculation passed.",
+  "givenInformation": [
+    "80 results of the page match results by hand, some with half feet",
+    "The student gets 7.62 each time for two and a half feet, and 0.76 is correct",
+    "His box shows \"2,5\"",
+    "His results for 2 and 3 feet are correct"
+  ],
+  "explanationOnly": ["The page came from an AI tool"],
+  "selectedAnswer": "D",
+  "selectedReason": "7.62 meters is 25 feet, so the page dropped the comma of \"2,5\". The formula was right for half feet in Boston, so the fault is in how the page reads the typed text.",
+  "confidence": 0.93,
+  "inferredConcept": "Many checks with one input format say nothing about another format, so the variety of the checks counts and not their number.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["some of them with half feet", "The page shows 7.62 meters", "shows \"2,5\" in the box"],
+  "assumedKnowledge": ["Germany writes a decimal comma where the United States writes a point"],
+  "assumptions": [
+    { "text": "The teacher typed her half feet with a point", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The question asks for the gap that explains the wrong result of the student", "kind": "missing", "changesAnswer": true, "resolvedBy": "Words in the question that tie the gap to the 7.62 meters" }
+  ],
+  "otherReadings": [
+    { "reading": "Name anything that the 80 checks did not test, with or without a link to the result of the student", "answer": "C", "removedByText": false, "resolvedBy": "Ask which untested part explains the 7.62 meters" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only the value between two whole numbers fails, and 2 and 3 feet work.", "assumptions": ["The teacher checked only whole feet"], "contradictsScenario": true, "standing": "wrong", "reason": "Some of her 80 depths had half feet, and they matched.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The results have two decimals, so rounding is a step that can fail.", "assumptions": ["Her checks never needed rounding"], "contradictsScenario": true, "standing": "wrong", "reason": "Feet to meters gives long decimals for most depths, so her matches covered rounding. A rounding fault also does not give ten times the value.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One teacher made all 80 checks, so two people at once is literally a case that she left out. Each of her checks did make the page read a typed number.", "assumptions": ["The question asks only what the checks did not cover"], "contradictsScenario": false, "standing": "defensible", "reason": "The question does not ask for the cause of the wrong result. As written, this case is untested, although it does not explain the 7.62.", "resolvedBy": "Ask for the untested part that explains the result of the student" },
+    { "answer": "D", "argument": "Her numbers had a point and his had a comma, and 25 feet is 7.62 meters.", "assumptions": ["She typed no comma"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only gap that explains the wrong result, and the scenario is about that result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"Which part of the page did the 80 checks of the sailing teacher leave out?\" does not mention the wrong result of the student. One person made all 80 checks, so \"The result when two people use the page at once\" is also left out. The player must guess that the question wants the gap behind the 7.62 meters.",
+      "recommendation": "Tie the question to the fault, for example with the words \"left out, so that they missed the fault of the student\"."
+    }
+  ],
+  "verdict": "reword"
+}

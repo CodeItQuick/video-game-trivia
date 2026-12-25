@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JPARNnC5walA",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Awareness that errors exist does not make people find a specific error. Give them a step that shows a result, and not only a caution.",
+    "situation": "After an outage from a wrong timeout value, a team lead wants to close the review with an email that reminds the engineers to be careful with configuration. All of the engineers already knew that a wrong value can stop the service. The deploy tool does not show the values that change.",
+    "action": "Do not close the review with the email. Make the deploy tool show the old and the new value, and let the engineer confirm them before the deploy.",
+    "difference": "The task is to choose the follow-up of an outage for engineers, not to find the belief that a study contradicts. The deciding fact is that the engineers already knew the risk and could not see the changed value, not a measured result about warned people.",
+    "stopsWhere": "It gives the wrong advice when people do not know that a danger exists and can avoid it completely, such as a closed road. Then the warning alone is enough, because nobody has to find anything.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the result \"contradicts the belief that a person who gets the warning also notices the critical flaws\", which is the marked belief.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The warning, the study and the backup are displayed, and trust, an ignored warning and learning to program are the subjects of the other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the logic of the contradiction: the people \"got the warning, and they still missed critical flaws\". The first sentence adds why the two can occur together.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For lower trust it says that the result \"does not say how much these people trusted the AI, so lower trust stays possible\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result has the words \"The people in the study\", and the advice starts apart with \"Next time\". It does not present the restore step as something that the study tested.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the marketing and sales professionals and the task of judging AI code, and it warns that a backup was not the subject.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to add a step with a visible result, \"such as one customer that comes back from the backup\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer rests on the warned people and the missed flaws, and both are in the setup. The customer that comes back is advice and not a fact of the case.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the warned people missed the flaws. The first sentence is a distinction between two abilities.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening is the general idea that to know of mistakes \"is not the same as to find them\". The deciding fact about the warned people follows directly.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between caution and detection also rejects a reminder email as the only follow-up of an outage.", "suggestedFix": "" }
+  ]
+}

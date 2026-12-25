@@ -1,0 +1,40 @@
+{
+  "questionKey": "JO2qDDZt2J65",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two lists of the same 80 people give 86 rows after a join on exact names that keeps unmatched rows. Which rows show why there are six too many?",
+  "inferredObjective": "The player can work out from the rules of a join that extra rows come from names that failed to match, and knows where such rows are visible.",
+  "givenInformation": [
+    "Both lists hold the same 80 members",
+    "Within each list all names are different",
+    "Rows join only on exactly equal names",
+    "Rows without a partner stay in the result",
+    "The result has 86 rows",
+    "The page shows only the average age"
+  ],
+  "explanationOnly": ["The page shows only the average age"],
+  "selectedAnswer": "B",
+  "selectedReason": "With unique names in each list, a match cannot multiply rows. Six members with a different spelling in the two lists each give two half rows, one with no insurance number and one with no age.",
+  "confidence": 0.95,
+  "inferredConcept": "When a join gives an unexpected number of rows, use its matching rule to decide between duplicated keys and unmatched keys, then inspect those records.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["In each list, all 80 names are different", "written exactly the same", "keeps each row that finds no partner"],
+  "assumedKnowledge": ["An unmatched row has an empty field where the data of the other list belongs"],
+  "assumptions": [
+    { "text": "Some members have their names written differently in the two lists", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The source lists have few or no empty fields of their own", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Repeated names are the usual cause of extra rows after a join.", "assumptions": ["A name repeats in one list"], "contradictsScenario": true, "standing": "wrong", "reason": "Names are unique in each list, and equal names across the lists merge into one row, so no name appears two times.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each unmatched row lacks the field of the other list, and these rows are exactly the surplus.", "assumptions": ["Spelling differs for some members"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated rules leave unmatched rows as the only source of extra rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The page shows an average age, and extreme values disturb an average.", "assumptions": ["The fault is in an age"], "contradictsScenario": false, "standing": "wrong", "reason": "An extreme age does not add a row.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One member with two insurance entries gives two rows in a join.", "assumptions": ["The insurance list has a name two times"], "contradictsScenario": true, "standing": "wrong", "reason": "All 80 names in the insurance list are different, so one name has one number.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

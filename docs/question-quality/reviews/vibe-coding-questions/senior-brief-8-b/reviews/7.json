@@ -1,0 +1,47 @@
+{
+  "questionKey": "qYKaeCW1r00b",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The fee request does not say if the closed Monday counts as a late day. For which late return do the two readings give different fees?",
+  "inferredObjective": "The player can find the gap in a request and the input for which two valid interpretations give different results.",
+  "givenInformation": [
+    "The fee is $5 for each day after the due date, with the return day included.",
+    "The fee is at most $20.",
+    "The theater is closed on Monday.",
+    "The same request produced both apps, and both follow each word of it."
+  ],
+  "explanationOnly": [
+    "The business rents out theater costumes.",
+    "The first app got lost."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The late days are Sunday, Monday and Tuesday. The fee is $15 if Monday counts and $10 if it does not. The other returns have no Monday or reach the limit of $20 in both cases.",
+  "confidence": 0.97,
+  "inferredConcept": "An unstated rule shows only in the inputs where its interpretations give different outputs.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "at most $20",
+    "We are closed on Monday",
+    "Both apps follow each word of it"
+  ],
+  "assumedKnowledge": [
+    "The same request can give an AI tool's app a different choice for a point that the request leaves open."
+  ],
+  "assumptions": [
+    { "text": "The open point is whether a closed Monday is charged.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The limit of $20 is for the total late fee of one costume.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Its three late days include one Monday, and the fee is below the limit in both readings.", "assumptions": ["One app can charge for Monday and the other not"], "contradictsScenario": false, "standing": "defensible", "reason": "The fee is $15 or $10, and both amounts follow the words of the request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is also three days late and below the limit.", "assumptions": ["Another part of the rule is open for these days"], "contradictsScenario": true, "standing": "wrong", "reason": "Friday, Saturday and Sunday include no Monday, and the return day is explicitly included, so the fee is $15.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The late week includes a Monday, so the number of charged days can differ.", "assumptions": ["The limit does not apply"], "contradictsScenario": true, "standing": "wrong", "reason": "Six or seven charged days give $30 or $35, and the limit makes both $20.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two Mondays are in the late period, which gives the largest difference in days.", "assumptions": ["The limit does not apply"], "contradictsScenario": true, "standing": "wrong", "reason": "Twelve or fourteen charged days are both far over the limit, so the fee is $20.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

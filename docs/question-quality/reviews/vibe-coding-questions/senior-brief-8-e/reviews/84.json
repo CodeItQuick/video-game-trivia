@@ -1,0 +1,89 @@
+{
+  "questionKey": "AucozupjPTuS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The teacher checked 80 conversions and all were correct, but a student in Berlin got a result ten times too large for 2.5 feet. What did her checks not cover?",
+  "inferredObjective": "The player can diagnose an input format fault from a wrong result, and can see that many checks of values do not cover a variation in how users enter them.",
+  "givenInformation": [
+    "The teacher in Boston checked 80 depths, some with half feet, and all matched.",
+    "The student in Berlin gets 7.62 meters for two and a half feet each time, and 0.76 is correct.",
+    "The box in the photo shows \"2,5\".",
+    "The results of the student for 2 feet and 3 feet are correct."
+  ],
+  "explanationOnly": [
+    "An AI tool built the page.",
+    "The teacher teaches sailing."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "7.62 meters is 25 feet, so the page dropped the comma of \"2,5\". The teacher typed half feet with a point, so her checks never used the decimal comma that is normal in Germany.",
+  "confidence": 0.97,
+  "inferredConcept": "Many tests of one kind of input give no evidence about another kind, so coverage depends on variety and not on count.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "His photo of the page shows \"2,5\" in the box",
+    "some of them with half feet, and each result of the page matches",
+    "The page shows 7.62 meters each time that he tries, and 0.76 is correct"
+  ],
+  "assumedKnowledge": [
+    "People in Germany write a decimal comma, and people in the United States write a decimal point."
+  ],
+  "assumptions": [
+    {
+      "text": "The teacher typed her half feet with a decimal point.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page reads \"2,5\" as 25.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The student gets correct results for 2 and 3 feet, and only the value between them fails.",
+      "assumptions": ["The teacher checked only whole numbers."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Some of the 80 depths had half feet, and they matched.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The only new element in the attempt of the student is the comma, and the result is that of 25 feet.",
+      "assumptions": ["The teacher used the number format of her own country."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the size of the error, the correct whole numbers and the 80 matches together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The exact result is 0.762, and the page must shorten it, so a fault in that step can show wrong digits.",
+      "assumptions": ["A rounding fault can move the decimal point."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Rounding changes the last digits and does not make a result ten times too large. Her checks also had long results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The teacher worked alone, so she never saw the page with a second user.",
+      "assumptions": ["Two users share one state of the page."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same wrong result appears each time, and the whole numbers are always correct. No second user appears in the setup at that moment.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

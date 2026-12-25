@@ -1,0 +1,26 @@
+{
+  "explanationKey": "r/Z8m6B47DCS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Find the moment when a mistake becomes final, which is not always the visible or uneditable step, and place the check before it.",
+    "situation": "A script proposes the deletion of 8,000 unused cloud disks. Disks marked for deletion stay in a recycle area for 14 days and can come back. A second script shortens the retention of old snapshots, and the provider removes those snapshots at once. An engineer has two hours for review today.",
+    "action": "Spend the two hours on the snapshot list before the second script runs. Let the disks go to the recycle area, and review them before the 14 days end.",
+    "difference": "The task is to divide review time between two cleanup jobs, and not to choose a channel for customer offers. The deciding fact is the recovery period, and no contract or customer takes part.",
+    "stopsWhere": "It is not sufficient when harm starts before the final moment. For example, a wrong price that customers only read can damage trust, although nobody is bound by it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the letters can go to everybody today, and your check comes before each signature\" is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the click, the one-minute correction, the letter and the second signature as the setup gives them, and it describes each rejected plan by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the order of events: a letter \"binds nobody until you sign it\", so a wrong amount can still be stopped.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the quick page edit reads that it \"comes too late for a customer who already clicked\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text makes no reference to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no `boundary` to state, since the evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to find the moment when \"a mistake becomes final\" for each output of an app, and to check before it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both binding rules and the count of offers are in the setup. \"Almost 3,000\" follows from five plus ten checks.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reasons from the contract steps of the scenario, and no finding needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening names the irreversible step as the one to protect. The second sentence gives the click that binds before a correction.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the final moment decides which cleanup list gets the limited review time.", "suggestedFix": "" }
+  ]
+}

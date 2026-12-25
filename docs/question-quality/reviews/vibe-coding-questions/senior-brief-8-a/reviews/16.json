@@ -1,0 +1,39 @@
+{
+  "questionKey": "TJGFSfozPbKB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A package list names only chart-kit without a version. An install in March gave chart-kit 4 and color-kit 2, and one in July gave only chart-kit 5. Why did color-kit come only the first time?",
+  "inferredObjective": "The player recognizes an indirect dependency that an unpinned install stops to deliver after a new major version.",
+  "givenInformation": [
+    "The list always had one line, chart-kit, with no version",
+    "Both installs used the same files and ended without an error",
+    "March added chart-kit 4 and color-kit 2",
+    "July added chart-kit 5 only",
+    "The app stops on the second laptop because color-kit is missing"
+  ],
+  "explanationOnly": ["The app takes cake orders"],
+  "selectedAnswer": "D",
+  "selectedReason": "The list never named color-kit, yet the install in March added it, so another package asked for it. The only other package is chart-kit, and its version is the only thing that changed between the logs.",
+  "confidence": 0.97,
+  "inferredConcept": "Code that relies on an undeclared transitive dependency breaks when an unpinned parent package changes its own dependencies.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["Since the first day, its package list has one line: chart-kit, with no version", "added chart-kit 4, added color-kit 2", "added chart-kit 5"],
+  "assumedKnowledge": ["A package can install other packages that it needs", "An install without a version takes the newest version"],
+  "assumptions": [
+    { "text": "An install also adds the packages that a listed package needs", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The list was the same in March and in July", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A direct entry in the list is the usual reason that an install adds a package, and agents do edit such files.", "assumptions": ["The list had a second line in March"], "contradictsScenario": true, "standing": "wrong", "reason": "The list has had one line since the first day, and both installs used the same files.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Security software on a laptop can block a download, and then the package is missing at the start.", "assumptions": ["The install hides a blocked package"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario suggests a block. An install normally reports a package that it needs and cannot get, and the log shows no error.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Laptops of builders collect packages from other projects, which explains why the app works only there.", "assumptions": ["color-kit was present before the install in March"], "contradictsScenario": true, "standing": "wrong", "reason": "The log of March says that the install added color-kit 2, so it was not there before.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The version of chart-kit differs between the logs, and a new major version can drop a package that the old one needed.", "assumptions": ["color-kit was a dependency of chart-kit 4"], "contradictsScenario": false, "standing": "defensible", "reason": "It accounts for a package that no list names, for the change between the logs and for the absence of errors.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "c1WEaNz+FU8B",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI agents that built whole finance spreadsheets, and a swim coach who plans one request for a whole spreadsheet.",
+      "inEvidence": "Agents that build a whole spreadsheet model from a request. WorkstreamBench ran 18 agents on end-to-end finance spreadsheet tasks in 2026.",
+      "standing": "match",
+      "explanation": "The setup names the tested group correctly as 'whole finance spreadsheets from one request'. The swim spreadsheet is one specific case of a whole spreadsheet built from a request, which is the group that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The whole spreadsheet comes from one request, and its longest chain is a best time followed by one sum.",
+      "inEvidence": "The result degrades 'once the model chains more than a few calculations'.",
+      "standing": "match",
+      "explanation": "The condition in the claim is the number of chained calculations. The setup defines a chain as calculations that each use the result of the one before, so 40 parallel formulas do not add to its length. The 2 steps can be compared directly with 'more than a few'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "'The results got worse' when the chain was longer.",
+      "inEvidence": "The spreadsheet result 'degrades', measured against professional modeling standards.",
+      "standing": "match",
+      "explanation": "Both speak of the quality of the finished spreadsheet. The question does not turn this into a measure of time, cost or a specific error.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Longer chains go with worse results, so a chain of 2 is outside the worse range.",
+      "inEvidence": "The result degrades when the model chains more than a few calculations.",
+      "standing": "match",
+      "explanation": "The direction is the same: quality goes down as chain length goes up past a few calculations.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks only which length to compare with the test. It does not say that the swim spreadsheet will be correct.",
+      "inEvidence": "Agents also 'fall short of professional modeling standards' in general, and the main test used finance tasks.",
+      "standing": "match",
+      "explanation": "The setup keeps the finance limit in view. It omits the general shortfall, but that does not change which length to compare, and the answer makes no promise about short chains.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what happened in one 2026 test, and the question asks how to judge if a case is in that range.",
+      "inEvidence": "Moderate grade. 'More than a few' gives no exact threshold.",
+      "standing": "match",
+      "explanation": "The setup keeps the vague threshold 'more than a few' and invents no exact limit. A length of 2 is a count from the setup, not a claim about the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks', with a study of GPT models on 'small problem statements and the Wall task' and an 'evaluation of ChatGPT on spreadsheet modeling assessments'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'The results got worse when a spreadsheet chained more than a few calculations.'",
+      "inEvidence": "'The result degrades once the model chains more than a few calculations', from scored tasks.",
+      "severity": "none",
+      "explanation": "The setup reports the finding in the past tense as a test result. It does not say that the chain causes the errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The coach finds the length to compare for his own spreadsheet.",
+      "inEvidence": "A pattern across the tasks of a benchmark.",
+      "severity": "none",
+      "explanation": "The question places one case in or out of a range. It does not predict that this one spreadsheet will succeed or fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question speaks of 'the range where results got worse'.",
+      "inEvidence": "Results degrade past a few chained calculations.",
+      "severity": "none",
+      "explanation": "The words describe a decline in results. They do not say that a long chain always fails or that a short one always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described, only a plan and a fear about chain length.",
+      "inEvidence": "Benchmark scores across spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "Nothing went wrong yet in the setup, so the question does not explain a failure with a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finance spreadsheet test is a yardstick for a small swim spreadsheet.",
+      "inEvidence": "18 agents on finance tasks, plus studies of GPT models and ChatGPT on other spreadsheet problems. The claim speaks of whole spreadsheet models in general.",
+      "severity": "none",
+      "explanation": "The setup says openly that the test used finance spreadsheets, and the question asks only for the length to compare with it. The claim covers more than one agent and is not worded for finance only.",
+      "suggestedFix": ""
+    }
+  ]
+}

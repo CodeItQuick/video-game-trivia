@@ -1,0 +1,126 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    8,
+    27,
+    40,
+    49,
+    67,
+    84
+  ],
+  "results": [
+    {
+      "position": 12,
+      "questionKey": "BeISptYSfCSQ",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", \"GPT models on small problem statements and the Wall task\" and \"evaluation of ChatGPT on spreadsheet modeling assessments\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "\"A friend plans six separate requests for it.\"",
+          "inEvidence": "Agents build \"a whole spreadsheet model from a request\", in \"end-to-end\" tasks.",
+          "standing": "different",
+          "explanation": "The finding holds for a whole spreadsheet from one request. Six separate requests are another way of work, and the claim does not say if the chain length matters in the same way there. The number is a distractor, but it puts the swim spreadsheet outside the tested situation.",
+          "suggestedFix": "Replace the last sentence of the setup with \"He plans one request for the whole spreadsheet.\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "The player plans \"with the same share\" for another app with 240 cases.",
+          "inEvidence": "\"Two 2026 single-case reports\". The 17 of 78 comes from one app.",
+          "standing": "wider",
+          "explanation": "The setup says \"a published case\", but it does not say that one case gives no usual share. A player can learn to use 17 of 78 as a planning rate for other apps, and the report does not support that use.",
+          "suggestedFix": "Change \"You plan with the same share for your app\" to \"One case gives no usual share, but you use its share as a first guess for your app\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The share of one clinician-built app sets the time for a different app.",
+          "inEvidence": "One app with 78 cases, and models that are not named.",
+          "severity": "minor",
+          "explanation": "The transfer from one app goes further than a single-case report. It is an open planning assumption, and the practical lesson stays the same: reserve time for an expert to correct expected results before patients get the app.",
+          "suggestedFix": "Say in the setup that the share is only a first guess from one app."
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\", which compares two kinds of task for a model"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Stable means that \"nobody changed anything for a year\". Lists that people still change get less support.",
+          "inEvidence": "\"a stable reference codebase\", with no definition of stable.",
+          "standing": "wider",
+          "explanation": "The correct answer needs the fact that stable means unchanged over time. The claim does not give that fact. If stable means a reference that works, all four lists qualify, because the setup says that each club has \"a member list that works\".",
+          "suggestedFix": "Say in the setup what the benchmark meant by stable, for example \"a stable reference app, that is, a working app that nobody else changed during the task\", after a check of the study."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 74,
+      "questionKey": "4KedSUosUBFG",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

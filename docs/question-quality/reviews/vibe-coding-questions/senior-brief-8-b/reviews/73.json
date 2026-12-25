@@ -1,0 +1,106 @@
+{
+  "questionKey": "HntYmA5GeiWr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague trusts a large general ranking over a small trial on your own unusual code. Which reply does all the evidence support, without a claim that is too strong?",
+  "inferredObjective": "The player weighs the relevance of evidence against its quantity and does not claim more than a small trial shows.",
+  "givenInformation": [
+    "The insurance code uses an old framework that few people know",
+    "Tool A leads on 2,000 general tasks, and tool B is sixth",
+    "On ten own tasks, B passed seven and A passed four",
+    "The colleague trusts the 2,000 tasks because ten are few",
+    "In a study, leaders in general coding did not consistently lead on specialized frameworks"
+  ],
+  "explanationOnly": [
+    "The number of AI models in the study"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The colleague argues from quantity. The ranking holds general tasks, and the study shows that a general lead does not reliably carry over. More tasks of the wrong kind do not repair that.",
+  "confidence": 0.93,
+  "inferredConcept": "A large sample does not make evidence relevant when it measures a different kind of work.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "2,000 general coding tasks",
+    "an old framework that few people know",
+    "did not consistently lead on specialized frameworks",
+    "Ten tasks are few"
+  ],
+  "assumedKnowledge": [
+    "Seven against four on ten tasks is a hint and not a proof",
+    "Sample size does not correct a mismatch between the test and the target work"
+  ],
+  "assumptions": [
+    {
+      "text": "The old framework counts as a specialized framework of the kind in the study.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The setup calls it 'an old framework that few people know'."
+    },
+    {
+      "text": "A difference of three passes in ten tasks can come from chance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Basic knowledge of small samples settles it."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The reply must name the tool to choose, and the trial on own code decides it.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks what 'fits the ranking, the trial and the study', and ten tasks do not support the word 'prove'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It meets the argument of the colleague directly. The large count is about general work, and the study shows that this lead does not consistently transfer.",
+      "assumptions": [
+        "The own code differs from general tasks"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Each part of it is supported, and it makes no claim that the trial is conclusive.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Neither source is perfect, so a combination uses all the data.",
+      "assumptions": [
+        "Both scores measure the same ability"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The scores measure different work, and the average has no clear meaning for this framework.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The study breaks the link between a general lead and specialized work, and here the tool with the lower place did better.",
+      "assumptions": [
+        "The study found a reverse order"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "'Did not consistently lead' means that the order is not reliable. It does not mean that the order reverses.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The ten tasks come from the actual code, and B passed almost twice as many.",
+      "assumptions": [
+        "Ten tasks are enough for a proof"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A gap of three on ten tasks supports B but does not prove it, so the reply claims too much.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

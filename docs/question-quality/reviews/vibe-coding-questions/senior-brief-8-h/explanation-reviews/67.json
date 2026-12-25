@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PtTQ0VPv/1eS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Separate checks by two specialists miss a fault that shows only when the knowledge of both comes together. Let them share the meaning of odd values before each checks alone.",
+    "situation": "A warehouse team approves a new label layout, and an API team approves its new order endpoint. The API team notes that it now sends weights in grams. The warehouse team notes that its label printer expects kilograms. Each note is only in the document of its own team, and the launch is tomorrow.",
+    "action": "Do not launch on two separate approvals. Bring both teams together today to compare what the weight field means on each side.",
+    "difference": "The task is a launch decision between two teams, not the search for the fault that two checks miss. The deciding fact is a different unit on each side of an interface, not the treatment of an empty value.",
+    "stopsWhere": "It adds nothing when one person has all the knowledge that the fault needs, such as a login that lets strangers in. Then the check of that one person is enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"a bridge with a hidden crack gets the risk of a bridge with no crack\", which puts that bridge near the bottom.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ice, the empty size, the zero, the 20 bridges, the saving and the login are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows which half each person has: the developer sees the zero, and the inspector knows about the ice.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the wrong order of measured cracks it says that the inspector finds it \"because she compares 20 of them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and the text says that no study is behind the answer.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use it at once: \"ask both people what an empty or strange value means, before each one checks alone\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That each person lacks the knowledge of the other is a fair reading of \"this looks normal to him\" and \"The two never talk about empty sizes\". The answer does not need more than those two sentences.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no research finding, so it cannot add a cause to one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a fault \"that needs the knowledge of both can pass\", and then gives the empty size that counts as zero.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between two separate checks also decides a launch where one team sends grams and the other expects kilograms.", "suggestedFix": "" }
+  ]
+}

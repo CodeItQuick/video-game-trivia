@@ -1,0 +1,66 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    56,
+    67,
+    84
+  ],
+  "results": [
+    {
+      "position": 32,
+      "questionKey": "c1WEaNz+FU8B",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks', with a study of GPT models on 'small problem statements and the Wall task' and an 'evaluation of ChatGPT on spreadsheet modeling assessments'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 44,
+      "questionKey": "ds4yxYnVwiMG",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Two 2026 single-case reports', in which an 'independent review corrected 17 expected results'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 69,
+      "questionKey": "VZidii6SgIN7",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'The same 2026 ViBench study', which compares how well a model extends a reference codebase and builds the same application from zero"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Stable means that 'its code stays the same', and the best fit is the oldest list, 'where nobody changed anything for a year'.",
+          "inEvidence": "The codebase was a 'stable reference codebase', compared with the same application built from zero. The claim does not define 'stable' and does not mention age or time without changes.",
+          "standing": "wider",
+          "explanation": "The question ranks existing codebases by how long they were unchanged, but the study compared an extension with a build from zero. A player can learn that an old, untouched codebase is a better base for a model than one finished this morning, and the claim does not show that. The missing fact is what ViBench meant by 'stable'.",
+          "suggestedFix": "Remove the age from the options: make the correct answer 'The club whose list is finished, and nobody changes it during the work', and let the code of each other list change during the work."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

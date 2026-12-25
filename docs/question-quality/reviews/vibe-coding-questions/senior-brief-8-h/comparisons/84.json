@@ -1,0 +1,7 @@
+{
+  "questionKey": "AucozupjPTuS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the diagnosis of a fault that the checks of the builder could not show. The written one calls the gap missing subject knowledge, and the reviewer calls it a variation in how users enter a value, which is the narrower form of the same gap. The player goes from the wrong 7.62 and the photo back to the cause, so the type is diagnosis. The decimal comma is expected knowledge in the written intent, and the photo shows it.",
+  "flags": []
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "VZidii6SgIN7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A benchmark found that models extend a stable app more easily than they build it from zero. Which of four clubs is most like the condition of that benchmark?",
+  "inferredObjective": "The player can check if the condition of a published result, a stable base, holds in a real case before the player relies on the result.",
+  "givenInformation": [
+    "In the benchmark, it was easier to extend a stable reference app than to build the same app from zero.",
+    "Each club has a member list that works.",
+    "Each club wants the same model to add the same feature.",
+    "The clubs differ in age, size and recent change of the list."
+  ],
+  "explanationOnly": [
+    "The feature is event sign-up."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The result is about a stable base. The list in C works and did not change for a year. The other lists are brand new, change weekly or have their storage under change.",
+  "confidence": 0.94,
+  "inferredConcept": "External validity: a result supports a decision only as far as the situation shares the conditions of the experiment.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "a stable reference app",
+    "nobody changed anything for a year",
+    "a member list that works"
+  ],
+  "assumedKnowledge": [
+    "In software, a stable base is one that works and does not change under the work"
+  ],
+  "assumptions": [
+    {
+      "text": "All four lists work, so an old list is not a broken one.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Stable means proven and not under change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which list is easiest for a model to handle in general, so the smallest codebase wins.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"support from this result\" and \"stable\" tie the choice to the benchmark, which says nothing about size"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The list is complete, and new code probably uses current libraries that the model knows well.",
+      "assumptions": [
+        "A list finished this morning already counts as stable"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page finished this morning had no time to prove itself, so the match with a stable app is weaker than in C.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A large list has many examples that the model can copy, and a rebuild from zero costs the most there.",
+      "assumptions": [
+        "Size matters more than stability for this result"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Two people add pages each week, so the base moves while the model works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The list works and stays the same, which is the condition that the benchmark names.",
+      "assumptions": [
+        "Age alone does not make the working list unfit"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only list with evidence that it is stable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A small app fits in the context of the model, so an extension is simple.",
+      "assumptions": [
+        "The change of the storage does not touch the new feature"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The storage changes this month, and event sign-up must store data, so the base is not stable.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most support",
+      "decidedBy": "How well the list matches the condition \"stable\" of the benchmark",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

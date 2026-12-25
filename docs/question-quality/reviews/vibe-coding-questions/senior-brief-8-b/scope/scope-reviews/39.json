@@ -1,0 +1,100 @@
+{
+  "questionKey": "4k0K72GPTNAQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A board game that an AI tool built from the rules of the player.",
+      "inEvidence": "Spec2Game with 14 LLMs and 3,330 generated projects, GameXpert-Bench, and Boardwalk on board games.",
+      "standing": "match",
+      "explanation": "A generated game from written rules is what Spec2Game studied, and Boardwalk covers board games.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game starts and lets players take turns, but 'Nobody played it to the end'.",
+      "inEvidence": "'whether the project executes runs well ahead of whether it meets the specification'",
+      "standing": "match",
+      "explanation": "The game is known to execute, and its match with the rules is unknown. That is the gap that the claim describes, and the unplayed end is among its 'hardest parts'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Running compared with following the rules.",
+      "inEvidence": "Execution compared with meeting the specification.",
+      "standing": "match",
+      "explanation": "The two measures in the reply are the two measures of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "'Running is the part that succeeds more often.'",
+      "inEvidence": "Execution 'runs well ahead of' meeting the specification.",
+      "standing": "match",
+      "explanation": "Both put running first and the rules behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names one study with 14 models and gives no exact rate.",
+      "inEvidence": "The rates differ by study, for example 55.6 percent of board games with no errors for one model.",
+      "standing": "match",
+      "explanation": "The reply says only that a wrong rule is 'still possible', which holds under each of the rates in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'a wrong rule is still possible'",
+      "inEvidence": "A running game is 'often' not the game that was asked for, with a moderate grade.",
+      "standing": "match",
+      "explanation": "'possible' is weaker than the 'often' of the claim, so it stays inside the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Spec2Game, 14 LLMs and 3,330 generated projects' and 'GameXpert-Bench, 97 games across 11 genres'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A comparison of two success rates.",
+      "inEvidence": "The same comparison.",
+      "severity": "none",
+      "explanation": "The 'so' in the reply draws a conclusion about what is still unknown. It does not say that running causes a wrong rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This board game can have a wrong rule.",
+      "inEvidence": "Rates across generated projects.",
+      "severity": "none",
+      "explanation": "The reply states a possibility for the one game and no certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Running 'succeeds more often'.",
+      "inEvidence": "Execution is 'well ahead'.",
+      "severity": "none",
+      "explanation": "'more often' keeps the finding a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault was seen in the game.",
+      "inEvidence": "Differences across many projects.",
+      "severity": "none",
+      "explanation": "The reply names an open risk, and gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Your AI tool' is not named.",
+      "inEvidence": "14 LLMs, with more models and agents in the other studies.",
+      "severity": "none",
+      "explanation": "The finding covers many models, and the question asks which reply 'fits the study'.",
+      "suggestedFix": ""
+    }
+  ]
+}

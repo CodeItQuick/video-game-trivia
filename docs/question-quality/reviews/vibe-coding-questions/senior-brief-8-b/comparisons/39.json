@@ -1,0 +1,18 @@
+{
+  "questionKey": "4k0K72GPTNAQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a program that runs from a program that does what its rules say. The reviewer adds that the conclusion must not be overstated, which is a wider statement of the same concept, and the text tests it.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question is \"Which reply to your colleague fits the study?\", the setup shows the result, and the four answers are conclusions from it. Two wrong answers go past the data with \"in most cases\". The player says what the result supports, which is `evidence-interpretation`, and not where an idea stops.",
+      "suggestedFix": "Change the assessment type to `evidence-interpretation`. To keep `conceptual-understanding`, ask what the checks of the start, the board and the turns leave open."
+    },
+    {
+      "kind": "giveaway",
+      "explanation": "The setup says \"Many more of the games ran than followed the rules\", and the key starts with \"Running is the part that succeeds more often\". This is the same result in other words, so a player can match the words. No other answer repeats a stated fact.",
+      "suggestedFix": "Remove the repeated result from the key, and keep only the conclusion about this game, that a wrong rule is still possible."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "ohj+2gKMyJ3E",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men at a large hackathon who use an AI tool.",
+      "inEvidence": "Participants of \"one of the largest hackathons\", plus a survey of 2,692 Norwegian students.",
+      "standing": "match",
+      "explanation": "The setup names the same kind of event and the same two groups as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Code chats with an AI tool, drawn by lot from all code chats of the event.",
+      "inEvidence": "Women used generative AI less than men \"for coding, prototyping and API integration\".",
+      "standing": "match",
+      "explanation": "The question stays with code chats, the kind of use in which the gap was found. The draw by lot is a detail of the scenario, and it does not change the usage gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of code chats that women start, which sets their share of the votes.",
+      "inEvidence": "Self-reported use of AI for coding, not build outcomes.",
+      "standing": "match",
+      "explanation": "Both are about the amount of use for code. The setup gives the chat counts as a fact of this event, and it makes no statement about the quality of what women build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Women start fewer code chats, so their share of the votes stays below their share of the people.",
+      "inEvidence": "\"Women used it less than men for coding\".",
+      "standing": "match",
+      "explanation": "The direction of the gap is the same. The step from fewer chats to fewer votes follows from the rule of one vote for each chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only code chats are in the draw.",
+      "inEvidence": "The gaps were \"minimal or reversed\" for brainstorming and market research.",
+      "standing": "match",
+      "explanation": "The limit that can change the answer is the kind of task. The words \"code chats\" keep the question on the side where the gap holds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A prediction for this event: the share \"stays far below half\".",
+      "inEvidence": "Moderate grade, self-reported use in one hackathon and one survey.",
+      "standing": "match",
+      "explanation": "The size of the gap, \"far fewer\", is given for this event and is not presented as a research result. The question asks only \"What do you predict\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\" with \"Self-reported use\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The vote share stays low \"because women start fewer of these chats\".",
+      "inEvidence": "An observed difference in use between women and men.",
+      "severity": "none",
+      "explanation": "The \"because\" links the count of chats to the count of votes, which is arithmetic in the scenario. The question gives no cause for the lower use.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of votes from women as a group.",
+      "inEvidence": "A difference between groups.",
+      "severity": "none",
+      "explanation": "The question predicts a group share and says nothing about one woman.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"What do you predict for the share of votes\".",
+      "inEvidence": "Women used AI less for coding.",
+      "severity": "none",
+      "explanation": "The question asks for a prediction, and the gap at this event is a given fact.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark result.",
+      "severity": "none",
+      "explanation": "The question is about who is present in a sample and not about why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One large hackathon with one AI tool.",
+      "inEvidence": "One of the largest hackathons, models not named.",
+      "severity": "none",
+      "explanation": "The scenario stays at the studied kind of event and does not extend the gap to all workplaces or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

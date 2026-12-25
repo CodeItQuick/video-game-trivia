@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QaYr3kvVtgKL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A rehearsal gives proof only when it lacks everything that the real environment lacks, and lacks it before the start.",
+    "situation": "A team wrote a guide that tells night staff how to restore a database. The night staff have no administrator rights and cannot phone the author. The author plans to try the guide with her own account.",
+    "action": "Give the guide to a person with a night staff account, and let that person work without help from the author from the first step.",
+    "difference": "The task is to test a written procedure with people, not to start an app file. The deciding facts are missing access rights and missing help, not packages and a network.",
+    "stopsWhere": "It gives no advice when the real environment has something extra that breaks the work, such as a strict virus scanner. A list of missing things does not show that.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the marked order directly: \"A reset laptop that is offline before the start lacks both\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the start command, the reset laptop, the player's own laptop and the online machine, which are all on the screen, and it names them by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the start command needs the internet to get packages, so on a machine without both \"a file without its packages fails in your check too\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The offline test on the player's own laptop gets a clear reply: it \"has packages from your work, so it can hide the gap\". The late disconnection and the online machine also get a reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write down what the last machine does not have, and remove each of those things before the start\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the empty laptop, the hall without internet and the command that gets packages. That a builder's laptop has the packages is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how a package download works and gives no cause for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the rule that a test machine must lack \"the same things as the real one\". Sentence two names the two things, \"the packages and the internet\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about equal gaps decides who must test a restore guide and with which rights, although no app or network is part of that problem.", "suggestedFix": "" }
+  ]
+}

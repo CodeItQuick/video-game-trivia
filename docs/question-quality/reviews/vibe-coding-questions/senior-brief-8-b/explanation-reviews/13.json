@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yBHTjP38iYDw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A word that is close to the intended one in another language can state a different rule without a visible error, so describe a concrete case.",
+    "situation": "A French colleague writes in a ticket: \"Eventually, we delete the accounts of former customers.\" The French word that looks like \"eventually\" means \"possibly\". A developer must decide today if she builds a permanent deletion.",
+    "action": "Do not build the deletion from that sentence. Ask for one example with a customer, a date and the expected result, and then decide.",
+    "difference": "The task is a decision before any code exists, and not the diagnosis of wrong dates. The deciding fact is how certain the wish is, and not which days a phrase names.",
+    "stopsWhere": "It gives no advice when the writer and the reader know the same exact term and the program has an ordinary defect. A description of the case then changes nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It contrasts the reading of the page, \"Saturday, Sunday and Monday\", with the workday that the owner means. This supports the answer that her English words name other days.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The Friday, the Saturday, the two holidays and the last rule are in the displayed text. The Wednesday is the day before the displayed Thursday holiday.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "One difference in meaning gives both errors: the page closes the Saturday of a long weekend, and it does not know about the Friday that the owner expects to be closed.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the closed day before each holiday, it says that such a page \"also refuses the Wednesday, and that date is right\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It presents a deduction from the dates and claims no study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to describe the case with days when the exact word is missing, and gets a sentence as a model.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The meaning that the owner intends is the first sentence of the setup. The usual meaning of a long weekend is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause that it gives is for the dates of the scenario, and no research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a near word can replace a rule while the sentence looks complete. The second gives the reading that made the page refuse the Saturday.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about a near word also decides what to do with \"eventually\" in a ticket, before somebody builds a deletion.", "suggestedFix": "" }
+  ]
+}

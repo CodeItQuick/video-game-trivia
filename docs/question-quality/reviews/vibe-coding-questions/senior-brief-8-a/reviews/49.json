@@ -1,0 +1,57 @@
+{
+  "questionKey": "jwzFXjw2k0/k",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "When the tool steers itself, the drawing gets tidier but less like the photo. When the owner steers, it gets closer. What was the reason for the drift of the first trial?",
+  "inferredObjective": "The player can see that a tool in its own feedback loop follows its own idea of better when nobody tells it the goal.",
+  "givenInformation": [
+    "The request says only \"Draw this plan.\"",
+    "In trial 1, the tool notes that the wall is crooked in the photo and tells itself to straighten it.",
+    "The next page has the straight wall.",
+    "In trial 2, the owner tells the tool to bend the wall as in the photo.",
+    "Both trials use one instruction for each round, and only trial 2 matches the photo after ten rounds."
+  ],
+  "explanationOnly": [
+    "There were ten rounds."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The tool saw the crooked wall and changed it on purpose. It treated the crooked shape as a defect, because the request did not say that the drawing must keep it.",
+  "confidence": 0.95,
+  "inferredConcept": "Self-correction optimizes toward an unstated goal, so a person must state what counts as correct.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The left wall is crooked in the photo. Straighten it.",
+    "The next page has a straight left wall.",
+    "Draw this plan."
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The owner wants a page that looks like the photo, with its crooked walls.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The quoted instruction is typical of the ten rounds in trial 1.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tools often draw something other than the instruction, and small errors add up over ten rounds.", "assumptions": ["The page did not follow the instruction."], "contradictsScenario": true, "standing": "wrong", "reason": "The instruction asked for a straight wall, and the next page has one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Image reading is imperfect, and a missed bend gives a straight wall.", "assumptions": ["The tool read the photo wrongly."], "contradictsScenario": true, "standing": "wrong", "reason": "The tool itself writes that the wall is crooked in the photo.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many changes in one round make it hard to see which change does harm.", "assumptions": ["Trial 1 mixed several changes in a round."], "contradictsScenario": true, "standing": "wrong", "reason": "Both trials had one instruction for each round, so this does not separate them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool noticed the bend and removed it as an error, which shows that it lacked the goal and not the sight or the skill.", "assumptions": ["Nobody told the tool that the bends matter."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the short request, the quoted instruction and the difference between the trials.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Agreement with the quoted instructions and with the results of the two trials.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "Its only request is"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Its only request is\" has two readings: the request that the tool makes, or the request that the tool gets. \"Its\" can also point to the page or the castle. The next sentences then show more instructions, so \"only\" seems false until a second read.",
+      "recommendation": "Write \"The owner starts both trials with the same short request: 'Draw this plan.'\""
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "CnLDYluit34U",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Nadia followed the deployment notes twice, and the second run lost her first correction. Which step is absent from the notes and explains the loss?",
+  "inferredObjective": "The player traces files through a manual release procedure and finds that an edit never returns to the shared source.",
+  "givenInformation": [
+    "The notes start with a download from a shared folder",
+    "Nadia edits on her laptop",
+    "The last step replaces all online files with hers",
+    "The Monday correction was visible online",
+    "After the Tuesday run, the new address stands beside the old phone number"
+  ],
+  "explanationOnly": ["The notes have four pages", "Nadia is the first other person who uses them"],
+  "selectedAnswer": "B",
+  "selectedReason": "The Tuesday download fetched files that never received the Monday phone number. The full upload then replaced the corrected page with that older copy.",
+  "confidence": 0.97,
+  "inferredConcept": "A change that goes to production but not back to the source is overwritten by the next release.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The first step downloads the files from a shared folder", "puts all her files online, in place of the old ones", "On Tuesday she follows the same notes", "the new address with the old phone number"],
+  "assumedKnowledge": ["A download from a shared folder does not contain edits that nobody put there"],
+  "assumptions": [
+    { "text": "On Tuesday she downloads the files again", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody else changed the phone number back", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The page on the screen is an old copy, and the online file is correct", "answer": "C", "removedByText": true, "resolvedBy": "The page already shows the new address, so it is not an old copy" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some apps keep old content in memory until a restart.", "assumptions": ["The app still serves old content"], "contradictsScenario": true, "standing": "wrong", "reason": "The new address appears, so the app serves the Tuesday files.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The shared folder still holds the old phone number, and each run starts from it.", "assumptions": ["The notes have no step that returns the files"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains exactly one old value beside one new value after a second run.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An old value on a web page is often a browser copy.", "assumptions": ["The browser shows a stored page"], "contradictsScenario": true, "standing": "wrong", "reason": "A stored page has the old address too, or the correct phone number from Monday.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An upload that is not complete can leave old files online.", "assumptions": ["The Monday upload did not finish"], "contradictsScenario": true, "standing": "wrong", "reason": "The contact page showed the new phone number on Monday, so that file was online.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The gap that fits both the visible Monday correction and the mixed page of Tuesday", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
