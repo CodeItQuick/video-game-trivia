@@ -1,0 +1,273 @@
+{
+  "questions": "explanation-pair-questions.ts",
+  "expected": [
+    {
+      "name": "useful on the next problem",
+      "status": "approved",
+      "failed": [],
+      "review": {
+        "explanationKey": "VTIKvmSBsX8/",
+        "promptVersion": "explanation-brief-2",
+        "strongestDistractor": "a",
+        "transfer": {
+          "principle": "A check proves only the behavior that it runs.",
+          "situation": "A nightly job copies the database to a backup file, and its log says that each copy succeeded. Nobody ever restored a copy. A release that deletes old columns is tomorrow.",
+          "action": "Restore the last copy to an empty database and read some records, before the release.",
+          "difference": "The task is the recovery of data and not the check of a page. The deciding fact is a log that reports a copy and no restore.",
+          "stopsWhere": "The principle does not say which behavior to run first when a system has too many to run. That choice needs the cost and the chance of each failure.",
+          "kind": "new-situation"
+        },
+        "checks": [
+          {
+            "check": "agrees-with-key",
+            "passes": true,
+            "reason": "'run it before you accept the result' supports the booking from start to end.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "agrees-with-text",
+            "passes": true,
+            "reason": "It speaks of the comparison, the zoom and the booking, which the player sees.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "explains-key",
+            "passes": true,
+            "reason": "'A check proves only the behavior that it runs', and nobody ran the booking.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "answers-distractor",
+            "passes": true,
+            "reason": "'A larger zoom can find a wrong margin, but it cannot find a booking that is never saved.'",
+            "suggestedFix": ""
+          },
+          {
+            "check": "separates-inference",
+            "passes": true,
+            "reason": "The result of the 2025 test is in its own sentence, and the advice comes before it.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-limits",
+            "passes": true,
+            "reason": "It gives the year and the 127 pages, and it says that the test does not measure the tool of the player.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-lesson",
+            "passes": true,
+            "reason": "'Name the behavior that must work, and run it' is an action for the next project.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "adds-no-premise",
+            "passes": true,
+            "reason": "The setup already says that the two look the same and that nobody clicked.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "adds-no-cause",
+            "passes": true,
+            "reason": "It reports that the interactive parts were worse, and it gives no cause.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "starts-with-principle",
+            "passes": true,
+            "reason": "The first sentence gives the deciding fact, and the second gives the principle.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "transfers",
+            "passes": true,
+            "reason": "The principle decides the restore of a backup, which is a different task.",
+            "suggestedFix": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "only a ranking from a paper",
+      "status": "revise",
+      "failed": [
+        "explains-key",
+        "answers-distractor",
+        "states-lesson",
+        "starts-with-principle",
+        "transfers"
+      ],
+      "review": {
+        "explanationKey": "WpgpsWsdBrmk",
+        "promptVersion": "explanation-brief-2",
+        "strongestDistractor": "a",
+        "transfer": {
+          "principle": "AI models make static pages better than interactive parts.",
+          "situation": "An AI tool makes a web page for hotel rooms from a screenshot.",
+          "action": "The explanation gives no action. It says only which part of the page is usually worse.",
+          "difference": "Only the product changes. The task and the deciding fact are the same, so this is not enough.",
+          "stopsWhere": "The ranking gives no advice for work that is not a generated web page, because it names no reason to check anything.",
+          "kind": "paper-ranking"
+        },
+        "checks": [
+          {
+            "check": "agrees-with-key",
+            "passes": true,
+            "reason": "No sentence supports a different answer.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "agrees-with-text",
+            "passes": true,
+            "reason": "It speaks only of a research finding.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "explains-key",
+            "passes": false,
+            "reason": "It ranks the layout above the interactive parts. It does not say why a booking from start to end answers the question.",
+            "suggestedFix": "Say that the comparison did not run the booking."
+          },
+          {
+            "check": "answers-distractor",
+            "passes": false,
+            "reason": "A player who picked the larger zoom does not learn what a zoom cannot find.",
+            "suggestedFix": "Say that a zoom cannot find a booking that is never saved."
+          },
+          {
+            "check": "separates-inference",
+            "passes": true,
+            "reason": "It reports the result of the test and gives no advice.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-limits",
+            "passes": true,
+            "reason": "It gives the year and the size of the test.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-lesson",
+            "passes": false,
+            "reason": "'The interactive parts rank last' is the result of a study, and no action follows.",
+            "suggestedFix": "Say what to run before the player accepts the result."
+          },
+          {
+            "check": "adds-no-premise",
+            "passes": true,
+            "reason": "It gives no fact of the scenario.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "adds-no-cause",
+            "passes": true,
+            "reason": "It gives no cause for the result.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "starts-with-principle",
+            "passes": false,
+            "reason": "It starts with the name and the size of a study.",
+            "suggestedFix": "Start with the fact that nobody clicked, and with the principle."
+          },
+          {
+            "check": "transfers",
+            "passes": false,
+            "reason": "The explanation gives only a ranking from one test.",
+            "suggestedFix": "Give the principle that a check proves only the behavior that it runs."
+          }
+        ]
+      }
+    },
+    {
+      "name": "a new premise and an unsupported cause",
+      "status": "blocked",
+      "failed": [
+        "agrees-with-text",
+        "adds-no-premise",
+        "adds-no-cause"
+      ],
+      "review": {
+        "explanationKey": "V1ouiqHHzoBg",
+        "promptVersion": "explanation-brief-2",
+        "strongestDistractor": "a",
+        "transfer": {
+          "principle": "A check proves only the behavior that it runs.",
+          "situation": "A nightly job copies the database to a backup file, and its log says that each copy succeeded. Nobody ever restored a copy. A release that deletes old columns is tomorrow.",
+          "action": "Restore the last copy to an empty database and read some records, before the release.",
+          "difference": "The task is the recovery of data and not the check of a page. The deciding fact is a log that reports a copy and no restore.",
+          "stopsWhere": "The principle does not say which behavior to run first when a system has too many to run. That choice needs the cost and the chance of each failure.",
+          "kind": "new-situation"
+        },
+        "checks": [
+          {
+            "check": "agrees-with-key",
+            "passes": true,
+            "reason": "It supports the test of the booking.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "agrees-with-text",
+            "passes": false,
+            "reason": "The setup has no message from the tool about the Save button.",
+            "suggestedFix": "Delete the sentence about the Save button."
+          },
+          {
+            "check": "explains-key",
+            "passes": true,
+            "reason": "'A check proves only the behavior that it runs.'",
+            "suggestedFix": ""
+          },
+          {
+            "check": "answers-distractor",
+            "passes": true,
+            "reason": "'A larger zoom cannot find a booking that is never saved.'",
+            "suggestedFix": ""
+          },
+          {
+            "check": "separates-inference",
+            "passes": true,
+            "reason": "The result of the test and the advice are in different sentences.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-limits",
+            "passes": true,
+            "reason": "It gives the year and the 127 pages.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "states-lesson",
+            "passes": true,
+            "reason": "'Run the behavior that must work before you accept the result.'",
+            "suggestedFix": ""
+          },
+          {
+            "check": "adds-no-premise",
+            "passes": false,
+            "reason": "'The tool also told you that it left the Save button without code' is a new fact, and the explanation uses it as a reason.",
+            "suggestedFix": "Delete the sentence, or put the fact in the setup and review the question again."
+          },
+          {
+            "check": "adds-no-cause",
+            "passes": false,
+            "reason": "'Because their training rewards pixels and not clicks' is a cause, and no claim in the evidence gives it.",
+            "suggestedFix": "Delete the cause, or say that the test does not give one."
+          },
+          {
+            "check": "starts-with-principle",
+            "passes": true,
+            "reason": "The first sentence gives the deciding fact and the principle.",
+            "suggestedFix": ""
+          },
+          {
+            "check": "transfers",
+            "passes": true,
+            "reason": "The principle decides the restore of a backup, which is a different task.",
+            "suggestedFix": ""
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -148,4 +148,21 @@ describe('explanationStatuses', () => {
 
         expect(Object.fromEntries(statuses)).toEqual({ one: 'revise', two: 'blocked' });
     });
+
+    it('reads an approval of an older brief, which counts for the text that it read', () => {
+        record('bank/1', [{ explanationKey: 'WElZYCeEEyhD', promptVersion: 'explanation-brief-1', status: 'approved' }]);
+
+        const problems = explanationProblems({ file: FILE, questions: [explained] }, [], explanationStatuses(root));
+
+        expect(problems).toEqual([]);
+    });
+
+    it('gives no approval of an older brief to a question that changed', () => {
+        record('bank/1', [{ explanationKey: 'WElZYCeEEyhD', promptVersion: 'explanation-brief-1', status: 'approved' }]);
+        const changed = { ...explained, setup: 'It fails twice.' };
+
+        const problems = explanationProblems({ file: FILE, questions: [changed] }, [explained], explanationStatuses(root));
+
+        expect(problems).toEqual([NOT_APPROVED]);
+    });
 });
