@@ -238,3 +238,18 @@ Three flags on good questions stay open:
 
 No rule flags a term of the 4 `term` examples. In the second half, QQ010 flags one correct technical name in a defective example as an
 unknown acronym.
+
+### What `reviewer-brief-8` misses in the effort group
+
+One blind run on 2026-12-25, graded by a fresh agent for each part. The files are in `example-run/reviewer-brief-8/`.
+
+| | Tuning | Held out |
+|---|---|---|
+| Known defects found as serious, of 10 | 2 | 4 |
+| More defects found as minor | 3 | 0 |
+| Defective questions with the verdict `keep`, of 10 | 8 | 6 |
+| Good questions with `reword` or `replace`, of 6 | 3 | 4 |
+
+The brief finds no defect of `comprehension` (0 of 8) or `brevity` (0 of 6) as serious. So it accepts unnatural words, a simple
+question in complicated words, and a text with details that change nothing. It finds both questions with two defensible answers. QUIZ-1342 must do better
+on both halves. One run is not a stable measure of a single question.
