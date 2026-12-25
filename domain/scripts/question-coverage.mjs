@@ -21,7 +21,7 @@ import process from 'node:process';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { coverageOf, reviewOf } from './question-coverage/coverage.mjs';
 import { readObjectives } from './question-coverage/objectives.mjs';
-import { bankFolders, readBanks } from './read-bank.mjs';
+import { asQuestion, bankFolders, readBanks } from './read-bank.mjs';
 import { jsonOf, REPOSITORY } from './run-script.mjs';
 import { table } from './table.mjs';
 
@@ -32,14 +32,6 @@ const { questionKey, textKey } = require(path.join(DIST, 'question-key.js'));
 
 const LISTED = 10;
 const BETWEEN_BANKS = '\n'.repeat(3);
-
-/**
-The question as the server reads it, for the two keys.
-*/
-function asQuestion(raw) {
-    const answers = [raw.a, raw.b, raw.c, '', raw.e, ''];
-    return { message: () => raw.question, answer: slot => answers[slot], id: () => raw.id };
-}
 
 /**
 The categories that a bank declares. A bank with none, such as dev-questions, has only free tags.

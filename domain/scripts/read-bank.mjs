@@ -166,3 +166,11 @@ export function banksForGate(target) {
 The words that decide whether a question changed. A tag, an explanation or an intent is not one.
 */
 export const wordsOf = raw => JSON.stringify([raw.setup ?? '', raw.question, raw.a, raw.b, raw.c, raw.e]);
+
+/**
+The question as the server reads it, for `questionKey` and `textKey` of domain/src/question-key.ts.
+*/
+export function asQuestion(raw) {
+    const answers = [raw.a, raw.b, raw.c, '', raw.e, ''];
+    return { message: () => raw.question, answer: slot => answers[slot], id: () => raw.id };
+}

@@ -17,7 +17,7 @@ import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { judged, LEVELS, rankedFiles } from './question-ranking/rank.mjs';
 import { loadRules } from './question-rules/engine.mjs';
-import { bankFolders, readBanks } from './read-bank.mjs';
+import { asQuestion, bankFolders, readBanks } from './read-bank.mjs';
 import { jsonOf, REPOSITORY } from './run-script.mjs';
 import { table } from './table.mjs';
 
@@ -36,8 +36,7 @@ const inRepository = file => path.relative(REPOSITORY, path.resolve(file)).repla
 The key by which the server stores a question.
 */
 function keyOf(raw) {
-    const answers = [raw.a, raw.b, raw.c, '', raw.e, ''];
-    return questionKey({ message: () => raw.question, answer: slot => answers[slot], id: () => raw.id });
+    return questionKey(asQuestion(raw));
 }
 
 /**
