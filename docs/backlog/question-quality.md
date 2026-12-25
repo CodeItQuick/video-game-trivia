@@ -3923,7 +3923,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 | Research calibration is 5% of a role test | `domain/scripts/question-types/targets.json` | QUIZ-1238 |
 
 ### QUIZ-1324 · Plan a bank around decisions a developer makes
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. The skill `designing-learning-objectives` plans a bank from the decisions of the role, and its
+`validate-objectives.mjs` checks each catalogue and mapping. `docs/learning-objectives/vibe_coding.json` has 15 objectives, three
+for each category. Three older skills choose objectives before claims. No player data supports the choice of objectives yet. PR #319.
 **Discovered by:** the Vibe Coding review on 2026-12-25. Choosing ten claims first turns a ranking from a paper into a learning goal.
 
 **Value alone:** An author can plan a tier and explain which skills it covers without drafting questions.
@@ -3935,7 +3938,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Validate duplicate IDs, broken references, missing fields and unsupported evidence roles with passing and failing examples. Keep the catalogue outside the runtime schema.
 
 ### QUIZ-1325 · Let a clear reasoning puzzle pass blind review
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `reviewer-brief-8`, `objective-brief-3` and `rubric-2` pass a sound deduction and block a hidden study result, a
+style giveaway and a leaked key. The banks kept their 374 approved questions. On the 12 cases of QUIZ-1328, one run gave
+10 expected results, and QUIZ-1334 holds the two misses. PR #322.
 **Discovered by:** the Vibe Coding review on 2026-12-25. The current no-knowledge flag groups valid deductions with superficial giveaways.
 
 **Value alone:** A reviewer can tell a sound deduction from guessing by answer length.
@@ -3947,7 +3953,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Test the verdict on a fair easy question, a style giveaway, an underdetermined ranking and a sound alternative answer. Version the rubric so an old approval cannot silently clear changed work. Historical reviews remain readable.
 
 ### QUIZ-1326 · Write an approachable puzzle with a decisive clue
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `references/drafting-a-puzzle.md`, `examples/decisive-clue.ts` and `docs/question-quality/author-brief.md` start
+a draft from an objective and one decisive clue. `precedence.md` puts a useful clue above form, and five style checks are advice. No
+script finds one missing fact. The blind review blocked the cache case without its limit. The eval `catches-a-removed-fact` did not run yet. PR #325.
 **Discovered by:** the Vibe Coding review on 2026-12-25. The student forecast asks a developer to interpret correlations. The ticket demo gives the player something to investigate.
 
 **Value alone:** An author can produce a fair question from a principle and check it before review.
@@ -3960,7 +3969,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Update `assessment-types.md`, `scenario-and-calibration-rules.md` and `docs/question-quality/author-brief.md`. Remove the rules that make a key depend on a hidden study result or on knowledge that reasoning from the setup does not need.
 
 ### QUIZ-1327 · Make the explanation useful on the next problem
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `explanation-brief-2` has eleven checks. The reviewer must find a different problem that the principle solves, and
+say where the principle stops. `explanation-pair-questions.ts` shows one good and two bad explanations of one question. No agent
+used the brief on a real question yet. PR #320.
 **Discovered by:** the Vibe Coding review on 2026-12-25. A study winner alone gives the learner little help on the next project.
 
 **Value alone:** A player can understand why a tempting answer fails and when to apply the principle again.
@@ -3971,7 +3983,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Keep the existing evidence scope and inference checks. Reject a new premise first disclosed in the explanation or a causal story unsupported by the paper. Demonstrate a passing and failing explanation for the same stem.
 
 ### QUIZ-1328 · Protect good puzzles with paired regression cases
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `docs/question-quality/transfer-cases.md` describes 12 frozen cases, 7 to pass and 5 to block, and
+`domain/scripts/compare-transfer-cases.mjs` compares a reviewer with them. Six of the ten observed questions are identified. No
+record of the run exists for the other four. PR #321.
 **Discovered by:** the Vibe Coding review on 2026-12-25. The Vibe Coding run exposed questions that sound clear even when essential evidence is missing.
 
 **Value alone:** A maintainer can compare any reviewer against a fixed set of expected outcomes.
@@ -3982,7 +3997,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Record expected outcomes and reasons before running the candidate reviewer. Report false passes and false rejections separately. Keep the answer and rationale out of blind input. Expose one repeatable comparison command.
 
 ### QUIZ-1329 · Measure coverage and missed opportunities in an existing bank
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `domain/scripts/question-coverage.mjs` counts a bank by objective, category, tier, type and scenario, and lists
+repeated templates, repeated scenarios and incidental figures as warnings. `vibe-coding-coverage-baseline.json` holds the counts
+from before the catalogue, so save it again after the first mapping. PR #323.
 **Discovered by:** the Vibe Coding review on 2026-12-25. Counting ledger claims cannot tell an author whether the same exercise appears ten times.
 
 **Value alone:** An author can identify gaps, repeated scenarios and possible study recall without editing a bank.
@@ -3993,7 +4011,10 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Keep deterministic warnings separate from semantic review findings. Save a reproducible Vibe Coding baseline with stable identifiers, denominators and missing data. Test a legitimate numeric example and an unmapped question.
 
 ### QUIZ-1330 · Measure learning on a different example
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `server/scripts/transfer-report.mjs` and `domain/src/transfer-metrics.ts` keep first attempts, transfer after a miss,
+repeats and delayed answers apart, with the reason for each exclusion. `docs/question-quality/transfer-report.md` explains the
+numbers. The proof uses synthetic histories, and nobody ran `--database` yet. PR #324.
 **Discovered by:** the Vibe Coding review on 2026-12-25. A better score on a repeated question may reflect memory of the answer.
 
 **Value alone:** A maintainer can compare a repeat with a first attempt on a different problem using a local report.
@@ -4183,13 +4204,13 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 | QUIZ-1321 | Fix the api-design bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1322 | Review many questions in one agent | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1323 | Name the students of the study in question 48 of Vibe Coding | E103 Existing Question Bank Remediation | P2 | Yes |
-| QUIZ-1324 | Plan a bank around decisions a developer makes | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1325 | Let a clear reasoning puzzle pass blind review | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1326 | Write an approachable puzzle with a decisive clue | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1327 | Make the explanation useful on the next problem | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1328 | Protect good puzzles with paired regression cases | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1329 | Measure coverage and missed opportunities in an existing bank | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
-| QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
+| QUIZ-1324 | Plan a bank around decisions a developer makes | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1325 | Let a clear reasoning puzzle pass blind review | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1326 | Write an approachable puzzle with a decisive clue | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1327 | Make the explanation useful on the next problem | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1328 | Protect good puzzles with paired regression cases | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1329 | Measure coverage and missed opportunities in an existing bank | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
+| QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
