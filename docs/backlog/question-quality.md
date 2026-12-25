@@ -4025,7 +4025,11 @@ numbers. The proof uses synthetic histories, and nobody ran `--database` yet. PR
 - Show available confusion reports, active time and distractor distribution. Identify unavailable measures such as abandonment or voluntary replay explicitly. Missing observations are unknown. Add no new personal identifiers or external tracking.
 
 ### QUIZ-1331 · Practise a lesson concept in a fresh quiz scenario
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. The lesson `silent-failures` has a worked example, a screenshot test that still passes after the code of a
+button is removed. `docs/learning-objectives/mappings/vibe_coding.json` joins it to the junior question `vt6yoQqEpmRL`, an accessibility
+checker that passes. `validate-objectives.mjs` checks the link, and a test shows that a wrong guess sends no result. The quiz draws
+its questions at random, so a player does not always get this one. PR #329.
 **Depends on:** QUIZ-1324
 **Discovered by:** the Vibe Coding review on 2026-12-25. A lesson and its quiz can repeat the same experiment without exercising the skill twice.
 
@@ -4214,7 +4218,7 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 | QUIZ-1328 | Protect good puzzles with paired regression cases | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1329 | Measure coverage and missed opportunities in an existing bank | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
-| QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
+| QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
