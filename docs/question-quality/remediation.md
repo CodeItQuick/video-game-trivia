@@ -11,13 +11,16 @@ This page is the repeat procedure for QUIZ-1294 to QUIZ-1321. It starts from obj
    five situations each. Each tier uses each situation one time.
 3. Print the claims that the lessons of the area cite. Each one must stay in at least one question, or the domain build
    fails with "unknown claim". Each lesson needs five questions with a key claim. Give each claim to a position now.
+   `npm run claims-without-question -- <area>` in `domain/` lists the claims and the lessons that miss a question.
 
 ## One file
 
 1. Give one author agent two objectives, ten positions and [the author brief](author-brief.md). It writes one file for each draft. Do not
-   start a review before the author reports.
-2. Write each new question over an old one at its position. Never insert or delete a question, because a ledger
-   reference is `file#index`. Give the question an `intent`, and add it to the mapping of the catalogue.
+   start a review before the author reports. Then run
+   `npm run claims-without-question -- <area> --drafts <bank file> <draft files>` in `domain/`, and correct what it names.
+2. Write the drafts into the bank with `npm run drafts-to-bank -- <bank file> <draft files>` in `domain/`. Read the plan, and
+   run it again with `--apply`. It writes each question at its position, with its ledger references and its entry in the mapping.
+   Never insert or delete a question, because a ledger reference is `file#index`.
 3. Run `node domain/scripts/question-rules.mjs --since HEAD` until it prints no Error and no Warning.
 4. Run the blind review and the evidence review at the same time, ten questions for each agent. `batch-prompts.mjs` of
    `reviewing-question-clarity` writes the prompts, and the agent type is `question-reviewer`.

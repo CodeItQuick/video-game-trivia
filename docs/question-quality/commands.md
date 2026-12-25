@@ -148,6 +148,18 @@ questions and before E106 changes any question. The report lists each count that
 `--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
 Save one only when a round of changes ends, because the old numbers are then only in git.
 
+## The drafts of a bank file
+
+Both commands run in `domain/`. The path of a file starts from there. In a draft file, the comment
+`// position 12 <situation id>` stands before each question.
+
+| Command | Does | Exit 1 |
+|---|---|---|
+| `npm run drafts-to-bank -- <bank file> <draft files>` | Prints the plan. With `--apply` it writes the bank, the `Questions` column of the ledger and the mapping. Each other question, reference and entry keeps its bytes. A draft with no situation id keeps the situation of the question that it replaces | A draft has a problem. Then it writes no file |
+| `npm run claims-without-question -- <area>` | Lists the claims of the lessons that no question uses, and the lessons with fewer than five keyed questions. `--drafts <bank file> <draft files>` counts drafts that are not in the bank | A claim has no question, so the domain build fails with "unknown claim" |
+
+After `--apply`, run `npm run generate:citations` in the root folder.
+
 ## The ranking
 
 `node domain/scripts/rank-questions.mjs` ranks the bank files by how much they need a fix. One file is one
