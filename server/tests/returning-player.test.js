@@ -296,7 +296,7 @@ describe('a player who reached a tier', () => {
     it('meets two junior, five mid and three senior questions in a branch sitting', async () => {
         const sitting = await sitFor(state.player, 'api-design', 10);
 
-        const sortedCategories = [...sitting.categories].sort(byCodeUnit);
+        const sortedCategories = sitting.categories.toSorted(byCodeUnit);
         expect(sortedCategories).toEqual([
             'The category is APIs & HTTP (API Consumer)',
             'The category is APIs & HTTP (API Consumer)',
