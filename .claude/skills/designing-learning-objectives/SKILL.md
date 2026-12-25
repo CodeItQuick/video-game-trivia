@@ -58,8 +58,12 @@ the role and the mistakes that you can see in the project. Mark a guess about th
 ### 2. Keep two or three for each category
 
 Keep a decision that comes back on the next project with different facts. Drop a decision that only
-a person who read the paper can make. Ten to fifteen good objectives are sufficient for one bank. Do not
-write one for each claim.
+a person who read the paper can make. Do not write one for each claim. The size depends on the work:
+
+| Work | Objectives | Situations for each |
+|---|---|---|
+| A round of new questions in a bank | 10 to 15 | Two or more |
+| A replacement of tiers with 100 questions each | 20 | Five, because each tier uses each situation one time (`docs/question-quality/remediation.md`) |
 
 ### 3. Write each objective
 
@@ -70,7 +74,7 @@ write one for each claim.
 - **Limits:** where the principle stops. If you cannot find one, the principle is too wide.
 - **Takeaway:** what the player does on the next project.
 
-### 4. Write two situations that differ
+### 4. Write situations that differ
 
 A new name, a new number or a new trade is not a new situation. Change the failure, the constraint or
 the shape of the exercise, so that a player who remembers the first answer must still think. Give each
