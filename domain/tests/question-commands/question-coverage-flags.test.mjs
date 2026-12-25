@@ -4,6 +4,7 @@ import { placed } from '../../scripts/read-bank.mjs';
 
 const base = { question: 'What do you do next?', a: 'Ship it', b: 'Stop it', c: 'Test it', e: 'Rewrite it' };
 const flagsFor = (...raws) => flagsOf(placed('area-questions/mid.ts', raws));
+const inShop = file => placed(file, [base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
 
 describe('the incidental figures', () => {
     it('flags the size of a study that nothing uses', () => {
@@ -60,8 +61,6 @@ describe('the repeated scenarios', () => {
     it('does not compare empty setups', () => {
         expect(flagsFor(base, base).repeatedScenarios).toEqual([]);
     });
-
-    const inShop = file => placed(file, [base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
 
     it('flags two questions of one tier that the mapping gives one scenario', () => {
         const questions = [...inShop('area-questions/mid.ts'), ...inShop('area-questions/mid.ts'), ...inShop('area-questions/staff.ts')];
