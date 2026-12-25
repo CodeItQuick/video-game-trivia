@@ -3,6 +3,9 @@ import RankedGameOver from './RankedGameOver.vue';
 
 /**
 A rank shown while the final MMR is under `below`. The last band is `below: Infinity`.
+
+A quiz starts at 2000 and plans two junior, five mid and three senior questions (QUIZ-1350). With tiers
+worth 100, 200, 300 and 400, ten correct answers end at 4100, so the top rank starts at 3700.
 */
 export interface RankBand {
   below: number;

@@ -9,9 +9,14 @@ const properties = defineProps<{
 }>();
 
 // The last band is `below: Infinity`, so a rank is always found.
-const rankName = computed(() => {
-  const rank = properties.ranks.find(band => properties.finalMmr < band.below)!;
-  return rank.title;
+const rankIndex = computed(() => properties.ranks.findIndex(band => properties.finalMmr < band.below));
+const rankName = computed(() => properties.ranks[rankIndex.value].title);
+
+// The first three ranks and the last one have their own color. The ranks between them share one.
+const LOWER_RANK_COLORS = ['text-incorrect', 'text-rose-text', 'text-amber'];
+const rankColor = computed(() => {
+  const isTopRank = rankIndex.value === properties.ranks.length - 1;
+  return isTopRank ? 'text-rose' : LOWER_RANK_COLORS[rankIndex.value] ?? 'text-sage';
 });
 </script>
 
@@ -24,13 +29,7 @@ const rankName = computed(() => {
       <p class="text-5xl text-sage font-bold tabular-nums my-2">{{ finalMmr }}</p>
       <p
         class="text-2xl font-bold mt-2"
-        :class="{
-          'text-incorrect': finalMmr < 2000,
-          'text-rose-text': finalMmr >= 2000 && finalMmr < 2500,
-          'text-amber': finalMmr >= 2500 && finalMmr < 3000,
-          'text-sage': finalMmr >= 3000 && finalMmr < 4000,
-          'text-rose': finalMmr >= 4000
-        }"
+        :class="rankColor"
       >
         {{ rankName }}
       </p>
