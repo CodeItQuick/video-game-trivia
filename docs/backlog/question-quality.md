@@ -4262,7 +4262,11 @@ one writer for each brief, so the difference in verdicts proves nothing.
 - `questions:validate-skills` passes
 
 ### QUIZ-1340 · Give each question a technical difficulty and the knowledge that it needs
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `docs/question-quality/difficulty.md` defines the four levels for all banks, and `question-intent.ts` maps each tier to its level.
+The intent states `needsSoftwareKnowledge` and `reasoning`, and QQ037 asks for both on a new or changed question. QQ037 also fails a recall question
+in the senior or staff tier. `questions:report` prints three shares against 70%, 60% and 20%, and it counts exceptions and unlabeled questions apart.
+No present question states the fields, so no share has a value yet.
 **Covers:** 5.2 to 5.5, 5.11, 6.1, 6.2, 6.4 to 6.6, 6.8, 6.9
 **Discovered by:** the user on 2026-12-25. The tier of a question is only the file that holds it. Nothing says which reasoning a tier needs.
 
@@ -4585,7 +4589,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
