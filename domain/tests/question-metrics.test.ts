@@ -113,6 +113,27 @@ describe('distractorsOf', () => {
     });
 });
 
+describe('distractorsOf, with two versions of a question under one key', () => {
+    it('counts only the answers to the present choices', () => {
+        const older = ['A parameterized query', 'A longer password', 'A firewall', 'A copy'];
+        const present = ['A backup', 'A firewall', 'A parameterized query', 'A longer password'];
+        const answers = [
+            ...times(6, { chosenAnswer: 'A parameterized query', answerOrder: older }),
+            ...times(2, { chosenAnswer: 'A copy', answerOrder: older }),
+            ...times(3, { chosenAnswer: 'A parameterized query', answerOrder: present }),
+            ...times(1, { chosenAnswer: 'A backup', answerOrder: ['A longer password', 'A parameterized query', 'A firewall', 'A backup'] }),
+        ];
+
+        const distractors = distractorsOf(answers);
+
+        expect(distractors).toEqual([
+            { answer: 'A longer password', share: 0, sample: 4, isRare: false },
+            { answer: 'A firewall', share: 0, sample: 4, isRare: false },
+            { answer: 'A backup', share: 0.25, sample: 4, isRare: false },
+        ]);
+    });
+});
+
 describe('discriminationOf', () => {
     it.each([
         { name: 'the strong player is right', strong: true, value: 1 },

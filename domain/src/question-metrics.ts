@@ -105,18 +105,25 @@ export function per100(count: number, exposures: number): Metric {
     return metric(100 * count / exposures, exposures);
 }
 
+const hasChoices = (event: AnswerEvent, choices: readonly string[]): boolean => {
+    const shown = event.answerOrder ?? [];
+    return shown.length === choices.length && choices.every(choice => shown.includes(choice));
+};
+
 /**
 The share of the players for each wrong answer. The answers are those of the last row
 that holds all four, so an old wording of a question gives no wrong answer that nobody
-can pick now. With no such row, a wrong answer that nobody picked is not in the list.
+can pick now. Only the rows that showed the same four count: a player who saw other
+choices did not leave these. With no such row, a wrong answer that nobody picked is not
+in the list.
 */
 export function distractorsOf(answers: readonly AnswerEvent[]): AnswerShare[] {
     const withOrder = answers.filter(event => (event.answerOrder?.length ?? 0) > 0);
-    const last = withOrder.at(-1);
-    const correct = new Set(answers.map(event => event.correctAnswer));
-    const picked = answers.map(event => event.chosenAnswer).filter(answer => answer !== null);
-    const options = last?.answerOrder ?? [...new Set(picked)];
-    const counted = picked.filter(answer => options.includes(answer) || correct.has(answer));
+    const shown = withOrder.at(-1)?.answerOrder;
+    const present = shown ? withOrder.filter(event => hasChoices(event, shown)) : answers;
+    const correct = new Set(present.map(event => event.correctAnswer));
+    const counted = present.map(event => event.chosenAnswer).filter(answer => answer !== null);
+    const options = shown ?? [...new Set(counted)];
     const wrong = options.filter(answer => !correct.has(answer));
     return wrong.map(answer => {
         const share = counted.length === 0 ? 0 : counted.filter(one => one === answer).length / counted.length;
