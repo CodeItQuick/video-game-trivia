@@ -88,6 +88,8 @@ describe('the check of a review', () => {
         ['an unknown answer', review('keep', 'E'), "the selectedAnswer is 'E', not one of A, B, C, D"],
         ['a finding with no category', review('reword', 'A', { severity: 'major' }), 'the findings are not a list in which each one has a category and a severity'],
         ['a review of another question', { ...review('keep', 'A'), questionKey: 'other' }, "it is a review of the question 'other', not of 'key'"],
+        ['a keep with a blocker', review('keep', 'A', finding('brevity', 'blocker')), 'the verdict is keep, and a finding is a blocker or a major'],
+        ['a keep with a major finding', review('keep', 'A', finding('brevity', 'major')), 'the verdict is keep, and a finding is a blocker or a major'],
         ['no object', 'keep', 'it is not an object'],
     ])('refuses %s', (_, given, problem) => {
         expect(reviewProblems(given, 'key')).toEqual([problem]);

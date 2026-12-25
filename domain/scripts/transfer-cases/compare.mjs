@@ -4,7 +4,7 @@
 // reviewer brief fits.
 import { CATEGORIES, LABELS, VERDICTS } from '../../../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs';
 
-const isSerious = finding => finding.severity !== 'minor';
+const isSerious = finding => finding?.severity !== 'minor';
 
 /**
 The problems of the expected outcomes. `wordsHash` gives the hash of the words of a question, so an
@@ -24,7 +24,7 @@ export function expectedProblems(questions, cases, wordsHash) {
 }
 
 /**
-The problems of the three parts of a review that the comparison reads.
+The problems of a review in the parts that the comparison reads.
 */
 export function reviewProblems(review, questionKey) {
     if (typeof review !== 'object' || review === null) {return ['it is not an object'];}
@@ -33,6 +33,8 @@ export function reviewProblems(review, questionKey) {
         ...(VERDICTS.includes(verdict) ? [] : [`the verdict is '${verdict}', not one of ${VERDICTS.join(', ')}`]),
         ...(LABELS.includes(selectedAnswer) ? [] : [`the selectedAnswer is '${selectedAnswer}', not one of ${LABELS.join(', ')}`]),
         ...(Array.isArray(findings) && findings.every(one => one?.category && one.severity) ? [] : ['the findings are not a list in which each one has a category and a severity']),
+        // The brief forbids it, so such a review is defective and not a pass. E105, finding B1.
+        ...(verdict === 'keep' && Array.isArray(findings) && findings.some(one => isSerious(one)) ? ['the verdict is keep, and a finding is a blocker or a major'] : []),
         ...(review.questionKey === undefined || review.questionKey === questionKey ? [] : [`it is a review of the question '${review.questionKey}', not of '${questionKey}'`]),
     ];
 }
