@@ -1,0 +1,131 @@
+{
+  "answers": [
+    {
+      "playerId": "private-player-ann",
+      "sessionId": "private-sitting-1",
+      "questionKey": "2+TGoCEsx7fr",
+      "questionText": "The demo passes. What do you do next?",
+      "chosenAnswer": "Ship it",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": false,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T12:00:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ],
+      "activeMs": 9000
+    },
+    {
+      "playerId": "private-player-ann",
+      "sessionId": "private-sitting-1",
+      "questionKey": "9fh3NggIEkZk",
+      "questionText": "The import fails at night. What do you do next?",
+      "chosenAnswer": "Run the failing case",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": true,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T12:01:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ],
+      "activeMs": 5000
+    },
+    {
+      "playerId": "private-player-ann",
+      "sessionId": "private-sitting-2",
+      "questionKey": "2+TGoCEsx7fr",
+      "questionText": "The demo passes. What do you do next?",
+      "chosenAnswer": "Run the failing case",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": true,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T13:00:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ],
+      "activeMs": 2000
+    },
+    {
+      "playerId": "private-player-ann",
+      "sessionId": "private-sitting-3",
+      "questionKey": "bXVTGKG3btGY",
+      "questionText": "The release is today. What do you do next?",
+      "chosenAnswer": "Run the failing case",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": true,
+      "source": "quiz",
+      "answeredAt": "2026-01-03T13:00:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ],
+      "activeMs": 7000
+    },
+    {
+      "playerId": "private-player-bob",
+      "sessionId": "private-sitting-4",
+      "questionKey": "2+TGoCEsx7fr",
+      "questionText": "The demo works. What do you do next?",
+      "chosenAnswer": "Run the failing case",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": true,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T12:00:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ],
+      "activeMs": 4000
+    },
+    {
+      "playerId": "private-player-bob",
+      "sessionId": "private-sitting-4",
+      "questionKey": "4kdmDUUgIW4O",
+      "questionText": "Where do you split the recipe?",
+      "chosenAnswer": "typed by a player",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": false,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T12:02:00.000Z",
+      "setup": "private setup"
+    },
+    {
+      "playerId": "private-player-bob",
+      "sessionId": "private-sitting-4",
+      "questionKey": "private-unmapped-key",
+      "questionText": "Where do you split the recipe?",
+      "chosenAnswer": "typed by a player",
+      "correctAnswer": "Run the failing case",
+      "isCorrect": false,
+      "source": "quiz",
+      "answeredAt": "2026-01-01T12:03:00.000Z",
+      "answerOrder": [
+        "Add a log",
+        "Run the failing case",
+        "Ship it",
+        "Ask the author"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "playerId": "private-player-ann",
+      "questionKey": "2+TGoCEsx7fr",
+      "reason": "question-wording",
+      "comment": "private comment of a player"
+    }
+  ]
+}

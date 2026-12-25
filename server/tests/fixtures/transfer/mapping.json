@@ -1,0 +1,40 @@
+{
+  "area": "synthetic",
+  "questions": [
+    {
+      "questionKey": "2+TGoCEsx7fr",
+      "version": "2+TGoCEsx7fr",
+      "file": "mid.ts",
+      "objectiveId": "synthetic.verify",
+      "scenarioId": "synthetic.verify.demo"
+    },
+    {
+      "questionKey": "9fh3NggIEkZk",
+      "version": "9fh3NggIEkZk",
+      "file": "mid.ts",
+      "objectiveId": "synthetic.verify",
+      "scenarioId": "synthetic.verify.demo"
+    },
+    {
+      "questionKey": "bXVTGKG3btGY",
+      "version": "bXVTGKG3btGY",
+      "file": "mid.ts",
+      "objectiveId": "synthetic.verify",
+      "scenarioId": "synthetic.verify.release"
+    },
+    {
+      "questionKey": "4kdmDUUgIW4O",
+      "version": "4kdmDUUgIW4O",
+      "file": "mid.ts",
+      "objectiveId": "synthetic.split",
+      "scenarioId": "synthetic.split.recipe"
+    },
+    {
+      "questionKey": "YtegTKFr/I3r",
+      "version": "YtegTKFr/I3r",
+      "file": "mid.ts",
+      "objectiveId": "synthetic.split",
+      "scenarioId": "synthetic.split.teammate"
+    }
+  ]
+}
