@@ -1878,6 +1878,24 @@ The cost: `verifying-tests` tells an agent to use this command, and the command 
 - `npm run mutate -- src/setup-parts.ts` prints a score with no `--testFiles`
 - The tests that import a skill script still run in `npm test`
 
+### QUIZ-1361 · Two folklore tests time out in a full run of the domain tests
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1345 on 2026-12-25.
+`npx vitest run` in `domain/`, on a machine with 20 cores, fails
+`tests/folklore-questioner.test.ts` ("builds one question per folklore claim") at
+10.6 seconds, and the limit is 5. On `0e14c9d3`, which does not hold QUIZ-1345, it fails too.
+`tests/answer-positions.test.ts` (`FolkloreQuestioner`) takes 4.9 to 5.2 seconds.
+Alone, they take 1.7 and 1.2 seconds. With `--maxWorkers=4`, all 2508 tests pass.
+The first lead is the test, which calls `gradedClaims()` one time for each folklore claim.
+
+The cost: a full run is red for a reason that is not in the change, and an agent stops to find that out.
+
+**Value alone:** a full run of the domain tests is green on a machine with many cores.
+
+**Acceptance Criteria:**
+- `npx vitest run` in `domain/` passes three times in a row with the default number of workers
+- The two tests check the same claims as before
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -1953,3 +1971,4 @@ The cost: `verifying-tests` tells an agent to use this command, and the command 
 | QUIZ-950 | Decide the one vue/no-v-html report in FlowGraphic | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-1271 | The server lint reports three errors in its test files | E67 Machine Checks for Agent Code | P3 | No |
 | QUIZ-1360 | The mutation command of the domain fails its first test run | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-1361 | Two folklore tests time out in a full run of the domain tests | E67 Machine Checks for Agent Code | P2 | No |
