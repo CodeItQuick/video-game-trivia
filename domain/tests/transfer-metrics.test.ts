@@ -158,9 +158,9 @@ describe('transferReport on each question', () => {
             confusionPer100: { value: 50, sample: 2, isEnough: false },
             abandonRate: { value: 0.5, sample: 2, isEnough: false },
             distractors: [
-                { answer: 'Add a log', share: 0, isRare: false },
-                { answer: 'Ship it', share: 1, isRare: false },
-                { answer: 'Ask the author', share: 0, isRare: false },
+                { answer: 'Add a log', share: 0, sample: 1, isRare: false },
+                { answer: 'Ship it', share: 1, sample: 1, isRare: false },
+                { answer: 'Ask the author', share: 0, sample: 1, isRare: false },
             ],
         }]);
     });

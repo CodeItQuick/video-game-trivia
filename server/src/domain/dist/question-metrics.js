@@ -83,7 +83,7 @@ function distractorsOf(answers) {
     const wrong = options.filter(answer => !correct.has(answer));
     return wrong.map(answer => {
         const share = counted.length === 0 ? 0 : counted.filter(one => one === answer).length / counted.length;
-        return { answer, share, isRare: counted.length >= exports.ENOUGH && share < exports.RARE_SHARE };
+        return { answer, share, sample: counted.length, isRare: counted.length >= exports.ENOUGH && share < exports.RARE_SHARE };
     });
 }
 function correlation(pairs) {
