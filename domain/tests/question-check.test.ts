@@ -203,12 +203,20 @@ describe('intentProblems', () => {
         expect(problems).toEqual(["QQ029 x-questions/a.ts #1: the claim 'area-2' has the grade 'folklore', and the evidence of the key is strong or moderate"]);
     });
 
-    it.each(['evidence-interpretation', 'research-calibration'])('reports a question of the type %s that names no claim', assessmentType => {
-        const question = { ...which, intent: { ...intent, assessmentType, evidenceClaimIds: [] } };
+    it('reports a research-calibration question that names no claim', () => {
+        const question = { ...which, intent: { ...intent, assessmentType: 'research-calibration', evidenceClaimIds: [] } };
 
         const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
 
-        expect(problems).toEqual([`QQ029 x-questions/a.ts #1: the assessmentType is '${assessmentType}', and the intent names no claim`]);
+        expect(problems).toEqual(["QQ029 x-questions/a.ts #1: the assessmentType is 'research-calibration', and the intent names no claim"]);
+    });
+
+    it('reports nothing for an evidence-interpretation question that names no claim', () => {
+        const question = { ...which, intent: { ...intent, assessmentType: 'evidence-interpretation', evidenceClaimIds: [] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([]);
     });
 
     it('reports nothing for a question of another type that names no claim', () => {

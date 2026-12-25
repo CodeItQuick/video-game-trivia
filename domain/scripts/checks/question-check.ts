@@ -64,8 +64,6 @@ export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, st
     return problems;
 }
 
-// A question of these types asks what the research says, so it needs a claim.
-const RESEARCH_TYPES = new Set(['evidence-interpretation', 'research-calibration']);
 // Many folklore claims cite the source that refutes them, so a source does not make a claim evidence.
 const EVIDENCE_GRADES = new Set(['strong', 'moderate']);
 
@@ -79,8 +77,9 @@ function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, st
     if (!raw.intent) {return [];}
     const { assessmentType, evidenceClaimIds, distractors = [] } = raw.intent;
     const problems: string[] = [];
-    if (RESEARCH_TYPES.has(assessmentType) && evidenceClaimIds.length === 0) {
-        problems.push(`the assessmentType is '${assessmentType}', and the intent names no claim`);
+    // An evidence-interpretation question can show a log or a test of the setup, and then no study is behind it.
+    if (assessmentType === 'research-calibration' && evidenceClaimIds.length === 0) {
+        problems.push(`the assessmentType is 'research-calibration', and the intent names no claim`);
     }
     for (const claimId of evidenceClaimIds) {
         const grade = claims.get(claimId);
