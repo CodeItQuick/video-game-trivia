@@ -20,9 +20,9 @@ build passes and the linter gives 0 errors. `npm run e2e` did not run, because p
 | G1 | major | `.claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs:119` | Two answers with the same words in another order count as the same answer. The script exits 1 on the Vibe Coding bank, and 16 of its 17 flags are this case. The defect is older than E105 | Give a warning when only the order differs | Corrected in `1521ed79` |
 | A1 | minor | `docs/question-quality/commands.md` | The row of QQ034 promises more than the code does: a change of the setup alone does not make a mapping old | Correct the row | Corrected in `101c6e16` |
 | A2 | minor | `docs/question-quality/coverage.md` | "Changed after the mapping" leaves out a change of the setup alone, and the page does not say so | Correct the text | Corrected in `101c6e16` |
-| B1 | minor | `domain/scripts/transfer-cases/compare.mjs:50` | A `keep` with a blocker finding counts as a correct pass | Refuse it in `reviewProblems` | Open |
-| B2 | minor | `domain/scripts/transfer-cases/compare.mjs:52` | A known miss also excuses a `keep` with a wrong answer | Test for the key too | Open |
-| B3 | minor | `domain/tests/transfer-cases.test.mjs:197` | Four mutants of the exit code pass the tests | One test for each condition | Open |
+| B1 | minor | `domain/scripts/transfer-cases/compare.mjs:50` | A `keep` with a blocker finding counts as a correct pass | Refuse it in `reviewProblems` | Corrected in `97ed6f1e` |
+| B2 | minor | `domain/scripts/transfer-cases/compare.mjs:52` | A known miss also excuses a `keep` with a wrong answer | Test for the key too | Corrected in `0f4b6221` |
+| B3 | minor | `domain/tests/transfer-cases.test.mjs:197` | Four mutants of the exit code pass the tests | One test for each condition | Corrected in `17c10248` |
 | C1 | minor | `docs/question-quality/vibe-coding-coverage-baseline.json` | The baseline holds the old bank, so the documented `--check` exits 1. `coverage.md` says that 399 questions have no mapping, and the number is 0 | Save it again, and correct the page | Corrected in `47fb57c9` |
 | C2 | minor | `domain/scripts/question-coverage/coverage.mjs:58` | A run on one file lists scenarios that another file covers. The present data does not show it | Print the list for a whole bank only | Corrected in `8732d3e0` |
 | C4 | minor | `domain/scripts/question-coverage/flags.mjs:19` | "Trial 1" and "free trial" count as a study. Three false flags in the bank | Add `trial` to the labels | Corrected in `a3e4015f` |
@@ -33,18 +33,18 @@ build passes and the linter gives 0 errors. `npm run e2e` did not run, because p
 | E2 | minor | `.claude/skills/designing-learning-objectives/SKILL.md` | The skill asks for 10 to 15 objectives with two situations. `remediation.md` asks for 20 with five | Name both sizes in the skill | Corrected in `a34e1e0e` |
 | E3 | minor | `docs/question-quality/workflow.md`, last rule | It permits a `limits` claim behind a key. The keying skill and the README of the objectives forbid it. Four pilot questions do it: `mid.ts` #56 and #71, `staff.ts` #56 and #71 | The user picks the rule | Open |
 | E4 | minor | `docs/question-quality/vibe-coding-pilot.md:66` | The page misses `junior.ts` #57 as the sixth giveaway flag, and `mid.ts` #54 as the fourth wrong type. QUIZ-1335 misses `mid.ts` #54 too | Add them | Corrected in `df737ca2`. The ticket QUIZ-1335 still misses `mid.ts` #54 |
-| E5 | minor | `docs/question-quality/rubric.md` | The Excellent example of clarity hides a measured result, which the same page blocks | Replace the example | Open |
+| E5 | minor | `docs/question-quality/rubric.md` | The Excellent example of clarity hides a measured result, which the same page blocks | Replace the example | Corrected in `21e72738` |
 | F1 | minor | `domain/scripts/checks/explanation-check.ts:45` | A new question can pass with an approval of `explanation-brief-1`. No question does | Keep the version for a changed question | Corrected in `b3aa626d` |
-| F2 | minor | `.claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs` | An explanation with an invented cause is blocked, and `verdicts.json` still says `keep`. QQ031 stops the question | Add the check to the verdict | Open |
-| F3 | minor | `.claude/skills/reviewing-question-clarity/references/reviewer-brief.md:223` | The brief does not name the exact conditions of the schema for `guess` | Name them | Open |
+| F2 | minor | `.claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs` | An explanation with an invented cause is blocked, and `verdicts.json` still says `keep`. QQ031 stops the question | Add the check to the verdict | Corrected in `1843363b` |
+| F3 | minor | `.claude/skills/reviewing-question-clarity/references/reviewer-brief.md:223` | The brief does not name the exact conditions of the schema for `guess` | Name them | Corrected in `21e72738` |
 | F5 | minor | `domain/scripts/question-reviews/gate.mjs:35` | The repair for an approval of an older brief prepares nothing | Corrected by H1 | Corrected in `70dc425d` |
 | F6 | minor | `domain/scripts/check-reviews.mjs:53` | A question that moves to another file of the bank fails with no edit | Compare the keys of the whole bank | Corrected in `6fa8e45d` |
-| G2 | minor | `docs/question-quality/workflow.md`, `drafting-a-puzzle.md:139` | They say that the gates fail a question with no setup. 69 of the 400 questions pass both gates when the setup is removed | Correct the text | Open |
+| G2 | minor | `docs/question-quality/workflow.md`, `drafting-a-puzzle.md:139` | They say that the gates fail a question with no setup. 69 of the 400 questions pass both gates when the setup is removed | Correct the text | Corrected in `0928c1ca` |
 | G3 | minor | `docs/question-quality/commands.md:182` | It says that five scripts flag most banks. None of them does now | Correct the sentence | Corrected in `101c6e16` |
 | G4 | minor | `frontend/test/features/lessons/lesson-page.test.ts:759` | "Sends no result" checks one address only. The present code sends nothing | Check each POST | Corrected in `51f65db9` |
 | H2 | minor | `domain/scripts/question-findings.mjs:31` | A broken mapping gives exit 1 with no rule id and no repair. QUIZ-1332 asks for both | Give these failures a rule | Open |
 | H3 | minor | `domain/tests/question-commands/questions-command.test.mjs:59` | The gate for changed questions can go away, and each test stays green | Test `check` with a ref | Open |
-| H4 | minor | `domain/scripts/question-reviews/gate.mjs` | A rejection by an old brief asks for a rewrite and not for a new review | Test the version before the status | Open |
+| H4 | minor | `domain/scripts/question-reviews/gate.mjs` | A rejection by an old brief asks for a rewrite and not for a new review | Test the version before the status | Corrected in `4d704bcc` |
 | H5 | minor | `domain/tests/question-commands/check-reviews-command.test.mjs` | No test covers a new objective or a new claim with the same words | Add both | Open |
 | H6 | minor | `domain/scripts/question-coverage/flags.mjs:66` | One question in each tier counts as a repeat, which is 100 of the 115 flags | Count inside one tier | Corrected in `c1267ae4` |
 
