@@ -282,10 +282,13 @@ script counts, and not the `verdict` field of one blind review.
 |---|---|---|
 | `keep` | 90 points or more | Nothing |
 | `keep`, "with small improvements" | 80 to 89 points | Read the list of improvements. A change is optional, and new words need a new review |
-| `reword` | 70 to 79 points, or a critical defect | Start the [revision loop](#revision-loop) |
+| `reword` | 70 to 79 points, a critical defect, or a serious finding of `comprehension` or `brevity` | Start the [revision loop](#revision-loop) |
 | `replace` | Below 70 points, or a key that is wrong or that the evidence contradicts | Start the revision loop with a large revision. If the objective itself is weak, use the Triage of `sharpening-quiz-questions` |
 | `escalate` | An investigation stays open | Give the user both reviews and the investigation |
 | None yet | A second review or an investigation is missing | Do step 6. The script exits 1 |
+
+**A serious finding on the words or on extra text overrides the score.** One blind review is enough, because the fix is
+a change of words. Without this rule such a question keeps 88 points.
 
 **A confirmed critical defect overrides the score.** One blind review does not confirm it.
 Two blind reviews, an investigation, a review that sees the evidence, or rule QQ002 does.

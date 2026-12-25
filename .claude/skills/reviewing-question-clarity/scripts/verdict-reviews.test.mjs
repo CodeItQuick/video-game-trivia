@@ -69,6 +69,27 @@ for (const [name, others, kind, expected] of [
     });
 }
 
+const clarityScore = points => ({ score: 80 + points, dimensions: [{ name: 'Question clarity', points, of: 20, reasons: ['setup: The first sentence changes nothing.'] }] });
+
+for (const [name, points, expected] of [
+    ['a major finding on clarity', 8, 'reword'],
+    ['a blocker on clarity', 0, 'reword'],
+    ['a minor finding on clarity', 16, 'keep'],
+]) {
+    test(`${name} gives ${expected}, also with ${80 + points} points`, () => {
+        const result = verdictOf({ row: { ...ROW, verdict: expected }, score: clarityScore(points) }, RUBRIC);
+
+        assert.equal(result.verdict, expected);
+        assert.equal(result.why.includes('A serious finding on "Question clarity" overrides the score.'), expected === 'reword');
+    });
+}
+
+test('a serious finding on clarity does not make a replace better', () => {
+    const result = verdict(100, { score: clarityScore(8), scope: scope({ flags: [flag('direction', 'different')] }) });
+
+    assert.equal(result.verdict, 'replace');
+});
+
 test('the twelve critical defects are the ones that the script knows', () => {
     assert.equal(Object.keys(CRITICAL).length, 12);
 });

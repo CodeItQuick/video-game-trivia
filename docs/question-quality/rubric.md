@@ -61,8 +61,12 @@ A score compares two questions. It does not decide a conflict between two rules.
 |---|---|
 | 90 to 100 | `keep` |
 | 80 to 89 | `keep`, with small improvements |
-| 70 to 79 | `reword` |
+| 70 to 79, or a `blocker` or `major` finding on question clarity | `reword` |
 | Below 70 | `replace`: a large revision or a new question |
+
+A question with one `major` finding on its words or on extra text keeps 88 points, and it is still hard to
+read. So such a finding gives `reword`, also at 88 points. The user decided this on 2026-12-25 (QUIZ-1342).
+A verdict from before that date stays valid while the question stays the same.
 
 A question with 92 points and two correct answers is not a good question. So a confirmed
 critical defect overrides the score. The verdict is then `reword` or `replace`, also at 100
