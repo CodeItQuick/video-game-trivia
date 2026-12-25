@@ -90,9 +90,9 @@ describe('depthSharesOf', () => {
     });
 });
 
-describe('shareWarnings', () => {
-    const times = (count, question) => Array.from({ length: count }, () => question);
+const times = (count, question) => Array.from({ length: count }, () => question);
 
+describe('shareWarnings', () => {
     it('names each share that a bank misses, with the number of questions behind it', () => {
         const bank = measured([...times(3, asks(true, 'recall')), ...times(3, asks(false, 'apply')), plain]);
 
