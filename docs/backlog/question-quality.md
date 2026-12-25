@@ -597,18 +597,6 @@ no study. They got another type to pass the rule. The review of the objectives t
 - A test holds both cases
 - `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
-### QUIZ-1352 · Stop two rules that flag correct text in the effort group
-**Type:** Bug | **Priority:** P3
-**Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
-`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
-to correct.
-
-**Value alone:** a warning of these two rules names a real defect.
-
-**Acceptance Criteria:**
-- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
-- The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
-
 ### QUIZ-1351 · Correct the minor findings of the E105 review
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the adversarial review of E105 on 2026-12-25. `docs/notes/2026-12-25-e105-adversarial-review.md` holds the place, the
@@ -4468,6 +4456,18 @@ one. One file of 100 questions tests the new rules for less, and the other three
 - A drafted topic, a repeated mistake and a tier with too few unseen questions still work, and a test covers each one
 - The role test and the skill rating keep their own order. The ticket says which quizzes use the mix
 - Staff questions stay reachable, and the ticket says how
+
+### QUIZ-1352 · Stop two rules that flag correct text in the effort group
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
+`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
+to correct.
+
+**Value alone:** a warning of these two rules names a real defect.
+
+**Acceptance Criteria:**
+- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
+- The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
 
 ---
 

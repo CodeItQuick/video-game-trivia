@@ -104,8 +104,8 @@ const optionClass = (option: number) => {
     <RoundFade @entered="refocus">
     <div v-if="fighting" :key="index">
       <p class="boss-progress text-sm mb-1 tabular-nums">Round {{ index + 1 }} of {{ questions.length }}</p>
-      <p v-if="question.setup" class="boss-setup mb-1">{{ question.setup }}</p>
-      <p class="boss-question font-semibold mb-3">{{ question.question }}</p>
+      <p v-if="question.setup" class="boss-setup question-setup">{{ question.setup }}</p>
+      <p class="boss-question text-lg font-semibold mb-3">{{ question.question }}</p>
       <button
         v-for="(option, optionIndex) in question.options"
         :key="option"
