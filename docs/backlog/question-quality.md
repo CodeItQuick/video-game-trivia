@@ -587,12 +587,37 @@ asks for one from each question of that type. Eight questions interpret a log or
 no study. They got another type to pass the rule. The review of the objectives then said that the type of three of them,
 `junior.ts#22`, `junior.ts#91` and `mid.ts#87`, does not fit.
 
+**Progress on 2026-12-25:** QQ029 accepts an `evidence-interpretation` question with no claim, and two tests hold both cases (`abce02b7`).
+**Open:** the types of the three questions. E106 rewrites these files, so correct a type there, or here if E106 stops.
+
 **Value alone:** an author gives the type that the player needs, and not the type that the rule accepts.
 
 **Acceptance Criteria:**
 - QQ029 accepts an `evidence-interpretation` question with no claim. It still asks for one from `research-calibration`
 - A test holds both cases
 - `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
+
+### QUIZ-1351 · Correct the minor findings of the E105 review
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E105 on 2026-12-25. `docs/notes/2026-12-25-e105-adversarial-review.md` holds the place, the
+evidence and the smallest correction of each finding. The three major findings and F5 are corrected. 28 minor findings are open.
+
+Some of them change a file that an E106 story changes too. Correct those in that story:
+
+| Findings | When |
+|---|---|
+| G2, E5, F2, F3, H4 | In QUIZ-1339, QUIZ-1340 and QUIZ-1342, which change the same briefs, rubric and review rules |
+| B1, B2, B3 | Before QUIZ-1342, which trusts the comparison of the 13 cases |
+| H2, H3, H5 | In QUIZ-1346, which changes `questions:check` |
+| C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
+| A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
+
+**Value alone:** the tools and the pages of E105 say and do the same thing.
+
+**Acceptance Criteria:**
+- Each open finding of the note has a correction with a test, or a reason why it stays. The note names the commit
+- The user picks the rule for E3: a `limits` claim can be behind a key, or it cannot
+- Someone reproduces each finding of the part "Minor findings that no refuter tested" first, and then corrects or drops it
 
 ---
 
@@ -3930,6 +3955,9 @@ stated facts and relevant prerequisites. An unseen experimental outcome cannot
 decide it. Blind inputs exclude mappings, keys and evidence. Use the existing
 review, analytics and fixture infrastructure.
 
+**Closed 2026-12-25.** All eleven stories are done. The adversarial review found no blocker, and its three major findings are corrected
+(`docs/notes/2026-12-25-e105-adversarial-review.md`). QUIZ-1351 holds the minor ones.
+
 **What replaces E105.** E106 changes the length, the wording and the technical depth of a question. Its table names each old rule.
 
 **What E105 replaces.** Added 2026-12-25. When an older story or document disagrees with E105, E105 wins. Each changed story
@@ -4549,3 +4577,4 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
+| QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |

@@ -6,7 +6,7 @@ other fresh agents then tried to refute 35 claims.
 
 The hunters reported 79 findings, and some of them name one defect two times. All major findings and
 the most relevant minor ones went to a refuter. Three claims were refuted. 32 stand, B2 and F3 only
-in part. There is no blocker, and three findings are major. "Open" means that nobody corrected it yet.
+in part. There is no blocker, and three findings are major. "Open" means that QUIZ-1351 holds the finding.
 
 The checks on that commit: domain tests 2222 of 2222, server 673 of 673, frontend 1692 of 1692, the
 build passes and the linter gives 0 errors. `npm run e2e` did not run, because port 3000 was in use.
@@ -15,9 +15,9 @@ build passes and the linter gives 0 errors. `npm run e2e` did not run, because p
 
 | Id | Severity | Place | Finding | Smallest correction | Result |
 |---|---|---|---|---|---|
-| D1 | major | `domain/src/transfer-metrics.ts:189` | The transfer report calls a different problem a `cosmetic-duplicate`. Each of the 100 scenario ids holds four different questions, one in each tier. For a player who answers all 400, the report leaves out 300 | Give `cosmetic-duplicate` only to other words of the same key | Open |
-| H1 | major | `domain/scripts/question-findings.mjs:27` | The repair that QQ035 prints prepares the wrong questions. After an edit of devops `staff.ts` #60 it prepared #1 to #10 | Add `--changed --again` to the command | Open |
-| G1 | major | `.claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs:119` | Two answers with the same words in another order count as the same answer. The script exits 1 on the Vibe Coding bank, and 16 of its 17 flags are this case. The defect is older than E105 | Give a warning when only the order differs | Open |
+| D1 | major | `domain/src/transfer-metrics.ts:189` | The transfer report calls a different problem a `cosmetic-duplicate`. Each of the 100 scenario ids holds four different questions, one in each tier. For a player who answers all 400, the report leaves out 300 | Give `cosmetic-duplicate` only to other words of the same key | Corrected in `61c9b039` |
+| H1 | major | `domain/scripts/question-findings.mjs:27` | The repair that QQ035 prints prepares the wrong questions. After an edit of devops `staff.ts` #60 it prepared #1 to #10 | Add `--changed --again` to the command | Corrected in `70dc425d` |
+| G1 | major | `.claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs:119` | Two answers with the same words in another order count as the same answer. The script exits 1 on the Vibe Coding bank, and 16 of its 17 flags are this case. The defect is older than E105 | Give a warning when only the order differs | Corrected in `1521ed79` |
 | A1 | minor | `docs/question-quality/commands.md` | The row of QQ034 promises more than the code does: a change of the setup alone does not make a mapping old | Correct the row | Open |
 | A2 | minor | `docs/question-quality/coverage.md` | "Changed after the mapping" leaves out a change of the setup alone, and the page does not say so | Correct the text | Open |
 | B1 | minor | `domain/scripts/transfer-cases/compare.mjs:50` | A `keep` with a blocker finding counts as a correct pass | Refuse it in `reviewProblems` | Open |
@@ -37,7 +37,7 @@ build passes and the linter gives 0 errors. `npm run e2e` did not run, because p
 | F1 | minor | `domain/scripts/checks/explanation-check.ts:45` | A new question can pass with an approval of `explanation-brief-1`. No question does | Keep the version for a changed question | Open |
 | F2 | minor | `.claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs` | An explanation with an invented cause is blocked, and `verdicts.json` still says `keep`. QQ031 stops the question | Add the check to the verdict | Open |
 | F3 | minor | `.claude/skills/reviewing-question-clarity/references/reviewer-brief.md:223` | The brief does not name the exact conditions of the schema for `guess` | Name them | Open |
-| F5 | minor | `domain/scripts/question-reviews/gate.mjs:35` | The repair for an approval of an older brief prepares nothing | Corrected by H1 | Open |
+| F5 | minor | `domain/scripts/question-reviews/gate.mjs:35` | The repair for an approval of an older brief prepares nothing | Corrected by H1 | Corrected in `70dc425d` |
 | F6 | minor | `domain/scripts/check-reviews.mjs:53` | A question that moves to another file of the bank fails with no edit | Compare the keys of the whole bank | Open |
 | G2 | minor | `docs/question-quality/workflow.md`, `drafting-a-puzzle.md:139` | They say that the gates fail a question with no setup. 69 of the 400 questions pass both gates when the setup is removed | Correct the text | Open |
 | G3 | minor | `docs/question-quality/commands.md:182` | It says that five scripts flag most banks. None of them does now | Correct the sentence | Open |
