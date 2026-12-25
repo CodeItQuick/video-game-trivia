@@ -1,22 +1,20 @@
 {
-    "about": "The word budgets of the three question formats. QUIZ-1203. question-friction.mjs and short-form-stats.mjs read this file and hold no budget of their own. These numbers are a first configuration, and the results of QUIZ-1202 change them. A word count leaves out the explanation, the citations and the intent. `maxWithNoSetup` is the longest question with no setup, because a longer one carries the scenario. QUIZ-1260.",
+    "about": "The reading budgets of a question. QUIZ-1203 made this file, and QUIZ-1338 gave it the numbers of E106, docs/question-quality/e106-acceptance-criteria.md. A value past `targetMax` is advice. A value past `limit` needs a written reason in `exceptions`. Neither fails a command, and no value is too short. A count leaves out the explanation, the citations and the intent, and it counts code, logs and tables apart. `maxWithNoSetup` is the longest question with no setup, because a longer one carries the scenario. QUIZ-1260.",
+    "setupWords": { "targetMin": 25, "targetMax": 40, "limit": 60 },
+    "totalWords": { "targetMin": 60, "targetMax": 85, "limit": 100 },
+    "quizWords": { "questions": 10, "targetMin": 600, "targetMax": 850 },
+    "readingGrade": { "targetMin": 8, "targetMax": 10 },
     "formats": {
         "short": {
-            "setupWords": { "recommended": 22, "max": 35 },
-            "answerWords": { "recommendedMin": 1, "recommendedMax": 5, "max": 8 },
-            "totalWords": { "recommended": 50, "max": 75 },
+            "answerWords": { "targetMin": 1, "targetMax": 5, "limit": 15 },
             "questionWords": { "max": 10, "maxWithNoSetup": 10 }
         },
         "standard": {
-            "setupWords": { "recommended": 35, "max": 60 },
-            "answerWords": { "recommendedMin": 3, "recommendedMax": 10, "max": 15 },
-            "totalWords": { "recommended": 80, "max": 120 },
+            "answerWords": { "targetMin": 5, "targetMax": 10, "limit": 15 },
             "questionWords": { "max": 25, "maxWithNoSetup": 10 }
         },
         "scenario": {
-            "setupWords": { "recommended": 60, "max": 100 },
-            "answerWords": { "recommendedMin": 3, "recommendedMax": 15, "max": 25 },
-            "totalWords": { "recommended": 120, "max": 180 },
+            "answerWords": { "targetMin": 5, "targetMax": 10, "limit": 15 },
             "questionWords": { "max": 25, "maxWithNoSetup": 10 }
         }
     },

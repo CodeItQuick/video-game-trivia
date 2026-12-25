@@ -513,11 +513,11 @@ test('a repository with no type files names each absent file', () => {
 });
 
 for (const [gate, summary] of [
-    ['question-friction.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
-    ['short-form-stats.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
+    ['question-friction.mjs', '0/18 questions flagged, 1 with a warning only, 0 with a recorded exception'],
+    ['short-form-stats.mjs', '0/18 questions flagged, 1 with a warning only, 0 with a recorded exception'],
     ['answer-length-stats.mjs', 'when that average is under 10 words): 0/18'],
     ['option-parallelism.mjs', '0/18 questions flagged'],
-    ['stem-stats.mjs', '0/18 stems flagged'],
+    ['stem-stats.mjs', '0/18 stems with advice'],
 ]) {
     test(`${gate} finds no flag in the worked examples of the types`, () => {
         const run = spawnSync(process.execPath, [join(HERE, gate), TYPE_EXAMPLES], { encoding: 'utf8' });

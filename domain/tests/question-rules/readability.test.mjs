@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { issuesOf, loadRules } from '../../scripts/question-rules/engine.mjs';
+import { plainCounts } from '../../scripts/question-rules/rules/readability.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const [acronyms, negatives, sentences, budgets, shortAnswers] = await loadRules(['QQ010', 'QQ013', 'QQ015', 'QQ016', 'QQ017']);
@@ -226,12 +227,18 @@ it('QQ015 reports the sentence length of each part and a reading grade', () => {
     });
 });
 
-it('QQ016 accepts a value at a maximum and names a value past it', () => {
+it('the counts for a reading grade leave out technical terms, acronyms, code and tables', () => {
+    const [question] = placed('example-questions/example.ts', [{ ...base, setup: 'The mutex blocks `run()`.\n| Run | Time |\n', question: 'Why does the API wait?' }]);
+
+    expect(plainCounts(question, sentences.settings)).toEqual({ letters: 23, words: 6, sentences: 2 });
+});
+
+it('QQ016 accepts a value at a limit and names a value past it', () => {
     const atLimit = issuesOf(budgets, { ...base, format: 'standard', setup: words(60) });
     const pastLimit = issuesOf(budgets, { ...base, format: 'standard', setup: words(61) });
 
     expect(atLimit).toEqual([]);
-    expect(pastLimit).toEqual([{ index: 1, field: 'setup', message: 'setup is 61w (maximum 60 for standard): review it, or record an exception in word-budgets.json' }]);
+    expect(pastLimit).toEqual([{ index: 1, field: 'setup', message: 'setup is 61w (limit 60): cut what changes no reasoning and keep each necessary fact, or write the reason in word-budgets.json' }]);
 });
 
 it('QQ016 names the answer that is too long', () => {
@@ -243,17 +250,17 @@ it('QQ016 names the answer that is too long', () => {
 it('QQ016 measures the question sentence against its format', () => {
     const issues = issuesOf(budgets, { question: `${words(11)}?`, a: 'One', b: 'Two', c: 'Three', e: 'Four' });
 
-    expect(issues).toEqual([{ index: 1, field: 'question', message: "question is 11w (maximum 10 for the format 'short')" }]);
+    expect(issues).toEqual([{ index: 1, field: 'question', message: "question is 11w (limit 10 for the format 'short')" }]);
 });
 
-it('QQ016 reports a value past a recommended budget and gives no issue', () => {
-    const raw = { ...base, format: 'standard', setup: words(36) };
+it('QQ016 reports a value past a target and gives no issue', () => {
+    const raw = { ...base, format: 'standard', setup: words(41) };
 
     const issues = issuesOf(budgets, raw);
     const report = budgets.report(placed('example-questions/example.ts', [raw]), budgets.settings);
 
     expect(issues).toEqual([]);
-    expect(report).toEqual({ 'questions past a maximum': 0, 'questions past a recommended budget only': 1 });
+    expect(report).toEqual({ 'questions past a limit': 0, 'questions past a target only': 1 });
 });
 
 it('QQ016 takes the format from the words of the answers with their code', () => {

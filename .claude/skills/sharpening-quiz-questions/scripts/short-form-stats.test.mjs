@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { shortFormReasons } from './short-form-stats.mjs';
-import { BUDGETS, question, REVIEW, runOn, words } from './test-support.mjs';
+import { BUDGETS, question, runOn, words } from './test-support.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'short-form-stats.mjs');
@@ -34,24 +34,22 @@ test('a short-form question that passes each check has no reason', () => {
     assert.deepEqual(shortFormReasons(question(), BUDGETS), []);
 });
 
-test('a question with one answer of five words is standard, so its short answers get a warning on the budget and none on the shape', () => {
+test('a question with one answer of five words is standard, so its short answers get no warning', () => {
     const mixed = question({ options: { a: 'Runner bug', b: 'Timing jitter', c: 'Data that a test left', e: 'Rerun the suite' } });
 
-    assert.deepEqual(shortFormReasons(mixed, BUDGETS), [
-        { level: 'warning', budget: true, text: 'outside the recommended 3 to 10 words for standard: a (2w), b (2w)' },
-    ]);
+    assert.deepEqual(shortFormReasons(mixed, BUDGETS), []);
 });
 
 test('a stated short-form question with an answer of six words gets a warning on the budget and on the spread', () => {
     const stated = question({ format: 'short', options: { a: 'Runner bug', b: 'Timing jitter', c: 'Data that an earlier test left', e: 'Duplicate coverage' } });
 
     assert.deepEqual(shortFormReasons(stated, BUDGETS), [
-        { level: 'warning', budget: true, text: 'outside the recommended 1 to 5 words for short form: c (6w)' },
+        { level: 'warning', text: 'answer over the target of 1 to 5 words: c (6w)' },
         { level: 'warning', text: 'word band spread 4' },
     ]);
 });
 
-test('a stated short-form answer of nine words is a flag past the maximum', () => {
+test('a stated short-form answer of nine words is past the target only', () => {
     const stated = question({
         format: 'short',
         options: {
@@ -63,8 +61,7 @@ test('a stated short-form answer of nine words is a flag past the maximum', () =
     });
 
     assert.deepEqual(shortFormReasons(stated, BUDGETS), [
-        { level: 'flag', budget: true, text: `over 8 words for short form: a (9w): ${REVIEW}` },
-        { level: 'warning', budget: true, text: 'outside the recommended 1 to 5 words for short form: b (8w), c (8w), e (8w)' },
+        { level: 'warning', text: 'answer over the target of 1 to 5 words: a (9w), b (8w), c (8w), e (8w)' },
     ]);
 });
 
@@ -134,9 +131,9 @@ test('a question sentence of 25 words has no reason', () => {
     assert.deepEqual(shortFormReasons(question({ question: words(25) }), BUDGETS), []);
 });
 
-test('a question sentence of 26 words is a flag', () => {
+test('a question sentence of 26 words is a warning', () => {
     assert.deepEqual(shortFormReasons(question({ question: words(26) }), BUDGETS), [
-        { level: 'flag', text: 'stem is 26w' },
+        { level: 'warning', text: 'stem is 26w' },
     ]);
 });
 
@@ -165,15 +162,15 @@ test('a short question with no setup is not a flag in the standard format', () =
     assert.deepEqual(shortFormReasons(standard, BUDGETS), []);
 });
 
-test('the command passes each worked example of the skill, with no warning', () => {
+test('the command passes each worked example of the skill, with no flag', () => {
     const run = spawnSync(process.execPath, [SCRIPT, EXAMPLES], { encoding: 'utf8' });
 
     assert.equal(run.status, 0);
-    assert.equal(run.stdout.trim(), '0/5 questions flagged, 0 with a warning only, 0 with a recorded exception');
+    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 1 with a warning only, 0 with a recorded exception');
 });
 
 test('the command exits 0 on a warning', () => {
-    const run = runOn(SCRIPT, bankOf(['Runner bug', 'Timing jitter', 'Data that a test left', 'Rerun the suite']), PARENT);
+    const run = runOn(SCRIPT, bankOf([words(16), 'Timing jitter', 'Data that a test left', 'Rerun the suite']), PARENT);
 
     assert.equal(run.status, 0);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/1 questions flagged, 1 with a warning only, 0 with a recorded exception');
@@ -186,12 +183,12 @@ test('the command exits 1 on a flag', () => {
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '1/1 questions flagged, 0 with a warning only, 0 with a recorded exception');
 });
 
-test('the command exits 0 on a flag that has a recorded exception', () => {
+test('a recorded exception accepts an answer past its limit', () => {
     const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
     const run = runOn(SCRIPT, bankOf([words(16), 'A change in the timing', 'Data that a test left', 'A test that runs twice']), PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 0);
-    assert.match(run.stdout, /excepted \(the dates are necessary\): over 15 words for standard: a \(16w\)/);
+    assert.match(run.stdout, /excepted \(the dates are necessary\): answer over the limit of 15 words: a \(16w\)/);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/1 questions flagged, 0 with a warning only, 1 with a recorded exception');
 });
 

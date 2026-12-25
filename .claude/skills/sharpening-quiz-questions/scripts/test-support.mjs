@@ -4,31 +4,27 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** The words that end each flag past a maximum. */
-export const REVIEW = 'review it, or record an exception in word-budgets.json';
+/** The words that end each warning past a limit. */
+export const REVIEW = 'cut what changes no reasoning and keep each necessary fact, or write the reason in word-budgets.json';
 
 /**
 The budgets of the tests. They are a copy, so a new number in word-budgets.json
 breaks no test of the logic.
 */
 export const BUDGETS = {
+    setupWords: { targetMin: 25, targetMax: 40, limit: 60 },
+    totalWords: { targetMin: 60, targetMax: 85, limit: 100 },
     formats: {
         short: {
-            setupWords: { recommended: 22, max: 35 },
-            answerWords: { recommendedMin: 1, recommendedMax: 5, max: 8 },
-            totalWords: { recommended: 50, max: 75 },
+            answerWords: { targetMin: 1, targetMax: 5, limit: 15 },
             questionWords: { max: 10, maxWithNoSetup: 10 },
         },
         standard: {
-            setupWords: { recommended: 35, max: 60 },
-            answerWords: { recommendedMin: 3, recommendedMax: 10, max: 15 },
-            totalWords: { recommended: 80, max: 120 },
+            answerWords: { targetMin: 5, targetMax: 10, limit: 15 },
             questionWords: { max: 25, maxWithNoSetup: 12 },
         },
         scenario: {
-            setupWords: { recommended: 60, max: 100 },
-            answerWords: { recommendedMin: 3, recommendedMax: 15, max: 25 },
-            totalWords: { recommended: 120, max: 180 },
+            answerWords: { targetMin: 5, targetMax: 10, limit: 15 },
             questionWords: { max: 25, maxWithNoSetup: 14 },
         },
     },

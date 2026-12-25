@@ -14,7 +14,7 @@
 // collapse into one answer. This one measures the other half: the words a player
 // reads before an option means anything.
 //
-// Every budget is in word-budgets.json, one set for each of the three formats.
+// Every budget is in word-budgets.json. A length is a warning, and never a flag. QUIZ-1338.
 // This script holds no number of its own. QUIZ-1203.
 //
 // `explanation` is deliberately unmeasured. It is shown AFTER the player answers,
@@ -23,7 +23,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-    exceptionFor, formatOf, formatReasons, readGateInput, setupReasons, sortReasons, totalReasons, totalWords, wordCount,
+    exceptionFor, formatOf, formatReasons, proseWords, readGateInput, setupReasons, sortReasons, structuredWords, totalReasons, totalWords, wordCount,
 } from './word-budgets.mjs';
 
 function sentencesOf(text) {
@@ -48,12 +48,8 @@ export function frictionReasons(question, budgets) {
     if (format === 'short' && setupSentences > maxSetupSentences) {
         reasons.push({ level: 'warning', text: `setup is ${setupSentences} sentences (recommended ${maxSetupSentences} for short form)` });
     }
-    // Two short sentences are clearer than one compressed one, so the two limits of the short form are
-    // advice. short-form-stats.mjs flags a question sentence that is too long in each format. QUIZ-1326.
     if (stemWords > maxStemWords) {
-        reasons.push(format === 'short'
-            ? { level: 'warning', text: `stem is ${stemWords}w (recommended ${maxStemWords} for short form)` }
-            : { level: 'flag', text: `stem is ${stemWords}w (max ${maxStemWords})` });
+        reasons.push({ level: 'warning', text: `stem is ${stemWords}w (recommended ${maxStemWords})` });
     }
     reasons.push(...totalReasons(question, budgets));
     return reasons;
@@ -84,11 +80,12 @@ function main(argv) {
             else if (sorted.warnings.length) warned++;
             if (sorted.excepted.length) excepted++;
 
+            const code = structuredWords(q.setup) + structuredWords(q.question);
             const mark = sorted.flags.length ? '!' : sorted.warnings.length ? '~' : ' ';
             console.log(
                 `${mark} ${String(i + 1).padStart(2)}   ${formatOf(q, budgets).padEnd(8)}` +
-                `${String(wordCount(q.setup ?? '')).padStart(7)}${String(wordCount(q.question)).padStart(6)}` +
-                `${String(totalWords(q)).padStart(7)}`
+                `${String(proseWords(q.setup)).padStart(7)}${String(proseWords(q.question)).padStart(6)}` +
+                `${String(totalWords(q)).padStart(7)}${code ? `  and ${code} of code` : ''}`
             );
 
             const lines = [

@@ -10,7 +10,7 @@
 // Exits 1 when any question is flagged, so it can gate a commit. A warning does
 // not change the exit code.
 //
-// Every budget is in word-budgets.json, one set for each of the three formats.
+// Every budget is in word-budgets.json. A length is a warning, and never a flag. QUIZ-1338.
 // This script holds no word budget of its own. QUIZ-1203. The shape checks apply to a
 // short-form question only, because a longer answer has no single shape.
 //
@@ -174,7 +174,7 @@ export function shortFormReasons(question, budgets) {
     const sentences = sentencesOf(question.question);
     if (sentences.length > 1) reasons.push(flag(`stem is ${sentences.length} sentences`));
     const stemWords = wordCount(question.question);
-    if (stemWords > budgets.anyFormat.maxQuestionSentenceWords) reasons.push(flag(`stem is ${stemWords}w`));
+    if (stemWords > budgets.anyFormat.maxQuestionSentenceWords) reasons.push(advice(`stem is ${stemWords}w`));
     // A stem this short cannot name its own scenario, so it needs a setup.
     if (isShort && wordCount(question.setup) === 0 && stemWords <= budgets.shortFormOnly.bareQuestionWords) {
         reasons.push(flag('bare stem with no setup'));

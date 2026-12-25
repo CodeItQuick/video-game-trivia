@@ -52,7 +52,7 @@ it makes a sentence less clear. Clarity is requirement 4.
 ## Three edits that are never allowed
 
 - Do not remove a clue or other necessary context to reach a word count. If the context does not
-  fit, use a wider format from `word-budgets.json`, or record an exception.
+  fit the limit, keep it and write the reason in the `exceptions` list of `word-budgets.json`.
 - Do not change a fact to make a sentence easier to read. If the true sentence
   is hard to read, split it into two sentences.
 - Do not write a defective distractor to reach an answer length. Filler, a

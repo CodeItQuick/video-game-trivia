@@ -53,16 +53,15 @@ test('a short-form question inside every budget has no reason', () => {
     assert.deepEqual(frictionReasons(question(), BUDGETS), []);
 });
 
-test('a setup past the recommended value is a warning', () => {
-    assert.deepEqual(frictionReasons(question({ setup: words(23) }), BUDGETS), [
-        { level: 'warning', budget: true, text: 'setup is 23w (recommended 22 for short form)' },
+test('a setup past the target is a warning', () => {
+    assert.deepEqual(frictionReasons(question({ setup: words(41) }), BUDGETS), [
+        { level: 'warning', text: 'setup is 41w (target 25 to 40)' },
     ]);
 });
 
-test('a setup past the maximum is a flag, and the total is a warning', () => {
-    assert.deepEqual(frictionReasons(question({ setup: words(40) }), BUDGETS), [
-        { level: 'flag', budget: true, text: `setup is 40w (maximum 35 for short form): ${REVIEW}` },
-        { level: 'warning', budget: true, text: 'setup, question and answers together is 54w (recommended 50 for short form)' },
+test('a setup past the limit needs a written reason', () => {
+    assert.deepEqual(frictionReasons(question({ setup: words(61) }), BUDGETS), [
+        { level: 'warning', pastLimit: true, text: `setup is 61w (limit 60): ${REVIEW}` },
     ]);
 });
 
@@ -78,7 +77,7 @@ test('a scenario setup of three sentences has no reason', () => {
 
 test('a short-form question sentence of 11 words is a warning', () => {
     assert.deepEqual(frictionReasons(question({ question: words(11) }), BUDGETS), [
-        { level: 'warning', text: 'stem is 11w (recommended 10 for short form)' },
+        { level: 'warning', text: 'stem is 11w (recommended 10)' },
     ]);
 });
 
@@ -90,9 +89,9 @@ test('a standard question sentence of 25 words has no reason', () => {
     assert.deepEqual(frictionReasons(question({ format: 'standard', question: words(25) }), BUDGETS), []);
 });
 
-test('a standard question sentence of 26 words is a flag', () => {
+test('a standard question sentence of 26 words is a warning', () => {
     assert.deepEqual(frictionReasons(question({ format: 'standard', question: words(26) }), BUDGETS), [
-        { level: 'flag', text: 'stem is 26w (max 25)' },
+        { level: 'warning', text: 'stem is 26w (recommended 25)' },
     ]);
 });
 
@@ -133,7 +132,7 @@ test('a scenario question past the limit with no setup is flagged as a scenario 
 test('a long question sentence with no setup is flagged as a scenario in the stem', () => {
     assert.deepEqual(frictionReasons(question({ setup: '', question: words(11) }), BUDGETS), [
         { level: 'flag', text: 'no setup, stem carries the scenario (11w)' },
-        { level: 'warning', text: 'stem is 11w (recommended 10 for short form)' },
+        { level: 'warning', text: 'stem is 11w (recommended 10)' },
     ]);
 });
 
@@ -143,34 +142,40 @@ test('an unknown format is a flag', () => {
     ]);
 });
 
-test('the command passes each worked example of the skill, with no warning', () => {
+test('the command passes each worked example of the skill, with no flag', () => {
     const run = spawnSync(process.execPath, [SCRIPT, EXAMPLES], { encoding: 'utf8' });
 
     assert.equal(run.status, 0);
-    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 0 with a warning only, 0 with a recorded exception');
+    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 1 with a warning only, 0 with a recorded exception');
 });
 
-test('the command exits 0 on a warning', () => {
-    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(23)), PARENT);
+test('the command exits 0 on a setup and a total past their limits', () => {
+    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(101)), PARENT);
 
     assert.equal(run.status, 0);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/3 questions flagged, 1 with a warning only, 0 with a recorded exception');
 });
 
 test('the command exits 1 on a flag', () => {
-    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(36)), PARENT);
+    const run = runOn(SCRIPT, BANK.replace("format: 'scenario'", "format: 'essay'"), PARENT);
 
     assert.equal(run.status, 1);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '1/3 questions flagged, 0 with a warning only, 0 with a recorded exception');
 });
 
-test('the command exits 0 on a flag that has a recorded exception', () => {
+test('a recorded exception accepts a length past its limit', () => {
     const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
-    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(36)), PARENT, { ...BUDGETS, exceptions });
+    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(61)), PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 0);
-    assert.match(run.stdout, /excepted \(the dates are necessary\): setup is 36w/);
+    assert.match(run.stdout, /excepted \(the dates are necessary\): setup is 61w/);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/3 questions flagged, 0 with a warning only, 1 with a recorded exception');
+});
+
+test('the command counts the code of a setup apart', () => {
+    const run = runOn(SCRIPT, `export default [{ setup: 'It fails.\\n\`\`\`\\nnpm run build\\n\`\`\`', question: 'Why?', ${ANSWERS} }];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +2 +1 +11 {2}and 3 of code$/m);
 });
 
 test('the command exits 2 on an exception with no reason, and prints one line', () => {
@@ -227,7 +232,7 @@ test('the command reads a format with a comment after it', () => {
 test('the command counts each line of a setup that continues with a plus sign', () => {
     const run = runOn(SCRIPT, `export default [{\n format: 'scenario',\n setup: '${words(20)} '\n  + '${words(20)} '\n  + '${words(20)}',\n question: 'Why?',\n ${ANSWERS},\n}];`, PARENT);
 
-    assert.match(run.stdout, /^ {2} 1 +scenario +60 +1 +69$/m);
+    assert.match(run.stdout, /^~ {2}1 +scenario +60 +1 +69$/m);
 });
 
 test('the command gives a format to its own question when two questions share a line', () => {
