@@ -1,0 +1,71 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1798223228196",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T18:27:50.799Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "penetration-tester.ts",
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The plan is compared with the present state, where the trained employees still have the filter.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question says \"compared with before the course\"."
+        },
+        {
+          "reading": "The question asks for the share of delivered messages that succeeds, not for the number of messages.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says \"How many phishing messages succeed\"."
+        }
+      ],
+      "inferredObjective": "The player can combine the pass rate of a technical control with the failure rate of the people behind it, and see that better training does not replace the filter.",
+      "inferredConcept": "Defense in depth: the residual risk is the product of the rates at which each layer fails, so the loss of a strong layer can outweigh the improvement of another.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "| Before the course | 90% | 24% |",
+        "| Under the plan | 0% | 12% |",
+        "Attackers send the same number of messages each month.",
+        "compared with before the course"
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 24,
+        "questionWords": 13,
+        "answerWords": 45,
+        "totalWords": 82,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

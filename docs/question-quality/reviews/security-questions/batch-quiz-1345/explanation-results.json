@@ -1,0 +1,23 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "explanationKey": "jxv2qZu4/Q9C",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When you remove one layer of protection, the next layer receives everything that the first one stopped. Calculate what the next layer then lets through before you decide.",
+        "situation": "Each week, 100 broken pull requests enter a pipeline. Automated checks reject 80 of them, and 20 reach the human reviewers. The reviewers have time to send back at most 30 broken pull requests each week. A manager wants to remove the automated checks because the reviewers now work faster.",
+        "action": "Calculate the new load on the reviewers. All 100 broken pull requests reach them, which is five times the present load and more than the 30 that they can handle. Keep the automated checks.",
+        "difference": "The task is a decision about whether a team can carry a load, not a comparison of successful attacks before and after a course. The deciding fact is the fixed capacity of the reviewers, not a failure share that training halved.",
+        "stopsWhere": "The calculation is wrong when the second layer does not perform equally on the items that the first one stopped. If a filter stops mostly crude messages that employees also recognize, the present failure share is too high for the new messages. The explanation gives no advice for that case.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

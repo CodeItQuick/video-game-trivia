@@ -1,0 +1,67 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1798223228196",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "intent": {
+        "learningObjective": "Predict how the removal of an email filter changes the number of successful phishing messages when training leaves a remaining susceptibility.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a penetration tester",
+        "requiredKnowledge": [
+          "what phishing is",
+          "what an email filter does"
+        ],
+        "essentialContext": [
+          "Decisive clue: the filter stops 90% of the messages, and none under the plan",
+          "the share of delivered messages that succeed falls from 24% to 12%",
+          "attackers send the same number of messages",
+          "the comparison is with the time before the course"
+        ],
+        "misconceptionTested": "trained employees can replace the email filter",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The result depends only on the share of messages that employees fall for.",
+            "whyPlausible": "The training did halve that share, and the client reports this number.",
+            "whyIncorrect": "Ten times as many messages arrive without the filter, so half the share still gives more successful messages.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One control replaces another control of the same risk.",
+            "whyPlausible": "The training and the filter both reduce successful phishing.",
+            "whyIncorrect": "The training halves the successes, and the removal of the filter multiplies them by ten.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The removal of the filter is the only change since the course.",
+            "whyPlausible": "The number of messages that arrive does increase ten times.",
+            "whyIncorrect": "Employees now fall for half the share, so the increase is five times and not ten.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": false,
+        "reasoning": "apply",
+        "depthException": "The objective compares two controls of one risk. The client who pays for the test must be able to follow it with no software knowledge."
+      }
+    }
+  ]
+}

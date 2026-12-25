@@ -1010,7 +1010,16 @@ const penetrationTesterQuestions = [
     },
     {
         format: 'scenario',
-        setup: 'The email filter of a client stops 90 of every 100 phishing messages. Before a training course, employees fell for 24 percent of the messages that passed the filter. After the course, they fall for 12 percent. A systematic review found that phishing susceptibility, which studies measure in different ways, commonly stays above 10 percent after training. The client now wants to remove the filter, because the employees are trained. Assume that employees fall for the same share of the messages that the filter now stops.',
+        id: 'v9ILLQF8dpWX-2',
+        setup: [
+            'A client trained its employees against phishing. Now it wants to remove the email filter:',
+            '| Time | Phishing that the filter stops | Delivered phishing that succeeds |',
+            '| --- | --- | --- |',
+            '| Before the course | 90% | 24% |',
+            '| Now | 90% | 12% |',
+            '| Under the plan | 0% | 12% |',
+            'Attackers send the same number of messages each month.',
+        ].join('\n'),
         question: 'How many phishing messages succeed under this plan, compared with before the course?',
         a: 'About half as many, because employees fall for half the share',
         b: 'About as many, because the training makes up for the filter',
@@ -1018,13 +1027,13 @@ const penetrationTesterQuestions = [
         e: 'About ten times as many, because the filter stops no messages',
         mmr: 300,
         tags: ['Awareness Training & Behaviour', 'Phishing'],
-        explanation: 'Take 100 phishing messages. Before the course, 10 passed the filter and employees fell for 24 percent of them, which is about 2.4 messages. Under the plan, all 100 arrive and employees fall for 12 percent, which is 12 messages. That is five times as many. The answer of ten times counts the lost filter and forgets that the training halved the share. The numbers of the client are an example, and the equal share for all messages is an assumption. The systematic review found that susceptibility commonly stays above 10 percent after training, and the level varies by study and by what counts as susceptibility. So do not plan for a share near zero. The comparison of the filter and the training is our calculation, and not a result of the review. Before a client removes one control, calculate what the other control leaves.',
+        explanation: 'When you remove one control, the other control meets everything that the first one stopped. The filter stops 90% of the phishing, so employees get ten times the messages without it. Take 100 phishing messages. Before the course, 10 passed the filter and 24% of them succeeded, which is about 2.4. Under the plan, all 100 arrive and 12% succeed, which is 12, or five times as many. The answer of ten times counts the lost filter and forgets that the training halved the share. Before you remove a control, calculate what the other one lets through. The numbers of this client are an example. A systematic review found that susceptibility to phishing commonly stays above 10% after training. The level varies by study and by what counts as susceptibility, so do not plan for a share near zero.',
         intent: {
             learningObjective: 'Predict how the removal of an email filter changes the number of successful phishing messages when training leaves a remaining susceptibility.',
             assessmentType: 'prediction',
             intendedAudience: 'a penetration tester',
             requiredKnowledge: ['what phishing is', 'what an email filter does'],
-            essentialContext: ['the filter stops 90 of every 100 messages', 'the share falls from 24 to 12 percent', 'the plan removes the filter', 'the comparison is with the time before the course'],
+            essentialContext: ['Decisive clue: the filter stops 90% of the messages, and none under the plan', 'the share of delivered messages that succeed falls from 24% to 12%', 'attackers send the same number of messages', 'the comparison is with the time before the course'],
             misconceptionTested: 'trained employees can replace the email filter',
             evidenceClaimIds: ['security-20'],
             distractors: [
@@ -1050,6 +1059,9 @@ const penetrationTesterQuestions = [
                     isInvented: true,
                 },
             ],
+            needsSoftwareKnowledge: false,
+            reasoning: 'apply',
+            depthException: 'The objective compares two controls of one risk. The client who pays for the test must be able to follow it with no software knowledge.',
         },
     },
     {

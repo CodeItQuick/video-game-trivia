@@ -1,0 +1,31 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1798223228196",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "setup": "A client trained its employees against phishing. Now it wants to remove the email filter:\n| Time | Phishing that the filter stops | Delivered phishing that succeeds |\n| --- | --- | --- |\n| Before the course | 90% | 24% |\n| Now | 90% | 12% |\n| Under the plan | 0% | 12% |\nAttackers send the same number of messages each month.",
+      "question": "How many phishing messages succeed under this plan, compared with before the course?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About as many, because the training makes up for the filter"
+        },
+        {
+          "label": "B",
+          "text": "About half as many, because employees fall for half the share"
+        },
+        {
+          "label": "C",
+          "text": "About five times as many, because employees see ten times the messages"
+        },
+        {
+          "label": "D",
+          "text": "About ten times as many, because the filter stops no messages"
+        }
+      ]
+    }
+  ]
+}

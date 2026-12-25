@@ -1,0 +1,117 @@
+{
+  "questionKey": "v9ILLQF8dpWX-2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A client wants to drop its email filter because its employees are now trained. From the filter rate and the success rate in the table, how does the number of successful phishing messages without the filter compare with the number before the training?",
+  "inferredObjective": "The player can combine the pass rate of a technical control with the failure rate of the people behind it, and see that better training does not replace the filter.",
+  "inferredConcept": "Defense in depth: the residual risk is the product of the rates at which each layer fails, so the loss of a strong layer can outweigh the improvement of another.",
+  "givenInformation": [
+    "Before the course the filter stops 90% of phishing, and 24% of the delivered phishing succeeds.",
+    "Now the filter stops 90%, and 12% of the delivered phishing succeeds.",
+    "Under the plan the filter stops 0%, and 12% of the delivered phishing succeeds.",
+    "Attackers send the same number of messages each month.",
+    "The comparison is between the plan and the time before the course."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Of 1,000 messages sent, 100 were delivered before the course and 24 succeeded. Under the plan all 1,000 are delivered and 120 succeed. That is five times as many: ten times the delivered messages at half the success rate.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "| Before the course | 90% | 24% |",
+    "| Under the plan | 0% | 12% |",
+    "Attackers send the same number of messages each month.",
+    "compared with before the course"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The number of phishing messages that attackers send does not change.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "Attackers send the same number of messages each month."
+    },
+    {
+      "text": "Employees still fall for 12% of the delivered phishing when the filter is gone.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The row \"Under the plan\" gives 12%."
+    },
+    {
+      "text": "The success rate is a share of the delivered messages, not of all the messages sent.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The column header says \"Delivered phishing that succeeds\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The plan is compared with the present state, where the trained employees still have the filter.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"compared with before the course\"."
+    },
+    {
+      "reading": "The question asks for the share of delivered messages that succeeds, not for the number of messages.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says \"How many phishing messages succeed\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The training halved the success rate, so the employees now do the work that the filter did, and the two changes cancel out.",
+      "assumptions": ["The halved success rate offsets the growth in delivered messages."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Delivered messages rise from 10% to 100% of those sent, and a halved success rate offsets only a doubling.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The success rate falls from 24% to 12%, so half as many messages succeed.",
+      "assumptions": ["The number of delivered messages stays the same."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The filter goes from 90% to 0%, so ten times as many messages are delivered. The halved rate applies to that larger number.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Successes go from 10% x 24% = 2.4% of the messages sent to 100% x 12% = 12%, which is a factor of five.",
+      "assumptions": ["The number of messages sent is constant.", "The 12% rate holds without the filter."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The table and the last sentence of the setup give both assumptions, and the arithmetic gives exactly five.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Without the filter, 100% of the phishing arrives and not 10%, so ten times as many messages succeed.",
+      "assumptions": ["The success rate is the same at both times."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The success rate was 24% before the course and is 12% under the plan. The factor of ten is correct only against the present state.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "compared with",
+      "decidedBy": "The number of successful phishing messages per month under the plan, against the number before the course.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

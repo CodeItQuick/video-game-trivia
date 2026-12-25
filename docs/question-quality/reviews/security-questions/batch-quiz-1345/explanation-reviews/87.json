@@ -1,0 +1,81 @@
+{
+  "explanationKey": "jxv2qZu4/Q9C",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When you remove one layer of protection, the next layer receives everything that the first one stopped. Calculate what the next layer then lets through before you decide.",
+    "situation": "Each week, 100 broken pull requests enter a pipeline. Automated checks reject 80 of them, and 20 reach the human reviewers. The reviewers have time to send back at most 30 broken pull requests each week. A manager wants to remove the automated checks because the reviewers now work faster.",
+    "action": "Calculate the new load on the reviewers. All 100 broken pull requests reach them, which is five times the present load and more than the 30 that they can handle. Keep the automated checks.",
+    "difference": "The task is a decision about whether a team can carry a load, not a comparison of successful attacks before and after a course. The deciding fact is the fixed capacity of the reviewers, not a failure share that training halved.",
+    "stopsWhere": "The calculation is wrong when the second layer does not perform equally on the items that the first one stopped. If a filter stops mostly crude messages that employees also recognize, the present failure share is too high for the new messages. The explanation gives no advice for that case.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The calculation goes from \"about 2.4\" to \"12, or five times as many\", which is the marked answer. It also gives the same reason as the marked answer: \"employees get ten times the messages\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 90%, 24% and 12% are the values of the displayed table. \"The answer of ten times\" names a displayed answer by its content, not by a letter or a position. The 100 messages are a stated basis for the calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It shows each step: 10 of 100 messages pass the filter and 24% succeed, then all 100 arrive and 12% succeed. The player can follow why the ratio is five.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is ten times as many, because it uses the correct growth in delivered messages. The explanation says that it \"counts the lost filter and forgets that the training halved the share\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"A systematic review found\" marks the one finding, and \"commonly stays above 10% after training\" agrees with the claim. \"The numbers of this client are an example\" keeps the calculation apart from the research, and \"so do not plan for a share near zero\" reads as advice from the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The boundary says that thresholds vary by study and by the definition of susceptibility. The explanation gives both: \"The level varies by study and by what counts as susceptibility\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player gets a practical step: \"Before you remove a control, calculate what the other one lets through.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The table gives the filter rates and the success shares, and the setup says that attackers send the same number of messages. The explanation uses no other fact about the client.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The explanation reports that susceptibility commonly stays above 10% and does not say why. The statement that training halved the share is about the client in the table, not about the research finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea: \"the other control meets everything that the first one stopped\". The second gives the deciding fact, that the filter stops 90%, and its result of ten times the messages.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that the remaining control meets the full load decides a different problem, the removal of automated checks before reviewers with a fixed capacity. The kind is new-situation.",
+      "suggestedFix": ""
+    }
+  ]
+}
