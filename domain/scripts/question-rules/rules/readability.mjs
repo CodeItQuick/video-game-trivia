@@ -48,10 +48,10 @@ const partOf = field => DISPLAYED.includes(field) ? 'answer' : field;
 // --- QQ010 ---
 
 // Two capitals or more. A name with small letters, such as GitHub, is not an acronym, and
-// .NET, SWE-bench and LR-Miner are names too.
+// .NET, SWE-bench, SWE-agent and LR-Miner are names too.
 const TOKEN = /(?<![\w.-])[A-Z][\w-]*/g;
 const ACRONYM = /^[A-Z0-9]+(?:-[A-Z0-9]+)*(?=s?(?:-[a-z]|$))/;
-const NAME = /-(?:bench|BENCH|[A-Z][a-z])/;
+const NAME = /-(?:bench|BENCH|agent|[A-Z][a-z])/;
 
 function acronymsIn(text) {
     const tokens = (text.match(TOKEN) ?? []).filter(token => !NAME.test(token));
@@ -77,6 +77,9 @@ function isDefined(acronym, text, kinds) {
         String.raw`\b${name}, (?:which|short|or|meaning)\b`,
         String.raw`(?<!${INTRODUCTION}[^,.?!]*)\b${name}(?: \w+)?, an?\b`,
         String.raw`\b${name}(?: \w+)?, an? [^,.?!]*,(?! (?:and|but|or|so|then)\b)`,
+        // One gloss for a list, as in "CTL and ATL, two temporal logics".
+        String.raw`(?<!${INTRODUCTION}[^,.?!]*)\b${name}(?:, [\w-]+)*,? and [\w-]+, (?:two|three|four) `,
+        String.raw`(?<!${INTRODUCTION}[^,.?!]*)\b[\w-]+ and ${name}, (?:two|three|four) `,
         String.raw`\b${name}, the (?:\w+ ){0,3}${kind}`,
         String.raw`\b(?:or|called|named|abbreviated) ${name}\b`,
         String.raw`\b${name} (?:is|are) (?:an?|the)\b`,
@@ -97,8 +100,10 @@ const isTested = (acronym, question) =>
 /**
 A player reads the explanation after the answer, so the rule does not read it.
 */
-function undefinedAcronyms(question, { knownAcronyms, codeWords, kinds }) {
-    const known = new Set([...knownAcronyms, ...codeWords]);
+function undefinedAcronyms(question, { knownAcronyms, knownNames, codeWords, kinds }) {
+    // `knownNames` holds software products, protocols and web standards. Their users say the
+    // letters and not the words, so a definition does not help. A method, a metric or a benchmark is no such name.
+    const known = new Set([...knownAcronyms, ...knownNames, ...codeWords]);
     const fields = fieldsOf(question).filter(({ field }) => field !== 'explanation');
     const whole = fields.map(({ text }) => text).join(' . ');
     const seen = new Set();
