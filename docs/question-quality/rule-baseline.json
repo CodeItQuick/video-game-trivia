@@ -114,6 +114,11 @@
             "severity": "Warning",
             "category": "factual-correctness",
             "settings": "3b349ecde54f"
+        },
+        "QQ038": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "019cef1d281f"
         }
     },
     "flags": {
