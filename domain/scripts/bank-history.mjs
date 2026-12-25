@@ -64,22 +64,44 @@ export function changedBankFolders(root, commit) {
 }
 
 /**
+Gives for a bank the old questions that can be in another file now: those of each changed file of the bank, and those
+of each file that the branch deleted or renamed. A move changes the file that held the question, so no other file counts.
+*/
+export function movedQuestions(root, commit) {
+    const earlier = changedFiles(root, commit)
+        .filter(file => /^domain\/src\/[^/]+-questions\/[^/]+\.ts$/.test(file))
+        .map(file => ({ bank: path.posix.basename(path.posix.dirname(file)), isGone: !existsSync(path.join(root, file)), text: textAt(root, commit, file) }))
+        .filter(one => one.text !== undefined)
+        .map(one => ({ ...one, questions: readBankText(one.text).questions }));
+    return bank => earlier.filter(one => one.isGone || one.bank === bank).flatMap(one => one.questions);
+}
+
+/**
 The questions that are new or changed since the branch left a ref. A change to any field counts, or only
 one to the text that `textOf` gives.
-A question of a file that the branch deleted or renamed did not change when another file holds it now.
+A question that moves did not change: to another file of its bank, or with a file that the branch deleted or renamed.
 */
 export function changedQuestions(root, gitReference, questions, textOf = raw => JSON.stringify(raw)) {
     const commit = mergeBase(root, gitReference);
     const byFile = Map.groupBy(questions, one => one.file);
-    const moved = changedFiles(root, commit)
-        .filter(file => /^domain\/src\/[^/]+-questions\/[^/]+\.ts$/.test(file) && !existsSync(path.join(root, file)))
-        .flatMap(file => readBankText(git(root, ['show', `${commit}:${file}`])).questions);
+    const movedTo = movedQuestions(root, commit);
     const changed = [...byFile].flatMap(([file, now]) => {
         const base = questionsAt(root, commit, path.resolve(file), now.map(one => one.raw));
-        const baseTexts = new Set([...base, ...moved].map(raw => textOf(raw)));
+        const baseTexts = new Set([...base, ...movedTo(now[0].bank)].map(raw => textOf(raw)));
         return now.filter(one => !baseTexts.has(textOf(one.raw)));
     });
     return new Set(changed);
+}
+
+/**
+The text of a file at a commit, or undefined when the commit does not have the file.
+*/
+function textAt(root, commit, file) {
+    try {
+        return git(root, ['show', `${commit}:${file}`]);
+    } catch {
+        return;
+    }
 }
 
 /**
@@ -87,12 +109,8 @@ The questions that a file held at a commit. A file that the commit does not have
 held none. `current` saves the load of a file that did not change.
 */
 export function questionsAt(root, commit, file, current) {
-    let text;
-    try {
-        text = git(root, ['show', `${commit}:${path.relative(root, file).replaceAll('\\', '/')}`]);
-    } catch {
-        return [];
-    }
+    const text = textAt(root, commit, path.relative(root, file).replaceAll('\\', '/'));
+    if (text === undefined) {return [];}
     const isSameText = withoutCarriageReturns(readFileSync(file, 'utf8')) === withoutCarriageReturns(text);
     return isSameText ? current : readBankText(text).questions;
 }

@@ -103,6 +103,19 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(1);
     });
 
+    it('exits 0 with --since for an old question that moved to another file of the bank', () => {
+        repository.writeBank([which, other]);
+        repository.writeBank([{ ...which, question: 'Which old one?' }], 'staff');
+        repository.commit();
+        repository.writeBank([which]);
+        repository.writeBank([{ ...which, question: 'Which old one?' }, other], 'staff');
+
+        const run = repository.check('--since', 'main');
+
+        expect(run.output).toBe('3 questions in 1 banks checked, 0 problem(s)\n');
+        expect(run.exitCode).toBe(0);
+    });
+
     it('exits 1 with --since for a wrong answer that changed and kept its old rationale', () => {
         repository.writeBank([{ ...which, intent }]);
         repository.commit();
