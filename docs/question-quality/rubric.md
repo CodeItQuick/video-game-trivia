@@ -76,8 +76,8 @@ points.
 | Evidence that contradicts the key: `replace` | The evidence scope review: the direction is different |
 | A material misstatement of the research | The evidence scope review: another aspect does not match, or a material overstatement |
 | Numeric ranges that overlap | Rule QQ002 |
-| An explanation that contradicts the key | The explanation review |
-| A premise that the question does not disclose | The explanation review: the explanation adds it |
+| An explanation that contradicts the key, or that belongs to other words | The explanation review |
+| A premise that the question does not disclose | The explanation review: the explanation adds it, or it invents a cause |
 | An objective that is not the written one | The comparison of the objectives |
 
 A result that decides something at work is still a hidden result when the question does not give

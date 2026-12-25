@@ -56,6 +56,8 @@ for (const [name, others, kind, expected] of [
     ['answers whose ranges overlap', { overlaps: [{ kind: 'numeric-ranges-overlap', reason: 'QQ002' }] }, 'numeric-ranges-overlap', 'reword'],
     ['an explanation that contradicts the key', { explanation: { failures: [{ check: 'agrees-with-key', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'explanation-contradicts-key', 'reword'],
     ['a premise that only the explanation gives', { explanation: { failures: [{ check: 'adds-no-premise', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'premise-not-disclosed', 'reword'],
+    ['an explanation that belongs to other words', { explanation: { failures: [{ check: 'agrees-with-text', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'explanation-contradicts-key', 'reword'],
+    ['a cause that the explanation invents', { explanation: { failures: [{ check: 'adds-no-cause', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'premise-not-disclosed', 'reword'],
     ['an objective that is not the written one', { objective: { flags: [{ kind: 'different-concept', explanation: 'No.', suggestedFix: 'Yes.' }] } }, 'different-objective', 'reword'],
 ]) {
     test(`${name} overrides 100 points`, () => {

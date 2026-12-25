@@ -73,7 +73,12 @@ function scopeDefects({ flags, overstated = [] }) {
 }
 
 function explanationDefects({ failures }) {
-    const kinds = { 'agrees-with-key': 'explanation-contradicts-key', 'adds-no-premise': 'premise-not-disclosed' };
+    // The four checks that block an explanation in explanation-reviews.mjs. An invented cause is a premise that only the
+    // explanation gives. E105, finding F2.
+    const kinds = {
+        'agrees-with-key': 'explanation-contradicts-key', 'agrees-with-text': 'explanation-contradicts-key',
+        'adds-no-premise': 'premise-not-disclosed', 'adds-no-cause': 'premise-not-disclosed',
+    };
     return failures.filter(one => kinds[one.check]).map(one => ({ kind: kinds[one.check], reason: `${one.reason} Fix: ${one.suggestedFix}` }));
 }
 
