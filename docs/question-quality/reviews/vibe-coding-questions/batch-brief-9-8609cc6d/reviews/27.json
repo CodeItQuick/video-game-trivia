@@ -1,0 +1,113 @@
+{
+  "questionKey": "5ZBcbHsEPa3z",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The screens of a prototype are quick to build and nearly done, but they use invented stock data. The real data comes from an external system that nobody has tried. Which task this week reduces the doubt about the launch date the most?",
+  "inferredObjective": "The player puts the largest unknown first and tests it with a thin end-to-end slice.",
+  "inferredConcept": "Do the riskiest unknown first, because only work on it changes the confidence in a plan.",
+  "givenInformation": [
+    "Ten screens exist on an invented stock file.",
+    "A screen takes about an hour, and two similar ones are left.",
+    "The real stock comes from the system of a wholesaler.",
+    "Nobody has connected anything to that system yet.",
+    "The launch is in four weeks."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The connection to the wholesaler is the only required part with no known effort. One screen with real stock shows access, data format and effort early.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "In the real app, the stock comes from the computer system of a wholesaler.",
+    "Nobody on the team has connected anything to that system yet."
+  ],
+  "assumedKnowledge": [
+    "An integration with an external system is a frequent source of delay, because access, format and behavior are unknown."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The launch needs the connection to the wholesaler.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The effort of the integration is less certain than the effort of the screens.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which work brings the app nearest to completion.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks which work \"tells you the most about whether the launch date holds\", which is about information and not about progress."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It tests the one unknown on the path to the launch, with the smallest possible slice.",
+      "assumptions": [
+        "The integration is necessary for the launch."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A success or a failure of this work changes the forecast the most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Real stock is possibly large, and slow screens can delay a launch.",
+      "assumptions": [
+        "The volume of the data is the main risk."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup points to a volume problem, and an invented file says nothing about the connection.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "External systems are slow or fail, so a simulation prepares the screens for the real conditions.",
+      "assumptions": [
+        "The connection itself works as expected."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The simulation shows how the screens react. It does not show if the team can get the stock from the real system in time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It completes the screens and gives more data for the estimate.",
+      "assumptions": [
+        "The screens decide the launch date."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The time for a screen is known from ten examples, so two more hours give almost no new information.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "The amount of doubt about the launch date that the work removes.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

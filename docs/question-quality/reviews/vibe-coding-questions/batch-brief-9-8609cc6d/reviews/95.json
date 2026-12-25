@@ -1,0 +1,57 @@
+{
+  "questionKey": "8jEGQ2UZAjzr",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three chats load a shared file at their start. The file changes at 10:00. Which chats use the new date format at noon?",
+  "inferredObjective": "The player can predict which sessions hold a stale copy after a shared file changes.",
+  "inferredConcept": "Load-once state: a session that read a shared source at its start does not see a later change.",
+  "givenInformation": [
+    "A chat learns the format only from its own messages and from the notes file.",
+    "A chat reads the file one time, at its start.",
+    "Two chats start at 9:00, when the notes say month first.",
+    "At 10:00 Leo tells his chat the new format and corrects the notes.",
+    "Ana does not know about the change. She starts a second chat at 11:00."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Leo's chat got a message. Ana's 11:00 chat read the corrected notes. Her 9:00 chat read the old notes and got no message.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "It reads the file one time, when the chat starts.",
+    "At 10:00 Leo tells his chat to write the day first, and he corrects the notes.",
+    "At 11:00 Ana starts a second chat, and she keeps the first one open."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The corrected notes reach the file that Ana's chat reads.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup calls it the shared notes file." },
+    { "text": "Ana gives neither chat an instruction about the date.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that Leo does not tell her." }
+  ],
+  "otherReadings": [
+    { "reading": "An open chat follows the shared file when the file changes.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"It reads the file one time, when the chat starts.\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The notes are shared, so the correction reaches everybody.", "assumptions": ["An open chat reads the file again."], "contradictsScenario": true, "standing": "wrong", "reason": "Ana's 9:00 chat read the file before the change and does not read it again.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The later chat started after the correction, and the earlier one started before it.", "assumptions": ["The file is the only source for Ana's chats."], "contradictsScenario": false, "standing": "defensible", "reason": "Each step follows from the stated times and the stated load rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The earlier chat was open when Leo made the change, so it was the one to receive it.", "assumptions": ["A change goes to open chats and not to new ones."], "contradictsScenario": true, "standing": "wrong", "reason": "The load rule gives the opposite result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Leo did not tell Ana, so she cannot tell her chats.", "assumptions": ["A chat learns only from its user."], "contradictsScenario": true, "standing": "wrong", "reason": "The later chat learns the format from the notes, without Ana.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "All four answers start with \"Leo's chat, and\". These words separate no answers, and they tell the player that Leo's chat is not in doubt.",
+      "recommendation": "Ask \"Which of Ana's chats write the day first at noon?\" and remove \"Leo's chat, and\" from each answer."
+    }
+  ],
+  "verdict": "keep"
+}

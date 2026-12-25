@@ -1,0 +1,51 @@
+{
+  "questionKey": "8b+7Vn8LYm00",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "After an upgrade, old orders from day 13 onward of each month disappeared. Which of the changes in the new version causes exactly that pattern?",
+  "inferredObjective": "The player can use the pattern of the missing records to trace a data fault to a changed date format.",
+  "inferredConcept": "When the format of stored data changes without a migration, old values are misread, and the boundary in the failing data shows the cause.",
+  "givenInformation": [
+    "Version 4 wrote dates like 05/25 and showed each order.",
+    "Version 5 added a login, a dark theme and dates like 25/05.",
+    "The same three employees enter orders all month.",
+    "Old orders from days 1 to 12 of three months still appear.",
+    "Later old orders of those months do not appear."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Version 5 reads the second number of an old date as the month. Numbers up to 12 are valid months, and 13 or more are not, so exactly the orders after day 12 disappear.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "wrote dates like 05/25",
+    "dates like 25/05",
+    "the first 12 days of May, June and July"
+  ],
+  "assumedKnowledge": [
+    "A parser that expects day/month rejects a value whose month part is greater than 12."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Version 5 reads the old saved dates with its new format, and nobody converted them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An order whose date cannot be read is left out of the list.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new dark theme can easily give some text the color of the background, and orders then look missing.", "assumptions": ["All orders after day 12 are finished, and all earlier ones are not."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing connects the finished state to day 12, and earlier orders are at least as likely to be finished.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With swapped day and month, 05/12 is still a valid date and 05/13 is not.", "assumptions": ["The old dates were not converted."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that puts the boundary at 12 in each of the three months.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list with a page limit commonly hides records after an upgrade.", "assumptions": ["Each month has its own limit, and the limit ends after day 12 each time."], "contradictsScenario": false, "standing": "wrong", "reason": "One fixed limit cuts the list at one point. It does not cut three months at the same day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Version 5 added a login, and a filter by user commonly hides the records of others.", "assumptions": ["The visible employee entered only the orders of the first 12 days."], "contradictsScenario": true, "standing": "wrong", "reason": "The same three employees enter orders all month, so a filter by person removes orders on all days.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best explains", "decidedBy": "The fit between the fault and the boundary after day 12 in each month.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,55 @@
+{
+  "questionKey": "2SPX/yYaqUQn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I decided on a rounding rule in one AI session. Later sessions round differently, but each session is consistent in itself. Why?",
+  "inferredObjective": "The player knows that a decision in one chat does not reach a new session, and can use the timing and the consistency to rule out other causes.",
+  "inferredConcept": "Context in one AI session is not shared with other sessions, so a lasting decision must be stored in the project.",
+  "givenInformation": [
+    "The rounding was settled in one session on Friday morning.",
+    "Two new sessions on Friday afternoon rounded in another way.",
+    "A session on Monday also rounded in another way.",
+    "Each session rounds in one way from its first price to its last."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "New sessions do not see the Friday morning chat, so each one picks its own rule and keeps it. This explains the change on Friday afternoon and the consistency in each session.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "you settled the rounding of prices in one session",
+    "Two new sessions that afternoon rounded in another way",
+    "Each session keeps its own way of rounding from its first price to its last."
+  ],
+  "assumedKnowledge": [
+    "A new AI session starts without the chat of an earlier session."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A new session does not carry over the content of an earlier chat.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sessions differ already on Friday afternoon, before the weekend.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No session changes its rounding midway.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"the first one on Monday\" is the Friday morning session, continued on Monday, and it lost its own rule.", "answer": "D", "removedByText": true, "resolvedBy": "The last sentence says that each session keeps its own way of rounding from its first price to its last." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Model updates do change behavior, and the Monday session differs from Friday morning.", "assumptions": ["The change started after the weekend."], "contradictsScenario": true, "standing": "wrong", "reason": "Two sessions rounded differently on Friday afternoon, before any weekend update.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI output varies, so different rounding is expected without a fixed rule.", "assumptions": ["Rounding varies inside a session too."], "contradictsScenario": true, "standing": "wrong", "reason": "Each session is consistent from first to last price.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rule lives in one chat, so every new session starts without it and settles on its own way.", "assumptions": ["Sessions do not share their chats."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the difference between sessions and the consistency inside each one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Long sessions do lose early instructions when the context fills up.", "assumptions": ["Rounding changes late in a session."], "contradictsScenario": true, "standing": "wrong", "reason": "No session changes its rounding midway, and the new sessions differ from their first price.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "and so did the first one on Monday", "developerSays": "and so did the first new session on Monday" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "\"the first one on Monday\" has two likely meanings: the first session that starts on Monday, or the first session of the story, continued on Monday. The second meaning makes answer D attractive until the last sentence contradicts it, so the player goes back to read the part again.", "recommendation": "Write \"and so did a new session on Monday\"." }
+  ],
+  "verdict": "reword"
+}

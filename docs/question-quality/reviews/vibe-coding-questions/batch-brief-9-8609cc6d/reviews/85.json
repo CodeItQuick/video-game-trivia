@@ -1,0 +1,56 @@
+{
+  "questionKey": "VbmRP3V9MMKQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A developer checks a chart by eye against numbers that she knows, and checks a billing rule by a read of its code. Which error can she not see in this way?",
+  "inferredObjective": "The player can tell which errors a code review misses when the reviewer does not have the requirement.",
+  "inferredConcept": "A review finds only deviations from a reference that the reviewer has",
+  "givenInformation": [
+    "She knows last month's sales of all four shops by heart",
+    "She looks at the chart and does not read its code",
+    "She reads every line of the fee rule",
+    "The contract with the fees is at the accountant, and she did not see it"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The amount in the code looks reasonable to her, because only the contract shows the correct fee and she never saw it. The other mistakes conflict with things that she knows.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The accountant has the contract with the fees, and she did not see it.",
+    "She knows last month's sales of all four shops by heart."
+  ],
+  "assumedKnowledge": [
+    "A read of code shows what the code does, and not if a business value in it is correct"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "She does not know the contract fee from another source", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A developer who reads each line sees a missing or reversed condition for late payment", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The chart shows the sales of last month", "kind": "missing", "changesAnswer": false, "resolvedBy": "Call it \"a chart of last month's sales\" in the first sentence" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two swapped labels look normal in a chart, and she does not read the code that sets them.", "assumptions": ["She does not compare the bars with the numbers that she knows"], "contradictsScenario": true, "standing": "wrong", "reason": "She knows the sales of each shop, so swapped values conflict with her memory when she looks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A chart does not announce what it omits.", "assumptions": ["She does not notice three shops in place of four"], "contradictsScenario": true, "standing": "wrong", "reason": "She knows all four shops, and a missing one is visible in the finished chart.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code is consistent, and only the contract shows that the number is wrong.", "assumptions": ["Nobody told her the limit"], "contradictsScenario": false, "standing": "defensible", "reason": "She has no reference for the correct fee, so even a full read of the code does not show the error.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Date comparisons are easy to misread in a review.", "assumptions": ["She overlooks a wrong date condition"], "contradictsScenario": false, "standing": "wrong", "reason": "The purpose of the rule is known without the contract, and she reads every line. The wrong fee has no visible sign at all.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup says only \"a chart for one meeting\". The reader must conclude that it shows the sales of last month, which she knows by heart. The rejection of answers A and B depends on this link.",
+      "recommendation": "Write \"a chart of last month's sales for one meeting\"."
+    }
+  ],
+  "verdict": "keep"
+}

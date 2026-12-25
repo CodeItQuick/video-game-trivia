@@ -1,0 +1,66 @@
+{
+  "questionKey": "iSmvIwfOEn7W",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test found that AI gets worse at spreadsheets with long dependent calculations. Which of four spreadsheets has such a chain, so that it earns the one careful step-by-step build?",
+  "inferredObjective": "The player can tell a long dependency chain from a large amount of independent work, and spends the careful checks on the chain.",
+  "inferredConcept": "Errors compound along dependent steps, so sequential depth is a greater risk for generated work than volume.",
+  "givenInformation": [
+    "Only one of four spreadsheets can get small steps with a check after each one.",
+    "AI agents did worse when a spreadsheet chained more than a few calculations.",
+    "In a chain, each calculation uses the result of the one before.",
+    "The choice must follow this test."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The ticket price passes through tax, costs and loan, and each result feeds the next. The other three have many parallel calculations but a depth of one or two.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The results got worse when a spreadsheet chained more than a few calculations.",
+    "each calculation uses the result of the one before"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The number of chained calculations matters, and not the number of rows or pages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "In answer A, each amount is calculated from the amount before it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The largest spreadsheet is the hardest one for the AI, so it needs the small steps.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"if you go by this test\" and the definition of a chain remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four results depend on each other in order, which is the condition under which the agents got worse.", "assumptions": ["Each step uses the previous result."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only spreadsheet with more than a few calculations in sequence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Six different discount rules give six chances for a wrong formula.", "assumptions": ["Variety of rules is what lowers the quality."], "contradictsScenario": true, "standing": "wrong", "reason": "Each discount starts from the same list price, so no discount uses another one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twelve pages are many places for a wrong reference, and pay errors hurt people.", "assumptions": ["The number of pages is the risk."], "contradictsScenario": true, "standing": "wrong", "reason": "Each page has one multiplication that does not depend on the other pages.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Nine hundred items is by far the most work, and one wrong row spoils the total.", "assumptions": ["Volume is the risk."], "contradictsScenario": true, "standing": "wrong", "reason": "The depth is only two steps: a product and then a sum.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "2026", "reason": "The year does not affect the choice." }
+  ],
+  "unclearPhrases": [
+    { "quote": "pay gives the tax, then the costs, then the loan, then the price", "developerSays": "tax from pay, costs from tax, loan from costs, price from loan" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"pay gives the tax, then the costs, then the loan, then the price\" can also mean that pay gives each of the four amounts directly. The contrast with the other answers settles it, but the chain is not explicit.",
+      "recommendation": "Say that each amount comes from the one before it, for example \"the tax comes from the pay, the costs from the tax\" and so on."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year in \"In a 2026 test\" plays no part in the answer.",
+      "recommendation": "Write \"In a test\"."
+    }
+  ],
+  "verdict": "keep"
+}

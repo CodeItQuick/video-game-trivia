@@ -1,0 +1,57 @@
+{
+  "questionKey": "QnvHlNFeY8Oy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An import and a chart each work alone. Connected, the chart shows visits on wrong days and loses some. Which mismatch between the two explains the pattern?",
+  "inferredObjective": "The player diagnoses a day and month swap at the interface of two parts from the pattern of the wrong output.",
+  "inferredConcept": "Parts that work alone can fail together when they do not agree on the data format",
+  "givenInformation": [
+    "The list of the import shows the same dates as the paper book",
+    "The chart placed ten dates from a calendar correctly",
+    "4 March appears at 3 April, and 5 March appears at 3 May",
+    "Visits on 20 March are missing"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "4/3 read as month/day gives 3 April, and 5/3 gives 3 May. 20/3 needs a month 20, which does not exist, so the visit disappears. Each part is correct alone, so the disagreement is in the order of day and month.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Visits on 4 March appear at 3 April, visits on 5 March appear at 3 May, and visits on 20 March are missing."
+  ],
+  "assumedKnowledge": [
+    "Numeric dates exist in day-month and month-day order",
+    "A time zone difference moves a date by at most about one day"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The import hands over dates as numeric text such as 04/03", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The chart drops a date with an invalid month", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Day and month change places in each example, and a day above 12 cannot become a month.", "assumptions": ["Dates pass between the parts as day and month numbers"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both moved dates and the missing one, and it agrees with both checks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Time zone differences are a classic cause of visits on the wrong day after an integration.", "assumptions": ["The shift is about one day"], "contradictsScenario": true, "standing": "wrong", "reason": "The visits move by about a month or two, and no clock difference removes 20 March.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The chart worked with good input, so the new input from the import looks guilty.", "assumptions": ["The import list was wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The list of the import agreed with the paper book.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Dates sorted as text come out in a strange order, which is a common chart fault.", "assumptions": ["The visits only have a wrong order"], "contradictsScenario": true, "standing": "wrong", "reason": "A sort changes the sequence. It does not give a visit another date or delete it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "read the clock of a different country", "developerSays": "use different time zones" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"read the clock of a different country\" describes a time zone difference in words that a developer does not use. The meaning is still clear in one read.",
+      "recommendation": "Write \"The two parts use different time zones\"."
+    }
+  ],
+  "verdict": "keep"
+}

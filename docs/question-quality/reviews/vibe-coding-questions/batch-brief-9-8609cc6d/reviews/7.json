@@ -1,0 +1,104 @@
+{
+  "questionKey": "vrr28F8DP81a",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The billing rules have gaps, and only one question is possible. Which gap changes one of the two bills of tomorrow?",
+  "inferredObjective": "The player finds the ambiguity in a requirement that affects the cases at hand and ignores gaps that do not.",
+  "inferredConcept": "Clarify the ambiguity that changes the result of the next real cases first",
+  "givenInformation": [
+    "The price is $30 a night for each dog",
+    "Pickup is until 6 pm",
+    "A third dog gives 10% off",
+    "Bell has one dog for two nights, and Ruiz has three dogs for four nights",
+    "Both families come at noon tomorrow",
+    "The owner answers one question"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The request does not say if the 10% applies to the whole bill or to the third dog only. The Ruiz bill is $324 in the first case and $348 in the second.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "With a third dog, take 10% off.",
+    "The Ruiz family picks up three dogs after four nights."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The 10% can apply to the whole bill or to the third dog",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both families arrive at noon as planned",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Ask about the rule with the largest gap for the app in general",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question limits the goal with \"so that both bills are correct tomorrow\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The Ruiz family has three dogs, and the base of the discount is open.",
+      "assumptions": [
+        "The two readings of the discount give different totals"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only open rule that changes a bill of tomorrow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request gives a time limit and no charge for a late pickup, which is a true gap.",
+      "assumptions": [
+        "A family comes after 6 pm"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both pickups are at noon.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Hotels often have a lower price for a long stay.",
+      "assumptions": [
+        "A stay is longer than a week"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The stays are two and four nights.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request says nothing about more than three dogs, so the discount rule is incomplete.",
+      "assumptions": [
+        "A family has four dogs"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The larger family has three dogs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

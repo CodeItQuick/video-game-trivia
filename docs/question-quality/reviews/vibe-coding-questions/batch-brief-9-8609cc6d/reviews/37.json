@@ -1,0 +1,60 @@
+{
+  "questionKey": "cTFLkMBwMLj7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Ten easy sign-ups passed. With one test left, which kind of customer do you try, given how common and how harmful each possible failure is?",
+  "inferredObjective": "The player spends scarce test time on the untested case whose failure cannot be repaired, and not on the most frequent case.",
+  "inferredConcept": "Risk-based testing: the cost of a failure can outweigh its frequency.",
+  "givenInformation": [
+    "Ten tests passed, all with new adults and correct email addresses.",
+    "Many customers on Monday already have an account.",
+    "The desk repairs a bad account in a minute.",
+    "The insurance ends if anybody under 16 gets a pass.",
+    "There is time for one test."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "No test covered a minor, and one wrong pass ends the insurance. A bad account from the other cases costs the desk a minute.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "The desk can repair a bad account in a minute.",
+    "Your insurance ends if the form gives a pass to anybody under 16."
+  ],
+  "assumedKnowledge": [
+    "Test priority depends on the damage of a failure as well as on its frequency."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A failure in the duplicate, typing or simultaneous case gives a bad account that the desk can repair.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The loss of insurance is much worse than many one-minute repairs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Pick the case that the most customers will meet.", "answer": "B", "removedByText": true, "resolvedBy": "The one-minute repair and the end of the insurance show that the damage decides, and not the frequency." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Simultaneous sign-ups are a classic fault that single tests never show.", "assumptions": ["Such a collision is likely and costly."], "contradictsScenario": true, "standing": "wrong", "reason": "The result is a bad account, which the desk repairs in a minute.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many customers will hit this untested case, so a fault here is almost sure to show.", "assumptions": ["Frequency outweighs damage."], "contradictsScenario": true, "standing": "wrong", "reason": "The damage per customer is a minute of work, against the loss of the insurance.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Typing mistakes happen every day, and all ten tests used correct addresses.", "assumptions": ["A wrong address is hard to repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The desk can correct the account.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One wrong pass ends the insurance, and no test tried a minor.", "assumptions": ["The form is expected to refuse a person under 16."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only untested case with damage that nobody can repair at the desk.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Many of the customers on Monday", "developerSays": "The form goes live on Monday, and many of the customers" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Many of the customers on Monday already have an account.\" mentions Monday before the text says what happens then. The player must infer that the form opens on that day.",
+      "recommendation": "Say that the form opens on Monday."
+    }
+  ],
+  "verdict": "keep"
+}

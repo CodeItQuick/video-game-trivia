@@ -1,0 +1,52 @@
+{
+  "questionKey": "T+c5Ir5Ccx2A",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Explanations sped up the repair of one program in six. My class spends ten minutes on each of the six. What is the upper limit of the time that a switch to explanations saves?",
+  "inferredObjective": "The player can separate a feeling of clarity from a measured gain, and can bound a gain by the part of the work that it affects.",
+  "inferredConcept": "A speedup can save no more than the time of the part that it affects.",
+  "givenInformation": [
+    "GPT-4 explanations felt clearer than compiler messages.",
+    "They made the repair faster in only one of six programs.",
+    "The class repairs the same six programs in ten minutes each with compiler messages."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only one program gets faster, and it takes ten minutes now. So the saving cannot be more than those ten minutes.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "they made the repair faster in only one program",
+    "in ten minutes each"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The class gets a faster repair in one program only, as in the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each program takes ten minutes with compiler messages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a realistic saving and not for the upper limit.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"at most\" ask for the limit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Clearer explanations can halve the search for the fault in every program.", "assumptions": ["All six programs get faster."], "contradictsScenario": true, "standing": "wrong", "reason": "The study found a faster repair in only one program.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One program gets faster, and its whole time is the ceiling of the gain.", "assumptions": ["The other five programs take as long as before."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from one faster program at ten minutes each.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A modest gain everywhere is a careful estimate for a tool that people find clearer.", "assumptions": ["Each program gets a little faster."], "contradictsScenario": true, "standing": "wrong", "reason": "Five programs did not get faster, so a gain in each program does not match the study.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A reader who turns the result around takes one program as the exception and five as faster.", "assumptions": ["Five programs get faster."], "contradictsScenario": true, "standing": "wrong", "reason": "The study says one faster program, not five.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "at most", "decidedBy": "The full current time of the only program that gets faster.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "2024", "reason": "The year of the study does not affect the limit." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "The year in \"In a 2024 study\" is not used by any step to the answer.", "recommendation": "Write \"In a study\"." }
+  ],
+  "verdict": "keep"
+}

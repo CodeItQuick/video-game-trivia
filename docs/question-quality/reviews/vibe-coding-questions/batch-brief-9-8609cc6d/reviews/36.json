@@ -1,0 +1,59 @@
+{
+  "questionKey": "AlWYDHx6kydj",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page has one test that compares a screenshot after loading with the design. Three broken versions exist, two with wrong behavior and one with a moved button. Which of them fail the test?",
+  "inferredObjective": "The player predicts which faults a screenshot comparison catches and which behavior faults it lets through.",
+  "inferredConcept": "A test detects only faults that change what it observes, so an appearance test is blind to behavior.",
+  "givenInformation": [
+    "The only test opens the page and compares one picture with the design.",
+    "In copy A the button looks the same but does nothing.",
+    "In copy B the button is in another place.",
+    "In copy C a press on Book saves the wrong day."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only the moved button changes the picture. The test presses nothing, so it never meets the faults of copies A and C.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Its only test opens the page and compares one picture with the design.",
+    "the Cancel button looks the same",
+    "this button moves below the calendar"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The test does not press a button.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The picture shows the Cancel button and the calendar, and the comparison notices a moved button.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The wrong day in copy C is visible on the page, so the picture differs.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"a press on Book saves the wrong day\" put the fault after a press, and the test only opens the page." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All three copies are broken, and a good test of the page rejects broken copies.", "assumptions": ["The test uses the buttons."], "contradictsScenario": true, "standing": "wrong", "reason": "The test only opens the page and compares a picture.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only copy B looks different when the page opens.", "assumptions": ["The comparison covers the button."], "contradictsScenario": false, "standing": "defensible", "reason": "The other two faults appear only after a press.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both copies have a changed Cancel button, which is an element on the picture.", "assumptions": ["A dead button looks different."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the button in copy A looks the same.", "resolvedBy": "" },
+    { "answer": "D", "argument": "These two copies have real functional faults, while a moved button still works.", "assumptions": ["The test measures function and not layout."], "contradictsScenario": true, "standing": "wrong", "reason": "It is the reverse of what a picture comparison sees.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "compares one picture with the design", "developerSays": "compares one screenshot with the design" },
+    { "quote": "You change three copies.", "developerSays": "You make three copies of the page and put one fault in each." }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"one picture\" is a screenshot of the opened page, and \"You change three copies.\" does not say of what. The context gives both meanings, but usual words are quicker.",
+      "recommendation": "Write \"compares one screenshot with the design\" and \"You change three copies of the page\"."
+    }
+  ],
+  "verdict": "keep"
+}

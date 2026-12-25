@@ -1,0 +1,107 @@
+{
+  "questionKey": "wj26Wt094bWT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two AI-built pay pages follow an overtime rule that I recalled from memory, and they agree on 640 euros. From which source must a comparison amount come so that it can expose an error in the rule itself?",
+  "inferredObjective": "The player picks a check value from a source that does not depend on the request that both implementations share.",
+  "inferredConcept": "A test oracle must be independent of the specification that it checks, because implementations of one wrong specification agree with each other.",
+  "givenInformation": [
+    "The overtime rule in the request comes from memory.",
+    "Both tools received the same request.",
+    "Each page prints its rule, and both rules match the request.",
+    "Both pages show 640 euros for the same week."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The payroll office starts from the contract, which is the real source of the overtime rule. The other three amounts all start from the request, so they repeat a wrong rule.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "from memory",
+    "both match your request",
+    "the rule in both pages is wrong"
+  ],
+  "assumedKnowledge": [
+    "An employment contract, not the memory of the owner, decides the overtime pay.",
+    "Tests that a tool writes from a request take over the errors of that request."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Both pages take their rule from the same remembered request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The contract holds the binding overtime rule.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which amount finds an error in the calculation of the pages.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"the rule in both pages is wrong\", and the setup says that both rules match the request."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Expected values in tests are the usual way to find wrong behavior.",
+      "assumptions": [
+        "The first tool knew the correct rule from another source than the request."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page of the first tool uses the rule of the request, so its test values come from the same rule."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A third implementation adds one more vote, and a different result starts an investigation.",
+      "assumptions": [
+        "The third tool departs from the request toward the correct rule."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The third tool calculates from the same request. A difference shows a different reading or a calculation error, not a wrong rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The amount comes from the document that defines the pay, by people who did not see the request. A difference points at the remembered rule.",
+      "assumptions": [
+        "The contract holds the binding overtime rule."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only amount that does not depend on the remembered rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A calculation by hand is independent of all AI tools and finds their errors.",
+      "assumptions": [
+        "The error is in the calculation and not in the rule."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hand calculation applies the same remembered rule, so it repeats the error in question.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

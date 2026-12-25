@@ -1,0 +1,48 @@
+{
+  "questionKey": "wEAdeWElEr54",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A short playtest found nothing, and complete games of the same version always announce the wrong winner. What about the short test kept the fault out of sight?",
+  "inferredObjective": "The player compares two test runs and sees that the first one never reached the code that has the fault.",
+  "inferredConcept": "A test cannot reveal a fault in a part of the flow that it never executes.",
+  "givenInformation": [
+    "On Monday two testers played only the first ten turns.",
+    "On Friday four pairs played the same version to the end.",
+    "All moves were correct on both days.",
+    "Each of the four complete games named the loser as the winner."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The winner is named at the end of a game. Monday stopped after ten turns, and each complete game on Friday showed the fault.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "two testers play the first ten turns of a game",
+    "four pairs play the same version to the end",
+    "each of the four games names the loser as the winner"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The game on Monday did not finish within its first ten turns.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A game names its winner only when it ends.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Friday had more games, so a fault that happens only sometimes had more chances to appear.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"each of the four games\" show a fault that happens every time." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Testers who watch the moves can overlook a wrong text on the screen.", "assumptions": ["The wrong winner was shown on Monday."], "contradictsScenario": true, "standing": "wrong", "reason": "After ten turns of an unfinished game there is no winner to show.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ten turns are a small sample, and a longer test met the fault.", "assumptions": ["The fault occurs at random during play."], "contradictsScenario": true, "standing": "wrong", "reason": "Four of four complete games show it, so it is not rare.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Friday had eight players and Monday had two, which is a visible difference between the runs.", "assumptions": ["The pairs share one game."], "contradictsScenario": true, "standing": "wrong", "reason": "Each game has two players on both days.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only the complete games reached the step that names the winner, and all of them failed there.", "assumptions": ["The winner is named at the end."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the clean run on Monday and the four failures on Friday.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

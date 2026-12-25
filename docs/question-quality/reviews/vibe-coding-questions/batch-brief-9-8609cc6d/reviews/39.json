@@ -1,0 +1,61 @@
+{
+  "questionKey": "3lI3P8EGGWrD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A colleague replaced a long, contradictory prompt with a short new one. The door problem went away, but two dogs now share a kennel. What probably caused this new fault?",
+  "inferredObjective": "The player sees that a fresh, shorter prompt also dropped a useful constraint that an earlier correction had supplied.",
+  "inferredConcept": "A restart from a clean specification loses each requirement that lived only in the old history, so carry the valid ones over.",
+  "givenInformation": [
+    "The old request had 20 lines, and two of them disagreed about the kennel at the door.",
+    "The correction in line 9 gave each dog its own kennel.",
+    "The new request has six lines with 12 dogs, 15 kennels and an empty kennel at the door.",
+    "The new plan leaves the door free, but two dogs share a kennel."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Line 9 brought the rule of one dog for each kennel. The described content of the new lines does not include it, so the tool no longer knows the rule.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Since your correction in line 9, each dog has its own kennel.",
+    "They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty."
+  ],
+  "assumedKnowledge": [
+    "An AI tool that starts again does not know the corrections of the earlier request."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The new lines do not contain the rule of one dog for each kennel, because the summary of them does not name it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool does not carry the old corrections into the new start.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The empty kennel at the door costs a place, so two dogs must share.", "answer": "A", "removedByText": true, "resolvedBy": "The counts \"the 12 dogs and the 15 kennels\" leave 14 kennels for 12 dogs." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The sharing began when the door kennel became empty, so the lost place looks like the cause.", "assumptions": ["There are fewer free kennels than dogs."], "contradictsScenario": true, "standing": "wrong", "reason": "Fourteen kennels remain for twelve dogs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Contradictory lines already caused one bad plan with this tool.", "assumptions": ["Two of the six lines conflict."], "contradictsScenario": true, "standing": "wrong", "reason": "The described lines fit together, and the plan obeys the line about the door.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The good behavior came from line 9, and the restart left line 9 behind.", "assumptions": ["The new lines do not repeat the rule."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why this fault was absent after line 9 and came back with the new request.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Tools do drop one instruction while they satisfy another one.", "assumptions": ["The new lines contain a rule about sharing."], "contradictsScenario": true, "standing": "wrong", "reason": "The old plans handled the door and the single kennels together, and the new lines give no such rule to forget.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the setup: what line 9 changed, what the six lines contain and the two counts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "They list the 12 dogs and the 15 kennels", "developerSays": "The new lines list the 12 dogs and the 15 kennels" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"They\" in \"They list the 12 dogs\" can refer to the colleague or to the six lines, and \"Her plan\" follows. Both readings give the same facts, so the answer does not change.",
+      "recommendation": "Write \"The six lines list the 12 dogs and the 15 kennels, and keep the kennel at the door empty.\""
+    }
+  ],
+  "verdict": "keep"
+}

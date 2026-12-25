@@ -1,0 +1,49 @@
+{
+  "questionKey": "BXASCxtJcK5x",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I followed my own setup notes literally on a clean machine and they worked. Which flaw can survive that test and still block somebody else?",
+  "inferredObjective": "The player knows that a test by the author finds broken steps but not steps that depend on knowledge in the author's head.",
+  "inferredConcept": "An author cannot detect their own unstated knowledge, so instructions need a test by a newcomer.",
+  "givenInformation": [
+    "Nobody except the author used the notes.",
+    "The author followed each line in order on an empty laptop and copied each command exactly.",
+    "The deployment of a small change succeeded."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The author knows which service is the usual one and does the step without noticing the gap. A colleague does not know it. The other three faults would have stopped the author too.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "nobody else used them yet",
+    "You did each line in the written order and copied each command exactly.",
+    "At the end, your small change was online."
+  ],
+  "assumedKnowledge": [
+    "The writer of notes fills gaps from memory without noticing it."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The author followed the order and the commands literally, and the run succeeded.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The author knows which service is meant, and a colleague possibly does not.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An author often has the key already and does not notice that the order is wrong.", "assumptions": ["The key was already on the laptop."], "contradictsScenario": true, "standing": "wrong", "reason": "The laptop was empty and the lines were done in order, so there was no key to paste.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An author can know the address by heart and not open the link.", "assumptions": ["The author skipped the link."], "contradictsScenario": true, "standing": "wrong", "reason": "The author did each line, and a deleted page gives no address to copy.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An author can type the right command from habit and overlook the typo.", "assumptions": ["The author typed the command from memory."], "contradictsScenario": true, "standing": "wrong", "reason": "Each command was copied exactly, and npm rejects \"strat\" as an unknown command.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The line works for a person who knows the service, so the run succeeds and the gap stays hidden.", "assumptions": ["The author remembers the name of the service."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that a literal and successful run by the author does not show.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "an empty laptop", "developerSays": "a clean laptop" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

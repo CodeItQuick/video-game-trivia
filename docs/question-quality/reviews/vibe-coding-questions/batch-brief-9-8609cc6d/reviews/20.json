@@ -1,0 +1,59 @@
+{
+  "questionKey": "puc9gaCy+5Ew",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three people enter the same data, see the same total and disagree from memory about whether it is right. An independent paper log exists. What do you conclude, and what do you do?",
+  "inferredObjective": "The player can see that opinions from memory do not verify a result, and can choose an independent source with the expected value.",
+  "inferredConcept": "A test needs an objective expected result from an independent source, and not the judgment of each tester.",
+  "givenInformation": [
+    "The page adds up the hours of a saw",
+    "Three colleagues enter the same June days, and each sees 182 hours",
+    "They judge the total from memory: two accept it, and one calls it too low",
+    "The mechanic added up each month of last year by hand in a paper log"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The page gave the same result each time, so the difference comes from the people. The log has an independent total for June that decides if 182 is correct.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "each one sees 182 hours",
+    "They judge the total from memory.",
+    "the mechanic added up each month by hand in a paper log"
+  ],
+  "assumedKnowledge": [
+    "A result is verified against an independent expected value, and not by a vote"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The log contains a total for June last year.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A log written at the time is more reliable than memory.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two of three accept the total, so the third person is probably wrong.", "assumptions": ["The majority remembers June correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "All three use memory, so a majority proves nothing, and a better source is available.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One tester saw a total that is too low, and lost entries are a usual fault of such a page.", "assumptions": ["The one critical colleague is right"], "contradictsScenario": false, "standing": "wrong", "reason": "One memory does not show a fault, and a repair request without a known correct total has no target.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same number got different verdicts, and the log gives a fixed value to compare with.", "assumptions": ["The log covers June"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the disagreement and uses the independent record that the setup gives.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More testers reduce the influence of one bad memory.", "assumptions": ["Memory is correct on average"], "contradictsScenario": false, "standing": "wrong", "reason": "Ten more opinions from memory are still opinions, and the log answers the question directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the hours of your saw", "developerSays": "the running hours of your saw" },
+    { "quote": "enter the same days of June last year", "developerSays": "enter the same data for June last year" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the hours of your saw' and 'enter the same days of June last year' leave the data vague. The player infers that the page adds up running hours for each day.",
+      "recommendation": "Write 'adds up the running hours of your saw' and 'enter the same daily hours for June last year'."
+    }
+  ],
+  "verdict": "keep"
+}

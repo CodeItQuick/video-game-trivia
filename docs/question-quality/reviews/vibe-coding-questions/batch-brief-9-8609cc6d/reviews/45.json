@@ -1,0 +1,58 @@
+{
+  "questionKey": "nF9eSkFWM3/K",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test passes when the app output equals the expected value. In 17 tests the expected value itself is medically wrong. How can those tests be green?",
+  "inferredObjective": "The player understands that a green test shows agreement with the expected value and not correctness.",
+  "inferredConcept": "A test is only as correct as its oracle",
+  "givenInformation": [
+    "Each case compares the advice of the app with an expected result",
+    "All 78 cases pass",
+    "In 17 cases the expected result is medically wrong",
+    "The app never crashed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A pass means that the advice matched the expected result. When the expected result is wrong, a match means that the advice was wrong in the same way.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Each case compares the advice of the app with an expected result.",
+    "All 78 pass",
+    "the expected result is medically wrong in 17 of them"
+  ],
+  "assumedKnowledge": [
+    "An automatic test passes when the actual and the expected result agree"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A case passes only when the advice agrees with the expected result", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The second doctor is right about the 17 expected results", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"He finds that the expected result is medically wrong\"" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Green tests beside wrong advice usually point to a gap in the coverage.", "assumptions": ["The 17 cases exercised only correct parts"], "contradictsScenario": true, "standing": "wrong", "reason": "These cases did compare advice, and the advice matched a wrong expectation. They reached the wrong advice and approved it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Actual equals expected, expected is wrong, so actual is wrong too, and the comparison stays green.", "assumptions": ["The comparison works"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only way that a working comparison passes against a wrong expected result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many generated tests are only smoke tests, and the setup says that the app never crashed.", "assumptions": ["The cases do not look at the advice"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each case compares the advice with an expected result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI output can differ between runs, so the advice in the test was possibly fine.", "assumptions": ["Correct advice passed against a wrong expected result"], "contradictsScenario": true, "standing": "wrong", "reason": "Correct advice does not match a medically wrong expectation, so those cases fail instead of pass.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "and users like the app, so she wants to open it to every patient", "reason": "The cause of the passes does not depend on the users or on the release plan." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and users like the app, so she wants to open it to every patient\" prepares a release decision, but the question asks only for the cause of the passes.",
+      "recommendation": "End the sentence after \"All 78 pass\"."
+    }
+  ],
+  "verdict": "keep"
+}

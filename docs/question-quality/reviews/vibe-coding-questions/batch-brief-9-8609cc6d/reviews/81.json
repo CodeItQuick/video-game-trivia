@@ -1,0 +1,75 @@
+{
+  "questionKey": "v0b59+ZgWTgM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The owner moves her booking app off a platform that became more expensive. At what point must she cancel the old account so that the total loss is smallest?",
+  "inferredObjective": "The player can plan a hosting move in which the old system stays live until the new one does the real work, and can see that a short overlap is cheaper than an outage.",
+  "inferredConcept": "Cut over before you decommission: keep the old system until the replacement serves production traffic",
+  "givenInformation": [
+    "Bookings come only through the app, and the platform runs it",
+    "The price goes up to $90 a month on Friday",
+    "She can export the code and the bookings, and has no copy yet",
+    "The app never ran anywhere else",
+    "The move takes a developer about a week",
+    "A day without bookings costs about $300"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "One day of outage costs more than three months of the platform. The old account must stay until the new installation takes real bookings, and every earlier moment gives days with no bookings.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "takes bookings only through an app that an AI platform built and runs",
+    "a developer needs about a week to move it",
+    "Each day without bookings costs the school about $300."
+  ],
+  "assumedKnowledge": [
+    "When the hosting account closes, the app that runs on it stops",
+    "An exported copy of code and data is not a running service"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The app stops when the account at the platform closes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An outage day costs far more than a month of the platform", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The last bookings of the old app are copied during the switch", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The cost is only the bill of the platform, so the cheapest moment is before the new price starts", "answer": "A", "removedByText": true, "resolvedBy": "The sentence \"Each day without bookings costs the school about $300.\" makes lost bookings part of the cost" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She never pays the higher price, and the export keeps everything that she owns.", "assumptions": ["The school can live without bookings during the move"], "contradictsScenario": true, "standing": "wrong", "reason": "It saves at most $90 in the month and loses about a week of bookings at $300 a day.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A frozen data set prevents bookings that exist in the old system only.", "assumptions": ["A freeze for the whole move costs little"], "contradictsScenario": true, "standing": "wrong", "reason": "The freeze lasts about a week and costs about $2,100. A second export at the switch solves the same problem.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The school pays a small overlap and never loses a day of bookings.", "assumptions": ["The overlap is about a week or a little more"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only moment at which bookings continue without the old account.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A readable export proves that nothing is locked in, so the platform is no longer necessary.", "assumptions": ["Readable files are enough to take bookings"], "contradictsScenario": true, "standing": "wrong", "reason": "The app never ran elsewhere and the move takes a week, so readable files take no bookings.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the least", "decidedBy": "The total of platform fees and lost bookings in dollars", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "by $40, ", "reason": "The new price of $90 a month is enough to compare with the $300 a day" }
+  ],
+  "unclearPhrases": [
+    { "quote": "Nobody ever started the app anywhere else", "developerSays": "The app has never run outside the platform" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Nobody ever started the app anywhere else\" is a stiff way to say that the app has never run on other hosting.",
+      "recommendation": "Write \"The app has never run outside the platform\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The increase \"by $40, \" is a third dollar amount for the price, and no answer needs it beside \"$90 a month\".",
+      "recommendation": "Write \"raises its price to $90 a month\"."
+    }
+  ],
+  "verdict": "keep"
+}

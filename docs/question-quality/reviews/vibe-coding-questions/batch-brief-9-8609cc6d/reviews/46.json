@@ -1,0 +1,60 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app passed the acceptance check of one clinic. Which fact explains why that result is weaker evidence for the five other clinics than for the clinic of the nurse?",
+  "inferredObjective": "The player sees that requirements from one site limit what a passed check proves for other sites.",
+  "inferredConcept": "Acceptance against local requirements does not generalize to a different context",
+  "givenInformation": [
+    "The nurse cannot write code and built the app in 13 hours with an AI tool",
+    "The eight requirements came from the daily work of her clinic",
+    "She tried each requirement on the real stock, and all eight were met",
+    "The manager wants the app in six clinics on Monday"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The question needs a fact that treats her clinic and the others differently. Only the origin of the requirements does that. The number of requirements, the build time and her coding skill are the same for all six clinics.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "She wrote eight requirements from the daily work of her clinic.",
+    "say less about the other five clinics than about hers"
+  ],
+  "assumedKnowledge": [
+    "Clinics can differ in their daily work, so they can have other requirements"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The daily work of the other clinics can differ from hers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which fact makes the check weak in general?", "answer": "C", "removedByText": true, "resolvedBy": "The words \"than about hers\" ask for a difference between the clinics" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Her daily work defined what counts as correct, so the needs of the others were never written down or tried.", "assumptions": ["Work differs between clinics"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fact that is specific to her clinic.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Without coding knowledge she cannot see faults that appear when the app is used more widely.", "assumptions": ["A developer finds clinic differences in the code"], "contradictsScenario": false, "standing": "wrong", "reason": "Her skill limits the check for her own clinic in the same way, so it makes no difference between them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Eight items are few, and five more clinics probably need more than that.", "assumptions": ["The eight items cover her clinic completely"], "contradictsScenario": false, "standing": "wrong", "reason": "A small number is a limit for all six clinics. What matters for the others is where the eight came from.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fast build leaves little time for the variants that other clinics need.", "assumptions": ["Build time decides what the check covers"], "contradictsScenario": false, "standing": "wrong", "reason": "The build time says nothing about the reach of the check, and it is equal for each clinic.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "less", "decidedBy": "How well the check represents the other clinics compared with her clinic", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "makes her check say less about the other five clinics than about hers", "developerSays": "makes her check weaker evidence for the other five clinics than for her own" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"makes her check say less about the other five clinics than about hers\" puts a check that speaks and a comparison into one clause.",
+      "recommendation": "Write \"Which fact makes her check weaker evidence for the other five clinics than for her own?\""
+    }
+  ],
+  "verdict": "keep"
+}

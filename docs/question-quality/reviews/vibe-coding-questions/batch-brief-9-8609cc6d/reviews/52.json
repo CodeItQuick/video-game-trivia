@@ -1,0 +1,71 @@
+{
+  "questionKey": "PMrzE3UQHTBv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each addition costs one hour, plus two hours when it fails. If 30 percent succeed at once, how many can be done in 24 hours?",
+  "inferredObjective": "The player can turn a success rate and a repair cost into an average cost per feature, and then into a realistic amount of work.",
+  "inferredConcept": "Expected cost per task includes rework: plan with the average of success and failure, not with the cost of the successful case.",
+  "givenInformation": [
+    "The club wants 24 independent additions, done one at a time.",
+    "A request with its check takes one hour.",
+    "The repair of a failed addition takes two more hours.",
+    "24 hours are available.",
+    "About 30 percent of the feature requests succeed."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Ten additions give about three successes at one hour and seven failures at three hours. That is 3 + 21 = 24 hours, or 2.4 hours for each addition.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "A request with its check takes one hour.",
+    "The repair of a failed addition takes two more hours.",
+    "You have 24 hours before the first race.",
+    "succeeded on about 30 percent of the feature requests"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The success rate of 30 percent applies to these additions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A repair ends with a finished addition, so a repaired addition counts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The additions run one after the other and do not break each other.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only additions that succeed at the first request count, so 30 percent of 24 requests are finished.", "answer": "C", "removedByText": true, "resolvedBy": "\"The repair of a failed addition takes two more hours\" says that failed additions get repaired and that this uses the time." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The average addition costs 1 hour plus 70 percent of 2 hours, which is 2.4 hours, and 24 / 2.4 is 10.", "assumptions": ["Each failure is repaired in the stated two hours."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each stated cost and the stated rate, and it fills the 24 hours exactly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With 1.6 hours for each addition, 24 hours are enough for 15.", "assumptions": ["Only 30 percent of the additions fail."], "contradictsScenario": true, "standing": "wrong", "reason": "It takes the 30 percent as the failure rate, while the text gives it as the success rate.", "resolvedBy": "" },
+    { "answer": "C", "argument": "24 requests fit in 24 hours, and 30 percent of them give about 7 finished additions.", "assumptions": ["Failed additions are dropped without a repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup includes a repair for a failed addition, and with repairs the same time gives ten finished additions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One hour for each of the 24 additions fits the 24 hours exactly.", "assumptions": ["No addition fails."], "contradictsScenario": true, "standing": "wrong", "reason": "About 70 percent fail at the given rate, and each failure costs two more hours.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your swim club app works for one team.", "reason": "No step of the estimate uses the number of teams." },
+    { "quote": "a 2025 benchmark, the best pair of AI agent and model", "reason": "The estimate needs only the rate of 30 percent." }
+  ],
+  "unclearPhrases": [
+    { "quote": "24 additions that do not need each other", "developerSays": "24 independent features" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"24 additions that do not need each other\" is a stiff description of a usual term, and the player reads it slowly.",
+      "recommendation": "Write \"24 independent features\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your swim club app works for one team.\" and the details \"a 2025 benchmark, the best pair of AI agent and model\" have no role in the estimate. The player drops them at once.",
+      "recommendation": "Delete the first sentence and shorten the last one to \"In the benchmark FeatBench, AI agents succeeded on about 30 percent of the feature requests for existing code.\""
+    }
+  ],
+  "verdict": "keep"
+}

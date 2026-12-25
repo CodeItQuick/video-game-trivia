@@ -1,0 +1,106 @@
+{
+  "questionKey": "PSZFifG2CceN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One request gave two pages that agree for a diver with all dives and disagree for a diver with a missed dive. Why?",
+  "inferredObjective": "The player traces two different outputs to a case that the request left open.",
+  "inferredConcept": "An unspecified edge case lets each implementation choose its own behavior",
+  "givenInformation": [
+    "Both people sent the same request and entered the same score sheet",
+    "The contest has four dives",
+    "Both pages show 7.5 for Mia, who did all four",
+    "Leo has 8 points for each of three dives and missed the fourth",
+    "The pages show 8.0 and 6.0 for Leo"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "24 points divided by three dives is 8.0, and divided by four is 6.0. Both are valid rules for a missed dive, and the request names neither.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "\"Show the average score of each diver.\"",
+    "he missed the last one",
+    "Your page shows 8.0 for him, and her page shows 6.0."
+  ],
+  "assumedKnowledge": [
+    "A missing value can be left out of an average or counted as zero"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The request has no rule for a missed dive",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both ways to count a missed dive are reasonable",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "One of the two divisors is an error in the calculation",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The quoted request gives no rule for a missed dive, so neither divisor breaks it"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The pages do divide by three and by four, so the divisor is the direct difference.",
+      "assumptions": [
+        "One of the two divisors is the correct one"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is right only if a contest rule fixes the divisor. The setup gives no such rule, so no divisor is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong input value changes an average for one diver only.",
+      "assumptions": [
+        "One page read a different score"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The three stated scores give exactly 8.0 and 6.0 with the two divisors, so no misread score is necessary.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The pages agree on the complete case and differ on the missed dive, which the request does not cover.",
+      "assumptions": [
+        "The tool chose a rule by itself on each run"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both numbers and the agreement about Mia.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request really has no rule for rounding, and two pages can round differently.",
+      "assumptions": [
+        "Rounding can move a value by two points"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Rounding does not turn 8.0 into 6.0.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

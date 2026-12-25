@@ -1,0 +1,111 @@
+{
+  "questionKey": "PneuTIdJONWv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Uploads differ in size, file source and user. Which of these factors do all the failures share and all the successes lack?",
+  "inferredObjective": "The player uses the results of varied tests to separate the factor that goes with an error from factors that only came with it.",
+  "inferredConcept": "Separation of confounded variables by tests that change one of them",
+  "givenInformation": [
+    "Own photos of 3 MB work",
+    "Two customer scans of 30 MB fail, and both come from one model of scanner",
+    "A photo of 30 MB works on your computer",
+    "A customer scan of 3 MB fails on your computer"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Photos work at 3 MB and 30 MB, and scans fail at 3 MB and 30 MB. The small scan also fails on your own computer. So the source of the file matters, and size and user do not.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Both scans come from the same model of scanner.",
+    "A photo of 30 MB works.",
+    "A scan of 3 MB from one of the customers gives the error."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The scan of 3 MB comes from the same model of scanner as the two large scans",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Say in the setup that the small scan comes from the same scanner"
+    },
+    {
+      "text": "The upload from your own computer removes the account and the computer of the customer as a factor",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The size limit explains the first failures, and the small scan is a separate problem",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"A photo of 30 MB works.\" shows that a size of 30 MB does not cause the error"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "All failed files came from customers, and your own files worked.",
+      "assumptions": [
+        "The customer or the customer's computer is the factor"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "You uploaded the small scan on your own computer and it failed, so it is false that uploads worked for you.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A size limit can stop the large scans while a bad format stops the small one.",
+      "assumptions": [
+        "30 MB is too large for the site"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The photo of 30 MB works, so size gives no first cause. One cause explains all failures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The scans fail at both sizes and the photos work at both sizes.",
+      "assumptions": [
+        "The small scan comes from the same model of scanner"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The source of the file is the only listed factor that agrees with every result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first failures were ten times larger than the files that worked, and upload limits are common.",
+      "assumptions": [
+        "All large files fail and all small files work"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A large photo works and a small scan fails.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer C says that the files of the scanner \"fail at both sizes\", but \"A scan of 3 MB from one of the customers\" does not say that this scan comes from the same scanner. The answer stays the best one, because no other answer agrees with the results.",
+      "recommendation": "Write \"A scan of 3 MB from the same scanner gives the error.\""
+    }
+  ],
+  "verdict": "keep"
+}

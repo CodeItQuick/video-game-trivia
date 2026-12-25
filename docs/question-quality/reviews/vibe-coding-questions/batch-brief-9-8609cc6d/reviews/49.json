@@ -1,0 +1,49 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two jobs, the list of differences and the next instruction, were done by the tool in one trial and by you in the other. Based on the results, who does which job in trial 3 to get progress with less of your time?",
+  "inferredObjective": "The player finds which step the tool does well and which it does badly, and divides the work by that evidence.",
+  "inferredConcept": "Delegate the step that the tool does reliably, and keep the step where it fails",
+  "givenInformation": [
+    "In trial 1 the tool did both jobs, its lists were correct, and the map got worse",
+    "In trial 2 you did both jobs, and the map got better",
+    "The lists took 40 of your 50 minutes in trial 2"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The lists of the tool were correct, so the failure of trial 1 comes from its instructions. Your instructions worked in trial 2. The lists are also the expensive part of your time, so the tool takes them and you keep the instructions.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "You checked its lists, and they were correct.",
+    "Still, each round moved the map further from the photo.",
+    "Each round came closer, but the lists took 40 of your 50 minutes."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The tool lists the differences as well in trial 3 as in trial 1", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Your instructions work from the correct list of the tool as from your own list", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Your method worked, so keep it and save time on the text of the instructions.", "assumptions": ["The instructions take most of the time"], "contradictsScenario": true, "standing": "wrong", "reason": "The instructions take at most 10 of the 50 minutes, so the 40 minutes for the lists stay.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It costs you almost no time, and a better start map gives the tool a better chance.", "assumptions": ["The bad start caused the failure of trial 1"], "contradictsScenario": true, "standing": "wrong", "reason": "In trial 1 each round of the tool alone made the map worse, so a good start map is likely to get worse too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool makes correct lists and you write instructions that work, so each side does what it did well.", "assumptions": ["The quality of both jobs stays the same"], "contradictsScenario": false, "standing": "defensible", "reason": "It combines the two steps with good results and removes the largest part of your time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Your careful lists give the tool a solid base for its own instructions.", "assumptions": ["Wrong lists caused the failure of trial 1"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool had correct lists and still wrote instructions that failed, and you keep the 40-minute job.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The results of trials 1 and 2 for each of the two jobs", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "closer", "decidedBy": "The match of the map with the photo after each round", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "less of your time", "decidedBy": "The 50 minutes of trial 2, with 40 for the lists", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

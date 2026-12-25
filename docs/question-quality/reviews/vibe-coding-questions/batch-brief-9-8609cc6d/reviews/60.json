@@ -1,0 +1,60 @@
+{
+  "questionKey": "1VkSzDiA+JxE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A driver list is in the wrong order. Which part of the error comes from an unclear request, and which part from code that ignores a clear instruction?",
+  "inferredObjective": "The player can compare a result with its request and separate a gap in the request from a fault in the code.",
+  "inferredConcept": "A wrong result has two possible sources: a specification that leaves a choice open, or an implementation that breaks a stated rule.",
+  "givenInformation": [
+    "The request asks for drivers by name, from A to Z.",
+    "The request says to treat small and capital letters the same.",
+    "The app shows Adam Young, Bella Archer, Carl Moss, Zoe Cole, bruno Dahl.",
+    "The firm always sorts by family name."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The first four are in order by first name, which \"by name\" allows, so the request caused that. The name bruno is after Zoe only because of its small letter, and the request forbids that, so the code caused it.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "List our drivers by name",
+    "Treat small and capital letters the same.",
+    "Zoe Cole, bruno Dahl",
+    "The firm always sorts by family name."
+  ],
+  "assumedKnowledge": [
+    "A plain string sort puts lowercase letters after all uppercase letters."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The request did not mention that the firm sorts by family name.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"By name\" can mean the first name or the family name.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four names follow a permitted reading of an open request, and the fifth breaks an explicit rule.", "assumptions": ["\"By name\" leaves the choice open."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the right source for each part of the wrong order.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The request never says which name counts, and with the family name stated the four names are right.", "assumptions": ["The place of bruno also comes from this gap."], "contradictsScenario": true, "standing": "wrong", "reason": "By first name, bruno belongs between Bella and Carl. The request says to ignore the letter case, so the gap does not explain the last place.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both sources are involved, and the code did produce the order of the first four.", "assumptions": ["The request is unclear about small letters."], "contradictsScenario": true, "standing": "wrong", "reason": "It swaps the sources. The request is explicit about small letters and silent about which name counts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lists of people are commonly sorted by family name, so \"by name\" can look clear enough.", "assumptions": ["\"By name\" has only one meaning."], "contradictsScenario": false, "standing": "wrong", "reason": "The request does not name the family name, and a sort by the displayed full name obeys its words.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Where do the wrong places in this list of drivers come from?", "developerSays": "What causes the wrong order of this list?" },
+    { "quote": "From the request for the first four, and from the code for bruno", "developerSays": "The request caused the order of the first four, and the code caused the place of bruno" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In answers A and C, \"the request for the first four\" and \"the code for bruno\" can look like a request about four drivers and code about bruno. The scenario has only one request, so the player corrects this quickly. The question \"Where do the wrong places in this list of drivers come from?\" is also stiff.",
+      "recommendation": "Ask \"What causes the wrong order of this list?\" and write answer A as \"The request for the first four names, the code for bruno\" with a verb, such as \"The request misplaces the first four, and the code misplaces bruno\". Change C in the same way."
+    }
+  ],
+  "verdict": "keep"
+}

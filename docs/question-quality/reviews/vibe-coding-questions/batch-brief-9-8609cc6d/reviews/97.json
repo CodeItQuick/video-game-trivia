@@ -1,0 +1,58 @@
+{
+  "questionKey": "wmUNa8vZEhRz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A checker only tests that labels are not empty, and it finds no fault. What does that prove for a patient who uses a screen reader?",
+  "inferredObjective": "The player can limit the conclusion from a passed automatic check to what the check really tests.",
+  "inferredConcept": "A passed check proves only its own rule, not the quality or the use of the result.",
+  "givenInformation": [
+    "A screen reader says the labels aloud.",
+    "The checker looks at each field and each button.",
+    "It passes a label with any text.",
+    "It reports no fault.",
+    "Nobody tried a booking with a screen reader."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The checker proves that each label has some text. It does not judge the meaning of the text, so a label can be useless.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "it passes a label that contains any text",
+    "Nobody tried to book a visit by ear yet."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The checker tests no more than the presence of label text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup states the rule of the checker." },
+    { "text": "The screen reader says the same label text that the checker sees.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup defines a screen reader as a program that says the labels aloud." }
+  ],
+  "otherReadings": [
+    { "reading": "A clean accessibility report means that the page is usable, with small inconveniences only.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"it passes a label that contains any text\" limit what the report covers." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Text in each label is what the rule tests, and the rule accepts nonsense.", "assumptions": ["Only the stated rule applies."], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves of the answer match the stated rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With a label on each control, a patient can go through the form at a slower speed.", "assumptions": ["The labels are clear enough to finish the form."], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody tried a booking, and the checker does not test the task.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each field has a label, so she hears a name for each one.", "assumptions": ["The labels differ from each other."], "contradictsScenario": true, "standing": "wrong", "reason": "The same word on each field also passes, so the report does not prove a difference.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The checker looked at each button, so each one is present for a screen reader.", "assumptions": ["The checker tests the navigation to a button."], "contradictsScenario": true, "standing": "wrong", "reason": "The rule covers label text and not access to the control.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Nobody tried to book a visit by ear yet.", "developerSays": "Nobody tested a booking with a screen reader yet." }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Nobody tried to book a visit by ear yet.\" is a stiff phrase. A developer names the tool, and the setup already introduces it.",
+      "recommendation": "Write \"Nobody tested a booking with a screen reader yet.\""
+    }
+  ],
+  "verdict": "keep"
+}

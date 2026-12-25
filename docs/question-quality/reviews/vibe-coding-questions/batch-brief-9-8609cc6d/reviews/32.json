@@ -1,0 +1,68 @@
+{
+  "questionKey": "fKcmN7jV5tjn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You can test your packaged app once before the deadline. Which combination of what you run, where you run it and how much you try best reveals something that the package lacks?",
+  "inferredObjective": "The player tests the real deliverable in an environment that matches the target, and not on a machine that already has the dependencies.",
+  "inferredConcept": "Test the shipped artifact in a clean environment, because a developer machine hides missing dependencies.",
+  "givenInformation": [
+    "The judges start the upload file on an empty machine.",
+    "The file was made from the project folder, and nobody started it yet.",
+    "There is time for one check.",
+    "Mia built her entry with the same course kit.",
+    "The goal is to find a missing part."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "It is the only check that uses both the real file and an empty machine, as the judges do. The laptop of Mia has the course kit, which can supply the part that the file lacks.",
+  "confidence": 0.9,
+  "decisiveClues": [
+    "The judges will start the upload file on an empty machine.",
+    "She built her own entry with the same course kit as you."
+  ],
+  "assumedKnowledge": [
+    "Installed tools and libraries on a development machine can hide a dependency that the package lacks."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The course kit on the laptop of Mia can supply a part that the upload file lacks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The missing part shows at the start or in the one feature that you try.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say that the app loads all its parts when it starts, or let the check on the online machine cover the same features as the others." }
+  ],
+  "otherReadings": [
+    { "reading": "The missing part is a file of your own project that only one feature uses. The laptop of Mia does not have it either, so a try of each feature finds it there.", "answer": "A", "removedByText": false, "resolvedBy": "State that the app loads all its parts at the start, so that one feature is enough to show a gap." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mia does not have your project files, so a try of each feature finds any project file that the AI left out, also one that only a late feature uses.", "assumptions": ["The missing part is not in the course kit.", "The part is needed only by some features."], "contradictsScenario": false, "standing": "edge-case", "reason": "It fails for every part that the shared kit supplies, and the setup points at that kit. It wins only for a project file that the one tried feature does not touch.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It repeats what the judges do: the same file on an empty machine.", "assumptions": ["A gap shows at the start or in the tried feature."], "contradictsScenario": false, "standing": "defensible", "reason": "No installed kit can hide a gap, and the start itself exercises the dependencies.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The empty machine shows which tools the project needs, and each feature is tried.", "assumptions": ["The upload file has the same content as the folder."], "contradictsScenario": true, "standing": "wrong", "reason": "The judges get the upload file. A part that the AI left out of it is still in the folder.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests the real file fully and costs no set-up time.", "assumptions": ["Your laptop has nothing that the file lacks."], "contradictsScenario": true, "standing": "wrong", "reason": "Your laptop has the kit and the project, so it hides the gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "upload file", "developerSays": "package, or build" },
+    { "quote": "empty online machine", "developerSays": "clean cloud VM" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Answer B tries \"one feature\" and answer A tries \"each feature\". A gap that only another feature uses passes check B, and check A finds it if the course kit does not contain the part. The text does not say when a missing part shows, so the player must guess that the start or one feature is enough.",
+      "recommendation": "Add one fact to the setup: the app loads all its parts when it starts."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"upload file\" and \"empty online machine\" are stiff words for a package and a clean cloud machine. One read is still enough.",
+      "recommendation": "Write \"package\" and \"clean cloud machine\"."
+    }
+  ],
+  "verdict": "reword"
+}

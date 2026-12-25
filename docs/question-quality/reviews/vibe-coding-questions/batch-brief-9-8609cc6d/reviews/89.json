@@ -1,0 +1,49 @@
+{
+  "questionKey": "riNVmiTZ/VXT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two lists are joined on a name that three people share. Does the average of the joined rows stay correct, go up or go down?",
+  "inferredObjective": "The player can predict that a join on a key that is not unique multiplies rows and moves an average toward the duplicated values.",
+  "inferredConcept": "Join fan-out: a key that is not unique duplicates rows and distorts aggregates",
+  "givenInformation": [
+    "Both lists have one row for each of the same 50 volunteers",
+    "Three volunteers have the same name and 60 hours each",
+    "The other 47 have different names and 40 hours each",
+    "Each hours row joins with every address row of the same name",
+    "The page averages the joined rows"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The three rows of Ana Silva become nine rows of 60 hours, and the other 47 rows stay single. The page shows about 43.2 in place of the true 41.2.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Three volunteers are named Ana Silva, and each of them worked 60 hours.",
+    "AI code joins each hours row with every address row that has the same name."
+  ],
+  "assumedKnowledge": [
+    "A join gives one row for each matching pair, so three rows on each side give nine",
+    "Additional copies of high values raise an average"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The average divides the hours of all joined rows by the number of joined rows", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code does not remove duplicate rows", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No value is invented, so each number in the average is a true number.", "assumptions": ["Each volunteer appears one time after the join"], "contradictsScenario": true, "standing": "wrong", "reason": "The hours are real, but those of the three Anas appear three times each.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Nine rows of 60 replace three, and the 40 hours keep their weight.", "assumptions": ["The average is over joined rows"], "contradictsScenario": false, "standing": "defensible", "reason": "The duplicated value is above the true average, so the result goes up.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A complete match means that the join loses nobody.", "assumptions": ["A join without losses is also without duplicates"], "contradictsScenario": true, "standing": "wrong", "reason": "No row is lost, but the shared name adds six rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The join gives 56 rows, and a larger divisor makes an average smaller.", "assumptions": ["The total of the hours stays the same"], "contradictsScenario": true, "standing": "wrong", "reason": "The six additional rows also add 360 hours to the total, so the average rises.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

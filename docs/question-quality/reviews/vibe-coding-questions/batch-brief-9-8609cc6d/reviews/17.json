@@ -1,0 +1,60 @@
+{
+  "questionKey": "y8OQoUw4BuBD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app works after an install of all dependencies, but it crashes with a missing package after an install of the runtime dependencies only. What is wrong in the dependency list?",
+  "inferredObjective": "The player can find a runtime package that is declared as a development dependency by comparing two installs.",
+  "inferredConcept": "A component that is needed at run time must be declared as a runtime dependency, or a production install fails.",
+  "givenInformation": [
+    "The app starts on your laptop",
+    "Ana and Ben have new laptops and the same files",
+    "The list has a group to run the app and a group only for developers",
+    "Ana installs both groups, and the app starts",
+    "Ben installs the first group only, with no install error, and the app stops with \"chart-kit is missing\""
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The only difference between Ana and Ben is the developer group. Ana has chart-kit and Ben does not, so the package is in that group although the app needs it to run.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Ana installs both groups, and the app starts.",
+    "so he installs the first group",
+    "the app stops with \"chart-kit is missing\""
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The new laptops had no copy of chart-kit before the install.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ana and Ben differ only in the groups that they install.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The app works on your laptop only because of a package that you installed by hand.", "answer": "D", "removedByText": true, "resolvedBy": "The words 'Ana installs both groups, and the app starts' on a new laptop remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The second group is the only thing that Ana has and Ben does not, so it brings chart-kit.", "assumptions": ["The app needs chart-kit to run"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the start for Ana, the clean install for Ben and the message.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app can report a package as missing when a path setting is absent.", "assumptions": ["Ana has the setting from another source"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana has the same files on a new laptop, and her app starts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An incompatible version can fail to load on a new machine.", "assumptions": ["The laptop of Ana can use the version"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana also has a new laptop, and her app starts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An undeclared package that the author installed by hand is a usual cause of this message.", "assumptions": ["Ana also has the package by hand"], "contradictsScenario": true, "standing": "wrong", "reason": "With an undeclared package, the app of Ana also fails.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "The project list", "developerSays": "The dependency list of the project" },
+    { "quote": "one to run the app, and one only for developers", "developerSays": "runtime dependencies and dev dependencies" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'The project list' stands in place of the usual term, the dependency list, which the text never gives. It first reads as a list of projects. A developer translates it, and 'one to run the app, and one only for developers', into runtime and dev dependencies. Three answers then build on 'The list'.",
+      "recommendation": "Write 'The dependency list has two groups of packages: runtime dependencies, and dev dependencies, which are only for developers.'"
+    }
+  ],
+  "verdict": "reword"
+}
