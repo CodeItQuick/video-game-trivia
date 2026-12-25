@@ -8,6 +8,7 @@ import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, cpSync } from 'nod
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { readBankFile } from '../../../../domain/scripts/read-bank.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..', '..', '..');
@@ -39,6 +40,24 @@ test('append writes the reference at the next index', () => {
     const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /team-member\.ts#101:key -> agile-01/);
+});
+
+test('append writes the format and the intent, and no reference for a question with no claim', () => {
+    const dir = scratchBank();
+    const batch = join(dir, 'batch.json');
+    const intent = {
+        learningObjective: 'Choose a survey.', requiredKnowledge: ["a team's survey", 'a "sample"'], evidenceClaimIds: [],
+        distractors: [{ optionId: 'a', isInvented: true }],
+    };
+    const drafted = { format: 'standard', setup: 'Run this:\n```\ngrep "C:\\dir" `ls`\n```', ...question, question: "A team's stem with an intent?", intent };
+    writeFileSync(batch, JSON.stringify([{ file: 'team-member.ts', question: drafted }]));
+
+    const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
+
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /team-member\.ts#101:key -> no claim/);
+    assert.deepEqual(readBankFile(join(dir, 'agile-questions/team-member.ts')).questions[100], drafted);
+    assert.equal(readFileSync(join(dir, 'agile.md'), 'utf8'), readFileSync(join(ROOT, 'docs/research/practice/agile.md'), 'utf8'));
 });
 
 test('append adds the comma that an old last element without one needs', () => {

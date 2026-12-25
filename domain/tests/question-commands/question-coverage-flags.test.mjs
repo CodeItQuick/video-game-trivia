@@ -4,6 +4,7 @@ import { placed } from '../../scripts/read-bank.mjs';
 
 const base = { question: 'What do you do next?', a: 'Ship it', b: 'Stop it', c: 'Test it', e: 'Rewrite it' };
 const flagsFor = (...raws) => flagsOf(placed('area-questions/mid.ts', raws));
+const inShop = file => placed(file, [base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
 
 describe('the incidental figures', () => {
     it('flags the size of a study that nothing uses', () => {
@@ -23,6 +24,8 @@ describe('the incidental figures', () => {
         ['a figure of a trial that the essential context names', { setup: 'In a trial, 30 of the deployments worked.', intent: { essentialContext: ['30 deployments worked'] } }],
         ['a figure that an answer uses', { setup: 'A benchmark gave the model 20 tasks.', c: 'Run the 20 tasks again' }],
         ['a year and a label only', { setup: 'In a 2025 study, group 2 had no tests.' }],
+        ['the number of a trial', { setup: 'In trial 1 the tool chose, and in trial 2 you chose. Who chooses in trial 3?' }],
+        ['a free trial', { setup: 'The free trial permits 40 runs.' }],
         ['a code review with a size', { setup: 'A code review read 40 lines.' }],
         ['an answer that the given figures decide', { setup: 'In a trial, 5 of 10 runs failed.', question: 'Of the 5 of 10, how many fail in 20?', a: '5', b: '20', c: '10', e: '1' }],
     ])('does not flag %s', (_, fields) => {
@@ -59,9 +62,13 @@ describe('the repeated scenarios', () => {
         expect(flagsFor(base, base).repeatedScenarios).toEqual([]);
     });
 
-    it('flags two questions that the mapping gives one scenario', () => {
-        const questions = placed('area-questions/mid.ts', [base, base]).map(one => ({ ...one, mapping: { scenarioId: 'area.goal.shop' } }));
+    it('flags two questions of one tier that the mapping gives one scenario', () => {
+        const questions = [...inShop('area-questions/mid.ts'), ...inShop('area-questions/mid.ts'), ...inShop('area-questions/staff.ts')];
 
-        expect(flagsOf(questions).repeatedScenarios.map(one => one.message)).toEqual(['2 questions have the scenario area.goal.shop']);
+        expect(flagsOf(questions).repeatedScenarios.map(one => one.message)).toEqual(['2 questions of one tier have the scenario area.goal.shop']);
+    });
+
+    it('does not flag one question in each of two tiers', () => {
+        expect(flagsOf([...inShop('area-questions/mid.ts'), ...inShop('area-questions/staff.ts')]).repeatedScenarios).toEqual([]);
     });
 });

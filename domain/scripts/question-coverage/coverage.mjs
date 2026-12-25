@@ -18,9 +18,10 @@ const keysOf = questions => questions.map(one => one.questionKey);
 
 /**
 The coverage of one bank. Each question has its `questionKey` and its `version`. A list of questions holds keys, and
-`places` gives the place of each key, so a later run can compare two results.
+`places` gives the place of each key, so a later run can compare two results. A part of a bank gives no
+`unusedScenarios`, because another file can hold the question of a scenario.
 */
-export function coverageOf(questions, { area, categories, assessmentTypes, catalogue, mapping }) {
+export function coverageOf(questions, { area, categories, assessmentTypes, catalogue, mapping, isWholeBank }) {
     const mapped = new Map((mapping ?? []).map(one => [one.questionKey, one]));
     const joined = questions.map(one => ({ ...one, mapping: mapped.get(one.questionKey), fileName: path.basename(one.file) }));
     const patternOf = new Map((catalogue?.scenarios ?? []).map(one => [one.id, one.pattern]));
@@ -46,7 +47,7 @@ export function coverageOf(questions, { area, categories, assessmentTypes, catal
         changedAfterMapping: keysOf(joined.filter(one => one.mapping && one.mapping.version !== one.version)),
         // Only an entry of a file that this run reads can be without a question.
         mappedWithoutQuestion: (mapping ?? []).filter(one => files.has(one.file) && !keys.has(one.questionKey)).map(one => one.questionKey),
-        unusedScenarios: (catalogue?.scenarios ?? []).map(one => one.id).filter(id => !used.has(id)),
+        unusedScenarios: isWholeBank ? (catalogue?.scenarios ?? []).map(one => one.id).filter(id => !used.has(id)) : undefined,
         warnings: Object.fromEntries(flags),
         places: Object.fromEntries(joined.map(one => [one.questionKey, `${one.fileName}#${one.index}`])),
     };

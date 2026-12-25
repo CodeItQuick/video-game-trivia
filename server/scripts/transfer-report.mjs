@@ -80,8 +80,14 @@ function readHistory(file) {
     const content = readJson(file);
     // A history with no such list did not record it, and that is not the same as an empty list.
     const optional = (list, fields) => content?.[list] === undefined ? undefined : rowsOf(file, content, list, fields);
+    const answers = rowsOf(file, content, 'answers', ANSWER_FIELDS);
+    // The report counts a second copy of a row as a repeat of the question.
+    const names = answers.map(({ playerId, sessionId, questionKey, answeredAt }) => JSON.stringify([playerId, sessionId, questionKey, answeredAt]));
+    const seen = new Set();
+    const twice = names.findIndex(name => seen.has(name) || !seen.add(name));
+    if (twice !== -1) {fail(`${file}: answers[${twice}] is there twice`);}
     return {
-        answers: rowsOf(file, content, 'answers', ANSWER_FIELDS),
+        answers,
         displays: optional('displays', DISPLAY_FIELDS),
         reports: optional('reports', REPORT_FIELDS),
     };

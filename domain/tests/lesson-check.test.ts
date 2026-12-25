@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { claimsWithoutLesson, lessonProblems, sentenceCount } from '../scripts/checks/lesson-check.js';
+import { claimsWithoutLesson, keyedQuestionCount, lessonProblems, sentenceCount } from '../scripts/checks/lesson-check.js';
 import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
@@ -508,6 +508,24 @@ describe('claimsWithoutLesson', () => {
     it('leaves out folklore, retired and other areas', () => {
         const claims = claimsWithoutLesson([], citations, 'a');
         expect(claims).toEqual(['a-1', 'a-2']);
+    });
+});
+
+describe('keyedQuestionCount', () => {
+    it('counts a question one time, and only for a key of the area of the lesson', () => {
+        const lesson = { ...valid, area: 'a', claimIds: ['a-1', 'a-2', 'a-3', 'b-1'] };
+
+        const count = keyedQuestionCount(lesson, citations);
+
+        expect(count).toBe(1);
+    });
+
+    it('is 0 for a lesson whose claims key no question', () => {
+        const lesson = { ...valid, area: 'a', claimIds: ['a-3', 'a-9'] };
+
+        const count = keyedQuestionCount(lesson, citations);
+
+        expect(count).toBe(0);
     });
 });
 

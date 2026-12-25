@@ -209,9 +209,10 @@ Rule QQ028. Each wrong answer of a new or changed question has a rationale, and 
 rationale is not the one of an old answer. A question with the same words keeps each
 rationale that it had in the base. QUIZ-1212. The old question is the one at the same
 position, because an author appends or writes over a question and never inserts one.
+`moved` holds the old questions of the other files, so they have no position here.
 */
-export function changedWithoutRationale(current: BankFile, base: RawQuestion[]): string[] {
-    const slotsInBase = new Map(base.map(raw => [wordsOf(raw), slotsWithRationale(raw)]));
+export function changedWithoutRationale(current: BankFile, base: RawQuestion[], moved: RawQuestion[] = []): string[] {
+    const slotsInBase = new Map([...base, ...moved].map(raw => [wordsOf(raw), slotsWithRationale(raw)]));
     const problems: string[] = [];
     for (const [index, { where, raw }] of placed([current]).entries()) {
         const needed = slotsInBase.get(wordsOf(raw)) ?? new Set<string>(WRONG_ANSWERS);

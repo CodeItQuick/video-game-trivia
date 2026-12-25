@@ -14,6 +14,8 @@ const COPIED = [
     'scripts/bank-history.mjs',
     'scripts/checks/question-check.ts',
     'scripts/checks/explanation-check.ts',
+    '../.claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs',
+    '../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs',
     'src/question.ts',
     'src/question-key.ts',
     'src/question-intent.ts',
@@ -48,8 +50,8 @@ export class CheckQuestionsRepository {
         writeFileSync(target, text);
     }
 
-    writeBank(questions: object[]): void {
-        this.write('domain/src/area-questions/rookie.ts', `export default ${JSON.stringify(questions)};\n`);
+    writeBank(questions: object[], tier = 'rookie'): void {
+        this.write(`domain/src/area-questions/${tier}.ts`, `export default ${JSON.stringify(questions)};\n`);
     }
 
     commit(): void {

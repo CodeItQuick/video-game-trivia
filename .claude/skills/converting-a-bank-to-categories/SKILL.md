@@ -273,7 +273,7 @@ node $S/level-answers.mjs domain/src/<area>-questions/<tier>.ts fixes.json --fro
 npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 0 changed, 0 removed, or stop
 ```
 
-`round.json` is an array of `{ file, claim, question }` and the append writes
+`round.json` is an array of `{ file, claim?, question }` and the append writes
 the `<file>#<index>:key` reference into the ledger itself, so the reference
 and the question cannot disagree. Run `answer-length-stats.mjs` on each tier
 file between the append and the levelling: E21 saw 17 to 35 flags a round on

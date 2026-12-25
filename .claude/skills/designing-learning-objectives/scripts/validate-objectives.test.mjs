@@ -193,6 +193,13 @@ for (const [name, changes, problem] of [
     });
 }
 
+test('a lesson example on a claim that is not evidence of the objective is a problem', () => {
+    const lessons = [{ id: 'quiet-faults', findings: [{ claimId: 'demo-02', aside: { heading: 'A Worked Example', text: 'One test passes.' } }] }];
+    const mapping = { ...mappingWith({}), lessons: [{ ...LESSON_LINK, exampleClaimId: 'demo-02' }] };
+
+    assert.deepEqual(lessonProblems(mapping, catalogueWith({}), lessons), ['lesson 1: demo-02 is not evidence of demo.check-it']);
+});
+
 test('a lesson link to an objective that its question does not have is a problem', () => {
     const other = { ...OBJECTIVE, id: 'demo.other', situations: [{ id: 'demo.other.first' }] };
     const mapping = { ...mappingWith({}), lessons: [{ ...LESSON_LINK, objectiveId: 'demo.other', scenarioId: 'demo.other.first' }] };
@@ -272,6 +279,15 @@ test('the command stops with a clear message for a file that is not JSON', () =>
 
     assert.equal(status, 1);
     assert.match(stderr, /cannot read .*devops\.json: /);
+});
+
+test('an unreadable file does not hide the problems of the next file', () => {
+    const { status, stdout, stderr } = run(join(scratch, 'no_such_area.json'), INVALID);
+
+    assert.equal(status, 1);
+    assert.match(stderr, /the area no_such_area has no ledger/);
+    assert.match(stdout, /has 1 situation\(s\), and 2 are necessary/);
+    assert.match(stdout, /\n2 catalogue\(s\) checked, 23 problem\(s\)\n$/);
 });
 
 test('the command stops with a clear message for an area with no ledger', () => {
