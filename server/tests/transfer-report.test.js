@@ -123,6 +123,16 @@ describe('transfer-report on a bad input', () => {
         expect(status).toBe(1);
     });
 
+    it('refuses an answer that is there twice, and names no player', () => {
+        const [first] = history.answers;
+
+        const { stderr, status } = run('--mapping', MAPPING, '--history', save(JSON.stringify({ answers: [first, first] })));
+
+        expect(stderr).toContain('answers[1] is there twice');
+        expect(stderr).not.toContain(first.playerId);
+        expect(status).toBe(1);
+    });
+
     it.each([
         { name: 'no source', given: ['--mapping', MAPPING], message: 'usage: transfer-report.mjs' },
         { name: 'two sources', given: ['--mapping', MAPPING, '--history', HISTORY, '--database'], message: 'usage: transfer-report.mjs' },

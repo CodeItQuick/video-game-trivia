@@ -9,13 +9,15 @@
 // It compares each whole bank with docs/question-quality/bank-baseline.json. `--save` writes that
 // file. Read the changes before you save them.
 //
+// A bank that misses a share of the technical depth gets a Warning.
+//
 // It exits 0 for each result, because the report is no gate. It exits 2 when it cannot run.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf } from './question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf, shareWarnings } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
@@ -39,6 +41,8 @@ const status = ({ statuses }, name) => statuses[name] ?? 0;
 
 const playerWords = ({ words }) => words.setup + words.question + words.answers;
 
+const shareText = (one, at) => depthSharesOf(one)[at].value ?? '-';
+
 const BANK_COLUMNS = {
     'bank': (_, name) => name.replace(/-questions$/, ''),
     'questions': one => one.questions,
@@ -51,6 +55,10 @@ const BANK_COLUMNS = {
     'no intent': one => one.withoutIntent,
     'blind review': one => one.withBlindReview,
     'approved': one => status(one, 'approved'),
+    '% knowledge': one => shareText(one, 0),
+    '% reasoning': one => shareText(one, 1),
+    '% recall': one => shareText(one, 2),
+    'in the shares': one => one.depth.stated,
 };
 
 const counted = (title, counts, whole) => table([[title, 'count', 'share'], ...Object.entries(counts).toSorted(([one], [two]) => one.localeCompare(two)).map(([name, count]) => [name, count, percent(count, whole)])]);
@@ -63,7 +71,7 @@ function targetText(title, now, before) {
     return table([[title, 'target', 'now', 'baseline'], ...now.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
 }
 
-function textOf({ total, dimensions, banks, reading, readingBefore, depth, depthBefore, changes, strongest }) {
+function textOf({ total, dimensions, banks, reading, readingBefore, depth, depthBefore, warnings, changes, strongest }) {
     const { questions, words, guesses } = total;
     return [
         table([
@@ -88,8 +96,14 @@ function textOf({ total, dimensions, banks, reading, readingBefore, depth, depth
         targetText('Technical depth', depth, depthBefore),
         table([['Words of a question', 'mean'], ...Object.entries(words).map(([name, count]) => [name, mean(count, questions)])]),
         table([Object.keys(BANK_COLUMNS), ...Object.entries(banks).map(([name, one]) => Object.values(BANK_COLUMNS).map(cellOf => cellOf(one, name, strongest)))]),
+        warningsText(warnings),
         changesText(changes),
     ].join('\n\n');
+}
+
+function warningsText(warnings) {
+    const lines = warnings.map(one => `Warning  ${one.bank}: ${one.value}${one.name}, and the target is ${one.target}. ${one.questions} question(s) state their depth`);
+    return lines.length > 0 ? lines.join('\n') : 'No bank misses a share of the technical depth. A bank with no stated depth has no share.';
 }
 
 function changesText(changes) {
@@ -147,6 +161,7 @@ async function main() {
         total, dimensions: dimensionsOf(reviews.questions), banks, strongest,
         reading: readingOf(total), readingBefore: readingOf(before),
         depth: depthSharesOf(total), depthBefore: depthSharesOf(before),
+        warnings: shareWarnings(banks),
         changes: compared?.changes,
     };
     console.log(values.json ? JSON.stringify(result, undefined, 2) : textOf(result));

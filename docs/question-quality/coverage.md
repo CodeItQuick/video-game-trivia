@@ -30,9 +30,11 @@ Below the tables, the command lists these questions and scenarios:
 
 - The questions with no intent.
 - The questions with no objective.
-- The mapped questions whose words changed after the mapping.
+- The mapped questions whose question sentence or answers changed after the mapping. A change of the setup alone is not in this
+  list, because a version does not hold the setup (ADR 0006).
 - The mapped keys that the bank does not hold.
-- The scenarios of the catalogue with no question.
+- The scenarios of the catalogue with no question, when the target is a whole bank. Another file can hold a scenario that
+  one file does not use.
 
 The text shows ten places of each list. The JSON holds each key, and `places` gives the place of a key.
 
@@ -45,7 +47,7 @@ The two parts are separate, because they have different sources.
 | Warning | It names |
 |---|---|
 | Repeated templates | Five or more questions, or setups, with the same first four words. In a bank of more than 400 questions, the limit is one percent |
-| Repeated scenarios | Questions with the same `scenarioId`, or setups that share 40 percent of their words |
+| Repeated scenarios | Questions of one tier with the same `scenarioId`, or setups that share 40 percent of their words |
 | Incidental figures | A setup that names a study and gives a figure that nothing uses, or numeric answers with no figure in the setup |
 
 A number is not a defect. The command does not flag a figure that the question, an answer or `essentialContext`
@@ -68,7 +70,7 @@ node domain/scripts/question-coverage.mjs domain/src/vibe-coding-questions --che
 The command exits 0 when the file equals the run. It exits 1 when the file differs, and it names each part that
 differs.
 
-QUIZ-1331 saved the baseline with the catalogue and the first mapped question, so 399 of the 400 questions are unmapped.
+QUIZ-1351 saved the baseline after E105 replaced the bank. Each of the 400 questions has a mapping, and each scenario has a question.
 When the mapping, the catalogue or the bank changes, `--check` exits 1. First read the new report. Then save the
 baseline again:
 

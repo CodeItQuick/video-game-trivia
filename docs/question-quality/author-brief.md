@@ -126,7 +126,7 @@ When you hesitate between two angles, take the simplest question that practices 
 ## Output
 
 Write `<DRAFT>`: `const questions = [ ... ]; export default questions;` with the questions in the order of the
-positions, in the style of `junior.ts`. Put the comment `// position N` before each one. Then run this in
+positions, in the style of `junior.ts`. Put the comment `// position N <situation id>` before each one, with nothing after the id. Then run this in
 `<ROOT>` and correct each Error and each Warning that is about your words:
 
 `node domain/scripts/question-rules.mjs <DRAFT>`

@@ -61,6 +61,18 @@ describe('node domain/scripts/question-coverage.mjs', { timeout: 60_000 }, () =>
         });
     });
 
+    it('lists no unused scenario for one file of a bank, because another file can hold it', () => {
+        writeCatalogue([objective]);
+        repository.writeBank([{ ...legacy, question: 'Which other one?' }], `${BANK}/staff.ts`);
+        const one = path.join(repository.root, FILE);
+
+        const { stdout } = repository.run(COMMAND, one, '--objectives', 'objectives');
+        const { stdout: json } = repository.run(COMMAND, one, '--objectives', 'objectives', '--json');
+
+        expect(stdout).toContain('Mapped, but not in the bank: 0\n\nWARNINGS');
+        expect(JSON.parse(json).banks[BANK]).not.toHaveProperty('unusedScenarios');
+    });
+
     it('prints the warnings apart from the review findings, and says that no review exists', () => {
         const { status, stdout } = run('empty');
 

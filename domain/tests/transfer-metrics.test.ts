@@ -102,6 +102,13 @@ describe('transferReport on first attempts and repeats', () => {
         expect(sameQuestionRepeats.exclusions).toEqual({ 'not-a-repeat': 1 });
     });
 
+    it('takes the time of a repeat from the last of the earlier answers', () => {
+        const { sameQuestionRepeats } = measuresOf(right(NOON, DEMO), right(ONE_MINUTE_LATER, DEMO), right(ONE_DAY_LATER, DEMO));
+
+        // One minute after the first answer, and then one day less one minute after the second.
+        expect(sameQuestionRepeats.elapsed).toEqual({ shortestMs: 60_000, medianMs: 60_000, longestMs: 86_340_000, sample: 2 });
+    });
+
     it('counts no first attempt on a question from before the history', () => {
         const earlier = wrong(NOON, { ...DEMO, source: 'earlier', chosenAnswer: absent, answerOrder: undefined, questionText: '' });
         const { firstAttempts } = measuresOf(earlier, right(ONE_MINUTE_LATER, DEMO));
@@ -158,11 +165,26 @@ describe('transferReport on each question', () => {
             confusionPer100: { value: 50, sample: 2, isEnough: false },
             abandonRate: { value: 0.5, sample: 2, isEnough: false },
             distractors: [
-                { answer: 'Add a log', share: 0, isRare: false },
-                { answer: 'Ship it', share: 1, isRare: false },
-                { answer: 'Ask the author', share: 0, isRare: false },
+                { answer: 'Add a log', share: 0, sample: 1, isRare: false },
+                { answer: 'Ship it', share: 1, sample: 1, isRare: false },
+                { answer: 'Ask the author', share: 0, sample: 1, isRare: false },
             ],
         }]);
+    });
+
+    // Ann is the first player of the history, so her answers come first when the report groups the players.
+    it('gives the wrong answers of the newest wording, whatever the player', () => {
+        const mapping = [
+            { ...MAPPING[4], version: 'xsPUfn9aE1bU' },
+            { ...MAPPING[4], version: 'ubvL6DG2CH4q' },
+        ];
+        const oldWording = wrong(ONE_MINUTE_LATER, { ...RECIPE, playerId: 'bob' });
+        const newWording = wrong(ONE_DAY_LATER, { ...RECIPE, chosenAnswer: 'Ship it now', answerOrder: ['Ship it now', KEY, 'Add a log', 'Ask the author'] });
+
+        const { questions } = transferReport(mapping, { answers: [right(NOON, RECIPE), oldWording, newWording] });
+
+        expect(questions[0]?.answers).toBe(3);
+        expect(questions[0]?.distractors?.map(distractor => distractor.answer)).toEqual(['Ship it now', 'Add a log', 'Ask the author']);
     });
 
     it('gives no value to a question that nobody answered', () => {
@@ -188,6 +210,11 @@ describe('transferReport on the mapping', () => {
         const { objectives } = transferReport(MAPPING, { answers: [wrong(NOON, DEMO), right(NOON, RECIPE)] });
         const samples = objectives.map(({ objectiveId, firstAttempts }) => [objectiveId, firstAttempts.accuracy.value]);
         expect(samples).toEqual([['verify', 0], ['split', 1]]);
+    });
+
+    it('refuses a question with two objectives', () => {
+        const mapping = [MAPPING[0], { ...MAPPING[1], objectiveId: 'split' }];
+        expect(() => transferReport(mapping, { answers: [] })).toThrow('two objectives or two scenarios to the question 2+TGoCEsx7fr');
     });
 
     it('refuses a question with two scenarios', () => {

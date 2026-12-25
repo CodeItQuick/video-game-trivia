@@ -65,10 +65,10 @@ That is about 55,000 tokens for each question, and 4 hours and 20 minutes. The w
 
 ## Accepted flags
 
-- The comparison of the objectives says that the form helps a guess in `senior.ts#20`, `senior.ts#39`, `senior.ts#74`,
+- The comparison of the objectives says that the form helps a guess in `junior.ts#57`, `senior.ts#20`, `senior.ts#39`, `senior.ts#74`,
   `staff.ts#53` and `staff.ts#83`. Each blind review gave `keep`.
 - QQ033 prints a Review note for keys that the player calculates, because the number is not in the ledger.
-- Three questions have a type that does not fit, because of a rule (QUIZ-1335).
+- Four questions have a type that does not fit: `junior.ts#22`, `junior.ts#91`, `mid.ts#54` and `mid.ts#87` (QUIZ-1335).
 
 ## The sampled run
 

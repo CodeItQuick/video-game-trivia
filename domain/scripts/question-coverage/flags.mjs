@@ -16,10 +16,10 @@ const FEWEST_WORDS = 6;
 const FILLERS = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'at', 'for', 'with', 'from', 'by', 'as', 'it', 'its', 'is', 'are', 'was', 'that', 'this', 'your', 'you', 'they', 'their', 'one', 'two', 'each']);
 // A whole token such as "2025", "99.4" or "1,000", and not "GPT-4o" or "24-hour".
 const FIGURE = /^\d[\d.,]*$/;
-const LABEL = /\b(?:bug|group|level|part|phase|round|set|step|task|version) \d+\b/gi;
+const LABEL = /\b(?:bug|group|level|part|phase|round|set|step|task|trial|version) \d+\b/gi;
 const YEAR = /^(?:19|20)\d\d$/;
-// "In a trial" and "a 2025 review" name a source. A code review and paper receipts do not.
-const SOURCE = /\b(?:study|studies|surveys?|experiments?|trials?|benchmarks?|meta-analysis|researchers)\b/i;
+// "In a trial" and "a 2025 review" name a source. A free trial, a code review and paper receipts do not.
+const SOURCE = /\b(?:study|studies|surveys?|experiments?|(?<!free )trials?|benchmarks?|meta-analysis|researchers)\b/i;
 const REVIEW_OF_SOURCES = /\b\d{4} (?:review|analysis|audit|paper)\b|\breview of \d/i;
 
 const contentWords = text => new Set((text.toLowerCase().match(/[a-z]+/g) ?? []).filter(word => !FILLERS.has(word)));
@@ -63,10 +63,14 @@ function similarScenarios(questions) {
     }));
 }
 
+/**
+The questions of one tier with the same scenario. Each tier uses a scenario one time, so a question in another tier is no repeat.
+*/
 function mappedScenarios(questions) {
-    const groups = Map.groupBy(questions.filter(one => one.mapping), one => one.mapping.scenarioId);
-    return [...groups].filter(([, group]) => group.length > 1)
-        .map(([scenarioId, group]) => ({ message: `${group.length} questions have the scenario ${scenarioId}`, questions: group }));
+    const tiers = Map.groupBy(questions.filter(one => one.mapping), one => one.file).values().toArray();
+    return tiers.flatMap(tier => [...Map.groupBy(tier, one => one.mapping.scenarioId)])
+        .filter(([, group]) => group.length > 1)
+        .map(([scenarioId, group]) => ({ message: `${group.length} questions of one tier have the scenario ${scenarioId}`, questions: group }));
 }
 
 /**

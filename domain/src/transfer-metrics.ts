@@ -284,6 +284,8 @@ export function transferReport(mapping: readonly MappedQuestion[], history: Hist
         if (own) {own.push(event);} else {byPlayer.set(event.playerId, [event]);}
     }
     const attempts = Array.from(byPlayer.values(), events => attemptsOf(events, places)).flat();
+    // The wrong answers of a question are those of its last answer, so the players must not stay one after the other.
+    attempts.sort((one, two) => timeOf(one.event) - timeOf(two.event));
     const objectiveIds = [...new Set(mapping.map(question => question.objectiveId))];
     return {
         delayedAfterMs: DELAYED_AFTER_MS,

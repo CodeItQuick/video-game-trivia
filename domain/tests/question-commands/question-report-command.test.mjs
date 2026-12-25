@@ -35,6 +35,15 @@ describe('node domain/scripts/question-report.mjs', { timeout: 60_000 }, () => {
         expect(stdout).toContain('Not compared with the baseline');
     });
 
+    it('warns for a bank below a share, and exits 0', () => {
+        repository.writeBank([{ ...clean, intent: { needsSoftwareKnowledge: false, reasoning: 'apply' } }, clean]);
+
+        const { status, stdout } = repository.run(COMMAND, 'domain/src/area-questions');
+
+        expect(stdout).toContain('Warning  area-questions: 0% that needs software knowledge, and the target is 70 or more. 1 question(s) state their depth');
+        expect(status).toBe(0);
+    });
+
     it('compares a whole bank when another target is one file', () => {
         const bank = path.join(import.meta.dirname, '../../src/devops-questions');
 

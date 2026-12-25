@@ -77,8 +77,9 @@ scenario counts as new. Give a near-copy of a question the key of that question,
 
 ## Each question
 
-`questions` has one row for each mapped key: the median active time, the reports of confusion for each 100 displays, the share of
-displays with no answer, and the share of each wrong answer. The time and the wrong answers come from the mapped versions
+`questions` has one row for each mapped key: the median active time, the reports of confusion for each 100 exposures, the share
+of displays with no answer, and the share of each wrong answer with its `sample`. An exposure is a sitting with a display or an
+answer of the question. The time and the wrong answers come from the mapped versions
 only. A display and a report store no version, so the other two numbers cover all versions of the key.
 
 ## A measure with no value

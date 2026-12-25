@@ -149,12 +149,37 @@ describe('explanationStatuses', () => {
         expect(Object.fromEntries(statuses)).toEqual({ one: 'revise', two: 'blocked' });
     });
 
-    it('reads an approval of an older brief, which counts for the text that it read', () => {
+    it('keeps the approval of an older brief for a reader that names no version', () => {
+        record('bank/1', [{ explanationKey: 'one', promptVersion: 'explanation-brief-1', status: 'approved' }]);
+
+        const statuses = explanationStatuses(root);
+
+        expect(Object.fromEntries(statuses)).toEqual({ one: 'approved' });
+    });
+
+    it.each([
+        ['an approval of the present brief', 'explanation-brief-2', 'approved', 'approved'],
+        ['a second approval of the older brief', 'explanation-brief-1', 'approved', 'approved by an older brief'],
+        ['a rejection', 'explanation-brief-1', 'blocked', 'blocked'],
+    ])('joins an approval of an older brief with %s, in each order', (_, promptVersion, status, expected) => {
+        const older = { promptVersion: 'explanation-brief-1', status: 'approved' };
+        record('bank/1', [{ explanationKey: 'one', ...older }, { explanationKey: 'two', promptVersion, status }]);
+        record('bank/2', [{ explanationKey: 'one', promptVersion, status }, { explanationKey: 'two', ...older }]);
+
+        const statuses = explanationStatuses(root, 'explanation-brief-2');
+
+        expect(Object.fromEntries(statuses)).toEqual({ one: expected, two: expected });
+    });
+
+    it('takes an approval of an older brief for an unchanged question, and not for a new one', () => {
         record('bank/1', [{ explanationKey: 'WElZYCeEEyhD', promptVersion: 'explanation-brief-1', status: 'approved' }]);
+        const statuses = explanationStatuses(root, 'explanation-brief-2');
 
-        const problems = explanationProblems({ file: FILE, questions: [explained] }, [], explanationStatuses(root));
+        const ofUnchanged = explanationProblems({ file: FILE, questions: [explained] }, [explained], statuses);
+        const ofNew = explanationProblems({ file: FILE, questions: [explained] }, [], statuses);
 
-        expect(problems).toEqual([]);
+        expect(ofUnchanged).toEqual([]);
+        expect(ofNew).toEqual(['QQ031 x-questions/a.ts #1: an older brief approved the explanation, and a new or changed question needs the present brief. Run the explanation review of reviewing-question-clarity']);
     });
 
     it('gives no approval of an older brief to a question that changed', () => {

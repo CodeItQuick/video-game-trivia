@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf } from '../../scripts/question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf, shareWarnings } from '../../scripts/question-report/measure.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const typed = { setup: 'You wait.', question: 'Which one?', a: 'one', b: 'two', c: 'the third one', e: 'four', explanation: 'It is third.', intent: { assessmentType: 'diagnosis' } };
@@ -87,6 +87,32 @@ describe('depthSharesOf', () => {
 
     it('gives nothing for a baseline from before the counts existed', () => {
         expect(depthSharesOf({ questions: 2 })).toEqual([]);
+    });
+});
+
+const times = (count, question) => Array.from({ length: count }, () => question);
+
+describe('shareWarnings', () => {
+    it('names each share that a bank misses, with the number of questions behind it', () => {
+        const bank = measured([...times(3, asks(true, 'recall')), ...times(3, asks(false, 'apply')), plain]);
+
+        expect(shareWarnings({ 'area-questions': bank })).toEqual([
+            { bank: 'area-questions', name: '% that needs software knowledge', target: '70 or more', value: 50, questions: 6 },
+            { bank: 'area-questions', name: '% that applies, analyzes or evaluates', target: '60 or more', value: 50, questions: 6 },
+            { bank: 'area-questions', name: '% that asks only for recall', target: '20 or less', value: 50, questions: 6 },
+        ]);
+    });
+
+    it('gives no warning for a bank at the target, and none for a bank with no stated depth', () => {
+        const atTarget = measured([...times(5, asks(true, 'apply')), ...times(2, asks(true, 'recall')), ...times(3, asks(false, 'analyze'))]);
+
+        expect(shareWarnings({ 'one-questions': atTarget, 'two-questions': measured([plain]) })).toEqual([]);
+    });
+
+    it('warns for a share that is below the target and prints as the target', () => {
+        const bank = measured([...times(1399, asks(true, 'apply')), ...times(600, asks(false, 'apply')), asks(false, 'analyze'), asks(true, 'apply')]);
+
+        expect(shareWarnings({ 'area-questions': bank })).toMatchObject([{ name: '% that needs software knowledge', value: 70, questions: 2001 }]);
     });
 });
 

@@ -210,6 +210,8 @@ function transferReport(mapping, history) {
         }
     }
     const attempts = Array.from(byPlayer.values(), events => attemptsOf(events, places)).flat();
+    // The wrong answers of a question are those of its last answer, so the players must not stay one after the other.
+    attempts.sort((one, two) => (0, answer_history_js_1.timeOf)(one.event) - (0, answer_history_js_1.timeOf)(two.event));
     const objectiveIds = [...new Set(mapping.map(question => question.objectiveId))];
     return {
         delayedAfterMs: exports.DELAYED_AFTER_MS,

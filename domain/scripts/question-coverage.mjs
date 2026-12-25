@@ -50,7 +50,9 @@ function categoriesOf(bank) {
 function coverageOfBank(bank, questions, folder) {
     const area = bank.replace(/-questions$/, '').replaceAll('-', '_');
     const keyed = questions.map(one => ({ ...one, questionKey: questionKey(asQuestion(one.raw)), version: textKey(asQuestion(one.raw)) }));
-    return coverageOf(keyed, { area, categories: categoriesOf(bank), assessmentTypes: ASSESSMENT_TYPES, ...readObjectives(folder, area) });
+    const every = readBanks(path.dirname(questions[0].file)).banks.flatMap(one => one.questions);
+    const isWholeBank = every.length === questions.length;
+    return coverageOf(keyed, { area, isWholeBank, categories: categoriesOf(bank), assessmentTypes: ASSESSMENT_TYPES, ...readObjectives(folder, area) });
 }
 
 const MISSING = { objective: '(unmapped)', category: '(no declared category)', tier: '(none)', assessmentType: '(no type)', scenarioPattern: '(no known pattern)' };
@@ -83,7 +85,7 @@ function bankText([bank, result]) {
         ['Unmapped', result.unmapped],
         ['Changed after the mapping', result.changedAfterMapping],
         ['Mapped, but not in the bank', result.mappedWithoutQuestion],
-        ['Scenarios with no question', result.unusedScenarios],
+        ...(result.unusedScenarios ? [['Scenarios with no question', result.unusedScenarios]] : []),
     ];
     return [
         `${bank}: ${result.questions} question(s). Catalogue: ${result.hasCatalogue ? 'yes' : 'none'}. Mapping: ${result.hasMapping ? 'yes' : 'none'}`,
