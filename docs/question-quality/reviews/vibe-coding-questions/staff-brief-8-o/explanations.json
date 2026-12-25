@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "explanationKey": "KlQfdMNVsZW9",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "correctAnswer": "The tool writes it at table 1, and the people write it at table 2",
+      "wrongAnswers": {
+        "a": "The tool writes it at table 1 and also at table 2",
+        "b": "The people write it at table 1 and also at table 2",
+        "e": "The people write it at table 1, and the tool writes it at table 2"
+      },
+      "explanation": "A complete list tells you when the product is correct, but it does not tell you why a person is building it. At table 1 the aim is the product, and at table 2 the aim is to practice code repair. The customer accepts each label that meets the rules, so the tool can correct it alone before the deadline. At table 2, a broken rule is a chance to practice. A tool that corrects everything takes that chance away. People at both tables cost the professionals time and give the customer nothing extra. A plan with people at table 1 and the tool at table 2 helps the novices finish fast, which is not their aim. The 2026 survey asked 162 vibe coders why they use such tools, and the two aims fit its groups. It did not measure who learns more, and a novice can also want to learn how to direct the tool. So ask your own novices too. Next time, ask what each person wants from the work before you let the tool run alone.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    }
+  ]
+}

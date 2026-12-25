@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a decision between a stop and one more attempt, and both decide it by the new information from the last attempt. \"What the last attempt showed\" and \"the presence of new information\" name the same clue, which is the error text with units.txt. The answers are actions with reasons, so practical application fits. The setup gives the study result, the small size of the task and the exceptions of the guide, so the player needs no hidden number. Each wrong answer has a reason that the stated facts can reject.",
+      "flags": []
+    }
+  ]
+}

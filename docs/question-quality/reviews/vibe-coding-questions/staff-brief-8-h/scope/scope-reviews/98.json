@@ -1,0 +1,100 @@
+{
+  "questionKey": "HNXyeXjJ1Ar4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"New developers without accessibility training\".",
+      "inEvidence": "Developers without accessibility training, with 20 novice developers in the 2025 study.",
+      "standing": "match",
+      "explanation": "The zoo developers have the same two properties as the studied group: new, and without the training.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant inserts a placeholder text with a note to replace it.",
+      "inEvidence": "Developers skip suggested manual steps, \"such as replacing placeholder alt text\".",
+      "standing": "match",
+      "explanation": "The scenario uses the exact example of the claim. The period of texts written by hand is an added detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of pictures that the checker reports, and the number of useful texts.",
+      "inEvidence": "Skipped manual steps after a suggestion of the assistant.",
+      "standing": "match",
+      "explanation": "The claim supplies the skipped step. The two counts follow from the setup: each picture has some text, so the checker reports fewer, and most texts stay placeholders, so fewer than 70 are useful.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Skipped replacements leave placeholder texts in the pages.",
+      "inEvidence": "Developers \"skip the manual steps it suggests\".",
+      "standing": "match",
+      "explanation": "The step from a skipped replacement to a useless text is direct and does not reverse the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a 2025 study, novice developers skipped manual steps\".",
+      "inEvidence": "GitHub Copilot, 16 and 20 developers, one research group.",
+      "standing": "match",
+      "explanation": "The small sample and the single tool are not named, but the question makes the skipping a condition, so the answer does not rest on how common it is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"If the zoo developers skip the replacement for most pictures, what do you expect\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The word \"if\" keeps the behavior open, and only the arithmetic after it is stated firmly.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Placeholders that nobody replaces lower the reports and the useful texts.",
+      "inEvidence": "Developers skipped the replacement of placeholder alt text.",
+      "severity": "none",
+      "explanation": "The effect follows from how the checker counts and from the given numbers. It is not presented as a measured effect of assistants.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The outcome for one zoo team.",
+      "inEvidence": "Behavior of small groups of developers.",
+      "severity": "none",
+      "explanation": "The team is not said to behave like the group. The question sets that behavior with \"if\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The study sentence says that novices \"skipped manual steps\".",
+      "inEvidence": "They \"skip the manual steps it suggests\".",
+      "severity": "none",
+      "explanation": "The sentence has the same strength as the claim and does not say that all novices skip all steps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An expected count for the next 100 pictures.",
+      "inEvidence": "Studies of developers, not scores of systems.",
+      "severity": "none",
+      "explanation": "The question predicts two counts and explains no failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI assistant and new developers.",
+      "inEvidence": "GitHub Copilot with novice developers.",
+      "severity": "none",
+      "explanation": "The people are of the studied kind, and the behavior of this assistant is a stated fact of the case. No rule for all assistants or for experienced developers follows.",
+      "suggestedFix": ""
+    }
+  ]
+}

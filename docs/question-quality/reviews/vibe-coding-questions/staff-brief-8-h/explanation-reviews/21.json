@@ -1,0 +1,26 @@
+{
+  "explanationKey": "aZXEOwGhwtJ5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A description of a habit shows that people do something. It does not show that the habit works better than another one, because nobody counted the successes.",
+    "situation": "A usage log shows that most customers export their reports to a spreadsheet. A product manager wants to remove the report screen, because \"the export serves customers better\". The log has no data on finished tasks or errors.",
+    "action": "Do not remove the screen on this basis. The log supports only the statement that customers export. Measure how many customers finish their task with each way before the decision.",
+    "difference": "The task is a decision to remove a product feature, not the review of a citation in a plan. The deciding fact is that a log has no task results, not that a study of analysts made no comparison.",
+    "stopsWhere": "When the question is only what people do, for example which button to keep easy to find, a record of habits is the correct evidence. The principle then gives no reason to reject it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the study \"cannot say which check finds more wrong results\", and this is the claim in the marked sentence.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the known total, the two apps, the final number and the weight of one delivery. The player sees each of them, and the text names them by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the design of the study: it recorded how analysts checked and did not measure how well each check works.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the sentence on two apps, it says that the analysts used values that they already knew, and that \"a second app gives a new value\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It keeps the good advice apart from the study: the advice is good because a known total \"does not come from the apps\", not because the study measured it. The statement that no comparison was made agrees with a qualitative record of habits.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 22 analysts and the small sample. The main limit, that the study only describes behavior, is the center of the text.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask if a source \"counted successes or only described a habit\" before a citation.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the study recorded the checks, and it names both checks. The explanation needs no new fact about the food bank.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the behavior of the analysts. It explains only what a record of behavior can support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, \"A record of what people do does not measure how well it works\". The second gives the deciding fact, that this study recorded how analysts checked.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The line between a habit and a measured success also decides what a usage log can prove before a team removes a feature.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "T1fuo3pilIix",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that a study of the style of AI explanations supports no conclusion about the facts in a message. The written objective is less exact in its words, but it names the same limit. The setup shows the result and the player picks the missing comparison, so evidence interpretation fits, and no hidden result is necessary.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3Yu83bxAes8G",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If the expected result of a test comes from the program itself, the test guards what the program did, right or wrong.",
+    "situation": "A team rewrites a payroll program in a new language. It compares the new results with the results of the old program for 200 employees, and all are equal. The tax law changed in January, and nobody knows if the old program follows the new law. The manager wants to announce that the new program obeys the law.",
+    "action": "Do not announce it. The equal results show only that both programs do the same. Calculate some salaries by hand from the new law and compare the program with those.",
+    "difference": "The task is to decide what a set of passes permits a person to claim, and not to predict a test after a repair. The deciding fact is a changed law that the old results possibly ignore.",
+    "stopsWhere": "It gives the wrong push when the goal is to keep the behavior exactly as it is, for example in a cleanup of code. Then the recorded output of the program is the right expected result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the saved picture shows the entry, the new one does not, and \"the test fails although the app is now correct\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first run, the saved picture, the repair and the buttons all come from the displayed text, and no answer is named by its place.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It tells why the old picture has the entry (\"pressed Delete while the button did nothing\") and why the comparison now finds a difference.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who expected a pass because Delete works, it says that the test \"does not know what Delete must do\" and only compares two pictures.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text makes no reference to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim stands behind the question, so no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look at the expected result of a generated test and to ask if it is the wanted result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the picture is of the page, that it comes from the first run, and that Delete did nothing when the tool wrote the test.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the behavior of a picture test, which is knowledge of software, and no finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A test that takes its expected result from the app can protect a fault\", and then gives the deciding fact about the first run with the dead button.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about an expected result that comes from the program decides what equal payroll results can prove after a change of the law.", "suggestedFix": "" }
+  ]
+}

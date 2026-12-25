@@ -1,0 +1,54 @@
+{
+  "questionKey": "iV3cD+x16XL7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The manager released the program whose builder had no worries, and it had a silent and costly fault. Why was the worry of a builder a bad signal?",
+  "inferredObjective": "The player knows that the confidence of a builder reflects only visible faults, so it cannot stand in for a check.",
+  "givenInformation": [
+    "The first builder worries because he sees wrong colors.",
+    "The second builder does not worry, and only his program was released.",
+    "His program leaves out rows of an order with no message.",
+    "The fault became known weeks later, through empty shelves."
+  ],
+  "explanationOnly": [
+    "Published reports say that most such builders call their results fast but flawed."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The wrong colors were visible, so they caused a worry. The missing rows gave no message, so the second builder had nothing to report.",
+  "confidence": 0.95,
+  "inferredConcept": "An absence of concern is not evidence of an absence of faults, because silent failures raise no concern.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "because his program shows some colors wrong",
+    "it leaves out some rows of an order, with no message",
+    "Weeks later"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The second builder did not know about the missing rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The manager used the worry as the only criterion for release.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A question about worries collects only what the builders already saw, and the silent fault was not seen.", "assumptions": ["The builder did not see the fault."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both replies and the wrong choice from the visible and the silent fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One builder worried about a color, and the other did not worry about orders.", "assumptions": ["The second builder knew about the missing rows and accepted them."], "contradictsScenario": true, "standing": "wrong", "reason": "The fault gave no message and surfaced weeks later, so nobody weighed it against a color.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The second builder was too confident, and overconfidence is common.", "assumptions": ["Most builders are like the second one."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that most builders call their own results flawed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two people gave opposite replies to one question, so their standards seem different.", "assumptions": ["Both programs had the same fault."], "contradictsScenario": true, "standing": "wrong", "reason": "One fault was wrong colors and the other was missing rows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "more harmful", "decidedBy": "The effect of each fault: missing paint orders against wrong colors on a screen.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "\"Builders can worry only about faults that they notice\" is too strong. A builder can also worry because he did not test a part. No other answer gains from this, so the choice stays clear.",
+      "recommendation": "Limit the claim to the case, for example that the second builder did not notice his fault."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,114 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A vet checked the data storage and a developer checked the order of sick animals. Both gave high ratings while each part had a serious fault. What about the test arrangement explains this?",
+  "inferredObjective": "The player can see that a sincere high rating is weak evidence when the tester lacks the knowledge to notice the faults of the part under test.",
+  "givenInformation": [
+    "One part orders animals by sickness, and the other stores phone numbers",
+    "Only the vet can judge how sick an animal is",
+    "The vet tested the storage, and the developer tested the order",
+    "Each test took a full day, and both ratings were honest",
+    "Both faults were present for the whole day",
+    "Non-coders and professional developers rate software alike but differ in their capacity to check it"
+  ],
+  "explanationOnly": [
+    "The year of the survey",
+    "The use of an AI tool to build the app"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The developer cannot see that the cow at the end is the sickest animal, and the vet is not equipped to find open access to stored numbers. With a swap, each of them has the knowledge that reveals the fault.",
+  "confidence": 0.95,
+  "inferredConcept": "Assign a check to the person whose expertise lets them recognize a failure in that area.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "only the vet can judge how sick an animal is",
+    "the vet tests the storage and the developer tests the order",
+    "their capacity to check it differed"
+  ],
+  "assumedKnowledge": [
+    "A developer is better able than a non-coder to find open access to stored data"
+  ],
+  "assumptions": [
+    {
+      "text": "The developer cannot recognize a wrong order of sick animals",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The vet does not know how to check who can open stored numbers, and the developer does",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The two people use the rating scale in different ways, so the ratings hide what they saw",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The survey sentence says that the two groups rated alike and that the capacity to check differed"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A vet and a developer value different things, so equal numbers do not need to mean equal quality.",
+      "assumptions": ["A tester saw a fault and still gave nine because of a personal standard"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A difference in scale does not explain why neither tester reported a serious fault. The mismatch of knowledge does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Security faults often stay hidden in a short test, and one day is short.",
+      "assumptions": ["The faults did not occur during the test"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both faults were present \"All that day\", so more time was not the need.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The swap for fresh eyes gave the medical order to the person without medical knowledge and the data protection to the person without software knowledge.",
+      "assumptions": ["The developer knows how to check access to data"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both missed faults and both honest ratings from the stated assignment.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Separate tests of parts often miss faults at the connection, and here nobody tested the whole app.",
+      "assumptions": ["The faults come from the connection of the two parts"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The wrong order is inside the order part, and the open numbers are inside the storage part.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "Which cause accounts for both missed faults and both honest ratings under the stated facts",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"to meet the fault in the part\" is an unusual phrase for the discovery of a fault, although the sense is clear.",
+      "recommendation": "Write \"to find the fault in that part\"."
+    }
+  ],
+  "verdict": "keep"
+}

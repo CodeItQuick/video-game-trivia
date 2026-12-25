@@ -1,0 +1,100 @@
+{
+  "questionKey": "ehlVV1fakbLl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI tool that builds a club app, with the rate of Claude Opus 4.6 as its assumed chance.",
+      "inEvidence": "Claude Opus 4.6 in ViBench, one of four 2026 benchmarks.",
+      "standing": "match",
+      "explanation": "The setup names the model, the benchmark and the year, and it moves the rate to the tool by an open 'Suppose'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same request is repeated until an app passes a check that lets half of the broken apps through.",
+      "inEvidence": "First tries over different tasks.",
+      "standing": "match",
+      "explanation": "The benchmark did not study repeats of one request. The setup marks this step as an assumption: 'Suppose that each try has this chance'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A fully correct app at the first try in 46 percent of the tasks.",
+      "inEvidence": "'built a fully correct app first time in 46 percent of tasks'.",
+      "standing": "match",
+      "explanation": "The measure and the number are the same. The count of broken apps is arithmetic: 27 of each 73 accepted apps are broken, about 37 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "One correct build does not show that the next builds are correct.",
+      "inEvidence": "Building a whole application 'remains unreliable for frontier models'.",
+      "standing": "match",
+      "explanation": "The setup and the answer both point to unreliable builds, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Gives the year, the benchmark and the model for the rate.",
+      "inEvidence": "Four 2026 benchmarks with different rates.",
+      "standing": "match",
+      "explanation": "The player sees that 46 percent belongs to one model in one benchmark and is an input for a calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How many ... do you expect', with the answer 'About 37 clubs'.",
+      "inEvidence": "Strong grade.",
+      "standing": "match",
+      "explanation": "An expected number with 'about' fits a rate, and the base rate has strong evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Broken apps reach clubs because the check lets half of them pass.",
+      "inEvidence": "A success rate for builds.",
+      "severity": "none",
+      "explanation": "The effect of the check is a given rule of the exercise, not a claim about research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Uses a rate over tasks as the chance of each try.",
+      "inEvidence": "46 percent of tasks, not of repeated tries on one task.",
+      "severity": "none",
+      "explanation": "The word 'Suppose' makes the transfer an assumption, and the answer is an expected total over 100 clubs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Expects about 37 broken apps in 100.",
+      "inEvidence": "Less than half of first builds are fully correct.",
+      "severity": "none",
+      "explanation": "The question keeps the chance as a chance through the whole calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Gives no reason why the app of the colleague did not save.",
+      "inEvidence": "Rates across tasks.",
+      "severity": "none",
+      "explanation": "The failed app is only an observation in the setup, and no benchmark result is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses the rate of one model for an unnamed AI tool.",
+      "inEvidence": "The rate is for Claude Opus 4.6 in ViBench.",
+      "severity": "none",
+      "explanation": "The source of the number is named, and its use for this tool is hypothetical.",
+      "suggestedFix": ""
+    }
+  ]
+}

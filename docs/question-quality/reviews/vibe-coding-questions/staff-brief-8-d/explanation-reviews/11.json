@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HatUCvGgOOEO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When two results differ, compare the size of the difference with the effect of each choice that the request left open. The choice whose effect has that size is the cause.",
+    "situation": "Two teams count the active users of March from the same log. One gets 9,200 and the other 9,350. The definition does not say if test accounts count, or which time zone starts the month. There are 150 test accounts, and the time zone moves 12 users.",
+    "action": "Match the gap of 150 with the test accounts, and write into the definition whether they count. Leave the time zone for later.",
+    "difference": "The task is to reconcile two user counts, and no order of operations is involved. The deciding fact is a group of records that one count includes, and not a percentage that applies before or after a fixed amount.",
+    "stopsWhere": "It gives no clear advice when two open choices have effects of about the same size, or when several of them act together, because the size then points at more than one cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calculates $45.80 and $46.80 from the two orders, adds $5 to each, and concludes that the pages \"apply them in another order\". That matches the marked answer and the displayed prices.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The $62, the 10%, the $10 voucher and the $5 shipping are displayed. The amounts $55.80 and $52 are presented as what a different page would show, and not as facts of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is a mechanism: the $1 gap \"is 10% of the voucher\", which appears only when the percentage applies after the voucher on one page and before it on the other.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The $62 is above the $50 limit and the discounted price is below it, so free shipping attracts players. The text admits that it \"is also open in the request\" and rules it out because it \"changes a price by $5\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. Each statement is a calculation or advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in `evidence`, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"when two rules change the same number, write which one comes first and add one example with its result\" tells a player how to write the next request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both orders follow from the discounts and prices in the setup. That both pages add $5 follows from the displayed totals, so it is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is for the two prices of the scenario, and no research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"The size of a difference shows which open choice made it\", and the next sentence gives the deciding $1 and its link to the voucher.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Matching the size of a gap to the effect of each open choice also settles a dispute between two user counts, where no discount or order exists.", "suggestedFix": "" }
+  ]
+}

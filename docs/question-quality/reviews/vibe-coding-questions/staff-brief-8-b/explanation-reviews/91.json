@@ -1,0 +1,26 @@
+{
+  "explanationKey": "y5PLxRf8F1LW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An uncertain input makes each later result that uses it uncertain, so follow the input through all steps and not only to the place where it entered.",
+    "situation": "A shop finds that one supplier price was an estimate. The price goes into the cost of two products, one of these products is a part of a gift box, and the discount for large customers uses the cost of the gift box. The team plans to correct only the two product pages.",
+    "action": "Follow the price through each calculation that uses it. Mark the two products, the gift box and the discount as uncertain, and leave the products that do not use the price.",
+    "difference": "The task is to find which prices need a correction, along a chain of dependent products. The deciding fact is which product is a part of another, and not the width of an average over neighboring months.",
+    "stopsWhere": "It shows where a guess arrives but not how much it matters. When the guess has a very small weight in a large total, the principle marks the total as unsafe although the decision does not change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the guesses reach the points from April to August\" is the marked range.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three broken months, the average of three months and the working counter in the other months are displayed. The other ranges are described by their months and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how each end of the range occurs: the average for April includes May, and the average for August includes July.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked May to July reads: \"If you mark only the months with the broken counter, you miss both neighbors.\" The range that adds only August also gets its reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has no research result, only a trace of the calculation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim supports the question, so no research limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for the values before and after each step, to follow a guess through them and to mark the safe months.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines both steps of the code and names the months without a count. March and September are examples that follow from the same rule.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only how the average carries a value, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A guess in an early step travels into each later result that uses it\" and then names the three guessed months.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to follow an uncertain value into each result that uses it decides which shop prices need a correction, with no chart and no average.", "suggestedFix": "" }
+  ]
+}

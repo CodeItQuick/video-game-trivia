@@ -1,0 +1,54 @@
+{
+  "questionKey": "//3INvZ2gQWs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A new chat got only the latest code and the first request, and it undid a later decision. What kind of information was absent from the saved material?",
+  "inferredObjective": "The player knows that decisions made during review must be saved with the code, or a new session returns to the old request.",
+  "givenInformation": [
+    "The first request said to round each line",
+    "After the fourth version the team asked for rounding of the total only",
+    "The colleague saved the last code and the first request",
+    "The new chat sees only these two",
+    "The new chat changed the code back to the first rule"
+  ],
+  "explanationOnly": ["The review of 47 sources", "The general description of the loop"],
+  "selectedAnswer": "D",
+  "selectedReason": "The decision to round only the total came after the team looked at the fourth version. It was not saved, so the first request looked like the valid rule.",
+  "confidence": 0.95,
+  "inferredConcept": "Record the decisions that replace an original requirement, because the code alone does not show that they were deliberate.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["so you asked the AI to round only the total", "saved the last code and the first request", "A new chat sees only these two"],
+  "assumedKnowledge": ["A new chat has no memory of the earlier chat"],
+  "assumptions": [
+    { "text": "The later request to round the total was not in the saved material.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The last code already rounded only the total.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More detail on the purpose of the rounding rule can stop a literal use of it.", "assumptions": ["The first request was unclear"], "contradictsScenario": true, "standing": "wrong", "reason": "\"Round each line\" is clear. The team replaced it later, so its meaning is not the gap.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The history of the versions shows how the code came to its last form.", "assumptions": ["The method of the AI contains the reason for the change"], "contradictsScenario": false, "standing": "wrong", "reason": "How the AI wrote code does not say which rule the team wants. The decision of the team does.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list of known faults tells a new chat about the problem of a few cents.", "assumptions": ["The fault was still in the last version"], "contradictsScenario": true, "standing": "wrong", "reason": "The team already corrected the rounding, so the absent fact is a decision and not an open fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The team saw wrong totals and settled a new rounding rule, and nobody saved that rule.", "assumptions": ["The new chat follows the only request that it sees"], "contradictsScenario": false, "standing": "defensible", "reason": "The absent decision directly explains the return to the first request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["What the team settled after it looked at a version"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"A review of 47 sources describes vibe coding in practice as a loop\" and \"The AI generates code, people evaluate it, and they ask for a revision\" give no fact that the answer needs. The invoice story shows the loop itself.",
+      "recommendation": "Remove these two sentences, and replace \"like this\" with \"with an AI\"."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"settled after it looked at a version\" are abstract, and a reader must stop to connect them with the later rounding request.",
+      "recommendation": "Use \"decided\" in place of \"settled\"."
+    }
+  ],
+  "verdict": "keep"
+}

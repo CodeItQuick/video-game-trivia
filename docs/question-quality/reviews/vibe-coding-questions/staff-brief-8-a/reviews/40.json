@@ -1,0 +1,40 @@
+{
+  "questionKey": "T1fuo3pilIix",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study varied the explanation style of an AI. A colleague uses it to claim that a vague message is enough. Which untested comparison does that claim need?",
+  "inferredObjective": "The player sees that a study which varied the output style says nothing about the effect of the information in the request.",
+  "givenInformation": [
+    "The study compared an expert explanation style with the normal style of the AI",
+    "Students repaired programs faster with the expert style",
+    "The student message says only \"Something is slow.\"",
+    "The real fault is one page with more than 100 rows",
+    "The colleague claims that the expert style makes this message enough"
+  ],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about whether a message without facts is enough. The study varied the style of the reply, so only a comparison of messages with and without facts tests the claim.",
+  "confidence": 0.94,
+  "inferredConcept": "Evidence supports a claim only about the variable that the study changed",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["when the AI explained the error in the style of an expert than when it used its normal style", "Then this message is enough for it to find the slow page"],
+  "assumedKnowledge": ["A study supports conclusions only about what it compared"],
+  "assumptions": [
+    { "text": "The study compared the two styles and not the content of the messages", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Name any comparison that the study did not make, without regard to the claim", "answer": "A", "removedByText": true, "resolvedBy": "The words \"so that it cannot support your colleague\" tie the comparison to the claim" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without a group that has no AI, nobody knows if the AI helps at all.", "assumptions": ["The colleague claims that AI help is better than none"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is about a vague message to an AI, and such a group does not test it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A faster repair can be a poor repair, so speed alone is weak evidence.", "assumptions": ["The colleague claims that the repairs last"], "contradictsScenario": true, "standing": "wrong", "reason": "The dispute is whether the AI finds the slow page from the message, not how long a repair holds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The colleague says that the facts in the message do not matter, and the study never varied them.", "assumptions": ["The content of the message is the point of the claim"], "contradictsScenario": false, "standing": "defensible", "reason": "It varies exactly the thing that the colleague calls enough.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Results from students often do not transfer to other groups.", "assumptions": ["The colleague applies the result to professionals"], "contradictsScenario": true, "standing": "wrong", "reason": "The users here are students too, so the population is not the gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

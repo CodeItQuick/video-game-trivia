@@ -1,0 +1,97 @@
+{
+  "questionKey": "QU87UAIgmumk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 small museum apps that AI coding agents wrote.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "The apps are complete programs from coding agents, as in the study, and the setup says 'Assume that his apps have the same kinds of faults'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In the study, each of the 300 apps got 'a clean environment of its own'. The owner uses one computer that fills with packages.",
+      "inEvidence": "Artifacts ran 'out of the box in a clean environment'.",
+      "standing": "wider",
+      "explanation": "The claim says that the environment was clean. It does not say that each artifact had a separate one. The correct answer compares a shared computer with separate environments, so it needs this missing fact about the method.",
+      "suggestedFix": "Replace 'each of 300 such apps got a clean environment of its own' with '300 such apps were tested in a clean environment', and ask how his list differs from a list that he makes with a clean environment for each app."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which apps do not start because a package is missing.",
+      "inEvidence": "68.3 percent ran, and half of the failures were missing dependencies and configuration.",
+      "standing": "match",
+      "explanation": "The list counts apps that stop on a missing package, which is part of the failure type that the study counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A computer that already has packages hides missing dependencies, so the list gets shorter.",
+      "inEvidence": "Missing dependencies show as failures in a clean environment.",
+      "standing": "match",
+      "explanation": "If an undeclared package is the fault, an earlier installation of that package removes the visible failure. The setup supplies the shared packages and the installation for the whole computer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The languages of the apps are not named.",
+      "inEvidence": "One study, three agents, and Java ran at 44 percent.",
+      "standing": "match",
+      "explanation": "The difference between languages changes the size of the failure rate. It does not change which of the two lists is shorter.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How will his list of apps most likely differ', and a later app 'can use' an installed package.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The words 'most likely' and 'can' leave room for a case with no difference.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'One 2026 study of 300 artifacts from three coding agents', with a count of those that 'ran out of the box in a clean environment'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The list is shorter 'because a later app can use an installed package'. Missing packages or settings 'caused half of the failures'.",
+      "inEvidence": "'half of the failures were missing dependencies and configuration rather than faulty code'.",
+      "severity": "none",
+      "explanation": "The claim itself names the fault behind half of the failures. The 'because' in the answer follows from how the owner installs packages, and it is not a correlation from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One set of 30 apps.",
+      "inEvidence": "Rates over 300 artifacts.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely difference, and it states the transfer to his apps as an assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About a third failed'.",
+      "inEvidence": "68.3 percent ran.",
+      "severity": "none",
+      "explanation": "The share is correct, and no app is said to be sure to fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The owner sees for himself that a package is missing.",
+      "inEvidence": "Failure types counted across many artifacts.",
+      "severity": "none",
+      "explanation": "The rate from the study does not serve as the reason for the failure of a named app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Apps from unnamed coding agents.",
+      "inEvidence": "Three coding agents and three languages.",
+      "severity": "none",
+      "explanation": "The setup makes the likeness of the faults an assumption, and it does not claim that all agents have these rates.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "vBs1aJ9A10Pr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the wrong rule that a set of passing tests does not reject. The reviewer adds why it survives, the constant price, which is a narrower statement of the same concept. The question shows where three tests stop, so conceptual-understanding fits. The player calculates each rule for 9, 10 and 40 plants, and that is sound reasoning from the stated facts.",
+  "flags": []
+}

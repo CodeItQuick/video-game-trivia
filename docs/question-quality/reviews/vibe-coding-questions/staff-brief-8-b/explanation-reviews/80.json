@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FqjxlYcvWoGn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A practice that lowers a risk does not remove it. Look at the risk that is left, and add a second safeguard when the plan depends on one thing.",
+    "situation": "A new backup product lowers the share of failed restores from 20 percent to 6 percent. A law firm wants to keep its only copy of signed contracts in this product and to delete the paper originals.",
+    "action": "Use the better product, but do not delete the originals yet. Keep a second copy in another place, and try a restore before the firm depends on it.",
+    "difference": "The task is to store records, not to staff a repair. The deciding fact is that a failed restore loses the only copy for ever, not that one learner possibly cannot change a price.",
+    "stopsWhere": "When a failure is cheap and a person can try again at once, a second safeguard can cost more than the failure. The explanation does not say how to weigh these costs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With the rule, 39 percent of the learners still failed without the tool\" supports the marked answer that the plan has a real risk.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed rule, the 39 percent, the equal apps and the one learner on duty. The 78 learners and Cursor are details of the experiment.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the group rate to the plan: a learner on duty \"can easily be one of them\", and the plan has only that one person.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It corrects the use of the wrong group: \"The failure of most learners belongs to the group without the rule, and your learners have the rule.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 39 percent is given as the result. The step to the shop has the condition \"If your learners are like those in the experiment\", and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 2026, 78 learners, Cursor and short tasks, and says that the experiment \"does not give the exact risk of your shop\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can name a second person for a repair and let both try a small change without the tool before the day.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule at the college, both failure rates and the plan for one person are in the setup, and no other fact of the shop is used.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not tell why the rule lowered the failure rate. It only says where the difference between the groups appeared.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a lower risk can still be too large for one person. The deciding rate of 39 percent follows in the second sentence.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the risk that is left also decides if a firm can depend on one better backup product.", "suggestedFix": "" }
+  ]
+}

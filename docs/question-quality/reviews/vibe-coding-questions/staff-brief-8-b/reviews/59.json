@@ -1,0 +1,55 @@
+{
+  "questionKey": "yI1bkhNzUZL1",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two pages use one sort function. One list looks right to a club that sorts by family name, and the other looks wrong. What explains both?",
+  "inferredObjective": "The player can find one cause for a right and a wrong output, and see that a correct result can be a coincidence of the data.",
+  "givenInformation": [
+    "The club sorts by family name",
+    "The request said only \"sorted by name\"",
+    "Both pages call the same sort function, which gets only the list",
+    "Members: Adam Archer, Bella Hill, Carl Moss, Dina Young",
+    "Coaches: Eva Young, Finn Archer, Gina Moss, Hugo Hill"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Both lists are in order of first name. The family names of the members are in the same order by chance, and those of the coaches are not.",
+  "confidence": 0.95,
+  "inferredConcept": "A wrong rule can give a right result for some data, so one correct example does not prove the rule",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Both pages call the same sort function, which gets only the list",
+    "Adam Archer, Bella Hill, Carl Moss, Dina Young",
+    "Eva Young, Finn Archer, Gina Moss, Hugo Hill"
+  ],
+  "assumedKnowledge": [
+    "A function that gets only the list cannot know which page called it"
+  ],
+  "assumptions": [
+    { "text": "One function serves both pages and does not know which page calls it", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The order of the coaches by first name is the result of a sort and not of chance", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One rule, first name, gives exactly both lists on the screen.", "assumptions": ["The order on both pages comes from the function"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains all eight positions with one cause and no coincidence in the order of the coaches.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only the coaches are wrong, so they seem to need another rule.", "assumptions": ["The rule for the members is right"], "contradictsScenario": true, "standing": "wrong", "reason": "The club sorts all people by family name, so one rule is enough for both pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A page can call the sort and still show the old list, which is a common fault.", "assumptions": ["The coaches were already in order of first name before the sort"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an unsorted list that is in exact order of first name by chance, and the setup does not suggest that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The word \"name\" is unclear, and the AI can read it in two ways.", "assumptions": ["The code treats the two groups differently"], "contradictsScenario": true, "standing": "wrong", "reason": "Both pages call one function that gets only the list, so it cannot apply two meanings.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "both names give one order"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"for these members both names give one order\" need a second look, because \"both names\" can mean two members or the first name and the family name.",
+      "recommendation": "Say that the first names and the family names of these members are in the same order."
+    }
+  ],
+  "verdict": "keep"
+}

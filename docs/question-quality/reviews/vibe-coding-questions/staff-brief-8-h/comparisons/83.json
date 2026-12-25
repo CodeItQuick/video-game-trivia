@@ -1,0 +1,13 @@
+{
+  "questionKey": "YwdTl4gi8BCE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives assign the page with the hidden mistakes to the builder with the relevant skill, and the player chooses an action, so practical-application fits. The text tests the skill half much more than the visibility half, because the question itself names the fees as the goal. That makes the tested concept narrower, and not different.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The setup states the reason of the key: \"achievement in computer science predicted success at such work, also between students with equal general reasoning\", directly after \"Ines has the better results in computer science\". The key repeats this as \"her computer science results still count\". The question also says \"so that the fees have the best chance to be correct\", so the player does not have to notice that a wrong fee stays hidden. A match of words gives the answer.",
+      "suggestedFix": "Ask for the division that leaves the fewest mistakes in use until December, and do not name the fees in the question. The player must then use the visibility of a mistake, as the objective says."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "NVYaT/eNeEwF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vet who cannot program rates an app that an AI tool built, and a developer finds the fault.",
+      "inEvidence": "Non-coders, novices and professional developers, from a survey of 162 vibe coders and a think-aloud study of students.",
+      "standing": "match",
+      "explanation": "The vet is one example of the 'non-coders' in the claim, and the developer is an example of the 'professional developers'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The vet tests the storage of an AI-built app for a day and scores it, then a developer examines the same storage.",
+      "inEvidence": "People with different experience judge the quality of vibe-coded software, and evaluate, debug and verify it.",
+      "standing": "match",
+      "explanation": "The app is vibe-coded software, and both people evaluate it. The clinic, the phone numbers and the times are details of one case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A rating of nine of ten, and the ability to notice a serious fault in the storage.",
+      "inEvidence": "The perceived quality of the software, and the capacity to 'evaluate, debug and verify it'.",
+      "standing": "match",
+      "explanation": "The rating is a perception of quality, and 'could not tell that this storage had the fault' is a limit in the capacity to evaluate and verify. The claim keeps these two measures apart, and so does the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person without programming experience misses the fault, and the person with experience finds it.",
+      "inEvidence": "The capacity to evaluate, debug and verify 'differs with experience', while the perceived quality is similar.",
+      "standing": "match",
+      "explanation": "The claim does not spell out that more experience gives more capacity, but the boundary points that way: advanced students gave 'far more codebase context' than introductory students. The question uses the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One non-coder gives a high score to a storage that has a privacy fault.",
+      "inEvidence": "One 2026 survey of 162 vibe coders, and one 2025 think-aloud study on Replit.",
+      "standing": "match",
+      "explanation": "Neither the size of the survey nor the one platform changes the answer. The lesson that a good score from a non-coder does not show the absence of a fault stays inside the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks 'What best explains the high rating'.",
+      "inEvidence": "The grade is moderate, with one survey and one think-aloud study.",
+      "standing": "match",
+      "explanation": "The words 'best explains' ask for the most likely reason among four, and do not state a rule for all non-coders. That fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The high rating is explained by the fact that the vet could not tell that the fault was there.",
+      "inEvidence": "A survey and a think-aloud study show that perceived quality is similar while the capacity to evaluate differs with experience.",
+      "severity": "none",
+      "explanation": "The question asks for the best explanation of one described event. The setup itself supports it: the rule shows that she cared, the test took a full day, and the fault was in the storage that she tested. It predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One vet did not see one fault.",
+      "inEvidence": "A difference between groups with different experience.",
+      "severity": "none",
+      "explanation": "The question asks what 'best explains' the rating, and the answer is the reason that the group finding makes most likely for this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "In this case, a non-coder misses a fault and gives a high score.",
+      "inEvidence": "The capacity to evaluate and verify differs with experience, with no rate given.",
+      "severity": "none",
+      "explanation": "The question describes one event and does not say that non-coders always miss faults or always give high scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives a reason for the rating by one person.",
+      "inEvidence": "A survey and a think-aloud study of people, with no benchmark or corpus of tasks.",
+      "severity": "none",
+      "explanation": "The question does not say why the AI tool made the fault. It explains a human judgment, and it asks only for the best explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool built an app for an animal clinic, and a non-coder rated it.",
+      "inEvidence": "The survey covers vibe coders of three experience levels. The student study used Replit.",
+      "severity": "none",
+      "explanation": "The survey in the boundary names no single tool, and it includes non-coders such as the vet. The question makes no statement about all tools or about enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "g1Jk//3qx0uR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team of three students in a contest for apps built with AI.",
+      "inEvidence": "Student teams in a hackathon and in team experiments. \"Teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The case is a student team, which is the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week contest in which each member knows a different part.",
+      "inEvidence": "\"A four-week student hackathon in 2025\".",
+      "standing": "match",
+      "explanation": "The length, the building with AI and the team setting agree with the main study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The last place in the contest, and a file that one member never saw.",
+      "inEvidence": "\"Hackathon success depended on team structure and communication\".",
+      "standing": "match",
+      "explanation": "Contest rank is a form of hackathon success, and the unshared file is a plain case of poor communication.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Team communication comes before computing skill and access to AI as a lead.",
+      "inEvidence": "How the team works \"decides the result more than technical expertise or access to AI\".",
+      "standing": "match",
+      "explanation": "The wrong answers are a skill gap, a limit on AI access and a missing course, which the claim ranks lower.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that both sources are about student teams.",
+      "inEvidence": "Small student samples, and models mostly not named.",
+      "standing": "match",
+      "explanation": "The player sees that students were studied, and the case does not leave that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What the teacher follows up \"first, if she relies on these results\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a first lead under a stated condition and not for the proven cause.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025\" is observed, and the multi-institution study has \"team experiments of 47 students\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Success there depended on how the teams were organized and how they communicated.\"",
+      "inEvidence": "\"Hackathon success depended on team structure and communication\".",
+      "severity": "none",
+      "explanation": "The sentence reports the result \"there\" in the words of the claim. The question then asks for a lead and not for an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team, and one fact to follow up.",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "To follow up a fact first is to treat it as the best candidate, not as certain for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Strong teamwork \"beat access to AI\" in tests with student teams.",
+      "inEvidence": "\"Strong teamwork beat AI access in team experiments\".",
+      "severity": "none",
+      "explanation": "The result stays tied to those tests and is not said to hold always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The teacher \"looks for the cause\" of the last place.",
+      "inEvidence": "Team comparisons, with no analysis of one failure.",
+      "severity": "none",
+      "explanation": "The question asks only where to look first, which the evidence can support.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students to students.",
+      "inEvidence": "Student teams only.",
+      "severity": "none",
+      "explanation": "Professional teams do not appear in the question.",
+      "suggestedFix": ""
+    }
+  ]
+}

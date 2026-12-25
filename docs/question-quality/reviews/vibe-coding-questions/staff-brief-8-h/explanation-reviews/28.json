@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LYyUjLOI1XhS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Stored data serves a person only when the delivery time is shorter than the time that the person can wait. Check this for each use, not for the system as a whole.",
+    "situation": "A bank finds suspicious card payments with a job that runs each night. The monthly report to the regulator uses the result. A new feature must stop a stolen card before the next purchase, which can follow in minutes.",
+    "action": "Keep the night job for the regulator, and build a check at the time of the payment for the stolen cards. The nightly result arrives too late for that use.",
+    "difference": "The task is to decide when a calculation must run, not to judge an archive of old records. The deciding fact is the minutes until the next purchase. The age of the data has no role.",
+    "stopsWhere": "When two uses have the same time limit but different rules on who can see the data, the time test says nothing. The team then needs an access rule.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the truck is stopped now, \"so twelve hours is too long\" for the mechanic, who is the marked person.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The mechanic, the driver, the manager and the lawyer have the same needs as in the answers. The word \"demo\" refers to the page that was fast with one week of repairs.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the two conditions: the repair is old enough to be in the archive, and the need is too soon for a wait of twelve hours.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The lawyer needs the oldest repair, which attracts a player who looks only at age. The text says that \"next week leaves enough time for the archive\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can look like a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two questions for each use of old data: \"how old is it, and how soon does the person need it?\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The limit of one year, the twelve hours and the week of test data are in the setup. The age and the urgency of each need are in the answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here, so there is no cause of a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that data must arrive before the person needs it. The next sentence applies it to this archive: it hurts only a person who needs an old repair soon.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of delivery time with the time of the need also decides that a nightly fraud job cannot stop a stolen card.", "suggestedFix": "" }
+  ]
+}

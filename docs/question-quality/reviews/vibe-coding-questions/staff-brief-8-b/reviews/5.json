@@ -1,0 +1,41 @@
+{
+  "questionKey": "d1JB0l6Su2M/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Twenty different setup files are generated, and only 21 to 30% work at once. How long does one engineer need to repair the rest at half a day each?",
+  "inferredObjective": "The player can turn a published success rate into a repair budget for a rollout.",
+  "givenInformation": ["20 schools, each with its own account and its own setup file", "21 to 30% of files work at the first try", "The plan uses the same share", "One engineer does the repairs", "Each failed file takes half a day"],
+  "explanationOnly": ["Which models gave 21% and which gave 30%", "One shared app with separated tenants would avoid the 20 files"],
+  "selectedAnswer": "C",
+  "selectedReason": "70 to 79% of 20 files fail, which is 14 to 16 files. At half a day each, that is 7 to 8 days, so about 7.5.",
+  "confidence": 0.98,
+  "inferredConcept": "Plan rework from the failure rate, the number of items and the cost of each repair.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["20 schools join", "21 to 30% of such files worked at the first try", "each repair takes half a day"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The published share applies to these files.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One repair of half a day is enough for each failed file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A careful planner reserves a repair for all 20 files, which is 10 days.", "assumptions": ["No file works at the first try"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan must use the published share, so 4 to 6 files need no repair.", "resolvedBy": "" },
+    { "answer": "B", "argument": "About a quarter of 20 is 5 files, and 5 half days are 2.5 days.", "assumptions": ["The share of 21 to 30% is the share that fails"], "contradictsScenario": true, "standing": "wrong", "reason": "That share is of files that worked, not of files that need repair.", "resolvedBy": "" },
+    { "answer": "C", "argument": "About 15 files fail, and each takes half a day.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the middle of the range of 7 to 8 days that the facts give.", "resolvedBy": "" },
+    { "answer": "D", "argument": "About 15 files fail, and a plan with a day for each is simple.", "assumptions": ["A repair takes a full day"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives half a day for each repair.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'A homework app worked in a demo on your laptop with one school' gives no fact that the calculation needs.",
+      "recommendation": "Delete the demo, and start with the 20 schools that join the homework app."
+    }
+  ],
+  "verdict": "keep"
+}

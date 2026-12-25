@@ -1,0 +1,39 @@
+{
+  "questionKey": "6fno4a45h8Oa",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two visitors overlap, and both booked hours carry the name that was typed last. Which defect produces that?",
+  "inferredObjective": "The player can trace a sequence of actions by two users and find state that they wrongly share.",
+  "givenInformation": [
+    "A visitor types a name and then picks an hour",
+    "The demo had one person at a time",
+    "Ana types first, and Ben types second",
+    "Ben picks ten, and then Ana picks eleven",
+    "Both hours show Ben"
+  ],
+  "explanationOnly": ["The app is for a driving school"],
+  "selectedAnswer": "A",
+  "selectedReason": "With one shared place for the name, Ben's name replaces Ana's. Each later pick then uses Ben, which gives Ben at ten and at eleven.",
+  "confidence": 0.97,
+  "inferredConcept": "State that is shared between concurrent users is overwritten by the last writer",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Ana types her name, and then Ben types his", "The list shows Ben at ten and at eleven", "one person at a time booked"],
+  "assumedKnowledge": ["A program can keep a value for each visitor or one value for all"],
+  "assumptions": [
+    { "text": "The list has only the two bookings that the setup describes", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new value in a shared place replaces the old value", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The last typed name wins, and both picks came after Ben typed.", "assumptions": ["The name is read at the moment of the pick"], "contradictsScenario": false, "standing": "defensible", "reason": "A trace of the four actions gives exactly the list of the setup, and a demo with one person does not show it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two bookings close in time can get mixed.", "assumptions": ["The names were exchanged"], "contradictsScenario": true, "standing": "wrong", "reason": "A swap gives Ana at ten and Ben at eleven, so Ana's name is still in the list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app can pair the first name with the first hour.", "assumptions": ["Names wait in a queue"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana typed first, so this fault puts Ana at ten and Ben at eleven.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ben is in the list two times, which looks like a double save.", "assumptions": ["The second save took the hour that Ana picked"], "contradictsScenario": true, "standing": "wrong", "reason": "A second save of Ben's booking repeats ten o'clock. The hour eleven came from Ana's pick.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

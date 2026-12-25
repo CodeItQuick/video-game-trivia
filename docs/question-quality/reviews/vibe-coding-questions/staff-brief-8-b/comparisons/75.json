@@ -1,0 +1,7 @@
+{
+  "questionKey": "flUNk/kj9ceW",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to use a verified input and the direction of an error to find the fault of a step. The text tests this: the rows after step 2 are correct and the sum of the subtotals is too high. The answers are causes, so diagnosis fits. A player needs to see that a wrong group does not change the sum, which the author expects.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AfsVmHU70ONN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Work in rounds replaces parts of the original agreement. The original alone is then an old record, so each decision that replaced a part must be written down.",
+    "situation": "A contract asks a supplier for a delivery each week. In a call in the third week, the customer and the supplier agreed on one delivery each month. In June a new clerk compares the deliveries with the contract, finds most of them missing and prepares a penalty.",
+    "action": "Do not send the penalty on the basis of the contract alone. Ask which later decisions replaced a part of it, and add the monthly delivery to the contract file in writing.",
+    "difference": "The task is to judge if a supplier broke a contract, not to keep an AI from a change to code. The deciding fact is an agreement between two companies in a call, not a choice after a look at a version of an app.",
+    "stopsWhere": "When a rule says that only a signed change is valid, the original stays in force, and a note about a call does not replace it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The team chose to round only the total when it saw the fourth version\" is the decision that the marked answer describes, and the text says that the saved request contradicts it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The fourth version, the rounding, the saved request and the new chat are displayed. The two studies of sessions are support from research and are not presented as scenario facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the gap causes the change: the code and the request disagree, \"and nothing tells the new chat which one is right\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "On the meaning of the first request, it says that the request \"was clear, so more detail about its meaning makes the old rule stronger\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It limits the sources to a description of the loop, says that they \"did not test which notes help\", and marks the advice as \"our own step\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 47 sources, the date October 2025 and the two studies of recorded sessions, which is the whole boundary that matters to a player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete habit for the end of a session: \"write down each decision that replaced a part of the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the later choice about the total, the two saved items and the fact that the new chat sees only these.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that people work in a loop and gives no reason for that finding. The reason for the change on Monday is about the scenario.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that rounds create new decisions and make the first request an old record. The second gives the later choice of the team. The research comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an original that later decisions replaced also tells a clerk not to judge a supplier by the first contract alone.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "questionKey": "nJxy+Tut1MTR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You restart a long chat. The handover summary has an outdated page and a decision that you cannot confirm from memory. What text do you give to the new chat?",
+  "inferredObjective": "The player can prepare a clean handover for a new chat: replace stale facts, verify doubtful ones and leave no contradictions.",
+  "givenInformation": [
+    "The new chat sees only what you paste.",
+    "The summary lists the dropped page Offers.",
+    "The summary contains a tax decision that you do not remember.",
+    "The old chat is still searchable.",
+    "You have the current page list.",
+    "An earlier new chat got two page lists and built pages from both."
+  ],
+  "explanationOnly": [
+    "The old chat has 200 messages."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "It leaves one correct page list and keeps the other decisions. The doubtful tax decision is verified in the old chat before it goes over.",
+  "confidence": 0.98,
+  "inferredConcept": "Correct and verify a handover at the source, so that the receiver gets one consistent version of the facts.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Your last new chat got two different page lists, and it built pages from both",
+    "You can still search the old chat",
+    "You have the current page list",
+    "which sees only what you paste"
+  ],
+  "assumedKnowledge": [
+    "A summary by an AI can contain a statement that nobody decided."
+  ],
+  "assumptions": [
+    {
+      "text": "The search of the old chat shows if the tax decision is real.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rest of the summary contains the other valid decisions.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A sentence that says that the other lines of the summary are correct. The answer stays the same, because no other answer keeps more decisions without a conflict."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One list replaces the stale one, and the uncertain rule is looked up while the source is still available.",
+      "assumptions": [
+        "The old chat contains the origin of the rule."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets both goals of the question: the right pages and each valid decision.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An AI summary can invent rules, so you pass on only the lines that you can vouch for.",
+      "assumptions": [
+        "Your memory of 200 messages is complete."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It drops the tax rule without a check, and the rule can be valid.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nothing gets lost, and the later list corrects the earlier one.",
+      "assumptions": [
+        "The new chat treats the last list as the valid one."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The last new chat received two lists and built pages from both.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The list is the one source that you trust fully, and the summary already has one proven error.",
+      "assumptions": [
+        "The decisions are not needed."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The new chat sees only the pasted text, so all decisions are lost.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

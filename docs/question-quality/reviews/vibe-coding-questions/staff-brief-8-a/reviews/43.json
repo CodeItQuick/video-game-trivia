@@ -1,0 +1,48 @@
+{
+  "questionKey": "U8N9IBHvd/Md",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Menu and search each work alone, but on one page only the part that starts first works. Which cause fits all the observations?",
+  "inferredObjective": "The player can test competing causes against observations and find the conflict over a shared resource.",
+  "givenInformation": [
+    "Each repair changed only the start order.",
+    "The part that starts first works, and the second stays dead, also after a long wait.",
+    "Each part works when the other one is removed.",
+    "A title that was corrected by hand between two repairs is still correct."
+  ],
+  "explanationOnly": [
+    "The site is for a tram museum.",
+    "The repair failed three times."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each part is healthy alone, and the order alone decides which one dies. That fits a shared thing that the first part takes and does not leave for the second.",
+  "confidence": 0.97,
+  "inferredConcept": "When two components work alone and fail together by order, look for a shared resource that they compete for.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "Each repair only changed the order in which the two parts start",
+    "The part that starts second stays dead, also after a long wait",
+    "If you remove either part from the page, the other one works",
+    "A title that you corrected by hand between two repairs is still correct"
+  ],
+  "assumedKnowledge": [
+    "Two scripts on one page can compete for the same name, element or event."
+  ],
+  "assumptions": [
+    { "text": "Neither part has a fault that shows when it runs alone.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Parts of one page can share something that only one of them can hold.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A tool that works from an old copy brings back earlier faults, which looks like one repair that undoes another.", "assumptions": ["Each repair overwrites the page with an earlier version."], "contradictsScenario": true, "standing": "wrong", "reason": "The manual title correction survived, and the versions differ only in the start order.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The fault appears in one part and then in the other, so it seems to move with each repair.", "assumptions": ["Each part is faulty by itself."], "contradictsScenario": true, "standing": "wrong", "reason": "Each part works when the other is absent, so neither has its own fault.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The first part claims a shared thing, and the second finds it taken. If the first is removed, the second gets it.", "assumptions": ["Both parts need the same thing."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the order effect, the lasting failure and the success of each part alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two parts load more than one, so the second can lag and look dead.", "assumptions": ["The second part starts after enough time."], "contradictsScenario": true, "standing": "wrong", "reason": "The second part stays dead after a long wait, so slowness is not the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

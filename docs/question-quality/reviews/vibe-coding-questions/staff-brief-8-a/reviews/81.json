@@ -1,0 +1,118 @@
+{
+  "questionKey": "wq0oaBi4YS/5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The school tried a move to another company, wrote the steps down, and then stayed and deleted the second app. What lasting value remains from that trial?",
+  "inferredObjective": "The player can see that a rehearsed and documented exit keeps its value after the decision to stay.",
+  "givenInformation": [
+    "The platform keeps the files, and the owner had no copy before the export.",
+    "She exported the code and the lessons.",
+    "In two days a developer started the app at another company and booked a lesson there.",
+    "He wrote down each step.",
+    "The owner stays on the platform and deletes the app at the other company.",
+    "The accountant calls the two days wasted."
+  ],
+  "explanationOnly": [
+    "The opinion of the accountant only frames the question."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The written steps and the measured two days survive the deletion. They give the school a tested way out, and its cost is known. The running spare app is gone, and the live app still sits on the platform.",
+  "confidence": 0.9,
+  "inferredConcept": "A tested and documented exit path is an asset in a vendor relation, also when nobody uses it.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "In two days",
+    "He writes down each step",
+    "stays on the platform",
+    "She deletes the app at the other company"
+  ],
+  "assumedKnowledge": [
+    "An export is a snapshot and does not receive later data."
+  ],
+  "assumptions": [
+    {
+      "text": "The notes of the developer still exist after the deletion of the second app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The \"lessons\" of answer A are bookings that students make later, and not the lesson material that she already exported.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "Words in answer A that name new bookings, or words in the setup that say what \"the lessons\" are."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"The lessons\" are the course material in the app. She exported them, and students book from the same material next month, so the export is a copy of the lessons that they book.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Answer A must name data that comes into existence after the export, such as the bookings of next month."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "She exported the lessons, and only the app at the other company was deleted. The export is a copy that she did not have before, and students book those lessons next month.",
+      "assumptions": [
+        "The lessons are lasting material and not single bookings.",
+        "She kept the exported files."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "An export is a snapshot. If students create new bookings next month, the export does not hold them. It is true only when the lessons are fixed material.",
+      "resolvedBy": "Name the new bookings of next month in the answer."
+    },
+    {
+      "answer": "B",
+      "argument": "The app ran at another company, so the code is proven to run away from the platform.",
+      "assumptions": [
+        "The ability to move is the same as independence."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The live app stays on the platform, so a price change or a failure there still hits it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The app already worked at a second company, so it can step in on a bad day.",
+      "assumptions": [
+        "The second app still runs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She deleted the app at the other company, so nothing is ready to take over.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The move was done once from start to end, a real booking proved it, each step is on paper and the time was two days.",
+      "assumptions": [
+        "The notes are kept.",
+        "A later move is similar to this one."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The procedure and its measured effort are the results that the deletion does not touch.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "the lessons that students book next month"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup says that she \"exports the code and the lessons\", and answer A says \"the lessons that students book next month\". If lessons are course material, the export holds those same lessons and answer A is also true. If lessons are bookings, answer A is false. The text does not say which one it is.",
+      "recommendation": "Let answer A name data that is created after the export, for example the new bookings of next month."
+    }
+  ],
+  "verdict": "reword"
+}

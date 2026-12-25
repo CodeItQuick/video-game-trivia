@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dLBifGyRAUTk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A good result is no evidence about a part that existed before the work started. Compare the starting material of the trial with that of the real job.",
+    "situation": "A new colleague solved four night alarms alone in her first week on call. Each alarm had a written guide with the commands. Next week, the team starts a service that has no guides, and the manager wants to put her on call alone for it.",
+    "action": "Do not take the four alarms as proof that she can diagnose the new service alone. List what she had, which was the guides, and either write guides first or give her a partner.",
+    "difference": "The task is to staff a night duty for a person, not to explain a poor build by a tool. The deciding fact is the presence of written guides, not old code under a new look.",
+    "stopsWhere": "It gives no advice when the real job has the same starting material as the trial. Then the inherited part does not make the result misleading, and other causes must explain a failure.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The old page came with its filters and its form, and the agent only had to change the look\" says the same as the marked answer: the trial never tested the build of these parts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two pages, the two pictures and the three of ten are displayed. The names Bolt.diy and DeepSeek-R1 are details of the reported benchmark, and the text does not present them as the agent of the museum.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: working parts already existed in the trial, and in the new page \"the agent had to write them for the first time\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who chose the unlucky run, it says that three of ten is close to what the benchmark leads you to expect, so luck is \"a poor explanation\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result is a separate sentence with 27.8 percent of the test cases. \"leads you to expect\" marks the link to the museum as a judgment of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It dates the benchmark to 2025, names the tested pair, and adds \"That is no limit for later tools\". The age of the result is the limit that a player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"list what the tool started with in the trial, and remove what your real job does not have\" tells the player how to set up a fair trial.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says \"old museum page\", \"the look of a picture\" and \"with no old code\", so the inherited functions follow from the displayed facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the museum result by how the pages were made, and gives no reason why the benchmark score was low.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A trial says nothing about a part that was already there when the tool started\", then gives the old page with its filters and form. The benchmark comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about inherited parts also corrects a judgment about a person who worked from ready guides, which has no code or picture in it.", "suggestedFix": "" }
+  ]
+}

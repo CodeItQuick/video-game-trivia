@@ -1,0 +1,54 @@
+{
+  "questionKey": "aVBpGkcD4Y/u",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study shows that most developers keep the design decisions. The colleague concludes that this improves software. Which data does the study lack for that conclusion?",
+  "inferredObjective": "The player can tell a description of common practice from evidence of an effect, and can name the comparison that an effect needs.",
+  "givenInformation": [
+    "The study watched 13 experienced developers and surveyed 99 about how they work with agents.",
+    "Most of them kept the design decisions.",
+    "The colleague claims that software gets better because of this."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The two trials with the harbor chart."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim links control of the design with quality. It needs quality as an outcome, for developers with that control and for developers without it.",
+  "confidence": 0.97,
+  "inferredConcept": "A common practice is not proof of its benefit, because an effect needs an outcome and a comparison group.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "about how they work with agents",
+    "Most of them kept the design decisions",
+    "So software gets better when developers keep the design decisions"
+  ],
+  "assumedKnowledge": [
+    "A claim about an effect needs a measured outcome in two conditions."
+  ],
+  "assumptions": [
+    { "text": "The study recorded how developers work and did not record the quality of the result.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A causal claim needs a comparison.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Experienced people have good reasons, and those reasons can explain why control helps.", "assumptions": ["The opinion of a developer proves the effect."], "contradictsScenario": false, "standing": "wrong", "reason": "A reason shows a belief about quality, not the quality itself.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The sample is small, so more replies make the finding stronger.", "assumptions": ["The weakness is the size of the sample."], "contradictsScenario": false, "standing": "wrong", "reason": "More replies make the frequency of the habit more certain and still measure no quality.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It adds both missing parts, the outcome and the group without the habit.", "assumptions": ["Quality can be measured in both groups."], "contradictsScenario": false, "standing": "defensible", "reason": "Only this record can show that quality differs with control of the design.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A count shows how strong the control was, which is more exact than \"most\".", "assumptions": ["The degree of control is enough to show a benefit."], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the habit in more detail and has no outcome.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The question asks only about the 2025 study. The three sentences about the harbor chart and Dana add no fact that the answer needs, so the question does not use this scenario.",
+      "recommendation": "Delete the two trials, or shorten them to one sentence that gives the colleague a reason to cite the study."
+    }
+  ],
+  "verdict": "keep"
+}

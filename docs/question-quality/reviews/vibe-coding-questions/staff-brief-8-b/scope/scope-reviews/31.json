@@ -1,0 +1,97 @@
+{
+  "questionKey": "3XdcWq7J80Oj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four volunteers who want to build a booking tool with an AI.",
+      "inEvidence": "People who developed software with ChatGPT in a 2023 experiment, and learners in two later studies.",
+      "standing": "match",
+      "explanation": "The volunteers are examples of people who try to build software with an LLM.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The start of a small build with three parts, one of which depends on another.",
+      "inEvidence": "'building with an LLM', where a person must break a task into parts.",
+      "standing": "match",
+      "explanation": "A booking tool with a price, a calendar and a receipt is a task that a person can divide.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which start shows computational thinking, described as solving parts one by one.",
+      "inEvidence": "'a computational thinking score predicted who could develop software with ChatGPT'.",
+      "standing": "match",
+      "explanation": "The experiment used a score and not a spoken start. The question asks only which start shows this thinking, and it does not present the start as the measured predictor.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The thinking 'predicted success'.",
+      "inEvidence": "'The ability to break a task into parts predicts success'.",
+      "standing": "match",
+      "explanation": "Both go from the skill to the later success and use the word 'predicted'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names one 2023 experiment with ChatGPT and does not say that its authors call it limited.",
+      "inEvidence": "An experiment 'which its authors call limited'. In a 2025 study, AI familiarity and communication skill did not predict success.",
+      "standing": "match",
+      "explanation": "The question ties the result to the one experiment. The boundary also gives no support to the options about a daily tool or a clear description.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which start shows the thinking, and promises no success to the volunteer.",
+      "inEvidence": "Moderate grade for a prediction.",
+      "standing": "match",
+      "explanation": "The past tense 'predicted success in the 2023 experiment' reports a result and is not a rule.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2023 experiment with ChatGPT', 'a 2024 quasi-experiment with 50 learners' and 'a 2025 study of 36 non-major students'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A test of computational thinking 'predicted' who was able to develop software.",
+      "inEvidence": "The score 'predicted who could develop software'.",
+      "severity": "none",
+      "explanation": "The setup keeps the predictive word of the claim and does not say that the skill produces the success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One volunteer's start is recognized as an example of the skill.",
+      "inEvidence": "A score that predicts success across participants.",
+      "severity": "none",
+      "explanation": "The question classifies a way of thinking and does not forecast that this volunteer succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement says that a person with this skill always succeeds.",
+      "inEvidence": "A prediction of moderate grade.",
+      "severity": "none",
+      "explanation": "'Predicted' is not raised to a guarantee.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The volunteers are about to start, and no build failed.",
+      "inEvidence": "Studies of people and not of systems.",
+      "severity": "none",
+      "explanation": "There is no failure that the finding is used to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is bound to 'the 2023 experiment' with ChatGPT.",
+      "inEvidence": "ChatGPT of 2023.",
+      "severity": "none",
+      "explanation": "The question asks about the experiment itself and does not extend the result to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

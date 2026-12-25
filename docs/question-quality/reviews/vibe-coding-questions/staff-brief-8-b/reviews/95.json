@@ -1,0 +1,50 @@
+{
+  "questionKey": "wpmMuavDMHmT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague edits a shared rules file at a random moment of your session. Given short turns, long pauses and a file read at each turn start, when does the edit probably land and when does your agent follow it?",
+  "inferredObjective": "The player can combine the timing of a session with the moment at which the agent reads shared rules.",
+  "givenInformation": [
+    "Turns last one minute and pauses last nine.",
+    "The agent reads the rules file at the start of each turn, never during a turn.",
+    "The agent follows what it reads.",
+    "Mia edits the file at some moment and does not see when the agent works."
+  ],
+  "explanationOnly": ["The 2026 records of coding agents show short turns and long pauses."],
+  "selectedAnswer": "C",
+  "selectedReason": "Pauses fill nine of each ten minutes, so an edit at an unrelated moment probably lands in a pause. The next turn starts with a read of the file and follows the new format.",
+  "confidence": 0.97,
+  "inferredConcept": "A change to shared state takes effect at the next read, and an unrelated event probably lands in the longest interval.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["turns of one minute, pauses of nine", "reads the shared rules file at the start of each turn, never during a turn", "She does not see when your agent works"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The moment of the edit does not depend on the rhythm of your chat.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Your chat has another turn after the edit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "An open chat keeps the rules that it loaded first, as some tools do.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the agent reads the file \"at the start of each turn\" and \"follows what it reads\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An edit during a turn is not seen until the next read, so the later turn has it.", "assumptions": ["The edit lands in a turn"], "contradictsScenario": false, "standing": "edge-case", "reason": "The mechanism is right, but only about one minute in ten is a turn.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent works on the same project, so it can notice the changed file.", "assumptions": ["The agent reads the file during a turn"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the agent never reads the file during a turn.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Most of the session is pause, and each turn starts with a new read.", "assumptions": ["The edit comes at an unrelated moment"], "contradictsScenario": false, "standing": "defensible", "reason": "Both the timing and the read rule support it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many tools load their rules one time per chat.", "assumptions": ["The file is read only when a chat starts"], "contradictsScenario": true, "standing": "wrong", "reason": "The file is read at the start of each turn, so no new chat is necessary.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most probable", "decidedBy": "The share of the session time that is turn or pause, and the stated moment of the file read.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The first two sentences about the \"2026 records\" add nothing that the answer needs, because the setup later gives the exact lengths: \"turns of one minute, pauses of nine\".",
+      "recommendation": "Delete the two sentences about the records, and say directly that your chat has turns of one minute and pauses of nine."
+    }
+  ],
+  "verdict": "keep"
+}

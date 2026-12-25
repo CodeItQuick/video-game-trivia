@@ -1,0 +1,7 @@
+{
+  "questionKey": "dPJXi2wazjFT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives find that the good trial result came from functions that existed before the agent started. The player goes from nine of ten and three of ten back to a cause, so diagnosis fits. The setup gives \"old museum page\" and \"with no old code\" but does not say that the trial left the functions untested, so the player must make that step. The benchmark result is in the setup, and no hidden number is necessary.",
+  "flags": []
+}

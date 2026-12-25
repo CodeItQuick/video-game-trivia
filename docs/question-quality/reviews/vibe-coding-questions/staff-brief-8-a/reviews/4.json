@@ -1,0 +1,35 @@
+{
+  "questionKey": "DW7zSxfan10/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Changes wait in server memory for up to ten minutes before they are stored. What can make a waiting change disappear for good?",
+  "inferredObjective": "The player can see where unsaved data lives and which event destroys it.",
+  "givenInformation": ["The server holds changes in its own memory", "It writes the waiting changes to the database every ten minutes", "Page loads read only the database", "A saved address looked old at 10:04 and correct at 10:12"],
+  "explanationOnly": ["The name write-behind for this design"],
+  "selectedAnswer": "D",
+  "selectedReason": "Until the write, the only copy of the change is in the memory of the server. A restart empties that memory, so a restart before the write loses the change.",
+  "confidence": 0.96,
+  "inferredConcept": "Data that exists only in volatile memory is lost if the process stops before the data is made durable.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["holds each change in its own memory", "Every ten minutes, it writes the waiting changes to the database"],
+  "assumedKnowledge": ["A restart clears the memory of a server process"],
+  "assumptions": [
+    { "text": "A restart does not first write the waiting changes.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The next write is the one that would store the change.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The change is made after the next write and just before the restart, so it is still waiting.", "answer": "A", "removedByText": true, "resolvedBy": "The server 'writes the waiting changes', so the next write is the one that stores the waiting change." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A restart is dangerous for memory, and a change that arrives right after the write can be lost.", "assumptions": ["The change arrives in the short time between the write and the restart"], "contradictsScenario": false, "standing": "edge-case", "reason": "A change that waited for the write is already in the database when this restart comes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The reload at 10:04 brought the old address back, so a reload seems to discard the change.", "assumptions": ["A reload affects the memory of the server"], "contradictsScenario": true, "standing": "wrong", "reason": "The member did reload before the write, and the new address still arrived.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Unsaved work in a closed page is often lost.", "assumptions": ["The change waits in the page"], "contradictsScenario": true, "standing": "wrong", "reason": "The change waits on the server, so the page is no longer needed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The restart removes the only copy before it is stored.", "assumptions": ["The restart does not flush the memory"], "contradictsScenario": false, "standing": "defensible", "reason": "It strikes in the period when the change exists only in memory.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

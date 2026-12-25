@@ -1,0 +1,100 @@
+{
+  "questionKey": "6laSJqsME1mb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 small apps from AI coding agents, and 300 such apps in the study.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "The museum apps are complete apps from coding agents, as the studied artifacts were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The study gave each app a clean environment of its own. The owner uses one computer that changes with each installed package.",
+      "inEvidence": "Artifacts \"ran out of the box in a clean environment\".",
+      "standing": "match",
+      "explanation": "The question contrasts the two methods on purpose, and does not present the shared computer as the studied situation. The claim does not say \"of its own\", but an environment with packages from an earlier app is not clean.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Apps that do not start because a package is missing.",
+      "inEvidence": "Artifacts that did not run, with half of the failures from missing dependencies and configuration.",
+      "standing": "match",
+      "explanation": "The list of the owner counts the dependency failures that the study also counted. The setup names packages and settings together, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Installed packages hide a missing dependency in a later app, so the list gets shorter.",
+      "inEvidence": "A clean environment shows missing dependencies as failures.",
+      "standing": "match",
+      "explanation": "If a missing package makes an app fail, an available package removes that failure. This is the same relation, read the other way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One 2026 study, with its faults transferred by assumption.",
+      "inEvidence": "One 2026 study with three agents. Java ran at 44 percent.",
+      "standing": "match",
+      "explanation": "The words \"Assume that his apps have the same kinds of faults\" mark the transfer. The language difference does not change the direction of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The list \"has fewer apps\", as a sure result.",
+      "inEvidence": "Moderate grade. The claim gives no result for a shared computer, and does not say how often two apps miss the same package.",
+      "standing": "wider",
+      "explanation": "The setup says that many apps use the same packages, but not that two apps fail to declare the same one. The masking is therefore likely and not certain, while the question asks how the list \"will\" differ.",
+      "suggestedFix": "Change the question to: \"How will his list of apps most likely differ from a list that he makes with the method of the study?\""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 study of 300 artifacts from three coding agents\": the claim reports the share that ran and the kinds of failure, and names no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing packages or settings \"caused half of the failures\", and an installed package lets a later app start.",
+      "inEvidence": "\"half of the failures were missing dependencies and configuration rather than faulty code\"",
+      "severity": "none",
+      "explanation": "The claim itself assigns the failures to this fault. The effect of an installed package follows from what a missing dependency is, and not from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The 30 apps have the same kinds of faults as the 300.",
+      "inEvidence": "Shares over 300 artifacts.",
+      "severity": "none",
+      "explanation": "The setup states this as an assumption, and the answer gives no number for the 30 apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The list \"has fewer apps\".",
+      "inEvidence": "Missing dependencies were half of the failures. The claim does not say that apps shared the same missing package.",
+      "severity": "minor",
+      "explanation": "A likely result is stated as sure. The reason uses the word \"can\", and a player would do the same with the exact finding: test each app in its own clean environment.",
+      "suggestedFix": "Add \"most likely\" to the question."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The list as a whole is compared, and no single app is explained.",
+      "inEvidence": "Kinds of failure across 300 artifacts.",
+      "severity": "none",
+      "explanation": "The owner sees directly that a package is missing. The study is not used to find the fault of one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The faults of the study are used for apps from unnamed coding agents.",
+      "inEvidence": "Three coding agents and three programming languages.",
+      "severity": "none",
+      "explanation": "The transfer is an open assumption in the setup, and the question makes no statement about all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

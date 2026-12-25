@@ -1,0 +1,26 @@
+{
+  "explanationKey": "D06X5yG3I/qk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Presence in a data set is not input on a decision. Check that each affected group said something about that decision.",
+    "situation": "A company plans to move its night support to a new time zone. The staff survey has answers from 95 percent of the employees, night staff included. The survey asked only about the canteen and the office furniture.",
+    "action": "Do not present the high response rate as support for the move. Ask the night staff directly about the new hours before the decision.",
+    "difference": "The task is to judge whether a survey can support a change of working hours, not to find the silent group among users of a tool. The deciding fact is that the survey never asked the question, so all groups are silent, not only the people who avoid one activity.",
+    "stopsWhere": "It gives no advice when a group did speak about the decision but its words are unreliable, for example when staff fear to criticize a manager. Then the subject is right and the honesty of the answers is the problem.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Women who only brainstorm with the tool do speak in the chats, but never about coding\" names the marked group and its silence.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two piles of chats, the coding feature and the groups of women and men are those that the player sees. The extra tasks belong to the reported study, not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why presence is not enough: the chats of this group are never about coding, so \"Their reasons not to use it for coding stay invisible\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked women who code but do not brainstorm reads that \"The coding chats of the women who code with the tool are in the pile\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has two marked sentences, \"In a 2025 study of a large hackathon, women reported\" and the one on the gap. The idea about silent groups is not credited to it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single hackathon, the self-report through \"reported\", and \"The study did not measure the finished apps\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask who spoke about this decision, and not only who spoke\" is a direct check for the next look at user data.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that no chat mixes the subjects, that both piles were read and that the feature must suit women and men. The explanation needs nothing more.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no cause for the gap in the study. It says that the reasons of these women are \"invisible\" in the chats.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates presence from input on a decision, and the second gives the women who speak \"but never about coding\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea shows that a survey with a high response rate says nothing about a change of hours that it never asked about.", "suggestedFix": "" }
+  ]
+}

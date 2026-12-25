@@ -1,0 +1,7 @@
+{
+  "questionKey": "yrk1oDc+GPGX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the failed return to version 4 to find that the stored data changed. The reviewer adds the step to the damaged field, which is a narrower statement of the same diagnosis. The answers are causes of a symptom, so diagnosis fits, and the player must combine the shared storage with the three fields.",
+  "flags": []
+}

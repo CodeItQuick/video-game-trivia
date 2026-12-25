@@ -1,0 +1,7 @@
+{
+  "questionKey": "DW7zSxfan10/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks which event destroys a waiting change, and the reviewer asks where unsaved data lives and which event destroys it. This is one concept with one task. The question asks where the safety of a delayed write stops, so conceptual understanding fits. The setup tells where the change waits but not that a restart empties memory, so the player adds the expected knowledge.",
+  "flags": []
+}

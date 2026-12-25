@@ -1,0 +1,60 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A vet tested data storage and a developer tested the medical ranking. Both gave a high score although each part had a serious fault. Why did neither see it?",
+  "inferredObjective": "The player can see that a check is worth only as much as the tester's ability to recognize a fault in that part, and that the two testers were swapped.",
+  "givenInformation": [
+    "One part ranks the animals by sickness, and the other stores phone numbers",
+    "The vet tested the storage and the developer tested the ranking",
+    "Each tested for a full day and scored honestly",
+    "A dying cow stood last all day, and strangers could open the numbers all day",
+    "Non-coders and professionals rated alike but differed in their capacity to check"
+  ],
+  "explanationOnly": [
+    "The year of the survey"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A vet sees at once that a dying cow must not be last, and a developer knows to check who can open stored data. Each tested the part for which the other had the knowledge.",
+  "confidence": 0.96,
+  "inferredConcept": "A tester finds only the faults that the tester's own expertise can recognize, so match the reviewer to the risk.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "the vet tests the storage and the developer tests the order",
+    "each for a full day",
+    "All that day, a dying cow stood last, and strangers could open the numbers",
+    "their capacity to check it differed"
+  ],
+  "assumedKnowledge": [
+    "A developer knows how to check access to data, and a vet knows which animal is in danger"
+  ],
+  "assumptions": [
+    { "text": "The developer cannot tell from the screen that the cow in last place is dying", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The vet does not notice or test open access to the numbers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Swap the testers and both faults are found on the first day, because each expert knows what a fault looks like in the own field.", "assumptions": ["Expertise decides what a tester notices"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both misses with one cause, and it fits the assignment and the survey.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tests of separate parts often miss faults where the parts meet.", "assumptions": ["The faults are in the connection of the parts"], "contradictsScenario": true, "standing": "wrong", "reason": "The wrong rank is inside the ranking part and the open numbers are inside the storage part.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A vet and a developer judge software by different measures, so equal scores can mean different things.", "assumptions": ["A common standard makes the faults visible"], "contradictsScenario": false, "standing": "wrong", "reason": "By any standard a serious fault lowers the score if the tester sees it. The scores are high because neither saw one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One day is short for a test, and rare faults need longer.", "assumptions": ["The fault did not occur during the test"], "contradictsScenario": true, "standing": "wrong", "reason": "Both faults were present all that day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The cause that accounts for both missed faults and agrees with the stated facts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "the order"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the developer tests the order\" uses a term that the setup did not introduce. The part was described as the one that \"puts the sickest animals first\", so a player looks back to learn that \"order\" means this ranking.",
+      "recommendation": "Name the part at its first mention, for example \"One part sets the order of the animals, with the sickest first\"."
+    }
+  ],
+  "verdict": "keep"
+}

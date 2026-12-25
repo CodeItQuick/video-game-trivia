@@ -1,0 +1,128 @@
+{
+  "questionKey": "NVYaT/eNeEwF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A vet who cannot program spent a day on tests of the phone number storage and scored it nine of ten, although strangers could open the numbers all day. A developer saw the fault in ten minutes. Why was her score so high?",
+  "inferredObjective": "The player can diagnose a wrong quality rating: the tester had the right rule, enough time and the right part, but lacked the skill to see that the rule was broken.",
+  "givenInformation": [
+    "The vet cannot program and tests the storage for a full day.",
+    "Her first written rule is that no stranger can see a number.",
+    "She gives nine of ten.",
+    "The fault was present in the storage for the whole day.",
+    "A developer finds it in ten minutes from the same rule.",
+    "In a survey, non-coders and developers rated such software alike and differed in their capacity to check it."
+  ],
+  "explanationOnly": [
+    "The 2026 survey and its result about ratings and the capacity to check"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Her first rule shows that she cares about this fault, a full day against ten minutes removes the lack of time, and she tested the storage itself. What remains is that she could not detect the fault.",
+  "confidence": 0.96,
+  "inferredConcept": "A rating reflects only the faults that the rater is able to detect, so confidence without the skill to verify is weak evidence of quality.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "A vet who cannot program",
+    "tests the storage of the phone numbers for a full day",
+    "Her first written rule is: \"No stranger can see a number.\"",
+    "finds this fault in the storage in ten minutes"
+  ],
+  "assumedKnowledge": [
+    "An access fault in a data store is often invisible to a person who only uses the app normally."
+  ],
+  "assumptions": [
+    {
+      "text": "The vet regards a break of her own first rule as serious.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The rule is hers, and it is the first one."
+    },
+    {
+      "text": "The fault was already in the storage while she tested it.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"All that day, strangers could open the numbers.\""
+    },
+    {
+      "text": "A person who cannot program often does not know how to look for open access to stored data.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The vet used only the screens of the app, so she did not truly test the storage where the fault was.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "\"tests the storage of the phone numbers\" and \"finds this fault in the storage\" name the same part."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Nine of ten can mean that she noticed a problem and took off one point because it looked small.",
+      "assumptions": [
+        "She saw the open numbers and thought of them as a small matter."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She wrote the rule about strangers herself and put it first, so a known break of it is not a small matter to her.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Security faults can stay hidden for a long time, and one day of tests is short for a person who learns while she tests.",
+      "assumptions": [
+        "More days of the same tests would show the fault."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She had a full day, and the fault took a skilled person ten minutes. Time is not the difference between them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person who cannot program usually clicks through the screens, and an access fault sits below them.",
+      "assumptions": [
+        "Her tests did not reach the storage."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The text says that she tested the storage and that the fault was in the storage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "She had the right rule, the right part and enough time, and still gave a high score. The developer differs from her in skill only.",
+      "assumptions": [
+        "She would have lowered the score if she had seen the fault."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with every fact, and each rival cause conflicts with one stated fact.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The agreement of each explanation with the facts about the rule, the time and the tested part",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The last sentence, \"In a 2026 survey, non-coders and professional developers rated such software alike, but their capacity to check it differed\", adds no fact that the answer needs. The story of the vet and the developer already removes the three other causes.",
+      "recommendation": "Move the survey sentence to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

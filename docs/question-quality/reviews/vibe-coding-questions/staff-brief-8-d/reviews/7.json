@@ -1,0 +1,33 @@
+{
+  "questionKey": "oyEd7kg/02OL",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "From two averages, work out which value the report silently puts where a rating is absent.",
+  "inferredObjective": "The player can work back from a wrong output to the hidden rule that produced it.",
+  "givenInformation": ["A missing rating must not change an average", "Ratings are listed in the order of arrival", "Harbor: 5, 5, none gives 5.0", "Island: 1, 4, none, 5 gives 3.5"],
+  "explanationOnly": ["The correct island average is about 3.3", "The harbor tour hides the fault because each rule based on its own ratings gives 5.0"],
+  "selectedAnswer": "A",
+  "selectedReason": "An average of 3.5 over four ratings needs a sum of 14. The known ratings sum to 10, so the report fills in 4, which is the rating just before the gap. In the harbor tour the same rule fills in 5 and gives 5.0.",
+  "confidence": 0.98,
+  "inferredConcept": "Infer a hidden default from outputs, and use the case where the candidate rules give different results.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["1, 4, none and 5, and it shows 3.5", "in the order of arrival"],
+  "assumedKnowledge": ["How to calculate an average"],
+  "assumptions": [
+    { "text": "The report calculates a plain average over all places, with the filled one included.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The shown values are exact to one decimal.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The missing value must be 4 on the island and 5 at the harbor, and both stand just before the gap.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It gives both shown averages exactly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The harbor average of 5.0 fits a fill with the highest rating.", "assumptions": ["The island tour follows the same rule"], "contradictsScenario": true, "standing": "wrong", "reason": "On the island it gives 15 / 4, which is 3.75 and not 3.5.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A neutral middle value is a usual default for a gap.", "assumptions": ["The fill value is 3"], "contradictsScenario": true, "standing": "wrong", "reason": "The harbor tour would then show about 4.3, not 5.0.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The harbor tour shows 5.0, exactly as a correct report would.", "assumptions": ["The island tour also ignores the gap"], "contradictsScenario": true, "standing": "wrong", "reason": "Without the gap the island average is 10 / 3, about 3.3.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

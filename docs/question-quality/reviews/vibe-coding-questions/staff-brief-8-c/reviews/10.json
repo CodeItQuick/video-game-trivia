@@ -1,0 +1,58 @@
+{
+  "questionKey": "Mjkenuanq7kZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A form passes all 3 page checks and no more than 60 percent of 10 equal checks. What is the smallest number of the 7 checks behind the page that must fail?",
+  "inferredObjective": "The player can turn an overall quality ceiling and a perfect visible layer into a minimum number of faults in the hidden layer.",
+  "givenInformation": [
+    "There are ten checks of equal weight: three for the page and seven for the work behind it",
+    "The form is assumed to pass all three page checks",
+    "The form is assumed to pass at most 60 percent of the ten",
+    "The form says \"Thank you\" but the office gets no message"
+  ],
+  "explanationOnly": [
+    "The study is from 2026 and tested six AI app builders",
+    "The study describes only the apps that it tested"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "At most 6 of 10 checks pass. Three of those passes are page checks, so at most 3 of the 7 others pass, and at least 4 fail.",
+  "confidence": 0.98,
+  "inferredConcept": "A good visible part uses up the passes of a capped total score, so the faults concentrate in the part that nobody sees.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "three for the page, and seven for the work behind it",
+    "passes all three page checks, and at most 60 percent of the ten",
+    "at least how many checks behind the page will fail"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The 60 percent ceiling applies to the count of the ten checks", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each check either passes or fails", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how many checks behind the page can still pass", "answer": "C", "removedByText": true, "resolvedBy": "The question says \"will fail\"" },
+    { "reading": "The question asks only what the lost message proves, without the assumed score", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"Under these assumptions\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four of the ten checks must fail, and none of them can be a page check, so all four are behind the page.", "assumptions": ["Equal weight for each check"], "contradictsScenario": false, "standing": "defensible", "reason": "10 minus 6 is 4, and the page takes none of the failures.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The office gets no message, so nothing behind the page works.", "assumptions": ["One lost message means that each hidden check fails"], "contradictsScenario": false, "standing": "wrong", "reason": "Seven failures are possible but not the minimum, because three hidden checks can pass under the ceiling.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Six passes minus three page passes leaves three.", "assumptions": ["The remainder counts failures"], "contradictsScenario": true, "standing": "wrong", "reason": "Three is the largest number of hidden passes. Only three failures give a score of 70 percent, above the ceiling.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The only fault that anybody saw is the lost message.", "assumptions": ["The score ceiling is ignored"], "contradictsScenario": true, "standing": "wrong", "reason": "One failure gives a score of 90 percent, which breaks the assumed ceiling.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "at least", "decidedBy": "The minimum number of failures that the 60 percent ceiling permits", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and the study describes only the apps that it tested\" adds nothing to the calculation, because the setup already calls the score a guess that the player assumes.",
+      "recommendation": "Delete that clause and keep \"As a guess for your repair plan\"."
+    }
+  ],
+  "verdict": "keep"
+}

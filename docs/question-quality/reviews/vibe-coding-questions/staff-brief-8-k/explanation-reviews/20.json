@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FM33vQUqCftS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Acceptance by a program does not show that the content is right. Plan the work from the rate of correct results, and measure it against a record that the tool did not make.",
+    "situation": "A company imports 2,000 supplier addresses that a tool read from paper forms. The database accepts all of them. A clerk compared 50 with the paper forms and found that 10 have a wrong street. The manager must decide if the parcels can go out now.",
+    "action": "Do not send the parcels because the import had no error. Expect about 400 wrong addresses from the sample, and check the rest against the paper forms first.",
+    "difference": "The task is a decision to release a shipment, and not a plan of repair hours for scripts. The deciding fact is a sample that a person compared with paper forms, and not a published rate for one complex prompt.",
+    "stopsWhere": "It gives no advice when no rate of correct results and no independent record exist, such as a forecast of next year. Then there is nothing to plan from or compare with.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"about one correct script or none, so nearly each one needs its hour\" gives about 40 hours for 40 scripts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 40 scripts, the 1 of 80, the 91 percent and the plans of 4, 1 and 20 hours are all displayed. The 9 percent is the remainder of a displayed number.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows which rate counts and does the calculation: the share of correct scripts, applied to 40, leaves almost all of them faulty.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player with 4 hours learns that this number comes from the rejected 9 percent, and that \"this rate says nothing about a wrong script that it reads\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The test results are the two rates of the claim. The transfer to the lab is conditional: \"If the same share of your 40 scripts is correct\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"one prompt in one scientific field, so other prompts and other software can have another rate\" gives the limit that matters for a plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"plan from the rate of correct results\" and to compare with a record that the tool did not make.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal share, the one hour for each repair and the 40 accepted scripts are in the setup. The explanation adds no fact about the lab.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why so few scripts were correct. It only separates a script that the simulator reads from a correct one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a program without an error can give a wrong result. The second one gives the deciding fact, the 1 correct script in 80, against the 40 that start.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between accepted and correct also decides if imported addresses are ready for a shipment.", "suggestedFix": "" }
+  ]
+}

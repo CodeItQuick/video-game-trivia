@@ -1,0 +1,97 @@
+{
+  "questionKey": "fbu37vyEGlGS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A bicycle workshop owner who cannot program.",
+      "inEvidence": "67 non-programmers in a controlled study, and 10 low-code customers in a user study.",
+      "standing": "match",
+      "explanation": "The setup says that the owner 'cannot program either', which is the trait that defines the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She types a follow-up request to an AI tool after a wrong list.",
+      "inEvidence": "People who cannot program prompt a code model, in chat tools from before agents.",
+      "standing": "match",
+      "explanation": "She prompts a tool in plain words to get a working result, which is the studied situation. The type of tool is open, and nothing in the setup makes it an agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A request that repeats 'finished' and never says that finished means paid.",
+      "inEvidence": "They lack the shared vocabulary and technical understanding to say what they want in terms the model can act on.",
+      "standing": "match",
+      "explanation": "The owner and the tool do not share the meaning of 'finished', and 'really finished' gives the tool no rule to act on. The three other requests each name a rule, such as 'paid' or 'open bill'. The gap here is in shared words more than in technical understanding, but the claim names both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The gap in words leads to a request that the model cannot act on.",
+      "inEvidence": "The lack of vocabulary and understanding is the barrier when they prompt.",
+      "standing": "match",
+      "explanation": "Both go from what the person cannot express to a weak prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The barrier is tied to 'the 2024 study' of 67 people.",
+      "inEvidence": "Studies of 2024 with pre-agent chat tools.",
+      "standing": "match",
+      "explanation": "The year and the sample are in the setup. The missing note on pre-agent tools does not change which request shows the barrier.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which request 'fits the barrier'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks the player to recognize an example. It does not say that the owner will write this request.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The people 'met a barrier: they lacked the vocabulary and the technical understanding'.",
+      "inEvidence": "The claim itself describes the barrier as this lack.",
+      "severity": "none",
+      "explanation": "The setup repeats the finding with its own link between the lack and the barrier, and it adds no new cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner is the example.",
+      "inEvidence": "A result about groups of non-programmers.",
+      "severity": "none",
+      "explanation": "The question asks which possible request fits, and not what this owner is sure to type.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup says that the 67 people met a barrier.",
+      "inEvidence": "'People who cannot program hit a communication barrier'.",
+      "severity": "none",
+      "explanation": "The claim also gives no rate, and the question does not say that the barrier always appears.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the wrong list is visible in the setup.",
+      "inEvidence": "No benchmark or corpus difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The list is wrong because the owner's rule about payment is not in it. No measured rate is used to explain that.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool in a small workshop.",
+      "inEvidence": "Chat tools of 2024, among them GPT-4 Turbo.",
+      "severity": "none",
+      "explanation": "The question matches a request to a barrier 'of the 2024 study'. It does not say that all tools meet the same barrier.",
+      "suggestedFix": ""
+    }
+  ]
+}

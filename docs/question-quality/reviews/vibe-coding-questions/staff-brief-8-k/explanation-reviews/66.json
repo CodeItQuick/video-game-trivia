@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QdwPcFYrxqao",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The reason why a person does the work decides how much of it to automate. Automate when only the product counts, and leave the step to the person when the step itself is the aim.",
+    "situation": "A senior developer can write a database migration in ten minutes. A new colleague joined to take over the migrations next month, and she asked to learn them. This migration is not urgent.",
+    "action": "Let the new colleague write the migration, and have the senior developer review it.",
+    "difference": "The task is to divide work between two people, and no AI tool is present. The deciding fact is a planned handover of a duty, and not a wish to practice at an event beside a table with a deadline.",
+    "stopsWhere": "It gives no clear advice when one person has both aims, such as a novice who wants to learn and must deliver tonight. The principle does not say which aim wins.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives the correction to the tool at table 1 \"before the deadline\" and says that at table 2 a tool that corrects everything takes the chance to practice away.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Both tables, the customer, the deadline and the wish to practice are displayed. It names the other plans by their content, and the size of the survey is a detail of the research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties each half of the answer to an aim: the product at table 1, and the practice of code repair at table 2.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer lets the tool correct at both tables. \"A tool that corrects everything takes that chance away\" says what the novices lose.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It limits the survey to the reasons for use and says that it \"did not measure who learns more\". The supplied claim does not show the number 162, so I could not compare that number, but no conclusion depends on it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the survey group, says that learning was not measured, and warns that a novice can have another aim.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask what each person wants from the work before you let the tool run alone\" is a step for the start of a task.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The accepting customer, the delivery tonight, the able tool and the wish to practice are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the two aims fit the groups of the survey, and it does not say why the groups differ.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the idea, but the second gives only the aim of table 1. The fact that decides against a tool at both tables, \"At table 2, the aim is to practice code repair\", comes only in the fourth sentence.", "suggestedFix": "Name both aims in the second sentence: the product at table 1, and the practice of code repair at table 2." },
+    { "check": "transfers", "passes": true, "reason": "The aim of the person also decides who writes a migration when a new colleague must learn that duty.", "suggestedFix": "" }
+  ]
+}

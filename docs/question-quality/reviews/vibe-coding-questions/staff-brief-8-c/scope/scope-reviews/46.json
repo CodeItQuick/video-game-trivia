@@ -1,0 +1,97 @@
+{
+  "questionKey": "9QUWMa7UjwNq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two colleagues who built programs with an AI tool, and 'most people who build this way'.",
+      "inEvidence": "Vibe coders in practitioner accounts and in a review of 47 sources.",
+      "standing": "match",
+      "explanation": "The colleagues build in the same way as the people in the accounts, and 'In published reports' names the type of source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders tell a manager if they worry about their own program.",
+      "inEvidence": "Builders report concerns about what they built.",
+      "standing": "match",
+      "explanation": "In both, a builder gives a view of the builder's own result. The manager's question is a specific way to get such a self-report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The answers are opinions and do not measure faults.",
+      "inEvidence": "'Self-report, not measurement'.",
+      "standing": "match",
+      "explanation": "The correct answer is almost the wording of the boundary: a stated worry is a report, and the faults were not measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A builder without worry can own the program with the worse fault.",
+      "inEvidence": "The accounts give no link between concern and real faults.",
+      "standing": "match",
+      "explanation": "The question does not say that calm builders make worse programs. It shows one case in which the opinion did not reveal the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Uses the limit on self-report as the lesson.",
+      "inEvidence": "Practitioner accounts from 2025 in grey literature, self-report.",
+      "standing": "match",
+      "explanation": "The limit that changes the use of the finding is the answer itself, so a player learns it directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most people who build this way call their results fast but flawed'.",
+      "inEvidence": "Vibe coders 'mostly judge the result fast but flawed', moderate grade.",
+      "standing": "match",
+      "explanation": "The word 'most' carries the same strength as 'mostly', and the setup credits it to published reports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources' and 'Self-report, not measurement'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Why the question about worries 'led' the manager to the more harmful program.",
+      "inEvidence": "Self-reports that do not measure the product.",
+      "severity": "none",
+      "explanation": "The setup itself shows the cause: the manager released the program 'so', after the answer. The reviews are not used as proof that worries cause bad releases.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder worries and the other does not.",
+      "inEvidence": "What builders mostly say.",
+      "severity": "none",
+      "explanation": "The second builder differs from the majority, so the group result is not forced on each person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The opinions failed in this one case.",
+      "inEvidence": "No rate of wrong self-judgment.",
+      "severity": "none",
+      "explanation": "The correct answer says what the answers were. It does not say that opinions always point to the wrong program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The lost rows were found through empty shelves.",
+      "inEvidence": "No benchmark or corpus rate of faults.",
+      "severity": "none",
+      "explanation": "The question explains the choice of the manager, and it does not explain the software fault with a statistic.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI tool with no name in a paint shop.",
+      "inEvidence": "Accounts across 47 sources on vibe coding.",
+      "severity": "none",
+      "explanation": "The evidence is not from one tool, and the lesson about opinions depends on no property of a tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

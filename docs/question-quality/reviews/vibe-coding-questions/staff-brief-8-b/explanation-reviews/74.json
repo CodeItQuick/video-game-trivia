@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+657FqO7whjF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Use scarce expert time to make a reference that other people can check against many times, and not for one review of each result.",
+    "situation": "A security specialist visits a company with twelve product teams for one afternoon. The teams change the access settings of their cloud storage each week, and all teams must follow the same access policy.",
+    "action": "Let the specialist write a set of allowed and forbidden access cases that each team runs after each change, in place of an inspection of the twelve present settings.",
+    "difference": "The task is the control of access settings by professional teams and not the check of a calculation by beginners. The deciding fact is one shared policy with weekly changes.",
+    "stopsWhere": "It gives the wrong advice when each case is unique and needs judgment, such as twelve unrelated contracts. Then one reference does not fit all, and a direct review is worth more.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One sheet of sales with the correct tax fits each page\" and the comparison by the students are the marked use of the hour.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed uses of the hour: the trial of pages, the text by ChatGPT, and the talk with a check by ChatGPT. The two studies are support and not a part of the class.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the students do the check themselves, and \"they can repeat it after each change until Friday\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "When the bookkeeper tries the pages, \"she does the check for the students, and only for the pages of today\". This names both defects of that answer.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The study did not test this remedy, so the plan is our advice\" keeps the observed habit apart from the plan.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 15 students of a first course in 2024 and the students on Replit in 2025, so the player sees a small group of learners.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask an expert for worked answers before you ask for a review\" is useful in each team with a busy expert.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same sales tax, the one hour and the changes until Friday are in the setup, and the explanation needs no other fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says when and with whom the habit was seen, and it does not say why the students rarely checked.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is about expert time that makes a repeatable check. The second gives the deciding fact that all pages calculate the same tax.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "A reusable reference in place of a single inspection also decides how twelve teams use a visiting security specialist.", "suggestedFix": "" }
+  ]
+}

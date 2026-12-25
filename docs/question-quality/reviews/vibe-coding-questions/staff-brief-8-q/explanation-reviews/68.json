@@ -1,0 +1,81 @@
+{
+  "explanationKey": "vJ/RtTYhIzoz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An approval says something about quality only when the person who gives it can notice the faults that matter.",
+    "situation": "A team lead who reads no German approves the German text of a contract page, because the layout looks clean. A German-speaking colleague is free for one hour. The page goes live tomorrow.",
+    "action": "Do not count the approval of the lead as a check of the text. Give the text to the colleague, and keep the lead's approval for the layout only.",
+    "difference": "The task is to assign a review before a release, and not to explain a rating after a fault. The deciding fact is the language that the reviewer cannot read, and not access to stored data.",
+    "stopsWhere": "It gives no advice when no available person can recognize the faults, or when a skilled rater misses a fault from haste. Then the ability of the rater is not the thing to change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"What she did not have is the skill to see from the outside that the storage was open\" says the same as the marked answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The full day, the ten minutes, the first rule and the storage are all displayed. The 162 people are a detail of the survey that supports the answer, and not a part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It removes time, severity and the tested part with facts from the setup, and then names the missing skill as what remains.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who thought that she tested the wrong part reads: \"The fault was in the storage, which is the part that she tested.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The 2026 survey of 162 vibe coders found\" marks the finding, which agrees with the claim. \"Next time\" starts the advice of the author.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the 162 people and the limit that matters most: the survey \"asked people about their work, and it did not test them\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells the player to \"give each part to a person who can recognize its faults\", which is an action at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The missing skill follows from \"A vet who cannot program\" and from the fault that was open all day. No new fact of the scenario carries the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports the similar views and the different capacity, and gives no story for why the survey found them. The cause that it names is for the case of the vet.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence is the general idea about a rating and the ability of the rater. The second gives the deciding contrast, a full day against ten minutes for the same fault.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a rating depends on the ability of the rater decides who must review a German contract text, which is another task with another deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

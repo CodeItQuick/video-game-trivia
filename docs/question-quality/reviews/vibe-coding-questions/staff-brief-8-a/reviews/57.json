@@ -1,0 +1,48 @@
+{
+  "questionKey": "F3eAn584KO3a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Beginners have one hour to hand in a report with 30 members that their app already shows, and the AI export keeps failing. Which plan works for all groups, also those without the AI?",
+  "inferredObjective": "The player can choose a manual fallback that fits the time, the skills and the small amount of data.",
+  "givenInformation": [
+    "The participants never wrote code",
+    "The report is due at 8 pm and it is 7 pm",
+    "The report needs the 30 members that the app shows on the screen",
+    "Most exports fail after five attempts",
+    "The plan must also work without the AI"
+  ],
+  "explanationOnly": [
+    "17 of 26 people in the study stopped using the AI",
+    "Unhelpful answers made this much more likely"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Thirty members are on the screen, and anyone can type them within the hour with no code and no AI.",
+  "confidence": 0.97,
+  "inferredConcept": "Before a deadline, use a simple manual fallback that delivers the result, and do not depend on the failing tool",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "people who never wrote code",
+    "the 30 members that its app shows on the screen",
+    "Your plan must also work for groups that stop using the AI"
+  ],
+  "assumedKnowledge": [
+    "A person can type 30 short entries well within an hour"
+  ],
+  "assumptions": [
+    { "text": "The app shows all the members that the report needs", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The entry of 30 members by hand takes less than one hour", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The notes of the teacher replace the AI, and the groups learn how an export works.", "assumptions": ["A person who never wrote code can finish an export within an hour"], "contradictsScenario": true, "standing": "wrong", "reason": "The groups never wrote code, so this plan has a high risk at the deadline.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A smaller request is easier for the AI, and names are the core of the report.", "assumptions": ["The groups still use the AI", "Names are enough for the report"], "contradictsScenario": true, "standing": "wrong", "reason": "It needs the AI, so it does not serve groups that stopped using it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The data is visible, the list is short, and no tool can fail.", "assumptions": ["The screen shows the needed members"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets the deadline, the skill level and the condition about the AI.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stronger AI can solve what the first one did not.", "assumptions": ["The move takes little time and the newer AI succeeds"], "contradictsScenario": true, "standing": "wrong", "reason": "It depends on an AI again and adds a move in the last hour.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

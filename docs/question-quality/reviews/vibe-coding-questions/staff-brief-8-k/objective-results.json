@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a request with no usable rule from requests that state one. The written objective names the forgotten rule as the contrast, and the answer with \"I forgot to write that\" tests it. The player shows where the idea of the barrier applies, so conceptual understanding fits. The setup defines the barrier and the owner's rule, and the player must still see that \"really finished\" does not state that rule.",
+      "flags": []
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "sameConcept": true,
+      "reason": "Both objectives ask for an estimate of repair work from the rate of correct scripts, and not from the rate that the simulator reads. The answers are four amounts on one scale, and the player turns a measured rate into hours, so research calibration fits. The setup gives both rates, the equal share and the hour for each repair, so no knowledge of the study is necessary. The 4 hours are the result of the wrong rate, so the player must select the right one.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "sameConcept": true,
+      "reason": "Both objectives divide the work between the tool and the people by the aim of the people, a product or practice. The written objective says \"the next instruction\" and the question says \"the correction\", so the wording of the objective is a little behind the text, but the decision is the same. The answers are assignments of work under stated limits, so practical application fits. The player combines the deadline, the ability of the tool and the wish to practice, which is sound reasoning from stated facts.",
+      "flags": []
+    }
+  ]
+}

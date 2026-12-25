@@ -1,0 +1,45 @@
+{
+  "questionKey": "K4oa7HNVWOgA",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You have one more hour with student testers and one visit by a real user. How do you divide text size and voice control between them to find the most faults that stop a grandparent?",
+  "inferredObjective": "The player can give each scarce test resource the condition that it covers best.",
+  "givenInformation": [
+    "The students found no fault at normal text size.",
+    "All eight grandparents use the largest text size.",
+    "Two of the eight control the phone only by voice.",
+    "No student ever used voice control.",
+    "There is one hour of the students and one visit.",
+    "The goal is to find as many blocking faults as possible."
+  ],
+  "explanationOnly": ["The app is for family photos.", "There are four students."],
+  "selectedAnswer": "C",
+  "selectedReason": "The students can set the largest text size themselves, and it affects all eight people. Voice control needs a person who really uses it, so the visit goes to such a grandparent.",
+  "confidence": 0.94,
+  "inferredConcept": "Use general testers for a condition that they can copy by a setting, and use the rare real user for a skill that they cannot copy.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["all set their phones to the largest text size", "control the phone only by voice, and no student ever did that", "as many of the faults that stop a grandparent as possible"],
+  "assumedKnowledge": ["Text size is a phone setting that each tester can change", "A first-time user of voice control mixes own mistakes with faults of the app"],
+  "assumptions": [
+    { "text": "A practiced voice user finds more real voice faults than students who try it for the first time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students can change the text size in their hour.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One of the two voice users can be the visitor.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students must cover the condition that they never tried, and the visitor brings the largest text size on the own phone.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"no student ever did that\" show that the students have no skill with voice control, so the real voice user finds more." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both new conditions are covered: students try voice, and the visitor uses the largest text.", "assumptions": ["Beginners find the voice faults that matter to a practiced user"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives the hard skill to people without it, and it spends the visit on a condition that students can copy with a setting.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The voice user also has the largest text, so one visit shows both conditions.", "assumptions": ["A second hour at normal size still finds faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The students found nothing at normal size, and no grandparent uses that size.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Four students search the condition of all eight people, and an expert user shows the voice faults.", "assumptions": ["The students can copy a text size but not the voice skill"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers both conditions, each with the people who test it best.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Six of the eight use touch, so the visit represents the majority.", "assumptions": ["Voice faults do not matter much"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody tests voice control, and a voice fault can stop two grandparents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "as many as possible", "decidedBy": "The number of faults that stop a grandparent and that the two tests find.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "XlY7MWZ4uQm5",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three students have a button with the wrong text. For whom does the fault lie in the code and not in the prompt, so that the hint is to edit the code?",
+  "inferredObjective": "The player can compare the task, the prompt and the output, and find the step where the fault came in.",
+  "givenInformation": [
+    "Students edited the code for a bug in the code, and refined the prompt when the prompt caused the wrong program",
+    "Your hints follow this pattern",
+    "The task asks for \"Save draft\"",
+    "Ana's prompt and button both say \"Save darft\"",
+    "Ben's prompt says \"Save draft\", and his button says \"Save darft\"",
+    "Cleo's prompt and button both say \"Keep draft\""
+  ],
+  "explanationOnly": [
+    "The students of the study were in a first programming course"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only Ben's prompt agrees with the task, so his fault came in with the code. The buttons of Ana and Cleo do what their prompts say.",
+  "confidence": 0.97,
+  "inferredConcept": "Correct a fault at the step where it came in: compare the requirement, the instruction and the output",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "your hints follow what these students did",
+    "When their prompt caused the wrong program, they tended to refine the prompt",
+    "Ben's prompt says \"Save draft\", but his button says \"Save darft\""
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The hint follows the source of the fault, and not the fastest correction", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A direct edit of the text is the fastest correction for each button", "answer": "D", "removedByText": true, "resolvedBy": "The words \"your hints follow what these students did\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code of Ana and Cleo holds the wrong text, so an edit corrects it.", "assumptions": ["A match of prompt and button points to the code"], "contradictsScenario": true, "standing": "wrong", "reason": "Their prompts caused the wrong text, so the pattern gives them the prompt hint.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ben asked for the right text and got another one, so the code has the fault.", "assumptions": ["The hint follows the cause"], "contradictsScenario": false, "standing": "defensible", "reason": "Only his prompt agrees with the task while his button does not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both buttons show the same misspelled word, which looks like a bug in the code.", "assumptions": ["The kind of error decides, and not its source"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana's misspelled word is already in her prompt.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All three buttons have a wrong text, and one edit of the code corrects each.", "assumptions": ["Speed decides the hint"], "contradictsScenario": true, "standing": "wrong", "reason": "The hints follow the cause, and two of the causes are in the prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

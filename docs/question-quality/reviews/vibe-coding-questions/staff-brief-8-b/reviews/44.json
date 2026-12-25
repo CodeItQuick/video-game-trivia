@@ -1,0 +1,59 @@
+{
+  "questionKey": "v/IRkEps0Ir8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Which parts of the two programs can go live now, if a person must be able to catch every fault before it hurts somebody?",
+  "inferredObjective": "The player can decide the release of each function by whether an independent check exists before harm, and can split a program for that reason.",
+  "givenInformation": [
+    "An accountant works out each wage by hand and compares before the bank pays.",
+    "Everybody sees the count of the lunch votes on a screen.",
+    "Nobody compares the allergy list with anything.",
+    "The office can continue to write the allergy list by hand."
+  ],
+  "explanationOnly": [
+    "Both programs passed the same short test."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Wages and votes each have a person who can see a fault in time. Only the generated allergy list has none, and the office can replace that one part by hand.",
+  "confidence": 0.94,
+  "inferredConcept": "Release each part by the chance to detect its failure before harm, and keep a manual process where no check exists.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "compares the two before the bank pays",
+    "on a screen that everybody sees",
+    "Nobody compares that list with anything",
+    "the office can continue"
+  ],
+  "assumedKnowledge": [
+    "A wrong allergy list can injure a person."
+  ],
+  "assumptions": [
+    { "text": "The cook uses the list of the office and not the list of the program.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The staff notice a wrong vote count on the screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Both programs\" includes the automatic allergy list, so the cook gets two lists.", "answer": "A", "removedByText": true, "resolvedBy": "Answer B names \"Both programs and the allergy list\", so \"Both programs\" in answer C leaves the automatic list out." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Wages have a complete manual check, and the other program contains a dangerous part, so it waits.", "assumptions": ["The lunch program cannot run without its list."], "contradictsScenario": true, "standing": "wrong", "reason": "It is safe but narrower than needed, because the vote is visible and the office can write the list.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is the widest release, and a professional check is in place.", "assumptions": ["The accountant also covers the allergy list."], "contradictsScenario": true, "standing": "wrong", "reason": "The accountant compares wages only, so a fault in the allergy list reaches the cook unseen.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Every released function has a person who sees its faults, and the unchecked function stays manual.", "assumptions": ["The list of the program is not used."], "contradictsScenario": false, "standing": "defensible", "reason": "It releases everything that has a check and nothing more.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lunch looks less serious than pay, so it goes first.", "assumptions": ["Harm depends on how important the program looks."], "contradictsScenario": true, "standing": "wrong", "reason": "It releases the one unchecked output and holds back the best checked one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "widest", "decidedBy": "The number of released functions, limited to those with a check before harm.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Both programs, while the office still writes the allergy list\" does not say that the program stops its own list. The player learns this only from the contrast with answer B.",
+      "recommendation": "Say in answer C that the programs run without the automatic allergy list."
+    }
+  ],
+  "verdict": "keep"
+}

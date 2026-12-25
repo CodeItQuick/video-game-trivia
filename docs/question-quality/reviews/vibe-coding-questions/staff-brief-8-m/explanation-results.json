@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "jOjnnBRaaoek",
+      "explanationKey": "vpSIaqNPvH3n",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A test of separate pieces cannot show a fault that exists only when the pieces work together, so test a part where several pieces interact.",
+        "situation": "Two teams each finish a service. Each service passes its own tests against a fake version of the other one. The release manager must decide if these results are enough to release the order flow that uses both services.",
+        "action": "Do not release on these results. First run one order through the two real services together, because the separate tests cannot show a fault between them.",
+        "difference": "The task is a release decision for two services of two teams, and not an explanation of a benchmark score or a choice of an AI version. The deciding fact is that each service met only a fake partner.",
+        "stopsWhere": "It gives no help when a single piece is wrong by itself, for example a function that rounds a price incorrectly. A test of that piece finds the fault faster than a test of the whole.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "aXKjV9Pn9tcm",
+      "explanationKey": "OfzRjNk/KSjD",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Record what a person plans to do at the point where the person knows it and the long break has not started yet. Find the break first.",
+        "situation": "An engineer on call works on an incident until the shift ends, and the next shift starts eight hours later with the same engineer. A form asks for the open steps of the incident. The manager can show the form at the start of the next shift or at the end of the present one.",
+        "action": "Show the form at the end of the present shift, when the engineer knows the open steps and the eight hours have not passed.",
+        "difference": "The task is a note about an incident between two shifts, with no coding agent and no turn. The deciding fact is the end of a shift, and not the moment when an agent finishes a change.",
+        "stopsWhere": "It gives no advice when the break comes without a warning, such as a sudden outage of the laptop. Nobody can then ask just before the break, so the person must save the plan all the time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

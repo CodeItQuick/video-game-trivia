@@ -1,0 +1,100 @@
+{
+  "questionKey": "dPJXi2wazjFT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An agent restyled an existing page and the page passed nine of ten tests. A page that it built from nothing passed three. Why was the first result a misleading forecast?",
+  "inferredObjective": "The player can see that a trial on existing code measured the old functions and not the ability of the agent to build them.",
+  "givenInformation": [
+    "In the trial, the agent changed the look of an old page.",
+    "The filters and the form passed nine of ten tests after the trial.",
+    "The second page was built with no old code and passed three of the ten tests.",
+    "Both pictures show the same filters and form.",
+    "Each page matches its picture.",
+    "The best agent passed 28 percent of the tests of a benchmark on websites from zero."
+  ],
+  "explanationOnly": [
+    "The name WebGen-Bench and the year 2025."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The old page already had the filters and the form, and the agent only changed the look. The nine passes show the old code, so they say nothing about a build from zero.",
+  "confidence": 0.95,
+  "inferredConcept": "A trial predicts only the task that it contains: a result that comes from inherited work is not evidence of the ability to make that work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "gave your old museum page the look of a picture",
+    "built a new page from a second picture, with no old code",
+    "The filters and the form passed nine of ten tests"
+  ],
+  "assumedKnowledge": [
+    "A change of the look normally leaves the existing functions in place."
+  ],
+  "assumptions": [
+    {
+      "text": "The old page had working filters and a working form before the trial.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The contrast between the old page and the build with no old code implies it."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The pages look right and the function is weak, which is the usual sign of a measure that rewards appearance.",
+      "assumptions": [
+        "The tests measure the look."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The second page matches its picture and still fails seven tests, so the tests do not reward the look.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An agent that works from a picture depends on the detail in it, and a poorer picture gives a poorer page.",
+      "assumptions": [
+        "The second picture showed less."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that both pictures show the same filters and form.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Agents vary from run to run, and one build is a small sample.",
+      "assumptions": [
+        "Nine of ten is typical for a build from zero."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The best agent of the benchmark passed 28 percent from zero, so three of ten is near the usual level and nine is not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The task of the trial was a new look on a page that already worked. The functions came with the old code.",
+      "assumptions": [
+        "The old functions worked before the trial."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Old code is the difference between the two builds, and it accounts for the high first score.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "The cause that fits both test results, the equal pictures and the benchmark level.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

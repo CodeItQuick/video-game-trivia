@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KRz8Xf6cuUCv",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Judge the risk of each output separately: ask what harm its fault does, and who notices the fault before the harm.",
+    "situation": "A clinic must decide how much human review a new messaging tool needs, and it has one nurse for two hours each day. The tool writes appointment reminders, which the patient can compare with a printed card. It also writes dose instructions, which the patient follows at home and cannot compare with anything.",
+    "action": "Do not divide the hours equally over all messages. Let the nurse read each dose instruction before it goes out, and let the reminders go without her.",
+    "difference": "The task is to divide scarce review time in one tool that is already in use, and not to choose which programs start. The deciding fact is that patients have a card for one kind of message and no reference for the other.",
+    "stopsWhere": "It gives little help when two outputs come from one shared step and cannot be separated, because then one output cannot stay back while the other continues.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So both programs can start, and the office keeps that one list\" is the marked release.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the wages, the vote count, the allergy list and the three other plans by their content, and it uses no letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names who sees each fault: the accountant for wages, everybody for votes, and nobody for the list. That shows why only the list stays with the office.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The careful player reads that the plan with only the wage program \"is safe, but it holds back a vote count that everybody can check\", so it is not the widest release.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study appears in the explanation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Split a program into its outputs, and ask for each output who notices a mistake before it does harm\" is a step for the next release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three checks, or their absence, are in the setup. That a missing name can injure somebody is general knowledge about allergies.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence puts harm and visibility at each part of a program. The second gives the checks on wages and votes, which decide that both programs can start. The unchecked list follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question \"who notices a mistake before it does harm\" for each output decides where a clinic spends its review hours.", "suggestedFix": "" }
+  ]
+}

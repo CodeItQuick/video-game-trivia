@@ -1,0 +1,45 @@
+{
+  "questionKey": "mMp8o0l9ibhH",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Given only the finding that developers let the AI do checks, what can you conclude about a box that says \"Export checked\"?",
+  "inferredObjective": "The player can draw the limited conclusion that a finding supports, and reject claims about cause, quality or individual conduct.",
+  "givenInformation": [
+    "Each finished change has a ticked box \"Export checked\"",
+    "Two ticked exports lost rows at a customer",
+    "Developers in the study handed checks to the AI rather than look at the output themselves",
+    "No other result of the study is available"
+  ],
+  "explanationOnly": [
+    "The study used chats from editors with an AI"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "If developers hand checks to the AI, a tick can stand for a check by the AI. The tick thus does not prove that a person looked. The other answers claim more than the result says.",
+  "confidence": 0.95,
+  "inferredConcept": "A finding about behavior supports only a limited conclusion, and a record of a check does not show who did it or how",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "developers hand checks to the AI, rather than look at the output themselves",
+    "You have no other result from the study"
+  ],
+  "assumedKnowledge": [
+    "A common behavior in a study does not prove the cause of one event"
+  ],
+  "assumptions": [
+    { "text": "The study result concerns who does the check, and not how good the check is", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team works in a similar way to the developers of the study", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two checked exports lost rows, and a person who opens the file can notice a short list.", "assumptions": ["The AI checked these exports", "A developer notices the lost rows"], "contradictsScenario": true, "standing": "wrong", "reason": "The result does not compare the detection by the AI with the detection by a person.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The box does not say who checked, and the study shows that the AI often gets this work.", "assumptions": ["A tick can follow a check by the AI"], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only that the tick is not enough evidence, and the result supports that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The habit of handing over checks explains why the faults reached a customer.", "assumptions": ["The AI checked these two exports", "The check caused the loss"], "contradictsScenario": true, "standing": "wrong", "reason": "A check does not cause a loss of rows, and nothing says who checked these exports.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Rows were lost although the box was ticked, so perhaps nobody checked.", "assumptions": ["A real check always finds lost rows"], "contradictsScenario": true, "standing": "wrong", "reason": "The study says that checks went to the AI, which is not the same as no check.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

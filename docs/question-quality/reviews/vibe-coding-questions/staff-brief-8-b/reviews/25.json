@@ -1,0 +1,48 @@
+{
+  "questionKey": "zg0Iy2XVyC79",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Half of the exercises work at once, and rewording repairs 60% of the rest. How many of 100 still fail and need input and expected numbers?",
+  "inferredObjective": "The player can chain two success rates to estimate the work that remains after a first try and a retry.",
+  "givenInformation": [
+    "The tool solved about half at the first try",
+    "Rewording solved 60% of the failed ones",
+    "The new test has 100 exercises of the same kind, with the same tool and method",
+    "The numbers are collected only if the total is still wrong after the rewording"
+  ],
+  "explanationOnly": ["The year of the study", "The 166 exercises of the study"],
+  "selectedAnswer": "B",
+  "selectedReason": "About 50 of 100 fail at first. Rewording solves 60% of these, which is 30, so about 20 are still wrong.",
+  "confidence": 0.97,
+  "inferredConcept": "A second-stage rate applies to the remainder of the first stage",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["solved about half", "solved 60% of those", "If the total is still wrong"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The rates of the study hold for the new exercises", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An exercise that fails shows a wrong total", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The numbers are collected for each exercise that fails at the first try", "answer": "A", "removedByText": true, "resolvedBy": "The words \"still wrong\" and \"then\" put the collection after the rewording" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "About half fail at the first try, and each failure can need its numbers.", "assumptions": ["The collection comes before the rewording"], "contradictsScenario": true, "standing": "wrong", "reason": "The numbers are collected only for totals that are still wrong after the rewording.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Fifty fail, thirty are repaired by new words, and twenty are left.", "assumptions": ["The study rates carry over"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the two rates and from the condition for the collection.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sixty percent of fifty is thirty.", "assumptions": ["The 60% are the failures"], "contradictsScenario": true, "standing": "wrong", "reason": "Thirty is the number that the rewording solves, and not the number that is left.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If 60% are solved, 40% are left, which is 40 of 100.", "assumptions": ["The 60% apply to all exercises"], "contradictsScenario": true, "standing": "wrong", "reason": "The 60% apply only to the exercises that failed at first.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"a picture of it is not enough for you\" bring in a picture that no other part uses, and the count does not need it.",
+      "recommendation": "Remove the clause about the picture and keep \"If the total is still wrong, you collect the numbers that went in and the total that was expected.\""
+    }
+  ],
+  "verdict": "keep"
+}

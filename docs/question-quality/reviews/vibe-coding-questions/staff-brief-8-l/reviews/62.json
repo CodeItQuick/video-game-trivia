@@ -1,0 +1,110 @@
+{
+  "questionKey": "rP3ONM9jYAao",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A report describes a short, successful build of a small app by a near-beginner. My plan copies that build, but the planner must then serve forty people for three years without its builder. Which element of my plan has no evidence in the report?",
+  "inferredObjective": "The player can compare a success story with a plan and find the part of the plan that the story does not cover, here the upkeep after the builder leaves.",
+  "givenInformation": [
+    "A clinician with little coding experience built a stock app for one clinic with an AI tool.",
+    "The report gives a build time of about 13 hours and says that all eight requirements were met.",
+    "The report ends at that point.",
+    "The planned builder is a driver with the same background, who has two days and then moves away.",
+    "Forty drivers need the planner for three years."
+  ],
+  "explanationOnly": [
+    "The year of the report, 2026"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The report covers the builder, the build time and the requirements, and it stops when the app is built. The three years of use after the driver leaves have no counterpart in it.",
+  "confidence": 0.97,
+  "inferredConcept": "Evidence that something was built successfully is not evidence that it can be maintained: a source supports only the span that it observed.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The report ends there.",
+    "about 13 hours",
+    "met all eight requirements",
+    "then he moves away",
+    "for three years"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The report contains nothing beyond the build time, the background of the builder and the result against the requirements.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The sentence \"The report ends there.\""
+    },
+    {
+      "text": "About 13 hours of work is comparable to two days of work, so the report does speak about a build of that length.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Software that people use for three years needs somebody to repair and change it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which exact figure of the plan is absent from the report, so \"two days\" counts as absent because the report gives hours.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"the work took about 13 hours\" gives the length of the build, and 13 hours fit in two days."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The report never mentions two days. It gives hours, and those hours can be spread over weeks.",
+      "assumptions": [
+        "A build time in hours says nothing about a build time in days."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The report states about 13 hours of work, which is direct evidence on whether a two-day build is possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The report says that requirements were met, but it does not say who checked them or if they were written down.",
+      "assumptions": [
+        "The missing detail about the check counts as complete silence."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A result of eight met requirements is a statement about a check against requirements, so the report is not silent here.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The report is about a clinician, and a driver is a different person with a different job.",
+      "assumptions": [
+        "The occupation matters more than the coding background."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The clinician has little coding experience, and the driver has the same background.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nothing in the report describes the app in use, a repair or a change of owner, and the plan needs all of these for three years.",
+      "assumptions": [
+        "The report has no content after the requirements result."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed part with no matching statement in the report, and the text says where the report stops.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

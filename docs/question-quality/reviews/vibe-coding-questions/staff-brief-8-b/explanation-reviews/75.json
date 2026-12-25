@@ -1,0 +1,26 @@
+{
+  "explanationKey": "CpsJ4oRYJAZe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If the input of a step is correct and its output is not, the fault is in that step. The direction of the difference tells which kinds of fault are possible.",
+    "situation": "A nightly job copies 5,000 customer records from a sales system to a mail tool. The export file has all 5,000 records, each one time. After the import, the mail tool shows 4,860 records, and no person removed any.",
+    "action": "Leave the export alone and examine the import. Look for a cause that loses records, such as a rejected address or a merge of two customers with one address, and not for a cause that creates duplicates.",
+    "difference": "The task is a copy of records between two systems, not a sum over groups. The deciding fact is a count that goes down, so the action is a search for lost records and not for double counting.",
+    "stopsWhere": "Two faults in one step can cancel each other. If the import loses 50 records and duplicates 50 others, the count stays the same and the direction shows nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An order with plants and tools can add its full amount to both groups, and then the sum counts it two times\" is the marked answer in a concrete form.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed steps, the product groups plants and tools, and the sum of the subtotals. It names no answer by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the input is correct, the sum is higher, and a full amount in two groups makes a sum higher.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the wrong group reads that such an order \"makes one subtotal higher and another one lower, so the sum stays the same\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and the evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a usable habit: \"compare the total before and after each step, and ask if the difference goes up, goes down or stays\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct rows after step 2, the higher sum and the limit on what step 3 reads are all in the setup. The order with plants and tools is an example of a possible case, not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The effect of double counting is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that the direction of an error shows the kind of fault. The second gives the deciding fact that the rows after step 2 are correct.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a correct input and the direction of the difference also decides where to look when an import loses records.", "suggestedFix": "" }
+  ]
+}

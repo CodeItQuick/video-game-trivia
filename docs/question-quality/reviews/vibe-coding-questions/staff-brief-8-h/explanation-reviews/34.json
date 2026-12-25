@@ -1,0 +1,26 @@
+{
+  "explanationKey": "klGQhKpPsW7d",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When attempts are few and often fail, use them on the one necessary item alone. Optional items take attempts away or add more ways to fail.",
+    "situation": "A security reviewer has two free appointments before a contract ends. She rejects a whole submission if one change in it has a fault, and about half of all changes have one. The contract needs only the password fix. The team also wants two cleanups approved.",
+    "action": "Submit the password fix alone in the first appointment, and use the second for a corrected version if she rejects it. Submit the cleanups after the contract date or after an approval.",
+    "difference": "The task is to divide the time of a human reviewer, not to write requests for an AI agent. The deciding fact is that one fault rejects the whole submission before a contract date, not a success rate for new features.",
+    "stopsWhere": "When the necessary item cannot work without an optional-looking one, such as a data change that it depends on, the item alone always fails. The dependency must come first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives the pairings alone \"about three in four\", which is more than the chance that it gives for each other plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The pairings, the clock, the four tries and the 30 percent are in the setup, and each rejected plan matches a displayed answer. The benchmark details are a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The festival needs only the pairings, and four tries on them give a higher chance than two or three. That is a reason and a calculation.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the plan that takes the additions in turn, it says that the pairings get \"two tries at most, which is about one in two\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "FeatBench gets only its 29.94 percent. The chances of the plans follow from the assumed 30 percent, and \"Your own rate can differ\" keeps the two apart.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names two agent frameworks and four models of 2025, and it says that the rate of the player can differ.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to count the tries, to measure the rate, and to ask for the necessary addition alone before the extras.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the pairings are necessary, that the others are extras, that there are four tries, and that a failed part cancels the try.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not explain why the agents failed on most tasks. The \"three suspects after a failure\" describe the work with a combined change, not the benchmark result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the rule for tries that often fail. The second gives the deciding facts: only the pairings are necessary, and there are four tries at 30 percent.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea decides what a team submits when a strict reviewer has only two appointments before a contract date.", "suggestedFix": "" }
+  ]
+}

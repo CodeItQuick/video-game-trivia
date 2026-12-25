@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202710976",
+  "questions": [
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Two Aims"
+      ],
+      "intent": {
+        "learningObjective": "Choose who writes the next instruction when the written goal is the same and the aims of the people differ.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a person practices a repair by doing it"
+        ],
+        "essentialContext": [
+          "Decisive clue: the novices want to practice code repair themselves, and the professionals must deliver tonight",
+          "the customer accepts every label that meets the rules",
+          "the tool can correct a broken rule without help",
+          "table 2 has no customer and no deadline",
+          "in the survey, novices came to learn and experiment, and professionals used such tools most at work"
+        ],
+        "misconceptionTested": "a complete written goal for the product settles who must direct the work for everybody",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Complete rules for the product cover each aim of the people who build it.",
+            "whyPlausible": "The tool can compare each label with the rules and correct it.",
+            "whyIncorrect": "The rules describe the label, and the novices want to practice code repair themselves.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person must always give the instruction, also when the goal is written down completely.",
+            "whyPlausible": "People often know more about a goal than the tool does.",
+            "whyIncorrect": "At table 1 the rules hold the whole goal, and the work must be ready tonight.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The people with less skill need the tool to do the work for them.",
+            "whyPlausible": "Professionals do write better corrections than novices.",
+            "whyIncorrect": "The novices want to practice the repair, and the professionals are the ones with a deadline.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

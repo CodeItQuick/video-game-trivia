@@ -1,0 +1,46 @@
+{
+  "questionKey": "fbu37vyEGlGS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Which follow-up message shows a person who knows that the result is wrong but does not express her need in terms that the AI tool can act on?",
+  "inferredObjective": "The player can recognize a request that depends on a private meaning of a word, and tell it from requests that state a rule.",
+  "givenInformation": [
+    "The barrier is a lack of vocabulary and technical understanding to say what is wanted in terms that the model can act on",
+    "The owner cannot program",
+    "For her, finished means that the customer has paid",
+    "The list of finished repairs also shows unpaid ones",
+    "She sees that the list is wrong"
+  ],
+  "explanationOnly": [
+    "The study is from 2024 and had 67 participants"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "\"Really finished\" repeats the word that the tool misunderstood and never says that finished means paid. The tool gets a complaint and no rule that it can apply.",
+  "confidence": 0.95,
+  "inferredConcept": "A correction helps only when it states the hidden definition. A stronger form of the same ambiguous word does not.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "to say what they wanted in terms that the model can act on",
+    "For her, a repair is finished when the customer has paid"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The tool does not know her meaning of finished", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model can act on a condition such as paid or open bill", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The barrier is any earlier failure to be specific, so the request that admits an omission fits", "answer": "D", "removedByText": true, "resolvedBy": "The question asks which next request fits, and the text defines the barrier as a failure to use terms that the model can act on" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She repeats herself in frustration because the tool did not understand, which looks like a communication barrier.", "assumptions": ["A repeated request is a sign of missing vocabulary"], "contradictsScenario": false, "standing": "wrong", "reason": "\"Remove each repair with an open bill\" is a clear condition, so here the tool fails and not her words.", "resolvedBy": "" },
+    { "answer": "B", "argument": "She mixes two needs in one message, which a person without technical knowledge can do.", "assumptions": ["Two lists in one request are not actionable"], "contradictsScenario": false, "standing": "wrong", "reason": "Both lists have a clear criterion, paid and repaired, so the model can act on the request.", "resolvedBy": "" },
+    { "answer": "C", "argument": "She can count the wrong rows, but she cannot tell the tool what makes them wrong.", "assumptions": ["The tool still lacks the paid rule"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only request that leaves out the payment condition and relies on her own sense of finished.", "resolvedBy": "" },
+    { "answer": "D", "argument": "She admits that her first request lacked a detail, as the participants of the study did.", "assumptions": ["The question is about her first request"], "contradictsScenario": false, "standing": "wrong", "reason": "This request states the exact rule. She forgot a detail and then supplied it, so she does not lack the words.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

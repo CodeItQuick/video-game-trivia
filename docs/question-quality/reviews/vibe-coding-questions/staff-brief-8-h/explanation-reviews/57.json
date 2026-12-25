@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WX2spkYjuvjE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a method keeps failing and time is short, separate the goal from the method and reach the goal by a way that does not need the method.",
+    "situation": "A security hole in the photo upload of a site must be closed by 6 pm. The release system failed four times today with the corrected version. An administrator can switch off the photo upload in the settings page, and customers can do without it for a day.",
+    "action": "Switch off the photo upload now and repair the release system after 6 pm. The goal is a closed hole, and a release is only one way to close it.",
+    "difference": "The task is to contain a security risk, and not to hand in data. The deciding fact is that the risky function can be switched off without a release, and no manual copy of data is involved.",
+    "stopsWhere": "It gives the wrong advice when the method is the goal, such as a lesson that must teach the export itself. Another way to the report then misses the purpose.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The members are on the screen, so a person can type them within the hour\" supports the marked plan directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 30 members, the failing export, the hour and the three other plans are displayed. The factor of 11 is given as a study result.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why typing works: the goal is the report, the data is visible, and the plan holds \"with or without the AI\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The export of only the names is rejected because it needs \"a helpful answer tonight, and a group that gave up does not ask for one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences give only the 17 of 26 and the factor of 11, as in the claim. The rule about the goal is not assigned to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"one 2024 study with the ChatGPT of that year\" and that the study did not test other AI tools.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to go back to the goal when a method fails, and to prepare a way to finish without the AI.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The screen, the deadline, the lack of code experience and the groups that stop using AI are all in the setup. The typing speed is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause of the abandonment is unhelpful answers, and the claim says this with the same factor.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea. The second gives the fact that the goal is a report with 30 members and the export is only one way to it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The separation of goal and method decides to switch off a risky function when releases fail, which is a different task from a report.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "h4bJEj0LNu8u",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Another attempt is worth its cost when it carries a fact that the earlier attempts did not have. Count the attempts that brought nothing new, and not all attempts.",
+    "situation": "Two engineers searched for the cause of a payment outage for two hours, and the team rule says to hand the case to the vendor after two hours. A colleague now finds a log of the exact minute when the first payment failed. Nobody looked at that log before.",
+    "action": "Continue for one more round with the new log, and hand the case over if that round brings no new fact.",
+    "difference": "The task is a search for a cause by people and a decision to escalate, and not a repair request to an AI. The deciding fact is a newly found log, and not an error text that a repair produced.",
+    "stopsWhere": "It gives the wrong advice when each attempt brings a new fact but costs too much, such as customers who lose money during the search. The principle counts new facts and does not weigh the cost.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a third request can hold something that the first two lacked\" supports one more request with the error text on a small exercise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The file in the error text, the two failures, the guide with its exceptions and the 97% are all in the setup. The 184 exercises are a detail of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the third request is different: \"An attempt that carries a new fact is not a repeat of the last one\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants to stop learns that \"Two failures do not prove that the AI is unable to do it\", and that the guide permits an exception.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice to count attempts with no new fact starts with \"Next time\" and is not given as a result. The study sentences keep to small exercises and feedback.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the researchers wrote the feedback, that the 97% is no forecast for a student, and that it does not cover whole apps. It also gives the year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"count the attempts that brought no new fact, and stop after two of those\" is a usable stop rule.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the player did not know about the file, that the program is small and that the guide permits exceptions. The answer needs nothing more.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": false, "reason": "\"The number of requests alone is not the reason for these successes, because each study attempt came with feedback\" makes a statement about the cause of the result. Feedback in each attempt means that the study cannot separate the two causes. The claim does not say that repetition had no part.", "suggestedFix": "Replace the sentence with the limit: the study does not show that repetition alone helps, because each later attempt came with feedback." },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea of a new fact, and the second one gives the deciding fact, the file that nobody mentioned before.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about new facts also decides when a team continues the search for the cause of an outage and when it hands the case over.", "suggestedFix": "" }
+  ]
+}

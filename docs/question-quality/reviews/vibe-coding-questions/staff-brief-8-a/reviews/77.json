@@ -1,0 +1,40 @@
+{
+  "questionKey": "jyGv3FjXgcRv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague sees that few lines are typed by hand and concludes that students almost never repair code. Which fact of the study shows why that conclusion does not follow?",
+  "inferredObjective": "The player can see that a share of lines measures volume and not how often or how importantly people step in.",
+  "givenInformation": [
+    "Students moved to edits by hand as the tasks got harder",
+    "Most edits were short repairs near the end, often of one line",
+    "Students typed 2 percent of the lines of the finished pages",
+    "The colleague concludes that students almost never repair code by hand"
+  ],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "Repairs of one line leave a very small share of typed lines, even when many students need them. A low line count is thus no proof that repairs are rare.",
+  "confidence": 0.93,
+  "inferredConcept": "A measure of volume does not show the frequency or the value of small actions.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["short repairs near the end, often of one line", "students typed 2 percent of them by hand", "They almost never repair code by hand here"],
+  "assumedKnowledge": ["A share of lines and a number of repairs are different measures"],
+  "assumptions": [
+    { "text": "Repairs are often one line long.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A finished page has many lines, so a few repaired lines are a small percentage.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The weakness is that a count of finished pages misses edits that were overwritten.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"short repairs near the end\" place most edits late, so few later prompts can replace them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The colleague uses the amount of typing as a measure of repairs, but one important repair can be one line.", "assumptions": ["The students of this course repair as in the study"], "contradictsScenario": false, "standing": "defensible", "reason": "It joins the 2 percent count with the size of the repairs in the study, and this breaks the conclusion.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One task is a small sample, and the study links harder tasks with more work by hand.", "assumptions": ["The study found longer edits in harder tasks"], "contradictsScenario": true, "standing": "wrong", "reason": "The study describes short repairs, and the page is already the hardest task of the course.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A wrong result can come from the prompt or the code, and the count does not separate them.", "assumptions": ["The count contains prompts"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague counts lines of finished pages, and the study says nothing about this separation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A finished page hides edits that a later prompt replaced, so the count can be too low.", "assumptions": ["Many edits by hand occur early"], "contradictsScenario": true, "standing": "wrong", "reason": "The study puts most edits near the end, so this loss is not the weakness that it points to.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ji78xi4TDpo/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The unit that you check and the unit that you release are separate decisions. Check one new thing against something that works, and release together what depends on each other.",
+    "situation": "A team changes the format of a nightly payroll file. The program that writes it and the program that reads it are both new. A sample file in the new format, approved by the bank, exists. A night with only one new program leaves staff unpaid.",
+    "action": "Compare the output of the writer with the approved sample, let the reader read the sample, then run both and switch them on in the same night.",
+    "difference": "The stand-in is a static file between two batch programs, not a lent partner part in a user interface. The release limit comes from a file format that both sides must share.",
+    "stopsWhere": "It does not help when no trusted stand-in exists, or when the fault appears only in the connection of the two real parts. A failure of the pair then still has two suspects.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports each step of the key: a separate check with the lent part, and \"Then the pair goes live together\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The lent page, the lent button, the double payment and the missing confirmation are all displayed, and the rejected plans are described by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"only your button is new, so it is the suspect\" says why the lent part locates a fault, and \"no customer pays without a confirmation\" says why the release is joint.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the plan that releases the button first, it grants the fair check and names the loss: \"its customers get no confirmation and pay again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a usable habit: \"separate two decisions: what you check at one time, and what you release at one time\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the lent parts work, that the two parts need each other and that customers pay again.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is given, so no cause of one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the general idea to the need to \"go live together\", and the second applies it to the button and the lent page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between the unit of a check and the unit of a release decides the plan for two payroll programs that share a file format.", "suggestedFix": "" }
+  ]
+}

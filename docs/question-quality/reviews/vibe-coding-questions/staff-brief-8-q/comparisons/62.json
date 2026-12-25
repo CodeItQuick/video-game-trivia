@@ -1,0 +1,7 @@
+{
+  "questionKey": "rP3ONM9jYAao",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that a report about a finished build gives no evidence about upkeep. The text tests this: the player compares each part of the plan with the report, and the three years after the driver leaves have no match. The player says what a shown result does not support, so evidence-interpretation fits. The setup gives the result, so no knowledge of the study is needed.",
+  "flags": []
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "u+0y2NhK4IK2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The builder leaves soon and the successor will have a new laptop next summer. Which rehearsal now proves that she can still publish a repair then?",
+  "inferredObjective": "The player can find the hidden dependency on the departing person, here the login code on a phone, and pick the rehearsal that exposes it.",
+  "givenInformation": [
+    "Pavel leaves in two weeks and is then out of reach",
+    "Lena already put two repairs online without help from her laptop",
+    "The first login on her laptop needed a code that went to a phone, and Pavel read it",
+    "The company did not ask for a code again on that laptop",
+    "All laptops are replaced in spring"
+  ],
+  "explanationOnly": [
+    "Forty drivers use the planner each day"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Next summer Lena works on a laptop that the hosting company does not know, so it asks for a code again. Only a repair from another laptop meets that login while Pavel is still there to fix the gap.",
+  "confidence": 0.95,
+  "inferredConcept": "Rehearse a handover under the conditions of the future, because a familiar environment hides a dependency on the person who leaves.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "At her first login there, the hosting company sent a code to a phone, and Pavel read it to her",
+    "The company did not ask for a code again",
+    "In spring, the hospice replaces all laptops"
+  ],
+  "assumedKnowledge": [
+    "A service that remembers a device asks for a code again on a new device"
+  ],
+  "assumptions": [
+    { "text": "The hosting company asks for a code at the first login on an unknown laptop", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Lena's present laptop is gone next summer", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code goes to a phone that Pavel holds", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The exercise must show that Lena has the skill for harder repairs", "answer": "C", "removedByText": true, "resolvedBy": "The two repairs without help show the skill, and the facts on the code and the new laptops point to access." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A borrowed laptop is the closest copy of next summer: an unknown device, no Pavel, and the whole path from login to publication.", "assumptions": ["A new device starts the code check again"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only exercise that meets the one step for which Lena still needed Pavel.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To return to an older version is the emergency skill that a lone maintainer needs, and she did not practice it yet.", "assumptions": ["Access stays as it is today"], "contradictsScenario": true, "standing": "wrong", "reason": "Her own laptop is already known to the company, and it is replaced in spring.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small repairs prove little about a serious fault, so a large one is a stricter test.", "assumptions": ["The size of the repair is the open risk"], "contradictsScenario": true, "standing": "wrong", "reason": "A large repair from the known laptop passes with the login gap still hidden.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stranger to the app tests whether the notes stand on their own, and a second person is a backup.", "assumptions": ["The notes are the weak point"], "contradictsScenario": true, "standing": "wrong", "reason": "It tests another person, and it uses the laptop that no longer needs a code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vet who does not code and a developer, both with an AI-built app.",
+      "inEvidence": "Non-coders, novices and professional developers in a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "The vet is a non-coder and the developer is a professional, and the survey covers both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The vet misses a storage fault, and the developer misses a fault in the order of sick animals.",
+      "inEvidence": "The capacity to evaluate, debug and verify software \"differs with experience\", across groups from non-coders to professional developers.",
+      "standing": "wider",
+      "explanation": "The vet's half fits the finding. The developer's half rests on veterinary knowledge, and the claim compares levels of coding experience only. The missing fact is that people without knowledge of the subject miss faults in it. The setup supplies that fact for this case (\"only the vet can judge\"), but the survey does not.",
+      "suggestedFix": "After the survey sentence, add \"The survey did not study knowledge of animals.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Equal ratings of nine, and an unequal ability to recognize a fault.",
+      "inEvidence": "Similar perceived quality, and a different capacity to evaluate, debug and verify.",
+      "standing": "match",
+      "explanation": "The question keeps the two measures apart in the same way as the claim: the rating and the capacity to check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high rating does not show that the rater could see the fault.",
+      "inEvidence": "Perception is similar while the capacity to verify differs.",
+      "standing": "match",
+      "explanation": "The question draws the same contrast and does not reverse who can check code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names \"a 2026 survey\".",
+      "inEvidence": "A survey of 162 vibe coders and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The omitted sample size and student study do not change which tester recognizes which fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What best explains\" the two ratings.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best explanation among four, and the setup gives enough facts about the two testers to select it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The assignment of the parts explains why the faults were not seen.",
+      "inEvidence": "Capacity to verify differs with experience.",
+      "severity": "none",
+      "explanation": "The setup states who can judge what and that both faults were visible all day. The cause comes from those facts, and the survey is reported as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The question explains the ratings of two persons.",
+      "inEvidence": "Differences between groups.",
+      "severity": "none",
+      "explanation": "It asks what \"best explains\" the ratings, and it does not predict a person from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The survey groups \"rated such software alike, but their capacity to check it differed\".",
+      "inEvidence": "The groups perceive quality \"similarly\", and the capacity \"differs\".",
+      "severity": "none",
+      "explanation": "The report of the survey is as strong as the claim and adds no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The explanation concerns two testers.",
+      "inEvidence": "A survey, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "The question does not say why the AI tool made the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The idea of an experience gap is used for coding and also for veterinary knowledge.",
+      "inEvidence": "Coding experience only.",
+      "severity": "minor",
+      "explanation": "A player can credit the survey with the developer's blind spot too. The setup already states that only the vet can judge sickness, so the lesson of matching testers to parts stays the same.",
+      "suggestedFix": "Add that the survey did not study knowledge of animals."
+    }
+  ]
+}

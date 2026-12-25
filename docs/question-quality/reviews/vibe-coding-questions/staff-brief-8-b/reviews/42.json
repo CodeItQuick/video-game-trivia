@@ -1,0 +1,50 @@
+{
+  "questionKey": "ynmEPp5mQb4N",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "She knows that her long request leaves six wrong seats and that his short one also fails. What must she learn to choose between them?",
+  "inferredObjective": "The player sees that a trend in one option does not compare it with another option, and names the missing measurement.",
+  "givenInformation": [
+    "Her request has 20 lines, and its count of wrong seats fell from nine to six.",
+    "His request has six new lines, and its plan also has wrong seats.",
+    "She continues with hers because it improves and his fails."
+  ],
+  "explanationOnly": [
+    "A study found that beginning coders kept adding to a failed request, even when a new one worked better."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "She has the number of wrong seats for her own request only. The same number for his request is the one fact that makes the two results comparable.",
+  "confidence": 0.95,
+  "inferredConcept": "To choose between two options, measure both with the same measure, and do not rely on the progress of one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The count fell from nine to six",
+    "his plan also has wrong seats"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The number of wrong seats is the measure of a good request.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both requests describe the same seat plan.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The effect of each line shows which lines help and if the improvement continues.", "assumptions": ["The decision is how to edit her own request."], "contradictsScenario": true, "standing": "wrong", "reason": "It describes her request only, and the decision is between two requests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Lines that conflict can explain why six seats stay wrong, so they show if her request can be saved.", "assumptions": ["Her request contains conflicts."], "contradictsScenario": false, "standing": "wrong", "reason": "A diagnosis of her request still says nothing about how well his performs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If he plans many more lines, his request can become as long as hers.", "assumptions": ["Length decides the quality."], "contradictsScenario": false, "standing": "wrong", "reason": "A plan for later lines is not a result, and the current result of his request is still unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "She treats \"fails too\" as equal, but one wrong seat and twelve wrong seats are different failures.", "assumptions": ["Fewer wrong seats is better."], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies the only missing side of the comparison in the measure that she already uses.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The first sentence about the study adds no fact that the answer needs. It also hints that her choice to continue is the mistake.",
+      "recommendation": "Move the study sentence to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

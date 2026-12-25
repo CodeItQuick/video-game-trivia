@@ -1,0 +1,48 @@
+{
+  "questionKey": "wOUTlqsv9VHp",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An agent did well on a benchmark of complete programs built from precise standards. Which of four jobs of similar size looks most like those benchmark tasks?",
+  "inferredObjective": "The player can match the conditions of a benchmark to a real job and see where the result transfers.",
+  "givenInformation": [
+    "The agent solved 19 of 22 tasks",
+    "Each task asked for a complete program of 1,000 to 10,000 lines",
+    "Each task gave a precise official standard",
+    "Each of the four jobs needs about 3,000 lines"
+  ],
+  "explanationOnly": ["The name SWE-AGI and its year", "The exact score of 19 of 22"],
+  "selectedAnswer": "D",
+  "selectedReason": "A new reader for calendar files is a complete program, and it is built from a published standard. Both conditions of the benchmark hold, and the size is inside its range.",
+  "confidence": 0.96,
+  "inferredConcept": "A benchmark result transfers best to work that shares the conditions of the benchmark tasks.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a complete program of 1,000 to 10,000 lines", "a precise official standard"],
+  "assumedKnowledge": ["A change inside an existing app differs from a complete new program"],
+  "assumptions": [
+    { "text": "The benchmark tasks were complete programs with an official standard.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A published calendar standard is a precise official standard.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two hundred correct invoices give an exact check of the output, and the calculator is new code.", "assumptions": ["Examples are equal to a precise standard"], "contradictsScenario": true, "standing": "wrong", "reason": "The agent must infer the price rules from examples, but each benchmark task supplied the rules in a standard.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The job uses the same published standard and has the same size as the benchmark tasks.", "assumptions": ["Work inside old code is equal to a complete program"], "contradictsScenario": true, "standing": "wrong", "reason": "The calendar must fit an old booking app, and the benchmark had only complete programs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This is a complete new program of a size that the benchmark covers.", "assumptions": ["The wishes of an owner are as precise as a standard"], "contradictsScenario": true, "standing": "wrong", "reason": "Wishes are not a precise official standard, so one of the two conditions is absent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The reader is a stand-alone new program, and the published standard says what it must do.", "assumptions": ["The published standard is precise"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only job that meets both conditions of the benchmark tasks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "The number of benchmark task conditions that the job shares: complete program, precise standard and size", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["led SWE-AGI"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"the AI agent that led SWE-AGI\" come before the reader knows that SWE-AGI is a benchmark, so \"led\" can first read as \"managed\".",
+      "recommendation": "Say that the agent had the best score on SWE-AGI."
+    }
+  ],
+  "verdict": "keep"
+}

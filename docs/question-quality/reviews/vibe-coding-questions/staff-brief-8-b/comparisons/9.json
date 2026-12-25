@@ -1,0 +1,7 @@
+{
+  "questionKey": "n2R+QLbTJQqP",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements separate an omitted requirement from a wrongly stated one, and both have the player do it by comparing a prompt with the task. The question shows where the idea of a left-out detail applies, so conceptual-understanding fits. The setup gives the course result, so no knowledge of the study is needed. The close wording of the prompts is the material that the objective asks the player to compare, not an accidental reading obstacle.",
+  "flags": []
+}

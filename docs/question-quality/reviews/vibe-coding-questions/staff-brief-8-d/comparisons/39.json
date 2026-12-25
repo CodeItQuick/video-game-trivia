@@ -1,0 +1,7 @@
+{
+  "questionKey": "IMTwhJElAfnp",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the question that shows which part no person ran, and the reviewer wants evidence of how far a manual run went. Both ask for the coverage of a test and not for its existence. The player picks a question to send for a stated goal, so practical application fits. The setup gives the review result, and the only outside knowledge is that some rules apply late in a game, which the author lists. The other three questions are plausible and fail on substance, because their replies do not locate the unseen rules.",
+  "flags": []
+}

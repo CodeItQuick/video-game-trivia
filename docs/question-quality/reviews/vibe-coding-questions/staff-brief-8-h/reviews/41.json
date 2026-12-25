@@ -1,0 +1,97 @@
+{
+  "questionKey": "+sjjf7kxyi6h",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague compares a share of time (waiting) with a share of prompts (repeats) and calls the second one twice as costly in time. Which figure is absent and lets you test that?",
+  "inferredObjective": "The player sees that two percentages with different bases cannot be compared, and names the figure that puts both on the same base.",
+  "givenInformation": [
+    "The wait took about 20% of the session time.",
+    "About 40% of the prompts repeated an earlier aim.",
+    "The session of the player shows about the same two shares.",
+    "Four prompts in a row asked for a fitting label, and nobody checked the paper size.",
+    "The colleague claims that the repeats cost twice as much time as the wait."
+  ],
+  "explanationOnly": [
+    "The shares were first measured in a study of live sessions.",
+    "The cause of the four repeated prompts was an unchecked paper size."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The wait is already a share of time. The repeats are known only as a share of prompts, so their share of the session time is the figure that the claim lacks.",
+  "confidence": 0.95,
+  "inferredConcept": "Two shares can be compared only when they have the same denominator.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "over 20% of the time",
+    "nearly 40% of the prompts",
+    "The repeats cost us twice as much time as the wait"
+  ],
+  "assumedKnowledge": [
+    "A share of a count does not convert to a share of time when the items take different times."
+  ],
+  "assumptions": [
+    {
+      "text": "The wait share of the player's session is a share of time, as in the study.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Prompts do not all take the same time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The claim needs absolute minutes, so the minutes of the wait are missing.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the wait as a share of the time, and 'twice as much' is a ratio that needs no minutes."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A comparison with similar sessions shows if this repeat rate is unusual and worth a change of method.",
+      "assumptions": ["The claim is about how normal the session is."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The claim compares two costs inside one session. Other sessions say nothing about it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The claim is about time, and no minutes appear anywhere, so the minutes of the wait give a base for the ratio.",
+      "assumptions": ["The wait side of the ratio is the unknown side."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The wait is known as a time share. Its minutes still leave the time of the repeats unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With the total of prompts, the 40% becomes a count of repeats, which looks like a step to a cost.",
+      "assumptions": ["Each prompt takes a known and equal time."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A count of prompts has no time in it, so the claim stays untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It gives the repeats the same base as the wait, so the two shares can be set side by side.",
+      "assumptions": ["The wait share of about 20% holds for this session."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only figure that completes the ratio of the claim.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

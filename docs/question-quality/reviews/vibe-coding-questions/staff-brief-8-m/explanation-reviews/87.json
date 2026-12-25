@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vpSIaqNPvH3n",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test of separate pieces cannot show a fault that exists only when the pieces work together, so test a part where several pieces interact.",
+    "situation": "Two teams each finish a service. Each service passes its own tests against a fake version of the other one. The release manager must decide if these results are enough to release the order flow that uses both services.",
+    "action": "Do not release on these results. First run one order through the two real services together, because the separate tests cannot show a fault between them.",
+    "difference": "The task is a release decision for two services of two teams, and not an explanation of a benchmark score or a choice of an AI version. The deciding fact is that each service met only a fake partner.",
+    "stopsWhere": "It gives no help when a single piece is wrong by itself, for example a function that rounds a price incorrectly. A test of that piece finds the fault faster than a test of the whole.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A task with one function never reaches that\" supports the answer that the short tasks never test a whole app with its functions together.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed facts: the functions that are correct alone, the nine failed checks of ten, and the better app from the same request. The benchmark is given as support and not as a part of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: some faults appear \"only when the pieces work together\", and the correct single functions show that the faults here are of that kind.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the sum of lost points reads that \"none of them is wrong\" and that \"for the same reason, one lost point does not add up here\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is attributed to RAL-Bench and stays within the claim of 16 models and 45 percent. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the number of models and the type of test: \"a 2026 benchmark of 16 models\" and \"tests of what whole apps do\". The missing zero-shot detail does not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare two versions on one small part of your app that uses several functions together\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses is in the setup, also the statement that the cheap version wrote each function correctly from the same request.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the benchmark \"shows the same limit\" and gives the scores. It does not say why the models scored low on whole apps.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea about pieces that work together, and the second gives the deciding fact that each function is correct alone while nine checks fail.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides a release of two services that were tested only apart, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

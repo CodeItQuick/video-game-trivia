@@ -1,0 +1,7 @@
+{
+  "questionKey": "k1RC+SE76cqT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective and the blind one both trace a difference between two outputs to the one choice that the request left open. The blind concept names the order of operations, which is the specific case of that idea. The four answers are possible causes of $50.80 and $51.80, so diagnosis fits. Each answer names a gap in the request in the same style, and the player must recalculate the prices to separate them.",
+  "flags": []
+}

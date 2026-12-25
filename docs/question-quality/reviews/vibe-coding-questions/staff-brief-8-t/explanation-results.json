@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "explanationKey": "KrF1m+XJx9U0",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A good rating is evidence of quality only when the rater is able to notice the kind of fault that matters.",
+        "situation": "A team must choose which of two approvals can release a Japanese translation of its payment terms. A sales lead who reads no Japanese approved the layout and the text after two careful passes. A support agent who reads Japanese looked at a third of the text and listed two wrong amounts.",
+        "action": "Do not count the approval of the sales lead for the text. Give the remaining two thirds to the support agent before the release.",
+        "difference": "The task is to choose which review can carry a release and who does the remaining work, not to explain a past rating. The deciding fact is which reviewer can read the language, with a trade against how much each one covered, and no hidden data exposure is involved.",
+        "stopsWhere": "It gives no advice when the rater has the skill but the fault occurs only under conditions that nobody produced, such as heavy load. Then the test conditions are the limit, and not the ability of the rater.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

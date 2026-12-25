@@ -1,0 +1,26 @@
+{
+  "explanationKey": "owq5txdLgfmc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Work out how large a difference each open choice would produce, and accept the choice whose size matches the difference that you see.",
+    "situation": "Two reports give the hours that one employee worked in a month with 20 working days. One report shows 8 hours more. Nobody defined if a public holiday counts as 8 worked hours, or if the daily 30-minute lunch counts. The month had one public holiday.",
+    "action": "Compute both effects. Lunch would add 10 hours and the holiday adds 8, so the holiday rule explains the gap. Define that rule first.",
+    "difference": "The task is to reconcile two time reports, and the deciding fact is which item is counted. No order of operations and no percentage is involved.",
+    "stopsWhere": "It fails when two open choices give the same size, or when several choices act together and partly cancel. Then the size alone does not identify one cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It derives both displayed prices from the order of the discounts: $45.80 and $46.80 before shipping, then $5 added to each.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "All the numbers belong to the displayed request or follow from it. The alternatives $55.80 and $52 are results of an answer that the player sees, and they are correct.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation for each page and says that the $1 gap \"is 10% of the voucher\", so the player sees why the order matters.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It agrees that free shipping \"is also open in the request\", and then rules it out because \"that choice changes a price by $5\", not by $1.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only arithmetic on the prices.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write which rule comes first when two rules change one number, and to \"add one example with its result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The discounts, the shipping rule and all the page prices are in the setup. The order of each page is derived from its price.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence says that the size of a difference is decisive, but the size here, $1, comes only in the fifth sentence. The second sentence, \"Both pages can use the same rules and still apply them in another order\", is another general idea and not the deciding fact.", "suggestedFix": "Give the $1 difference between the two prices in the second sentence, before the calculation." },
+    { "check": "transfers", "passes": true, "reason": "The comparison of sizes also finds the undefined rule behind two time reports that differ by 8 hours.", "suggestedFix": "" }
+  ]
+}

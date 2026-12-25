@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1zWajAcIYMkX",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A failed check shows a disagreement between two things. The requirement that is valid today, and not the age of either one, decides which of them is wrong.",
+    "situation": "A monitor sends an alarm when a report takes more than 10 seconds. The team moved the report to a night job, and the current agreement with its users allows 15 minutes. Last night the report took 40 seconds and the alarm went off.",
+    "action": "Compare the alarm with the current agreement. The report is well inside 15 minutes, so correct the limit of the alarm and do not spend time on a faster report.",
+    "difference": "The task is to respond to an alarm about speed in operation, not to sort failed tests after a code change. The deciding fact is a time limit in an agreement with users, not an age that a rule includes.",
+    "stopsWhere": "It gives no advice when nobody knows the current requirement or when two current requirements conflict. Then a person must first settle the rule.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that test 1 \"asks for the rule of March and needs the correction\" and that for test 2 \"the page refuses a person that it must accept\". Both halves match the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ages 17 and 18, the club, March and May are all in the setup. \"Test 1\" and \"Test 2\" are names from the setup and not positions of answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the expectation of each test with the rule of today, and that comparison gives a different verdict for each test.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that both old tests are out of date reads that \"a test from March can still fit the rule of May\", and that a welcome at 18 is what the new rule gives.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare each failed test with the new request before you touch the code\" when a rule changes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The new lowest age, the expectations of both tests and their earlier passes are given in the setup. The refusal at 18 follows from the failure of test 2.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It mentions no finding, so it explains none. What a failed test means is knowledge of how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that \"the rule of today decides which one is wrong\", and the next sentence gives the deciding fact, the lowest age of 18.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that the valid requirement settles a disagreement also decides what to do with an alarm that holds an old time limit.", "suggestedFix": "" }
+  ]
+}

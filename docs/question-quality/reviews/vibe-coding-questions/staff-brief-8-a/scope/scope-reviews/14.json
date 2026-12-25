@@ -1,0 +1,100 @@
+{
+  "questionKey": "mYrzaIFg22dP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine AI models for code from a 2024 test, and one of these models in use.",
+      "inEvidence": "\"nine code models in 2024\"",
+      "standing": "match",
+      "explanation": "The words \"You use one of these models\" keep the calculation with a model that was tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Small tasks, with requests in Chinese compared with complete requests in English.",
+      "inEvidence": "Function-level benchmarks with Chinese and English instructions.",
+      "standing": "match",
+      "explanation": "Small tasks are a fair name for function-level tasks, and the language pair is the same. The 40 incomplete requests are removed by a given of the scenario, \"wrong results in any language\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of tasks solved, at least 13% fewer in Chinese.",
+      "inEvidence": "\"Chinese instructions cut pass@1 by at least 13 percent\"",
+      "standing": "match",
+      "explanation": "Correct results at one request each are what pass@1 counts. Of the 160 complete requests, half would pass in English, and a cut of 13% leaves about 70.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Chinese requests give fewer correct results than English ones.",
+      "inEvidence": "A language other than English costs accuracy.",
+      "standing": "match",
+      "explanation": "The loss is on the Chinese side in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The loss belongs to the nine models of 2024.",
+      "inEvidence": "The cost shrinks with current commercial models, which showed \"only a slight English advantage\".",
+      "standing": "match",
+      "explanation": "The setup does not mention the smaller loss of newer models. It does give the year and limits the case to one of the nine models, so the learned statement does not reach the newer ones.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the highest number of correct results that you can plan for\", with \"about 70\".",
+      "inEvidence": "Moderate grade, with a loss of \"at least 13 percent\".",
+      "standing": "match",
+      "explanation": "A smallest loss gives a highest number, so the question handles \"at least\" correctly. It asks for a plan and not for a sure count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Each model solved fewer tasks \"with Chinese instructions than with English ones\".",
+      "inEvidence": "\"Chinese instructions cut pass@1\", measured on the same kind of tasks in two languages.",
+      "severity": "none",
+      "explanation": "The setup reports a comparison, and the claim itself uses the stronger word \"cut\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A benchmark loss is applied to 200 requests of one colleague.",
+      "inEvidence": "A loss for each of nine models over a benchmark.",
+      "severity": "none",
+      "explanation": "The question asks what \"you can plan for\" with a tested model, and the answer says \"about\". It is an expected value for a batch.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"nine AI models for code each solved at least 13% fewer small tasks\".",
+      "inEvidence": "\"at least 13 percent across nine code models\"",
+      "severity": "none",
+      "explanation": "The loss stays a share of the tasks. The question does not say that each Chinese request fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The 40 wrong results come from a missing condition, which is a given.",
+      "inEvidence": "A language difference across many tasks.",
+      "severity": "none",
+      "explanation": "The question does not blame the language for one failed request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is used only for one of the nine tested models, and only for Chinese.",
+      "inEvidence": "Nine code models with Chinese instructions.",
+      "severity": "none",
+      "explanation": "No statement is made about other languages or about newer commercial models.",
+      "suggestedFix": ""
+    }
+  ]
+}

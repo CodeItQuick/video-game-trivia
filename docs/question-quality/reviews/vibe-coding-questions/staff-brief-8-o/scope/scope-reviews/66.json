@@ -1,0 +1,100 @@
+{
+  "questionKey": "4iQSWXcsWx/E",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Professional developers at one table and novices at the other.",
+      "inEvidence": "Non-developers, novices and professionals who do vibe coding.",
+      "standing": "match",
+      "explanation": "The two tables are two of the three experience groups in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Professionals deliver to a customer tonight. Novices have no deadline and practice.",
+      "inEvidence": "Professionals \"use it most in work contexts\", and novices come \"for learning and experimentation\".",
+      "standing": "match",
+      "explanation": "A customer delivery is a work context, and practice without a customer is a learning context.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The split of the repair work follows from what each table came for.",
+      "inEvidence": "What draws people to vibe coding, by experience.",
+      "standing": "match",
+      "explanation": "The question uses the finding for motives only. The setup itself states that the novices want to repair code themselves and that the tool can correct a rule alone, so the answer needs no measured result about repairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Novices want to learn, professionals want work done.",
+      "inEvidence": "The same assignment of motives to groups.",
+      "standing": "match",
+      "explanation": "The groups and their motives are not swapped.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"This fits a 2026 survey\".",
+      "inEvidence": "A 2026 survey and a 2025 grey literature review that names speed and accessibility as the main motives.",
+      "standing": "match",
+      "explanation": "The source is named as a survey. The missing review does not change the choice, because the motive of each table is stated in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The two tables fit the survey pattern.",
+      "inEvidence": "Moderate grade, self-reported motives.",
+      "standing": "match",
+      "explanation": "The word \"fits\" presents the case as an example and not as proof that all novices or professionals are like this.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports which group came for which reason.",
+      "inEvidence": "A difference in motives by experience, from a survey.",
+      "severity": "none",
+      "explanation": "The question does not say that experience produces the motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each table has a stated aim.",
+      "inEvidence": "Group patterns of motives.",
+      "severity": "none",
+      "explanation": "The aim of each table is a fact of the scenario (\"they want to practice code repair themselves\"), so it is not derived from the group pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Professionals used them most at work\".",
+      "inEvidence": "Professionals \"use it most in work contexts\".",
+      "severity": "none",
+      "explanation": "The word \"most\" is kept from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks who writes a correction.",
+      "inEvidence": "No system was scored.",
+      "severity": "none",
+      "explanation": "No failure of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A label app and an AI tool with two groups of users.",
+      "inEvidence": "Vibe coders in general, by experience.",
+      "severity": "none",
+      "explanation": "The survey covers both groups, and the question applies each result to its own group.",
+      "suggestedFix": ""
+    }
+  ]
+}

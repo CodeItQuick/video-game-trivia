@@ -1,0 +1,60 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202734351",
+  "questions": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Reading in the Sun"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a test that copies the place from a test that also copies what the reader knows.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a staff-level developer",
+        "requiredKnowledge": [
+          "a person can recognize a known text from a part of its letters"
+        ],
+        "essentialContext": [
+          "Decisive clue: the team typed the ten addresses into the app that same morning",
+          "the test used the phones of the drivers, in the same street at noon",
+          "the drivers read each address correctly in the office"
+        ],
+        "misconceptionTested": "a test in the correct place with the correct phone copies the work of the user",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Only the light separates a test from the real work.",
+            "whyPlausible": "Strong light does make pale text hard to read.",
+            "whyIncorrect": "The team read the addresses in the same sunny street at noon.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "People who misread a screen have a problem with their eyes.",
+            "whyPlausible": "Eyes do differ between two groups of people.",
+            "whyIncorrect": "In the office, the drivers read each address correctly on the same gray and white screen.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The phones of the drivers show the text worse than the phones of the test.",
+            "whyPlausible": "Office phones are often newer and brighter.",
+            "whyIncorrect": "The team borrowed the phones of the drivers for the test.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

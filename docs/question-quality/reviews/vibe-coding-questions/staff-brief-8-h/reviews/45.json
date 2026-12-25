@@ -1,0 +1,103 @@
+{
+  "questionKey": "Sr5V2J00LcZf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The shop can run the old list next to the tool for seven days. Which start date lets the staff see the most kinds of work that nobody tried yet?",
+  "inferredObjective": "The player plans a short parallel run around the untested operations and not around the sales volume.",
+  "givenInformation": [
+    "Sales of December were repeated and were right.",
+    "Deliveries and the closing of a month are untested.",
+    "Deliveries come on 3, 17 and 31 March.",
+    "The month closes on 31 March.",
+    "Only one week with the paper list is possible, between 2 March and 5 April.",
+    "Later errors stay hidden until the yearly count."
+  ],
+  "explanationOnly": [
+    "December is the busiest month, so sales volume is already proven."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The week from 30 March holds the delivery and the closing of the month on 31 March. Each other week holds one delivery at most and no closing.",
+  "confidence": 0.97,
+  "inferredConcept": "Spend limited test time on the kinds of operation that are not yet covered, not on more volume of a proven one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Nobody has tried a delivery or the closing of a month in it",
+    "Deliveries come on 3, 17 and 31 March, and the shop closes the month on 31 March",
+    "for one week only"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "A week is seven days from the start date in the answer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Sales, deliveries and the closing are the kinds of work that count.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best week is the earliest one, because errors show up sooner.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for 'the fewest kinds of work untested', not for the earliest warning."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A quiet week gives the staff time to keep two records with care.",
+      "assumptions": ["The workload of the staff decides the choice."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "From 9 to 15 March there is no delivery and no closing, so both stay untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The first week catches an error before it spreads through March, and it includes the delivery of 3 March.",
+      "assumptions": ["Early detection matters more than coverage."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It covers a delivery and leaves the closing untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The most sales give the most records to compare, and the delivery of 17 March falls in this week.",
+      "assumptions": ["Volume of sales is still a risk."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Sales already passed on the busiest month, and the closing is absent from this week.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Both untried operations happen on the second day of this week, with the paper list still there.",
+      "assumptions": ["The dates of the setup hold."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It leaves no named kind of work untested, and each other week leaves at least one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "fewest",
+      "decidedBy": "The count of kinds of work that do not occur in the chosen week, from the dates of the setup.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

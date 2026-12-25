@@ -1,0 +1,41 @@
+{
+  "questionKey": "Hvta2LKbPdLR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The hour is right everywhere, but late talks have the wrong day in two places and the right day in the email. What explains this difference?",
+  "inferredObjective": "The player can use the pattern of right and wrong outputs to find a value that skipped a time zone conversion.",
+  "givenInformation": [
+    "Organizers type a date and an hour",
+    "Viewers live four hours ahead",
+    "The local hour is correct in the list, the calendar and the email",
+    "For talks after 8 pm, the list and the calendar show the previous day",
+    "The email shows the correct day",
+    "The AI rewrote the conversion of the hour",
+    "Talks added after the repair have the same fault"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "A talk after 8 pm falls on the next day for viewers four hours ahead. A list that converts the hour but shows the typed date is one day early for exactly these talks.",
+  "confidence": 0.97,
+  "inferredConcept": "A date and a time must be converted together when a time zone shift crosses midnight",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["four hours ahead", "For talks after 8 pm", "show the day before the correct one", "They see the correct local hour"],
+  "assumedKnowledge": ["A shift of four hours after 8 pm crosses midnight"],
+  "assumptions": [
+    { "text": "The hour is converted correctly in all three places", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The email can compute its day apart from the list and the calendar", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Old stored copies often survive a repair, and the email is made fresh.", "assumptions": ["The faulty talks existed before the repair"], "contradictsScenario": true, "standing": "wrong", "reason": "Talks that were added after the repair have no older copy, and they show the same fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The typed day is right until the shift crosses midnight, which is after 8 pm here.", "assumptions": ["The email converts the date with the hour"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the 8 pm limit, the one-day error, the right hour and the right email together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list and the calendar run on the phone, and the email is made on a server.", "assumptions": ["The wrong zone changes the day but not the hour"], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong zone on the phone gives a wrong hour too, and the hour is correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "People make mistakes with dates near midnight.", "assumptions": ["The error is in the input"], "contradictsScenario": true, "standing": "wrong", "reason": "The email uses the same input and shows the correct day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

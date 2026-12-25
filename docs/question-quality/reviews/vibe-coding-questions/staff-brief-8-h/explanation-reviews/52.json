@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZrvUNvSlpF96",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The value of a check comes from what it is able to see. More checks of a kind that cannot see the fault, or more confidence, add nothing.",
+    "situation": "A web shop showed empty prices for a day, and no alarm came. The monitor only asks if the page answers, and the page did answer. An engineer proposes to run the same monitor from ten more cities.",
+    "action": "Decline the ten cities. Add a check that reads a price on the page and compares it with the price list, because the present check cannot see an empty price from any city.",
+    "difference": "The task is to design an alarm after a fault, and not to rank reports from colleagues. The deciding fact is that the monitor sees only that a page answers, and nobody states a confidence.",
+    "stopsWhere": "It gives no decision between two checks that both compare results with a good source. The number of cases and their variety then matter, and the explanation does not say how to weigh them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that eight files with no error \"show that the script runs, and each of the eight results can still be wrong\", so this script has the weakest check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The eight files, the six paper log results and the four matches agree with the displayed notes. The 527 accounts are a detail of the survey.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a run with no error compares nothing, while the other three \"compared results with something that did not come from the script\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The unsure note with only four matches is covered twice: \"not sure\" is \"no sign of a weak check\", and the four \"still test the results\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey results are named as such and match the claim. \"So\" marks the conclusion about the notes, and \"Next time\" marks the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 527 accounts and the population, \"researchers who write code\". The unnamed models change nothing for the choice of the script.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ignore the feeling in a report, and read what the person compared\" is a habit that a player can use at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that a script can run with no error and give a wrong result. What each researcher compared is in the notes.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It repeats that confidence followed trust, as the claim says, and offers no story about why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates confidence from what a check can see. The second applies it to the eight files with no error.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of what a check can see decides that ten more copies of a blind monitor are useless and that a price comparison is needed.", "suggestedFix": "" }
+  ]
+}

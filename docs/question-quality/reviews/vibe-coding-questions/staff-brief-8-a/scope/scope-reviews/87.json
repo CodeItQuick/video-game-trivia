@@ -1,0 +1,100 @@
+{
+  "questionKey": "ANIX1TSzVmyK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI versions with scores of 99 and 98 percent on tasks for one function.",
+      "inEvidence": "16 frontier models, and a function-level score of 99.4 percent on HumanEval.",
+      "standing": "match",
+      "explanation": "Both versions are near the top of a function-level test, which is the 'near-saturated' group of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team chooses a version from short tasks, then builds a whole app from one request.",
+      "inEvidence": "Function-level scores against application-level generation, zero-shot.",
+      "standing": "match",
+      "explanation": "The step from one function to one whole app from a request is the step that the claim studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The expensive version passes nine of ten checks on a whole app, and the cheap one passes three.",
+      "inEvidence": "'no model of 16 exceeded a 45 percent functional score on application-level generation'.",
+      "standing": "wider",
+      "explanation": "Nine of ten is twice the best functional score in the evidence. A player can learn that a costly version does build working apps, which the claim does not support. The correct answer does not need this number.",
+      "suggestedFix": "Change 'nine of ten checks' to 'four of ten checks', and 'three of the ten checks' to 'one of the ten checks'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high score on short tasks gives no warning about a weak app.",
+      "inEvidence": "Function-level scores 'do not carry over to whole applications'.",
+      "standing": "match",
+      "explanation": "The cheap version has a very high short-task score and a weak app, which is the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The fault lies between functions, because each function works alone.",
+      "inEvidence": "The claim gives scores and no reason for the gap.",
+      "standing": "match",
+      "explanation": "The claim does not give the reason, but the setup supplies it for this case: 'each one gives the correct result'. The question does not say that research found it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Short tasks for one function 'never test' what goes wrong between functions.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The firm word 'never' describes the content of a test that asks for one function. It is not a firm statement about how models perform.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing warning comes from what the short tasks leave out.",
+      "inEvidence": "Scores on one level do not carry over to the other.",
+      "severity": "none",
+      "explanation": "The reason follows from the design of the short tasks and the run of each function alone. It is not presented as a measured cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One kayak app passes three of ten checks.",
+      "inEvidence": "Functional scores of models over many applications.",
+      "severity": "none",
+      "explanation": "The app result is an observed fact in the setup, and the player does not have to derive it from a model score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Explains one missed warning.",
+      "inEvidence": "An upper limit of 45 percent across 16 models.",
+      "severity": "none",
+      "explanation": "The question does not say that each app of a high-scoring model will fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Places the fault of the app between functions that are correct.",
+      "inEvidence": "A score gap between levels, across many tasks.",
+      "severity": "none",
+      "explanation": "The place of the fault comes from a check on this app, where each function ran alone. The benchmark gap is not the proof.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the gap to two unnamed AI versions.",
+      "inEvidence": "16 frontier models in one benchmark, and a second benchmark.",
+      "severity": "none",
+      "explanation": "The result covers many models, and the question uses it for two versions in one case.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "94d3riAF+9Vw",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent adds features to a chess festival app that already runs one board.",
+      "inEvidence": "Agents that implement a feature 'in an existing repository from a pure natural-language request'.",
+      "standing": "match",
+      "explanation": "The app is existing code, and the pairings are a feature request in words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The 30 percent chance applies to 'each addition, or each part of one', in each of four tries. A split of the pairings into four small parts is therefore a bad plan.",
+      "inEvidence": "The success share of whole feature tasks. The claim gives no result for a small part of a feature or for a repeated try.",
+      "standing": "wider",
+      "explanation": "The word 'Suppose' marks the assumption, but the rejection of the split rests on it alone. A player can learn that small parts lower the chance of a feature, and the finding does not show that.",
+      "suggestedFix": "Delete 'or each part of one' from the setup, and replace the option that splits the pairings into four parts."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "An addition succeeds or fails in a try, and a failed try is undone.",
+      "inEvidence": "The share of tasks that succeeded, with pass-to-pass tests against regressions.",
+      "standing": "match",
+      "explanation": "Both count a complete success of a feature request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A request that needs more additions to pass at one time has a lower chance.",
+      "inEvidence": "A single feature succeeds in only 29.94 percent of tasks.",
+      "standing": "match",
+      "explanation": "The lower chance of three additions together follows from the supposed chance for each one, and nothing in the claim is the opposite.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names FeatBench, the year 2025 and 'the best AI agent and model'.",
+      "inEvidence": "'two agent frameworks with four leading models of 2025'.",
+      "standing": "match",
+      "explanation": "The player sees that the figure is the best result of one benchmark of 2025.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The best chance to start', on the basis of 'about 30 percent' and 'suppose'.",
+      "inEvidence": "29.94 percent, moderate grade.",
+      "standing": "match",
+      "explanation": "The answer is about a chance, and the setup presents the transfer of the figure as a supposition.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The plans differ in chance by calculation.",
+      "inEvidence": "A success rate on tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that the research found an effect of the plan on success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The benchmark rate becomes the chance for each addition to this one app.",
+      "inEvidence": "A rate across many tasks.",
+      "severity": "none",
+      "explanation": "The word 'Suppose' introduces the transfer, and the result stays a chance and not a certain outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Best chance'.",
+      "inEvidence": "Success on about 30 percent of tasks.",
+      "severity": "none",
+      "explanation": "No plan is said to guarantee that the festival starts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question compares plans before any try is made.",
+      "inEvidence": "Aggregate success on benchmark tasks.",
+      "severity": "none",
+      "explanation": "The rate is used to plan and not to explain a failed try.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of the best pairing on FeatBench is used for an unnamed agent.",
+      "inEvidence": "The best of several pairings of 2025.",
+      "severity": "none",
+      "explanation": "The setup names the source of the figure and presents its use for this app as a supposition, so no claim about all tools is made.",
+      "suggestedFix": ""
+    }
+  ]
+}

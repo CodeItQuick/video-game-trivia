@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qC0wieB8qmP5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check finds faults only in the work that it exercises, so spend a limited check on the kinds of work that no earlier check covered.",
+    "situation": "A team has one hour with a blind tester before a release of a booking site. Automated tools already checked the color contrast and the image texts on all pages. Nobody has tried the date picker or the payment form with a screen reader.",
+    "action": "Give the tester a booking that goes through the date picker and the payment form, and do not spend the hour on a tour of the many pages that the tools already checked.",
+    "difference": "The task is to write the script of a user test, and not to pick dates for two systems side by side. The deciding fact is which controls no tool exercised, and no calendar is involved.",
+    "stopsWhere": "It gives weak advice when the covered work changed after its check, or when a rare kind of work can do almost no harm. A list of untested kinds alone does not weigh the size of the risk.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the week from 30 March holds both\" supports the marked week, and the dates in the setup confirm it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each week is named by its date, as in the answers. The deliveries, the closing and the month of sales are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a delivery and the closing of a month \"are still unknown\" and that this one week contains both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the busy week it says that \"the sales are the part that you already checked\", which removes the attraction of the most sales.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"list the kinds of work that your checks did not cover\" and to choose days that hold each kind.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The end on 5 April, the delivery dates and the successful December sales are in the setup. The rest follows from the calendar.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is given, so no cause of one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a comparison protects only against faults in the work during it. Sentence two names the two kinds of work that are still unknown.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a check sees only the work it exercises decides how to spend an hour with a screen reader user, without dates or parallel lists.", "suggestedFix": "" }
+  ]
+}

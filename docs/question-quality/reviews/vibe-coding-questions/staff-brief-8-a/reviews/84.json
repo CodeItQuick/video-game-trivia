@@ -1,0 +1,94 @@
+{
+  "questionKey": "DqnrwhI2+OtF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The doses are correct, but strangers who never opened the page used her paid account. Which check of the page finds the cause in advance?",
+  "inferredObjective": "The player can recognize that a secret in browser code is public, and that a check of correct output does not find this.",
+  "givenInformation": [
+    "The page sends photos from the browser of the visitor to a paid service, with her password.",
+    "All 60 doses that she checked are correct.",
+    "The service bills her for 40,000 photos after two weeks.",
+    "Most photos came from 300 computers.",
+    "The visitor log is complete, and none of the 300 computers is in it."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The password travels from the browser, so a visitor can read it. Computers that never visited the page used the service, which fits a copied password that is used directly.",
+  "confidence": 0.95,
+  "inferredConcept": "All that a client receives is readable by its user, so a secret must stay on the server.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "from the browser of the visitor to a paid service, with her password for that service",
+    "The visitor log of her page is complete, and none of the 300 is in it"
+  ],
+  "assumedKnowledge": [
+    "A visitor can read the code and the requests of a page in the browser."
+  ],
+  "assumptions": [
+    {
+      "text": "A visitor can read a password that the browser sends.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 300 computers did not open the page.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One visitor who copies the password can share it, and then other computers call the service with no visit to the page.",
+      "assumptions": [
+        "The password is visible in the browser."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only question whose answer explains charges from computers outside a complete visitor log.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A page that repeats a request in a loop produces a very large bill, and a check of the doses does not show it.",
+      "assumptions": [
+        "The extra photos come from the page."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Repeated sends come from the computers of visitors, and those computers are in the log.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An open link lets strangers use a paid service at her cost, so access is the first thing to limit.",
+      "assumptions": [
+        "The 300 computers used the link."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The 300 computers never opened the page. A smaller audience also leaves the password readable for each person in it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Visitors who convert the same label many times raise the bill, and she never estimated the use.",
+      "assumptions": [
+        "The load comes from normal visitors."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Most photos came from computers that are not visitors.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

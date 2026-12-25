@@ -1,0 +1,55 @@
+{
+  "questionKey": "oZ0NXVFk9z9a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A model offers to replace a working app with its own new app before five more additions. What does a benchmark on additions to generated code let me conclude about that offer?",
+  "inferredObjective": "The player can apply a benchmark result to a decision about a rewrite, and claims no more than the benchmark measured.",
+  "givenInformation": [
+    "A developer wrote the member list, and it works.",
+    "Sign-up and five more additions are planned, and one model does all the work.",
+    "The model offers a new app that holds the list and the sign-up.",
+    "In ViBench, seven of nine models did worse on an addition to code that they had generated than on a stable reference app."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A new app from the model is generated code. The five later additions then build on the base with which seven of nine models did worse.",
+  "confidence": 0.95,
+  "inferredConcept": "Match the conditions of a measured result to your own case, and conclude only what was compared.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It offers to start with a new app",
+    "five more additions this year",
+    "With code that they had generated, seven of nine AI models did worse than with a stable reference app"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The new app is code that the model generates.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The benchmark measured the success of an addition, not the faults of a first version.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The author of code usually changes it with less effort than a stranger does.", "assumptions": ["A model benefits from its own earlier code."], "contradictsScenario": true, "standing": "wrong", "reason": "Seven of nine models did worse with their own code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It maps the new app to the generated base of the benchmark and claims nothing about this one model.", "assumptions": ["The later additions build on the new app."], "contradictsScenario": false, "standing": "defensible", "reason": "It states only what the comparison and the offer give together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code did worse, so a generated app probably has more faults than a proven one.", "assumptions": ["The benchmark counted faults in a first version."], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark compared additions, and it did not measure the first day of a new app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fresh app has no old behavior that the sign-up can damage.", "assumptions": ["Old code is the main risk for an addition."], "contradictsScenario": true, "standing": "wrong", "reason": "The result favors the stable existing base, and the new app must rebuild the list too.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "compared two bases for an addition",
+    "With code that they had generated"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Compared two bases for an addition\" does not explain that a base is the existing app to which a model adds a feature. The next sentence starts with \"With code that they had generated\", before the player knows who \"they\" are. I read both sentences twice.",
+      "recommendation": "Say directly that each model added a feature to its own generated app and to a stable reference app, and that seven of nine did worse with their own app."
+    }
+  ],
+  "verdict": "reword"
+}

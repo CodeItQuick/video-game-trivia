@@ -1,0 +1,26 @@
+{
+  "explanationKey": "csjcSSMVXRKg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tester who already knows the content fills in what is missing, so the test hides a problem that a newcomer meets.",
+    "situation": "An engineer writes a setup guide for a service and follows it on a clean laptop. It works in ten minutes. New hires start on Monday and will use the guide alone. The engineer has installed the service many times.",
+    "action": "Do not accept the engineer's own run as proof. Give the guide to a person who never installed the service, and watch where that person stops.",
+    "difference": "The task is to check written instructions, and no screen, light or color is involved. The deciding fact is that the author knows the steps that the guide leaves out, and not that a reader saw a short text earlier that day.",
+    "stopsWhere": "It gives the wrong advice when the real users also know the content, such as staff who read the same fixed labels each day. A first-time reader then shows a problem that these users do not have.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A driver gets an address that he does not know\" is the marked condition, and the text shows that the team lacked it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten typed addresses, the borrowed phones, the street at noon and the equal eyes are all displayed. The explanation treats no unseen fact as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a known text can be read \"from a few visible parts\", but a driver \"cannot guess the letters that the sun hides\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames stronger light reads that \"the light was the same, because the team stood in the same street at noon\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. The explanation also keeps its own conclusion small with \"The test does not prove that the gray is the only cause\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim behind the question, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a usable test method: another person enters the text, and the tester sees it first in the place of use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the team typed the addresses in the morning and read them at noon. That a driver meets new addresses is the content of the marked answer and common knowledge of delivery work, and the player can infer it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation of how a person reads a known text is general knowledge, and it is not attached to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea that a reader who knows the text hides a problem of the page. Sentence two is the deciding fact that the team read the same ten addresses that it typed.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the tester who knows too much decides how to check a setup guide for new hires, with no screen or sunlight in the case.", "suggestedFix": "" }
+  ]
+}

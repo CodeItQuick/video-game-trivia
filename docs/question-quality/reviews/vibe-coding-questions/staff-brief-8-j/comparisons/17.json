@@ -1,0 +1,7 @@
+{
+  "questionKey": "wC72qY2T8gnB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about packages that stay on a shared computer and hide the same fault in later apps. The question asks for the effect on the list, which is the visible result of the hidden packages. The answers are results of a stated procedure, so prediction fits. The player reasons from \"installs the package for the whole computer\" and \"many of them use the same packages\", and the study numbers are not necessary for the answer.",
+  "flags": []
+}

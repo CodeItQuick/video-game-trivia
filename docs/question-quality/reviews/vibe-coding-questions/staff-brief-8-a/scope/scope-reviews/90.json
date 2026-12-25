@@ -1,0 +1,100 @@
+{
+  "questionKey": "BcVHyny5Upe3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Food bank helpers who 'all come from a first programming course'.",
+      "inEvidence": "32 CS1 students.",
+      "standing": "match",
+      "explanation": "CS1 is a first programming course, so the helpers have the level of the people in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The helpers must judge a query that an AI wrote.",
+      "inEvidence": "Comprehension of code that 'the builder did not write'.",
+      "standing": "match",
+      "explanation": "The helpers did not write the query. The food bank and the three rules are details that keep the finding applicable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A view of data, and not of code, shows a helper which rule goes wrong.",
+      "inEvidence": "Understanding of what generated code does, in 32.5 percent of task instances.",
+      "standing": "match",
+      "explanation": "The finding supports the rejection of the code view. The study tested no data view, but the setup supplies why it works: the helpers 'know each household and the three rules'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners often do not understand AI code, so the view must not depend on it.",
+      "inEvidence": "Beginners understood the code in only about one third of the instances.",
+      "standing": "match",
+      "explanation": "The low comprehension points away from the code, as the correct answer does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Quotes 'about one third of 160 cases' and students 'from such a course'.",
+      "inEvidence": "32 students on 160 task instances, 2025.",
+      "standing": "match",
+      "explanation": "The setup shows the small size and the kind of participants, and it does not extend the rate to experienced developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which view 'lets a helper see' the wrong rule.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks what a view makes visible to a person who knows the households. It promises no success rate for the helpers.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'32 CS1 students on 160 task instances, 2025' gives the participants and the tasks, but not if conditions were assigned"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The data after each rule makes the wrong step visible.",
+      "inEvidence": "A comprehension rate, with automation bias 'among the causes'.",
+      "severity": "none",
+      "explanation": "The question does not credit an effect of the data view to the study. The effect follows from the known households and rules.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Designs one view for a group of helpers.",
+      "inEvidence": "A rate over task instances.",
+      "severity": "none",
+      "explanation": "The question does not say that a specific helper cannot read the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students understood 'about one third' of the cases.",
+      "inEvidence": "32.5 percent.",
+      "severity": "none",
+      "explanation": "The rate stays a rate, so the player sees that some code was understood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The query has an unknown wrong rule, and the helper must find it.",
+      "inEvidence": "Nothing about why generated code is wrong.",
+      "severity": "none",
+      "explanation": "The question asks how to find the fault and offers no cause for it from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses a result about students for helpers with the same course.",
+      "inEvidence": "CS1 students.",
+      "severity": "none",
+      "explanation": "The setup gives the helpers the training of the participants, so the result does not go to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

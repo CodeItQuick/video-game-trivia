@@ -1,0 +1,48 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Forty generated scripts all load, but only 1 in 80 such scripts is fully correct. At one hour for each faulty script, how many hours of repair must the lab plan?",
+  "inferredObjective": "The player can select the rate of correct results, not the rate of files that load, to estimate the repair work.",
+  "givenInformation": [
+    "The simulator read about 91 of 100 scripts with no error",
+    "For the most complex prompt, 1 of 80 scripts was fully correct",
+    "The lab has 40 scripts for prompts of the same complexity, and all 40 load",
+    "The share of fully correct scripts is assumed to be the same as for that prompt",
+    "Each faulty script takes one hour to repair"
+  ],
+  "explanationOnly": [
+    "The test is from 2026 and used eight AI models",
+    "The chemist compares with last year's correct script on paper"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "1 of 80 gives about half a correct script in 40. Almost all 40 are faulty, and each takes one hour, so the plan is about 40 hours.",
+  "confidence": 0.97,
+  "inferredConcept": "A file that a program accepts is not a file with the right content, so acceptance does not reduce the expected correction work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "1 of 80 scripts was fully correct",
+    "Suppose that the share of fully correct scripts is the same as for that prompt",
+    "repairs each faulty script in one hour"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The rate of 1 in 80 also holds for scripts that all load", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A script that is not fully correct counts as faulty", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Eight models each answer 40 prompts, so there are 320 scripts", "answer": "D", "removedByText": true, "resolvedBy": "The setup says \"all 40 scripts\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "About 9 of 100 scripts have an error, so about 4 of 40 need work.", "assumptions": ["A script that loads is correct"], "contradictsScenario": true, "standing": "wrong", "reason": "The 9 percent counts scripts that the simulator cannot read, and all 40 were read. The faults here are in the content.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rate has a 1 in it, and all scripts load, so little work remains.", "assumptions": ["1 of 80 is the share of faulty scripts"], "contradictsScenario": true, "standing": "wrong", "reason": "1 of 80 is the share of correct scripts, so the reading is reversed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "40 is half of 80, so about half of the work remains.", "assumptions": ["The ratio of the sample sizes is the share of faulty scripts"], "contradictsScenario": true, "standing": "wrong", "reason": "The ratio 40 to 80 scales the number of correct scripts to one half. It does not make half of the scripts correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With 1 correct script in 80, a set of 40 has no correct script or one, so 39 or 40 need an hour each.", "assumptions": ["One hour for each faulty script"], "contradictsScenario": false, "standing": "defensible", "reason": "39.5 expected faulty scripts at one hour each is about 40 hours.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

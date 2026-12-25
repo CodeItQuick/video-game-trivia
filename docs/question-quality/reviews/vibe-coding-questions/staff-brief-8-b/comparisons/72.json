@@ -1,0 +1,7 @@
+{
+  "questionKey": "kYvqjegDwcqI",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a trial with representative work and one check for every candidate. Each wrong trial loses one part: the review covers one module, the popular framework is not the real work, and answers to questions are not code. The player chooses an action under the limit of one free hour, which is practical application.",
+  "flags": []
+}

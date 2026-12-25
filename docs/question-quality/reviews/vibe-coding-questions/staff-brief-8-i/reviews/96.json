@@ -1,0 +1,104 @@
+{
+  "questionKey": "aXKjV9Pn9tcm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A single reminder must appear after people learn which check a change needs, but before the idle pause in which they forget it. Which event is in that gap?",
+  "inferredObjective": "A player who answers correctly can place a prompt in a workflow at the point where the knowledge exists and is not yet lost.",
+  "givenInformation": [
+    "A turn of the agent ends quickly.",
+    "The long waits are idle pauses between turns.",
+    "People see the change, and learn which check it needs, only when the turn ends.",
+    "People often forget the check after a long wait.",
+    "There is one reminder, which asks for the open check and saves the answer."
+  ],
+  "explanationOnly": [
+    "The pattern comes from 2026 records of coding agents."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The end of the turn is when the check becomes known, and the long pause starts after it. The report that the agent is done marks exactly that point.",
+  "confidence": 0.98,
+  "inferredConcept": "Capture information at the moment it becomes known, before an interruption erases it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The long waits were pauses of minutes between turns",
+    "People see a change when the turn ends, and only then do they know which check it needs",
+    "before the long wait"
+  ],
+  "assumedKnowledge": [
+    "The next message of a person starts a new turn, so it comes after the pause."
+  ],
+  "assumptions": [
+    {
+      "text": "The report that the agent is done is the end of its turn.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The check is not known before the turn ends.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "only then do they know which check it needs"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The long wait is the time in which the agent works, so a reminder must come during or before that work.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"a turn of the agent ended quickly\" and \"pauses of minutes between turns\" put the wait after the work."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The start of the day is a natural time to look at open work, and nobody is in the middle of a task.",
+      "assumptions": [
+        "People still remember the check on the next morning."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The morning comes after a pause that is longer than the pauses that already make people forget.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The person is still at the screen while the agent runs, so the reminder certainly comes before the pause.",
+      "assumptions": [
+        "The person knows the check before the change is visible."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The person learns the needed check only at the end of the turn, so the reminder has no answer to save yet.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The person is active again and has seen the change, so the reminder stops them before they go on to new work.",
+      "assumptions": [
+        "The next message comes before the long pause."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The next message ends the idle pause between turns, so the check is often forgotten by then.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The change is visible, the needed check is fresh, and the pause has not started.",
+      "assumptions": [
+        "The report comes at the end of the turn."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only event that meets both conditions of the question.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

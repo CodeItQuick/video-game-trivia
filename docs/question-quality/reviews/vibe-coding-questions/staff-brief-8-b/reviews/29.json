@@ -1,0 +1,45 @@
+{
+  "questionKey": "1HJ1PnB7Ujbj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study links better coping with more planning before the prompts. Which of four students did the least planning before the first prompt?",
+  "inferredObjective": "The player can apply a reported link to cases and look at the order of the work, and not at the result or the number of prompts.",
+  "givenInformation": [
+    "Students who coped better also planned more before they prompted",
+    "Four students see a wrong list",
+    "You look for the one who possibly copes least well",
+    "Dov listed steps for an hour before the work",
+    "Ada wrote down three parts before one large request",
+    "Caro sent five requests before a plan",
+    "Ben drew each screen before 30 requests"
+  ],
+  "explanationOnly": ["The year of the study", "The 50 students of the study"],
+  "selectedAnswer": "C",
+  "selectedReason": "The sign in the study is planning before the prompts. Caro is the only student who prompted first and planned after.",
+  "confidence": 0.95,
+  "inferredConcept": "Apply a finding through the variable that it measured, and not through a more visible symptom",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["planned more before they prompted", "sent five requests and then wrote a neat plan"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Less planning before the prompts goes with worse coping", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Drawn screens and a list of parts count as planning", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The student with the worst result needs help first", "answer": "A", "removedByText": true, "resolvedBy": "The words \"if you go by this study\" and the link to planning before the prompts" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Dov has the most wrong amounts, so his setback is the largest.", "assumptions": ["The size of the fault shows how a person copes"], "contradictsScenario": true, "standing": "wrong", "reason": "The study links coping to planning before the prompts, and Dov planned for an hour.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ada planned only a little and then asked for everything at once.", "assumptions": ["A single large request means no plan"], "contradictsScenario": true, "standing": "wrong", "reason": "Her three parts came before the request. Caro had nothing before her first request.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Her plan came after five requests, so she had no plan before she prompted.", "assumptions": ["The order in the answer is the order of the work"], "contradictsScenario": false, "standing": "defensible", "reason": "She has the least of the one trait that the study links with good coping.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Thirty short requests look like trial and error.", "assumptions": ["Many requests show poor coping"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives no link between the number of requests and coping, and Ben drew each screen first.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The student who possibly copes least well, by the amount of planning before the prompts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

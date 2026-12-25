@@ -1,0 +1,54 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "setup": "A delivery app shows each address in light gray on white. In the street at noon, the drivers often misread an address. In the office, they read each address correctly. The drivers and the office team have equally good eyes. For a test, your office team borrows the phones of the drivers. In the morning, the team types ten addresses into the app. At noon, they stand in the same sunny street and read all ten aloud from the screen, without a mistake.",
+      "question": "Which condition of the drivers' work is missing from this street test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The drivers read the address with weaker eyes"
+        },
+        {
+          "label": "B",
+          "text": "The drivers read the address in stronger light"
+        },
+        {
+          "label": "C",
+          "text": "The drivers read the address for the first time"
+        },
+        {
+          "label": "D",
+          "text": "The drivers read the address on a paler screen"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a test that copies the place from a test that also copies what the reader knows.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a person can recognize a known text from a part of its letters"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare a usability test with the real use, and can see that testers who entered the test data already know what the screen says.",
+        "inferredConcept": "A test of whether people can read or understand something is not valid when the testers already know the content, because prior knowledge hides the defect.",
+        "selectedReason": "The test matches the drivers' eyes, phones, street and hour. The team typed the addresses a few hours before, so they can recall or guess a text that they cannot see well. A driver meets an address with no such help.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "In the morning, the team types ten addresses into the app",
+          "The drivers and the office team have equally good eyes",
+          "borrows the phones of the drivers",
+          "At noon, they stand in the same sunny street"
+        ],
+        "assumedKnowledge": [
+          "A person reads a hard-to-see text more easily when the person already knows what it says."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

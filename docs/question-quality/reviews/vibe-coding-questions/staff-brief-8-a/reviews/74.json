@@ -1,0 +1,46 @@
+{
+  "questionKey": "z0NPXVpcuB3m",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Beginners give the whole task to ChatGPT and do not check the result. How can one hour of a tax expert make the students check their own pages, today and after later changes?",
+  "inferredObjective": "The player can turn scarce expert time into a check that learners can repeat themselves.",
+  "givenInformation": [
+    "Fifteen beginners each have a page for the same sales tax",
+    "The habit is to hand over the whole task and rarely check the answer",
+    "The bookkeeper knows the rules and has one hour today",
+    "The pages change until Friday"
+  ],
+  "explanationOnly": ["A study of beginners found the habit"],
+  "selectedAnswer": "A",
+  "selectedReason": "Ten worked sales are a trusted reference for all fifteen pages. The students do the comparison themselves and can repeat it after each change.",
+  "confidence": 0.96,
+  "inferredConcept": "Turn expert knowledge into reusable expected results, so that others can verify each later version.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["they rarely checked the answer", "she has one hour for your class today", "The students change their pages until Friday"],
+  "assumedKnowledge": ["Known correct examples can test a program again after each change"],
+  "assumptions": [
+    { "text": "All pages calculate the same tax, so one set of examples fits all of them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students keep the ten results and can use them again until Friday.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The expert supplies correct results once, and each student checks with them as often as needed.", "assumptions": ["Ten sales cover the main tax rules"], "contradictsScenario": false, "standing": "defensible", "reason": "The students do the check themselves, and the examples still work on the Friday pages.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each student gets direct feedback from a person who knows the rules, about the actual page.", "assumptions": ["The pages do not change after today"], "contradictsScenario": true, "standing": "wrong", "reason": "The expert does the check, and her remarks cover only the version of today.", "resolvedBy": "" },
+    { "answer": "C", "argument": "She can find a misunderstood tax rule at its source.", "assumptions": ["The text of ChatGPT describes what the page does"], "contradictsScenario": true, "standing": "wrong", "reason": "The students still do not check, and a text about a page is not the result of the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The students learn the rules, and they can ask for a check after each change until Friday.", "assumptions": ["A check by ChatGPT is a sufficient check"], "contradictsScenario": true, "standing": "wrong", "reason": "The check goes back to ChatGPT, so the habit continues.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the pages of Friday"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"also for the pages of Friday\" is compressed. The reader must go back to the setup to see that it means the pages after the later changes.",
+      "recommendation": "Say that the use must also work for the pages that the students finish on Friday."
+    }
+  ],
+  "verdict": "keep"
+}

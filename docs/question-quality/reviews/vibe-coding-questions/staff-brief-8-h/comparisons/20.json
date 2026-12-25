@@ -1,0 +1,7 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a repair estimate from the share of correct scripts, and both name the share of scripts that load as the wrong base. The setup gives both rates, and the player turns one of them into hours for a plan. That is research-calibration, and the wrong amounts come from plausible errors with the same numbers.",
+  "flags": []
+}

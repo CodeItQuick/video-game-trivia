@@ -1,0 +1,13 @@
+{
+  "questionKey": "mMp8o0l9ibhH",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a finding about delegated checks supports for a record of a check. The reviewer adds the rejection of claims about cause and quality, which the wrong answers test. The setup shows the finding and the answers are conclusions, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The key is the only careful answer: \"A tick is no proof that a person looked at the file\". The three others are firm claims: \"lost rows because the AI checked them\", \"The AI misses lost rows\" and \"without any check\". The setup also warns \"You have no other result from the study\". A player can pick the answer that claims least and not think about who does the check.",
+      "suggestedFix": "Give the key the same firm form as the others, for example \"The ticks can include exports that only the AI checked\", and delete \"You have no other result from the study\"."
+    }
+  ]
+}

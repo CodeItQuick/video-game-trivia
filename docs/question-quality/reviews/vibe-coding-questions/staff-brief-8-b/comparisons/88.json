@@ -1,0 +1,7 @@
+{
+  "questionKey": "ehlVV1fakbLl",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the share of broken apps that remains after repeated tries with a weak check. The reviewer and the author name the same necessary step, a share of only the apps that pass. A calculation from stated conditions decides the result, so prediction fits. The setup gives the 46 percent and tells the player to use it, so the player does not have to know the benchmark.",
+  "flags": []
+}

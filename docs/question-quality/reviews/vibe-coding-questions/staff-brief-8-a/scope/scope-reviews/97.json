@@ -1,0 +1,100 @@
+{
+  "questionKey": "8m217cpxMdAb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A booking page that Claude generated.",
+      "inEvidence": "Sites generated with ChatGPT and Claude, and output of five AI design tools.",
+      "standing": "match",
+      "explanation": "Claude is one of the two chat models in the evaluation, and the page is a generated site.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same request, once without and once with the sentence 'Make it accessible'.",
+      "inEvidence": "'Asking for accessibility in the prompt'.",
+      "standing": "match",
+      "explanation": "The added sentence is the studied change of the prompt. The guitar lessons are a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Faults fall from 14 to 3, but a barrier in the calendar still stops each blind customer.",
+      "inEvidence": "Fewer WCAG 2.1 violations, while 'semantic barriers persisted'.",
+      "standing": "match",
+      "explanation": "Fewer faults with a barrier that stays is the measured result. The evaluations did not count bookings, but the setup supplies the user test as a fact of this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The prompt improved the count and did not remove the barrier.",
+      "inEvidence": "The prompt 'reduced violations' and did not make the site accessible.",
+      "standing": "match",
+      "explanation": "Both halves of the effect go the same way as in the claim for chat models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One page from one chat model, with no statement about other tools.",
+      "inEvidence": "In AI design tools the prompt 'did not improve compliance'.",
+      "standing": "match",
+      "explanation": "The drop in faults is shown only for Claude, where the evidence has it. The different result for design tools does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Gives a firm reason why this page brought no more bookings.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The firm answer rests on the observation that 'everybody got stuck at the same calendar' in both versions, not on the strength of the research.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'Two 2025 evaluations against WCAG 2.1' names a standard, but not a fixed set of tasks or an assignment of conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Bookings did not rise because the remaining fault is the one that blocks.",
+      "inEvidence": "Violations fell and barriers stayed.",
+      "severity": "none",
+      "explanation": "The cause is visible in the user test of the setup, where one calendar stops both groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One page keeps one blocking fault.",
+      "inEvidence": "Results over generated sites.",
+      "severity": "none",
+      "explanation": "The fault is reported as found on this page, and not derived from an overall result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Tells what happened with two versions.",
+      "inEvidence": "A prompt 'does not make a generated site accessible'.",
+      "severity": "none",
+      "explanation": "The question does not say that each prompted page keeps a blocking fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Names why the second page did not help the customers.",
+      "inEvidence": "Differences in violations across generated sites.",
+      "severity": "none",
+      "explanation": "The fault counts and the user test of this page carry the reason. No difference across sites stands in for them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks only of a page from Claude.",
+      "inEvidence": "ChatGPT, Claude and five design tools of 2025.",
+      "severity": "none",
+      "explanation": "The example stays with a model from the evaluation and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

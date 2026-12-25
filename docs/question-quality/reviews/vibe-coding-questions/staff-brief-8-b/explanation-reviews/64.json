@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GiWDTw//KR4f",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Something that was tested one time can become wrong while nobody uses it, and a person whose machine skips the step does not see the change.",
+    "situation": "A project has an install script that worked last year. Every developer on the team installed the project then and never ran the script again. The project builds on all their machines, and a manager wants to promise a customer that installation takes ten minutes.",
+    "action": "Run the install script now on an empty machine before the promise. The builds of the team do not prove that the script still works.",
+    "difference": "The task is to decide if a promise is safe before a failure, not to diagnose a rejected login. The deciding fact is that no developer ran the script since last year, and no password is involved.",
+    "stopsWhere": "When instructions fail on their first day, age is not the cause. The principle then gives no help, and the person must look for a mistake or a missing step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the password \"stopped being valid after March\" and that the builder does not notice on his laptop, which are both parts of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "March, the copied password, the rejection and the download on the builder's laptop are displayed, and so is each rejected cause.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from two facts: the password worked when it was copied in March, and \"the server rejects the same password now\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected a typing mistake learns that it \"does not fit, because the copied password worked then\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph is a diagnosis from the setup and mentions no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in `evidence`, so there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"let a second person use the notes again every few months, on a device that is not logged in\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The copy from the notes, the answer of the server and the same server for both laptops are given in the setup. Each elimination uses only these.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes in the text belong to the scenario and to how logins work. No research finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"Notes that worked one time can become wrong while nobody uses them\". The second sentence sets the success in March against the rejection now.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of silent decay decides that an old install script needs a fresh run before a promise, which is a different task from this diagnosis.", "suggestedFix": "" }
+  ]
+}

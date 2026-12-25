@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798204016046",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T13:07:54.285Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The developer found the fault because of more or better directed time, so the test of the vet was too short.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "\"for a full day\" against \"in ten minutes\""
+        }
+      ],
+      "inferredObjective": "The player can see that a rating from a person without the skill to detect a class of fault is not evidence that the fault is absent, even when that person cares about the fault and tests for a long time.",
+      "inferredConcept": "A judgment of quality is only as good as the ability of the judge to detect the relevant defects.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A vet who cannot program",
+        "tests the storage of the phone numbers for a full day",
+        "Her first written rule is: \"No stranger can see a number.\"",
+        "a developer reads her rule and finds this fault in the storage in ten minutes"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

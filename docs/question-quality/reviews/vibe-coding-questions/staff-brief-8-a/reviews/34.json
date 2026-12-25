@@ -1,0 +1,40 @@
+{
+  "questionKey": "94d3riAF+9Vw",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With four tries at 30 percent each and one addition that is essential, which use of the tries most probably delivers that addition?",
+  "inferredObjective": "The player spends limited unreliable attempts on the one required feature, and sees that success of several parts together multiplies the risk.",
+  "givenInformation": [
+    "The festival needs the pairings, and the clock and the photo page are extras",
+    "There are four tries",
+    "A try with any failed part is rolled back",
+    "Each addition, or each part of one, has a 30 percent chance in each try"
+  ],
+  "explanationOnly": ["The name FeatBench and its year"],
+  "selectedAnswer": "C",
+  "selectedReason": "Four tries for the pairings alone give 1 - 0.7^4, about 76 percent. Plan B gives about 51 percent, plan D about 10 percent, and plan A under 1 percent.",
+  "confidence": 0.96,
+  "inferredConcept": "Independent retries on one critical goal beat plans in which several uncertain parts must all succeed",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["cannot start without pairings for all boards", "If any part of a try fails, you go back to the last version that worked", "each addition, or each part of one, has this chance in each try"],
+  "assumedKnowledge": ["Basic probability of repeated and of joint events"],
+  "assumptions": [
+    { "text": "Each part has the same 30 percent chance", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tries are independent of each other", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small parts are easier for an AI and easier to check, so a split is good practice.", "assumptions": ["A smaller part has a much higher chance"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives each part the same chance, and all four must succeed with one try each.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each addition gets a chance, and the spare try goes to a failure such as the pairings.", "assumptions": ["The extras are worth a try"], "contradictsScenario": false, "standing": "wrong", "reason": "The pairings get two tries at most, so the chance to start is lower than with four.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All tries go to the only thing that the festival needs.", "assumptions": ["The pairings can be asked for as one addition"], "contradictsScenario": false, "standing": "defensible", "reason": "It has the highest probability under the given numbers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four tries include the pairings each time, and a success delivers everything.", "assumptions": ["The three additions succeed or fail together"], "contradictsScenario": true, "standing": "wrong", "reason": "One failed extra rolls back a try, so good pairings are lost with it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best chance to start", "decidedBy": "The probability that the pairings work after four tries", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,55 @@
+{
+  "questionKey": "JI6umpFs6RhP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Studies found that knowledge of how the models work predicts good results, and familiarity does not. Which student sentence shows that knowledge?",
+  "inferredObjective": "The player can tell an understanding of model behavior from frequent use, market news and social awareness.",
+  "givenInformation": [
+    "All four students rate themselves nine out of ten",
+    "There is no time for a trial",
+    "General familiarity with AI did not predict good results",
+    "Knowledge of how the models work did predict them"
+  ],
+  "explanationOnly": [
+    "The studies were small and used students"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The sentence describes a mechanism: a model fills a gap in the request with a plausible invention. The others show use, news and prices, or effects on society.",
+  "confidence": 0.97,
+  "inferredConcept": "An understanding of how a tool behaves and fails is a better sign of skill than exposure to it or confidence in it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "general familiarity with AI did not predict good results",
+    "Knowledge of how the models work did"
+  ],
+  "assumedKnowledge": [
+    "Language models can invent plausible details when the request leaves them out"
+  ],
+  "assumptions": [
+    { "text": "To know that a model invents missing facts counts as knowledge of how models work", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Daily use of many tools counts as familiarity", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "To match a tool to a task needs a sense of what each tool does well.", "assumptions": ["Choice of tools comes from an understanding of the models"], "contradictsScenario": true, "standing": "wrong", "reason": "Daily use of five tools is the familiarity that did not predict results, and the sentence gives no mechanism.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The student predicts a concrete failure of the model and its cause in the request.", "assumptions": ["Known failure behavior is knowledge of how models work"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sentence about the behavior of a model, and it matters for a data report.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who follows each new model knows the field in detail.", "assumptions": ["News and prices show how models work"], "contradictsScenario": false, "standing": "wrong", "reason": "A price says nothing about how a model produces an answer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A course is formal knowledge, and an awareness of risks supports careful use.", "assumptions": ["The course covered the models"], "contradictsScenario": false, "standing": "wrong", "reason": "The student names the effect on jobs and not the behavior of a model.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "rates the own skill"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Each one rates the own skill with AI nine out of ten\" is not correct English, so a player stops at \"the own skill\".",
+      "recommendation": "Write \"Each one rates their own skill with AI nine out of ten\"."
+    }
+  ],
+  "verdict": "keep"
+}

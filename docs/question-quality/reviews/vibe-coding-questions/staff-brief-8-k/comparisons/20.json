@@ -1,0 +1,7 @@
+{
+  "questionKey": "NbNal9AAZt5O",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for an estimate of repair work from the rate of correct scripts, and not from the rate that the simulator reads. The answers are four amounts on one scale, and the player turns a measured rate into hours, so research calibration fits. The setup gives both rates, the equal share and the hour for each repair, so no knowledge of the study is necessary. The 4 hours are the result of the wrong rate, so the player must select the right one.",
+  "flags": []
+}

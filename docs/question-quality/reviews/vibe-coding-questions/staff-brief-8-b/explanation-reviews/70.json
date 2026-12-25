@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AYvQpI7mLsQn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A result that holds for a sound base does not cover a base that has the fault already. Silence about a fault does not show that the base is sound.",
+    "situation": "A team wants to restore a customer table from the backup of last month, because some addresses are wrong today. Nobody complained last month. A check of three wrong addresses shows the same errors in that backup.",
+    "action": "Do not restore the backup as the good state. Find and correct the source of the wrong addresses first.",
+    "difference": "The task is the recovery of data and not the extension of an app by an AI. The deciding fact is that the backup holds the wrong records, and no benchmark is involved.",
+    "stopsWhere": "It gives no clear advice when the old fault is known and harmless for the new work. Then a base with a fault can still be the cheapest start.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The models in ViBench extended a stable reference app, and version 6 is not one yet\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The swap, the photos, the quiet year and the developer of version 6 are all in the setup. The counts of ViBench describe the study and not the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the test: \"The same swap fails in version 6, so the fault is older than the photos\", and the quiet year means only that nobody reported it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who objects to the human author reads that this \"fits the result, because the models had not written the reference app\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is limited to the extension of a stable reference app, and the repair advice follows \"Next time\". The counts of nine models and 105 artifacts are not in the supplied claim, whose boundary refers to another row for the study, but they do not enlarge the finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The boundary names only the 2026 ViBench study, and the explanation says \"a 2026 study\". The limit that matters here, a stable base, is the center of the text.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to repeat the steps of a new fault on the kept version, and to repair that version before an extension.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the swap fails in version 6 and that \"stable\" means that the app works. The explanation adds no other fact of the app.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the models found an extension easier. Its causes concern the fault of the bus app.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence limits a result to a sound base, and the second gives the failed swap in version 6.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea stops the restore of a backup that already holds the wrong records, which is a data task with no AI and no study.", "suggestedFix": "" }
+  ]
+}

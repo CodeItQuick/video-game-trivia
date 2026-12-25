@@ -1,0 +1,35 @@
+{
+  "questionKey": "Hl1vKawtmqYS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A page calculates feed with a round-up rule. Which single trial gives the most evidence that it gives the right scoops for ponies whose weights are not multiples of 50?",
+  "inferredObjective": "The player can choose a test input and an exact expected result that exercise the rounding rule.",
+  "givenInformation": ["One scoop for each 50 kg, rounded up", "The tester cannot read code", "The paper table is correct and lists 200, 250 and 300 kg", "Today's ponies weigh 210, 240 and 290 kg"],
+  "explanationOnly": ["At 210 kg, rounding down and rounding to the nearest scoop both give 4"],
+  "selectedAnswer": "D",
+  "selectedReason": "210 / 50 is 4.2, so the rule gives 5. A page that rounds down or to the nearest scoop gives 4, so the exact comparison exposes both faults. The table weights and 350 kg are multiples of 50 and never use the rounding.",
+  "confidence": 0.97,
+  "inferredConcept": "A test is informative when its input exercises the risky rule and its expected result is exact.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["rounded up to a full scoop", "200, 250 and 300 kg", "210, 240 and 290 kg"],
+  "assumedKnowledge": ["A test on exact multiples cannot show a rounding fault"],
+  "assumptions": [
+    { "text": "The rounding is the part of the rule that the table does not cover.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A likely fault is a wrong direction of rounding.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The table is known to be correct, and three comparisons give more evidence than one.", "assumptions": ["The page treats weights between the table rows correctly too"], "contradictsScenario": false, "standing": "wrong", "reason": "All three weights divide evenly by 50, so a page with wrong rounding passes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses a real pony of today and looks for full scoops.", "assumptions": ["4 scoops is an acceptable result"], "contradictsScenario": true, "standing": "wrong", "reason": "The correct amount is 5, and this test accepts the wrong result 4.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It tries a weight outside the table and compares with an exact result.", "assumptions": ["A new weight is enough to exercise the rule"], "contradictsScenario": false, "standing": "wrong", "reason": "350 is 7 times 50, so nothing is rounded, unlike the weights of today.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It uses a weight of today that needs rounding, with the exact correct amount.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that fails when the page rounds the wrong way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How well the test separates a correct page from a faulty one for the weights of today", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

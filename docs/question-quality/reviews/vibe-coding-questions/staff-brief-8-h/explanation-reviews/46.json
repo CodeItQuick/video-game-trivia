@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6O0gRC8uK4kK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "What a person feels about software is not a measurement of the software, so do not use the feeling as a test result.",
+    "situation": "A company must decide if it pays for a second year of a code assistant. The only purpose is shorter delivery times. The developers say in a poll that they feel faster. The ticket system holds the start and end dates of similar tasks from before and after the purchase.",
+    "action": "Do not renew on the poll alone. Compare the recorded delivery times of similar tasks first, because the poll shows how the developers feel and not how long the work took.",
+    "difference": "The task is a purchase decision about speed, and not a release decision about faults. The deciding fact is that recorded times exist for the claimed benefit, and no silent fault is involved.",
+    "stopsWhere": "It gives the wrong advice when the feeling is the goal, such as a choice between two editors by the comfort of the team. The opinion is then the correct measure.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An opinion about software is not a measurement of it\" is the reason that the marked answer states.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The wrong colors, the missing rows and the weeks of delay are displayed. Each wrong answer is discussed by its content, and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains how the opinion misled: the manager \"asked for a feeling and used it as a test result\", and the fault gave no message.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Too much trust is refuted with a displayed fact: \"most builders in the reports do call their results flawed\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reports are used only for how builders judge their results, and the text says that they \"did not measure the software\". The advice follows \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the accounts of 2025, the 47 sources up to October 2025, and the main limit that they \"hold opinions\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask who notices a fault and how, and to \"compare some orders with the goods\" before a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the missing rows were unknown until later follows from \"Weeks later, empty shelves lead to a fault\" in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason why builders in the reports call their results flawed. The causes that it discusses belong to the paint shop.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the difference between opinion and measurement, and then says that the manager used a feeling as a test result.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a feeling and a measurement decides a renewal of a tool on recorded times in place of a poll.", "suggestedFix": "" }
+  ]
+}

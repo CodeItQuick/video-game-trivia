@@ -1,0 +1,35 @@
+{
+  "questionKey": "7WGKzPJn8Frn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Other AI-built projects failed at the saving and reading of records. Which observation would show that this dashboard really does save and read them?",
+  "inferredObjective": "The player can tell sample data in the code from stored records, and choose evidence of real persistence.",
+  "givenInformation": ["The projects failed on the part that saves and reads records", "The dashboard shows twelve members on day one", "Nobody entered or imported a member", "Search, sorting and the member page work"],
+  "explanationOnly": ["The test is from 2026 and had six agents"],
+  "selectedAnswer": "B",
+  "selectedReason": "The twelve members came with the app, so they are most likely sample data in the code. Only a record that a person puts in, and that survives a restart, shows that the app saved it and read it again.",
+  "confidence": 0.95,
+  "inferredConcept": "Evidence for persistence needs new data that goes in and comes back after the memory is cleared.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["the part that saves and reads records", "nobody at the club entered or imported a member"],
+  "assumedKnowledge": ["Generated apps often contain sample data in their code", "A restart clears memory but not a database or the code"],
+  "assumptions": [
+    { "text": "The twelve members are sample data that ships with the app.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The weakness in question is the saving and reading of records.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The twelve members are records in a database, so their survival proves storage.", "answer": "D", "removedByText": true, "resolvedBy": "The words 'nobody at the club entered or imported a member'." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Data on two computers seems to come from a shared store.", "assumptions": ["The members are not part of the app code"], "contradictsScenario": true, "standing": "wrong", "reason": "Sample data in the code appears on each computer that opens the app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new record went in, the memory was cleared, and the record came back.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It exercises both the save and the read with data that the code cannot contain.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A correct filter shows that the app reads the fields of its records.", "assumptions": ["A correct filter needs a database"], "contradictsScenario": false, "standing": "wrong", "reason": "A filter works on sample data in the page too, like the search that already passed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Survival of a restart is the usual test of storage.", "assumptions": ["The twelve members were saved at some time"], "contradictsScenario": true, "standing": "wrong", "reason": "Members in the code come back at each start with no storage at all.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

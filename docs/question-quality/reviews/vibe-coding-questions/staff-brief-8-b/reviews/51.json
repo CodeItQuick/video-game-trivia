@@ -1,0 +1,44 @@
+{
+  "questionKey": "fXXWeZW9ffrr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two new parts depend on each other, and working stand-ins exist for tests. Which order of checks and release finds the faulty part and does not expose customers to half of the feature?",
+  "inferredObjective": "The player can test each of two dependent parts against a known good counterpart, then test them together, and release them as one unit.",
+  "givenInformation": [
+    "The button and the confirmation page do not work without each other",
+    "A customer who sees no confirmation often pays again",
+    "The payment company lends a working button and a working page, for tests only",
+    "A check must show which of the two parts has a fault"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A lent part is known to work, so a failure in a mixed pair points to your own part. The check of your pair then covers the connection, and one release prevents a button with no confirmation.",
+  "confidence": 0.96,
+  "inferredConcept": "Isolate a fault with a known good counterpart, then integrate, and release dependent parts together",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The two do not work without each other",
+    "For tests only, the payment company lends you a button and a confirmation page that work",
+    "you want a check to show which one"
+  ],
+  "assumedKnowledge": [
+    "A failure in a pair with one known good part points to the other part"
+  ],
+  "assumptions": [
+    { "text": "The lent parts work and are for tests only", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Two parts that each pass alone can still fail together, so the pair needs its own check", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The lent pair proves that the test environment works, and then the own pair is checked before release.", "assumptions": ["The environment is the main source of doubt"], "contradictsScenario": true, "standing": "wrong", "reason": "The lent parts are already known to work, and a failure of the own pair still does not show which part has the fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The own pair is what customers use, so one check of it covers the real path with the least work.", "assumptions": ["The faulty part is easy to find after a failure of the pair"], "contradictsScenario": true, "standing": "wrong", "reason": "The check of two unproven parts does not show which one fails, and the setup asks for that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each own part meets a proven counterpart, the real pair is checked after that, and customers get both parts at one time.", "assumptions": ["The lent parts work"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that locates a fault and also keeps the dependent parts together at release.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small releases limit risk, and the lent page isolates a fault in the button.", "assumptions": ["The button can be live without the own page"], "contradictsScenario": true, "standing": "wrong", "reason": "A live button without the confirmation page causes the second payments that the setup describes, and the lent page is for tests only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

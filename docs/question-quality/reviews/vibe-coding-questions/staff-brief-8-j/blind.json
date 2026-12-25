@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "setup": "AI coding agents wrote 30 small apps for a museum, and many of them use the same packages. The owner copies them to a new, empty computer and starts them in turn. If a package is missing, he lists the app and installs the package for the whole computer. In a 2026 study, 300 such apps were tested in a clean environment. About a third failed, and missing packages or settings caused half of the failures. Assume that his apps have the same kinds of faults.",
+      "question": "How will his list of apps most likely differ from a list that he makes with a new, empty computer for each app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It has the same apps, because the new computer was empty at the start"
+        },
+        {
+          "label": "B",
+          "text": "It has more apps, because one computer must serve all the apps"
+        },
+        {
+          "label": "C",
+          "text": "It has fewer apps, because a later app can use an installed package"
+        },
+        {
+          "label": "D",
+          "text": "It has the same apps, because he lists each app that stops"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "setup": "In a 2023 study, ChatGPT solved about 75% of the small exercises at the first try. After failures, the researchers gave it feedback, and it solved 97% within seven attempts. You teach a course, and you ask ChatGPT for a small program of the same kind. Two repairs fail. After the second one, an error text names units.txt, a file that you did not know about. Your own guide suggests a stop after two failed repairs, and it permits exceptions.",
+      "question": "What do you do about a third repair by the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask again, because the AI gets there if you repeat the request often enough"
+        },
+        {
+          "label": "B",
+          "text": "Return to the first version, because the new error shows that the repair did harm"
+        },
+        {
+          "label": "C",
+          "text": "Ask again with the error text, because it is new feedback on a small exercise"
+        },
+        {
+          "label": "D",
+          "text": "Stop now, because two failures show that the AI cannot solve this exercise"
+        }
+      ]
+    }
+  ]
+}

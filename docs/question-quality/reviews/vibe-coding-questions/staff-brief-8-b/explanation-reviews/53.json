@@ -1,0 +1,26 @@
+{
+  "explanationKey": "iaYFFYTJkh4w",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A record of a check proves only what it says about who looked and at what.",
+    "situation": "An auditor asks if managers review access rights each quarter. The system shows \"Review complete\" for every quarter. The status is also set when a manager lets the deadline pass.",
+    "action": "Do not present the status as proof of a review. Ask for a record that names the reviewer and the rights that this person kept or removed.",
+    "difference": "The task is to give proof to an auditor, with no AI and no study. The deciding fact is a status that a deadline can set, and not a habit of developers.",
+    "stopsWhere": "It gives little help when the record names the person and the object but the person looked badly. The record is then complete, and the quality of the check is still unknown.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"it does not prove that a person opened the file\" is the marked conclusion.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes the box \"Export checked\" and discusses the two lost exports and the displayed wrong conclusions. The session counts belong to the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: the box does not say who looked, and developers hand checks to the AI, \"So a tick can come from a reply in the chat\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The reading that no check occurred is met by \"It also does not say that nobody checked, because a check by the AI is still a check of some kind\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It shows who gets the check\" is the finding, \"So a tick can come from\" marks the conclusion, and the new text for the box is advice after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names Cursor and GitHub Copilot, 2025 and 2026, and 899 developers \"who work on public code\", so a player with a private team sees the limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can change the box so that it asks for \"a row that a person compared with the source\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The words of the box, the editor with an AI and the study result are in the setup. The reply in the chat is given as a possibility and not as a fact of the team.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why developers hand checks to the AI, and it states that the study does not explain the lost rows.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the value of a record of a check, then gives the words of the box and the habit that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of who looked, and at what, decides what an auditor can accept from an automatic review status.", "suggestedFix": "" }
+  ]
+}

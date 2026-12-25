@@ -1,0 +1,159 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 7,
+      "questionKey": "oyEd7kg/02OL",
+      "explanationKey": "HyOszMKohyZy",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "One correct result does not prove a calculation, because several rules can give that result. Test with a small case where each likely mistake gives a different result, and calculate the correct result first.",
+        "situation": "An AI tool wrote a function that sorts invoices by date and must put the oldest first. The only test uses the dates 01/01, 02/02 and 03/03, and it passes. The team does not know if the function reads the day or the month first.",
+        "action": "Do not trust the passing test. Add dates such as 02/11 and 05/03, where a day-first order and a month-first order differ, and write down the correct order before the run.",
+        "difference": "The task is to choose test data for a date sort, and not to find a fill-in value from an average. The deciding fact is that day and month are equal in each test date, and not that one sum fits only one value.",
+        "stopsWhere": "It gives no advice when the correct result cannot be worked out by hand, for example for a forecast, because then no known number separates the mistakes.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 11,
+      "questionKey": "k1RC+SE76cqT",
+      "explanationKey": "HatUCvGgOOEO",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When two results differ, compare the size of the difference with the effect of each choice that the request left open. The choice whose effect has that size is the cause.",
+        "situation": "Two teams count the active users of March from the same log. One gets 9,200 and the other 9,350. The definition does not say if test accounts count, or which time zone starts the month. There are 150 test accounts, and the time zone moves 12 users.",
+        "action": "Match the gap of 150 with the test accounts, and write into the definition whether they count. Leave the time zone for later.",
+        "difference": "The task is to reconcile two user counts, and no order of operations is involved. The deciding fact is a group of records that one count includes, and not a percentage that applies before or after a fixed amount.",
+        "stopsWhere": "It gives no clear advice when two open choices have effects of about the same size, or when several of them act together, because the size then points at more than one cause.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 26,
+      "questionKey": "6fno4a45h8Oa",
+      "explanationKey": "JP6YUwA77HDr",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Data that belongs to one user but sits in one shared place is correct only while users take turns. When their steps mix, the later value replaces the earlier one, so test with mixed steps.",
+        "situation": "A nightly export job writes its rows to the fixed file export.tmp and then uploads that file. It always ran one time per night. From next week, two departments start the job themselves, at any hour.",
+        "action": "Expect one run to replace the file of the other before the upload. Give each run its own file, and start two runs that overlap before the change goes live.",
+        "difference": "The task is to prevent a fault in a planned change to a batch job, and not to explain a wrong list. The deciding fact is a fixed file name together with overlapping runs, and not the order in which two visitors typed.",
+        "stopsWhere": "It gives the wrong advice for data that must be shared, such as the list of free hours. Separate copies for each visitor would then allow two bookings of one hour.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "explanationKey": "LUAnwxf7WudP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A document that somebody wrote after the work is no sign of how the work started. Look at when it was made, and not at how neat it is, and use it only as a sign of where to look.",
+        "situation": "You audit four A/B tests for a target that the team picked after it saw the numbers. Each test has a page with its success measure. Three pages are rough notes from before the launch. The fourth is a polished page, and its first version is from two days after the results arrived.",
+        "action": "Examine the fourth test first, because its page does not show what the team aimed at when it started. Do not conclude yet that the team changed its target.",
+        "difference": "The task is to audit experiments for a late target, and not to choose a student who needs help. The deciding fact is the date of a success measure against the date of the results, and no prompts or setbacks are involved.",
+        "stopsWhere": "It gives no advice when each person planned before the start, because the order is then equal and only the content of the plans or another sign can separate them.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "explanationKey": "vc21H7H3Ogeu",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The statement that something was tested helps only when it says which part ran. Ask where the test stopped, and start your own work at that point.",
+        "situation": "A colleague says that the restore of the database backup was tested. You have one hour before an audit to check the restore. It has four stages: download, decrypt, load the tables and start the app on them.",
+        "action": "Ask at which stage the last practice run ended. If it ended after the decryption, use the hour for the table load and the start of the app.",
+        "difference": "The task is to spend one hour on a recovery procedure, and not to write one question for many builders. The deciding fact is the last stage that a practice run completed, and not how late in a game a rule applies.",
+        "stopsWhere": "It misleads when the untested part is not at the end. A run can reach the last step and still miss a rare branch in the middle, so the stopping point does not show that gap.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "ehQZv4OkC2/7",
+      "explanationKey": "KH++GOkqRNnm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "When a decision needs facts that two sides hold separately, ask each side only for its own fact, and combine the facts.",
+        "situation": "A clinic must pick a start time for a nightly database copy. The head nurse knows that the night staff enter no records between 02:00 and 04:00. The operations script has the measured duration of each earlier copy, and the longest took 70 minutes.",
+        "action": "Ask the nurse for the quiet period only, and let the script pick a start time at which its longest copy still ends inside that period. Do not ask the nurse to plan the copy, and do not let the script guess the quiet period.",
+        "difference": "The task is to schedule a maintenance job, not to decide which products show a form field. The deciding facts are a quiet period and a duration that must fit in it, not a limit that sorts a list of items.",
+        "stopsWhere": "It gives no advice when the two sides hold conflicting facts about the same thing, for example two different quiet periods, because then the problem is which source to trust and not how to combine halves.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "explanationKey": "8EQ38JP4I6u/",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Before you blame skill or tools for a weak result, find out if a needed fact failed to reach the person who had to use it.",
+        "situation": "Two squads of one company each built an export to the same accounting product in the same month. A director wants to buy a planning tool and a course on estimates. The first squad announced its export only in a private channel, and the second squad cannot read that channel.",
+        "action": "Put the purchase on hold, and first make the plans of each squad visible to the other. Then see if double work still occurs.",
+        "difference": "The task is a decision about a purchase after double work between two squads, not the search for the cause of a last place in one team. The deciding fact is a closed channel between groups that both did competent work, not a file that one author of requests missed.",
+        "stopsWhere": "It gives the wrong first step when all people had the fact and nobody could act on it, for example when a whole team read a security warning and nobody knew how to fix the fault. Then skill is the lead.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "explanationKey": "D06X5yG3I/qk",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Presence in a data set is not input on a decision. Check that each affected group said something about that decision.",
+        "situation": "A company plans to move its night support to a new time zone. The staff survey has answers from 95 percent of the employees, night staff included. The survey asked only about the canteen and the office furniture.",
+        "action": "Do not present the high response rate as support for the move. Ask the night staff directly about the new hours before the decision.",
+        "difference": "The task is to judge whether a survey can support a change of working hours, not to find the silent group among users of a tool. The deciding fact is that the survey never asked the question, so all groups are silent, not only the people who avoid one activity.",
+        "stopsWhere": "It gives no advice when a group did speak about the decision but its words are unreliable, for example when staff fear to criticize a manager. Then the subject is right and the honesty of the answers is the problem.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "explanationKey": "z53Rv1brAWza",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "The total size of an activity does not show how often it occurs or how much it matters, because each occurrence can be tiny.",
+        "situation": "An operations engineer must pick the endpoints that get a second server first. She ranks them by bytes sent, and the login endpoint is at the bottom. Each login reply has only 200 bytes, and no user can start work without it.",
+        "action": "Do not drop the login endpoint because of its small share of bytes. Count its requests and the users who depend on it, then rank again.",
+        "difference": "The task is to set priorities for server capacity, not to judge a claim about what students can do. The deciding fact is a tiny reply on a path that each user must pass, not a one-line repair in a finished page.",
+        "stopsWhere": "It gives the wrong advice when the size itself is the cost, for example when a team must cut a bill that charges for each byte. Then the share of bytes is the correct measure.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

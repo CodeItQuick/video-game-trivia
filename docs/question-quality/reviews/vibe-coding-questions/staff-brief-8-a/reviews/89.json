@@ -1,0 +1,96 @@
+{
+  "questionKey": "oVyY6vQyNorm",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A join on names gives 102 rows because two members share a name. What does the list hold after a step that keeps one row for each name?",
+  "inferredObjective": "The player can predict that removal of duplicates by a key that is not unique deletes a real record.",
+  "givenInformation": [
+    "Each list has one row for each of the same 100 members.",
+    "Two members are named Ana Silva, and all other names are different.",
+    "The join by name gives 102 rows.",
+    "The new step keeps only the first row for each name.",
+    "The page shows only the average fee."
+  ],
+  "explanationOnly": [
+    "The page shows only the average fee, which explains why nobody notices the loss."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The 100 members have 99 different names. One row for each name gives 99 rows, so one of the two Ana Silvas is gone.",
+  "confidence": 0.98,
+  "inferredConcept": "A field that is not unique cannot identify records, and a removal of duplicates on it hides the symptom and loses data.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Two members are named Ana Silva, and all other names are different",
+    "keeps only the first row for each name"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The step compares the name only, and not the age or the fee.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The name that causes the trouble is removed completely, and the 98 clear names stay.",
+      "assumptions": [
+        "The step drops each name that occurs more than one time."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The step keeps the first row for each name, so one Ana Silva row stays.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The two extra rows go away, the count returns to 100, and a join by name can mix up the fees.",
+      "assumptions": [
+        "Two Ana Silva rows stay."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only one row for the shared name stays, so no pair of rows can hold swapped fees.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The join made two extra rows, and the step to remove duplicates restores the 100 members.",
+      "assumptions": [
+        "The step removes only the wrong combinations."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The step cannot tell the two members apart, because it looks at the name only.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "98 single names and one row for Ana Silva make 99 rows.",
+      "assumptions": [
+        "The names match exactly in both lists."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The count follows from the stated names and the stated step.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The page shows only the average fee\" has no effect on the rows of the joined list, which is all that the question asks about.",
+      "recommendation": "Delete the sentence, or move it to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

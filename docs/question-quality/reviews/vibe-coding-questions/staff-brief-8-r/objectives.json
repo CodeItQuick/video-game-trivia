@@ -1,0 +1,54 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "setup": "You can edit the code of a museum ticket page by hand. Your request to the AI says: \"A visitor with a valid card number pays 10 percent less.\" The number is all that the page knows about a visitor. Mia is a member of the museum. She enters a valid number, and the page still charges the full price. You ask the AI why. It answers clearly: \"Mia is a member, and your request has no rule for members.\"",
+      "question": "What do you do next so that Mia pays the right price?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give the AI the card number of Mia, and ask it to explain her price again"
+        },
+        {
+          "label": "B",
+          "text": "Add a rule for members to the request, and let the AI build the page again"
+        },
+        {
+          "label": "C",
+          "text": "Ask the museum if members get the discount, and then add its answer to the request"
+        },
+        {
+          "label": "D",
+          "text": "Correct how the code treats a valid card number, and leave the request as it is"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the repair by checking the explanation of an AI against the request.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an AI can give a wrong reason in clear words",
+          "code can fail to do what the request says"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can test an AI explanation against the request and the known facts, see that it does not explain the fault, and repair the code instead of the request.",
+        "inferredConcept": "A clear explanation from a tool is a claim to compare with the evidence. When the specification already covers the case, the fault is in the implementation.",
+        "selectedReason": "The existing rule already covers Mia, because her number is valid. The page cannot know that she is a member, so membership cannot cause the full price. The request is right and the code does not follow it, so the code needs the correction.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "A visitor with a valid card number pays 10 percent less.",
+          "The number is all that the page knows about a visitor.",
+          "She enters a valid number, and the page still charges the full price."
+        ],
+        "assumedKnowledge": [
+          "Generated code can fail to follow a correct request."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

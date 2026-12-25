@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "claimIds": [
+        "vibe_coding-90"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Systems scored on fixed sets: 'Copilot solved about half of 166 CS1 problems first time' and 'ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203539303",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T13:04:07.790Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "tags": [
+        "Prototype to Production",
+        "Upkeep"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which exact figure of the plan is absent from the report, so \"two days\" counts as absent because the report gives hours.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "\"the work took about 13 hours\" gives the length of the build, and 13 hours fit in two days."
+        }
+      ],
+      "inferredObjective": "The player can compare a success story with a plan and find the part of the plan that the story does not cover, here the upkeep after the builder leaves.",
+      "inferredConcept": "Evidence that something was built successfully is not evidence that it can be maintained: a source supports only the span that it observed.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The report ends there.",
+        "about 13 hours",
+        "met all eight requirements",
+        "then he moves away",
+        "for three years"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The vet used only the screens of the app, so she did not truly test the storage where the fault was.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "\"tests the storage of the phone numbers\" and \"finds this fault in the storage\" name the same part."
+        }
+      ],
+      "inferredObjective": "The player can diagnose a wrong quality rating: the tester had the right rule, enough time and the right part, but lacked the skill to see that the rule was broken.",
+      "inferredConcept": "A rating reflects only the faults that the rater is able to detect, so confidence without the skill to verify is weak evidence of quality.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "A vet who cannot program",
+        "tests the storage of the phone numbers for a full day",
+        "Her first written rule is: \"No stranger can see a number.\"",
+        "finds this fault in the storage in ten minutes"
+      ],
+      "assumedKnowledge": [
+        "An access fault in a data store is often invisible to a person who only uses the app normally."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "tags": [
+        "Iteration & Repair",
+        "Clear but Wrong"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.94,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "leaked-key: The setup ends with \"repair by prompts alone was a roll of the dice, and faults led builders back to the code\". Only answer C goes to the code, and the others return to the AI or to the request. A player can match the words and never test the explanation of the AI.",
+          "resolvedBy": "Remove the sentence about the 2025 studies from the setup."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Members have a price policy of their own, which the request forgot, so the right price of Mia is not yet known.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The request gives the discount to any visitor with a valid card number, and the page knows only that number."
+        }
+      ],
+      "inferredObjective": "The player can test a clear explanation from an AI against the known facts, see that the request is complete and the code is wrong, and repair the code instead of the request.",
+      "inferredConcept": "When the specification already covers the failing case, the defect is in the implementation, and a fluent explanation must be checked against the facts before it is acted on.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A visitor with a valid card number pays 10 percent less.",
+        "The number is all that the page knows about a visitor.",
+        "She enters a valid number, and the page still charges the full price.",
+        "You can edit the code of a museum ticket page by hand."
+      ],
+      "assumedKnowledge": [
+        "A program cannot treat a case differently on the basis of a fact that it does not have."
+      ],
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    }
+  ]
+}

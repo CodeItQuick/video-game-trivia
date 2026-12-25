@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "explanationKey": "KlQfdMNVsZW9",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Decide what to automate by what the person wants from the work. Automate when the product is the aim, and leave the step to the person when practice of the step is the aim.",
+        "situation": "A new analyst must learn to write database queries in the first month. A senior analyst offers to send a finished query for each report that the new analyst gets. No report is urgent in that month.",
+        "action": "Let the new analyst write the queries, and let the senior analyst review them. Finished queries take away the practice that is the purpose of the month.",
+        "difference": "The help comes from a colleague and not from a tool that corrects itself, and the task is the start of a new employee. The deciding fact is the learning purpose of the month, and not two groups with different aims.",
+        "stopsWhere": "It gives no clear advice when one person has both aims at the same time, such as a novice with a deadline tonight. The principle does not say which aim comes first.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

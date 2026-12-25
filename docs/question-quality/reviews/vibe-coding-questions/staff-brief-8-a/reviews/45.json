@@ -1,0 +1,57 @@
+{
+  "questionKey": "Sr5V2J00LcZf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The shop can compare the tool with paper for one week. Which week covers the most kinds of work that nobody tried yet?",
+  "inferredObjective": "The player can place a short parallel run where it covers the untested kinds of work, and not where the volume is highest.",
+  "givenInformation": [
+    "Sales already gave right numbers for a whole December.",
+    "Deliveries and the closing of a month are untested.",
+    "Deliveries come on 3, 17 and 31 March, and the month closes on 31 March.",
+    "The parallel run lasts one week, and the shop can wait until the middle of April."
+  ],
+  "explanationOnly": [
+    "December is the busiest month.",
+    "A later wrong number stays hidden until the yearly count."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The week from 30 March contains 31 March, which has both a delivery and the closing of the month. Each other week has one delivery at most and no closing.",
+  "confidence": 0.96,
+  "inferredConcept": "Spend a limited test window on the kinds of cases that have no evidence, not on more of the proven kind.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Nobody has tried a delivery or the closing of a month in it",
+    "Deliveries come on 3, 17 and 31 March, and the shop closes the month on 31 March",
+    "for one week only"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "A week is seven days from the given date.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The shop can start as late as 30 March.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A quiet week gives the staff time to compare every number.", "assumptions": ["Staff time is the limit."], "contradictsScenario": true, "standing": "wrong", "reason": "The week has no delivery and no closing, so both kinds stay untested.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An early start finds faults early, and the week includes the delivery of 3 March.", "assumptions": ["Speed matters more than coverage."], "contradictsScenario": true, "standing": "wrong", "reason": "The closing of the month stays untested, and the shop can wait.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many sales plus the delivery of 17 March put the most load on the tool.", "assumptions": ["Volume shows new faults."], "contradictsScenario": true, "standing": "wrong", "reason": "Sales are already proven with the busiest month, and the closing is absent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One day in this week holds both untested kinds of work.", "assumptions": ["The delay is acceptable."], "contradictsScenario": false, "standing": "defensible", "reason": "It leaves neither of the two named kinds untested, and the wait until April is allowed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "fewest", "decidedBy": "The count of untested kinds of work that the week does not contain.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "the last possible week"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "Answer D calls 30 March \"the last possible week\", but the setup says \"The shop can wait until the middle of April\". A week from 6 April also seems possible, so I went back to the setup to check the dates.",
+      "recommendation": "Change the description in answer D to \"the last of the four weeks\", or change the limit in the setup to the first week of April."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "+sjjf7kxyi6h",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Builders in live sessions, and one session of the player on a label app.",
+      "inEvidence": "7 live-streamed vibe coding sessions with 254 prompts.",
+      "standing": "match",
+      "explanation": "The setup says 'In a study of live sessions'. The player's session has its own shares, so it does not borrow them from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A build session with waits and with four prompts for the same label size.",
+      "inEvidence": "Sessions with waiting for the model and prompts that repeated an earlier intent.",
+      "standing": "match",
+      "explanation": "Four prompts that ask for the same fit are repeats of one intent, as in the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The wait is a share of time, and the repeats are a share of prompts.",
+      "inEvidence": "'over 20 percent of session time' and 'nearly 40 percent of prompts'.",
+      "standing": "match",
+      "explanation": "The question rests on this exact difference in units. The time that the repeats took is absent from the claim also, so it is the number that the colleague lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The two shares do not show which one costs more time.",
+      "inEvidence": "The two results stand side by side with no comparison of cost.",
+      "standing": "match",
+      "explanation": "The colleague's 'twice as much time' is treated as unproven, and the claim gives no support for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Keeps 'For some of them' on the 40 percent.",
+      "inEvidence": "The share is for some participants, in a small sample.",
+      "standing": "match",
+      "explanation": "The most important qualifier is present. The number of seven sessions is absent, but the answer uses only the units and not the size of the shares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks for a number that is necessary to check a statement.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The question asks for more data before a conclusion, so it claims no more than the study does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only the colleague says that the repeats 'cost us' time.",
+      "inEvidence": "Shares of time and of prompts.",
+      "severity": "none",
+      "explanation": "The question asks the player to check that statement, and it does not approve it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'Your session on a label app shows about the same two shares.'",
+      "inEvidence": "Shares from the studied sessions.",
+      "severity": "none",
+      "explanation": "The shares of this session are observed facts of the scenario. They are not derived from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'For some of them, nearly 40% of the prompts'.",
+      "inEvidence": "'for some participants nearly 40 percent of prompts'.",
+      "severity": "none",
+      "explanation": "The setup keeps the word 'some', so it does not turn the repeats into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The unchecked paper size is given as a fact of the session.",
+      "inEvidence": "No corpus difference explains single cases.",
+      "severity": "none",
+      "explanation": "The study is not used to say why the label did not fit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'builders waited for the AI for over 20% of the time' in one study.",
+      "inEvidence": "Streamers with the tools that they chose in 2025.",
+      "severity": "none",
+      "explanation": "The past tense and 'In a study of live sessions' hold the numbers inside that study.",
+      "suggestedFix": ""
+    }
+  ]
+}

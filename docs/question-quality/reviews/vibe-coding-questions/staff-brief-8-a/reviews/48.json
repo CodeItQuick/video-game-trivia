@@ -1,0 +1,55 @@
+{
+  "questionKey": "ehQZv4OkC2/7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A rarely filled field matters for safety, but only for tall trees. How do I divide the work between the driver and the tool so that the field stays only where it is needed?",
+  "inferredObjective": "The player can give the judgment to the person with the knowledge and the application of the rule to the tool with the data.",
+  "givenInformation": [
+    "The goal is the shortest form that keeps deliveries safe.",
+    "870 of 900 buyers left the field empty.",
+    "The driver needs the answer only for trees that can grow into a line.",
+    "The driver knows the height of the lines, and the tool has the final height of all 2,000 trees."
+  ],
+  "explanationOnly": [
+    "The tool read 900 old orders."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The driver has the one threshold that the tool lacks, and the tool has the height of each tree. One number from her lets the tool apply the rule to the whole shop.",
+  "confidence": 0.95,
+  "inferredConcept": "Let the domain expert set the rule, and let the machine apply it to the data that it already has.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "I need the answer only for trees that can grow into a line",
+    "She knows how high the lines hang in this town",
+    "The tool has the final height of each of the 2,000 trees"
+  ],
+  "assumedKnowledge": [
+    "A manual pass over 2,000 items costs much more than one threshold."
+  ],
+  "assumptions": [
+    { "text": "The final height is enough to decide if a tree can reach a line.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The form can show a field for some trees only.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The time of the driver has a cost.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The expert decides each case herself, so no unusual tree is missed.", "assumptions": ["Her time for 2,000 trees is not a concern."], "contradictsScenario": false, "standing": "wrong", "reason": "It reaches the same form with 2,000 manual decisions, although one height and the data of the tool give the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The 30 filled fields show real cases with a power line.", "assumptions": ["The filled fields cover every tree that can reach a line."], "contradictsScenario": true, "standing": "wrong", "reason": "They show which buyers filled the field, not which of 2,000 trees grow high enough.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The field stays everywhere, so no information is lost.", "assumptions": ["Buyers know when the field matters."], "contradictsScenario": true, "standing": "wrong", "reason": "The form is not shorter, and most buyers already leave the field empty.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One number from the driver combines with the stored heights and gives an exact and short form.", "assumptions": ["Height decides the risk."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the knowledge of each side and meets both the length and the safety goal.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer A gives a form of the same length and safety as answer D. Only the effort for \"2,000 trees\" separates them, and the text does not name effort as a criterion.",
+      "recommendation": "Add to the setup that the driver has only a few minutes for this."
+    }
+  ],
+  "verdict": "keep"
+}

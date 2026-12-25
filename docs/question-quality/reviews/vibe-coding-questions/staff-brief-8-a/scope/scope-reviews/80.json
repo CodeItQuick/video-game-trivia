@@ -1,0 +1,100 @@
+{
+  "questionKey": "xMcAPblUhLYV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners at a college who build a ticket shop with an AI tool.",
+      "inEvidence": "\"78 AI-native learners\" with Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "Both groups are learners who build with an AI tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Learners must explain each step, then the tool is closed and one price must change.",
+      "inEvidence": "An \"explanation gate\", and \"a maintenance task during an AI blackout\".",
+      "standing": "match",
+      "explanation": "The rule is the gate, the closed tool is the blackout, and a price change is a short maintenance task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "39 percent with the rule and 77 percent without it failed the task, and the apps worked equally well.",
+      "inEvidence": "\"77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate\", with code that works as well.",
+      "standing": "match",
+      "explanation": "Both rates, the failed task and the equal quality of the apps are given as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fewer learners failed with the rule, but many still did.",
+      "inEvidence": "39 percent with the gate against 77 percent without it.",
+      "standing": "match",
+      "explanation": "The rule goes with the lower rate in both texts, and the correct answer points to the part that remains.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"a short maintenance task\".",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "The main limit is in the setup, and the job for tomorrow is also short. The tool name is absent, but the answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The experiment \"suggests\" that the plan \"has a real risk\".",
+      "inEvidence": "Grade moderate, 39 percent failed, 78 learners in total.",
+      "standing": "match",
+      "explanation": "A risk is what a rate of 39 percent supports. The answer does not say that the plan will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", \"with a 2026 mixed-methods study finding non-technical users blocked at maintenance\". The rates in the question come from the experiment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Fewer learners failed with the rule than without it.",
+      "inEvidence": "A between-subjects experiment that compared the two conditions.",
+      "severity": "none",
+      "explanation": "The setup reports the two rates, and the design of the experiment can support an effect of the rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One learner on duty is a \"real risk\".",
+      "inEvidence": "A rate of 39 percent in a group.",
+      "severity": "none",
+      "explanation": "The group rate becomes a risk for one person and not a certain result for that person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"many learners with the rule still failed\".",
+      "inEvidence": "39 percent failed with the gate.",
+      "severity": "none",
+      "explanation": "\"Many\" fits 39 percent, and the exact number is in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks at a plan for tomorrow.",
+      "inEvidence": "Failure rates across learners.",
+      "severity": "none",
+      "explanation": "Nothing failed yet at the college, so no single failure is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is applied to learners at a college with \"an AI tool\".",
+      "inEvidence": "Learners with one tool and one model.",
+      "severity": "none",
+      "explanation": "The question stays with learners. The task was done without the tool, and the answer makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

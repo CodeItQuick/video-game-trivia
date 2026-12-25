@@ -1,0 +1,26 @@
+{
+  "explanationKey": "R+GGp2Hwsczj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Give available people the conditions that they can reproduce, and spend scarce access to a real user on the condition that only that user has.",
+    "situation": "A team builds a stock tool for a warehouse. Its developers can wear the thick work gloves and can slow down their network. They cannot copy the habits of a clerk who did the job for ten years. One clerk is free for thirty minutes.",
+    "action": "Let the developers test with gloves and with a slow network. Use the thirty minutes to watch the clerk do a real stock count.",
+    "difference": "The task is to plan a study of expert work, not to assign tests of accessibility settings. The deciding fact is ten years of job habits, which no phone setting or input method represents.",
+    "stopsWhere": "It gives weak advice when the condition that nobody can copy is rare and harmless, and a condition that is easy to copy stops all users and needs all the time. Impact must then decide first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It gives the largest text size to the students and says that \"the visit goes to a grandparent who uses voice control each day\", which is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The students, the text size, the voice users and the single visit are all displayed. Each rejected plan is described by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why each half is correct: a text size can be set \"in a minute\", but voice control \"needs practice\" and a beginner confuses mistakes with faults.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who gave voice control to the students learns that a first-time user \"cannot easily tell a fault of the app from an own mistake\", and that a touch visitor leaves this control to beginners.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It is advice from practice from start to end and does not refer to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is listed as evidence. The explanation still adds that \"One visit does not represent both voice users\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"List how the users differ from the testers, and mark which differences a tester can copy\" is a step that a player can do before a test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that no student ever used voice control and that two grandparents use only that. The need for practice is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding in the text, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence divides the work by differences that testers can copy. The second applies it to the largest text size, which a student can set.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The division between conditions that can and cannot be copied decides how to use the thirty minutes of the warehouse clerk.", "suggestedFix": "" }
+  ]
+}

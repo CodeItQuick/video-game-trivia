@@ -1,0 +1,7 @@
+{
+  "questionKey": "yw3N7bnP0Uvd",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author describes a missing package when the install and the start use different places. The reviewer describes a dependency that exists only in the environment that received it, found by comparison with a working computer. Both ask for the same cause of the same symptom, so diagnosis fits. The setup says that each version keeps its own packages, but the player must still infer that the two commands used different versions and use the laptop of Mia to reject the other causes.",
+  "flags": []
+}

@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203858175",
+  "questions": [
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Clear but Wrong"
+      ],
+      "intent": {
+        "learningObjective": "Choose the repair by checking the explanation of an AI against the request.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an AI can give a wrong reason in clear words",
+          "code can fail to do what the request says"
+        ],
+        "essentialContext": [
+          "Decisive clue: the request gives the discount for a valid card number, and Mia entered one",
+          "the page knows only the card number",
+          "the AI blames a missing rule for members",
+          "you can edit the code by hand"
+        ],
+        "misconceptionTested": "a clear explanation names the part that is wrong",
+        "evidenceClaimIds": [
+          "vibe_coding-23"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The AI knows best what the request lacks.",
+            "whyPlausible": "The explanation is clear, and a missing rule is a common cause of a wrong result.",
+            "whyIncorrect": "The request already covers Mia through her card number, and the page cannot see who is a member.",
+            "evidenceClaimId": "vibe_coding-30"
+          },
+          {
+            "optionId": "b",
+            "misconception": "The membership of Mia decides her price.",
+            "whyPlausible": "The museum owns the rules, and a question to the owner is often a good step.",
+            "whyIncorrect": "The rule depends on a valid card number, and Mia has one. No decision about members is open.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An explanation from the AI in plain words is enough to repair a fault.",
+            "whyPlausible": "More detail does help an AI to give a more exact answer.",
+            "whyIncorrect": "The first explanation changed nothing on the page, and a second one does not change it either.",
+            "evidenceClaimId": "vibe_coding-28"
+          }
+        ]
+      }
+    }
+  ]
+}

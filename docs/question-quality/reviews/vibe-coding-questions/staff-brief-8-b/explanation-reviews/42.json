@@ -1,0 +1,26 @@
+{
+  "explanationKey": "La2nRlPGVIIZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An improvement against your own earlier version does not tell you if an alternative is better. Measure both options with the same measure.",
+    "situation": "A support team tunes its old search page, and the share of customers who find an article rose from 40 to 55 percent in three months. A colleague has a prototype with a different search engine. Everybody knows that it also misses some articles. The manager wants to pay for three more months of tuning because the old page improves.",
+    "action": "Do not decide from the rise. Run the same set of customer searches on the prototype, and compare its share of found articles with the 55 percent.",
+    "difference": "The task is a budget decision between a live search page and a prototype, not a choice between two prompts of beginners. The deciding fact is the success share of the prototype on the same searches, and not a count of faults that new prompt lines leave.",
+    "stopsWhere": "It gives no advice when the present result already meets the need, or when a test of the alternative costs more than the possible gain. Then a comparison is not worth its price.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"She does not know if his six lines leave two wrong seats or ten, and that decides which request is the better start\" names the marked fact as the missing one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The count of six, the six new lines, the old lines and the lines that he plans to add are all in the displayed text. \"Two wrong seats or ten\" is clearly an example of the unknown value.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: she has her own count and knows only that his plan \"is not perfect\", so the size of his fault is the gap in the comparison.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted the effect of each of her lines reads that it and the conflicting lines \"describe only her own request\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding has its own two sentences that start with \"The study had 120 beginning coders\". The advice starts with \"Next time\", so \"after two failures\" reads as advice of the author and not as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"120 beginning coders and a code model of 2023\" gives the population, the size and the age of the model.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write one new request from the goal, and count the faults of both results in the same way\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Her fall to six and his imperfect plan are in the setup. The explanation adds no other fact about the two beginners.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the coders \"kept extending a failing prompt\" and gives no reason for that behavior.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that progress against your own last version does not show the better path. The second gives her count of six and his imperfect plan.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that own progress is not a comparison decides a budget choice between a tuned search page and a prototype.", "suggestedFix": "" }
+  ]
+}

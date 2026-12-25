@@ -1,0 +1,58 @@
+{
+  "questionKey": "zUNy8CbPzP55",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A plan cites a study that observed how analysts checked AI work. Which sentence of the plan claims something that such an observation cannot support?",
+  "inferredObjective": "The player can tell a description of what people did from a claim that one method works better than another.",
+  "givenInformation": [
+    "The study recorded how 22 analysts checked data analysis made by an AI",
+    "The analysts compared results with values that they already knew",
+    "The analysts looked at the tables between the steps",
+    "Two AI tools got one request and show the same total weight",
+    "The plan is for checking this total and cites the study"
+  ],
+  "explanationOnly": [
+    "The study is from 2024"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The study recorded which checks people made. It did not count the wrong results that each check finds, and it did not measure a second app, so it cannot support \"finds more\".",
+  "confidence": 0.95,
+  "inferredConcept": "A study that describes behavior does not show the relative effectiveness of that behavior.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "recorded how 22 analysts checked",
+    "says more than the study can show"
+  ],
+  "assumedKnowledge": [
+    "An observation of practice does not measure which practice works better"
+  ],
+  "assumptions": [
+    { "text": "The study did not compare detection rates of checks", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two listed checks are the ones that the plan can refer to", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The sentence that goes furthest from the literal acts of the analysts, such as weighing a delivery, is the overclaim", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the analysts compared results with values that they already knew, and a weighed delivery gives such a value" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The study does not mention a second app, so a statement about two apps goes beyond it.", "assumptions": ["Any subject outside the study is an overclaim"], "contradictsScenario": false, "standing": "wrong", "reason": "The sentence says only that agreement between apps differs from the recorded checks, and the setup supports that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The analysts already knew their values, and the team must first measure one, so the check is not a copy.", "assumptions": ["A newly weighed value does not count as a known value"], "contradictsScenario": false, "standing": "wrong", "reason": "After the weighing, the team knows a value and can compare with it. The sentence claims no effect of the check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A small group of 22 people does not permit a general statement.", "assumptions": ["The sentence speaks of analysts in general"], "contradictsScenario": true, "standing": "wrong", "reason": "The sentence is limited to \"The analysts in the study\", and they did look at the tables between the steps.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It ranks two checks by the errors that they find, and the study only recorded how people check.", "assumptions": ["No detection rate was measured"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sentence with a claim of effectiveness, and nothing in the described study measures that.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more than the study can show", "decidedBy": "The limit of what a record of checking behavior supports", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"If we weigh one delivery ourselves\" gives a known value for one delivery, but the apps show a total. The reader must add the step that the team looks up this delivery in the data of the app.",
+      "recommendation": "Say that the team compares the weighed delivery with the entry for it in the app."
+    }
+  ],
+  "verdict": "keep"
+}

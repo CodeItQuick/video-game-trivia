@@ -1,0 +1,7 @@
+{
+  "questionKey": "4M86Fz3mC/TC",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to apply the long-run results to a plan to rewrite an app. The reviewer names the two parts of that reading: a new author is no cure, and functional tests do not cover slow growth. The answers are conclusions from shown data, so evidence-interpretation fits. The setup gives the results, and the player must still connect them to the release after the same tests.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "F6oU374zY+ZT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Published evidence on software that is built from prompts\", with a sign-in page as the example.",
+      "inEvidence": "A review of \"28 peer-reviewed and 19 grey sources\" on vibe coding.",
+      "standing": "match",
+      "explanation": "The sign-in page was built by an AI tool, so it is one artifact of the reviewed kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Daily sign-in by twenty members, against a vote on the look, a design comparison and a showing of a plan.",
+      "inEvidence": "Weakest for \"production, data-intensive and safety-critical use\", strongest for \"prototypes and user-interface work\".",
+      "standing": "match",
+      "explanation": "Daily booking by real members is production use. The other three uses are about looks or a prototype.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much evidence of this kind stands behind a use.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate.\"",
+      "standing": "match",
+      "explanation": "The question asks for \"the least evidence\" and not for the use that fails most.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most evidence for prototypes and screens, least for production.",
+      "inEvidence": "\"Strongest for prototypes and user-interface work and weakest for production\".",
+      "standing": "match",
+      "explanation": "The order of the two groups is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player learns a gap in the evidence and gets no verdict on the page.",
+      "inEvidence": "Sources to October 2025, and no failure rate.",
+      "standing": "match",
+      "explanation": "The most important limit, that this is not a failure rate, is respected by the words \"evidence of this kind behind it\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what \"a review sorted\".",
+      "inEvidence": "Moderate grade from a multivocal review and a mixed-methods study.",
+      "standing": "match",
+      "explanation": "The ranking is given as the result of one review, with no stronger statement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question names no cause.",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "It asks only which use has the least evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One sign-in page is matched to a kind of use.",
+      "inEvidence": "Evidence for each kind of use.",
+      "severity": "none",
+      "explanation": "The question places the page in a category, and it predicts nothing about how this page will behave.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often such software fails.",
+      "inEvidence": "\"Not a measured failure rate\".",
+      "severity": "none",
+      "explanation": "No frequency appears in the setup or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page worked for five testers, and no failure is described.",
+      "inEvidence": "A review of sources.",
+      "severity": "none",
+      "explanation": "There is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Evidence on software built from prompts in general.",
+      "inEvidence": "A review across 47 sources on vibe coding.",
+      "severity": "none",
+      "explanation": "The review covers the field and not one tool, so the general wording fits.",
+      "suggestedFix": ""
+    }
+  ]
+}

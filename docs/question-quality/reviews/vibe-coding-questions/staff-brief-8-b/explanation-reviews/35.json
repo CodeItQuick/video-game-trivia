@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PXlmM+JejRKN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A new version can change stored data, and a return to the old program does not undo that change.",
+    "situation": "A team plans a release that overwrites each phone number in the customer table with a new format. The release plan has one line for trouble: \"Deploy the previous version again.\" The previous version sends text messages to the numbers in the table.",
+    "action": "Reject that line as a complete plan. Copy the table before the release, and run the previous version against the changed table to see if it still sends messages.",
+    "difference": "The task is to judge a release plan before anything fails, and not to find the cause of missing records. The deciding fact is a planned overwrite that the old program must be able to read.",
+    "stopsWhere": "It misleads when the old version fails because something outside both the program and its storage changed, such as an external service that now refuses the request. A copy of the data does not help there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"a damaged date makes it skip the order\", which is the marked fault, and it rejects the other three.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The login, the date format, the shared storage and the three fields that version 4 reads are all displayed. It names the answers by content and not by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two steps: the storage must be different because version 4 fails too, and the damage must be in one of the three things that version 4 reads.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The missing owner is the closest rival, because it also changes the storage. The text grants this and then says that \"version 4 never reads an owner\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no study in the explanation, so nothing can read as a result of one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry and thus no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a usable habit: keep a copy of the data beside the version that passed, and test the old version with both copies.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"Version 4 has no login\" follows from \"Version 5 added a login\", and the unread owner follows from \"reads only the customer, the price and the date\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern the two app versions and their storage. No research finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that a new version can change stored data so that the old program fails too. The next sentence applies it: the screens of version 5 cannot hide orders from version 4.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that old code does not bring back old data exposes the gap in a release plan that only deploys the previous version again.", "suggestedFix": "" }
+  ]
+}

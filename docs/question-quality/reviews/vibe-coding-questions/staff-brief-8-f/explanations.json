@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "explanationKey": "csjcSSMVXRKg",
+      "setup": "A delivery app shows each address in light gray on white. In the street at noon, the drivers often misread an address. In the office, they read each address correctly. The drivers and the office team have equally good eyes. For a test, your office team borrows the phones of the drivers. In the morning, the team types ten addresses into the app. At noon, they stand in the same sunny street and read all ten aloud from the screen, without a mistake.",
+      "question": "Which condition of the drivers' work is missing from this street test?",
+      "correctAnswer": "The drivers read the address for the first time",
+      "wrongAnswers": {
+        "a": "The drivers read the address in stronger light",
+        "b": "The drivers read the address with weaker eyes",
+        "e": "The drivers read the address on a paler screen"
+      },
+      "explanation": "A person who already knows a text can read it from a few visible parts, so such a reader hides a problem of the page. The team typed the ten addresses that morning, and at noon they read the same ten. A driver gets an address that he does not know, and he cannot guess the letters that the sun hides. The light was the same, because the team stood in the same street at noon. The screens were the same, because the phones belong to the drivers. Weaker eyes do not explain it, because both groups have equally good eyes. The test does not prove that the gray is the only cause. Next time, let somebody else enter the text, and let the tester see it first in the place where it is used.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LOMtphaXauG1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Tests in a row do not show a fault that needs two users who overlap in time, so such a fault needs a test with overlap.",
+    "situation": "A theater will sell its seats online. The program first reads if a seat is free, and then marks it as sold. A tester bought 50 seats, one at a time, and each sale was correct. Many buyers will want the front row when the sale opens.",
+    "action": "Before the sale opens, let two buyers take the same seat at the same moment, and see if both get a ticket.",
+    "difference": "The task is to choose a missing test before launch, and not to explain cards that already went wrong. The deciding fact is a gap between the read and the mark of one seat, and not one stored name for all visitors.",
+    "stopsWhere": "It gives no advice for a fault that one user alone can cause after long use, such as memory that slowly fills. Two users at the same moment do not reveal it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The form keeps the current name in one place\" is the marked fault, and the rest of the text defends it against the three others.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten tests, the gap of less than a second and the few hundred members are displayed. Each rejected answer is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both halves: a second person replaces the name before the card is printed, and in the ten tests \"each card was ready before the next person started\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The name of the member before gets two reasons: the wrong cards show a later person, and the second test already shows such a fault.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research, so there is no finding to separate from advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to record if tests ran alone or together, and to let two people press the button at the same moment.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order of the tests and the later sign-up within a second are in the setup. The one stored name is the fault that the player must infer, and not an extra fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The replaced name is a mechanism of software in the scenario, and not a cause for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one holds the general idea and the deciding contrast: tests \"one after another\" against \"two users at the same moment\". Sentence two names the shared place that makes the overlap harmful.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for an overlap in time tells a tester which test is missing before a sale of theater seats.", "suggestedFix": "" }
+  ]
+}

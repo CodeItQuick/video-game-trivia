@@ -1,0 +1,26 @@
+{
+  "explanationKey": "wMRSvIpsJgAF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Two correct parts can give a wrong result together when they give the same data a different meaning. Test the joined parts with a case that only the first part produces.",
+    "situation": "A warehouse scale sends the weight of each parcel in pounds, and its own test passes. A new program for postage reads the number as kilograms, and its own test with typed weights passes too. The team plans to go live because both tests are green.",
+    "action": "Do not go live on the two separate tests. Put a real parcel on the scale, let the number go into the postage program, and compare the final price with the correct price.",
+    "difference": "The task is a decision to go live, and not a calculation of a position. The deciding fact is a disagreement about the unit of a number, with no list, no gap and no shift.",
+    "stopsWhere": "It gives no help when the fault is inside one part, because a comparison of what the two parts assume then finds no disagreement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"September is the seventh amount in the list\" and \"its seventh position is July\" give the marked month. A count of January, February, April, May, June, July, September confirms it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The import, the chart, March and August are the displayed facts. The check with twelve amounts is a general remark about why a solo check passes, which agrees with \"each part passed its check alone\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the import drops two months, and the chart \"counts only positions\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"August is the answer of a person who counts only one of the two gaps\" tells that player the exact slip.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation has only a calculation and advice, and no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to this question, so no limit applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to give joined parts \"one case that only the first part can produce\" and to look at the last result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule of the import, the rule of the chart and the two empty months all stand in the setup, and the result needs nothing more.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes here describe how the two parts work, and not why a study found something.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that two correct parts can \"disagree about what the data between them means\". Sentence two gives the two omitted months.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The disagreement about the meaning of shared data also decides a case with pounds and kilograms, where no position moves.", "suggestedFix": "" }
+  ]
+}

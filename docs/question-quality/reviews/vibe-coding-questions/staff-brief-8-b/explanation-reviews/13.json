@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dO3vaRCurVPe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Rules that are clear one by one can be impossible together for real input, so put the actual numbers in and ask the owner which rule yields.",
+    "situation": "A company policy says that customer logs are deleted after 30 days. Another says that logs of an open security incident are kept until it closes. An engineer must set up tonight's deletion job, and one incident is 45 days old and still open.",
+    "action": "Run the two policies against the 45-day incident, see that no setting obeys both, and ask the policy owner which one has priority before the job runs.",
+    "difference": "The task is to configure data deletion, and the deciding fact is the age of an open incident. Nothing is scarce and nothing is allocated, in contrast to horses for riders.",
+    "stopsWhere": "It gives no advice when the actual data satisfies all the rules but one rule has an unclear term. Then the meaning of the term is the question to ask, not the priority.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"No plan can follow both rules\" and that the tool does not know which one the owner prefers, which is what the marked question asks.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Heavy riders, large horses, Mia, Pepper and the healthy horses are all displayed. The other answers are described by subject: the weight limit, an ill Pepper and the reason.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It counts the demand: three heavy riders need all three large horses, and Mia needs one of the same three. So one rule must break on Saturday.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that the reason for the rule \"can help\", and then says that it \"can also leave you to guess which rule is stronger\". With one question available, that is decisive.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no reported research, so no study result can mix with the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence claims, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"put the real numbers of the day into the rules\" before the request, and to ask about the case that no plan can satisfy.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The counts, the size of Pepper, the marks on the riders and the health of the horses are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no research finding that could receive an invented cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that two clear rules \"can leave a gap at the point where they meet\". The next sentence gives the collision over the three large horses.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea tells an engineer to ask for the priority between a deletion policy and a retention policy.", "suggestedFix": "" }
+  ]
+}

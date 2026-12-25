@@ -1,0 +1,210 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 10,
+      "questionKey": "Mjkenuanq7kZ",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"and the study describes only the apps that it tested\" adds nothing to the calculation, because the setup already calls the score a guess that the player assumes."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 21,
+      "questionKey": "zUNy8CbPzP55",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: \"If we weigh one delivery ourselves\" gives a known value for one delivery, but the apps show a total. The reader must add the step that the team looks up this delivery in the data of the app."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 28,
+      "questionKey": "swxX/HLBSFhV",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"and it was fast with one week of repairs\" describes a test before the archive existed, and no answer depends on it.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "jl51MJzBtM4T",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 41,
+      "questionKey": "+sjjf7kxyi6h",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 45,
+      "questionKey": "Sr5V2J00LcZf",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9QUWMa7UjwNq",
+      "score": 88,
+      "verdict": "keep",
+      "why": "The score is 88 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: 'Empty shelves lead to a fault' says that the shelves cause the fault. The real order is the reverse: the fault emptied the shelves, and the shelves revealed it. The word 'it' then has the shelves or the fault as its nearest referent, and not the program. I read the sentence twice."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 52,
+      "questionKey": "BpdHVjrjQ0YW",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 57,
+      "questionKey": "F3eAn584KO3a",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: 'Most exports still fail' is the first mention of an export. The setup does not say that the app must export the member list for the report, so the player infers the link.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The word \"made\" is causal. The claim uses \"drive\" and \"raised\" too, but the design it describes shows an association. A player prepares the same fallback plan with either wording."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: The text first gives one customer and her rules for the app of both tables, and then says that table 2 has 'no customer'. I read this twice to see that she is the customer of table 1 only.",
+        "Question clarity: minor: setup: The last sentence, 'This fits a 2026 survey', repeats the goals that the setup already gives for each table. The answer does not need it.",
+        "Distractor quality: major: answers: The setup says that the novices 'want to practice code repair themselves'. This drops C and D at once, because both give the repair at table 2 to the tool. Only A stays as a wrong answer that a person with some knowledge can pick."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 81,
+      "questionKey": "e5gHXzsN5Q38",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "YwdTl4gi8BCE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 86,
+      "questionKey": "dPJXi2wazjFT",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 93,
+      "questionKey": "nJxy+Tut1MTR",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "HNXyeXjJ1Ar4",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In a 2025 study, novice developers skipped manual steps that an assistant suggested\" adds no fact that the answer needs. The question already supposes that the developers \"skip the replacement for most pictures\"."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

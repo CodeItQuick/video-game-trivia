@@ -1,0 +1,104 @@
+{
+  "questionKey": "MG7jHabIZLVj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A sighted customer who uses only the keyboard often books the wrong day, but gets the right day when she counts presses from today. What defect of the page fits this?",
+  "inferredObjective": "The player can diagnose a missing visible keyboard focus from the behavior of a user.",
+  "givenInformation": [
+    "The arrow keys move from day to day, and Enter picks the day.",
+    "Testers used only a mouse, and the day under the pointer turned blue.",
+    "The customer sees well and uses only the keyboard.",
+    "She often gets the wrong day.",
+    "When she starts at today and counts key presses, the day is always correct."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Counting always works, so the keys move and pick correctly. What counting replaces is sight of the current position. The only highlight in the text belongs to the mouse pointer.",
+  "confidence": 0.96,
+  "inferredConcept": "Each input method needs visible feedback on the current state, and a test with one method does not cover another.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the day under the pointer turned blue",
+    "sees well, but she uses only the keyboard",
+    "counts her key presses, she always gets the correct day"
+  ],
+  "assumedKnowledge": [
+    "A highlight for the mouse pointer does not automatically appear for the keyboard position."
+  ],
+  "assumptions": [
+    {
+      "text": "The blue highlight follows the pointer only and does not follow the arrow keys.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The keys work correctly each time, because the counted attempts always succeed.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "She has good sight but must count, which is what a person does when the screen does not show the position. The testers saw blue only under the pointer.",
+      "assumptions": [
+        "The keyboard position has no highlight of its own."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both the frequent errors and the full success of the counting.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A skipped day puts her one day too far, and mouse testers never see a key defect.",
+      "assumptions": [
+        "The skip happens at random."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A skip also breaks the count, but the counted attempts are always correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An off-by-one error in the Enter handler gives a wrong day, and nobody tested Enter.",
+      "assumptions": [
+        "The error occurs each time that she presses Enter."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "With this error the counted attempts also end one day late, and they do not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the start day changes, a customer who assumes today ends on another day. Her success comes when she makes sure that she starts at today.",
+      "assumptions": [
+        "The start day changes between visits.",
+        "She does not notice the start day."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the text suggests a changing start. A person who sees well corrects for it if the page shows the reached day, so this answer needs the defect of answer A to do harm.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The fit with the reported behavior: frequent errors, and no error with counting.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

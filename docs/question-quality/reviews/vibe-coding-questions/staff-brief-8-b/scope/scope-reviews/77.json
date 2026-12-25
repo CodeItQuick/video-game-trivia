@@ -1,0 +1,100 @@
+{
+  "questionKey": "jyGv3FjXgcRv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of a first programming course, in the study and in the course of the player.",
+      "inEvidence": "\"355 introductory students in 2025\".",
+      "standing": "match",
+      "explanation": "The setup says \"You teach such a course\", so both groups are introductory students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The hardest task of the course, a page with fifty prices that students build with prompts.",
+      "inEvidence": "Builders move to manual edits \"as tasks get harder\".",
+      "standing": "match",
+      "explanation": "A hard task in an introductory course is where the study saw the manual edits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A count of typed lines says little about repairs, because a repair often changes one line.",
+      "inEvidence": "\"most of those edits are short last-mile repairs, often a single line\".",
+      "standing": "match",
+      "explanation": "The study describes the length of the edits. This is the fact that shows why 2 percent of the lines can hide many repairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Harder tasks went with more edits by hand, and the edits were short.",
+      "inEvidence": "From prompting to manual editing as tasks get harder, with short repairs.",
+      "standing": "match",
+      "explanation": "The setup reports the shift in the same direction, and the correct answer uses only the short length.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The finding is given as one 2025 study of a first course.",
+      "inEvidence": "One data set of introductory students, and a framework analysis.",
+      "standing": "match",
+      "explanation": "The year and the course type are in the setup, and the player uses the finding in the same type of course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"one repair often changes one line\", as a weakness that the study \"points to\".",
+      "inEvidence": "\"often a single line\", grade moderate.",
+      "standing": "match",
+      "explanation": "\"Often\" is kept, and the correct answer does not say how many repairs the students of this course made.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students moved to edits by hand \"as the tasks got harder\".",
+      "inEvidence": "\"as tasks get harder\".",
+      "severity": "none",
+      "explanation": "The setup reports the two changes together, as the claim does, and it uses no \"because\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The study is used to doubt the reading of a count in one course.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "The correct answer does not say that the students of this course do repair by hand. It says that the count cannot show the opposite.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of these edits\" and \"often of one line\".",
+      "inEvidence": "\"most of those edits\" and \"often a single line\".",
+      "severity": "none",
+      "explanation": "The setup and the answer keep both frequency words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The weakness is in the argument of a colleague, not in a system.",
+      "inEvidence": "The claim measures edits across interactions.",
+      "severity": "none",
+      "explanation": "No tool failed a task in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "From one first course to another first course.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The finding is not taken to professionals or to other work.",
+      "suggestedFix": ""
+    }
+  ]
+}

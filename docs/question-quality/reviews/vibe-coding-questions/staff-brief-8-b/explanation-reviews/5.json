@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SAEmK3qE5Wmu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A working demo does not include the work that each real customer needs before the app can start there, so that work, with its failures, needs its own time in the plan.",
+    "situation": "A visitor sign-in app ran well on one tablet at a trade fair. A manager wants to promise eight hospitals a start next Monday. Each hospital needs a connection to its own staff login and an approval from its own security office. The plan lists only the remaining app features.",
+    "action": "Do not promise Monday. List the login connection and the approval for each hospital, and add time for the ones that are refused at first.",
+    "difference": "The task is to judge a promised date, with no success rate and no calculation. The deciding fact is that the plan leaves out an approval by an outside office, not that a known share of files fails.",
+    "stopsWhere": "It gives no useful advice when all customers share one running app and a new customer needs only an account, because then there is almost no setup for each customer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'At half a day each, 15 repairs take about 7.5 days' gives the marked value.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 files, the share and the half day are in the setup, and the other plans are named by their number of days. The 153 tasks and six models are details of the cited test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows each step: about 5 of 20 files work, about 15 fail, and each failure costs half a day.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who used the success share learns that 'a plan of 2.5 days repairs the 5 files that work'. The two other totals also get their error.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The deployed share is given as the test result, and 'The test did not measure repair time, so the half day belongs only to this case' marks what is not from it. The figures match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the 153 cloud tasks and the six models, so a player can see how old and how wide the share is.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is to list what each new customer needs before the start, and to plan time for the setups that fail.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The number of schools, the share and the repair time are all in the setup. The new details describe only the study.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives the 20.8 to 30.2% result and does not say why so many templates failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that each real customer needs setup work with its own time. The second gives the deciding fact, that about 15 of the 20 files fail. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a demo hides the setup of each customer decides whether to promise a date to eight hospitals, without the share from the test.", "suggestedFix": "" }
+  ]
+}

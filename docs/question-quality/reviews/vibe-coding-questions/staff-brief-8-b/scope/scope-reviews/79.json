@@ -1,0 +1,100 @@
+{
+  "questionKey": "//3INvZ2gQWs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that built an invoice app with vibe coding.",
+      "inEvidence": "\"Vibe coding in practice\", from 47 sources and recorded sessions.",
+      "standing": "match",
+      "explanation": "The team is one example of the practice that the review describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four versions on Friday with a request for a change after a look at the totals, then a new chat on Monday.",
+      "inEvidence": "\"an iterative loop of generation, evaluation and revision\".",
+      "standing": "match",
+      "explanation": "The work on Friday is this loop. The claim does not describe a new chat that continues saved work. The setup states what that chat sees and does, so the answer does not take this from the research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Decisions come up after the team looks at a version, and the first request does not hold them.",
+      "inEvidence": "The practice is a loop, \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "Evaluation and revision after the first prompt are the steps in which the round-only-the-total decision was made. That supports the named gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The AI generates, people evaluate, and then they ask for a revision.",
+      "inEvidence": "Generation, evaluation and revision.",
+      "standing": "match",
+      "explanation": "The order of the three steps is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A review of 47 sources describes vibe coding in practice as a loop\".",
+      "inEvidence": "A multivocal review to October 2025 and two qualitative studies.",
+      "standing": "match",
+      "explanation": "The setup names the source and says that it describes practice. The missing date does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One gap \"explains the change of the code on Monday\".",
+      "inEvidence": "Grade moderate, a description of how the work goes.",
+      "standing": "match",
+      "explanation": "The firm word \"explains\" rests on the facts of the case: the chat sees only the code and \"Round each line.\", and the later decision is the missing item that conflicts with it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing decision explains why the code went back to the first rule.",
+      "inEvidence": "A description of the loop, with no test of a cause.",
+      "severity": "none",
+      "explanation": "The cause is in the facts of the case, because the new chat has only the first request as its rule. The setup does not credit it to the review.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team worked in the loop.",
+      "inEvidence": "Practice across many sources.",
+      "severity": "none",
+      "explanation": "The setup shows the rounds of this team, so nothing is concluded from the group to the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The review \"describes\" the practice as a loop.",
+      "inEvidence": "The practice \"is an iterative loop\".",
+      "severity": "none",
+      "explanation": "The verb \"describes\" is not stronger than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains one reversal of code.",
+      "inEvidence": "The claim has no benchmark or measured difference between systems.",
+      "severity": "none",
+      "explanation": "The explanation uses what was saved in this case, not a difference across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding in practice, with one invoice app as the example.",
+      "inEvidence": "Vibe coding in practice, across 47 sources.",
+      "severity": "none",
+      "explanation": "The finding is already about the practice in general, and the case is narrower.",
+      "suggestedFix": ""
+    }
+  ]
+}

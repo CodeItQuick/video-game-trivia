@@ -1,0 +1,40 @@
+{
+  "questionKey": "3KHXWSRY/j8t",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "All failures share a phone and a signed-out state, and the one success has neither. Which single extra test shows which of the two matters?",
+  "inferredObjective": "The player can design a test that separates two factors that always occurred together.",
+  "givenInformation": [
+    "Nine customers lost their cart after a reload",
+    "Their wines differed",
+    "All nine used a phone and were not signed in",
+    "The fault was seen again on one of these phones",
+    "On a laptop, signed in, a cart with a bottle stays",
+    "One more test is possible"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The phone and the signed-out state changed together. The laptop signed out changes only the sign-in state against the case that works, so its result points to sign-in or to the device.",
+  "confidence": 0.97,
+  "inferredConcept": "Change one variable at a time to separate confounded causes",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["all nine used a phone and were not signed in", "On your laptop, signed in, your cart with a bottle stays"],
+  "assumedKnowledge": ["A test that changes one condition shows the effect of that condition"],
+  "assumptions": [
+    { "text": "The device and the sign-in state are the two candidates that remain", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A useful test changes one condition of a known case", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One more phone shows that the fault is not special to the phone that you tried.", "assumptions": ["The fault is not yet confirmed on several phones"], "contradictsScenario": true, "standing": "wrong", "reason": "Nine customers already had the fault on phones while signed out. The test repeats the same pair of conditions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It keeps the laptop and the bottle and removes only the sign-in, so either result names a factor.", "assumptions": ["Only phone and sign-in are left as candidates"], "contradictsScenario": false, "standing": "defensible", "reason": "A lost cart points to the signed-out state, and a cart that stays points to the phone.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The account of a customer can hold data that your own account does not have.", "assumptions": ["The fault is tied to an account"], "contradictsScenario": true, "standing": "wrong", "reason": "The customers were not signed in when the cart was lost, so their accounts played no part.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The wine of a customer can be the item that breaks the cart.", "assumptions": ["The fault depends on the wine"], "contradictsScenario": true, "standing": "wrong", "reason": "The nine carts held different wines and all failed, so the wine is a weak candidate, and the two linked conditions stay linked.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

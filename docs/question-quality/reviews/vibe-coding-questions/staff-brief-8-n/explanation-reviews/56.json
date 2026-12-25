@@ -1,0 +1,26 @@
+{
+  "explanationKey": "i2N5/PfRdrQF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Judge another attempt by the new information that it carries, and not by the number of attempts before it.",
+    "situation": "A support engineer asked a vendor twice to look at a failed import, and the vendor closed both tickets with no cause found. Today the engineer found the one customer record that makes each import fail. The manager wants to stop the tickets and to buy another product.",
+    "action": "Send one more ticket with the record, because it gives the vendor a fact that the first two tickets did not have.",
+    "difference": "The task is a decision about a support ticket to people, and not a repair by an AI. The deciding fact is a record that reproduces the failure, and not an error text after a repair.",
+    "stopsWhere": "It gives the wrong advice when each attempt is costly or dangerous, for example a third try of a migration on live data. A new fact is then not enough reason, because the harm of one more failure decides.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A third request can hold something that the first two lacked\" and \"the exercise is also small\" support both parts of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The error text, the unknown file, the two failures, the guide with exceptions and the 97% are all displayed. The 184 exercises are a detail of the study and not of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the third attempt differs from a repeat: the request now carries a fact that was missing before.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted to stop reads that \"two failures do not prove that the AI is unable to do it\", and that the guide \"leaves room for an exception\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says what the study had, which is later successes with feedback, and what it \"does not show\", which is a gain from repetition alone. The rule to stop after two empty attempts is advice after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 184 small exercises, the feedback from the researchers and the limit that the result \"does not cover whole apps\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a rule for work: \"count the attempts that brought no new fact, and stop after two of those\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the new file name, the small program and the exceptions of the guide. That a new error can mean more progress is knowledge of how programs run.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It connects the later successes only with the feedback, and the claim says the same. It invents no other reason for the 97%.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that an attempt with a new fact is not a repeat. The second gives the file name in the error text as that fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides if a third support ticket is useful, where the parties, the task and the new fact are all different.", "suggestedFix": "" }
+  ]
+}

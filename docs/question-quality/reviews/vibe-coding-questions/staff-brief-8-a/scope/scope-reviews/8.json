@@ -1,0 +1,100 @@
+{
+  "questionKey": "4M86Fz3mC/TC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI-built services, services that people wrote, and an AI-built app for port screens.",
+      "inEvidence": "Service applications from Bolt and other LLM platforms, and human-written implementations in the 2026 study.",
+      "standing": "match",
+      "explanation": "Both kinds of author in the question were studied, and the port app is one long-running application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app passes functional tests after a restart, then runs for days and uses more memory.",
+      "inEvidence": "Applications that pass their functional tests, then run for 48 to 50 hours under sustained load.",
+      "standing": "match",
+      "explanation": "The screens run without a stop for days, and the symptom shows only after the tests. The setup leaves out the word \"load\", but this does not change the conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Steady growth of memory, and functional tests that can miss it.",
+      "inEvidence": "Memory grew steadily, and \"the finding is that functional tests miss it\".",
+      "standing": "match",
+      "explanation": "The correct answer joins the two results that the boundary states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Code written by hand is not protected from the growth.",
+      "inEvidence": "The same aging patterns were found in human-written implementations, \"not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The question avoids the wrong idea that a human author removes the problem, as the boundary asks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In published studies\", with the human result given beside the AI result.",
+      "inEvidence": "Two studies from one group on BaxBench backend scenarios. Only the 2026 study reports the human-written code.",
+      "standing": "match",
+      "explanation": "The limit that decides the answer, the human-written comparison, is in the setup. The shared research group is not named, but it does not change the modest conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Hand-written code \"can have\" the growth, and the tests \"can miss\" it.",
+      "inEvidence": "Moderate grade, with growth in most combinations.",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possibility, which is less than the evidence shows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"in 48- to 50-hour runs\", under \"sustained load\", across \"application and environment combinations\": the researchers set the load and the environments"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the memory growth is stated.",
+      "inEvidence": "Growth measured in runs under a set load.",
+      "severity": "none",
+      "explanation": "The answer says that growth is possible in both kinds of code, and names no author as its cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The new version by the colleague may also grow.",
+      "inEvidence": "A pattern in most combinations.",
+      "severity": "none",
+      "explanation": "The answer does not predict growth for this rewrite. It says that hand-written code \"can have\" it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"in most of the runs\" and \"can\".",
+      "inEvidence": "\"in most application and environment combinations\"",
+      "severity": "none",
+      "explanation": "The frequency is copied correctly, and the conclusion stays a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The memory growth of the port app is an observed fact of the scenario.",
+      "inEvidence": "Aging patterns over many combinations.",
+      "severity": "none",
+      "explanation": "The question does not use the studies to explain why the port app grows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "What the studies support about code written by hand.",
+      "inEvidence": "Backend scenarios with several platforms, and human-written implementations of them.",
+      "severity": "none",
+      "explanation": "One observed pattern in human code is enough for \"can have\". The answer does not speak of all hand-written code.",
+      "suggestedFix": ""
+    }
+  ]
+}

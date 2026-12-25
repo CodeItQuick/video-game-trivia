@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Wo6wPCLhipv7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A case can come out correct under a wrong calculation, so use a case in which each likely mistake gives its own result.",
+    "situation": "A team accepts a page that converts meeting times between offices. The only trial was a meeting between London and Lisbon, and the page showed the correct time. The next meetings are between London and Delhi.",
+    "action": "Do not accept the page on that trial. Work out a London to Delhi time by hand, because a missing, reversed or rounded offset each gives a different wrong time there.",
+    "difference": "The task is to decide on acceptance, not to work back to a hidden rule. The deciding fact is that the two cities of the trial share the same clock time, and no value is missing.",
+    "stopsWhere": "It gives no advice when the person cannot list the likely mistakes or work out the correct result, because then no case can be chosen to separate them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "With 4 in the gap the sum is 14 and the average 3.5, and 'The 4 is the rating just before the gap'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Both tours and all four rules for the gap are displayed. The averages 3.75, 3.25 and 3.3 follow from the ratings in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates the island tour with the previous rating and gets exactly the 3.5 that the report shows.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The highest rating fits the harbor tour, but the text shows that for the island tour it 'gives 3.75'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All numbers come from the two tours, and no study is cited.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list has no entry, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It advises a small case with different values, 'where each likely mistake gives another number', with the correct result worked out first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The ratings, their order and the displayed averages are all in the setup, and the rest is arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is claimed for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence is a general idea, but the second gives the fact that does not decide: 'The harbor tour has only fives'. The deciding fact, that the island tour has different values and shows 3.5, starts only in sentence three.", "suggestedFix": "Put the island tour in the second sentence, with its different values and its 3.5, and move the harbor tour after it." },
+    { "check": "transfers", "passes": true, "reason": "The idea that a case can hide a wrong calculation decides whether one trial is enough to accept a time converter.", "suggestedFix": "" }
+  ]
+}

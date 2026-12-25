@@ -1,0 +1,39 @@
+{
+  "questionKey": "8Yx+yCx5Dpo0",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three months have invented counts, and the chart then plots a three-month centered average. Which plotted points include at least one invented count?",
+  "inferredObjective": "The player can trace how filled-in values spread through a later smoothing step.",
+  "givenInformation": [
+    "The code first fills each month without a count with a guess.",
+    "Each point is then the average of the month before, the month itself and the month after.",
+    "The counter was broken in May, June and July only."
+  ],
+  "explanationOnly": ["The page does not mention a guess.", "The chart shows visits to a city archive."],
+  "selectedAnswer": "D",
+  "selectedReason": "The guesses are in May, June and July. The April average includes May, and the August average includes July, so the points from April to August contain a guess.",
+  "confidence": 0.98,
+  "inferredConcept": "An estimated value contaminates each result that a later calculation derives from it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the month before, the month itself and the month after", "The door counter was broken in May, June and July", "First, the code puts a guess into each month with no count"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The guesses are filled in before the average is calculated.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A month with a broken counter has no count.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which months received a guess, not which plotted averages include one.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"points\" that \"contain a guess\", and the setup defines a point as an average of three months." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only these three months had no count, so only they received a guess.", "assumptions": ["A point shows only its own month"], "contradictsScenario": true, "standing": "wrong", "reason": "Each point also uses its two neighbors, so April and August include a guess.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The guess of July carries forward into the average of August.", "assumptions": ["The average uses only the current and earlier months"], "contradictsScenario": true, "standing": "wrong", "reason": "The average also uses the month after, so April includes the guess of May.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The whole line is smoothed, so no point is a raw count.", "assumptions": ["A smoothed value is the same as a guess"], "contradictsScenario": true, "standing": "wrong", "reason": "The average of three real counts, such as the one for October, contains no guess.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The window reaches one month on each side, so the three guesses touch five points.", "assumptions": ["The order of the steps is as stated"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the window and the three broken months.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

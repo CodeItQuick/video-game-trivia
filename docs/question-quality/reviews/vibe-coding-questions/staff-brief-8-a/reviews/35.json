@@ -1,0 +1,38 @@
+{
+  "questionKey": "yrk1oDc+GPGX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Old orders vanish in version 5 and stay invisible after a return to version 4 on the same storage. Which version 5 fault causes both?",
+  "inferredObjective": "The player uses a failed rollback to separate a fault in the code from damage to stored data, and then finds which data the old code needs.",
+  "givenInformation": [
+    "Version 4 showed every order before version 5 ran",
+    "Version 5 added a login, a color theme and a new date format",
+    "Version 4 on the same storage now does not show the old orders",
+    "Version 4 reads only the customer, the price and the date, and skips an order if one is unreadable"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The old code did not change, so the stored data did. The damage must be in a field that version 4 reads, and the date is such a field.",
+  "confidence": 0.96,
+  "inferredConcept": "If a rollback of the code does not restore the behavior, the persistent data changed",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["with the same storage, and it does not show the old orders either", "Version 4 reads only the customer, the price and the date", "It skips an order if it cannot read one of these three"],
+  "assumedKnowledge": ["A return to old code does not undo changes in storage"],
+  "assumptions": [
+    { "text": "Version 5 also does not show an order with a damaged date", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Version 4 ignores an owner field", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Damaged dates in storage make both versions fail on the same orders.", "assumptions": ["Version 5 needs a readable date too"], "contradictsScenario": false, "standing": "defensible", "reason": "It changes the storage in a field that version 4 must read.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Old orders have no login account, so a filter by person hides all of them.", "assumptions": ["The filter also acts in version 4"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 4 has no login, so it would show the orders again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new date format makes the old dates unreadable for the new list.", "assumptions": ["Version 4 has the same trouble"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 4 reads the dates that it saved itself, so untouched orders would appear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Version 5 rewrote the storage, and orders without an owner disappear behind the login.", "assumptions": ["Version 4 needs an owner"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 4 reads only three fields, and the owner is not one of them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

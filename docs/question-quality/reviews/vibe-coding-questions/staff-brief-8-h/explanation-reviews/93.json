@@ -1,0 +1,26 @@
+{
+  "explanationKey": "e+ewLoDw/n3T",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Treat inherited text as a draft: replace what the current facts contradict, and trace what you do not recognize to its source before you keep it or delete it.",
+    "situation": "You clean up the settings file of a payment service. One line sets a wait of 47 seconds for one bank. No colleague remembers why, and the default is 10 seconds. The change history of the file is available, and the cleanup has no deadline.",
+    "action": "Find the change that added the line and read its reason. Do not delete the line because nobody remembers it, and do not keep it without a look.",
+    "difference": "The task is to remove old settings from a live service, not to give context to a new chat. No current list replaces a wrong one. An unexplained number with a searchable history decides the action.",
+    "stopsWhere": "It gives no advice when the source is lost, for example when the history was deleted. Then you cannot trace the line, and you need a test or a careful trial in its place.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You put the current page list in place of the old one, and you look up the tax line where it came from\" is the marked answer in two steps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The page list, the tax line and the earlier chat with two lists are all displayed. It describes the other options by their action and never by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that one line is wrong and one \"you cannot judge from memory\", so each line gets the treatment that fits its problem.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who added the current list after the unchanged summary reads that \"the new chat gets two page lists, and your last chat built pages from both\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"compare a summary with the current facts, and trace each line that surprises you to its source\" is a habit for the next handover.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that Offers was dropped, that the old chat is searchable and that the earlier chat mixed two lists. The explanation adds no event.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so no cause for a finding can be invented.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence calls the summary \"a draft\" that a person must check, and the second names the wrong line and the doubtful line.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To trace a surprising line to its source also settles a cleanup of old settings, where no chat and no summary exist.", "suggestedFix": "" }
+  ]
+}

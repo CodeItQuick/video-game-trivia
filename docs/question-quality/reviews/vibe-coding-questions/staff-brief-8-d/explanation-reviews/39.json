@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vc21H7H3Ogeu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The statement that something was tested helps only when it says which part ran. Ask where the test stopped, and start your own work at that point.",
+    "situation": "A colleague says that the restore of the database backup was tested. You have one hour before an audit to check the restore. It has four stages: download, decrypt, load the tables and start the app on them.",
+    "action": "Ask at which stage the last practice run ended. If it ended after the decryption, use the hour for the table load and the start of the app.",
+    "difference": "The task is to spend one hour on a recovery procedure, and not to write one question for many builders. The deciding fact is the last stage that a practice run completed, and not how late in a game a rule applies.",
+    "stopsWhere": "It misleads when the untested part is not at the end. A run can reach the last step and still miss a rare branch in the middle, so the stopping point does not show that gap.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The point that a builder reached tells you which rules had their turn\" is the reason to ask how far the longest game went.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed questions on testing, the AI comparison and the number of people. The reply \"yes, I tested it\" and the \"five turns\" are possible outcomes, and the text does not treat them as facts of the club.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains what the reply reveals: the rules up to that point had their turn, \"and the rules after it stay open\", which is what the player wants to find.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the question about testing before sending, it says that a builder who answers yes \"possibly only started the game and took a few turns\", so the reply does not show the unseen rules.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It found that\" introduces the habits, which match the claim. The step to one builder starts with \"So\" and has \"possibly\", and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names a 2025 review of 101 sources from practice, and it says that the review \"describes habits, and it does not prove that a late rule is wrong\". Unnamed models do not change the question to send.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask where the test stopped, and start your own test there\" is a direct action for any handover.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the working start and turns and the aim to find rules that the builder never saw. That some rules come late in a board game is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It repeats what people do according to the review and gives no reason why they skip other tests.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a test report must say which part ran. The second applies it to the rules that a builder did or did not reach, which is the aim in the setup. The review comes third.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea to ask where a test stopped decides how to use an hour on a backup restore, which is a different task with stages and no players.", "suggestedFix": "" }
+  ]
+}

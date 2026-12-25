@@ -1,0 +1,26 @@
+{
+  "explanationKey": "gc4/FSDNygt4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If a good case and a bad case differ in two ways, change one of the two and keep the other, and the result shows which one matters.",
+    "situation": "A newsletter got half of its usual clicks this week. The editor used a new subject style and also moved the send time from morning to evening. One more issue goes out before the team must choose a format for the year.",
+    "action": "Send the next issue in the morning with the new subject style, and compare its clicks with the earlier issues.",
+    "difference": "The task is to choose a format from response rates and not to report a software fault. The deciding fact is that style and send time changed in the same week.",
+    "stopsWhere": "The fault needs both conditions together, or the result varies by chance. One changed item and one run can then point to one factor and hide the part of the other.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A signed-out cart on the laptop separates the two\" is the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The nine customers, the phone, the login, the other wine and the customer account all come from the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reads both possible results: an empty cart points to the login, and a cart that stays points to the phone.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Another phone looks like useful confirmation. The text says that it \"repeats what nine customers already showed\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no study in the explanation. All its statements come from the scenario or from logic.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable routine: list the differences, change one item, and send both results.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the bad carts were on phones without a login, and that the good cart was on a laptop with a login.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding. It leaves the cause of the lost cart open until the test result is known.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the rule to change only one of two differences, and then names the two differences of this case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule decides the next issue of a newsletter whose style and send time changed together.", "suggestedFix": "" }
+  ]
+}

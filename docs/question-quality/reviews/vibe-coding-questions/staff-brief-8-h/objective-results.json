@@ -1,0 +1,138 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "Mjkenuanq7kZ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to turn a low total and a perfect page into a minimum number of failures in the hidden work. The text asks for exactly this count. The four answers are sizes on one scale, and the 60 percent and the split of the ten checks are in the setup, so research-calibration fits and no knowledge of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "sameConcept": true,
+      "reason": "The author wants the player to find the request that lacks the words for a rule. The reviewer describes a request that depends on a private meaning and does not state the rule. This is one concept, and in both the player separates that request from requests that state a rule.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The question \"Which next request of the owner fits the barrier of the 2024 study?\" gives four requests as answers, and not four conclusions from data. The player applies the described barrier to a case and shows where it is present. No answer says what the study supports or does not support, and the 67 people do not affect the choice. This is conceptual-understanding.",
+          "suggestedFix": "Change the assessment type to conceptual-understanding, and start the objective with \"Distinguish\" in place of \"Interpret\"."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a repair estimate from the share of correct scripts, and both name the share of scripts that load as the wrong base. The setup gives both rates, and the player turns one of them into hours for a plan. That is research-calibration, and the wrong amounts come from plausible errors with the same numbers.",
+      "flags": []
+    },
+    {
+      "position": 21,
+      "questionKey": "zUNy8CbPzP55",
+      "sameConcept": true,
+      "reason": "The author asks for a reading of a study of habits with no claim about how many faults a check finds. The reviewer names the same line between a description of behavior and a claim that one method works better. The answers are statements that the shown study supports or does not support, so evidence-interpretation fits. The player finds the key from what the study recorded, and not from its style.",
+      "flags": []
+    },
+    {
+      "position": 28,
+      "questionKey": "swxX/HLBSFhV",
+      "sameConcept": true,
+      "reason": "Both objectives compare the age of the data and the urgency of the need with the delay of the archive. The reviewer states it a little wider, as a check of a storage decision, but the player does the same thing. The question asks where slow storage stops to be sufficient, so conceptual-understanding fits. Each wrong person meets only one of the two conditions or none, so the player must combine them.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "jl51MJzBtM4T",
+      "sameConcept": true,
+      "reason": "The size and the order of changes in the written objective are the same choice as the use of few unreliable attempts for the one critical item. The answers are four plans under stated limits: four tries, a return to the last version after a failure, and one necessary addition. Practical-application fits, and the setup gives the 30 percent that the comparison of the plans needs.",
+      "flags": []
+    },
+    {
+      "position": 41,
+      "questionKey": "+sjjf7kxyi6h",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that a share of prompts and a share of time have different totals, and to act on that before a comparison. The reviewer adds that the player names the missing figure, which is what the question asks. The setup shows the two shares, and the player names the number that the claim of the colleague lacks, so evidence interpretation fits.",
+      "flags": []
+    },
+    {
+      "position": 45,
+      "questionKey": "Sr5V2J00LcZf",
+      "sameConcept": true,
+      "reason": "Both objectives plan a parallel run around the operations that the December check left out, and not around the number of sales. The player picks one of four weeks under a one-week limit, so practical application fits. The player must place the delivery and closing dates in the weeks, and the written knowledge lists that step.",
+      "flags": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9QUWMa7UjwNq",
+      "sameConcept": true,
+      "reason": "The written objective calls the opinion of a builder a weak ground for a release, and the reviewer says that confidence is no evidence of quality. This is one concept. The question goes from a bad release back to its cause, so diagnosis fits. The published reports and the two separate faults in the setup let the player reject the other causes on substance.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "BpdHVjrjQ0YW",
+      "sameConcept": true,
+      "reason": "Both objectives judge a check by what it compared and set the confidence of its author aside. The player chooses which script gets the only second test, so practical application fits. The setup gives the survey result and says that a run without an error can hide a wrong result. The player must still see that the other three notes compare results with a separate source, so this is reasoning from stated facts.",
+      "flags": []
+    },
+    {
+      "position": 57,
+      "questionKey": "F3eAn584KO3a",
+      "sameConcept": true,
+      "reason": "The written objective is a way to the goal without the failing method, and the reviewer describes a manual fallback in place of more automated attempts. The reviewer states the same idea more narrowly, for a deadline. The answers are four plans under limits of time, skill and AI use, so practical application fits. The study result is shown and the choice does not depend on its size.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to give the repair to the tool or to the people from the aim of each group: a delivered result or practice. The author says \"the next instruction\" and the text says \"the correction\", which is the same step here. The player chooses who acts at each table, so practical-application fits. The words \"practice code repair themselves\" almost settle table 2, but the player must still use the deadline and the acceptance rule for table 1, which is reasoning from stated facts.",
+      "flags": []
+    },
+    {
+      "position": 81,
+      "questionKey": "e5gHXzsN5Q38",
+      "sameConcept": true,
+      "reason": "The author wants the player to separate a rehearsed exit from a spare app, a backup and independence, and the reviewer says what such an exit \"gives, and what it does not give\". The three wrong answers are exactly these three confusions. The question asks what remains of an idea after its use stops, so conceptual-understanding fits. The player rules out each wrong answer with a fact such as the deleted app, and needs only to know that an export does not receive later bookings.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "YwdTl4gi8BCE",
+      "sameConcept": true,
+      "reason": "Both objectives assign the page with the hidden mistakes to the builder with the relevant skill, and the player chooses an action, so practical-application fits. The text tests the skill half much more than the visibility half, because the question itself names the fees as the goal. That makes the tested concept narrower, and not different.",
+      "flags": [
+        {
+          "kind": "giveaway",
+          "explanation": "The setup states the reason of the key: \"achievement in computer science predicted success at such work, also between students with equal general reasoning\", directly after \"Ines has the better results in computer science\". The key repeats this as \"her computer science results still count\". The question also says \"so that the fees have the best chance to be correct\", so the player does not have to notice that a wrong fee stays hidden. A match of words gives the answer.",
+          "suggestedFix": "Ask for the division that leaves the fewest mistakes in use until December, and do not name the fees in the question. The player must then use the visibility of a mistake, as the objective says."
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "dPJXi2wazjFT",
+      "sameConcept": true,
+      "reason": "Both objectives find that the good trial result came from functions that existed before the agent started. The player goes from nine of ten and three of ten back to a cause, so diagnosis fits. The setup gives \"old museum page\" and \"with no old code\" but does not say that the trial left the functions untested, so the player must make that step. The benchmark result is in the setup, and no hidden number is necessary.",
+      "flags": []
+    },
+    {
+      "position": 93,
+      "questionKey": "nJxy+Tut1MTR",
+      "sameConcept": true,
+      "reason": "The author asks what to carry to a new chat when the summary is partly out of date, and the reviewer describes the same handover: replace old facts, verify doubtful ones and leave no conflict. The answers are things to paste, so practical-application fits. Each wrong answer loses one stated goal: two page lists, a forgotten decision, or all the other decisions. The player finds this from the facts of the case, and no term or study result decides it.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "HNXyeXjJ1Ar4",
+      "sameConcept": true,
+      "reason": "Both objectives predict that example text lowers the fault count while blind visitors get less. The player starts from a stated change and works out two results, so prediction fits. The player must see that the checker counts only missing text and that most of 100 skipped leaves fewer than 50 useful texts, against 70 before. The study only makes the condition credible, and the question states that condition itself, so no knowledge of the study is necessary.",
+      "flags": []
+    }
+  ]
+}

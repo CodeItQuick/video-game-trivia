@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "explanationKey": "csjcSSMVXRKg",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A tester who already knows the content fills in what is missing, so the test hides a problem that a newcomer meets.",
+        "situation": "An engineer writes a setup guide for a service and follows it on a clean laptop. It works in ten minutes. New hires start on Monday and will use the guide alone. The engineer has installed the service many times.",
+        "action": "Do not accept the engineer's own run as proof. Give the guide to a person who never installed the service, and watch where that person stops.",
+        "difference": "The task is to check written instructions, and no screen, light or color is involved. The deciding fact is that the author knows the steps that the guide leaves out, and not that a reader saw a short text earlier that day.",
+        "stopsWhere": "It gives the wrong advice when the real users also know the content, such as staff who read the same fixed labels each day. A first-time reader then shows a problem that these users do not have.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

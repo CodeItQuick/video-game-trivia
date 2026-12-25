@@ -1,0 +1,7 @@
+{
+  "questionKey": "ehQZv4OkC2/7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to divide one instruction between the side that knows the line height and the side that has the tree heights. The reviewer states it more narrowly, as an expert who sets a rule and a tool that applies it. The text tests this division, because each answer gives the decision to a different side. The player chooses an arrangement under stated limits, so practical application fits.",
+  "flags": []
+}

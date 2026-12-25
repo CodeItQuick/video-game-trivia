@@ -1,0 +1,41 @@
+{
+  "questionKey": "flUNk/kj9ceW",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two steps of a report are proven correct. The third step makes group subtotals whose sum is too high. Which error in that step gives this result?",
+  "inferredObjective": "The player can use verified intermediate results and the direction of an error to find the fault in a data pipeline.",
+  "givenInformation": [
+    "Each step reads only the rows of the step before it",
+    "Step 1 has the correct 300 order numbers",
+    "Step 2 has the same 300 orders with correct amounts",
+    "Step 3 makes a subtotal for each product group",
+    "The sum of the subtotals is higher than the paper total"
+  ],
+  "explanationOnly": ["The examples of plants and tools"],
+  "selectedAnswer": "C",
+  "selectedReason": "The input of step 3 is correct, and it can use no other rows. A sum that is too high then comes from amounts that were counted more than once.",
+  "confidence": 0.97,
+  "inferredConcept": "A total above the verified input of an aggregation points to double counting.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Each step reads only the rows of the step before it", "300 rows with the same order numbers and the correct amounts", "The sum of the subtotals is higher than the total on paper"],
+  "assumedKnowledge": ["A wrong group moves an amount but does not change the overall sum"],
+  "assumptions": [
+    { "text": "Step 3 receives only the 300 correct rows of step 2.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The amounts of paid orders are positive, so a missing order lowers the sum.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A mistake in the assignment of groups is a common error, and it makes the subtotals wrong.", "assumptions": ["A wrong group changes the sum of all groups"], "contradictsScenario": true, "standing": "wrong", "reason": "An order in one wrong group still counts one time, so the overall sum stays correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Extra orders, such as unpaid ones, raise the total.", "assumptions": ["Step 3 can read other data than the rows of step 2"], "contradictsScenario": true, "standing": "wrong", "reason": "Step 3 reads only the rows of step 2, and those are the 300 correct orders.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An order with plants and tools can enter both subtotals with its amount, and this raises the sum.", "assumptions": ["Some orders match more than one group"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed error that raises the sum from a correct and closed input.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Rows with an empty group often disappear in a grouping step, so this is a realistic fault.", "assumptions": ["Orders without a group have negative amounts"], "contradictsScenario": true, "standing": "wrong", "reason": "Missing paid orders make the sum lower, and the sum here is higher.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which error agrees with the correct input and with a sum that is too high", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

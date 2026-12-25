@@ -1,0 +1,7 @@
+{
+  "questionKey": "6tFDnv6A+EE9",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the visible result when one part drops empty months and the other part reads by position. The player traces the list forward to one month, so prediction fits. The setup gives both rules and the two empty months, and the calculation gives July with no knowledge of a study or a term.",
+  "flags": []
+}

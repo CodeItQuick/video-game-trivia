@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PZ9FpWysSwu2",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A lower number of defects does not show that a task can be completed, because one remaining blocker on the path stops everybody. Check the main task from start to end.",
+    "situation": "A team moves a payroll system to a new server and closes 45 of 47 items on the migration list. One open item is the permission to send the file to the bank. Payday is tomorrow, and the manager wants to announce that the move is 96% done.",
+    "action": "Do a full trial payment before the announcement, and repair the bank permission first, because no salary can go out without it.",
+    "difference": "The task is to decide if a migration is ready, not to explain a failed improvement for blind customers. The deciding fact is a required step that is still open, not two groups that stop at the same place.",
+    "stopsWhere": "It gives little help when the defects are independent and none blocks a task, such as spelling errors in an article. There, a lower count is a real improvement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The 11 faults that disappeared were in other places\" supports the marked answer that the removed faults were not the one that stops a booking.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The calendar, the two groups and the labels are in the setup, and 11 is the difference between 14 and 3. The 2025 evaluation is presented as separate support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that one remaining barrier can stop everything and that both groups got stuck at the same calendar, so that barrier survived the repair.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed a new barrier reads that it \"does not fit, because the first version stopped people at the same place\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence claims only fewer faults and remaining barriers for ChatGPT and Claude, as the evidence does. The advice comes after it under \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025 and the two chat models. The guideline version and the separate evaluation of design tools do not change how a player uses this diagnosis.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Let somebody do the main task without a screen before you celebrate a shorter list\" is a concrete step before a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that \"ten others tried the second\" and that nobody had tried before, so the statement that the second group did not know the first version follows from it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that some barriers stayed in the evaluated pages and gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that one remaining barrier can stop everything, and the second gives the deciding fact, the same calendar for both groups.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of one remaining blocker decides the payroll case, where the percentage of closed items hides the open bank permission.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    11,
+    13,
+    15,
+    19,
+    22,
+    23,
+    24,
+    26,
+    28,
+    30,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38,
+    43,
+    44,
+    45,
+    47,
+    48,
+    51,
+    54,
+    59,
+    61,
+    62,
+    64,
+    72,
+    75,
+    76,
+    78,
+    81,
+    82,
+    84,
+    89,
+    91,
+    92,
+    93,
+    94,
+    99,
+    100
+  ],
+  "questions": [
+    {
+      "position": 29,
+      "questionKey": "1HJ1PnB7Ujbj",
+      "setup": "A 2025 study watched 50 senior students with an AI coding assistant. The students who coped better with setbacks also planned more before they prompted. In your course, senior students build an app with such an assistant. It reads a recipe, changes the portions and prints a shopping list. Four students now see a wrong list. You want to sit with the one who possibly copes least well with this setback.",
+      "question": "Whom do you sit with first, if you go by this study?",
+      "correctAnswer": "Caro, who sent five requests and then wrote a neat plan of the three parts",
+      "wrongAnswers": [
+        "Ada, who wrote down three parts and then requested the whole app at one time",
+        "Ben, who drew each screen on paper and then sent 30 short requests",
+        "Dov, who listed the steps for an hour and then got the most wrong amounts"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-85",
+          "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+          "grade": "moderate",
+          "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "IMTwhJElAfnp",
+      "setup": "A 2025 review of 101 sources looked at people who build apps from prompts. They mostly checked an app by running it. They often skipped other tests, or asked the AI to check its own work. The members of your club now build board games from prompts, and you expect the same habits. Each game that you get starts and lets the players take turns. You want to find the rules that its builder never saw at work, and each builder answers one question.",
+      "question": "Which question do you send to the builders about their game?",
+      "correctAnswer": "\"How far did you get in your longest game?\"",
+      "wrongAnswers": [
+        "\"Did you test the game before you sent it?\"",
+        "\"Did the AI compare the game with your rules?\"",
+        "\"How many people tried the game with you?\""
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "g1Jk//3qx0uR",
+      "setup": "Three students came last in a four-week contest for apps built with AI. Ola knows the visitors of the event, Raj knows the old ticket system, and Tess writes the requests to the AI tool. Their teacher looks for the cause. She reads about another four-week student hackathon with AI. Success there depended on how the teams were organized and how they communicated, and not on computing skill. In other tests with student teams, strong teamwork beat access to AI.",
+      "question": "Which fact about the three students does the teacher follow up first, if she relies on these results?",
+      "correctAnswer": "Raj wrote down the ticket codes in a file that Tess never saw",
+      "wrongAnswers": [
+        "Tess needed three days to find a fault in the ticket code",
+        "The free AI tool stopped each afternoon at its daily limit",
+        "None of the three students took the course on databases"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "ITtx5m+xzuxF",
+      "setup": "You choose the next coding feature of an AI tool, and it must suit women and men. At a large hackathon, women used AI less than men for coding. For brainstorming, the gap was small or reversed. Your team first read only the coding chats from your tool. Now it also reads the brainstorming chats, and many women speak there. No chat mixes the two subjects. A colleague says: \"Now we heard everybody who uses the tool.\"",
+      "question": "Which users of the tool still have no say about the coding feature in these chats?",
+      "correctAnswer": "Women who use the tool for brainstorming and not for coding",
+      "wrongAnswers": [
+        "Women who use the tool for coding and for brainstorming",
+        "Women who use the tool for coding and not for brainstorming",
+        "Men who use the tool for coding and not for brainstorming"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-70",
+          "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
+          "grade": "moderate",
+          "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "jyGv3FjXgcRv",
+      "setup": "In a 2025 study of a first programming course, students moved from prompts to edits by hand as the tasks got harder. Most of these edits were short repairs near the end, often of one line. You teach such a course. Your hardest task is a page with fifty prices. Your colleague counts the lines of the finished pages, and students typed 2 percent of them by hand. He says: \"They almost never repair code by hand here. We can drop the lesson on how to correct one wrong price.\"",
+      "question": "Which weakness in the reasoning of your colleague does the study point to?",
+      "correctAnswer": "The count shows how much students type, and one repair often changes one line",
+      "wrongAnswers": [
+        "The count mixes wrong prompts with wrong code, and only wrong code needs an edit",
+        "The count covers a single task, and harder tasks often lead to longer edits",
+        "The count covers finished pages, and later prompts replace the early edits by hand"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-24",
+          "claim": "Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line",
+          "grade": "moderate",
+          "boundary": "13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis naming the decision of when to edit by hand as a core vibe coding skill"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "explanationKey": "+T3GIn3SBW/b",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A report supports only the period that it observed, so find where it ends and give the work after that point to a named person.",
+    "situation": "A team reads a post about a database migration that finished in one weekend with no lost rows. The post was published on the Monday after. The team must decide if the post supports their plan to remove the old database the next week, although their month-end jobs run only once a month.",
+    "action": "Note that the post ends before any month-end job ran, so it does not support the removal. Keep the old database until those jobs ran, and name the person who checks them.",
+    "difference": "The task is the time to remove a fallback after a migration, and not the choice to build an app. The deciding fact is a monthly job that the post did not observe, and not a builder who leaves.",
+    "stopsWhere": "It gives no advice when the report covers the full period but describes a very different group or system. Then the end of the report is not the gap.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"A report about a build is no evidence about the years after it\" supports the care of the planner after the build as the part that the report does not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 13 hours, the eight requirements, the three years and the builder who moves away after two days are all in the setup. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the clinician reports the work and the requirements, \"and nothing later\", while the hospice needs three years.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who thought that the two-day build has no support reads that \"13 hours fit into two long days\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The clinician reports\" marks the finding, and \"So the plan has no support\" and \"Next time\" mark the conclusions of the author. Nothing goes past the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It says that the support is weak, \"because it is one case, and the builder wrote the report about their own app\". The silence about upkeep is the main point of the text.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action: write down where a success story ends, and name the person who does the work after that point.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The end of the report, the departure of the driver and the three years are all in the setup. That the clinician wrote the report follows from \"the clinician says\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It does not say why the clinician finished in 13 hours or met the requirements. The one \"because\" explains why the support is weak, and the boundary gives that.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence is the general idea. The second gives the deciding fact, that the report has \"nothing later\" than the build.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a report supports only the period that it covers decides when to remove an old database after a migration, which is another task with another deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

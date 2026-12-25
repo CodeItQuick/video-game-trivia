@@ -1,0 +1,128 @@
+{
+  "questionKey": "wC72qY2T8gnB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The owner tests 30 apps one after another on one computer and installs each missing package for the whole machine. Compared with a fresh computer for every app, does his list of apps with missing packages get longer, shorter or stay the same?",
+  "inferredObjective": "The player can see that a shared test machine collects installed packages, so later apps with the same undeclared package pass and are not listed.",
+  "givenInformation": [
+    "Many of the 30 apps use the same packages",
+    "The apps start in turn on one computer that was empty at first",
+    "An app is listed only if a package is missing",
+    "Each missing package is installed for the whole computer",
+    "His apps have the same kinds of faults as the study apps, which include missing packages",
+    "The comparison is a new, empty computer for each app"
+  ],
+  "explanationOnly": [
+    "The museum",
+    "The year of the study and the number of 300 apps",
+    "The exact shares of a third and a half"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The first app that lacks a shared package is listed, and the package then stays on the computer. A later app with the same fault starts without a problem and is not listed, so the list is shorter than with clean computers.",
+  "confidence": 0.97,
+  "inferredConcept": "State that remains from an earlier test hides faults in later tests, so each test needs an isolated clean environment.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "many of them use the same packages",
+    "starts them in turn",
+    "installs the package for the whole computer"
+  ],
+  "assumedKnowledge": [
+    "A package that is installed for the whole computer is available to every app on it"
+  ],
+  "assumptions": [
+    {
+      "text": "Apps share packages, and the packages stay installed between the tests",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Some of his apps do not declare a package that they need",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Version conflicts between shared packages do not put an app on the list, because the list holds only missing packages",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The list holds each app that fails for any cause, so conflicts on the shared computer can add apps",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"If a package is missing, he lists the app\" limit the list to missing packages"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The computer started clean, so no old developer tools hide a fault, and that is the purpose of a clean test.",
+      "assumptions": ["The computer stays clean during all 30 tests"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "He installs packages for the whole computer after each miss, so only the first app meets an empty computer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many apps on one computer can need different versions of a package and disturb each other.",
+      "assumptions": ["A version conflict puts an app on the list"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list records missing packages, and a shared installation makes fewer of them missing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each installation serves all later apps, so a later app with the same undeclared package does not stop.",
+      "assumptions": ["At least two apps with the fault share a package"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The shared packages, the order of the tests and the installation for the whole computer lead directly to missed apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "He is careful and writes down every app that stops, so the record is complete.",
+      "assumptions": ["Every app with the fault stops on his computer"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A later app with the fault does not stop when an earlier repair already supplied its package.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The effect of shared installed packages on which apps stop",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "differ",
+      "decidedBy": "The number of listed apps against a list from one clean computer for each app",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The study sentences give \"300 such apps\", \"About a third failed\" and \"half of the failures\". The answer needs only the fact that some of his apps miss packages.",
+      "recommendation": "Replace the study figures with one sentence that says that some of his apps do not name all the packages that they need."
+    }
+  ],
+  "verdict": "keep"
+}

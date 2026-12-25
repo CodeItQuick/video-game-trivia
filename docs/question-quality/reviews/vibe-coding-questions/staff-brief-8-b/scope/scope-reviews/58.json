@@ -1,0 +1,100 @@
+{
+  "questionKey": "XlY7MWZ4uQm5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of a first programming course who write prompts for code.",
+      "inEvidence": "\"917 introductory students in a 2026 prompt-centered course\".",
+      "standing": "match",
+      "explanation": "Ana, Ben and Cleo are the same kind of learner as the students in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ben's prompt is right and his working button shows the wrong text. The prompts of Ana and Cleo carry the wrong text themselves.",
+      "inEvidence": "\"A runnable bug in generated code\" against \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "\"All buttons work\" makes Ben's fault a runnable bug, and the other two faults come from the prompt. The bugs of the study were injected, but the situation of the learner is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which repair the student makes: an edit of the code or a new prompt.",
+      "inEvidence": "Learners \"edit the code directly\" or \"refine the prompt\".",
+      "standing": "match",
+      "explanation": "The setup says that the hints follow what the students did, so the hint maps directly to the measured action.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A bug in the code leads to an edit, and a wrong prompt leads to a refined prompt.",
+      "inEvidence": "The same two pairs.",
+      "standing": "match",
+      "explanation": "The question keeps both pairs as the claim gives them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One first programming course, with a rule for hints that the teacher takes from the study.",
+      "inEvidence": "One course with injected bugs and models that are not named.",
+      "standing": "match",
+      "explanation": "The question stays in such a course, so the limits do not change who gets the hint.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Students \"tended to\" do each action.",
+      "inEvidence": "Learners \"tend to edit the code directly\". Moderate grade.",
+      "standing": "match",
+      "explanation": "The setup uses the same careful verb as the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course\": recorded sessions show what learners did. The bugs were injected, but the text does not say that students were assigned to conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"When their prompt caused the wrong program, they tended to refine the prompt.\"",
+      "inEvidence": "\"A wrong program caused by the prompt leads them to refine the prompt.\"",
+      "severity": "none",
+      "explanation": "The setup reports what students did in each case. The word \"caused\" is about the origin of the fault, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Which of three students get a hint.",
+      "inEvidence": "A tendency across sessions.",
+      "severity": "none",
+      "explanation": "The question sorts the students by a rule of the teacher, and it does not predict what one of them will do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Tended to\", twice.",
+      "inEvidence": "\"Tend to\".",
+      "severity": "none",
+      "explanation": "The tendency is not turned into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The origin of each fault is visible in the prompt and the button text.",
+      "inEvidence": "Behavior after two kinds of fault.",
+      "severity": "none",
+      "explanation": "The player finds the origin from the facts of the case and not from a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"You teach such a course.\"",
+      "inEvidence": "Introductory students in one course.",
+      "severity": "none",
+      "explanation": "The finding about beginners is applied to beginners only.",
+      "suggestedFix": ""
+    }
+  ]
+}

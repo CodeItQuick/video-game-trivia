@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0k5mO171rzI6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check can reveal that something is absent only when the check itself is done without that thing.",
+    "situation": "A team lead wrote a guide for the weekly payroll run and goes on leave next month. A colleague who helped to write the guide tried it with no trouble. A new employee, who never saw a payroll run, will use it alone.",
+    "action": "Give the guide to a person who never did the payroll run, let them follow it with no spoken help, and record each point where they stop.",
+    "difference": "The missing thing is knowledge in the head of a person and not a package or a setting on a computer. The deciding fact is that the first tester already knew the steps.",
+    "stopsWhere": "The recipient has something that the empty place lacks, such as an older version that conflicts with the new files. A clean check passes there, and the recipient still gets a fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The start must lack both\" and \"start exactly what you send, in a place that has nothing else\" describe the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The new folder, the empty laptop with the settings file and the second agent are all displayed answers, and each one is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a part must be missing in the check to show up, and that the dentist lacks both the settings file and the packages.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The new folder seems clean, and the text corrects this: it \"leaves out the settings file, but the packages of the laptop are still there\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences give 68 percent of 300 apps and half of the failures, as the claim does. The rule about missing parts is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In the 2026 study\", \"300 apps\" and \"three coding agents\" show one study and its size. The language split does not change the check that the player chooses.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start exactly the files that they send in a place with nothing else.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the settings file stays behind, and the question speaks of packages that the dentist will miss. \"Has none of your packages\" repeats that condition.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause of failure that it reports, missing packages and settings, is in the claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A check shows a missing part only if the part is also missing in the check\", and then says what the dentist lacks.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The opening rule also decides who must try a written guide: a person without the knowledge that the guide can lack.", "suggestedFix": "" }
+  ]
+}

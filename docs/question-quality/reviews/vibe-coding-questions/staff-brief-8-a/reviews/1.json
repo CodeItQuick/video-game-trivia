@@ -1,0 +1,37 @@
+{
+  "questionKey": "QE8nu/qqy85U",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One of three bookings was visible to the owner and then vanished, while its neighbours stayed. Which app fault accounts for that disappearance?",
+  "inferredObjective": "The player can test each candidate fault against all observations and keep the only one that fits them.",
+  "givenInformation": ["Three guests book three different places, one after another", "All three see a green confirmation", "Guest 52 typed a wrong email address and got no mail", "Guests 51 and 53 got their mail", "The owner saw 52 in the list on another computer", "Five minutes later the list shows 51 and 53 but not 52"],
+  "explanationOnly": ["A failed side step such as a mail must not undo the saved record"],
+  "selectedAnswer": "C",
+  "selectedReason": "Booking 52 reached the server, because the owner saw it on another computer. The only thing that sets it apart from 51 and 53 is the undeliverable mail, so a removal after a mail failure fits every fact.",
+  "confidence": 0.96,
+  "inferredConcept": "Find a cause by the one difference between the failed case and the healthy cases, and reject causes that contradict an observation.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["typed her email address wrong, so she got no mail", "On another computer, the owner sees 52 appear in the list", "It shows 51 and 53, but not 52"],
+  "assumedKnowledge": ["A record that a second computer shows was stored outside the browser of the guest"],
+  "assumptions": [
+    { "text": "Booking 52 reached shared storage before it vanished.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app can learn some time later that a mail was not delivered, and can act on it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Booking 53 replaced booking 52 because it came directly after it.", "answer": "A", "removedByText": true, "resolvedBy": "The places are different, and 51 is still in the list although 52 came after it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "53 came after 52, and 52 is the one that is gone, so the newer record can have replaced it.", "assumptions": ["Only 53 overwrites, and 52 did not overwrite 51"], "contradictsScenario": true, "standing": "wrong", "reason": "The same fault would remove 51 when 52 arrived, and 51 is still there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A green message that comes too early is a common fault, and it makes a lost booking look saved.", "assumptions": ["Booking 52 never reached the server"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner saw 52 on another computer, so it did reach the server.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Only 52 had a failed mail and only 52 vanished, some minutes after it was stored.", "assumptions": ["The app reacts to the mail failure"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the appearance, the delay, and why the two other bookings stayed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Stale caches make a new record appear and then disappear on a reload.", "assumptions": ["The old copy holds 53 but not 52"], "contradictsScenario": true, "standing": "wrong", "reason": "A copy from before 52 cannot hold the later booking 53.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best explains", "decidedBy": "The fault that agrees with every observation in the setup", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

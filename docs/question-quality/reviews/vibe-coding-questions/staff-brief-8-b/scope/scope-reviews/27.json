@@ -1,0 +1,97 @@
+{
+  "questionKey": "MaL/VYNAfyng",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder who makes a repair shop app with an AI tool, next to a finding about product teams.",
+      "inEvidence": "22 product team members in interviews and 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The setup attributes the finding to 'product teams', and the app is one case of a product built with vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Screens with invented data exist. Links to a supplier and a bank, and the release on servers, are left.",
+      "inEvidence": "Early front-end prototypes, then 'integration with backends, APIs and deployment pipelines'.",
+      "standing": "match",
+      "explanation": "The screens are the front-end prototype. The links and the release are the integration and deployment work that follows it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The links and the release are the uncertain part of the schedule.",
+      "inEvidence": "Integration and deployment are 'the main bottleneck after the minimum viable product'.",
+      "standing": "match",
+      "explanation": "The claim gives no durations, and the question uses none. It uses the bottleneck only as a reason not to date untried work at the pace of the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Screens go smoothly, and the obstacle comes after them.",
+      "inEvidence": "Teams use vibe coding for front-end prototypes, and the bottleneck comes in the later integration.",
+      "standing": "match",
+      "explanation": "The order of easy and difficult work is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says 'in interviews' and gives no year.",
+      "inEvidence": "Interviews of 2025, a 2026 study, and tools of 2025.",
+      "standing": "match",
+      "explanation": "A later tool can change the size of the obstacle, but the advice to try unknown work before a date does not depend on that size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer promises no date for the untried parts until there is a trial.",
+      "inEvidence": "Moderate grade from interviews and a survey.",
+      "standing": "match",
+      "explanation": "The answer leaves the difficulty of the links open, which is less certain than a forecast of delay.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Product teams 'named such links and releases as the main obstacle'.",
+      "inEvidence": "Interviewed teams reported integration as the main bottleneck.",
+      "severity": "none",
+      "explanation": "The setup reports what teams said and does not add an effect of its own.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The builder waits for a trial of the links before a date.",
+      "inEvidence": "A pattern across teams.",
+      "severity": "none",
+      "explanation": "The answer does not say that this project will be late. It asks for a trial to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The links and the release are a risk, not a sure delay.",
+      "inEvidence": "The main bottleneck in reports of teams.",
+      "severity": "none",
+      "explanation": "No sentence says that integration always takes longer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed yet in the scenario.",
+      "inEvidence": "No benchmark or corpus is used.",
+      "severity": "none",
+      "explanation": "The question is about a promise for future work, so there is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding from product teams informs one small shop project.",
+      "inEvidence": "Product team members and surveyed users.",
+      "severity": "none",
+      "explanation": "The source group is named, and the project has the same work steps that the group described.",
+      "suggestedFix": ""
+    }
+  ]
+}

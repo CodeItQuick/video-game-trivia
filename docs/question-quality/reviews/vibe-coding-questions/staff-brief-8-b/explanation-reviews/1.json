@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PCsEn6bctlDt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A stored record is not safe until every later step has run, because a later step that fails can take the record away again.",
+    "situation": "A team is about to release a staff import. It stores each new employee, and a payroll sync runs at night. All test employees had a valid tax code, and the team checked the staff list only directly after the import. Some real employees have no tax code yet.",
+    "action": "Before the release, import one employee without a tax code, let the payroll sync fail, and look for the employee again the next morning from another computer.",
+    "difference": "The task is to plan a release test, not to find the cause of a loss that already occurred. The deciding fact is that nobody has seen the list after the nightly step, and not a contrast between one failed record and two healthy ones.",
+    "stopsWhere": "It gives no advice when a record never reached the server, because then no later step is involved. It is also wrong when the removal is intended, such as a reservation that must expire without a payment.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'the only thing that sets 52 apart is the mail that failed', which supports the removal after a mail failure.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The other computer, the failed mail, booking 53 and the different places are all in the setup, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: the booking was stored, because the owner saw it, and only the failed mail separates it from the bookings that stayed.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The older copy is the strongest wrong answer, and the text rejects it 'because the list still shows 53, which came later'. The two others also get a reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'make one of the later steps fail on purpose' and to look for the record again from another computer.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fact that it uses as a reason is in the setup, including the order of the bookings and the three different places.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause of a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a later step can undo a save. Sentence two gives the fact that makes it apply: the owner saw 52 on another computer, so the app stored it first.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a later step can undo a save decides how to test an import with a nightly sync, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

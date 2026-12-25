@@ -1,0 +1,100 @@
+{
+  "questionKey": "VDBfWLAJsSAT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Professional developers at one table and novices at the other.",
+      "inEvidence": "Non-developers, novices and professionals in a survey of vibe coders.",
+      "standing": "match",
+      "explanation": "Both tables are groups that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Professionals build for a customer, and novices build with no customer and no deadline.",
+      "inEvidence": "Professionals \"use it most in work contexts\", and novices come \"for learning and experimentation\".",
+      "standing": "match",
+      "explanation": "The two tables are examples of the two contexts in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who writes the correction of a broken rule: the tool or the people.",
+      "inEvidence": "\"What draws people to vibe coding\", which is a motive or a context of use.",
+      "standing": "different",
+      "explanation": "The survey asked why people come and not who corrects the code. The answer needs one more fact that the claim does not give: that novices learn or experiment only, or better, when they write the correction themselves. People who come to learn could also let the tool correct the rule and study the result.",
+      "suggestedFix": "Ask for the aim of each table, for example \"What does each table most likely want from the evening?\", or state in the setup that the novices want to practice corrections by hand."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Work goes with professionals, and learning goes with novices.",
+      "inEvidence": "The same two pairs.",
+      "standing": "match",
+      "explanation": "The setup does not swap or change the pairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a 2026 survey\", and \"the aim that the survey describes\".",
+      "inEvidence": "A 2026 survey and a grey literature review of first-hand accounts.",
+      "standing": "match",
+      "explanation": "The question names the source type and the year, and no other limit in the boundary changes the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The people write it at table 2\", as the one answer that follows from the aim.",
+      "inEvidence": "Moderate grade, for motives only.",
+      "standing": "wider",
+      "explanation": "The \"if\" covers the aim, but the step from the aim to the person who writes is presented as sure, and the claim has no support for that step.",
+      "suggestedFix": "Give the missing step in the setup: \"The novices want to practice corrections by hand.\""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey\" and \"a 2025 grey literature review of 518 first-hand accounts\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The aim of a table decides who writes the correction.",
+      "inEvidence": "A survey that links experience to motive. It measured no correction work.",
+      "severity": "material",
+      "explanation": "The question predicts a behavior from a motive, and the survey shows no such effect. The correct answer depends on it, and a player would believe that learners must write corrections by hand.",
+      "suggestedFix": "Ask which aim fits each table, or make the practice by hand a stated wish of the novices."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The two tables have the aims of the survey groups.",
+      "inEvidence": "Motives of groups.",
+      "severity": "none",
+      "explanation": "\"If each table has the aim that the survey describes\" makes the group result a condition and not a certainty for these people.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Professionals used the tools \"mostly for work\".",
+      "inEvidence": "Professionals \"use it most in work contexts\".",
+      "severity": "none",
+      "explanation": "The word \"mostly\" keeps the frequency of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The tool finds a broken rule, and nobody asks why it broke.",
+      "inEvidence": "No failure was studied.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Each group in the survey maps to the same group at a table.",
+      "inEvidence": "Results by experience level.",
+      "severity": "none",
+      "explanation": "Novices stay novices and professionals stay professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "kKFRwo3iRk9N",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A control can do each step correctly and still fail its user, because the user gets no sign of the present state or position.",
+    "situation": "Operators switch a deploy console between the staging and production environments with a shortcut. The switch always works, and an operator who reads the environment name from the log first never makes an error. The screen looks the same in both environments, and operators sometimes deploy to the wrong one.",
+    "action": "Do not repair the shortcut. Show the active environment on the screen at all times, then repeat the task with only the shortcut and look for that sign.",
+    "difference": "The task is a deploy to an environment and not a move through a calendar. The deciding fact is a hidden mode that looks the same in both states, and not a keyboard position that the mouse testers missed.",
+    "stopsWhere": "It gives no help when the position is visible but the control itself is wrong, for example when a key press is lost. Then a correct count also gives the wrong result, and the control needs the repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only one thing is missing when she does not count: a sign of the day that the keys reached\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The count of key presses, the Enter key, the testers and the blue day under the mouse are all in the setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the successful count to show that the keys, the start day and Enter work, so that only the missing sign can explain the errors.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects a jump over a day reads that the correct result of each count means that \"the arrow keys move one day at a time\". The same sentence removes the two other wrong answers.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action for work: \"put the mouse away, do the main task with the keyboard, and look for the mark that shows your position\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The reasons come from the setup: she always gets the correct day when she counts, and only the day under the pointer turned blue. The start day that \"she expects\" follows from the count that starts at today.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause of a finding is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that a working control fails a person \"who cannot see where they are in it\". The second gives the deciding fact, that she is correct each time that she counts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a correct control also needs a visible state decides the deploy console case, where the hidden thing is a mode and not a calendar position.", "suggestedFix": "" }
+  ]
+}

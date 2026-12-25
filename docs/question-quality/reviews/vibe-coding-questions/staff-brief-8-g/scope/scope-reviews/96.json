@@ -1,0 +1,100 @@
+{
+  "questionKey": "A/ehGmyy5Rf9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that uses a coding agent, with sessions that 'have the same pattern' as the 2026 records.",
+      "inEvidence": "Production GitHub Copilot traces of 3.2 million users and 4,300 Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The team is an example of the users in the traces, and the setup states that the pattern holds for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A turn ends quickly, and then minutes pass while the user is idle.",
+      "inEvidence": "'Agent turns complete quickly, and the gaps between turns are user idle periods of minutes'.",
+      "standing": "match",
+      "explanation": "The setup describes the same turn and gap that the traces show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of forgotten checks that a reminder prevents.",
+      "inEvidence": "The length of agent turns and of the gaps between them.",
+      "standing": "wider",
+      "explanation": "The traces measured time. They did not measure forgotten checks or the effect of a reminder. The setup supplies the forgetting as a fact of the team, so the finding supports only where the long wait starts and not what 'prevents the most forgotten checks'.",
+      "suggestedFix": "Ask for the placement and not for a measured effect: 'At which moment does the reminder come before the long wait, when people already know the check?'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The wait comes after the turn ends, so the reminder belongs at the end of the turn.",
+      "inEvidence": "The long waits sit at the user, between turns.",
+      "standing": "match",
+      "explanation": "The order of a quick turn and then a long gap is the order in the claim, and it puts the end of the turn before the wait.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Refers to '2026 records of coding agents'.",
+      "inEvidence": "2026 agent workloads, in contrast with streamed chat sessions of 2025 in which people waited for the model.",
+      "standing": "match",
+      "explanation": "The setup names the year and the kind of tool, so a player does not carry the pattern over to the older chat sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Reports the pattern as what the records show, and says that people 'often forget' the check.",
+      "inEvidence": "Moderate grade from large production traces.",
+      "standing": "match",
+      "explanation": "The pattern is stated as firmly as the claim states it. The word 'often' belongs to the team in the scenario and is not presented as a research result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Predicts that a reminder at the end of the turn 'prevents the most forgotten checks'.",
+      "inEvidence": "Traces of turn and gap lengths, with no reminder and no measure of forgetting.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change that nobody tested. The premises that make the answer follow are given as facts of the team, and a player with the exact finding also puts the reminder before the idle gap, so the belief and the action stay the same.",
+      "suggestedFix": "Replace 'When does this reminder prevent the most forgotten checks?' with 'When is the best moment to show this reminder, before the long wait?'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team has the same pattern as the records.",
+      "inEvidence": "A pattern across millions of users.",
+      "severity": "none",
+      "explanation": "The setup gives the pattern of the team as an observed fact and does not infer it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "People 'often forget', and the reminder prevents 'the most' checks.",
+      "inEvidence": "The claim describes where the long waits usually sit.",
+      "severity": "none",
+      "explanation": "The wording compares moments and does not promise that each check is remembered.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the time of a reminder and explains no failed task of a system.",
+      "inEvidence": "Usage traces, with no task scores.",
+      "severity": "none",
+      "explanation": "No single failure is explained from a corpus difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks of 'coding agents' in 2026.",
+      "inEvidence": "GitHub Copilot, Claude Code and Codex in 2026.",
+      "severity": "none",
+      "explanation": "Three products in production use support the general term, and the setup confirms the pattern for the team in question.",
+      "suggestedFix": ""
+    }
+  ]
+}

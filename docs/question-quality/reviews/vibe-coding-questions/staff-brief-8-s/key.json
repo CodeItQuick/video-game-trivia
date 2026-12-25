@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798204016046",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a missed fault as a part that went to a tester who could not recognize it.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a fault in the storage of data does not always show on a page"
+        ],
+        "essentialContext": [
+          "Decisive clue: the vet cannot program, and a developer finds the fault in ten minutes",
+          "the vet tested the storage for a full day",
+          "her first rule says that no stranger can see a number"
+        ],
+        "misconceptionTested": "a high rating after a long and careful test shows that a part is good",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More time shows a fault to any tester.",
+            "whyPlausible": "A short test does miss many faults.",
+            "whyIncorrect": "She had a full day, and the developer needed ten minutes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A missed fault always lies outside the tested part.",
+            "whyPlausible": "Faults do often hide between the parts of an app.",
+            "whyIncorrect": "The developer found the fault in the storage, and that is the part that she tested.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A tester who gives a high rating does not care about the fault.",
+            "whyPlausible": "People do give one fault different weight.",
+            "whyIncorrect": "Her first written rule forbids exactly this fault.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

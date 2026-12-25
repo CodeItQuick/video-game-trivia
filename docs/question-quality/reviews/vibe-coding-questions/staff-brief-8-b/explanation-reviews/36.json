@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HYjmfwbQQ73M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If each check looks at one part alone, a fault in the connection between the parts can pass all of them.",
+    "situation": "One team tests a payment service that sends amounts in cents. Another team tests an invoice service that reads amounts in dollars. Each team uses its own sample data, and both test suites pass. The release is tomorrow.",
+    "action": "Do not accept the two passes as proof of the pair. Send one real payment through both services and compare the amount on the invoice with the amount paid.",
+    "difference": "The task is to choose a test before a release, and not to name the fault that two checks leave open. The deciding fact is that two programs read one number in different units, with no labels or pictures.",
+    "stopsWhere": "It gives no help when the fault is inside one part and the check of that part was weak. A test of the connection can then pass while the part is still wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A label can be the correct name of a different mushroom\" states the marked problem, and the three other problems are ruled out.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the automatic check, the colleague, the labels and the photos as displayed. The deadly mushroom is an example of the harm and is not presented as part of the guide.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that \"nobody looked at one photo and its own label at the same time\", so a wrong pair stays unseen.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the file name learns that it \"is not the name of a mushroom, so your colleague sees it in the list\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported here.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence, there is no boundary. The text still adds a sensible caution that the gap does not prove a wrong label.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is a working method: write what each check looked at, and test the connection that no check saw.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That nobody compared a photo with its label follows from the automatic check of the labels and from \"without the photos\" in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Each cause explains what a check can see. None of them explains a finding from research.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that two checks of one half each do not test the fit. The second says what each check looked at, including \"without the photos\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an unseen connection tells a person to test two services together although each one passed alone.", "suggestedFix": "" }
+  ]
+}

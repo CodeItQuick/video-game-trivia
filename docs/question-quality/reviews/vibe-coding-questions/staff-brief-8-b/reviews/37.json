@@ -1,0 +1,38 @@
+{
+  "questionKey": "wxOzq0azQ6Kx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A picture test took its reference while Delete was broken. What result does it give right after Delete is repaired, and why?",
+  "inferredObjective": "The player predicts that a snapshot test with a faulty baseline rejects the correct behavior.",
+  "givenInformation": [
+    "Delete did nothing when the test first ran",
+    "The test starts with the same entries, presses Delete, takes a picture and compares it with the saved one",
+    "The saved picture comes from the first run",
+    "Only Delete is repaired, and nothing else changes"
+  ],
+  "explanationOnly": ["The test passes each day"],
+  "selectedAnswer": "A",
+  "selectedReason": "The saved picture has the entry, because Delete was broken then. The new picture does not have it, so the comparison fails.",
+  "confidence": 0.97,
+  "inferredConcept": "A snapshot test protects the recorded behavior, right or wrong",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The saved picture comes from the first run of the test", "a press on Delete does nothing", "you change nothing else"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The saved picture is not updated after the repair", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The entry is visible in the picture", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The reference records the fault, so the first correct result differs from it.", "assumptions": ["The reference stays as it is"], "contradictsScenario": false, "standing": "defensible", "reason": "Both the result and the reason follow from the order of events.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The repair changes behavior and not the look of the page, so the pictures match.", "assumptions": ["The picture is taken before the press"], "contradictsScenario": true, "standing": "wrong", "reason": "The picture comes after the press, and the list of entries is different now.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The test fails because the two pictures differ in the entry.", "assumptions": ["The entry is still there after the press"], "contradictsScenario": true, "standing": "wrong", "reason": "Delete works now, so the entry is absent from the new picture. The reason is reversed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A test of Delete passes when Delete works.", "assumptions": ["The test knows the correct result"], "contradictsScenario": true, "standing": "wrong", "reason": "The test compares pictures only, and its reference shows the broken result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

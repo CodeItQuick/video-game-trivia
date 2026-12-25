@@ -1,0 +1,127 @@
+{
+  "questionKey": "NVYaT/eNeEwF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A vet with no programming skill tested the phone number storage of an AI-built app for a day and rated it nine of ten, although strangers could open the numbers. The question asks why her rating was so high.",
+  "inferredObjective": "The player can see that a rating from a person without the skill to detect a class of fault is not evidence that the fault is absent, even when that person cares about the fault and tests for a long time.",
+  "givenInformation": [
+    "The vet cannot program.",
+    "She tested the storage of the phone numbers for a full day.",
+    "Her first written rule is that no stranger can see a number.",
+    "She rated the storage nine of ten.",
+    "Strangers could open the numbers during all of that day.",
+    "A developer read her rule and found the fault in the storage in ten minutes."
+  ],
+  "explanationOnly": [
+    "The app is for an animal clinic.",
+    "The developer looked on the next morning."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The rule shows that she cared about the fault, the full day against ten minutes shows that time was not the limit, and the fault was in the storage that she tested. What remains is that she lacked the skill to see it, which agrees with the fact that she cannot program.",
+  "confidence": 0.96,
+  "inferredConcept": "A judgment of quality is only as good as the ability of the judge to detect the relevant defects.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "A vet who cannot program",
+    "tests the storage of the phone numbers for a full day",
+    "Her first written rule is: \"No stranger can see a number.\"",
+    "a developer reads her rule and finds this fault in the storage in ten minutes"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The fault was present while the vet tested.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"All that day, strangers could open the numbers.\""
+    },
+    {
+      "text": "The vet considered exposure of the numbers to be important.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "Her first written rule forbids it."
+    },
+    {
+      "text": "Open access to stored data is often not visible to a person who uses an app normally and does not know how to probe the access.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The developer found the fault because of more or better directed time, so the test of the vet was too short.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"for a full day\" against \"in ten minutes\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "She wanted the numbers to be private, she tested the right part for a day, and she still gave nine of ten. A person who can program found the fault fast. She did not have the ability to see it.",
+      "assumptions": [
+        "The fault does not show itself to a person without programming skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with each given fact, and the facts remove the other three causes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Tests by hand cover few cases, and more days can bring a tester to a case that fails.",
+      "assumptions": [
+        "More time of the same kind of test shows the fault to her."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She had a full day and the fault was open all that day, while a developer needed ten minutes. Time was not the limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A tester who cannot program sees the screens, so she possibly never touched the part with the open access.",
+      "assumptions": [
+        "The fault was outside the part that she tested."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that she tested the storage of the phone numbers and that the fault is in the storage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People outside software often underrate security faults, so she possibly gave a small deduction for it.",
+      "assumptions": [
+        "She knew of the fault and gave it little weight."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Her first written rule forbids exactly this fault, so she did think that it was important.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The explanation that agrees with all the facts of the setup.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"The vet could not tell that this storage had the fault\" describes the result, while the other answers name a cause: time, the part tested, the weight given. Too little time or the wrong part also leaves her unable to tell, so A is broader than the others. The facts still remove those causes.",
+      "recommendation": "Name the cause in answer A, that she lacked the skill to see this fault."
+    }
+  ],
+  "verdict": "keep"
+}

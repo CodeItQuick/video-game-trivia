@@ -1,0 +1,48 @@
+{
+  "questionKey": "+pPQUIYEsOJB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI wrote both the code and the tests, and a manager who knows the bonus rule approves the tests. Which fault makes no test fail and can also escape his reading?",
+  "inferredObjective": "The player can see that tests do not catch a fault when they expect the same wrong result as the code, and that a warned reader can miss it too.",
+  "givenInformation": [
+    "One AI wrote the function and the tests",
+    "A failed test stops the release",
+    "A holiday sale must earn a double bonus",
+    "The manager reads and approves the tests, and cannot program",
+    "Warned sales and marketing people in a study still missed critical faults, many of which needed no technical knowledge"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Code and test agree on the wrong bonus, so the test passes. Only the manager can stop it, and the study shows that a warned reader can miss such a fault. In each other answer the test and the code disagree, so the release stops.",
+  "confidence": 0.95,
+  "inferredConcept": "A test finds a fault only when its expected result is independent of the fault in the code",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "A failed test stops the release",
+    "a holiday sale earns a double bonus",
+    "They still missed critical faults in AI code, and many of these needed no technical knowledge"
+  ],
+  "assumedKnowledge": [
+    "A test fails when the result of the code differs from the expected result"
+  ],
+  "assumptions": [
+    { "text": "A failed test blocks the release", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A test that expects a wrong value passes when the code gives this value", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each named test runs the case that its answer describes", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The manager knows the rule, so he surely sees a wrong expected bonus, and the fault must be a technical one such as rounding", "answer": "C", "removedByText": true, "resolvedBy": "The words \"They still missed critical faults\" and \"many of these needed no technical knowledge\", together with \"A failed test stops the release\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test confirms the wrong rule, and a reader with a warning can still approve it.", "assumptions": ["The manager can miss a fault that he is able to understand"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pair of code and test that agrees, so only the reader is left, and the study shows that readers miss such faults.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rewrite comes after the approval, so the manager does not see it.", "assumptions": ["The tests do not run after the rewrite"], "contradictsScenario": true, "standing": "wrong", "reason": "The approved test expects a double bonus, fails on the rewrite and stops the release.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Rounding is a detail that a manager does not think of, and a round amount hides it.", "assumptions": ["The amount in the test needs no rounding"], "contradictsScenario": false, "standing": "edge-case", "reason": "The answer sets the exact amount against a rounded one, so the test fails unless its amount happens to be round.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The test looks correct to the manager, so he approves it although the code skips a sale.", "assumptions": ["The skipped sale is not the one in the test"], "contradictsScenario": false, "standing": "wrong", "reason": "A skipped sale gives no double bonus, so the test that expects one fails.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

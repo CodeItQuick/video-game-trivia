@@ -1,0 +1,94 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203539303",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T13:04:18.546Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "tags": [
+        "Prototype to Production",
+        "Upkeep"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which exact figure of the plan is absent from the report, so \"two days\" counts as absent because the report gives hours.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "\"the work took about 13 hours\" gives the length of the build, and 13 hours fit in two days."
+        }
+      ],
+      "inferredObjective": "The player can compare a success story with a plan and find the part of the plan that the story does not cover, here the upkeep after the builder leaves.",
+      "inferredConcept": "Evidence that something was built successfully is not evidence that it can be maintained: a source supports only the span that it observed.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The report ends there.",
+        "about 13 hours",
+        "met all eight requirements",
+        "then he moves away",
+        "for three years"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The vet used only the screens of the app, so she did not truly test the storage where the fault was.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "\"tests the storage of the phone numbers\" and \"finds this fault in the storage\" name the same part."
+        }
+      ],
+      "inferredObjective": "The player can diagnose a wrong quality rating: the tester had the right rule, enough time and the right part, but lacked the skill to see that the rule was broken.",
+      "inferredConcept": "A rating reflects only the faults that the rater is able to detect, so confidence without the skill to verify is weak evidence of quality.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "A vet who cannot program",
+        "tests the storage of the phone numbers for a full day",
+        "Her first written rule is: \"No stranger can see a number.\"",
+        "finds this fault in the storage in ten minutes"
+      ],
+      "assumedKnowledge": [
+        "An access fault in a data store is often invisible to a person who only uses the app normally."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

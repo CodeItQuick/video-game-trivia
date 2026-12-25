@@ -1,0 +1,50 @@
+{
+  "questionKey": "30PVg6nDSEf+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "You hand a long chat over to a new one. The summary has one outdated page and one rule that you cannot place. What do you give the new chat so that it has one correct page list and all the valid decisions?",
+  "inferredObjective": "The player can correct and verify a handover summary instead of trusting it whole or discarding it.",
+  "givenInformation": [
+    "The new chat sees only the pasted text.",
+    "The summary lists the dropped page Offers.",
+    "The summary has a tax rule that you do not remember.",
+    "You have the current page list.",
+    "An earlier chat with two different page lists built pages from both."
+  ],
+  "explanationOnly": ["The old chat has 200 messages.", "The site is a travel site."],
+  "selectedAnswer": "B",
+  "selectedReason": "It gives one current page list and keeps the decisions. The old chat is the source that settles the unknown tax line.",
+  "confidence": 0.93,
+  "inferredConcept": "Before a handover, correct the known errors of a summary and check its uncertain claims against the source.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Your last new chat got two different page lists, and it built pages from both", "you do not remember this decision", "keeps each valid decision"],
+  "assumedKnowledge": ["A summary by an AI can contain a wrong or outdated line"],
+  "assumptions": [
+    { "text": "In answer B, the current pages replace the page list of the summary.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say in answer B that the current list replaces the list of the summary." },
+    { "text": "The old chat is still open to a search.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Two page lists in one paste lead to wrong pages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The summary with the current pages\" means the unchanged summary plus the current list, so B also gives two lists. Then only A and D give the right pages, and A keeps more decisions.", "answer": "A", "removedByText": false, "resolvedBy": "State in answer B that the current list replaces the page list of the summary." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "You paste one correct list and only decisions that you can vouch for.", "assumptions": ["A decision that you do not remember is not valid"], "contradictsScenario": false, "standing": "wrong", "reason": "The tax rule can be valid, and this paste drops it without a check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The page error is corrected, the decisions stay, and the doubtful line is checked at its source.", "assumptions": ["The current pages take the place of the old list"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that can meet both goals of the question.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The later list looks like an update, and no decision is lost.", "assumptions": ["The new chat lets the later list win"], "contradictsScenario": true, "standing": "wrong", "reason": "The last chat with two different lists built pages from both.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The summary has a proven error, so a clean start with a trusted list is safe.", "assumptions": ["No decision of the old chat matters"], "contradictsScenario": true, "standing": "wrong", "reason": "The question requires each valid decision, and the page list holds none of them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["The summary with the current pages"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The summary with the current pages\" can mean that the current list replaces the old one or that it is added to it. The added version has the same two-list problem as answer C, so the player must compare B with C to learn what B means.",
+      "recommendation": "Say in answer B that the current page list replaces the page list of the summary."
+    }
+  ],
+  "verdict": "reword"
+}

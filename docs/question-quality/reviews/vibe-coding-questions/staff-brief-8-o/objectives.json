@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "setup": "Two tables build a price label app with an AI tool. A customer wrote down each rule for a label, and she accepts every label that meets the rules. The tool can find a broken rule and correct it without help. Professional developers at table 1 must deliver tonight. Novices at table 2 have no customer and no deadline, and they want to practice code repair themselves. This fits a 2026 survey: novices came to such tools to learn and experiment, and professionals used them most at work.",
+      "question": "Who writes the correction after the tool finds a broken rule, so that each table gets what it came for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The people write it at table 1 and also at table 2"
+        },
+        {
+          "label": "B",
+          "text": "The tool writes it at table 1, and the people write it at table 2"
+        },
+        {
+          "label": "C",
+          "text": "The tool writes it at table 1 and also at table 2"
+        },
+        {
+          "label": "D",
+          "text": "The people write it at table 1, and the tool writes it at table 2"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose who writes the next instruction when the written goal is the same and the aims of the people differ.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a person practices a repair by doing it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sets the share of work of an AI tool by the goal of the people: a result or practice.",
+        "inferredConcept": "Automate a step when the result is the goal, and keep it manual when practice of that step is the goal.",
+        "selectedReason": "Table 1 needs a fast accepted result, and the tool can give it. Table 2 wants to do the repair, so the people must write it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The tool can find a broken rule and correct it without help",
+          "must deliver tonight",
+          "they want to practice code repair themselves"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

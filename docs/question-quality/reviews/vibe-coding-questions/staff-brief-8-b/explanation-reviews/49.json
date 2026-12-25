@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0w+XPeztSJ7f",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A source that records what people do cannot show that the habit gives a better result. For that, it must measure the result with and without the habit.",
+    "situation": "A manager reads that most of the large companies in a survey hold a short meeting each morning. She wants to make the meeting compulsory so that her projects finish earlier. The survey asked only about calendars. Half of her own teams already hold the meeting, and she has the finish dates of all teams.",
+    "action": "Do not use the survey as proof of earlier delivery. Compare the finish dates of her teams with and without the meeting before she makes a rule.",
+    "difference": "The task is a decision about a compulsory rule from data that she already has, and not the naming of a gap in a study of AI agents. The deciding fact is that the survey covers calendars while her own records hold the outcome.",
+    "stopsWhere": "It gives no advice when the question is about the habit itself, for example how many teams need a meeting room. Then a record of the habit is the correct evidence.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The study needs the quality under both ways of working\" is the marked record in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 13 and 99 developers, the claim of the colleague and the two trials of Dana are all displayed. The words about expertise come from the finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates a record of how people work from a record of how good the work becomes, and it connects the second one to the words \"better software\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"More answers, reasons or counts describe the same habit in more detail, and none of them compares results\" tells the player why a larger survey does not help.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It found that most kept control of the design and steered the agent with their expertise\" agrees with the claim. The rule about habits and results stands apart from it and is not presented as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2025, the 13 watched and 99 surveyed people, and the word \"experienced\" are all given. The unnamed models do not change the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask if a source measured the result that you want, or only the habit\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the study looked at \"how they work with agents\" and that Dana ran the trials on one chart.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that most developers kept control and does not say why they did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The general idea about records of work comes first, and the claim of the colleague about better software comes second. The study comes only in the third sentence.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a habit and a result decides if a manager can base a meeting rule on a calendar survey.", "suggestedFix": "" }
+  ]
+}

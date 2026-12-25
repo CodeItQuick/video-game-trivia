@@ -1,0 +1,100 @@
+{
+  "questionKey": "n2R+QLbTJQqP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "More than 900 programming students, and the programming students of the player.",
+      "inEvidence": "More than 900 CS1 students. \"Programming students, not non-programmers\".",
+      "standing": "match",
+      "explanation": "The scenario stays with students who learn to program, which is the group that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students turn a short written task into a prompt for an AI tool that sees only the prompt.",
+      "inEvidence": "Beginning coders wrote prompts for problems at their own level, in a course with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "The parking task is a small program, and the student must describe it in words, as in the course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The fault is a key detail that the student left out.",
+      "inEvidence": "\"the most common failure of more than 900 CS1 students was leaving out key details\"",
+      "standing": "match",
+      "explanation": "The correct prompt does not say from which moment the hours count for a longer stay, so the rule \"also when a car stays longer\" is missing. The other faulty prompts state a wrong rule instead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A missing detail makes the prompt fail.",
+      "inEvidence": "The failures of the students consisted mostly of missing key details.",
+      "standing": "match",
+      "explanation": "The omission is the fault of the prompt in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One course in 2026, with students and small programs.",
+      "inEvidence": "One 2026 course with GPT-4o mini, and a 2024 study with an older code model.",
+      "standing": "match",
+      "explanation": "The setup names the course, its year and the size of the programs. The name of the model does not change which prompt has an omission.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault \"that was most common in the 2026 course\".",
+      "inEvidence": "Moderate grade, and \"the most common failure\".",
+      "standing": "match",
+      "explanation": "The question reports the rank of the fault in one course, and it does not claim more.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"When a prompt failed, the most common cause was a key detail that the student left out.\"",
+      "inEvidence": "\"the most common failure ... was leaving out key details\"",
+      "severity": "none",
+      "explanation": "The word \"cause\" only names the type of fault that the course found in failed prompts. It adds no new causal relation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player sorts four given prompts by their fault.",
+      "inEvidence": "A frequency over the students of a course.",
+      "severity": "none",
+      "explanation": "The fault is visible in the text of the prompt, so no group result is used to predict one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The omission was \"the most common\" fault.",
+      "inEvidence": "\"the most common failure\"",
+      "severity": "none",
+      "explanation": "The rank is the same, and the question does not say that each failed prompt had this fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the fault in the prompt by a comparison with the task.",
+      "inEvidence": "A count of failure types in a course.",
+      "severity": "none",
+      "explanation": "The parking task itself shows what is missing. The frequency is not used as the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The question speaks of the 2026 course and of programming students.",
+      "inEvidence": "CS1 students with one model.",
+      "severity": "none",
+      "explanation": "The result is not extended to professionals or to people who cannot program.",
+      "suggestedFix": ""
+    }
+  ]
+}

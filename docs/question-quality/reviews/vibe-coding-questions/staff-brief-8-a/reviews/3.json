@@ -1,0 +1,43 @@
+{
+  "questionKey": "LJXtEF69Ealk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With one trial on two phones, which pair of entries gives an office count that differs from the expected one if the delivery, the sale or both get lost?",
+  "inferredObjective": "The player can design one end-to-end check whose result separates every failure from success and matches the real use.",
+  "givenInformation": ["Nobody knows if a change leaves a phone", "Eva will add deliveries on her phone", "Tom will enter sales on his phone", "Both phones show the same plant with a count of 20", "Only one check is possible", "The result is read on the office computer"],
+  "explanationOnly": ["Two phones that hold the same old count can overwrite each other's change"],
+  "selectedAnswer": "A",
+  "selectedReason": "Success gives 23. A lost delivery gives 18, a lost sale gives 25, and the loss of both gives 20. All differ from 23, and each person does the task of tomorrow on the correct phone.",
+  "confidence": 0.96,
+  "inferredConcept": "Choose test data so that each failure gives a visible result, and run the test along the path of real use.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Eva adds deliveries on her phone while Tom enters sales on his", "with a count of 20", "the loss of both"],
+  "assumedKnowledge": ["Opposite changes of equal size cancel out"],
+  "assumptions": [
+    { "text": "The stored count is 20 at the start, as both phones show.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A check must use the same phones and the same kinds of entry as the real work.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the arithmetic counts, and it does not matter who enters the sale.", "answer": "C", "removedByText": true, "resolvedBy": "The words that Tom enters sales on his phone, and 'in the work of tomorrow'." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each person makes a real entry, and the unequal amounts give a different total for each loss.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "The three losses give 18, 25 and 20, and none equals 23.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both phones take part and unequal amounts keep the losses apart.", "assumptions": ["A sale on Eva's phone stands for a delivery"], "contradictsScenario": true, "standing": "wrong", "reason": "No delivery is entered, so a fault in deliveries stays hidden.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It has a delivery and a sale, and the total 23 separates the losses.", "assumptions": ["The phone of Tom behaves like the phone of Eva"], "contradictsScenario": true, "standing": "wrong", "reason": "Tom's phone sends nothing, so a loss of his sales, or a clash of two phones, is not tested.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each person does the right kind of entry on the right phone.", "assumptions": ["Both entries are never lost together"], "contradictsScenario": true, "standing": "wrong", "reason": "If both entries are lost, the count stays 20, which is also the expected result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["in the work of tomorrow"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase 'in the work of tomorrow' stands at the end, after three kinds of loss, and it is not clear at once that it asks for a check with the same people and phones as tomorrow.",
+      "recommendation": "Say directly that the check must copy how Eva and Tom will work tomorrow."
+    }
+  ],
+  "verdict": "keep"
+}

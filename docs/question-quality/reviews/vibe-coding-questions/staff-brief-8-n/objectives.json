@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "setup": "In a 2023 study, ChatGPT solved about 75% of the small exercises at the first try. After failures, the researchers gave it feedback, and it solved 97% within seven attempts. You teach a course, and you ask ChatGPT for a small program of the same kind. Two repairs fail. After the second one, an error text names units.txt, a file that you did not know about. Your own guide suggests a stop after two failed repairs, and it permits exceptions.",
+      "question": "What do you do about a third repair by the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask again, because the AI gets there if you repeat the request often enough"
+        },
+        {
+          "label": "B",
+          "text": "Return to the first version, because the new error shows that the repair did harm"
+        },
+        {
+          "label": "C",
+          "text": "Ask again with the error text, because it is new feedback on a small exercise"
+        },
+        {
+          "label": "D",
+          "text": "Stop now, because two failures show that the AI cannot solve this exercise"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose between a stop and one more attempt by what the last attempt showed.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an error text can name the file that a program needs",
+          "a program can stop at a later step after a repair"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can decide if another AI repair is worthwhile from the presence of new information, and not from the count of attempts alone.",
+        "inferredConcept": "Continue a repair loop when a new attempt has new evidence, and stop when it only repeats the same input.",
+        "selectedReason": "The error text is information that the AI did not get before, the task is small, and the study shows success with feedback after more than two failures. The guide permits an exception for such a case.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "gave it feedback, and it solved 97% within seven attempts",
+          "a small program of the same kind",
+          "an error text names units.txt, a file that you did not know about",
+          "it permits exceptions"
+        ],
+        "assumedKnowledge": [
+          "An error text is useful feedback for a coding AI"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

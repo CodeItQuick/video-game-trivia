@@ -1,0 +1,100 @@
+{
+  "questionKey": "7WGKzPJn8Frn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Projects from six AI coding agents, and one member dashboard that an AI agent built.",
+      "inEvidence": "Generated projects in ProjDevBench with six agents, and a backend constraint study.",
+      "standing": "match",
+      "explanation": "The dashboard is one generated project that must keep records, so it is an example of the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Search, sorting and the member page work, but nobody entered or imported the twelve members.",
+      "inEvidence": "Projects pass basic functionality and fail deeper, in the data layer among other parts.",
+      "standing": "match",
+      "explanation": "The three passed checks are the basic functionality of the claim, and the state of the stored data is still unknown.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The dashboard saves an imported member and reads it again after a restart.",
+      "inEvidence": "Failures on the data layer. The claim does not list the kinds of data-layer defects.",
+      "standing": "match",
+      "explanation": "The setup defines the data layer as \"the part that saves and reads records\", and the correct answer tests exactly that. The claim does not say how often lost records were the defect, but the question does not say so either.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Basic functions work while the data layer can fail, so passed basic checks do not clear the data layer.",
+      "inEvidence": "\"pass basic functionality and fail on system design, the data layer and resource management\"",
+      "standing": "match",
+      "explanation": "The contrast between the two layers has the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the data layer is named as the weakness.",
+      "inEvidence": "System design and resource management also failed. Data-layer defects were the leading root cause in one study.",
+      "standing": "match",
+      "explanation": "The two omitted areas do not change which result is evidence about stored records. The question asks about the named weakness and not about the full quality of the dashboard.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The result \"would be evidence\" that the weakness is absent.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The word \"evidence\" claims support and not proof, which suits one test of one record.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ProjDevBench with six agents in 2026\". The design of \"the 2026 backend constraint study\" is not described further."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the weakness is given.",
+      "inEvidence": "Results of generated projects on checks.",
+      "severity": "none",
+      "explanation": "The setup reports what passed and what failed, and the question asks for a test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The dashboard may or may not have the weakness of the tested projects.",
+      "inEvidence": "A pattern over many generated projects.",
+      "severity": "none",
+      "explanation": "The question treats the weakness of this one dashboard as open, and asks for a result that would argue against it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"They failed on the data layer\".",
+      "inEvidence": "Generated projects \"fail on system design, the data layer and resource management\".",
+      "severity": "none",
+      "explanation": "The setup is as general as the claim, and it does not say that each project failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The team looks for a result that separates a sound dashboard from a weak one.",
+      "inEvidence": "Differences measured across benchmark projects.",
+      "severity": "none",
+      "explanation": "The benchmark only suggests where to look. The direct test of the dashboard decides.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding of six agents guides a check of a project from an unnamed agent.",
+      "inEvidence": "Six agents, plus a second study of backends.",
+      "severity": "none",
+      "explanation": "The setup gives the number of agents and the year, and it does not say that all agents have the weakness.",
+      "suggestedFix": ""
+    }
+  ]
+}

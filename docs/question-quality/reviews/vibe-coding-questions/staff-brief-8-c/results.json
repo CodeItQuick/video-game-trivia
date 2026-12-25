@@ -1,0 +1,881 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202710976",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:48:25.753Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 10,
+      "questionKey": "Mjkenuanq7kZ",
+      "tags": [
+        "Whole-App Generation",
+        "Hidden Repair Work"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how many checks behind the page can still pass",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question says \"will fail\""
+        },
+        {
+          "reading": "The question asks only what the lost message proves, without the assumed score",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question says \"Under these assumptions\""
+        }
+      ],
+      "inferredObjective": "The player can turn an overall quality ceiling and a perfect visible layer into a minimum number of faults in the hidden layer.",
+      "inferredConcept": "A good visible part uses up the passes of a capped total score, so the faults concentrate in the part that nobody sees.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "three for the page, and seven for the work behind it",
+        "passes all three page checks, and at most 60 percent of the ten",
+        "at least how many checks behind the page will fail"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "tags": [
+        "Builders & Skills",
+        "Missing Words"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The barrier is any earlier failure to be specific, so the request that admits an omission fits",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks which next request fits, and the text defines the barrier as a failure to use terms that the model can act on"
+        }
+      ],
+      "inferredObjective": "The player can recognize a request that depends on a private meaning of a word, and tell it from requests that state a rule.",
+      "inferredConcept": "A correction helps only when it states the hidden definition. A stronger form of the same ambiguous word does not.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "to say what they wanted in terms that the model can act on",
+        "For her, a repair is finished when the customer has paid"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 17,
+      "questionKey": "QU87UAIgmumk",
+      "tags": [
+        "Whole-App Generation",
+        "Clean for Each App"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The shared computer causes version conflicts, and he lists those apps too",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that he lists an app \"If a package is missing\", and a conflict is not a missing package"
+        }
+      ],
+      "inferredObjective": "The player can see that a shared environment that gains packages hides undeclared dependencies of later apps.",
+      "inferredConcept": "State that remains from an earlier test masks a fault in a later test, so each test needs isolation.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "many of them use the same packages",
+        "starts them in turn",
+        "installs the package for the whole computer",
+        "a clean environment of its own"
+      ],
+      "assumedKnowledge": [
+        "A package that is installed for the whole computer is available to each app on it"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "tags": [
+        "Checking Unread Code",
+        "Repair Time"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Eight models each answer 40 prompts, so there are 320 scripts",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says \"all 40 scripts\""
+        }
+      ],
+      "inferredObjective": "The player can select the rate of correct results, not the rate of files that load, to estimate the repair work.",
+      "inferredConcept": "A file that a program accepts is not a file with the right content, so acceptance does not reduce the expected correction work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "1 of 80 scripts was fully correct",
+        "Suppose that the share of fully correct scripts is the same as for that prompt",
+        "repairs each faulty script in one hour"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 21,
+      "questionKey": "zUNy8CbPzP55",
+      "tags": [
+        "Checking Unread Code",
+        "Cited Study"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The sentence that goes furthest from the literal acts of the analysts, such as weighing a delivery, is the overclaim",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the analysts compared results with values that they already knew, and a weighed delivery gives such a value"
+        }
+      ],
+      "inferredObjective": "The player can tell a description of what people did from a claim that one method works better than another.",
+      "inferredConcept": "A study that describes behavior does not show the relative effectiveness of that behavior.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "recorded how 22 analysts checked",
+        "says more than the study can show"
+      ],
+      "assumedKnowledge": [
+        "An observation of practice does not measure which practice works better"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 28,
+      "questionKey": "swxX/HLBSFhV",
+      "tags": [
+        "Prototype to Production",
+        "Old Records"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can check a storage decision against the age of the data that each user needs and the time that the user can wait.",
+      "inferredConcept": "Slow storage fits old data only when each person who needs that data can accept the delay.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "moves each repair older than one year to an archive",
+        "the archive needs twelve hours to return a repair"
+      ],
+      "assumedKnowledge": [
+        "A stopped fire truck needs a repair at once"
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 34,
+      "questionKey": "jl51MJzBtM4T",
+      "tags": [
+        "Whole-App Generation",
+        "Limited Tries"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The best plan delivers the most features for the festival",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for \"the best chance to start\", and the setup calls the clock and the photo page welcome extras"
+        }
+      ],
+      "inferredObjective": "The player can give a limited number of unreliable attempts to the one feature that the release needs, and keep optional work out of them.",
+      "inferredConcept": "When attempts are few and unreliable, spend each one on the critical item alone, because optional work uses attempts or adds ways to fail.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "cannot start without pairings for all boards",
+        "You have time for four tries",
+        "If any part of a try fails, you go back to the last version that worked",
+        "each addition has this chance in each try"
+      ],
+      "assumedKnowledge": [
+        "More independent tries raise the chance of at least one success, and joint success of several parts is less likely than success of one"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 41,
+      "questionKey": "+sjjf7kxyi6h",
+      "tags": [
+        "Iteration & Repair",
+        "Time and Prompts"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The claim needs absolute minutes, so the minutes of the wait are missing.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup gives the wait as a share of the time, and 'twice as much' is a ratio that needs no minutes."
+        }
+      ],
+      "inferredObjective": "The player sees that two percentages with different bases cannot be compared, and names the figure that puts both on the same base.",
+      "inferredConcept": "Two shares can be compared only when they have the same denominator.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "over 20% of the time",
+        "nearly 40% of the prompts",
+        "The repeats cost us twice as much time as the wait"
+      ],
+      "assumedKnowledge": [
+        "A share of a count does not convert to a share of time when the items take different times."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 45,
+      "questionKey": "Sr5V2J00LcZf",
+      "tags": [
+        "Prototype to Production",
+        "Parallel Run"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The best week is the earliest one, because errors show up sooner.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks for 'the fewest kinds of work untested', not for the earliest warning."
+        }
+      ],
+      "inferredObjective": "The player plans a short parallel run around the untested operations and not around the sales volume.",
+      "inferredConcept": "Spend limited test time on the kinds of operation that are not yet covered, not on more volume of a proven one.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Nobody has tried a delivery or the closing of a month in it",
+        "Deliveries come on 3, 17 and 31 March, and the shop closes the month on 31 March",
+        "for one week only"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 46,
+      "questionKey": "9QUWMa7UjwNq",
+      "tags": [
+        "Prototype to Production",
+        "Silent Faults"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a general trait of builders that explains the calm of the second one.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that most builders call their results 'fast but flawed', so general overtrust does not fit."
+        }
+      ],
+      "inferredObjective": "The player knows that the confidence of a builder is no evidence of quality, because a builder cannot worry about a silent fault that he did not see.",
+      "inferredConcept": "Self-reported confidence is not a measurement of quality.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "asks both builders if they worry",
+        "with no message"
+      ],
+      "assumedKnowledge": [
+        "A person reports worry only about problems that he noticed."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 52,
+      "questionKey": "BpdHVjrjQ0YW",
+      "tags": [
+        "Checking Unread Code",
+        "Confident Notes"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Test the script whose author is unsure and has the smallest number of matches.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that confidence did not go with the kind of check, and it asks for the weakest check."
+        }
+      ],
+      "inferredObjective": "The player ranks checks by the evidence that they give, and ignores the stated confidence and the raw count.",
+      "inferredConcept": "A check has value only when it can show a wrong result, whatever the confidence of the person.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "A script can run with no error and still give a wrong result",
+        "you want the one with the weakest check"
+      ],
+      "assumedKnowledge": [
+        "A match with an independent reference is evidence of a correct result."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 56,
+      "questionKey": "1ncFc92ywwAV",
+      "tags": [
+        "Iteration & Repair",
+        "New Error Text"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The adviser must apply the stop rule of the course.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the guide 'suggests' a stop and that 'you can allow an exception'."
+        }
+      ],
+      "inferredObjective": "The player decides on another AI attempt by the presence of new, specific feedback, and not by a fixed count.",
+      "inferredConcept": "Another attempt is worth its cost when it has new information, and not when it repeats the old request.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "After failures, the researchers gave it feedback",
+        "an error text names units.txt, a file that she did not know about",
+        "you can allow an exception"
+      ],
+      "assumedKnowledge": [
+        "An error text that names a cause is useful feedback for an AI tool."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 57,
+      "questionKey": "F3eAn584KO3a",
+      "tags": [
+        "Iteration & Repair",
+        "Backup Plan"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The working export is part of what the groups hand in, so somebody must write it.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the groups hand in 'a report with the 30 members', and not an export."
+        }
+      ],
+      "inferredObjective": "The player picks a manual fallback that meets the deadline, in place of more attempts at the automated way.",
+      "inferredConcept": "Near a deadline, a small manual task that surely works beats an automated way that keeps failing.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the 30 members that its app shows on the screen",
+        "people who never wrote code",
+        "Your plan must also work for groups that stop using AI"
+      ],
+      "assumedKnowledge": [
+        "To write and debug an export in one hour is hard for a person with no code experience."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "tags": [
+        "Builders & Skills",
+        "Two Aims"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Professionals are responsible for delivered code, so they write each correction themselves.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The customer 'accepts every label that meets the rules', the tool corrects 'without help', and the deadline is tonight."
+        }
+      ],
+      "inferredObjective": "The player sets the share of work of an AI tool by the goal of the people: a result or practice.",
+      "inferredConcept": "Automate a step when the result is the goal, and keep it manual when practice of that step is the goal.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The tool can find a broken rule and correct it without help",
+        "must deliver tonight",
+        "they want to practice code repair themselves"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The ratings hide different meanings of a nine, because the testers have different jobs.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that both groups 'rated such software alike', and that the capacity to check differed."
+        }
+      ],
+      "inferredObjective": "The player sees that a rating is worth only as much as the capacity of the tester to recognize the faults of that part.",
+      "inferredConcept": "A favorable review is weak evidence when the reviewer lacks the expertise to see the relevant fault.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "only the vet can judge how sick an animal is",
+        "the vet tests the storage and the developer tests the order",
+        "their capacity to check it differed"
+      ],
+      "assumedKnowledge": [
+        "A developer is the one of the two who knows how to find openly accessible data."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 81,
+      "questionKey": "e5gHXzsN5Q38",
+      "tags": [
+        "Prototype to Production",
+        "Leaving a Platform"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can say what a rehearsed exit from a vendor gives, and what it does not give, when the move does not happen.",
+      "inferredConcept": "A rehearsed exit plan keeps its value as an option, also when you do not use it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "In two days, a developer starts the app at another company and books a lesson there",
+        "He writes down each step",
+        "She deletes the app at the other company",
+        "stays on the platform"
+      ],
+      "assumedKnowledge": [
+        "An export is a snapshot and does not receive later data."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 83,
+      "questionKey": "YwdTl4gi8BCE",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can assign the work with hidden errors to the person whose computer science skill still matters with an AI tool.",
+      "inferredConcept": "Domain skill still predicts the quality of AI-assisted work, so put it where errors stay hidden.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Ines has the better results in computer science",
+        "achievement in computer science predicted success at such work, also between students with equal general reasoning",
+        "Nobody else checks the fees before December"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 86,
+      "questionKey": "dPJXi2wazjFT",
+      "tags": [
+        "Whole-App Generation",
+        "Inherited Code"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a trial on existing code measured the old functions and not the ability of the agent to build them.",
+      "inferredConcept": "A trial predicts only the task that it contains: a result that comes from inherited work is not evidence of the ability to make that work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "gave your old museum page the look of a picture",
+        "built a new page from a second picture, with no old code",
+        "The filters and the form passed nine of ten tests"
+      ],
+      "assumedKnowledge": [
+        "A change of the look normally leaves the existing functions in place."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 87,
+      "questionKey": "ANIX1TSzVmyK",
+      "tags": [
+        "Whole-App Generation",
+        "Equal Scores"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can say why a benchmark of single functions does not predict the quality of a complete app.",
+      "inferredConcept": "Tests of isolated parts do not reveal faults in the integration of the parts.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "short tasks that ask for one function",
+        "You run each of its functions alone, and each one gives the correct result"
+      ],
+      "assumedKnowledge": [
+        "Correct functions can still fail together, for example because of wrong calls, order or shared data."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 93,
+      "questionKey": "nJxy+Tut1MTR",
+      "tags": [
+        "Iteration & Repair",
+        "Checked Summary"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The rest of the summary contains the other valid decisions.",
+          "resolvedBy": "A sentence that says that the other lines of the summary are correct. The answer stays the same, because no other answer keeps more decisions without a conflict."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can prepare a clean handover for a new chat: replace stale facts, verify doubtful ones and leave no contradictions.",
+      "inferredConcept": "Correct and verify a handover at the source, so that the receiver gets one consistent version of the facts.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Your last new chat got two different page lists, and it built pages from both",
+        "You can still search the old chat",
+        "You have the current page list",
+        "which sees only what you paste"
+      ],
+      "assumedKnowledge": [
+        "A summary by an AI can contain a statement that nobody decided."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 96,
+      "questionKey": "FBxVXzEF1hy/",
+      "tags": [
+        "Iteration & Repair",
+        "Open Checks"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the point in agent work where an intention of a person disappears because no record holds it.",
+      "inferredConcept": "An intention that no record holds gets lost during an interruption.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The long waits were pauses of minutes between turns, when the user was idle",
+        "it writes what it changed in the project notes, and nobody else writes there",
+        "Nobody types a planned check into the chat either",
+        "An agent starts a turn only after a message"
+      ],
+      "assumedKnowledge": [
+        "People forget intentions during an interruption."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 98,
+      "questionKey": "HNXyeXjJ1Ar4",
+      "tags": [
+        "Prototype to Production",
+        "Example Text"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can predict that a placeholder satisfies an automatic check while the real result for users gets worse.",
+      "inferredConcept": "A check that measures presence and not quality can improve while the real outcome gets worse.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "70 got a useful text and 30 got none",
+        "gives each picture the text \"Describe this picture\"",
+        "Your checker counts the pictures without hidden text",
+        "skip the replacement for most pictures"
+      ],
+      "assumedKnowledge": [
+        "The words \"Describe this picture\" do not help a blind visitor."
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

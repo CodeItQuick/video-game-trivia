@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "setup": "In a 2023 study, ChatGPT solved about 75% of the small exercises at the first try. After failures, the researchers gave it feedback, and it solved 97% within seven attempts. You teach a course, and you ask ChatGPT for a small program of the same kind. Two repairs fail. After the second one, an error text names units.txt, a file that you did not know about. Your own guide suggests a stop after two failed repairs, and it permits exceptions.",
+      "question": "What do you do about a third repair by the AI?",
+      "correctAnswer": "Ask again with the error text, because it is new feedback on a small exercise",
+      "wrongAnswers": [
+        "Stop now, because two failures show that the AI cannot solve this exercise",
+        "Ask again, because the AI gets there if you repeat the request often enough",
+        "Return to the first version, because the new error shows that the repair did harm"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-90",
+          "claim": "On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts",
+          "grade": "moderate",
+          "boundary": "Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`)"
+        }
+      ]
+    }
+  ]
+}

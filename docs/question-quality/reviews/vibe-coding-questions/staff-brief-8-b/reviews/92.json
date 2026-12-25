@@ -1,0 +1,40 @@
+{
+  "questionKey": "Trpg8FLaa615",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two families of four, one per region, both see a rate of 20%. Which one defect in the rate lookup produces both displayed values?",
+  "inferredObjective": "The player can test candidate faults against two observed intermediate values and a table of correct values.",
+  "givenInformation": [
+    "North rates: 20% for three people, 30% for four.",
+    "South rates: 10% for three people, 20% for four.",
+    "The added line shows the rate that the page uses.",
+    "Both families of four see 20%."
+  ],
+  "explanationOnly": ["The page calculates rent grants.", "The rate is multiplied by the income."],
+  "selectedAnswer": "D",
+  "selectedReason": "The South rate for four people is 20%. If the page treats each family as a South family, both families see 20%.",
+  "confidence": 0.98,
+  "inferredConcept": "A correct diagnosis must explain all the observations, including the case that looks right.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["In the South they are 10% for three people and 20% for four", "A family of four in the North sees 20%", "A family of four in the South also sees 20%"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The displayed rate is the rate that the lookup returned.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One fault causes both values.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the North family has a wrong rate, so a fault that explains that family alone is enough.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for the \"single fault\" that explains the rates that \"both families see\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The North family sees 20%, which is exactly the North rate for three people.", "assumptions": ["The error applies only to the North family"], "contradictsScenario": true, "standing": "wrong", "reason": "The same fault gives the South family 10%, but it sees 20%.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The North family sees the South rate for four, which a swap explains.", "assumptions": ["The South family is not affected by the swap"], "contradictsScenario": true, "standing": "wrong", "reason": "A swap gives the South family 30%, but it sees 20%.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The grant is a product, so a wrong grant can come from the income.", "assumptions": ["The rate line is correct for both families"], "contradictsScenario": true, "standing": "wrong", "reason": "The correct North rate for four is 30%, so the displayed rate is already wrong before the income matters.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With the region fixed to the South, each family of four gets 20%.", "assumptions": ["The family size is read correctly"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fault that gives 20% in both cases.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

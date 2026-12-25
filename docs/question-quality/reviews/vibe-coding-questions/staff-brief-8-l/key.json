@@ -1,0 +1,175 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798203539303",
+  "questions": [
+    {
+      "position": 62,
+      "questionKey": "rP3ONM9jYAao",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Upkeep"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a report about a fast build as no evidence about the upkeep of the app.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff-level developer",
+        "requiredKnowledge": [
+          "an app that people use for years needs repairs and changes"
+        ],
+        "essentialContext": [
+          "Decisive clue: the report ends when the app met its eight requirements",
+          "the hospice needs the planner for three years, and the builder moves away after two days",
+          "the clinician had little coding experience and needed about 13 hours"
+        ],
+        "misconceptionTested": "a tool that was built quickly and well is also covered for the years after it",
+        "evidenceClaimIds": [
+          "vibe_coding-31"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A success story comes from a skilled builder.",
+            "whyPlausible": "The code skill of the driver does look like the largest risk of the plan.",
+            "whyIncorrect": "The clinician in the report also had little coding experience.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two days are far less time than a reported build needs.",
+            "whyPlausible": "Two days are a short time for an app that forty people use.",
+            "whyIncorrect": "The report names about 13 hours, and that fits into two long days.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A report by the builder holds no check at all.",
+            "whyPlausible": "The builder did the check, so it is weaker than a check by another person.",
+            "whyIncorrect": "The report says that the app met all eight requirements.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Swapped Checks"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a missed fault as a part that went to a tester who could not recognize it.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a fault in the storage of data does not always show on a page"
+        ],
+        "essentialContext": [
+          "Decisive clue: the vet cannot program, and a developer finds the fault in ten minutes",
+          "the vet tested the storage for a full day",
+          "her first rule says that no stranger can see a number",
+          "in the survey, non-coders and developers gave similar ratings and had different capacity to check"
+        ],
+        "misconceptionTested": "a high rating after a long and careful test shows that a part is good",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More time shows a fault to any tester.",
+            "whyPlausible": "A short test does miss many faults.",
+            "whyIncorrect": "She had a full day, and the developer needed ten minutes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A missed fault always lies outside the tested part.",
+            "whyPlausible": "Faults do often hide between the parts of an app.",
+            "whyIncorrect": "The developer found the fault in the storage, and that is the part that she tested.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A tester who gives a high rating does not care about the fault.",
+            "whyPlausible": "People do give one fault different weight.",
+            "whyIncorrect": "Her first written rule forbids exactly this fault.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Clear but Wrong"
+      ],
+      "intent": {
+        "learningObjective": "Choose the repair by checking the explanation of an AI against the request.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an AI can give a wrong reason in clear words",
+          "code can fail to do what the request says"
+        ],
+        "essentialContext": [
+          "Decisive clue: the request gives the discount for a valid card number, and Mia entered one",
+          "the page knows only the card number",
+          "the AI blames a missing rule for members",
+          "you can edit the code by hand"
+        ],
+        "misconceptionTested": "a clear explanation names the part that is wrong",
+        "evidenceClaimIds": [
+          "vibe_coding-23"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The AI knows best what the request lacks.",
+            "whyPlausible": "The explanation is clear, and a missing rule is a common cause of a wrong result.",
+            "whyIncorrect": "The request already covers Mia through her card number, and the page cannot see who is a member.",
+            "evidenceClaimId": "vibe_coding-30"
+          },
+          {
+            "optionId": "b",
+            "misconception": "The membership of Mia decides her price.",
+            "whyPlausible": "The museum owns the rules, and a question to the owner is often a good step.",
+            "whyIncorrect": "The rule depends on a valid card number, and Mia has one. No decision about members is open.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An explanation from the AI in plain words is enough to repair a fault.",
+            "whyPlausible": "More detail does help an AI to give a more exact answer.",
+            "whyIncorrect": "The first explanation changed nothing on the page, and a second one does not change it either.",
+            "evidenceClaimId": "vibe_coding-28"
+          }
+        ]
+      }
+    }
+  ]
+}

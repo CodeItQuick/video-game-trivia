@@ -1,0 +1,97 @@
+{
+  "questionKey": "IMTwhJElAfnp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Club members who build board games from prompts.",
+      "inEvidence": "Vibe coders in 101 practitioner sources, students in a think-aloud study, and people at a hackathon.",
+      "standing": "match",
+      "explanation": "The members build software from prompts, as the people in the claim do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders hand over a game that starts and takes turns, after a check by play.",
+      "inEvidence": "Builders 'mostly verify by running the app'.",
+      "standing": "match",
+      "explanation": "To play a game that you built is to run the app, so the habit is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The rules that a builder never saw at work.",
+      "inEvidence": "The ways in which builders check: a run of the app, skipped quality assurance, or checks by the AI.",
+      "standing": "match",
+      "explanation": "The claim does not measure unseen rules. The question derives them from the scenario: if play is the only check, the length of the longest game shows which late rules came up.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check by running leaves parts of the app unchecked.",
+      "inEvidence": "Verification is mostly by running, and other quality assurance is often skipped.",
+      "standing": "match",
+      "explanation": "The question treats the habit as an incomplete check, which agrees with the skipped quality assurance in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a 2025 review of 101 sources and says that the user expects the same habits in the club.",
+      "inEvidence": "A grey literature review of practitioner sources, with models not named.",
+      "standing": "match",
+      "explanation": "The setup does not say that the sources are grey literature. That limit does not change which question shows the untested rules.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Mostly checked', 'often skipped' and 'you expect'.",
+      "inEvidence": "'mostly verify by running' and 'often skipped', with a moderate grade.",
+      "standing": "match",
+      "explanation": "The setup keeps the frequency words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup lists habits and names no effect that the review found.",
+      "inEvidence": "A description of how builders verify.",
+      "severity": "none",
+      "explanation": "The step from a short game to an unseen rule is logic in the scenario and is not presented as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each builder gets a question about the longest game.",
+      "inEvidence": "Habits that are common among vibe coders.",
+      "severity": "none",
+      "explanation": "The user asks each builder and does not assume an answer for one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'You expect the same habits'.",
+      "inEvidence": "Habits reported with 'mostly' and 'often'.",
+      "severity": "none",
+      "explanation": "An expectation is weaker than a statement that every member works in this way.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No game has a known fault.",
+      "inEvidence": "Reports about people, with no scored systems.",
+      "severity": "none",
+      "explanation": "The question looks for untested rules and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Hobby builders in a club, with no tool named.",
+      "inEvidence": "Practitioner sources and students, with models not named.",
+      "severity": "none",
+      "explanation": "The club is near to the studied builders, and nothing is said about professional teams or enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

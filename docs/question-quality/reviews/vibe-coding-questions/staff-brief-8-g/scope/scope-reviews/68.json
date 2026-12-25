@@ -1,0 +1,100 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vet who does not write code for a living and a developer, who build an app with an AI tool.",
+      "inEvidence": "Non-coders, novices and professional developers in a survey of 162 vibe coders, plus students in a think-aloud study.",
+      "standing": "match",
+      "explanation": "The pair is one case of the non-coder and the professional developer that the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person rates one part of AI-built software after a day of tests, and the parts need different knowledge.",
+      "inEvidence": "People with different experience judged and checked vibe-coded software.",
+      "standing": "match",
+      "explanation": "The vet with the phone storage is the studied situation. The developer with the animal order is not, but the setup gives that fact itself ('only the vet can judge how sick an animal is') and says that the survey 'did not study knowledge of animals'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Equal ratings of nine of ten, and the ability to recognize a fault.",
+      "inEvidence": "Perceived quality, and the capacity to evaluate, debug and verify.",
+      "standing": "match",
+      "explanation": "The ratings stand for perceived quality, and the recognition of a fault is part of the capacity to evaluate and verify.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Similar ratings can hide a difference in who can see the faults.",
+      "inEvidence": "Quality is perceived 'similarly', but the capacity to evaluate 'differs with experience'.",
+      "standing": "match",
+      "explanation": "The answer uses the same contrast between the rating and the capacity to check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states that the survey did not cover knowledge of animals.",
+      "inEvidence": "One survey of 162 vibe coders and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The one limit that touches the answer, that experience in the claim is not knowledge of a trade, is told to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks what 'best explains' the two ratings and the two faults.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best explanation among four, and the facts of the case carry most of it. That is not more certain than a moderate grade permits.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The split of the test work explains why the faults were not seen.",
+      "inEvidence": "Capacity to evaluate differs with experience, from a survey and a think-aloud study.",
+      "severity": "none",
+      "explanation": "The setup reports the survey as a finding ('rated such software alike, but their capacity to check it differed'). The explanation of the case comes from the facts of the case and is asked as the best one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One vet and one developer each missed a fault.",
+      "inEvidence": "Differences between groups of people.",
+      "severity": "none",
+      "explanation": "The question asks for the most fitting explanation. It does not say that every non-coder misses such a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Two high ratings came with two missed faults in this case.",
+      "inEvidence": "Similar perception and different capacity, with no rate given.",
+      "severity": "none",
+      "explanation": "The missed faults are events of the scenario. No rule says that such ratings always hide faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains why two testers missed faults, not why an AI system failed a task.",
+      "inEvidence": "No benchmark or corpus score is in the claim.",
+      "severity": "none",
+      "explanation": "The claim holds survey and think-aloud results about people, and 'best explains' asks for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Attributes the finding to 'non-coders and professional developers' in one 2026 survey.",
+      "inEvidence": "The claim names the same groups. The student study on Replit is additional support.",
+      "severity": "none",
+      "explanation": "The setup keeps the groups of the claim and does not present the student result as a result about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "fbu37vyEGlGS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a request with no usable rule from requests that state one. The written objective names the forgotten rule as the contrast, and the answer with \"I forgot to write that\" tests it. The player shows where the idea of the barrier applies, so conceptual understanding fits. The setup defines the barrier and the owner's rule, and the player must still see that \"really finished\" does not state that rule.",
+  "flags": []
+}

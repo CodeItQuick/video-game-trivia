@@ -1,0 +1,7 @@
+{
+  "questionKey": "GIS/B3PGc8Ae",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a trait that the failed files share from the proven cause of the failure. The reviewer speaks of a guess in a bug report, which is the form that the idea takes here. The question asks for the limit of what a shared trait shows, so conceptual-understanding fits. The setup lists the color and the page count but does not say that they weaken the message, so the player must make that step.",
+  "flags": []
+}

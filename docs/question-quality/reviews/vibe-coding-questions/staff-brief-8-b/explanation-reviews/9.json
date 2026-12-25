@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xo5lNuie5Quf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An omission hides behind correct sentences, so test a text with one concrete case and see if the text alone allows only one result.",
+    "situation": "A team writes an on-call handover note: \"Restart the queue worker if it stops. Call the database team if the disk is full.\" Each sentence is true. Last week the worker stopped because the disk was full.",
+    "action": "Take last week's case through the note. The note allows a restart, a call or both, so it leaves out what to do when the two events occur together. Add that before the handover.",
+    "difference": "The task is to check a handover note for people, not to classify the fault of a student prompt. The deciding fact is an overlap of two events, not a free period in a price rule.",
+    "stopsWhere": "One case finds only the gaps that it touches. A note can give one result for the chosen case and still omit a rule for another, and the principle does not say which case to choose.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the prompt about stays of up to 20 minutes \"never says what happens to those minutes in a longer stay\", which is the omission that the question asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each prompt is identified by words that the player sees, such as \"full hour\" and \"since arrival\". The 70-minute car is a worked example of the displayed tariff.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the effect of the gap: a stay of 70 minutes \"costs $3 or $6, and both amounts follow the prompt\". Both amounts are correct for the two readings.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The \"since arrival\" prompt looks almost the same as the marked one. The text says that it names the detail and gets it wrong, \"which is another fault\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "One sentence reports the course result, and it matches the claim about more than 900 beginners. The parking analysis and the advice stand apart from it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the model GPT-4o mini, the year and first-year programming students, and it says that the course \"did not study people who build whole apps\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a usable check: take one case from the task and \"see if the prompt alone gives only one amount for it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule that the minutes stay free for a longer stay is in the quoted task. The explanation adds only a calculation, not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the students left out details. The remark that an omission is hard to see is a general idea, and it is not offered as the cause of the course result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with why an omission is hard to see, and then gives the deciding rule: \"The task keeps the first 20 minutes free for a car that stays longer.\"", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test with one concrete case also exposes a gap in an on-call note, where two events overlap.", "suggestedFix": "" }
+  ]
+}

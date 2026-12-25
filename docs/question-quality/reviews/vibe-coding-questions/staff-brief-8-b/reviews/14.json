@@ -1,0 +1,97 @@
+{
+  "questionKey": "mYrzaIFg22dP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Of 200 Chinese requests, 40 are incomplete and always fail. From the English success rate and the minimum loss for Chinese, what is the upper limit of correct results to expect?",
+  "inferredObjective": "The player can combine a loss from missing content with a relative loss from the language, and apply each one to the right base.",
+  "givenInformation": [
+    "Each model solved at least 13% fewer small tasks with Chinese instructions than with English ones.",
+    "Your model solves half of the small tasks with complete English requests.",
+    "There are 200 Chinese requests for similar tasks.",
+    "40 of them lack a condition and give wrong results in any language."
+  ],
+  "explanationOnly": [
+    "The year of the test and the number of models.",
+    "The reason for which the colleague left out the condition."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "160 requests are complete. Half of them is 80 in English, and at least 13% fewer leaves at most 69.6, so about 70.",
+  "confidence": 0.96,
+  "inferredConcept": "Independent causes of failure reduce a yield in sequence, each on the items that remain.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "at least 13% fewer small tasks",
+    "it solves half of your small tasks",
+    "Those 40 give wrong results in any language"
+  ],
+  "assumedKnowledge": [
+    "\"13% fewer\" is a relative reduction, not 13 percentage points."
+  ],
+  "assumptions": [
+    {
+      "text": "The loss of the test carries over to your similar small tasks.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 160 other requests are complete.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "160 complete requests at a success rate of one half give 80.",
+      "assumptions": ["The Chinese language itself costs nothing."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each of the nine models lost at least 13% with Chinese, and yours is one of them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Half of 200 less 13% gives 87, and the 40 bad requests then come off.",
+      "assumptions": ["All 40 bad requests were among the 87 successes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "About half of the 40 were failures already, so this subtracts them from the wrong base.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "200 requests at one half, less 13%, give 87.",
+      "assumptions": ["The 40 incomplete requests can still succeed."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that those 40 give wrong results in any language.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "160 x 0.5 x 0.87 is 69.6, and 13% is the smallest loss, so this is the limit.",
+      "assumptions": ["The loss is relative to the English count."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses each stated fact once and on the correct base.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "highest",
+      "decidedBy": "The smallest possible loss, from the words \"at least 13% fewer\".",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

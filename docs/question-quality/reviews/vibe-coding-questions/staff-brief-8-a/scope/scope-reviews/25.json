@@ -1,0 +1,97 @@
+{
+  "questionKey": "zg0Iy2XVyC79",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 small beginner exercises of the same kind, with the same tool as in the 2022 study.",
+      "inEvidence": "Copilot on 166 CS1 problems, 'Codex-based Copilot in 2022'.",
+      "standing": "match",
+      "explanation": "'Of the same kind with the same tool' holds the exercises and the tool constant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One first try, and then a rewording 'in the same way' as the researchers.",
+      "inEvidence": "The researchers made natural-language changes to the requests that failed.",
+      "standing": "match",
+      "explanation": "The setup copies the two steps of the study and says that the researchers did the rewording.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of exercises that are still unsolved after the rewording.",
+      "inEvidence": "'about half of 166 CS1 problems first time and 60 percent of the rest'.",
+      "standing": "match",
+      "explanation": "Half of 100 leaves 50, and 60 percent of these are solved, so about 20 stay unsolved.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Rewording lowers the number of failures from about 50 to about 20.",
+      "inEvidence": "Rewording 'recovers most first-attempt failures'.",
+      "standing": "match",
+      "explanation": "Both show that a reworded request recovers the larger part of the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states the year, the small beginner exercises and the rewording by researchers.",
+      "inEvidence": "'the gain holds for small exercises, not for whole apps or complex web tasks'.",
+      "standing": "match",
+      "explanation": "The words 'small beginner exercises' keep the player away from whole apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'For about how many' do you 'plan', answered with 'About 20'.",
+      "inEvidence": "Moderate grade, with one measured rate for each step.",
+      "standing": "match",
+      "explanation": "An estimate for a plan fits the measured rates.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The tool solved 60% of the failed exercises after the researchers reworded the requests.",
+      "inEvidence": "The researchers changed the requests and scored the tool again.",
+      "severity": "none",
+      "explanation": "The setup reports the sequence that the claim reports, and adds no stronger causal words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected count over 100 exercises.",
+      "inEvidence": "Rates over 166 problems.",
+      "severity": "none",
+      "explanation": "The answer does not say which exercise stays unsolved.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player plans for 'about' 20 exercises.",
+      "inEvidence": "About half, then 60 percent.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the answer is the expected value of the two rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The user collects input numbers and expected totals for the wrong programs.",
+      "inEvidence": "Solve rates only.",
+      "severity": "none",
+      "explanation": "No reason for a wrong total is taken from the rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The same tool and the same kind of exercise as in 2022.",
+      "inEvidence": "One tool of 2022 on CS1 problems.",
+      "severity": "none",
+      "explanation": "The scenario does not extend the rates to another tool or to larger work.",
+      "suggestedFix": ""
+    }
+  ]
+}

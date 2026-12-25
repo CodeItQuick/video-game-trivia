@@ -1,0 +1,38 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', with '68.3 percent of artifacts ran out of the box in a clean environment'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "claimIds": [
+        "vibe_coding-90"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Systems scored on fixed sets: 'Copilot solved about half of 166 CS1 problems first time' and 'ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

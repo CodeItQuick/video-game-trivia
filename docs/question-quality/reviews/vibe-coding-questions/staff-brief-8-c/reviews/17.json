@@ -1,0 +1,61 @@
+{
+  "questionKey": "QU87UAIgmumk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The owner starts 30 apps one after another on one computer and installs missing packages globally as he goes. Compared with a test that gives each app its own clean environment, does his list of faulty apps get longer, shorter or stay the same?",
+  "inferredObjective": "The player can see that a shared environment that gains packages hides undeclared dependencies of later apps.",
+  "givenInformation": [
+    "Many of the 30 apps use the same packages",
+    "The apps start in turn on one computer that is empty at first",
+    "A missing package puts the app on the list, and the package is installed for the whole computer",
+    "The study gave each app a clean environment of its own",
+    "His apps have the same kinds of faults as those of the study"
+  ],
+  "explanationOnly": [
+    "About a third of the 300 apps failed",
+    "Missing packages or settings caused half of the failures"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "After the first app that lacks a package, that package is present for all later apps. A later app with the same fault starts and never reaches the list.",
+  "confidence": 0.97,
+  "inferredConcept": "State that remains from an earlier test masks a fault in a later test, so each test needs isolation.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "many of them use the same packages",
+    "starts them in turn",
+    "installs the package for the whole computer",
+    "a clean environment of its own"
+  ],
+  "assumedKnowledge": [
+    "A package that is installed for the whole computer is available to each app on it"
+  ],
+  "assumptions": [
+    { "text": "At least two apps lack the same package", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app finds a package that is installed for the whole computer", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The shared computer causes version conflicts, and he lists those apps too", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that he lists an app \"If a package is missing\", and a conflict is not a missing package" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Apps on one computer can need different versions of a package, so sharing adds failures that isolation prevents.", "assumptions": ["Conflicts are frequent", "He lists an app with a conflict"], "contradictsScenario": true, "standing": "wrong", "reason": "His rule puts only apps with a missing package on the list, and the global installs reduce that number.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each repair of the computer also repairs it for the apps that come later, so their faults stay invisible.", "assumptions": ["Apps share missing packages"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives the order, the global install and the shared packages, and together they hide later faults.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An empty computer is a clean environment, which is what the study used.", "assumptions": ["The computer stays clean during the work"], "contradictsScenario": true, "standing": "wrong", "reason": "The computer is clean only for the first app, because he installs packages during the series.", "resolvedBy": "" },
+    { "answer": "D", "argument": "He is careful and writes down each app that stops, so he misses nothing.", "assumptions": ["Each faulty app stops on his computer"], "contradictsScenario": true, "standing": "wrong", "reason": "An app whose missing package is already installed does not stop, so careful notes do not show its fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The effect of the global installs on later apps that share packages", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"About a third failed, and missing packages or settings caused half of the failures\" gives two rates that the direction of the difference does not need.",
+      "recommendation": "Say only that missing packages were a frequent cause of failure in the study."
+    }
+  ],
+  "verdict": "keep"
+}

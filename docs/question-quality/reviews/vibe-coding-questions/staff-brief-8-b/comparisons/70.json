@@ -1,0 +1,7 @@
+{
+  "questionKey": "TBX/oMmmR04f",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates a version that works from one whose fault nobody reported. The reviewer states the same idea and adds the wider point that a finding needs its conditions. The text tests it with \"nobody reported a fault for a year\" against the swap that also fails in version 6. Evidence interpretation also fits, because the player says why a result does not support a plan, but the limit of the idea \"stable\" makes conceptual understanding fit too.",
+  "flags": []
+}

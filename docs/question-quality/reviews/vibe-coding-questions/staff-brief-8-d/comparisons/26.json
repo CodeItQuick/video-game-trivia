@@ -1,0 +1,7 @@
+{
+  "questionKey": "6fno4a45h8Oa",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a fault that appears only when two people use the steps together, and the reviewer names state that two users wrongly share. Both describe the same fault and the same task, which is to trace the mixed steps of Ana and Ben. The question asks \"Which fault\" and offers four faults, so diagnosis fits. The setup does not state the shared name, and each other fault predicts a different list, so the player must reason.",
+  "flags": []
+}

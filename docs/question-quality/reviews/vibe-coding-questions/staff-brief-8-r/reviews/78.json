@@ -1,0 +1,116 @@
+{
+  "questionKey": "zWB/QkkWFwKl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A ticket page must give 10 percent off to anyone with a valid card number. Mia enters a valid number and pays full price. The AI blames a missing rule for members. Which next step makes the page charge Mia correctly?",
+  "inferredObjective": "The player can test an AI explanation against the request and the known facts, see that it does not explain the fault, and repair the code instead of the request.",
+  "givenInformation": [
+    "The player can edit the page code by hand.",
+    "The request gives 10 percent off to a visitor with a valid card number.",
+    "The page knows only the card number about a visitor.",
+    "Mia is a member and enters a valid number.",
+    "The page charges Mia the full price.",
+    "The AI says that the cause is a missing rule for members."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The existing rule already covers Mia, because her number is valid. The page cannot know that she is a member, so membership cannot cause the full price. The request is right and the code does not follow it, so the code needs the correction.",
+  "confidence": 0.95,
+  "inferredConcept": "A clear explanation from a tool is a claim to compare with the evidence. When the specification already covers the case, the fault is in the implementation.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "A visitor with a valid card number pays 10 percent less.",
+    "The number is all that the page knows about a visitor.",
+    "She enters a valid number, and the page still charges the full price."
+  ],
+  "assumedKnowledge": [
+    "Generated code can fail to follow a correct request."
+  ],
+  "assumptions": [
+    {
+      "text": "The number that Mia enters is valid.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page has no data about membership.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The right price is the price that the request gives for a valid number.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI can give a fluent explanation of a fault that is false.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Members are a separate group whose price the request does not settle, so the right price for Mia is unknown.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"A visitor with a valid card number pays 10 percent less\" cover every visitor with a valid number, and Mia enters one."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The concrete number lets the AI trace the exact case and perhaps find a better cause than its first one.",
+      "assumptions": [
+        "A second explanation leads to a correction later."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Another explanation changes nothing on the page, so Mia still pays the full price. The facts already show that the code breaks the rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The AI names a gap in the request, and a complete request is a better base for the next build.",
+      "assumptions": [
+        "The page can tell that a visitor is a member.",
+        "The missing rule causes the full price."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page knows only the number, so it cannot apply a rule for members. The rule that covers Mia already exists. A new build can remove the fault only by luck.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The museum owns its prices, so a check with it prevents an invented rule for members.",
+      "assumptions": [
+        "The request leaves the price of Mia open."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request already gives the discount to each visitor with a valid number. The answer of the museum does not repair the code that ignores the rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The input meets the condition of the rule and the output breaks the rule. The fault is thus in the code that handles a valid number, and the player can edit that code.",
+      "assumptions": [
+        "The number is valid, as the setup says."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that acts on the step that fails, and the request needs no change.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

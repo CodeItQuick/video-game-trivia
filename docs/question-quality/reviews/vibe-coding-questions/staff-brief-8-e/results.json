@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202734351",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:47:47.136Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 99,
+      "questionKey": "VFVqHTfr7FZo",
+      "tags": [
+        "Prototype to Production",
+        "Reading in the Sun"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The team did its work in the morning, so the test did not have the strong light of noon.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"At noon, they stand in the same sunny street\" place the reading in the drivers' light. Only the typing was in the morning."
+        }
+      ],
+      "inferredObjective": "The player can compare a usability test with the real use, and can see that testers who entered the test data already know what the screen says.",
+      "inferredConcept": "A test of whether people can read or understand something is not valid when the testers already know the content, because prior knowledge hides the defect.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "In the morning, the team types ten addresses into the app",
+        "The drivers and the office team have equally good eyes",
+        "borrows the phones of the drivers",
+        "At noon, they stand in the same sunny street"
+      ],
+      "assumedKnowledge": [
+        "A person reads a hard-to-see text more easily when the person already knows what it says."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

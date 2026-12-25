@@ -1,0 +1,39 @@
+{
+  "questionKey": "FRkzA04/LDMx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With eight AI requests for a simple pairing page and a six-step ranking page with a hidden calculation, how do you divide the requests so that no error reaches the contest?",
+  "inferredObjective": "The player gives small, checked steps to the work where an error is hidden and costly, and one request to the work where an error is visible.",
+  "givenInformation": [
+    "There is time for eight requests",
+    "The pairs page has one task and shows its input and its result on one screen",
+    "The places page has six steps and prints only the final places",
+    "Each step can be worked out by hand for a few couples",
+    "The jury announces the places directly from the page"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "One look at the screen verifies the pairs. The six ranking steps hide their errors, so each one needs its own request and hand check, and seven requests cover them.",
+  "confidence": 0.93,
+  "inferredConcept": "Match the size of a step to the visibility and the cost of its errors",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["shows both on one screen", "The other page has six steps", "prints only the places", "You can work out each step by hand for a few couples"],
+  "assumedKnowledge": ["An error in the middle of a calculation is hard to see in the final result"],
+  "assumptions": [
+    { "text": "A person can see a wrong pair on the pairs page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An AI tool usually builds a one-step random pairing in one request", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Wrong pairs stop the contest at its start, so the pairs get the most care.", "assumptions": ["The pairs have several steps"], "contradictsScenario": true, "standing": "wrong", "reason": "The pairs page does one simple task, and two requests leave six hidden steps without separate checks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both pages matter, and a check after each request catches errors early.", "assumptions": ["Both pages need equal care"], "contradictsScenario": true, "standing": "wrong", "reason": "Four requests do not cover six steps one by one, and the pairs do not need four.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI can write all six steps at once, and seven of the requests still go to the places in total.", "assumptions": ["A wrong place looks wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The page prints only the places, so a wrong place looks like a right one and starts no repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The visible page needs one request, and each hidden step gets a request with a hand check, with one in reserve.", "assumptions": ["Each step is checked by hand"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only split that covers all six hidden steps separately.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

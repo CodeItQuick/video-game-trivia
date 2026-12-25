@@ -1,0 +1,120 @@
+{
+  "questionKey": "v/X94kcmsJLO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two people with different expertise each tested one half of an app and scored it nine of ten, although each half had a grave fault that was present all day. Why did the scores not show the faults?",
+  "inferredObjective": "A player who answers correctly can see that a test assignment put each part in front of a person who lacks the knowledge to notice its faults.",
+  "givenInformation": [
+    "One part orders sick animals and the other part stores phone numbers.",
+    "Only the vet can judge how sick an animal is.",
+    "The vet tested the storage and the developer tested the order.",
+    "Each test took a full day, and both scores were nine of ten.",
+    "During the whole day a dying cow stood last and strangers could open the numbers."
+  ],
+  "explanationOnly": [
+    "The 2026 survey found like ratings from non-coders and professional developers, with a different capacity to check.",
+    "The survey did not study knowledge of animals."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The order fault needs the judgment of the vet, but the developer tested the order. The open phone numbers are a security fault that a developer knows how to find, but the vet tested the storage. A swap of the two testers puts each fault in front of a person who can see it.",
+  "confidence": 0.96,
+  "inferredConcept": "A rating is evidence of quality only when the rater has the expertise to detect the faults of the thing that is rated.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Only the vet can judge how sick an animal is",
+    "The vet tests the storage and the developer tests the order"
+  ],
+  "assumedKnowledge": [
+    "A developer is more able than a vet to find that stored data is open to strangers."
+  ],
+  "assumptions": [
+    {
+      "text": "The developer cannot see that the dying cow is in the wrong place.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "Only the vet can judge how sick an animal is"
+    },
+    {
+      "text": "A developer can recognize open access to stored data, and a vet usually does not look for it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks why the two numbers are alike, so the scale of each tester is the topic.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks why high ratings came with \"two serious faults\", so the missed faults are the topic."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The parts were assigned crosswise. The person who can judge sickness never tested the order, and the person who knows data access never tested the storage.",
+      "assumptions": [
+        "The developer can recognize the open storage."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It accounts for both missed faults with the stated assignment and the stated limit on who can judge sickness.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Testers often miss rare faults, and one day is a short period for an app.",
+      "assumptions": [
+        "The faults did not occur during the test day."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both faults were present \"All that day\", so more time was not the missing thing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nobody tested the whole app, and split testing commonly misses faults where two parts meet.",
+      "assumptions": [
+        "The faults arise from the connection of the two parts."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The wrong order is inside the ordering part and the open numbers are inside the storage part.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A vet and a developer value different things, so the same number can hide different judgments.",
+      "assumptions": [
+        "Each tester noticed the fault and scored it leniently."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Different scales do not explain why neither tester caught a serious fault. The stated limit on who can judge sickness does.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "Which answer accounts for both missed faults and agrees with the stated facts of the test day.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The last two sentences, from \"In a 2026 survey\" to \"It did not study knowledge of animals\", add no fact that the answer needs. The story of the vet and the developer decides it alone.",
+      "recommendation": "Move the survey and its limit to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "7WGKzPJn8Frn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which result is evidence that the app saves and reads records. The reviewer describes the contrast as sample data against stored records, and the author describes it as basic functions against the data layer. The player does the same task in both. The answers are results to weigh as evidence, so evidence interpretation fits. The setup supplies the finding of the 2026 test and does not say that the twelve members are fixed text, so the player must infer it.",
+  "flags": []
+}

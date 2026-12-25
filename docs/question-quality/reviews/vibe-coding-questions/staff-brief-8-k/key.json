@@ -1,0 +1,175 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202710976",
+  "questions": [
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Missing Words"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish which request shows that a person lacks the words for a rule, and not only forgot the rule.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "the AI sees only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: the people in the study lacked the vocabulary and the understanding to say what they wanted in terms that the model can act on",
+          "the owner cannot program",
+          "for the owner, a repair is finished when the customer has paid"
+        ],
+        "misconceptionTested": "each gap in a request of a person who cannot program has the same cause",
+        "evidenceClaimIds": [
+          "vibe_coding-38"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A fact that is missing in the request is a fact that the person cannot express.",
+            "whyPlausible": "The result is the same wrong list, and the person cannot program.",
+            "whyIncorrect": "She now states the rule in words that the tool can act on, so she does not lack the words that the barrier is about.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each wrong result of a person who cannot program comes from the request.",
+            "whyPlausible": "The study does describe trouble between such people and an AI model.",
+            "whyIncorrect": "She names paid repairs and open bills. A tool can act on these terms, so the barrier is not there.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A word with two meanings is always a problem of vocabulary.",
+            "whyPlausible": "The owner and her partner do mean different repairs by a finished repair.",
+            "whyIncorrect": "She states a clear rule for each list, and the people in the study lacked the words for what they wanted.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Repair Time"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the repair work from the rate of correct scripts and not from the rate of scripts that run.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "how to apply a share to another number"
+        ],
+        "essentialContext": [
+          "Decisive clue: for the most complex prompt, 1 of 80 scripts was fully correct",
+          "the plan supposes that the same share of the 40 scripts is fully correct",
+          "the repair of each faulty script takes one hour",
+          "the chemist compares with a correct script on paper"
+        ],
+        "misconceptionTested": "a script that the program reads with no error is probably correct",
+        "evidenceClaimIds": [
+          "vibe_coding-74"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The share of scripts with an error message is the share of wrong scripts.",
+            "whyPlausible": "The simulator rejected about 9 of 100 scripts, and that is about 4 of 40.",
+            "whyIncorrect": "The 9 of 100 counts scripts that the simulator did not read. For the most complex prompt, 79 of 80 scripts were not fully correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A clean start of all scripts leaves only a rare fault.",
+            "whyPlausible": "All 40 scripts passed the simulator, and the 1 of 80 looks like a small rate of faults.",
+            "whyIncorrect": "The 1 of 80 counts the correct scripts, and not the faulty ones.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A high rate and a low rate average out to about half.",
+            "whyPlausible": "The middle looks like a careful plan when two numbers disagree.",
+            "whyIncorrect": "The two rates measure different things, and only the 1 of 80 counts correct scripts, which is the share that the plan supposes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Two Aims"
+      ],
+      "intent": {
+        "learningObjective": "Choose who writes the next instruction when the written goal is the same and the aims of the people differ.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "a person practices a repair by doing it"
+        ],
+        "essentialContext": [
+          "Decisive clue: the novices want to practice code repair themselves, and the professionals must deliver tonight",
+          "the customer accepts every label that meets the rules",
+          "the tool can correct a broken rule without help",
+          "table 2 has no customer and no deadline",
+          "in the survey, novices came to learn and experiment, and professionals used such tools most at work"
+        ],
+        "misconceptionTested": "a complete written goal for the product settles who must direct the work for everybody",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Complete rules for the product cover each aim of the people who build it.",
+            "whyPlausible": "The tool can compare each label with the rules and correct it.",
+            "whyIncorrect": "The rules describe the label, and the novices want to practice code repair themselves.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person must always give the instruction, also when the goal is written down completely.",
+            "whyPlausible": "People often know more about a goal than the tool does.",
+            "whyIncorrect": "At table 1 the rules hold the whole goal, and the work must be ready tonight.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The people with less skill need the tool to do the work for them.",
+            "whyPlausible": "Professionals do write better corrections than novices.",
+            "whyIncorrect": "The novices want to practice the repair, and the professionals are the ones with a deadline.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 78,
+      "questionKey": "zWB/QkkWFwKl",
+      "explanationKey": "k8q1xeNBrzPu",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "An AI's account of a fault is a claim. Compare it with what you asked for, find out whether the request or the code is wrong, and change only that part.",
+        "situation": "A warehouse lead asked an AI for a weekly file with the text \"List each order that we shipped this week.\" The lead now misses the orders that customers sent back unshipped at the door. The AI says that the export code has a bug and offers to rewrite it. The file holds every shipped order and no other order.",
+        "action": "Read the request against the file. The code does what the request says, so reject the offered rewrite and add the refused orders to the request.",
+        "difference": "The task is to judge a proposed code rewrite for a report, and the deciding fact is that the output already matches the request. The request is therefore the part to change, which is the opposite repair from the ticket page.",
+        "stopsWhere": "It gives no advice when the request is silent or ambiguous about the case, because the comparison then shows no wrong part. A person who owns the rule must first decide what is wanted.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "CYAbFV/Uv/iV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a test that holds an old request from a test that finds a fault, and the reviewer separates an obsolete test from a real defect. This is one concept with the same task. The ages 17 and 18 make the player judge each test against the new rule. The question asks what each failure means, so conceptual understanding fits, although diagnosis is also near.",
+  "flags": []
+}

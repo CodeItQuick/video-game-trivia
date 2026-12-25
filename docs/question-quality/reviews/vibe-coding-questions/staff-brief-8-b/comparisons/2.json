@@ -1,0 +1,7 @@
+{
+  "questionKey": "Hl1vKawtmqYS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective wants an input with a known result that uses the same step of the rule as the real inputs. The reviewer names that step, the rounding, and also asks for an exact expected result. This is the same choice. The answers are four tests to do, so practical application fits. The setup does not say that the table weights skip the rounding, so the player must see it.",
+  "flags": []
+}

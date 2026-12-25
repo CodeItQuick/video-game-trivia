@@ -1,0 +1,49 @@
+{
+  "questionKey": "hmd8TrTS3kKs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Notes that worked in March fail for a new person in September with a rejected password, while the author's laptop still gets in with no prompt. What is the cause?",
+  "inferredObjective": "The player can diagnose an outdated credential in a handover document, and see that a saved login on the author's machine hides it.",
+  "givenInformation": [
+    "The builder copied the passwords from the notes in March and each step worked",
+    "Mara copies the password exactly in September",
+    "The server answers \"Wrong password\"",
+    "The builder's laptop downloads from the same server on the same day with no password prompt"
+  ],
+  "explanationOnly": [
+    "The notes have four pages"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The written password was right in March and is rejected now, so it changed in between. The builder does not notice, because his laptop gets in with a saved login and never uses the notes.",
+  "confidence": 0.95,
+  "inferredConcept": "Stored access on the author's machine hides that written instructions are out of date.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "copied the passwords from the notes, and each step worked",
+    "She copies the password exactly",
+    "the server answers \"Wrong password\"",
+    "from the same server, and it does not ask him for a password"
+  ],
+  "assumedKnowledge": [
+    "A laptop can keep a login, so that it does not ask for the password again"
+  ],
+  "assumptions": [
+    { "text": "The password on the server changed between March and September", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The builder's laptop has a saved login that still works", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rejected password in a document is often a typing mistake, and the author with a saved login does not notice.", "assumptions": ["The author never used the written password"], "contradictsScenario": true, "standing": "wrong", "reason": "He copied the passwords from the notes in March and they worked.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The password worked in March, fails in September, and the one machine that still works never types it.", "assumptions": ["The password changed after March"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the success in March, the message and the silent download together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Notes often forget a program that the author installed long ago.", "assumptions": ["The missing program causes the message"], "contradictsScenario": true, "standing": "wrong", "reason": "The server was reached and refused the password, which a missing program on her laptop does not cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Servers move within six months, and an old server can refuse a login.", "assumptions": ["The builder downloads from another server than Mara"], "contradictsScenario": true, "standing": "wrong", "reason": "The builder downloads the files from the same server on the same day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits all the evidence: the test in March, the message and the download without a prompt", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

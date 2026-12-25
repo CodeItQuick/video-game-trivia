@@ -1,0 +1,26 @@
+{
+  "explanationKey": "LUAnwxf7WudP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A document that somebody wrote after the work is no sign of how the work started. Look at when it was made, and not at how neat it is, and use it only as a sign of where to look.",
+    "situation": "You audit four A/B tests for a target that the team picked after it saw the numbers. Each test has a page with its success measure. Three pages are rough notes from before the launch. The fourth is a polished page, and its first version is from two days after the results arrived.",
+    "action": "Examine the fourth test first, because its page does not show what the team aimed at when it started. Do not conclude yet that the team changed its target.",
+    "difference": "The task is to audit experiments for a late target, and not to choose a student who needs help. The deciding fact is the date of a success measure against the date of the results, and no prompts or setbacks are involved.",
+    "stopsWhere": "It gives no advice when each person planned before the start, because the order is then equal and only the content of the plans or another sign can separate them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that Caro \"wrote it after five requests, so she is the one without a plan at the start\", and that the plan tells you \"where to look first\". Both support Caro.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four students and their actions are the displayed ones: the large request, the many short requests and the many wrong amounts. It uses names, and no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the measured sign, a plan before the prompts, to the one student whose plan came later, although hers is \"the neatest plan\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Dov attracts players with the most wrong amounts. They read that he \"put something on paper first\" and that many wrong amounts \"look like bad signs, but the result in the study is not about them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the study, the students who coped better planned more\" marks the finding. \"So the plan tells you where to look first\" marks the conclusion, and the closing advice starts with \"Next time\" and is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 50 senior students, the year 2025 and the fact that the study shows a link and no cause. The course also has senior students, so the other groups in the boundary change nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to use the time of a plan as a hint for whom to help first, with \"no judgment of Caro\", and to write the parts before the first request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That Caro planned late and the others planned first is stated in the answers that the player compares. No new fact about the course or the students carries the reasoning.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason for the finding, and it says that the plan and the way to cope go together, \"and not that the plan is the cause\".", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the idea that a late plan does not show the start of the work. Sentence two gives Caro's five requests before her plan. The study comes after that.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that a late document does not show the start decides which experiment to audit first, with other work and another deciding date.", "suggestedFix": "" }
+  ]
+}

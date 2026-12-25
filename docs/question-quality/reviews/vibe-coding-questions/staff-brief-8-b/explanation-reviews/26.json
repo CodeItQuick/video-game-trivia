@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6gfGLHz13mcK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A place that holds the data of the current person, but is shared by everyone, is correct only while people take turns. A test must mix the steps of two people.",
+    "situation": "A nightly job writes each customer report to the same file report.tmp and then mails that file. The team wants to run four copies of the job in parallel to finish sooner. Each copy passed its test when it ran alone.",
+    "action": "Do not start the parallel copies yet. Give each copy its own file, and then test two copies with overlapping steps.",
+    "difference": "The task is a decision about a change in how a job runs, and not the diagnosis of a wrong list. The deciding fact is a common file path between processes, and not the order in which two visitors typed.",
+    "stopsWhere": "Data that people must share, such as the number of free seats. Separate copies are wrong there, and the principle does not say how to protect one common value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"His name replaced hers\" and \"Each hour that somebody picked after that went to Ben\" describe one remembered name for all visitors.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The names, the hours, the demo and the three other faults are all in the displayed question. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows the order of events: Ben typed after Ana, his name replaced hers in the shared place, and so the hour that Ana picked went to Ben.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": false, "reason": "A player who saw Ben two times in the list picks the second save. The explanation correctly says that ten o'clock would appear two times, but it adds \"no booking at eleven\". Ana picked eleven, so a second save of Ben's booking alone leaves Ana at eleven. The described list does not follow from this fault, and the missing name of Ana, which is the better reason, is not used.", "suggestedFix": "Replace \"and no booking at eleven\" with \"and Ana at eleven\"." },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Let two people go through the steps at the same time, and mix the order of their steps\" is a test that a player can do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order of the names and the picks is in the setup. The remark about the demo follows from \"one person at a time booked\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The cause of the wrong list is an account of how the software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea of one shared place that works only while people take turns. The second gives the deciding fact, that Ben typed after Ana.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of one shared place that fails when turns overlap decides the case of parallel jobs that write one file.", "suggestedFix": "" }
+  ]
+}

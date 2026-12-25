@@ -1,0 +1,7 @@
+{
+  "questionKey": "+pPQUIYEsOJB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a fault that the test shares with the code from a fault that makes the test fail. The reviewer also mentions the warned reader, who is the second barrier in the question and does not change the concept. The player shows where a test stops to help, so conceptual-understanding fits. The setup gives the study result, and the player finds the key by a comparison of code and expectation in each answer.",
+  "flags": []
+}

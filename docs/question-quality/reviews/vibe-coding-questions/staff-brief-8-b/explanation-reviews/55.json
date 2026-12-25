@@ -1,0 +1,26 @@
+{
+  "explanationKey": "iMm11aiXxdSU",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A comparison finds only a difference, so it is silent when both sides hold the same mistake. The expectation must come from a separate source.",
+    "situation": "A finance team compares the monthly invoice total in the shop system with the total in the accounting system. The two always agree. The accounting system imports its amounts from the shop system, and a tax rate changed last month.",
+    "action": "Do not take the agreement as proof of the tax. Calculate a few invoices by hand from the tax rule and compare those amounts with the systems.",
+    "difference": "The task is a reconciliation of two running systems, with no tests, no generated code and no approver. The deciding fact is that one side copies its amounts from the other.",
+    "stopsWhere": "It does not help when the person who writes the separate expectation has the rule wrong too, because the new source then holds the same mistake.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Here the code and the test both give a holiday sale the normal bonus. The test passes\" describes the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The holiday rule, the manager, the warning and the stopped release are displayed. \"In the other three cases\" refers to the wrong answers by content and not by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It covers both barriers: a test is \"silent when both hold the same mistake\", and knowledge of the rule does not make the manager \"a safe second check\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the later rewrite, the code and the test disagree, \"so the test fails and the release stops, also when the manager sees nothing\". The time of the approval thus does not matter.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The judgement of this manager stands apart from \"In a 2025 survey study\", and the reported result agrees with the claim. The setup already says that the missed faults were in AI code.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the survey study and the group, marketing and sales people. The last one is the limit that matters for a sales manager.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The person who knows the rule must \"write down a few expected amounts before they see the tests\", which is a clear step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The double bonus, the plain sentences, the approval and the effect of a failed test are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that warned people missed faults and does not say why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says what a test can find, and the second gives the shared normal bonus that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The silence of a comparison with a shared mistake decides how to check two finance systems when one copies the other.", "suggestedFix": "" }
+  ]
+}

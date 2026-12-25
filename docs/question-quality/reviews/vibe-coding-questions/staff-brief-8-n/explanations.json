@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "explanationKey": "i2N5/PfRdrQF",
+      "setup": "In a 2023 study, ChatGPT solved about 75% of the small exercises at the first try. After failures, the researchers gave it feedback, and it solved 97% within seven attempts. You teach a course, and you ask ChatGPT for a small program of the same kind. Two repairs fail. After the second one, an error text names units.txt, a file that you did not know about. Your own guide suggests a stop after two failed repairs, and it permits exceptions.",
+      "question": "What do you do about a third repair by the AI?",
+      "correctAnswer": "Ask again with the error text, because it is new feedback on a small exercise",
+      "wrongAnswers": {
+        "a": "Stop now, because two failures show that the AI cannot solve this exercise",
+        "b": "Ask again, because the AI gets there if you repeat the request often enough",
+        "e": "Return to the first version, because the new error shows that the repair did harm"
+      },
+      "explanation": "An attempt that carries a new fact is not a repeat of the last one. The error text names a file that nobody mentioned before, so a third request can hold something that the first two lacked. The exercise is also small, and there feedback often helped in the study. Two failures do not prove that the AI is unable to do it, because the study had successes in later attempts. Your guide leaves room for an exception, and a new fact is a good reason for one. The study does not show that repetition alone helps, because its later attempts came with feedback. A new error can also mean that the program now gets further, so it does not prove harm. The 2023 study used 184 small exercises, and the researchers wrote the feedback themselves. So the 97% is no forecast for a student who writes feedback, and it does not cover whole apps. Next time, count the attempts that brought no new fact, and stop after two of those.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-90",
+          "claim": "On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts",
+          "grade": "moderate",
+          "boundary": "Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`)"
+        }
+      ]
+    }
+  ]
+}

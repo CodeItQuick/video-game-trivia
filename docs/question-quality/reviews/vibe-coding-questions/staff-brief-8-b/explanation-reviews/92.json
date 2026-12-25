@@ -1,0 +1,26 @@
+{
+  "explanationKey": "W3sjFKd8rLhc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "One wrong value fits several candidate faults. Predict what each fault gives in a second case, also in one that looks correct, and keep only the fault that fits both.",
+    "situation": "Emails from a shop arrive one hour late for a customer in Berlin in July. The suspects are a server clock that is one hour slow and a missing change to summer time. An email to the same customer in January arrived on time.",
+    "action": "Work out what each suspect predicts for January. A slow clock makes the January email late too, so remove it and look at the summer time.",
+    "difference": "The task is to find a timing fault in sent messages, not a wrong table lookup. The deciding fact is a correct result in a different season, not equal rates in two regions.",
+    "stopsWhere": "It gives no decision when all the remaining faults predict the same result in the second case, or when two faults occur together and hide each other.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the South as the region for each family gives 20% two times\" supports the marked answer, and the numbers agree with the rate table.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 30%, 20% and 10% values and the four faults are all in the displayed setup and answers. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works out the expected rate for each family and shows that the South region is the only fault that gives both observed values.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who counted one person too few reads \"With one person too few, this family sees 10%\", which contradicts the 20% that the South family sees.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only the numbers of the setup.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Show the value between the steps, and compare a wrong case with a correct one that differs in one input\" is a thing to do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The expected rates of 30% and 20% come from the rates in the setup. The other numbers are calculated from the same table.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no research finding, so it gives no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea and says that the deciding case is the one that \"comes out right\". The second sentence gives the wrong rate of the North family.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a correct second case removes candidate faults decides the case of the late emails, which has no rate table and no region.", "suggestedFix": "" }
+  ]
+}

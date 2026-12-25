@@ -1,0 +1,7 @@
+{
+  "questionKey": "3KHXWSRY/j8t",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates two possible causes with one test, and the reviewer separates two factors that always occurred together. The task is the same: choose the test that changes only the login or only the device. The limit of \"one more test\" makes it a choice of action, so practical-application fits. No answer gives itself away by its style, because all four name a device, a login state and a cart.",
+  "flags": []
+}

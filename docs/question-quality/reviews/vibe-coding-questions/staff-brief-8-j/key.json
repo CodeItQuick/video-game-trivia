@@ -1,0 +1,121 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798202948997",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "wC72qY2T8gnB",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Clean for Each App"
+      ],
+      "intent": {
+        "learningObjective": "Predict which missing packages stay hidden when several apps start on one computer in turn.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an app needs packages as well as its own code",
+          "a package that is installed for a whole computer is there for each app"
+        ],
+        "essentialContext": [
+          "Decisive clue: he installs each missing package for the whole computer before he starts the next app",
+          "many of the apps use the same packages",
+          "in the study, each app got a clean environment of its own",
+          "missing packages or settings caused half of the failures in the study"
+        ],
+        "misconceptionTested": "a computer that was empty at the start is a clean test for each app",
+        "evidenceClaimIds": [
+          "vibe_coding-65"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A new computer stays a clean test for each app.",
+            "whyPlausible": "The computer was as empty as an environment of the study when he began.",
+            "whyIncorrect": "He installs packages on it after each stop, so only the first app surely meets an empty computer.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A careful record of each stop contains each fault.",
+            "whyPlausible": "He does miss no app that stops.",
+            "whyIncorrect": "An app that finds the package of an earlier app does not stop, so he does not list it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Many apps on one computer always cause more missing parts.",
+            "whyPlausible": "Apps on one computer do sometimes disturb each other.",
+            "whyIncorrect": "Many of these apps use the same packages, so an install for one app fills a gap for another.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "xGgO2aH1klt7",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "New Error Text"
+      ],
+      "intent": {
+        "learningObjective": "Choose between a stop and one more attempt by what the last attempt showed.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff developer",
+        "requiredKnowledge": [
+          "an error text can name the file that a program needs",
+          "a program can stop at a later step after a repair"
+        ],
+        "essentialContext": [
+          "Decisive clue: the error text names a file that you did not know about",
+          "in the study, the later attempts came with feedback",
+          "the exercise is small and of the same kind as in the study",
+          "your guide suggests a stop, and it permits exceptions"
+        ],
+        "misconceptionTested": "the number of attempts decides if a request is a loop",
+        "evidenceClaimIds": [
+          "vibe_coding-90"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Two failures prove that the AI is not able to do the task.",
+            "whyPlausible": "A limit of two attempts does stop many useless loops.",
+            "whyIncorrect": "In the study, later attempts with feedback solved exercises of this kind, and you now have new feedback.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Enough attempts always lead to a correct program.",
+            "whyPlausible": "The study does show more solved exercises after up to seven attempts.",
+            "whyIncorrect": "The researchers gave feedback after failures. They did not only repeat the request.",
+            "evidenceClaimId": "vibe_coding-26"
+          },
+          {
+            "optionId": "e",
+            "misconception": "A new error means that the last repair made the program worse.",
+            "whyPlausible": "A repair does sometimes add a new fault.",
+            "whyIncorrect": "The first version fails too, and a return to it throws away the name of the file.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

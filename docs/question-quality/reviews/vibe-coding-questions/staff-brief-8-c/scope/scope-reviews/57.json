@@ -1,0 +1,100 @@
+{
+  "questionKey": "F3eAn584KO3a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Groups of people who never wrote code build a club app with ChatGPT.",
+      "inEvidence": "26 participants, called \"builders\", who used ChatGPT.",
+      "standing": "match",
+      "explanation": "The course groups are a specific case of people who build with ChatGPT. The claim does not state the coding experience of the participants, and the answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Most exports \"still fail after five attempts\" in a club app.",
+      "inEvidence": "Persistent unhelpful responses in a complex web task.",
+      "standing": "match",
+      "explanation": "Five failed attempts are an example of persistent unhelpful responses during app work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Some groups can stop using AI, so the plan must work without it.",
+      "inEvidence": "Abandonment of ChatGPT: 17 of 26 participants.",
+      "standing": "match",
+      "explanation": "The finding supports the need for a plan that survives abandonment. The choice of typing from the screen follows from the facts in the setup, not from a measured result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "\"Unhelpful answers made this much more likely.\"",
+      "inEvidence": "Unhelpful responses \"raised the likelihood of abandonment by a factor of 11\".",
+      "standing": "match",
+      "explanation": "Both go from unhelpful responses to a higher chance of giving up.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"In a 2024 study with a complex web task\" and names ChatGPT.",
+      "inEvidence": "\"One 2024 study with ChatGPT of that year\".",
+      "standing": "match",
+      "explanation": "The year, the tool, the task and the sample size are all visible to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan must \"also work for groups that stop using AI\".",
+      "inEvidence": "Moderate grade, one small study.",
+      "standing": "match",
+      "explanation": "The question treats abandonment as a possibility to prepare for, not as a sure event.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\". Neither the claim nor the boundary says that the researchers assigned unhelpful responses."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Unhelpful answers \"made this much more likely\".",
+      "inEvidence": "A likelihood ratio of 11 among participants, with no assigned condition named.",
+      "severity": "minor",
+      "explanation": "The word \"made\" is causal. The claim uses \"drive\" and \"raised\" too, but the design it describes shows an association. A player prepares the same fallback plan with either wording.",
+      "suggestedFix": "Write \"People who got unhelpful answers were much more likely to stop.\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The plan covers groups that stop and groups that go on.",
+      "inEvidence": "A share of 26 people.",
+      "severity": "none",
+      "explanation": "The word \"also\" shows that no single group is predicted to stop.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Abandonment is \"much more likely\" after unhelpful answers.",
+      "inEvidence": "Likelihood raised by a factor of 11.",
+      "severity": "none",
+      "explanation": "The setup keeps the statement as a likelihood and gives the count of 17 of 26.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a plan and not for the reason that the exports fail.",
+      "inEvidence": "No difference between systems was measured.",
+      "severity": "none",
+      "explanation": "There is no diagnosis in the setup or the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The groups use ChatGPT for an app.",
+      "inEvidence": "ChatGPT of 2024 in a complex web task.",
+      "severity": "none",
+      "explanation": "The question stays with the studied tool and a similar task, and it draws no rule for all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

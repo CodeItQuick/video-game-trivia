@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 68,
+      "questionKey": "NVYaT/eNeEwF",
+      "sameConcept": true,
+      "reason": "Both objectives trace a missed fault to a tester who lacked the ability to recognize it. The written one speaks of the part that went to the wrong tester, and the blind one speaks of the worth of the rating, but the player does the same work: exclude time, concern and the tested part, and conclude that the vet could not see the fault. The question asks for the cause of a known result, so diagnosis fits. The setup gives the facts for each exclusion and does not state the cause, so the player reaches the key by sound reasoning.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "iV3cD+x16XL7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Most people who build with an AI tool, and two colleagues who did so for a paint shop.",
+      "inEvidence": "Vibe coders in practitioner accounts and in a review of 47 sources.",
+      "standing": "match",
+      "explanation": "The two colleagues are vibe coders, and \"in published reports\" fits a review of accounts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders say if they worry about their own finished program.",
+      "inEvidence": "Vibe coders \"report reliability and maintainability concerns about what they built\".",
+      "standing": "match",
+      "explanation": "In both, builders give their own opinion of what they built. The release decision is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What builders say about their worries, against the harm that the program does.",
+      "inEvidence": "\"Self-report, not measurement\".",
+      "standing": "match",
+      "explanation": "The scenario separates a stated worry from the real faults, as the boundary does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The worry of a builder comes only from faults that the builder noticed.",
+      "inEvidence": "Builders report concerns. The claim does not say where the concerns come from.",
+      "standing": "wider",
+      "explanation": "The correct answer gives a mechanism. The missing fact is a result about which faults builders notice and how that forms their concerns.",
+      "suggestedFix": "Change the correct answer to \"The answer of a builder is an opinion, and not a measure of the faults\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A manager who relies on stated worries can release the more harmful program.",
+      "inEvidence": "Self-report from practitioner accounts, with no measurement.",
+      "standing": "match",
+      "explanation": "The scenario puts the main limit of the evidence to use, because it shows that a self-report is not a check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Builders can worry only about faults that they notice\" is a rule with no exception.",
+      "inEvidence": "Moderate grade. Builders \"mostly\" report general concerns about reliability and maintainability.",
+      "standing": "wider",
+      "explanation": "The word \"only\" excludes a general concern with no known fault, and the claim describes concerns of a general kind.",
+      "suggestedFix": "Remove \"only\", for example \"A builder with no worries can have a fault that he did not notice\"."
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\", \"Self-report, not measurement\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks \"why\", and the answer says that worry depends on faults that were noticed.",
+      "inEvidence": "Self-reported concerns, with no study of their cause.",
+      "severity": "minor",
+      "explanation": "The mechanism is not in the evidence. A player still does what the boundary supports, which is to check the program and not to rely on the opinion of its builder.",
+      "suggestedFix": "Give the limit of a self-report as the answer, and not a source for the worry."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder worries and one does not.",
+      "inEvidence": "Most vibe coders report concerns.",
+      "severity": "none",
+      "explanation": "The setup keeps \"most people\" and shows one builder who differs, so it does not apply the group result to each person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most people who build this way call their results fast but flawed\".",
+      "inEvidence": "Vibe coders \"mostly judge the result fast but flawed\".",
+      "severity": "none",
+      "explanation": "\"Most\" has the same strength as \"mostly\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The missing order rows are a stated fact of the scenario.",
+      "inEvidence": "No benchmark or corpus difference is given.",
+      "severity": "none",
+      "explanation": "The question explains the decision of the manager, and not why the AI wrote the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders with an AI tool, with no tool named.",
+      "inEvidence": "A review of 47 sources about vibe coders.",
+      "severity": "none",
+      "explanation": "The evidence is not about one tool or one model, and the question names the same broad group.",
+      "suggestedFix": ""
+    }
+  ]
+}

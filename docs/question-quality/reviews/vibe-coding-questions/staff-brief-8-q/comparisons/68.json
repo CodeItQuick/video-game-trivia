@@ -1,0 +1,13 @@
+{
+  "questionKey": "NVYaT/eNeEwF",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to diagnose a missed fault as the result of a tester who could not recognize it. The answers are causes and the player goes back from a wrong rating to its cause, so diagnosis fits. The rule, the full day and the tested storage each rule out one wrong cause.",
+  "flags": [
+    {
+      "kind": "giveaway",
+      "explanation": "The last sentence of the setup says that non-coders and professional developers rated such software alike, \"but their capacity to check it differed\". This is the key, \"The vet could not tell that this storage had the fault\", in general words. A player can match the two and skip the symptoms that rule out the other causes.",
+      "suggestedFix": "Delete the sentence about the 2026 survey from the setup. The other facts still lead to the key, and the explanation already reports the survey."
+    }
+  ]
+}

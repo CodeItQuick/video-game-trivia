@@ -1,0 +1,389 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    28,
+    45,
+    81,
+    93
+  ],
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "Mjkenuanq7kZ",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'none scored above 60 percent on engineering quality' and 'Six platforms, three domains and 18 evaluation cells'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 12,
+      "questionKey": "fbu37vyEGlGS",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 17,
+      "questionKey": "QU87UAIgmumk",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', with a count of those that 'ran out of the box in a clean environment'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "In the study, each of the 300 apps got 'a clean environment of its own'. The owner uses one computer that fills with packages.",
+          "inEvidence": "Artifacts ran 'out of the box in a clean environment'.",
+          "standing": "wider",
+          "explanation": "The claim says that the environment was clean. It does not say that each artifact had a separate one. The correct answer compares a shared computer with separate environments, so it needs this missing fact about the method.",
+          "suggestedFix": "Replace 'each of 300 such apps got a clean environment of its own' with '300 such apps were tested in a clean environment', and ask how his list differs from a list that he makes with a clean environment for each app."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "NbNal9AAZt5O",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'molecular dynamics evaluation of eight state-of-the-art models' and 'a 2025 benchmark of open-source LLMs'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "zUNy8CbPzP55",
+      "claimIds": [
+        "vibe_coding-72"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "jl51MJzBtM4T",
+      "claimIds": [
+        "vibe_coding-17"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 41,
+      "questionKey": "+sjjf7kxyi6h",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9QUWMa7UjwNq",
+      "claimIds": [
+        "vibe_coding-08"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources' and 'Self-report, not measurement'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "BpdHVjrjQ0YW",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 56,
+      "questionKey": "1ncFc92ywwAV",
+      "claimIds": [
+        "vibe_coding-90"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Copilot solved about half of 166 CS1 problems first time\" and \"ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A student in a course passes an error text to ChatGPT for a third repair.",
+          "inEvidence": "Copilot in 2022 and ChatGPT in 2023, \"with the researchers, not novices, writing the feedback\".",
+          "standing": "wider",
+          "explanation": "The answer carries a gain that researchers obtained over to a student. The setup admits that \"the researchers, not students, wrote this feedback\", but the advice still assumes that the student's feedback helps. The claim gives no result for feedback from a novice.",
+          "suggestedFix": "Make the person who asks for the third repair the course teacher, or let the teacher write the feedback from the error text."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A result with feedback from researchers guides a student.",
+          "inEvidence": "\"The researchers, not novices, writing the feedback\".",
+          "severity": "minor",
+          "explanation": "The transfer to a student is not studied. The setup states the difference, and the student only passes on an exact error text, so the practical advice stays the same.",
+          "suggestedFix": "Let the course teacher send the error text to ChatGPT."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "F3eAn584KO3a",
+      "claimIds": [
+        "vibe_coding-25"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\". Neither the claim nor the boundary says that the researchers assigned unhelpful responses."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Unhelpful answers \"made this much more likely\".",
+          "inEvidence": "A likelihood ratio of 11 among participants, with no assigned condition named.",
+          "severity": "minor",
+          "explanation": "The word \"made\" is causal. The claim uses \"drive\" and \"raised\" too, but the design it describes shows an association. A player prepares the same fallback plan with either wording.",
+          "suggestedFix": "Write \"People who got unhelpful answers were much more likely to stop.\""
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "4iQSWXcsWx/E",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "v/X94kcmsJLO",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The vet misses a storage fault, and the developer misses a fault in the order of sick animals.",
+          "inEvidence": "The capacity to evaluate, debug and verify software \"differs with experience\", across groups from non-coders to professional developers.",
+          "standing": "wider",
+          "explanation": "The vet's half fits the finding. The developer's half rests on veterinary knowledge, and the claim compares levels of coding experience only. The missing fact is that people without knowledge of the subject miss faults in it. The setup supplies that fact for this case (\"only the vet can judge\"), but the survey does not.",
+          "suggestedFix": "After the survey sentence, add \"The survey did not study knowledge of animals.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The idea of an experience gap is used for coding and also for veterinary knowledge.",
+          "inEvidence": "Coding experience only.",
+          "severity": "minor",
+          "explanation": "A player can credit the survey with the developer's blind spot too. The setup already states that only the vet can judge sickness, so the lesson of matching testers to parts stays the same.",
+          "suggestedFix": "Add that the survey did not study knowledge of animals."
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "YwdTl4gi8BCE",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Both writing skill and computer-science achievement predicted performance\" in \"a preregistered 2026 study of 100 tertiary students\". No assigned condition is named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "dPJXi2wazjFT",
+      "claimIds": [
+        "vibe_coding-41"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 87,
+      "questionKey": "ANIX1TSzVmyK",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The short tasks miss \"what goes wrong between functions that are correct\".",
+          "inEvidence": "The size of the gap: no model exceeded a 45 percent functional score on applications.",
+          "standing": "wider",
+          "explanation": "The claim measures that the scores do not carry over. It does not say what goes wrong in the applications. The missing fact is that failures between correct functions produce the gap. For this app, the setup supplies a part of it, because each function is correct alone.",
+          "suggestedFix": "Change the correct answer to \"They test each function alone, and never the whole app\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "diagnosis",
+          "inQuestion": "The kayak app fails through faults between its functions.",
+          "inEvidence": "A score gap across many tasks, with no analysis of the faults.",
+          "severity": "minor",
+          "explanation": "The answer names the kind of fault in one app, and the claim does not. The fact that each function works alone excludes most other causes, but an absent function is still possible. The practical lesson, to test the whole app, is the same.",
+          "suggestedFix": "Ask \"What most likely explains why the short tasks gave no warning about the kayak rental app?\""
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "FBxVXzEF1hy/",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The place where people lose track of open checks.",
+          "inEvidence": "The place where the waiting time sits.",
+          "standing": "different",
+          "explanation": "The claim measures durations. It has no measure of what users forget, or of checks that stay open. The missing fact is that people lose their plans during idle minutes. The message \"Which check did I still want to do?\" is an invented fact of the case and not a finding.",
+          "suggestedFix": "Ask for the measured result: \"Where do the long waits of your team sit?\", with the answer \"In the pauses between the turns, when the user is idle\"."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "The pauses are where the plans get lost.",
+          "inEvidence": "No effect of the pauses is given.",
+          "standing": "wider",
+          "explanation": "The claim locates the idle time and says nothing about what the idle time leads to. The question adds an effect.",
+          "suggestedFix": "Remove the effect on memory, and ask only where the idle time is."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"Most probably\" in the pauses.",
+          "inEvidence": "Moderate grade, for the timing only.",
+          "standing": "wider",
+          "explanation": "The hedge is right in form, but the evidence gives no probability for lost checks in any place. The confidence comes from the invented chat message alone.",
+          "suggestedFix": "Limit the question to the timing that the records show."
+        }
+      ],
+      "overstated": [
+        {
+          "kind": "cause",
+          "inQuestion": "Checks get lost \"in the pauses, because the notes hold changes and no planned checks\".",
+          "inEvidence": "Logs of turn times and idle times.",
+          "severity": "material",
+          "explanation": "The logs do not show even an association between pauses and lost checks. The correct answer depends on this step, and a player learns that the records point to forgetting in pauses.",
+          "suggestedFix": "Ask where the long waits sit, and drop the reason about lost checks."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "HNXyeXjJ1Ar4",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

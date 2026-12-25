@@ -1,0 +1,98 @@
+{
+  "questionKey": "e5gHXzsN5Q38",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The school tested a move of its booking app to another host, wrote down the steps, then stayed and deleted the test app. What lasting value does the test leave?",
+  "inferredObjective": "The player can say what a rehearsed exit from a vendor gives, and what it does not give, when the move does not happen.",
+  "givenInformation": [
+    "The app runs on a platform that keeps the files, and the owner had no copy.",
+    "The owner exported the code and the bookings.",
+    "A developer started the app elsewhere in two days, booked a lesson and wrote down each step.",
+    "The owner stays on the platform at the new price.",
+    "The app at the other company is deleted."
+  ],
+  "explanationOnly": [
+    "The accountant calls the two days wasted."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The written steps, the export and the measured two days survive the deletion. Together they are a tested way out whose effort is known.",
+  "confidence": 0.96,
+  "inferredConcept": "A rehearsed exit plan keeps its value as an option, also when you do not use it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "In two days, a developer starts the app at another company and books a lesson there",
+    "He writes down each step",
+    "She deletes the app at the other company",
+    "stays on the platform"
+  ],
+  "assumedKnowledge": [
+    "An export is a snapshot and does not receive later data."
+  ],
+  "assumptions": [
+    {
+      "text": "The written steps and the time of two days are still available after the deletion.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that he writes down each step, and that only the app at the other company is deleted."
+    },
+    {
+      "text": "The steps stay approximately valid when the app changes later.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The move was done one time from start to finish, with a real booking as proof. The school knows the steps and the effort, so the next price rise finds it prepared.",
+      "assumptions": [
+        "The notes are kept."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The notes and the measured duration are the results that the deletion does not remove.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The code is exported and ran elsewhere, so the app is proven to be portable.",
+      "assumptions": [
+        "Portable means independent."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The live app still runs on the platform, so a price rise or a failure there still affects it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The bookings were exported, so the school now has its own copy of the data.",
+      "assumptions": [
+        "The export repeats itself."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One export holds the bookings of that day. It cannot hold bookings that students make next month.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The app ran at a second company, and a second running copy is what a failover needs.",
+      "assumptions": [
+        "The second copy still runs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The owner deleted that copy, and a new start takes about two days.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
