@@ -1,18 +1,15 @@
 # Context checklist
 
 Check each new or reworded question against this list before you gate the file.
-QUIZ-1210 wrote it.
+QUIZ-1210 wrote it, and QUIZ-1339 changed it for E106.
 
-An author knows the facts behind a question, so the author does not see when
-the question omits one. The player then guesses what the author assumed. This
-list holds the facts that questions most often omit.
-
-The result of a study is such a fact. If the key needs it, the setup gives it. No player has to
-know what a study found.
+A setup holds each fact that the answer needs, and nothing else. An author knows the facts
+behind a question, so the author does not see when the question omits one. Sections 1 to 7 hold the
+facts that questions most often omit. Sections 8 and 9 hold the details that questions most often do not need.
 
 These lines are requirement 3, sufficient information, of
-`docs/question-quality/precedence.md`. A word count never removes one of these
-facts. If the fact does not fit the format, use a wider format.
+`docs/question-quality/precedence.md`. A word count never removes a necessary
+fact. If the question is then past a limit, write the reason in `word-budgets.json`.
 
 ## How to use it
 
@@ -22,8 +19,9 @@ facts. If the fact does not fit the format, use a wider format.
 2. For each fact, find the sentence of the setup or the question that states it.
 3. If a fact is only in your head, in the ledger or in the explanation, write it
    into the setup.
-4. If a fact is common knowledge for the tier, it can stay out. If you are not
-   sure, state it. A measured result is never common knowledge.
+4. If developers of the tier know a fact, name it in `intent.requiredKnowledge` and leave it
+   out of the setup. A measured result is never common knowledge.
+5. Take each sentence, name, number and date that no fact of step 1 uses, and delete it.
 
 ## Contents
 
@@ -34,7 +32,8 @@ facts. If the fact does not fit the format, use a wider format.
 5. A comparison: the baseline. Performance: the measure. Optimization: the objective
 6. Answerable alone
 7. No necessary fact first in the explanation
-8. The citation, only for a question about a source
+8. The study, only when the answer needs it
+9. Details that stay out
 
 ## 1. Time order: the dates
 
@@ -113,12 +112,33 @@ yes, the fact goes into the setup.
 - Valid: the setup says `'The study measured students, not professional developers.'` The explanation says why that limit matters.
 - Invalid: the setup says `'A study found a 55% gain.'` The explanation then says `'The gain was for students on one small task, so it does not apply to your team.'`
 
-## 8. The citation, only for a question about a source
+## 8. The study, only when the answer needs it
 
-A question does not need its citation to be answerable. The player sees the
-evidence after they answer. The one exception is a question that tests how to
-read a source. That question shows the source in the setup: the sample, the
-method or the sentence that the player must read.
+The name, the year, the sample size and the benchmark of a study go to the explanation. The claim id
+stays in `intent.evidenceClaimIds`, also when the setup says nothing about research. Turn the finding
+into a situation at work, and ask what the developer does or expects.
+
+If the key needs the measured result, the setup gives the result, because no player has to know what a study
+found. It gives only the part that the answer needs. A question that tests how to read a result or a source
+shows it in the setup, and its `learningObjective` says that the player interprets research.
 
 - Valid: `setup: 'A paper reports: "We surveyed 120 developers at one company." A blog post cites it as proof for all developers.'` with `question: 'What does the paper support?'`
-- Invalid: `question: 'What did the 2023 survey of developers find?'` with no word on which survey.
+- Invalid: `question: 'What did the 2023 survey of developers find?'` The player must remember a result.
+- Invalid: `setup: 'In a 2026 test of eight models, most apps compiled. Your generated app compiles too.'` with `question: 'What do you test next?'` The study changes no answer.
+
+Do not widen the finding. The explanation keeps three things apart: what a study measured, what is an established
+technical fact, and what is advice that follows from them.
+
+## 9. Details that stay out
+
+Delete each of these when the reasoning stays the same without it:
+
+- A business, a place or a name. "A generated app" is sufficient when nobody uses the fact that it is for a choir.
+- A second person. One colleague is sufficient for most questions.
+- A date, a quantity or a price that no answer uses.
+- An order of events that the player must remember. Give the state now.
+- A second problem, or knowledge of another field such as tax or medicine.
+- Arithmetic, when the calculation is not the objective.
+
+- Valid: `setup: 'Two users edit the same record at the same time, and the second save wins.'`
+- Invalid: `setup: 'Ada and Ben work at a pottery studio in Porto. On Tuesday at 9:10, Ada edits the price of a vase, and at 9:12 Ben edits it too.'`

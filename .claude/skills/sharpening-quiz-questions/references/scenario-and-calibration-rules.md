@@ -36,8 +36,8 @@ remember something does not use it.
 - Valid: `question: 'What do you do before the release?'`
 - Invalid: `question: 'What is a test like this called?'`
 
-The player reaches the key by thought. Sound reasoning from the setup is enough, also for a
-player with no other knowledge of the subject. The setup supplies the clue, and it does not
+The player reaches the key by thought. The setup supplies the facts of this situation, and the
+player brings the knowledge of a developer (E106). The setup supplies the clue, and it does not
 say the answer. A calculation is good when it corrects a mistake that people make in their
 work, such as the pass rate of 100 slightly flaky tests.
 
@@ -63,9 +63,9 @@ also when the command is silent.
 ### 4. A practical question does not ask for a date, a name or an exact statistic
 
 A person at work can look these up. The question asks what the person does with the finding.
-The setup can give the year or the number as a fact.
+The setup can give the number as a fact. The year goes to the explanation.
 
-- Valid: `setup: 'A 2013 study found that a risk model finds about 35% of the defect-causing changes with 20% of the effort.'` with `question: 'Which plan for the other checks fits this result?'`
+- Valid: `setup: 'A risk model finds about 35% of the defect-causing changes with 20% of the effort.'` with `question: 'Which plan for the other checks fits this result?'`
 - Invalid: `question: 'Which year was the study of risk models published?'`
 - Invalid: `question: 'Who measured the risk models?'`
 - Invalid: `question: 'Exactly what percentage of the changes did the model find?'`
@@ -78,12 +78,12 @@ and the player applies its size to a decision. A question that hides the result 
 prediction: the player guesses, sees the result and gets no score. The app scores each question
 of a bank, so an unscored prediction has no place in a bank file today.
 
-### 5. The setup names the study, the benchmark or the experiment, and gives its result
+### 5. The setup gives the result, and the explanation names the study
 
-Use the name of a benchmark, a tool or a product if it has one. For a study with no name,
-say its year and what it compared. "Studies show" names nothing.
+Give the measured result in the setup. The name of the study, its year and its sample size go to the
+explanation. Keep one of them in the setup only when the answer needs it.
 
-- Valid: `setup: 'In a 2013 study of eleven projects, a risk model found about 35% of the defect-causing changes for 20% of the inspection work.'` with `question: 'How many of these changes can the plan miss?'`
+- Valid: `setup: 'A risk model finds about 35% of the defect-causing changes for 20% of the inspection work.'` with `question: 'How many of these changes can the plan miss?'`
 - Invalid: `setup: 'A 2013 study tested risk models on eleven projects.'` with `question: 'How many changes did the models find?'` The result is hidden.
 - Invalid: `setup: 'Some benchmarks add new questions regularly.'` with `question: 'How did the best models score?'`
 
@@ -94,7 +94,7 @@ explanation gives the rest. Take the three from the limits
 column of the ledger row. If the row does not give one of them, say so in the report. Do not
 invent it.
 
-- Valid: `setup: 'A 2025 study counted the prompts of 19 students who built apps on Replit. About 60% of them asked to find or fix an error.'`
+- Valid: `setup: 'Students built apps on Replit. About 60% of their prompts asked to find or fix an error.'`
 - Invalid: `setup: 'A study looked at prompts.'` with `question: 'How much of the work is debugging?'`
 
 ### 7. The answers differ by an amount that matters

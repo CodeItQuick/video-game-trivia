@@ -7,6 +7,12 @@ description: "Use when a question bank in domain/src/*-questions/ or a new tier 
 
 ## Overview
 
+> **Make the question easy to understand and difficult to answer.**
+>
+> Minimize the cognitive effort required to understand the scenario. Maximize the proportion of cognitive effort spent applying the technical knowledge being assessed.
+>
+> A developer who understands the subject should understand what is being asked immediately. A learner who lacks that knowledge should still understand the question, even if they cannot answer it correctly.
+
 An objective is a decision that a developer makes on a real project. This skill writes the
 objectives of one area to `docs/learning-objectives/<area>.json`, before a claim is chosen and
 before a question exists. An author can then say which skills a tier covers with no draft question.
@@ -66,9 +72,13 @@ write one for each claim.
 
 ### 4. Write two situations that differ
 
-A new name or a new number is not a new situation. Change the setting and the shape of the
-exercise, so that a player who remembers the first answer must still think. Give each situation
-the facts that decide it.
+A new name, a new number or a new trade is not a new situation. Change the failure, the constraint or
+the shape of the exercise, so that a player who remembers the first answer must still think. Give each
+situation the facts that decide it. Name a business only when it changes the reasoning.
+
+When the action permits it, use a situation from software work: a failure to debug, code or a dependency to
+read, a test to choose, a security or privacy risk, a design trade-off, or generated code to verify. If the player must
+interpret research, the action says so.
 
 ### 5. Link the evidence, last
 

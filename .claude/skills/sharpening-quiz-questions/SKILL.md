@@ -7,9 +7,15 @@ description: "Use when revising or authoring multiple-choice question banks in d
 
 ## Overview
 
+> **Make the question easy to understand and difficult to answer.**
+>
+> Minimize the cognitive effort required to understand the scenario. Maximize the proportion of cognitive effort spent applying the technical knowledge being assessed.
+>
+> A developer who understands the subject should understand what is being asked immediately. A learner who lacks that knowledge should still understand the question, even if they cannot answer it correctly.
+
 Multiple-choice question banks written in one pass tend to leak the answer through *form* rather than content: the correct answer is longer, more hedged, more complete-sounding; the "wrong" answers are uniformly implausible. A test-taker who has never seen the material can still score well by pattern-matching on style. This skill is a multi-pass revise loop that measures those tells objectively where possible, diagnoses which ones dominate a given file, and fixes only those, rather than doing a uniform rewrite that just relocates the tell somewhere else.
 
-**What a good question is:** a small puzzle with a decisive clue. A player who thinks about the setup reaches the key, and learns something for the next project. Reaching the key by sound reasoning, with no other knowledge, is a success and not a tell. A key that depends on a study result which the setup hides is a defect. `references/drafting-a-puzzle.md` says how to write one.
+**What a good question is:** a small puzzle with a decisive clue. A developer who thinks about the setup reaches the key, and learns something for the next project. Reaching the key by sound reasoning is a success and not a tell, but let most questions need software knowledge that the tier has. A key that depends on a study result which the setup hides is a defect. `references/drafting-a-puzzle.md` says how to write one.
 
 **On the length threshold:** deviation is a ratio, so it bites hardest where options are shortest. Against a 7.7-word average, a two-word gap is already +26% and trips a flat 25% threshold, even though no reader would notice two words across four short options. The gate therefore relaxes to 35% once the wrong-answer average drops below 10 words. Tune with `--threshold`, `--short-threshold` and `--short-cutoff` if a bank's options run consistently longer or shorter than these.
 
@@ -85,15 +91,12 @@ The colon is the same tell wearing a different hat, and banning only the em dash
 - Valid: `c: 'Snapshot testing, since it saves output and flags later changes'`, beside three options of the same form.
 - Invalid: `c: 'Snapshot testing: saving output and flagging later changes'` or `c: 'Snapshot testing — it saves output'`, beside the same three.
 
-**2. Explain the technical terms a candidate needs in order to understand the question.** The quiz measures judgement, not vocabulary recall. A candidate who knows the practice but not your name for it should still be able to answer.
+**2. Use the established developer term, and never explain the one under test.** The players are software developers, so "race condition" or "transitive dependency" is shorter and clearer than a plain-language substitute.
 
-- Gloss the term inline, in the fewest words that carry it: "a mock, a scripted stand-in object", "the build server that runs the suite on every change", "a race condition, where the result depends on which operation lands first".
-- Put the gloss in the stem when the term appears there. A gloss inside `c` lengthens the correct answer and re-creates the length tell.
-- **Never gloss the term the question is testing.** If the stem describes snapshot testing and asks what it is called, defining it in the stem hands over the answer. Same for "What is a test fixture?" Gloss the *supporting* terms only.
-- **Do not gloss a term inside a distractor if the gloss makes it self-evidently wrong.** That converts a real distractor into a free elimination. Gloss it once in the stem, then let all four options use it bare.
-- Product and tool names that carry no load (Postgres, `new Date()`) need no gloss. Terms load-bearing for the reasoning do.
-- Valid: `setup: 'Your suite uses a mock, a scripted stand-in object, for the payment service.'` The question then tests what the team does with it.
-- Invalid: `question: 'What is a mock?'` with the gloss `a scripted stand-in object` in the setup. The gloss is the answer.
+- Explain a term only when it is outside the objective and a developer of the tier possibly does not know it. Try to remove it first (`references/language-rules.md`, rule 8).
+- Put an explanation in the setup, and never in an answer. In `c` it re-creates the length tell. In a distractor it can make the answer obviously wrong.
+- Valid: `setup: 'Your suite uses a mock for the payment service.'` The question then tests what the mock cannot show.
+- Invalid: `question: 'What is a mock?'` with `a scripted stand-in object` in the setup. The explanation is the answer.
 
 ## Option Parallelism
 
@@ -131,14 +134,14 @@ Pass `--all` to see deviations in `a`, `b` and `e` too. They are context.
 
 ## Stem Rules
 
-Answer-length parity pushes every gloss, qualifier and hedge out of `c` and into the stem. Left unmeasured, the stem absorbs all of it and becomes a 40-word single sentence the candidate has to hold open in one breath. That fails a candidate for reading load, not for judgement, which is the same defect as testing vocabulary by accident.
+Answer-length parity pushes every qualifier and hedge out of `c` and into the stem, which then becomes a 40-word single sentence. That fails a candidate for reading load, not for judgement.
 
-Four rules, drawn from the ASD-STE100 style this repo uses elsewhere. `stem-stats.mjs` gives advice and fails nothing. Rules 2, 3 and 4, and its counts of commas and clauses, are advice: a short sentence that a colleague says aloud can break them and be clear.
+`stem-stats.mjs` gives advice and fails nothing. Rules 2, 3 and 4 are advice too: a sentence that a colleague says aloud can break them and be clear.
 
 1. **Split the setup from the question.** Scenario sentences first, the interrogative last and alone. Never fold the question into the same sentence as the facts it depends on.
    - Valid: `setup: 'You rename a private helper method. A test breaks.'` then `question: 'What does the break tell you?'`
    - Invalid: `What does it tell you when a test breaks after you rename a private helper method?`
-2. **25 words maximum per sentence.** A `setup` has no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence. The `question` stays one sentence, and `short-form-stats.mjs` flags a second one in each format.
+2. **25 words maximum per sentence.** Split a long sentence, but do not chop a clear one into fragments. The `question` stays one sentence, and `short-form-stats.mjs` flags a second one in each format.
    - Valid: `setup: 'Your team ships once a month. Each release takes two days of manual checks.'` then `question: 'Which change shortens the release most?'`
    - Invalid: the same facts in one sentence of 30 words that ends with the question.
 3. **One subordinate clause per sentence, and no appositives.**
@@ -147,8 +150,6 @@ Four rules, drawn from the ASD-STE100 style this repo uses elsewhere. `stem-stat
 4. **Condition before action.** The reader should never have to revise a picture already built.
    - Valid: `After the rename, a test breaks.`
    - Invalid: `A test breaks after the rename.`
-
-A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
 ## Language, Structure and Context
 
@@ -171,14 +172,14 @@ the type or the objective of an old question to reach it.
 
 | File | Read it for | The rules, in short |
 |---|---|---|
-| `references/drafting-a-puzzle.md` | A new question, before the study details | Start from the objective, the constraints and the misconception. Give one decisive clue, and record it in `intent.essentialContext`. Say what each wrong choice misunderstands. A changed fact changes the answer. Harder means a trade-off or constraints that interact, and not an obscure fact. `examples/decisive-clue.ts` has a prediction, a diagnosis, a release decision with its pair, and a series of three levels. |
+| `references/drafting-a-puzzle.md` | A new question, before the study details | Start from the objective, the technical knowledge that it needs, the constraints and the misconception. Ask first if code, a log, a configuration or a table is shorter than prose. Give one decisive clue, and record it in `intent.essentialContext`. Say what each wrong choice misunderstands. A changed fact changes the answer. Harder means a trade-off or constraints that interact, and not an obscure fact. `examples/decisive-clue.ts` has a prediction, a diagnosis, a release decision with its pair, and a series of three levels. `examples/short-pairs.ts` has three long questions beside their short forms. |
 | `references/assessment-types.md` | The kind of thinking that the question tests | One type for each question: an action, a cause, a limit of an idea, a result, a conclusion or a size. The setup supplies each study result that the key needs. What the setup of each type must give, and how each type fails. `examples/assessment-types.ts` has three complete questions for each type. |
-| `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. Conversational words come first, and a rule on style is advice when it hides the meaning. |
+| `references/language-rules.md` | The sentences | The words that one developer says to another, with the established terms: "the developer's laptop", and not "the laptop of the builder". Direct, complete sentences. No fragment, no double negative, no pronoun with two possible referents, no filler. One term for one thing. A definition does not reveal the key. A natural sentence wins over a readability number. |
 | `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
 | `references/scenario-and-calibration-rules.md` | A situation at work, or a measured result | The role knows the situation, and it has a real problem and constraints. The answer changes when you hide the setup, or the question fails rule QQ022. A practical question asks for no date, name or exact statistic. Sound reasoning from the setup is enough to reach the key. A scored calibration question gives the measured result with its study, population, outcome and time. Its answers differ by an amount that changes a decision. |
 | `references/distractor-rules.md` | The wrong answers | Each wrong answer fits the scenario and answers the question. Two or more are credible to a player who misses the clue. None is absurd, a joke or a term from another subject, and an easier one still relates to the objective. The four answers share grammar, detail and units. The key is not the only answer of its kind. No padding. Each of `a`, `b` and `e` has a rationale in `intent.distractors`. |
 | `references/intent-and-identity.md` | What an edit keeps | Read the `intent` of the question first, and write one from the old words if there is none. Keep the objective, the necessary context, the assessment type and the tier, or report the new value and the reason. Call each edit cosmetic or material. Before a cosmetic edit of the question or an answer, pin the key in an `id`. A material edit removes the `id`, or writes a new one when only the setup changes, and asks for a new evidence check or review. |
-| `references/context-checklist.md` | The facts that the answer needs | The dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
+| `references/context-checklist.md` | The facts that the answer needs, and the details that it does not | A study name, a year and a sample size go to the explanation. A business, a name, a date or a number that changes no reasoning goes away. These stay when the answer needs them: the dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
 
 No gate measures these rules. `It improves, imperfectly` passes each script and
 fails rule 2 of the language rules. When one of these rules and a word count
@@ -226,9 +227,8 @@ mean one thing, use the standard format and write the 12 words.
 
 ```
 format:   'standard',
-setup:    'A flaky test passes and fails on the same code. Tonight you can check
-           only 50 tests for that. Each test that existed last week passed its
-           last 300 runs.'
+setup:    'Tonight you have time to check only 50 tests for flakiness. Every test
+           that existed last week passed its last 300 runs.'
 question: 'Which tests do you check first?'
 a: 'The tests that take the longest to run'
 b: 'The tests that cover the most code'
@@ -237,8 +237,8 @@ e: 'The tests that protect the payment page'
 ```
 
 `examples/formats.ts` holds this example, a scenario example and the three
-short-form shots, in a form that the gates read. No gate flags them. The scenario example
-is past the limit of 100 words, and QUIZ-1339 shortens the examples. The gates of each format: Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
+short-form shots, in a form that the gates read. No gate gives a flag or a warning on them. The
+gates of each format: Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
 and scenario: those two, and `answer-length-stats.mjs`, `option-parallelism.mjs`
 and `stem-stats.mjs`.
 
@@ -509,7 +509,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 | **Distractor quality** | A player removes the wrong answers without thought | `references/distractor-rules.md`. For each of a, b and e, write the misconception and why it is plausible. Two or more must be credible to a player who misses the clue, and the third must still relate to the objective |
 | **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | `node domain/scripts/question-rules.mjs --rule QQ005,QQ006 <file>` from the repository root. `npm run questions:lint -- <file>` runs each rule. It also reports the rate of each kind for the keys and for the wrong answers |
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
-| **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
+| **Conversational tone** | Stems read like textbook definitions or a translation, not something you'd ask a developer | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
 | **Option parallelism** | One option breaks the grammatical shape the other three share: passive voice, a different connector, a colon-gloss | `scripts/option-parallelism.mjs <dir>`, which reports only a lone deviant `c`, and fails only on the colon. See Option Parallelism below |
 | **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which gives advice on a sentence over 25 words, 2+ commas, 2+ subordinate clauses, or an appositive. See Stem Rules below |
 
@@ -545,5 +545,6 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 - **Reaching for an em dash while rewriting.** It is the natural way to bolt a clarifying clause onto an answer, which is exactly why it ends up marking the correct one. Rewrite the sentence instead.
 - **Trimming `c` into a different grammatical shape.** Cutting words to hit a length target is what produces `since the rule is checked` next to three options saying `since it <verb>`. Hit the target within the shape the others use, or leave the length flag and fix a distractor instead.
 - **Fixing the answers into the stem.** Trimming `c` by moving its qualifying clause up into the stem passes the length gate and fails the stem gate. Run both before declaring a file done.
-- **Testing vocabulary by accident.** A candidate who cannot parse "seam", "contract testing" or "consumer-driven" answers wrong for a reason the quiz was never meant to measure. Gloss the supporting term, keep the tested one bare.
+- **Making a question difficult with words.** A rare term, a longer setup or arithmetic adds reading and no depth. Add a constraint or a trade-off instead.
+- **Replacing a developer term with plain words.** "The part that checks who can enter" is longer and less exact than "the authorization logic".
 - **Writing a near-miss answer expecting partial credit.** Nothing but `c` scores. An answer that is defensibly true punishes the candidate who picks it, so every one of `a`, `b`, `e` must be clearly wrong.

@@ -4227,7 +4227,21 @@ too simple and its texts are too long. QQ016 now also warns on six good question
 - A short question gets no Warning for too few words. A test shows that a deleted necessary fact is not a repair for a length Warning
 
 ### QUIZ-1339 · Write a question in the words of a developer
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. The author brief and the question skills ask for the words of a developer, the established term, and only the details that
+change the reasoning. `examples/short-pairs.ts` shows three long questions with their short forms. Two fresh agents wrote ten questions each on
+the same ten situations, one with the old brief and one with the new one. The reviewers did not know the set of a question:
+
+| Measure | Old brief | New brief |
+|---|---|---|
+| Mean words of a question | 119.5 | 89.9 |
+| Questions over 100 words | 9 | 1 |
+| Reading grade | 4.2 | 5.1 |
+| Unnatural phrases | 34, in 9 questions | 5, in 5 questions |
+| Verdict of one blind review | 7 `keep`, 3 `reword` | 8 `keep`, 2 `reword` |
+
+The new questions are still 5 words over the target, and the grade is below 8. Five of the ten hold a code block, so they need QUIZ-1344. This is
+one writer for each brief, so the difference in verdicts proves nothing.
 **Covers:** 2.1, 2.4 to 2.9, 3.1, 3.3 to 3.10, 4.1 to 4.9, 5.1, 5.6, 5.8 to 5.10, 7.1 to 7.6, 7.9, 8.1 to 8.9, 9.1, 9.2, 9.5 to 9.8, 9.11 to 9.13, 9.15, 10.6 to 10.8, 14.11, 15.1
 **Discovered by:** the user on 2026-12-25. The author brief asks for Simplified Technical English, and it produces text such as
 "the laptop of the builder" and "draw the chats by lot".
@@ -4570,7 +4584,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
