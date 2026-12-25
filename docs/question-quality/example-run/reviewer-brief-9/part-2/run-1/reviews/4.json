@@ -1,0 +1,59 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app passed an acceptance check in the clinic of its author. Which fact is the reason that the result does not carry over to five other clinics?",
+  "inferredObjective": "The player can tell that acceptance criteria from one site prove fitness for that site only.",
+  "inferredConcept": "A validation result generalizes only as far as the source of its requirements and its data.",
+  "givenInformation": [
+    "The nurse took eight requirements from the daily work of her clinic.",
+    "She tried each one on the real stock, and the app met all eight.",
+    "The build took 13 hours, and she cannot write code.",
+    "A manager wants the app in six clinics and relies on the met requirements."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The requirements describe the work of one clinic, so they can miss what another clinic needs. The other three facts weaken the check for all six clinics in the same way.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "She wrote eight requirements from the daily work of her clinic",
+    "say less about the other five clinics than about hers"
+  ],
+  "assumedKnowledge": ["Work processes and stock differ from site to site."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The requirements come from one clinic only.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Other clinics can work in a different way.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the largest general weakness of the check.", "answer": "D", "removedByText": true, "resolvedBy": "The words 'less about the other five clinics than about hers' ask for a difference between the clinics." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who cannot read the code can miss defects that appear only under other conditions.", "assumptions": ["The lack of code knowledge harms the result for the other clinics more."], "contradictsScenario": false, "standing": "wrong", "reason": "Her skill is the same for each clinic, so it makes no difference between them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short build leaves little time for the needs of more sites.", "assumptions": ["Build time measures the reach of the check."], "contradictsScenario": false, "standing": "wrong", "reason": "The build time affects the same app in all clinics and says nothing about the scope of the check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The criteria copy the routine of one place, so a pass proves the fit for that place.", "assumptions": ["Routines differ between clinics."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact that ties the check to her clinic and not to the others.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Eight requirements are few, and more sites need more cases.", "assumptions": ["The number of requirements limits the other clinics more than hers."], "contradictsScenario": false, "standing": "wrong", "reason": "A small number limits the evidence for her clinic too. The origin of the requirements makes the difference, not their count.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "less", "decidedBy": "The evidence that the check gives for her clinic against the evidence for the other five.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "makes her check say less about the other five clinics than about hers", "developerSays": "makes her test results weaker evidence for the other five clinics than for her own" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase 'makes her check say less about' is stiff, and the setup never calls her trial a check.",
+      "recommendation": "Write 'Which fact makes her test weaker evidence for the other five clinics than for her own?'."
+    }
+  ],
+  "verdict": "keep"
+}

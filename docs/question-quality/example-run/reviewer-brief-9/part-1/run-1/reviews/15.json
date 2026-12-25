@@ -1,0 +1,61 @@
+{
+  "questionKey": "is8K+vd1N/HX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app uses a package that it never declared. Why does the import of that package break after an upgrade of the one package that it did declare?",
+  "inferredObjective": "The player can diagnose a phantom dependency: a package that was installed only because another package needed it.",
+  "inferredConcept": "Reliance on an undeclared transitive dependency",
+  "givenInformation": [
+    "The app imports `color-kit`.",
+    "`package.json` lists only `chart-kit`.",
+    "The import fails after an upgrade of `chart-kit`."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The app never declared `color-kit`, so it was present only through `chart-kit`. When the new version of `chart-kit` drops it, the package manager no longer installs it.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "`package.json` lists only `chart-kit`",
+    "After an upgrade of `chart-kit`, the import fails."
+  ],
+  "assumedKnowledge": [
+    "npm hoists transitive dependencies, so an app can import a package that it does not declare.",
+    "An upgrade can change the dependencies of a package."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The import worked before the upgrade.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The package manager made the transitive package available to the app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Answer D speaks of the dependency lists of `chart-kit`, not of the app. Then the move stops the installation of `color-kit` for the app and causes this failure.", "answer": "D", "removedByText": false, "resolvedBy": "Answer D must say that the move is in the `package.json` of the app." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The only path to `color-kit` was through `chart-kit`, and the upgrade closed that path.", "assumptions": ["`color-kit` came in through `chart-kit`."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the earlier success and the failure after the upgrade, and it covers each way in which `chart-kit` can drop the package.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stale lockfile often causes surprises after a change of versions.", "assumptions": ["The upgrade did not reach the lockfile."], "contradictsScenario": true, "standing": "wrong", "reason": "With the old version still pinned, the old dependencies are installed and the import continues to work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Upgrades often raise the minimum version of Node.js and then break an app.", "assumptions": ["The failure comes from `chart-kit` itself."], "contradictsScenario": false, "standing": "wrong", "reason": "That gives an engine warning or an error in `chart-kit`, not a failed import of `color-kit`.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If `chart-kit` moved `color-kit` to its dev dependencies, the package manager stops the installation for the app, and the import fails.", "assumptions": ["The move is in the `package.json` of `chart-kit`."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is one special way to reach the state in answer A, so A is always at least as likely. If the move is in the app, the setup contradicts it, because the app lists only `chart-kit`.", "resolvedBy": "Say in answer D that the move is in the `package.json` of the app." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which change explains an undeclared import that breaks after this upgrade.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "`color-kit` moved from the dependencies to the dev dependencies", "developerSays": "your app moved `color-kit` from `dependencies` to `devDependencies`" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"moved from the dependencies to the dev dependencies\" does not say whose dependencies. In the app it contradicts the setup. In `chart-kit` it is a real cause of this failure, because dev dependencies of a package are not installed for its users. A player who knows this reads the answer twice and can defend it.",
+      "recommendation": "Name the owner: \"Your app moved `color-kit` from its dependencies to its dev dependencies\"."
+    }
+  ],
+  "verdict": "reword"
+}

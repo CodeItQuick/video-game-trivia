@@ -1,0 +1,68 @@
+{
+  "questionKey": "EL3UxlZHW26p",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app enforces a relationship only in code. At what moment do teams typically add the database constraint that is missing?",
+  "inferredObjective": "The player repeats a common observation: teams add a constraint after bad data caused trouble.",
+  "inferredConcept": "Teams often add a safeguard only after its absence caused a visible failure.",
+  "givenInformation": [
+    "The web app checks in code that an order has a customer",
+    "The schema declares no foreign key"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It matches the common story that orphaned rows force a team to add the foreign key. The text has no fact that shows how often this happens.",
+  "confidence": 0.8,
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "Checks in code miss some write paths, so orphaned rows can appear",
+    "How often teams add a constraint at each moment"
+  ],
+  "solutionMethod": "study-result",
+  "developerFindsAnswer": false,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "More missing constraints are added after an incident than in a review, and more are added after an incident than stay missing.", "kind": "study-result", "changesAnswer": true, "resolvedBy": "A source with the frequencies, or a question that asks for a decision and not for a frequency" }
+  ],
+  "otherReadings": [
+    { "reading": "What usually happens to a constraint that the schema lacks, with \"it stays missing\" as a possible outcome.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the team does add the constraint at some moment, and that no reviewer noticed it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Design time is when a team normally declares foreign keys.", "assumptions": ["The question is about constraints in general"], "contradictsScenario": true, "standing": "wrong", "reason": "The schema already exists without the key, so the design time is over for this constraint.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reviewer who reads the check in code or a migration sees that the schema lacks the key.", "assumptions": ["The team reviews schema changes with care"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is true for teams with strict reviews, and the setup does not describe the team.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The check in code works most of the time, so many schemas run for years without the key.", "assumptions": ["No visible failure forces a change"], "contradictsScenario": false, "standing": "edge-case", "reason": "Many real schemas never get the key, and nothing in the setup says that this one does.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Orphaned rows break a report or a page, and the repair includes the foreign key.", "assumptions": ["An incident happens and the team repairs the cause"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup has no incident. The answer rests on a frequency that the text does not give, so it is not better supported than C.", "resolvedBy": "Ask a question that the facts decide, such as which write path can still create an order with no valid customer" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The frequency of each moment across many teams", "isStated": false, "changesAnswer": true, "resolvedBy": "Data with the frequencies, or a question without a frequency" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"When do such missing constraints usually get added?\" has no answer that the facts support. \"After an incident\" and \"Never at all\" both describe real teams, and the setup reports no incident and no later change.",
+      "recommendation": "Replace the question with one that the setup decides, such as what the check in code cannot prevent."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"usually\" asks for a frequency across teams. The text gives no data, and a developer knows only the cases of the own teams.",
+      "recommendation": "Remove the frequency and ask for a decision or a consequence."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The player learns when other teams act, and no decision about this schema depends on it. The useful topic, a rule in code against a rule in the database, is only in the setup.",
+      "recommendation": "Ask about the risk of the check in code or about the step that removes the risk."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "effort-held-out-questions.ts",
+  "seed": "quiz-1341",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "o54Zw+3JRi7/",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Skipped Step"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "8NGSoilyJBGx",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Test"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "ITtx5m+xzuxF",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Silent Users"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "9guqanjOtTNO",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Wider Use"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "94gcCXlomySO",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Locks & Deadlock",
+        "Fixes That Add Bugs"
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "Nmo8c4nG8fUv",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Memory Model & Lock-Free",
+        "Memory Reclamation"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "zilGg6iruqBq",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Roles in a Team"
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "hgbzPRVa6zWb",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Gaps & Clarification",
+        "Document Quality"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "jpvLd2llA7RX",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Contracts, Limits & Evolution",
+        "Idempotency"
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "yrk1oDc+GPGX",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Changed Data"
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "wZg7u+Mb0S/r",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Caching & Reuse",
+        "Cost"
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "+BbhYL2px2M1",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Release & Change Control",
+        "Progressive Delivery"
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "fbSGpjDxLCJf",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Way Back"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "D1q9zgevodO6",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "nSaUKIVptgj5",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Trap"
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "zCYdGm1OS4+9",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Plans & Decomposition",
+        "Standard Plan"
+      ]
+    }
+  ]
+}

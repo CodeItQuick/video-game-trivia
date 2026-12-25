@@ -1,0 +1,61 @@
+{
+  "questionKey": "8NGSoilyJBGx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A screenshot test matches the design, but a user cannot delete an entry. Which bug can exist while the screenshot is still correct?",
+  "inferredObjective": "The player knows that a screenshot comparison proves the appearance of a page and not the behavior of its controls.",
+  "inferredConcept": "A test gives evidence only about the property that it observes.",
+  "givenInformation": [
+    "The only test compares a picture of the page with the design.",
+    "The design shows a delete button beside each entry.",
+    "The test uses Mia's screen size and Mia's entries.",
+    "The test passes today.",
+    "Mia cannot delete an entry."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A button with no working click handler looks the same as a working one, so the comparison passes and the deletion fails. The other three faults change the picture.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "takes a picture of the page and compares it with the design, which shows a delete button beside each entry",
+    "It uses the screen size and the entries of Mia",
+    "The test passes today"
+  ],
+  "assumedKnowledge": ["A button can be drawn correctly and still have no click handler."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The picture shows the same layout that Mia sees.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A missing or hidden button makes the comparison fail.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The page of Mia differs from the page in the test, so a layout fault appears only for her.", "answer": "D", "removedByText": true, "resolvedBy": "The sentence 'It uses the screen size and the entries of Mia' removes it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mia cannot find a button that has the color of the page, so she cannot delete.", "assumptions": ["The comparison does not notice an invisible button."], "contradictsScenario": true, "standing": "wrong", "reason": "The design shows the button, so a picture without a visible button differs from it and the test fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The button is drawn as designed, and a click has no effect. The picture cannot show that.", "assumptions": ["The test never clicks the button."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that leaves the picture unchanged and still prevents the deletion.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A button outside the page is a common layout bug that prevents a click.", "assumptions": ["The test uses a wider screen than Mia."], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her screen size, so the button is absent from the picture and the test fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A long entry can cover the button and take the click.", "assumptions": ["The test uses other entries than Mia."], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her entries, so the covered button is visible as a difference from the design.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "takes a picture of the page", "developerSays": "takes a screenshot of the page" },
+    { "quote": "A press on the delete button starts no code", "developerSays": "The delete button has no click handler" },
+    { "quote": "fits the words of Mia and also the passed test", "developerSays": "explains both Mia's report and the passing test" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase 'A press on the delete button starts no code' stands in place of the usual term, a missing click handler. The same style returns in 'takes a picture of the page' for a screenshot and in 'fits the words of Mia and also the passed test'. The player translates three phrases.",
+      "recommendation": "Write 'The delete button has no click handler', 'takes a screenshot of the page' and 'Which bug explains both Mia's report and the passing test?'."
+    }
+  ],
+  "verdict": "reword"
+}

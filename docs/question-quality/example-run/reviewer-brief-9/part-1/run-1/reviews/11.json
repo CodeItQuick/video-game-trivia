@@ -1,0 +1,53 @@
+{
+  "questionKey": "ncPfC5FiTCD0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "For a transaction that spans several services, how does a saga keep the data consistent compared with two-phase commit?",
+  "inferredObjective": "The player knows that a saga commits local steps and reverses them later, and that two-phase commit blocks resources until a joint decision.",
+  "inferredConcept": "Eventual consistency through compensation versus atomic commitment through locks",
+  "givenInformation": [
+    "One order spans three services.",
+    "Stock must not stay reserved when the payment fails."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each saga step commits locally, and a compensating action such as a release of the stock reverses it. In two-phase commit the participants prepare and keep their locks until the coordinator decides.",
+  "confidence": 0.98,
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "A saga is a series of local transactions with compensating transactions.",
+    "Participants of two-phase commit keep locks between the prepare phase and the commit phase."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "2PC is the acronym of two-phase commit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The saga has a compensating action for each step that can need one.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A single atomic protocol looks simpler than a chain of steps, so it seems to scale more easily.", "assumptions": ["Two-phase commit has no coordinator."], "contradictsScenario": false, "standing": "wrong", "reason": "Two-phase commit depends on a coordinator, and the blocked participants limit its scale.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It states the core mechanism of each approach, and the release of the stock after a failed payment is a compensation.", "assumptions": ["Participants hold locks after they vote."], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves are true, and together they are the usual contrast.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A saga runs for a long time, so somebody can think that its locks last long too.", "assumptions": ["A saga holds locks across its steps."], "contradictsScenario": false, "standing": "wrong", "reason": "Each saga step commits and frees its locks at once. The locks of two-phase commit are the ones that last.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two-phase commit is a distributed protocol, so the first half is true.", "assumptions": ["A saga stays inside one process."], "contradictsScenario": false, "standing": "wrong", "reason": "Sagas are a common pattern for workflows across services, so the second half is false.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "A saga compensates to undo", "developerSays": "A saga undoes finished steps with compensating transactions" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A saga compensates to undo\" is a clipped phrase with no object, so it does not say what the saga undoes.",
+      "recommendation": "Write \"A saga undoes finished steps with compensating actions; 2PC holds locks until all agree\"."
+    }
+  ],
+  "verdict": "keep"
+}

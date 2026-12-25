@@ -1,0 +1,50 @@
+{
+  "questionKey": "5jpzF5Dlv0J9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "How do optimistic and pessimistic locking differ in the way they treat two concurrent edits of one record?",
+  "inferredObjective": "The player can tell the two concurrency control strategies apart by when each one deals with a conflict.",
+  "inferredConcept": "Conflict detection after the work versus conflict prevention before the work",
+  "givenInformation": [
+    "Two users edit the same record.",
+    "Someone must decide how the conflict is handled."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Optimistic locking lets both users work and checks a version when the change is written. Pessimistic locking takes a lock first, so the second user waits and no conflict occurs.",
+  "confidence": 0.98,
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "Optimistic locking checks a version or timestamp at write time.",
+    "Pessimistic locking takes a lock before the edit."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The terms have their standard meaning in concurrency control.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It names the time and the mechanism of each strategy: a check at commit against a lock that is held in advance.", "assumptions": ["The version check runs when the change is written or committed."], "contradictsScenario": false, "standing": "defensible", "reason": "This is the standard distinction between the two strategies.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Most developers meet pessimistic locking as SELECT FOR UPDATE in a database.", "assumptions": ["A lock on memory is not pessimistic locking."], "contradictsScenario": false, "standing": "wrong", "reason": "A mutex around shared memory is pessimistic locking, and the statement says nothing about the optimistic strategy.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One of the two strategies does find conflicts late, and a player can mix up the names.", "assumptions": ["Late detection belongs to the pessimistic strategy."], "contradictsScenario": false, "standing": "wrong", "reason": "Pessimistic locking blocks the second writer before the edit. Late detection is a property of the optimistic strategy.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Row locks allow more concurrency than table locks, so the optimistic strategy sounds like the finer lock.", "assumptions": ["The two names describe the size of the lock."], "contradictsScenario": false, "standing": "wrong", "reason": "Lock size is a separate matter. Optimistic locking usually holds no lock during the edit, and pessimistic locking often uses row locks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question asks for a difference. Answers A and D describe both strategies, but answers B and C describe only pessimistic locking, so they do not state a difference.",
+      "recommendation": "Give answers B and C a half about optimistic locking too, for example \"Pessimistic detects conflict at commit; optimistic prevents it by locking\" for C."
+    }
+  ],
+  "verdict": "keep"
+}

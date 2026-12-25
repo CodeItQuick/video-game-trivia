@@ -253,3 +253,20 @@ One blind run on 2026-12-25, graded by a fresh agent for each part. The files ar
 The brief finds no defect of `comprehension` (0 of 8) or `brevity` (0 of 6) as serious. So it accepts unnatural words, a simple
 question in complicated words, and a text with details that change nothing. It finds both questions with two defensible answers. QUIZ-1342 must do better
 on both halves. One run is not a stable measure of a single question.
+
+### What `reviewer-brief-9` finds in the effort group
+
+One blind run on 2026-12-25 with the same questions and the same seed, graded by a fresh agent for each part. The files are in
+`example-run/reviewer-brief-9/`. The number in parentheses is the result of version 8.
+
+| | Tuning | Held out |
+|---|---|---|
+| Known defects found as serious, of 10 | 7 (2) | 6 (4) |
+| More defects found as minor | 0 (3) | 0 (0) |
+| Defective questions with the verdict `keep`, of 10 | 3 (8) | 3 (6) |
+| Good questions with `reword` or `replace`, of 6 | 1 (3) | 3 (4) |
+| Serious warnings that state no known defect | 5 (4) | 7 (11) |
+
+It finds 4 of 8 defects of `comprehension` and 3 of 6 of `brevity`. On the held-out half it finds none of the 2 defects of `brevity`.
+The author of the brief read the tuning half first, so the held-out half is the fair measure. It has 2 more defects found, from
+one run. That is a small difference.

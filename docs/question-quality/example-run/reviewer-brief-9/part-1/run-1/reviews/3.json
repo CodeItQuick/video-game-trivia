@@ -1,0 +1,57 @@
+{
+  "questionKey": "kzUwMkyypAqz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Leadership asks for a two-year technical roadmap in an unstable market. What is a good way to make one?",
+  "inferredObjective": "The player knows that a roadmap ties technical work to business goals and leaves room for change.",
+  "inferredConcept": "Long-term plans fix the outcomes and keep the path to them adjustable.",
+  "givenInformation": [
+    "Leadership wants a roadmap for two years",
+    "The market shifted twice last year"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only answer that covers the two years and also allows for market shifts. The other answers are an extreme, a refusal of the request and a joke.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "two-year technical roadmap",
+    "the market shifted twice last year"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "giveaway",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The roadmap must cover the two years that leadership wants.", "kind": "stated", "changesAnswer": true, "resolvedBy": "Leadership wants a two-year technical roadmap" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fixed plan gives teams and budgets stability for two years.", "assumptions": ["The conditions stay the same for the whole period"], "contradictsScenario": true, "standing": "wrong", "reason": "The market shifted twice in one year, so a plan that never changes becomes obsolete.", "resolvedBy": "" },
+    { "answer": "B", "argument": "In an unstable market, only the next quarter is predictable, so longer plans are waste.", "assumptions": ["Leadership accepts a shorter horizon"], "contradictsScenario": true, "standing": "wrong", "reason": "Leadership asked for two years, and a flexible plan serves that request without false precision.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Outcomes stay valid longer than features, and flexibility absorbs the next shift.", "assumptions": ["Business outcomes are known"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets the horizon and the unstable market, and no other answer meets both.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A new person brings a view with no habits of the company.", "assumptions": ["An intern has the context to set the direction"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody gives a decision for the whole company to the person with the least context.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "C",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Answer D, \"Let the newest intern decide the entire roadmap for the year\", is a joke. Answer A, \"Create rigid multi-year plans and never deviate from them\", is a plan that nobody defends in these words. Only answer B can attract a player.",
+      "recommendation": "Replace D with a real practice, such as a two-year list of features with a fixed date for each one. Write A as teams really propose it, such as a plan that is approved once and reviewed after two years."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The form shows answer C. The other three carry extreme words: \"rigid\" and \"never\", \"no further\", and \"newest intern\" with \"entire\". Only C is moderate and has positive words such as \"business outcomes\" and \"flexibility\".",
+      "recommendation": "Remove the extreme words from A, B and D, and state in C a concrete practice in place of the approving words."
+    }
+  ],
+  "verdict": "reword"
+}

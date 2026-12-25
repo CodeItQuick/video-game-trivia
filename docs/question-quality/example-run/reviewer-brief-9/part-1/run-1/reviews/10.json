@@ -1,0 +1,60 @@
+{
+  "questionKey": "KWmQl8zCMEBO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A model does worse on a fresh benchmark than on an old one. Which extra measurement shows whether memorized questions, and not a difference in difficulty, cause the full drop?",
+  "inferredObjective": "The player can choose a measurement that changes only the suspected cause and keeps the other possible cause constant.",
+  "inferredConcept": "Isolate one variable and control the confounder",
+  "givenInformation": [
+    "The model scores 91 percent on an old public benchmark.",
+    "It scores 66 percent on a benchmark of text from after its training cutoff.",
+    "Nobody compared the difficulty of the two benchmarks.",
+    "The colleague claims that memorization explains the whole gap."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Rewritten questions of equal difficulty remove the memorized wording and hold the difficulty constant. If the score stays well above 66 percent, memorization of the wording does not explain the whole gap.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Nobody compared the difficulty of the two benchmarks.",
+    "memorization of the old questions explains the whole gap"
+  ],
+  "assumedKnowledge": [
+    "A public benchmark can be part of the training data.",
+    "A rewritten question gives less help to a model that memorized the original."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The difficulty of the two benchmarks is possibly different.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A rewrite removes most of the benefit of memorization.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A high score on the hardest old items in their original words is suspicious and points to memorization.", "assumptions": ["Success on hard items comes from memory and not from skill."], "contradictsScenario": false, "standing": "wrong", "reason": "The original words keep the memorization in place, and the selection changes the difficulty, so both causes stay mixed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The content and difficulty stay, and only the familiar wording goes, so the change of the score measures the effect of memorization.", "assumptions": ["The rewrite really keeps the difficulty."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only score that separates memorization from difficulty, which the setup leaves open.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second recent benchmark shows if 66 percent is a stable result on unseen text.", "assumptions": ["The first recent benchmark is an outlier or not."], "contradictsScenario": false, "standing": "wrong", "reason": "Another low score fits both causes, because the difficulty of the second benchmark is unknown too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Another high score on old public data shows a pattern of high scores on data that the model possibly saw.", "assumptions": ["The second old benchmark is also in the training data."], "contradictsScenario": false, "standing": "wrong", "reason": "A high score there comes from memorization or from easy questions, so the claim stays untested.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the score separates memorization from the uncompared difficulty.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "Such benchmarks show little memorization.", "reason": "The sentence before it says that the text is newer than the training cutoff, so the player already knows this." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Such benchmarks show little memorization.\" repeats what follows from \"only text published after the training cutoff of the model\". The answer does not need it.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

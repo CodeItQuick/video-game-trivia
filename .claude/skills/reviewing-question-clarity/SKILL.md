@@ -431,9 +431,9 @@ versions. A new claim, objective, explanation or wording ends the approval.
 `reviewer-brief-8` (QUIZ-1325) replaces `answerableWithoutKnowledge` with the solution method, the clues, the assumed
 knowledge and the concept. `docs/question-quality/regression-set.md` and `transfer-cases.md` hold its measurements.
 
-`reviewer-brief-9` (QUIZ-1342) judges the reading effort and the technical depth apart. It has no measurement yet. Compare it
-with version 8 on the effort group and on the transfer cases, and keep it only when it finds more defects and rejects no more
-good questions.
+`reviewer-brief-9` (QUIZ-1342) judges the reading effort and the technical depth apart. In one run
+on the effort group it found 13 of 20 known defects, and version 8 found 6. It rejected 4 of 12 good questions, and version 8
+rejected 7. `docs/question-quality/regression-set.md` and `transfer-cases.md` hold its measurements.
 
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|

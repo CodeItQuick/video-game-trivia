@@ -1,0 +1,69 @@
+{
+  "questionKey": "JZRyTmSr6mxM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The third prompt to the AI gave it something new, and the fourth did not. Which property of the fourth prompt makes it only another try of the third?",
+  "inferredObjective": "The player can see that a new prompt after a failed fix helps only when it adds information, not when it changes the wording.",
+  "inferredConcept": "A retry without new information is a repetition",
+  "givenInformation": [
+    "The first two fixes failed.",
+    "An error that names mail-keys.txt appeared after the second fix.",
+    "The third request included this error for the first time.",
+    "The third fix failed with the same error.",
+    "The fourth request has new words, the same error and the same goal, and it goes to the same AI."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The third request added the error message, which was new to the AI. The fourth adds only new words. Each other answer is also true of the third request, so it cannot separate the two.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "You put this text in your third request",
+    "It has new words, the same error text and the same goal.",
+    "when the third request was not one"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The error message was not in a request before the third one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A repeat is a request that gives the AI no new information.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A repeat is a request with the same goal as an earlier one.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"when the third request was not one\" remove it, because the third request also asks again for a repair." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The error is the only fact in the fourth request, and the third request already sent it.", "assumptions": ["New words are not new facts."], "contradictsScenario": false, "standing": "defensible", "reason": "It is true of the fourth request and false of the third, which is what the question asks for.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same AI failed three times, so another request to it looks like more of the same.", "assumptions": ["The third request went to an AI with no earlier failure."], "contradictsScenario": true, "standing": "wrong", "reason": "The AI had failed two times before the third request too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The fourth request follows a failed fix, as a retry does.", "assumptions": ["The third request did not follow a failure."], "contradictsScenario": true, "standing": "wrong", "reason": "The third request also followed a failed fix.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The goal is identical, and a request for the same thing is a repeat in everyday speech.", "assumptions": ["The third request had a different goal."], "contradictsScenario": true, "standing": "wrong", "reason": "The third request asked for the same repair, so the goal does not separate the two.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "an error text names mail-keys.txt", "developerSays": "an error message mentions mail-keys.txt" },
+    { "quote": "Two repairs by the AI fail.", "developerSays": "The AI tries two fixes, and both fail." },
+    { "quote": "What makes the fourth request a repeat, when the third request was not one?", "developerSays": "Why does the fourth request add nothing, although the third one did?" },
+    { "quote": "It holds only facts sent before", "developerSays": "It gives the AI no new information" }
+  ],
+  "readingEffort": "high",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The player must put four requests, three failed repairs and one error in order from prose, and go back to see which request first had the error. Stiff phrases add to this: \"error text\" comes back three times, and \"Two repairs by the AI fail.\" stands for two failed fixes. An outsider also finds the answer, so the reading is most of the difficulty.",
+      "recommendation": "Use this shorter setup: \"The AI fails twice to fix your ferry app. The second failure shows a new error message about mail-keys.txt. Your third request includes that message, but the fix fails with the same error. A colleague's fourth request rewords yours, with the same message and goal.\""
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a repeat\" has no definition, and the everyday meaning, the same goal again, first points to answer D. The clause \"when the third request was not one\" corrects this only at the end.",
+      "recommendation": "Ask \"Why is the fourth request only a retry, although the third request was not?\""
+    }
+  ],
+  "verdict": "reword"
+}

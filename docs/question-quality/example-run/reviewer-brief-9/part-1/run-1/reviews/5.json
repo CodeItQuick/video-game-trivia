@@ -1,0 +1,60 @@
+{
+  "questionKey": "TJGFSfozPbKB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The same unpinned dependency file installed two packages in March and only one in July. Why did color-kit arrive the first time only?",
+  "inferredObjective": "The player can read two install logs and see that a transitive dependency vanished with a new major version of the direct dependency.",
+  "inferredConcept": "An unpinned direct dependency can change its own dependencies, so code that uses an undeclared transitive package breaks on a later install.",
+  "givenInformation": [
+    "The package list always had one line, chart-kit with no version",
+    "Both installs used the same files and ended without an error",
+    "March added chart-kit 4 and color-kit 2",
+    "July added only chart-kit 5",
+    "The app fails on the second laptop because color-kit is missing"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The list never named color-kit, so it came as a dependency of chart-kit. The version of chart-kit is the difference between the two installs, so version 5 no longer depends on color-kit.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Since the first day, its package list has one line: chart-kit, with no version",
+    "added chart-kit 4, added color-kit 2",
+    "added chart-kit 5"
+  ],
+  "assumedKnowledge": [
+    "An installer also installs the packages that a listed package depends on",
+    "With no version, the installer takes the newest one"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The package list was the same for both installs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "Since the first day, its package list has one line; with the same files" },
+    { "text": "The installer resolves transitive dependencies and logs each package that it adds.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A company policy or a security tool can block one package on one laptop.", "assumptions": ["The installer hides a blocked package and still succeeds"], "contradictsScenario": true, "standing": "wrong", "reason": "The July log ends without an error, and a blocked required package makes an install fail. The version change explains the log with no hidden event.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only chart-kit is listed, so color-kit must come through it, and the major version changed between the logs.", "assumptions": ["The new version dropped the dependency"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both logs and fits the unchanged list with one line and no version.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that edits files can remove a line that looks unused, and then July misses the package.", "assumptions": ["The list changed between March and July"], "contradictsScenario": true, "standing": "wrong", "reason": "The list has had one line since the first day, and both people used the same files.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Packages from earlier projects often stay on a laptop and hide a missing entry.", "assumptions": ["color-kit was present before the March install"], "contradictsScenario": true, "standing": "wrong", "reason": "The March log says that the install added color-kit 2, so it was not there before.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The app starts on the laptop of the builder.", "reason": "The question is about the install, and the two logs already show the difference." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The app starts on the laptop of the builder.\" does not help with the question about the install. The player drops it at once.",
+      "recommendation": "Delete the sentence and keep the error on the laptop of the colleague as the reason for the investigation."
+    }
+  ],
+  "verdict": "keep"
+}

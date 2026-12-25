@@ -1,0 +1,68 @@
+{
+  "questionKey": "ITtx5m+xzuxF",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The team reads the coding chats and the brainstorming chats to plan a coding feature. Which group of users appears in the chats but says nothing there about coding?",
+  "inferredObjective": "The player sees that more data from a group does not help when that data is about another subject than the decision.",
+  "inferredConcept": "Coverage of people is not coverage of the topic: a sample must contain evidence about the question that you decide.",
+  "givenInformation": [
+    "The decision is about a coding feature that must suit women and men.",
+    "The team reads all coding chats and now all brainstorming chats.",
+    "Many women speak in the brainstorming chats.",
+    "No chat mixes the two subjects."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Women who only brainstorm have no coding chat, and their brainstorming chats contain nothing about coding. The other three groups all have coding chats that the team reads.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "Your team first read only the coding chats from your tool",
+    "No chat mixes the two subjects",
+    "about the coding feature"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A brainstorming chat contains nothing about coding.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team still uses the coding chats that it read first.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which group is underrepresented, because women use AI less for coding.", "answer": "A", "removedByText": true, "resolvedBy": "The words 'no say' and 'Your team first read only the coding chats' remove it: a woman with a coding chat has a say." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Women are the minority in the coding chats, so their needs are easy to miss.", "assumptions": ["A small share counts as no say."], "contradictsScenario": true, "standing": "wrong", "reason": "Their coding chats are in the data that the team read first, so they do have a say.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team now reads their chats, but none of those chats is about coding, so their coding needs stay unknown.", "assumptions": ["The two subjects never share a chat."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed group with no coding chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new round of brainstorming chats does not include these men.", "assumptions": ["Only the new round counts."], "contradictsScenario": true, "standing": "wrong", "reason": "The word 'also' keeps the coding chats, and these men speak there about coding.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Their opinion is split over two sets of chats, so a reader can miss the link.", "assumptions": ["A split opinion is no opinion."], "contradictsScenario": true, "standing": "wrong", "reason": "They have coding chats that the team reads.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "At a large hackathon, women used AI less than men for coding.", "reason": "The answer follows from which chats the team reads. The usage at another event changes nothing." },
+    { "quote": "For brainstorming, the gap was small or reversed.", "reason": "The setup already says that many women speak in the brainstorming chats of this tool." }
+  ],
+  "unclearPhrases": [
+    { "quote": "still have no say about the coding feature in these chats", "developerSays": "still give no input on coding in these chats" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The two hackathon sentences, 'women used AI less than men for coding' and 'the gap was small or reversed', are a study result beside the facts of the scenario. They are about the same groups as the answers, so the player must weigh them before dropping them.",
+      "recommendation": "Delete both sentences. The facts about the chats of the tool are enough."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase 'have no say about the coding feature in these chats' is stiff, because 'to have a say' usually means the right to decide.",
+      "recommendation": "Write 'Which users of the tool still give no input on coding in these chats?'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,62 @@
+{
+  "questionKey": "rh0zuPHmocvc",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The new model leads the old one by two points. With time to check only some labels, which group of benchmark items shows soonest if label errors produce that lead?",
+  "inferredObjective": "The player can see that only items on which the two models score differently contribute to the difference of the scores.",
+  "inferredConcept": "In a paired comparison, only the discordant cases carry the difference",
+  "givenInformation": [
+    "The new model scores 83 percent and the old model scores 81 percent on the same benchmark.",
+    "A score is the share of answers that match the labels.",
+    "Some labels are possibly wrong.",
+    "The team can check only some of the labels."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An item on which both models match the label, or both give the same wrong answer, adds nothing to the lead, and a corrected label moves both scores together. The lead comes from the items that only one model got right.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "A score is the share of answers that match the labels.",
+    "Your team can check only some of the labels.",
+    "if wrong labels caused the lead"
+  ],
+  "assumedKnowledge": [
+    "The difference of two scores on the same items comes only from items with different outcomes."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Both models answered the same questions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The answer of each model to each question is available.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The team wants the general rate of wrong labels in the benchmark.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks \"if wrong labels caused the lead\", not how many labels are wrong." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "When two models agree on an answer that the label rejects, the label is a good suspect.", "assumptions": ["The aim is to find as many wrong labels as possible."], "contradictsScenario": true, "standing": "wrong", "reason": "A corrected label there gives both models the same point, so the lead does not change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "These items create the lead, so each corrected label there directly changes it.", "assumptions": ["Correct means that the answer matches the current label."], "contradictsScenario": false, "standing": "defensible", "reason": "A limited check gives the most information about the lead on exactly these items.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A random sample gives an unbiased estimate of the label noise.", "assumptions": ["The team can check a large sample."], "contradictsScenario": true, "standing": "wrong", "reason": "Most sampled items have the same outcome for both models, so a limited budget is spent on items that cannot explain the lead.", "resolvedBy": "" },
+    { "answer": "D", "argument": "This is the largest group, and a wrong label there gives both models false credit.", "assumptions": ["The absolute scores matter."], "contradictsScenario": true, "standing": "wrong", "reason": "Both models lose the same credit, so the lead stays.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "Which labels can change the lead, with a budget for only some checks.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent.", "reason": "The question itself names wrong labels as the suspected cause. The size of the effect on another model does not help to choose the items." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The sentence \"A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent.\" puts a study result beside the scores 83 and 81. The player compares 4 percent with the lead of 2 points before finding out that the answer does not use it.",
+      "recommendation": "Replace the sentence with \"Some labels are possibly wrong.\""
+    }
+  ],
+  "verdict": "reword"
+}

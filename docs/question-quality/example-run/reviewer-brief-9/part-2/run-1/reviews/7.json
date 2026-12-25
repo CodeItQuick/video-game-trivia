@@ -1,0 +1,63 @@
+{
+  "questionKey": "zilGg6iruqBq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app copies numbers from an old system that do not match the real item counts, and the ratio differs per product. Who knows what is necessary to convert the numbers of all products?",
+  "inferredObjective": "The player can see that a data mismatch comes from an unknown unit in the source system, and can ask the person who knows that system.",
+  "inferredConcept": "Before you correct imported data, get the meaning and the unit of each source field from the person who knows the source.",
+  "givenInformation": [
+    "The app must show single loaves, bottles or bags.",
+    "The app copies its numbers from the old system.",
+    "Bread shows 4 and the count is 40. Milk shows 5 and the count is 60.",
+    "Ten of the 30 products are not on the shelf today.",
+    "The next request must correct all products.",
+    "Karl knows the old stock system, and Ines knows the visitors."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The ratios are 10 and 12, so the old numbers probably count packs of different sizes. Only the person who knows the old system can give the unit of each product, also for the products that nobody can count today.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Karl knows the old stock system",
+    "It copies its numbers from the old system",
+    "For bread it shows 4, and Ines counts 40 loaves",
+    "For milk it shows 5, and she counts 60 bottles",
+    "Ten of the 30 products are not on the shelf today"
+  ],
+  "assumedKnowledge": ["A stock system can count packs or crates instead of single items."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The mismatch comes from the unit of the old numbers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Karl knows the unit of each product in the old system.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app continues to copy from the old system, so a one-time count does not repair it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The request must only replace the wrong numbers with a fresh count of today.", "answer": "A", "removedByText": true, "resolvedBy": "The sentences 'It copies its numbers from the old system' and 'Ten of the 30 products are not on the shelf today' remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A count of the shelf is the truth, and it already showed the error for bread and milk.", "assumptions": ["Each product is on the shelf.", "One count stays correct."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten products cannot be counted today, and the app copies the old numbers again after the count.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bread shows a clear factor of ten, so one rule is quick to request.", "assumptions": ["Each product has the same factor."], "contradictsScenario": true, "standing": "wrong", "reason": "Milk has a factor of twelve.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The unit behind each old number gives the correct conversion for all 30 products.", "assumptions": ["The old numbers count packs."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both ratios, covers the absent products and repairs the copied numbers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool can derive a factor from each pair of numbers.", "assumptions": ["A count exists for each product."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten products have no items to count, so no pair exists for them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "what each old number counts", "developerSays": "which unit each number in the old system uses" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words 'not on the shelf today' can also mean that the correct number of these products is zero. A suspicious reader then thinks that Ines can count all 30 products.",
+      "recommendation": "Write 'Ten of the 30 products are out of stock today, so nobody can compare their numbers.'"
+    }
+  ],
+  "verdict": "keep"
+}

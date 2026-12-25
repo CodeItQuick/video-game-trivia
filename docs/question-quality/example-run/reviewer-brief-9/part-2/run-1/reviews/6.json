@@ -1,0 +1,61 @@
+{
+  "questionKey": "Nmo8c4nG8fUv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "In a lock-free map with epoch-based reclamation, one reader hangs for minutes. What does that do to the memory of removed nodes?",
+  "inferredObjective": "The player knows that one stalled reader stops the epoch from advancing, so retired nodes collect.",
+  "inferredConcept": "Deferred reclamation that waits for all participants has no memory bound when one participant stalls.",
+  "givenInformation": [
+    "The map is lock-free and uses epoch-based reclamation.",
+    "Reclamation frees the removed nodes.",
+    "One reader thread stalls for minutes."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A reader that stalls in its critical section holds its epoch. The global epoch cannot advance far enough, so the nodes that writers remove stay in the retire lists.",
+  "confidence": 0.98,
+  "decisiveClues": ["epoch-based reclamation", "One reader thread stalls for minutes"],
+  "assumedKnowledge": ["Epoch-based reclamation frees a node only after all active readers leave the older epoch."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "An active reader blocks the epoch from advancing.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reader stalls inside a read-side critical section, not between two reads.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say that the thread stalls in the middle of a lookup." },
+    { "text": "Other threads continue to remove nodes during the stall.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say that writers continue to remove nodes." }
+  ],
+  "otherReadings": [
+    { "reading": "The thread stalls outside a read, or nobody removes nodes in that time.", "answer": "D", "removedByText": false, "resolvedBy": "State that the reader stalls during a lookup while writers continue to remove nodes." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stalled thread allocates nothing, so the use falls.", "assumptions": ["Reclamation continues without the reader."], "contradictsScenario": false, "standing": "wrong", "reason": "The stall delays the reclamation, so nothing makes the memory shrink.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The scheme gives up on the slow reader and frees the nodes before it returns.", "assumptions": ["The scheme has a timeout for readers."], "contradictsScenario": false, "standing": "wrong", "reason": "That causes a use after free, and the scheme exists to prevent it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The held epoch blocks each later free, so removed nodes collect until the reader continues.", "assumptions": ["The reader is in a critical section.", "Writers continue to remove nodes."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known weakness of the scheme and the usual meaning of a stalled reader.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the reader holds no epoch, or if no node is removed, the amount does not change.", "assumptions": ["The reader is outside a critical section, or there are no removals."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup speaks of removed nodes and of a stalled reader, which suggests the opposite.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "It frees early", "developerSays": "Nodes are freed too early" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The sentence 'One reader thread stalls for minutes' does not say that the thread is inside a read, and nothing says that writers continue to remove nodes. A thread that holds no epoch blocks nothing, and with no removals the memory stays constant, which is answer D.",
+      "recommendation": "Write 'One reader thread stalls for minutes in the middle of a lookup, while other threads keep removing nodes.'"
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Three answers start with 'It', and only C names 'Unfreed memory'. In 'It frees early', memory is the subject of a verb that it cannot do.",
+      "recommendation": "Give all four answers the same subject, for example the removed nodes, and write 'Removed nodes are freed too early' for B."
+    }
+  ],
+  "verdict": "reword"
+}

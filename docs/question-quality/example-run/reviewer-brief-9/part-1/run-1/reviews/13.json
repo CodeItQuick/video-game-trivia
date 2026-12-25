@@ -1,0 +1,69 @@
+{
+  "questionKey": "yI1bkhNzUZL1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One shared sort function produces a list that looks right on one page and wrong on the other. What explains both results?",
+  "inferredObjective": "The player can find one cause that fits both outputs, and sees that the correct output is a coincidence of the data.",
+  "inferredConcept": "Test data can hide a bug when the right and the wrong rule give the same output",
+  "givenInformation": [
+    "The club sorts by family name.",
+    "The request said only \"sorted by name\".",
+    "Both pages call the same sort function, which gets only the list.",
+    "The members are in order by first name and by family name.",
+    "The coaches are in order by first name but not by family name."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Eva, Finn, Gina, Hugo is alphabetical by first name, and Young, Archer, Moss, Hill is not alphabetical. The members are alphabetical in both ways, so a sort by first name explains both pages.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Both pages call the same sort function, which gets only the list.",
+    "Adam Archer, Bella Hill, Carl Moss, Dina Young",
+    "Eva Young, Finn Archer, Gina Moss, Hugo Hill"
+  ],
+  "assumedKnowledge": [
+    "A function that gets only the list cannot know which page calls it."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The function applies one rule to both lists.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The alphabetical first names of the coaches are a result of the sort and not of chance.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One rule, first name, reproduces both lists exactly.", "assumptions": ["The same rule runs for both pages."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits each given name and the shared function, and it needs no coincidence outside the shown data.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A page that renders the list before the sort shows a wrong order although the function is right.", "assumptions": ["The unsorted list of the coaches is already in order by first name."], "contradictsScenario": false, "standing": "wrong", "reason": "It needs an accident to explain the perfect first name order of the coaches. A sort by first name explains that order directly.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One page is right and one is wrong, so a separate rule for the coaches seems to be necessary.", "assumptions": ["The club wants different rules for the two groups."], "contradictsScenario": true, "standing": "wrong", "reason": "The club always sorts by family name, so one rule is correct for both groups.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The word \"name\" is ambiguous, and an AI can read it in two ways.", "assumptions": ["The code treats the two pages differently."], "contradictsScenario": true, "standing": "wrong", "reason": "Both pages call one function that gets only the list, so it cannot use a different rule for each group.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The club says that this page is right.", "reason": "The question repeats that the club sees the right order for the members." },
+    { "quote": "The club says that this page is wrong.", "reason": "The question repeats that the club sees the wrong order for the coaches." }
+  ],
+  "unclearPhrases": [
+    { "quote": "for these members both names give one order", "developerSays": "sorting these members by first or family name gives the same order" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"for these members both names give one order\" is stiff. \"both names\" and \"one order\" need a second look before the meaning is clear.",
+      "recommendation": "Write \"The function sorts by first name, which gives the members the same order as family name\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The club says that this page is right.\" and \"The club says that this page is wrong.\" say the same as the question, which names the right order and the wrong order again.",
+      "recommendation": "Delete both sentences, because the question already gives the two judgments."
+    }
+  ],
+  "verdict": "keep"
+}

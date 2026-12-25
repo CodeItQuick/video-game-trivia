@@ -1,0 +1,340 @@
+[
+  {
+    "position": 1,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"The hidden text, which blind visitors hear\" goes around the established term \"alt text\". Each developer who builds pages knows the term, and here the reader must work out which text is meant."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The text says 'hidden text' for alt text and never gives the usual term. The question then calls the same thing 'the example text'. A developer must translate both, and 'hidden text' also suggests text that CSS hides."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "The words 'without accessibility training' and the year '2025' do not help the player to choose or to reject an answer."
+      }
+    ]
+  },
+  {
+    "position": 2,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"A press on the delete button starts no code\" and \"the words of Mia\" are not the words of a developer. A developer says \"the delete button has no click handler\" and \"Mia's report\". The key is harder to read than the fault that it names."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The phrase 'A press on the delete button starts no code' stands in place of the usual term, a missing click handler. The same style returns in 'takes a picture of the page' for a screenshot and in 'fits the words of Mia and also the passed test'. The player translates three phrases."
+      }
+    ]
+  },
+  {
+    "position": 3,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "Each answer combines two groups and two uses of the tool, so the player solves a set puzzle in words. The idea under it is simple: a person who does not use a feature is not in its data."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "major",
+        "explanation": "The two hackathon sentences, 'women used AI less than men for coding' and 'the gap was small or reversed', are a study result beside the facts of the scenario. They are about the same groups as the answers, so the player must weigh them before dropping them."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "The phrase 'have no say about the coding feature in these chats' is stiff, because 'to have a say' usually means the right to decide."
+      }
+    ]
+  },
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 120 words. The 13 hours, the number of requirements and the words of the manager change no step of the reasoning. One sentence says it: an app met the requirements of one clinic, and five more clinics want it."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "The phrase 'makes her check say less about' is stiff, and the setup never calls her trial a check."
+      }
+    ]
+  },
+  {
+    "position": 5,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Faster build times\", \"Shorter log output\" and \"Lower memory use\" have no link to a concurrency fix. No wrong answer is a belief that a developer holds, so the key is the only answer about the subject."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "'Faster build times', 'Shorter log output' and 'Lower memory use' are random benefits with no link to a concurrency fix. No wrong answer attracts a player, and D is the only one that repeats the word 'concurrency', so the set shows the answer."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "The words 'What else can such a first concurrency fix bring?' are stiff, and 'else' has no first item to refer to."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "The detail 'in an open-source project' does not affect the answer."
+      }
+    ]
+  },
+  {
+    "position": 6,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "The sentence 'One reader thread stalls for minutes' does not say that the thread is inside a read, and nothing says that writers continue to remove nodes. A thread that holds no epoch blocks nothing, and with no removals the memory stays constant, which is answer D."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "Three answers start with 'It', and only C names 'Unfreed memory'. In 'It frees early', memory is the subject of a verb that it cannot do."
+      }
+    ]
+  },
+  {
+    "position": 7,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 150 words. The player must remember three persons and their roles, four stock numbers and ten empty products. The one idea is that the unit of the old numbers is unknown."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "The words 'not on the shelf today' can also mean that the correct number of these products is zero. A suspicious reader then thinks that Ines can count all 30 products."
+      }
+    ]
+  },
+  {
+    "position": 8,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "\"What else do you check besides question quality?\" states no goal that decides. A team can also check the number of questions, the response time or the token cost, so each answer is defensible."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "The setup names both scored items, 'their clarifying questions' and 'the requirements document they produced'. The question asks for the one 'besides question quality', so the player copies the answer from the setup."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "The question 'What else do you check' gives no goal and no situation. For the selection of a model, token cost, question count and response time are also normal checks."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "The year '2026' and the count 'six' do not help with any answer."
+      }
+    ]
+  },
+  {
+    "position": 9,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "\"Larger payloads\", \"Fewer retries\" and \"Shorter timeouts\" each have a comparative adjective and a plural noun. Only \"Idempotency keys\" names a mechanism, so the odd form points to it before the player reads the question."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"an owner\" has two likely meanings: the login account that version 5 added, or the customer of the order. The setup says that version 4 needs \"the customer\", so the second meaning makes answer B explain both versions too."
+      }
+    ]
+  },
+  {
+    "position": 11,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "distractor-quality",
+        "severity": "minor",
+        "explanation": "\"so that it is never cached\" states a goal opposite to the caching of the setup, so the answer partly rejects itself."
+      }
+    ]
+  },
+  {
+    "position": 12,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer C",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "\"Blue-green deployment\" has no article, and the other three answers start with \"A\"."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The player must track three days, two kinds of output, a driver at six and a switch at noon. Then the answer needs only one simple fact: a letter in the post cannot change. The text is hard, and the knowledge is not."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"It writes 100 bills a day\" gives a count that no step to the answer uses."
+      }
+    ]
+  },
+  {
+    "position": 14,
+    "expected": [
+      {
+        "id": 1,
+        "category": "practical-relevance",
+        "text": "The question asks the player to multiply 61 percent by 20. The study, its 19 students and its year only supply this number. No decision about the app depends on the result."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "major",
+        "explanation": "\"how many of your 20 prompts\" asks only for 61 percent of 20. No knowledge of software work is tested, and no decision depends on the number."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"about faults, the part that your note omits\" joins the note to the study share. The setup calls the same thing \"debugging requests\", so the player reads the sentence twice to find which part to count."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "major",
+        "explanation": "The story of the rounding rule and the note, from \"A new chat once\" to \"no open faults\", looks like the subject of the decision, but the answer never uses it. The player must weigh it before dropping it."
+      }
+    ]
+  },
+  {
+    "position": 15,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"clicked beside the calendar\" is a stiff phrase for the usual gesture that closes a popup, and this gesture is a key clue."
+      }
+    ]
+  },
+  {
+    "position": 16,
+    "expected": [
+      {
+        "id": 1,
+        "category": "practical-relevance",
+        "text": "The setup gives a year and 21,120 runs, and the question asks what the study found. A player can only remember or guess the result. The two numbers do not help."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "blocker",
+        "explanation": "\"How did the standard plan change issue resolution?\" asks for a measured result. The setup names only the size and the two groups, so a developer who did not read the study can only guess between a gain, a loss and no change."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "major",
+        "explanation": "The question tests the memory of one result. It does not ask for a decision about when or how to give an agent a plan."
+      }
+    ]
+  }
+]
