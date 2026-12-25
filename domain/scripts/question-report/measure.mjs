@@ -151,18 +151,28 @@ export function readingOf({ questions = 0, words, long, plain }) {
 /**
 The technical depth of a measure: each share of E106 with its target. A share is a percent of the
 questions that state their depth and have no exception, and it has no value when no question does. A
-measure with no such counts, such as an old baseline, gives nothing.
+measure with no such counts, such as an old baseline, gives nothing. `isMissed` compares the exact share,
+so 69.96% is below 70% also when it prints as 70.
 */
 export function depthSharesOf({ questions = 0, depth }) {
     if (!questions || !depth) {return [];}
     const { stated, withException, needsSoftwareKnowledge, recall } = depth;
     const share = part => mean(100 * part, stated);
     return [
-        { name: '% that needs software knowledge', target: '70 or more', value: share(needsSoftwareKnowledge) },
-        { name: '% that applies, analyzes or evaluates', target: '60 or more', value: share(stated - recall) },
-        { name: '% that asks only for recall', target: '20 or less', value: share(recall) },
+        { name: '% that needs software knowledge', target: '70 or more', value: share(needsSoftwareKnowledge), isMissed: 100 * needsSoftwareKnowledge < 70 * stated },
+        { name: '% that applies, analyzes or evaluates', target: '60 or more', value: share(stated - recall), isMissed: 100 * (stated - recall) < 60 * stated },
+        { name: '% that asks only for recall', target: '20 or less', value: share(recall), isMissed: 100 * recall > 20 * stated },
         { name: 'questions in these shares', target: '', value: stated },
         { name: 'questions with a written exception', target: '', value: withException },
         { name: 'questions that do not state their depth', target: '', value: questions - stated - withException },
     ];
+}
+
+/**
+One warning for each share that a bank misses. `banks` holds the measure of each bank by its name.
+*/
+export function shareWarnings(banks) {
+    return Object.entries(banks).flatMap(([bank, measure]) => depthSharesOf(measure)
+        .filter(one => one.isMissed)
+        .map(({ name, target, value }) => ({ bank, name, target, value, questions: measure.depth.stated })));
 }
