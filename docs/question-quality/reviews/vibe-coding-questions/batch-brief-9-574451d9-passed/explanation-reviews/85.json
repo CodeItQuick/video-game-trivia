@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+etxPK7ANLH5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Approval of a rule is not proof that the implementation follows it, so run a concrete case through the implementation.",
+    "situation": "A security lead approves the policy that only the office network can open the admin site. An engineer enters it in a firewall that applies the first matching rule. An older rule above it allows all traffic. The lead reviewed the policy text only.",
+    "action": "Do not close the ticket on the approval. Trace or send one request from a home address through the rules, and see that it gets in.",
+    "difference": "The task is the check of an access control, not of a calculated amount. The deciding fact is the order of the firewall rules, and arithmetic and data types play no part.",
+    "stopsWhere": "If the approved rule itself is wrong, a trace shows that the implementation follows it and finds no problem. The principle then gives no help.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"2 / 100 is 0, and each fee is 0\" states the marked result, and the three other bugs are shown not to exist.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 2% rate, the finance team, SET, CURRENT_DATE and the division are all in the displayed setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism, that PostgreSQL \"divides two integers as integers\", and says why finance does not see the mistake.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who feared a doubled fee learns that a second run \"writes the same value again, because SET replaces the old one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no research and claims none.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty. The explanation still names PostgreSQL as the database with this division.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to let experts confirm values and to \"work through each expression with one real number yourself\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that finance confirms the rate and reads no SQL. The rules for integer division and NULL are knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how PostgreSQL evaluates the statement, and there is no finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"A confirmed rule does not show that the code applies the rule\" is the general idea, and the integer division follows in the second sentence.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a confirmed rule and its implementation also decides what to do with an approved firewall policy. The kind is new-situation.", "suggestedFix": "" }
+  ]
+}

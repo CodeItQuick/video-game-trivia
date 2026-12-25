@@ -1,0 +1,76 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224989889",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T18:58:08.545Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "tags": [
+        "Prototype to Production",
+        "Cost of a Fault"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Check the change with the most complex logic or the most probable error, such as the rounding and the integer type of total_cents.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"you choose the change whose fault is the hardest to undo\" set the criterion to reversal and not to probability."
+        }
+      ],
+      "inferredObjective": "The player can read SQL changes and tell a change that overwrites existing data from changes that only add an object that can be dropped.",
+      "inferredConcept": "Spend limited review time on the irreversible change: an operation that destroys original data needs more care than one that adds something derived.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "the change whose fault is the hardest to undo",
+        "UPDATE invoices SET total = subtotal + tax;",
+        "ALTER TABLE invoices ADD COLUMN total_cents INT;"
+      ],
+      "assumedKnowledge": [
+        "An UPDATE replaces the stored values, and the table keeps no copy of the old ones after the commit.",
+        "A view and an index hold no original data, so DROP removes them safely.",
+        "A new column that is computed from another column can be dropped or computed again."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "the change whose fault is the hardest to undo",
+            "developerSays": "the change that is the hardest to roll back if it is wrong"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 6,
+        "answerWords": 20,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension",
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

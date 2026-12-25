@@ -1,0 +1,464 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224580675",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T18:52:32.877Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 20,
+      "questionKey": "OUsFNjYeJt1r",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Records"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell which assertion compares a result with an independent source of truth, and which ones only compare the code with itself or with an earlier output.",
+      "inferredConcept": "A test verdict is worth only as much as the oracle behind it",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "which must show the old page's totals",
+        "The snapshot comes from the new page's first build.",
+        "expect(total).toBe(oldInvoice.total);",
+        "expect(total).toBe(invoiceTotal(items));"
+      ],
+      "assumedKnowledge": [
+        "A snapshot assertion compares with a stored earlier output",
+        "An assertion that calls the same function on both sides proves nothing about correctness"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "In two benchmarks, AI evaluators often disagreed about the same generated web app.",
+            "reason": "The FAIL and PASS comments already show that the verdicts differ. The choice between the evaluators depends only on what each one compares."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 37,
+        "questionWords": 9,
+        "answerWords": 42,
+        "totalWords": 88,
+        "removableWords": 13
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": [
+        "brevity"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "tags": [
+        "Builders & Skills",
+        "Worth a Split"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The number of calculations in a sheet is what matters, so the largest sheet is at risk.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The word \"chained\", and \"filled down 900 rows\", which shows one repeated formula"
+        }
+      ],
+      "inferredObjective": "The player can read formulas, see which cells depend on earlier results, and separate dependency depth from the number of formulas.",
+      "inferredConcept": "Dependency depth, not volume, makes a multi-step computation fragile",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "got worse once they chained more than a few calculations",
+        "C3 =C2+B4   C4 =C3*B5   C5 =C4-B6"
+      ],
+      "assumedKnowledge": [
+        "How cell references and filled-down formulas work",
+        "Chained calculations are calculations that use the result of an earlier one"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 11,
+        "answerWords": 16,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "tags": [
+        "Checking Unread Code",
+        "Cost of a Fault"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the untested case whose failure does permanent damage, and rank it above cases that a rerun repairs.",
+      "inferredConcept": "Risk-based testing: first prove that a destructive operation leaves alone what it must not touch",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "hard-deletes inactive accounts",
+        "the database has no backup",
+        "The job is idempotent, so you can rerun it after a crash.",
+        "all inactive"
+      ],
+      "assumedKnowledge": [
+        "A test set with only matching rows cannot show a filter that matches too much",
+        "A hard delete removes the row permanently"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 13,
+        "answerWords": 26,
+        "totalWords": 78,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier mid asks for Intermediate.",
+          "recommendation": "Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "tags": [
+        "Prototype to Production",
+        "Cost of a Fault"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "No quick restore of the old totals exists.",
+          "resolvedBy": "A statement about backups. With a backup, this change still costs the most to repair."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell a database change that overwrites source data from changes that only add an object that you can drop.",
+      "inferredConcept": "Review effort goes to the irreversible change",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "UPDATE invoices SET total = subtotal + tax;",
+        "judged by the cost of a fault"
+      ],
+      "assumedKnowledge": [
+        "An UPDATE with no WHERE clause changes every row and keeps no old value",
+        "A view and an index hold no source data",
+        "A derived column can be calculated again while its source is intact"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "A literature review found the least evidence on AI-built software for data-intensive production code.",
+            "reason": "It applies equally to all four changes, so it neither supports nor rejects an answer."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 30,
+        "questionWords": 13,
+        "answerWords": 20,
+        "totalWords": 63,
+        "removableWords": 14
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier mid asks for Intermediate.",
+          "recommendation": "Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A careful rollout always starts with a small share of the traffic, whatever the trial showed.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "\"widest release that the shadow run supports\" and the accepted sampling error"
+        }
+      ],
+      "inferredObjective": "The player can separate what a trial covered from what it did not: it covered the variety of files, and it did not cover concurrent imports.",
+      "inferredConcept": "Evidence from a trial extends only to the conditions that the trial reproduced",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "5,000 randomly sampled production files",
+        "Your team accepts the small error that such a sample can miss",
+        "await importFile(file);",
+        "await Promise.all("
+      ],
+      "assumedKnowledge": [
+        "Promise.all over a mapped batch starts the imports concurrently",
+        "Concurrent updates of the same balance can cause lost updates",
+        "A random sample represents the population that it comes from"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "the small error that such a sample can miss",
+            "developerSays": "the small risk that the sample missed a bad file"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 41,
+        "questionWords": 10,
+        "answerWords": 34,
+        "totalWords": 85,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier mid asks for Intermediate.",
+          "recommendation": "Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "Both professionals and novices are numerous enough to appear among 30 random guests.",
+          "resolvedBy": "The number of users in each group. No answer offers one developer group alone, so B stays the best."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a WHERE condition on the right table of a LEFT JOIN removes the rows with no match, and can say which users the sample loses.",
+      "inferredConcept": "A filter on a nullable attribute silently excludes the people who lack it, and this biases the sample",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "non-developers sign up only by email",
+        "LEFT JOIN github_accounts g",
+        "WHERE g.login NOT LIKE 'acme-%'"
+      ],
+      "assumedKnowledge": [
+        "A LEFT JOIN gives NULL in the right columns when no row matches",
+        "A comparison with NULL is not true, and WHERE keeps only true rows"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 40,
+        "questionWords": 9,
+        "answerWords": 20,
+        "totalWords": 69,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier mid asks for Intermediate.",
+          "recommendation": "Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "tags": [
+        "Prototype to Production",
+        "Largest Text Size"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can fix clipped text at a large font scale with a flexible container, keep the text scalable, and use a stated general result to choose between two versions that look equal.",
+      "inferredConcept": "Let the layout grow with the text size of the user, and do not stop the text from scaling",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "the buttons are 40dp high with 20sp labels",
+        "Your users set the largest system font size.",
+        "A study found generated Compose screens more accessible than generated screens with other layouts."
+      ],
+      "assumedKnowledge": [
+        "The sp unit scales with the system font size and dp does not",
+        "Text that outgrows a fixed height is clipped",
+        "A minimum height lets a button grow with its content"
+      ],
+      "judged": {
+        "difficulty": "Expert",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 54,
+        "questionWords": 11,
+        "answerWords": 28,
+        "totalWords": 93,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Expert, and the tier mid asks for Intermediate.",
+          "recommendation": "Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

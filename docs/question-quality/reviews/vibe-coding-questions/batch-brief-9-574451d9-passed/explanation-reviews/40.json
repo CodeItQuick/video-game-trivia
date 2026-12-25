@@ -1,0 +1,26 @@
+{
+  "explanationKey": "zhOmmlDYMeXb",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a repair of one part keeps breaking another part, find what the two parts share and separate it.",
+    "situation": "Two nightly jobs, billing and reporting, write to the same temporary folder. Billing fails when old files are present, so an engineer made it empty the folder at its start. Now reporting loses files. The engineer removed the cleanup, and billing failed again.",
+    "action": "Stop the changes to the cleanup and give each job its own temporary folder.",
+    "difference": "The task is to repair the operation of two scheduled jobs, and not to predict values in a program. The deciding fact is a common folder on disk, and not the copy rules of a language.",
+    "stopsWhere": "It gives the wrong advice when the sharing is intended, such as one rate limit that both features must obey together. Separate copies then break the limit.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The new timeout therefore stays with export, and the five attempts also reach search\" gives exactly a 2-second timeout and five attempts for search.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the spread, timeoutMs, retry, and the search and export options of the diff. It identifies the other combinations by their content, and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the split result: timeoutMs is a number and is copied, but retry is an object and \"both copies hold a reference to the same one\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects search to stay unchanged reads that \"two untouched settings would need a deep copy\", and that spread makes only a shallow one.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains language behavior and advice, and it attributes nothing to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry for this question, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to look for shared state, to \"stop the prompts\" and to give each feature its own nested settings.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The repeated breakage of search and all the code are in the setup. The rule for object spread is knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes that it gives are about references and copies in the code, and not about a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the search for state that both features share, and then gives the deciding fact of the code: spread makes a shallow copy.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for shared state also decides the repair of two jobs that damage each other through one folder.", "suggestedFix": "" }
+  ]
+}

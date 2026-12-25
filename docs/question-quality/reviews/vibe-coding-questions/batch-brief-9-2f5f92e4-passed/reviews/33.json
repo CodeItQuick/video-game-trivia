@@ -1,0 +1,50 @@
+{
+  "questionKey": "Zl2yuskAu3qy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The stack fails on the first start on a new machine and works on the second. What is wrong with it that a permanently running database concealed on the laptop?",
+  "inferredObjective": "The player knows that the short form of depends_on waits for the container to start, and not for the database to be ready.",
+  "inferredConcept": "A started process is not yet a ready service",
+  "givenInformation": [
+    "app has the short form of depends_on for db",
+    "db has no healthcheck",
+    "On the laptop db is always running",
+    "On a new machine the first start fails to connect and the second one works"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The short depends_on only orders the container starts. Postgres needs time to initialize an empty data directory, so the app connects too early. On the second try the database is already initialized or running.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "On your laptop, db is always running.",
+    "The same command works on the second try."
+  ],
+  "assumedKnowledge": [
+    "The short form of depends_on waits for the start of a container and not for its health",
+    "Compose pulls the images before it starts the containers",
+    "Postgres initializes its data directory on the first start"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The second try works with no change to the files", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The short depends_on does not wait for readiness", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app does not retry its connection", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The file lists app first, and a wrong start order gives exactly this error.", "assumptions": ["Compose starts services in file order"], "contradictsScenario": true, "standing": "wrong", "reason": "The depends_on entry in the file makes Compose start db first.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new machine has no image, and on the second try the image is present.", "assumptions": ["Compose starts a dependent service during the pull"], "contradictsScenario": false, "standing": "wrong", "reason": "Compose pulls the missing images first, and app cannot start before the db container exists and starts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The first initialization of Postgres takes seconds, and nothing in the file makes app wait for it.", "assumptions": ["app connects at startup"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the first failure, the second success and why a running db concealed the fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A hosts entry on the laptop is a classic reason for a fault that shows only elsewhere.", "assumptions": ["The app connects to a name outside the Compose network"], "contradictsScenario": true, "standing": "wrong", "reason": "A name that does not resolve also fails on the second try.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

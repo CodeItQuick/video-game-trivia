@@ -1,0 +1,116 @@
+{
+  "questionKey": "vnrSY2boptkh",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A bug report already has one failing case: signed out plus reload. Which pair of extra results isolates the conditions that cause the loss?",
+  "inferredObjective": "The player selects contrast cases that change one condition at a time in a bug report.",
+  "inferredConcept": "Isolation of a cause by controlled comparison with a failing case",
+  "givenInformation": [
+    "Signed out, a reload empties the cart",
+    "The message has space for two more results",
+    "Each answer gives two results with a sign-in state and an action"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each result changes one condition of the failing case and the fern stays. Together they show that the loss needs both the signed-out state and the reload.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Signed out, I add a fern and reload the page.",
+    "what the loss of the fern depends on"
+  ],
+  "assumedKnowledge": [
+    "A working case that differs in one condition from the failing case isolates that condition"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The failing case is signed out with a reload",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A useful contrast changes one condition only",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Show how widely the bug occurs, across devices",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the loss depends on, and not where it also occurs"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One result changes only the action, and the other changes only the sign-in state. Both conditions prove necessary.",
+      "assumptions": [
+        "The message already holds the failing case"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair that tests both conditions against the failing case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The signed-in reload keeps the fern, so the sign-in state matters, and the page change adds a second working case.",
+      "assumptions": [
+        "The effect of a page change is the same when signed out"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It has no result for a signed-out page change, so the role of the reload stays unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same loss on other devices rules out one faulty browser.",
+      "assumptions": [
+        "The device was a real suspect"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both results are more failures. They exclude a factor and do not show one that the loss needs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The loss at one and at ten ferns shows that the number does not matter.",
+      "assumptions": [
+        "The number of ferns was a real suspect"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One result repeats the known case and the other only excludes the quantity. No working case exists for comparison.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "a second browser empties the cart",
+      "developerSays": "the cart is also empty after a reload in a second browser"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a second browser empties the cart\" can mean the same reload test in another browser, or a second browser that clears the cart of the first. The answer stays wrong in both readings.",
+      "recommendation": "Write \"Signed out, a reload in a second browser empties the cart. Signed out, a reload on a phone empties it.\""
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,69 @@
+{
+  "questionKey": "0AogvVhdglD5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four interns explain an async function. Programming knowledge goes with better AI results, so which intern explains the function correctly?",
+  "inferredObjective": "The player knows that forEach does not wait for async callbacks, and uses a correct explanation as the sign of programming knowledge.",
+  "inferredConcept": "Work that nobody awaits continues after the caller returns, and its errors do not reach the caller.",
+  "givenInformation": [
+    "Programming knowledge predicts better results with AI tools among students.",
+    "Each intern is confident.",
+    "saveAll calls forEach with an async callback that awaits db.save.",
+    "saveAll returns 'saved' directly after forEach."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "forEach ignores the promises of its callbacks, so saveAll returns while saves can still run. The other three explanations are false, so only this intern shows the knowledge that predicts better results.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "programming knowledge predicts better results with AI tools",
+    "orders.forEach(async (order) => {"
+  ],
+  "assumedKnowledge": [
+    "Array.prototype.forEach does not await the promises that its callback returns.",
+    "An await in a callback pauses only that callback."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A correct explanation of the code shows programming knowledge.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "db.save is asynchronous.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each callback returns a promise that forEach drops, so the return statement runs before the saves settle.", "assumptions": ["db.save takes time."], "contradictsScenario": false, "standing": "defensible", "reason": "It describes what the code does, so it shows the knowledge that the setup names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code has an await on every save, and await means that the code waits.", "assumptions": ["An await in the callback also pauses saveAll."], "contradictsScenario": true, "standing": "wrong", "reason": "The await pauses only the inner callback, and saveAll has no await of its own.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An error in an async function rejects its promise, and the save runs inside saveAll.", "assumptions": ["The callback promises are linked to the promise of saveAll."], "contradictsScenario": true, "standing": "wrong", "reason": "The failure rejects the callback's own promise, which nobody handles. saveAll still resolves with 'saved'.", "resolvedBy": "" },
+    { "answer": "D", "argument": "forEach goes through the orders in sequence, and each step awaits its save.", "assumptions": ["forEach waits for a callback before it calls the next one."], "contradictsScenario": true, "standing": "wrong", "reason": "forEach calls the next callback as soon as the first one reaches its await, so the saves overlap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The programming knowledge that each explanation shows, which the first sentence of the setup links to better results.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "Each one answers with confidence.", "reason": "The correctness of each explanation decides the answer, and no answer refers to confidence." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Whose explanation predicts the best results with an AI tool?", "developerSays": "Which intern will probably get the best results with an AI tool?" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Whose explanation predicts the best results with an AI tool?\" an explanation is the thing that predicts. The player takes one more step to see that the question is about the intern.",
+      "recommendation": "Ask \"Which intern will probably get the best results with an AI tool?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Each one answers with confidence.\" changes no step to the answer and rejects no wrong answer.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

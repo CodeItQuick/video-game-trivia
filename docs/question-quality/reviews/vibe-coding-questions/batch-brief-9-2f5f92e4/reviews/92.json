@@ -1,0 +1,90 @@
+{
+  "questionKey": "lSEK7xrvbz4c",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The tax step works, but its input from the IP address is sometimes wrong. Which value on the checkout page lets an ordinary customer notice that?",
+  "inferredObjective": "The player can locate the faulty step of a pipeline and show the user the intermediate value that the user can verify.",
+  "inferredConcept": "Expose the inferred input that the user is able to check, not the output that the user cannot judge.",
+  "givenInformation": [
+    "The IP address is mapped to a country, and the country selects the rate.",
+    "The rate table and the lookup are correct.",
+    "Some orders got the wrong rate.",
+    "Few customers know the tax rates."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "With a correct table and lookup, the wrong rate comes from a wrong country. Each customer knows their own country and sees the error at once.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "maps the customer's IP address to a country",
+    "the rate table and the lookup are correct",
+    "Few customers know the tax rates"
+  ],
+  "assumedKnowledge": [
+    "The country derived from an IP address can be wrong, for example behind a VPN."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The rate table and the lookup are not the cause.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Customers know which country applies to their order.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The IP address is the origin of the whole chain, so it is the raw evidence for the fault.",
+      "assumptions": ["Customers can tell which country an IP address maps to."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The address itself is not in error, and a customer cannot see from it that the mapping is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rate is the value that is visibly wrong on the order, so its display makes the error public.",
+      "assumptions": ["Customers know the correct rate."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that few customers know the rates, so most of them accept a wrong one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The country is the only uncertain value of the chain, and the customer is the best judge of it.",
+      "assumptions": ["Customers know their own country."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the faulty value and also one that the customer can verify.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "With the amount before tax, a customer can calculate how much tax was added.",
+      "assumptions": ["The customer then compares the result with a known rate."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The comparison again needs the correct rate, which few customers know.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "QlufamUEI/yE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two implementations agree, but both come from my own remembered description of the scheme. Which further signature can show that the description itself is wrong?",
+  "inferredObjective": "The player can choose a check that does not depend on the specification under suspicion.",
+  "inferredConcept": "Independent test oracle: implementations that share one specification also share its errors",
+  "givenInformation": [
+    "The signature scheme was described from memory in a prompt",
+    "Both agents wrote their function from that prompt",
+    "Both functions return the same signature for one payload and key",
+    "The scheme belongs to a partner"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The partner's sandbox computes the signature with the real scheme, so a difference shows that the prompt is wrong. The other three signatures all derive from the prompt.",
+  "confidence": 0.97,
+  "decisiveClues": ["From memory", "Two AI agents each write a signing function from it", "expose a mistake in your prompt"],
+  "assumedKnowledge": ["A partner's sandbox API runs the partner's real signature scheme"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Both functions derive from the prompt that was written from memory", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sandbox signs in the same way as the partner's production system", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A mistake includes an ambiguity in the prompt, which another agent can read differently", "answer": "B", "removedByText": true, "resolvedBy": "Two agents already returned the same signature, and a further reading of the prompt has no link to the partner's real scheme" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The sandbox is the only source that does not know my prompt. A mismatch with it proves that the description differs from the real scheme.", "assumptions": ["The sandbox uses the real scheme"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only signature that comes from the partner and not from the prompt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A third implementation gives a majority vote and can reveal a different reading of the prompt.", "assumptions": ["The error is in an implementation or in ambiguous words"], "contradictsScenario": true, "standing": "wrong", "reason": "The third agent copies the same wrong description, so agreement proves nothing about the prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A hardcoded expected value in a unit test is a fixed reference for the signature.", "assumptions": ["The hardcoded value came from the partner"], "contradictsScenario": true, "standing": "wrong", "reason": "The first agent knows only the prompt, so its expected value repeats any error in the prompt.", "resolvedBy": "" },
+    { "answer": "D", "argument": "OpenSSL is a trusted tool, and a manual calculation does not depend on agent code.", "assumptions": ["The error is in the cryptographic code"], "contradictsScenario": true, "standing": "wrong", "reason": "OpenSSL calculates correctly, but the steps still come from the prompt, so a wrong step stays wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

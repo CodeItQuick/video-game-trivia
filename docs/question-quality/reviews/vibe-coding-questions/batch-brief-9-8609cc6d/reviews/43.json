@@ -1,0 +1,67 @@
+{
+  "questionKey": "v1w4/HqaMdmZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Given only what is known about two AI-built tools and the spread of published evidence, which argument for a delay of the ride weight calculator, but not of the map prototype, is justified?",
+  "inferredObjective": "The player separates a lack of evidence from evidence of faults, and combines it with the harm of a failure.",
+  "inferredConcept": "Absence of evidence is not evidence of failure, and high stakes with thin evidence call for caution",
+  "givenInformation": [
+    "One tool is a map screen prototype, the other calculates how much weight a ride can carry",
+    "Both were built by an AI from prompts and passed the same short test",
+    "Most published evidence is about prototypes and screens",
+    "The least evidence is about tools where a fault can injure people"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup gives the amount of evidence for each type of use and the possible harm. It gives no fault count, no failure rate and no result about hidden faults, so only this reason stays inside the facts.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "sorted the published evidence on this way of building by type of use",
+    "The least is about tools where a fault can injure people."
+  ],
+  "assumedKnowledge": [
+    "The amount of evidence about a type of tool says nothing about how often such tools fail"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A wrong result of the weight calculator can injure people on a ride", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The review reported only the amount of evidence and no fault rates", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup only says where the most and the least evidence is" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The least\" means the weakest or most negative results, so such tools did badly", "answer": "C", "removedByText": true, "resolvedBy": "\"The most evidence\" in the sentence before shows that the amount is meant" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A review that looks at dangerous tools and leads to caution probably found problems there.", "assumptions": ["The review reported faults"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup reports how much evidence exists, and no fault that the review found.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The harm is severe and almost nobody studied such tools, so a short test is not enough here.", "assumptions": ["Overload of a ride is dangerous"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves come from the facts, and both apply to the calculator and not to the map.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Calculations are easier to get subtly wrong than a screen, so they fail more.", "assumptions": ["Someone compared the failure rates"], "contradictsScenario": false, "standing": "wrong", "reason": "No rate of wrong results is given. Little evidence leaves the rate unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong number looks as good as a right one, and a short test rarely covers the edge values.", "assumptions": ["The short test missed faults in the calculator"], "contradictsScenario": false, "standing": "wrong", "reason": "It is plausible in general, but the facts say only that both tools passed. They do not show hidden or missed faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which reason to hold back only the weight calculator do these facts support?", "developerSays": "The team holds back only the weight calculator. Which reason do these facts support?" },
+    { "quote": "sorted the published evidence on this way of building by type of use", "developerSays": "grouped the published studies of AI-built software by type of use" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "A long insert, \"to hold back only the weight calculator\", stands between \"Which reason\" and its verb \"do these facts support\". The reader finds the grammar only at the end.",
+      "recommendation": "Split it: \"The park holds back only the weight calculator. Which reason do these facts support?\""
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the published evidence on this way of building by type of use\" chains three phrases, and \"this way of building\" points back two sentences.",
+      "recommendation": "Write \"grouped the published studies of AI-built software by type of use\"."
+    }
+  ],
+  "verdict": "keep"
+}

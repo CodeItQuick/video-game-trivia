@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UdUIz623iORC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A reader that loads a shared file one time has the version that was in its own location at the moment of the load. Later changes do not reach it.",
+    "situation": "A web service reads its rate limits from a config file when a process starts. A deploy script restarts the three server processes first and copies the new config file to the server second. Customers still get the old limits.",
+    "action": "Change the order of the script: copy the file first, then restart the processes. For now, restart them one more time.",
+    "difference": "The task is to repair the order of steps in a deploy script, not to say which agent sessions know a rule. The deciding fact is that the restart comes before the copy on one server, with no push, pull or teammate.",
+    "stopsWhere": "A program that watches the file or reads it for each request gets the change with no restart, so the advice to start again is not necessary there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It excludes A and B, which \"do not read it again\", and says that session C \"reads the new format\". C is the newest session.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Sessions A, B and C are names from the setup, not labels of answers. The push, the pull and the date format are also displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows the file through the push and the pull, and shows that only session C loads it after the local copy changed.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who counts both new sessions forgets the pull. The text corrects this: \"Session B starts after your push but before the pull, so it reads the old file\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no research limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"tell your team to pull and to start a new session\" after a change to a shared rule.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the single read at session start and the order of push, session B, pull and session C. That a push does not change a local copy is knowledge of git.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reasons describe how git and a file read at startup work. No study result is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a change reaches only readers \"who load the file after the change arrives\". The second gives the deciding fact, that the copy \"stays old until git pull\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a load before or after the arrival of a change also finds the fault in a deploy script that restarts before it copies the config.", "suggestedFix": "" }
+  ]
+}

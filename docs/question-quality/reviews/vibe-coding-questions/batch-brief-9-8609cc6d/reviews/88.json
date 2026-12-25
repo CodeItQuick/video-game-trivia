@@ -1,0 +1,68 @@
+{
+  "questionKey": "qCzTsvCEgd+q",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each of four independent app builds succeeds at the first try with a chance of 46 percent. What is the chance that all four succeed?",
+  "inferredObjective": "The player can estimate how fast the chance of complete success falls when several independent AI builds must all succeed.",
+  "inferredConcept": "Compound probability: the chances of independent steps that must all succeed multiply",
+  "givenInformation": [
+    "Four different apps, with no second try",
+    "A chance of 46 percent for each app",
+    "The result of one app does not depend on the others"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "0.46 to the fourth power is about 0.045, which is about one in 22.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "a fully correct app at the first try in 46 percent of the tasks",
+    "Suppose that each of your four apps has this chance, whatever happens to the others.",
+    "all four schools get a correct app"
+  ],
+  "assumedKnowledge": [
+    "The chances of independent events multiply when all of them must occur"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The four builds are independent and each has a chance of 46 percent", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No app gets a second try", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The chance that at least one school gets a correct app", "answer": "B", "removedByText": true, "resolvedBy": "The question says \"all four schools\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four chances of a little less than one half multiply to a little less than one in sixteen.", "assumptions": ["The builds are independent"], "contradictsScenario": false, "standing": "defensible", "reason": "The product is about 4.5 percent, and the text states the independence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With four tries, some success is almost sure.", "assumptions": ["One correct app is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "This is the chance of at least one success, about 91 percent. The question asks for all four.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The benchmark gives about one half for this kind of work.", "assumptions": ["One result decides all four apps"], "contradictsScenario": true, "standing": "wrong", "reason": "This is the chance for one app, and the text says that the apps do not affect each other.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four apps share the chance, so 46 percent divided by four is about one in nine.", "assumptions": ["Chances divide by the number of apps"], "contradictsScenario": true, "standing": "wrong", "reason": "Independent chances multiply. A division has no basis here.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "An AI tool built a timetable app for a dance school, and it was correct at the first try.", "reason": "The calculation uses only the 46 percent and the number of apps" },
+    { "quote": "A colleague sent the same request to the tool, and her app did not save.", "reason": "It shows that results vary, but the stated chance replaces it" },
+    { "quote": "In ViBench, a 2026 benchmark, Claude Opus 4.6 built", "reason": "The name, the year and the model do not change the calculation" }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The two stories \"it was correct at the first try\" and \"her app did not save\" take a third of the setup. The player drops them when the 46 percent and the sentence with \"Suppose\" arrive.",
+      "recommendation": "Start with the promise of the boss, and delete the sentence about the colleague."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In ViBench, a 2026 benchmark, Claude Opus 4.6\" gives a source, a year and a model beside the one number that the player needs.",
+      "recommendation": "Write \"In one benchmark, an AI model built a fully correct app at the first try in 46 percent of the tasks\", and keep the source in the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

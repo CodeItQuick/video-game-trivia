@@ -1,0 +1,93 @@
+{
+  "questionKey": "EjRH88rOdya/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three changes shipped together and some orders vanished. Which change, with which fault, matches the pattern of shown and missing rows?",
+  "inferredObjective": "The player compares good and bad records, finds the property that separates them, and ties it to one of several changes.",
+  "inferredConcept": "Find the property that separates failing cases from working cases to identify the cause.",
+  "givenInformation": [
+    "The deploy added a user filter, pagination and a date parser",
+    "The admin page lists orders of all users",
+    "Users 7 and 9 each have shown and missing orders",
+    "Shown dates have the second number 03, 12 and 02",
+    "Missing dates have the second number 13, 28 and 19",
+    "Order 141 is shown between missing orders"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Every missing order has a second number above 12. A parser that reads the day first takes that number as a month, and the date is invalid. The shown rows all parse, although with a wrong date.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "shown    id=131 user=9 05/12/2026",
+    "missing  id=132 user=9 05/13/2026",
+    "shown    id=141 user=7 06/02/2026"
+  ],
+  "assumedKnowledge": [
+    "Dates exist in month-first and day-first formats",
+    "A month above 12 gives an invalid date, and such a row can drop out of a list"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The stored dates are month first, because 05/13, 05/28 and 06/19 have no other valid reading",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An order with an invalid date is left out of the page",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A new per-user filter on a page for all users is an obvious way to lose rows.",
+      "assumptions": ["All missing orders belong to users other than the viewer"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Users 7 and 9 both have shown orders and missing orders, so the user does not separate them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The split between shown and missing lies exactly at 12 in the second number, the limit for a month.",
+      "assumptions": ["Rows with invalid dates are dropped"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains all six rows, and no other option does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A time zone shift moves a date by a day and can push orders out of a date range.",
+      "assumptions": ["The page has a date range with an edge near the missing dates"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The missing dates are spread over two months, with shown dates between them, so no edge of a range fits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Pagination hides everything after the first page, and the viewer sees no error.",
+      "assumptions": ["The missing orders come after the shown ones in sort order"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Order 141 is shown after 132 and 140, by id and by date, so a cut after one page does not fit.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "OUsFNjYeJt1r",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three automated checks of a new invoice page disagree. Which statement about the disagreement, and about which check proves the total, is right?",
+  "inferredObjective": "The player can tell which assertion compares a result with an independent source of truth, and which ones only compare the code with itself or with an earlier output.",
+  "inferredConcept": "A test verdict is worth only as much as the oracle behind it",
+  "givenInformation": [
+    "AI evaluators often disagreed about the same app in two benchmarks",
+    "The new page must show the old page's totals",
+    "The snapshot comes from the first build of the new page",
+    "Evaluator 1 compares with the snapshot and fails",
+    "Evaluator 2 compares the function result with the same function call and passes",
+    "Evaluator 3 compares with the old invoice total and passes"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The requirement is equality with the old page, and only evaluator 3 compares with the old total. The snapshot can hold a wrong early value, and evaluator 2 compares the function with itself.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "which must show the old page's totals",
+    "The snapshot comes from the new page's first build.",
+    "expect(total).toBe(oldInvoice.total);",
+    "expect(total).toBe(invoiceTotal(items));"
+  ],
+  "assumedKnowledge": [
+    "A snapshot assertion compares with a stored earlier output",
+    "An assertion that calls the same function on both sides proves nothing about correctness"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The old page's total is the correct reference.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "which must show the old page's totals"
+    },
+    {
+      "text": "oldInvoice holds the old page's result for the same items.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The variable name and the purpose of the check"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A failed snapshot is a regression signal, so the total changed and is possibly wrong.",
+      "assumptions": ["The snapshot holds a correct total"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The snapshot came from the first build of the new page, not from the old page. The current total equals the old total, so the snapshot is the outdated value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two of three checks agree on a pass, and the majority is right about the total.",
+      "assumptions": ["The three verdicts count as the same"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One FAIL beside two PASS results is a variation, and one of the two passes is a tautology.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The verdicts differ, and evaluator 3 alone checks the requirement, against the old total.",
+      "assumptions": ["oldInvoice belongs to the same items"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the FAIL and PASS mix, and its check is the requirement written as code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Evaluator 2 recomputes the total from the items and gets the same number.",
+      "assumptions": ["The second calculation is independent of the first"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both sides call invoiceTotal(items), so a wrong function passes too.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "In two benchmarks, AI evaluators often disagreed about the same generated web app.",
+      "reason": "The FAIL and PASS comments already show that the verdicts differ. The choice between the evaluators depends only on what each one compares."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The benchmark result stands beside data that already shows it: one FAIL and two PASS. The question tells the player to fit \"both the benchmarks and these checks\", so the player must weigh the result, and it then decides nothing. It also puts the clause \"Verdicts vary by evaluator\" in three of the four answers.",
+      "recommendation": "Delete the first sentence of the setup, ask what the three checks show about the total, and delete the clause about verdicts from each answer."
+    }
+  ],
+  "verdict": "reword"
+}

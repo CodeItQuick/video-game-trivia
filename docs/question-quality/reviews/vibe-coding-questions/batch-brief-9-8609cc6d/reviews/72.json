@@ -1,0 +1,54 @@
+{
+  "questionKey": "xEydD9nziyD5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I have time for three small trials and three candidate tools. The general ranking is a poor guide for my rare framework. How do I spend the three trials?",
+  "inferredObjective": "The player can plan a fair comparison of tools on their own kind of work when a general ranking does not apply.",
+  "inferredConcept": "Compare all candidates on the same representative task, and do not rely on a general ranking.",
+  "givenInformation": [
+    "There are three tools, in places 1, 4 and 9 of a general coding ranking.",
+    "The code uses an old framework that few people know.",
+    "Leaders in general coding did not consistently lead on special frameworks.",
+    "One task with one tool takes two hours, and six hours are available."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Six hours pay for three runs. One identical stock task for each tool covers every candidate, uses the real framework and keeps the results comparable.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "the leaders in general coding did not consistently lead there",
+    "One small task with one tool takes two hours, and you have six hours."
+  ],
+  "assumedKnowledge": [
+    "A comparison is fair when each candidate gets the same task."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The general ranking does not predict the order on a rare framework.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Only three runs fit in the time.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A stock task uses the old framework of the hospital code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three different tasks give a more reliable picture of the most promising tool than one task does.", "assumptions": ["Place 1 is the likely winner on the old framework."], "contradictsScenario": true, "standing": "wrong", "reason": "The study says that general leaders do not consistently lead on such frameworks, and this plan compares nothing.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It compares two tools on a shared task and adds a second sample for the favorite.", "assumptions": ["The tool in place 9 can be dropped because of its rank."], "contradictsScenario": true, "standing": "wrong", "reason": "It drops place 9 on the strength of the ranking, which the study makes doubtful for this case.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All three tools get an equal chance, and the result is easy to judge in a framework that people know.", "assumptions": ["Results in a popular framework carry over to a rare one."], "contradictsScenario": true, "standing": "wrong", "reason": "It measures general skill again, and the study says that this skill does not transfer consistently.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Every candidate is tried on the real kind of work, with the same task, and the plan fits the time.", "assumptions": ["One task gives at least some evidence for each tool."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that is both representative and complete across the candidates.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "from 12 fields", "reason": "The number of fields does not change the lesson from the study." }
+  ],
+  "unclearPhrases": [
+    { "quote": "special frameworks", "developerSays": "domain-specific frameworks" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"special frameworks from 12 fields\" is a stiff phrase for frameworks that serve one domain, and the count of 12 has no use.", "recommendation": "Write \"domain-specific frameworks\" and drop \"from 12 fields\"." }
+  ],
+  "verdict": "keep"
+}

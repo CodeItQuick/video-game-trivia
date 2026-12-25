@@ -1,0 +1,52 @@
+{
+  "questionKey": "pBf7Tdghz/WQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The age limit was corrected only in the code of one page. A second page is now generated from the original, uncorrected request. Why does the earlier code fix not make the second page right?",
+  "inferredObjective": "The player knows that a fix made only in generated code leaves the source request outdated, so new output from that request repeats the old value.",
+  "inferredConcept": "Keep the specification in step with the code, because new work is derived from the specification.",
+  "givenInformation": [
+    "The March request says that children under 6 travel free.",
+    "The limit became 8 in May.",
+    "The number was changed in the code of the ticket page only.",
+    "The ticket page passes each test.",
+    "The group page is a separate page.",
+    "The AI gets the March request again and no code."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The AI sees only the March text, which still says 6. The May edit went into code that the AI does not get, so the request must be updated too.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "You changed the number in the code",
+    "You give it the March request again, and no code."
+  ],
+  "assumedKnowledge": [
+    "An AI builds a page from the input that it gets."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The AI does not see the corrected code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The March request was not edited in May.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The limit of 8 also applies to groups.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI overwrites the corrected page when it works again, so the manual fix is lost.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"a separate page for groups\" show that the corrected page stays as it is." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tests can encode the old limit or miss it, so passing tests prove little about the limit.", "assumptions": ["The tests do not cover the limit"], "contradictsScenario": false, "standing": "wrong", "reason": "The statement is true in general, but the ticket page already has the right limit, and its tests say nothing about how the group page gets its limit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI tools often regenerate a file and drop manual edits, so a hand fix is fragile.", "assumptions": ["The AI rewrites the corrected page"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI builds a separate page. The correction in the first page still holds and simply does not reach the new one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new page is derived from the request, and the request still says 6.", "assumptions": ["The request is the only input"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between the place of the fix and the input of the new page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Once the limit moved to 8, the March request no longer gives a right page.", "assumptions": ["\"Stops working\" means that it gives an outdated result"], "contradictsScenario": false, "standing": "wrong", "reason": "The request still works and produces a page with the limit 6. That is the problem, and the answer also does not say why the correction falls short.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

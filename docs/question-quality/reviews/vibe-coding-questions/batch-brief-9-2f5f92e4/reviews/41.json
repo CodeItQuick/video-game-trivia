@@ -1,0 +1,61 @@
+{
+  "questionKey": "h3n3wQYum00V",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A job cannot open mail.json although the file is in the repository root. The AI already has the error and all the code, and two fixes failed. Which new piece of information gives the next prompt something the AI does not have?",
+  "inferredObjective": "The player sees that a relative path resolves against the working directory of the process, and supplies that runtime fact instead of context that the AI already has.",
+  "inferredConcept": "When repeated attempts fail, add the missing runtime evidence and not information that is already in the context.",
+  "givenInformation": [
+    "The error is ENOENT on the relative path 'mail.json'",
+    "The AI has the error and the whole repository",
+    "mail.json is in the root of the repository",
+    "The last two fixes ended in the same error"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The path is relative, so Node resolves it against the working directory. The file exists in the root, so the job probably starts elsewhere. The repository and the error do not show that directory.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "open 'mail.json'",
+    "The AI has this error and the whole repository, which has mail.json in its root.",
+    "Its last two fixes ended in this error."
+  ],
+  "assumedKnowledge": [
+    "A relative path in a file open call resolves against the working directory of the process, not against the source file or the repository root"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The AI already has the source code and the error text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A relative path resolves against the working directory.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The start directory is a runtime fact that the repository does not reliably show.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The next prompt must carry the freshest failure evidence.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"Its last two fixes ended in this error\" and \"The AI has this error\" show that the latest output is known." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A statement of the expected result helps an AI that solves the wrong problem.", "assumptions": ["The AI does not know what the job must do"], "contradictsScenario": false, "standing": "wrong", "reason": "The failure is a file that cannot be opened. The desired behavior does not explain why the path does not resolve.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A fresh error output is the usual thing to paste after a failed fix.", "assumptions": ["The latest output differs from the known error"], "contradictsScenario": true, "standing": "wrong", "reason": "The last fixes ended in the same error, which the AI has. This prompt is the repeat that the question wants to prevent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The start directory decides where 'mail.json' is looked up, and it is not in the error or the code.", "assumptions": ["The code opens a relative path"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed item that is new to the AI and that explains ENOENT for a file that exists.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The code that opens the file is where a path defect sits.", "assumptions": ["The AI does not have that source file"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI has the whole repository, so this file adds nothing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "The directory that the job starts in", "developerSays": "The job's working directory" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The directory that the job starts in\" is a description of the usual term \"working directory\". The meaning is clear at once, but a developer uses the short term.",
+      "recommendation": "Write \"The job's working directory\"."
+    }
+  ],
+  "verdict": "keep"
+}

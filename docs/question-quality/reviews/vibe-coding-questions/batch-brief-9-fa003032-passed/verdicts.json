@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In two benchmarks, AI evaluators often disagreed about the same generated web app.\" is background. The player needs only the model switch and the unchanged files, and the sentence also hints at the evaluator step. Fix: Delete the first sentence of the setup."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

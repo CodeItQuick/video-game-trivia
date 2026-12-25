@@ -1,0 +1,44 @@
+{
+  "questionKey": "YoOyzvj0uJEN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three timeouts went up to 120 seconds, but the gateway timeout still comes at 30 seconds. What explains a limit that did not change?",
+  "inferredObjective": "The player can conclude from an unchanged cutoff and the 504 status that another component in the request path sets the limit.",
+  "inferredConcept": "If a change to each known limit has no effect, the active limit is in a layer that nobody changed",
+  "givenInformation": [
+    "The request returns a 504 after 30 seconds",
+    "The browser client, app server and database timeouts are now 120 seconds",
+    "All three settings are live",
+    "The 504 still arrives after exactly 30 seconds"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A 504 comes from a gateway or proxy that waited too long for its upstream. The fixed 30 seconds is a configured limit, and no fix touched a proxy.",
+  "confidence": 0.97,
+  "decisiveClues": ["504", "in the browser client, app server and database to 120 seconds", "All three settings are live", "exactly 30 seconds"],
+  "assumedKnowledge": ["A 504 is a Gateway Timeout that a proxy or load balancer returns", "A proxy has its own upstream timeout"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The three raised timeouts are active", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A web app often has a proxy or load balancer in front of it, and that component returns the 504", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks why the report is slow and not what stops it at 30 seconds", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for a cause of \"a cutoff that none of the fixes moved\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A crash during the report also ends the request, and no timeout setting prevents it.", "assumptions": ["The crash occurs at the same second each time"], "contradictsScenario": true, "standing": "wrong", "reason": "A crash usually gives a 502 or a closed connection, and it does not occur at exactly 30 seconds each time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the query needs longer than the new limit, the higher limit does not help.", "assumptions": ["The active limit is the database limit"], "contradictsScenario": true, "standing": "wrong", "reason": "In that case the cutoff moves to 120 seconds. A slow query does not explain a stop at 30 seconds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The proxy is the one layer in the path that kept its limit, and a 504 is the status that it sends.", "assumptions": ["A proxy is in the request path"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the status code, the constant 30 seconds and the failure of all three fixes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "HTTP clients often have a default limit of 30 seconds.", "assumptions": ["The client setting did not take effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The client limit is live at 120 seconds, and a client that aborts receives no 504 response.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

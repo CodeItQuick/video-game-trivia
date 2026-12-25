@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xKiMIDC1f0TR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test result is evidence about what the product does now. It is no evidence about what the people behind it can do.",
+    "situation": "A contractor's payment service had no failed check for a year. The contract ends next month, and a manager wants to give the service to the internal team because \"it is green\". Nobody on the internal team ever deployed or repaired it.",
+    "action": "Do not use the green checks as proof that the internal team is ready. Before the contract ends, let that team make and deploy one small change without the contractor.",
+    "difference": "The task is a handover decision between two teams, not the interpretation of an experiment. The deciding fact is that the new owners never worked on the service, and no AI tool or group comparison is involved.",
+    "stopsWhere": "It does not decide a case where only present behavior matters, such as a throwaway script that runs one time. There the test result is the correct evidence, and the ability to change the code has no value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A test suite measures what the code does now, and not whether its author can change it\" is the marked answer with its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The edge cases, the later regression, the average and the working apps are all in the displayed text. The 78 learners and Cursor are presented as the source of the numbers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what a suite observes, the behavior of the code, and what it leaves out, the ability of the author.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the missed edge cases it says that \"the apps still worked when the learners had to modify them\", so a hidden defect does not explain the failures.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The numbers come from a 2026 experiment\" marks the source, and the advice starts separately with \"Before you rely on a generated app\". Nothing presents the advice as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 78 learners, the tool and the short tasks, and says that the experiment \"says nothing about months of upkeep\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"turn the AI tool off and ask someone on the team to make one small change\" before the team relies on the app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The reason that the apps still worked is already in the setup, which says \"their own working app\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It excludes three explanations with the stated facts, and it does not say why group B did better.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about what a suite measures, and sentence two gives the fact that the apps still worked. The experiment comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between product behavior and the ability of people decides a service handover, where no experiment and no AI tool occurs.", "suggestedFix": "" }
+  ]
+}

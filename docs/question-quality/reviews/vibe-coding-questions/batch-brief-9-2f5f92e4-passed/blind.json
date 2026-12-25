@@ -1,0 +1,1183 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798223558407",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "4UhnWRYO+zZT",
+      "setup": "An agent generated this booking handler. The database allows one row per slot.\n```javascript\nasync function book(slot) {\n  await fetch('/api/bookings', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ slot }),\n  });\n  showToast('Booked!');\n}\n```\nYou book slots 9, 9 and 10. Three toasts appear, but only two rows.",
+      "question": "Why did the repeated booking show a toast but add no row?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The toast appeared before the server sent its response"
+        },
+        {
+          "label": "B",
+          "text": "The browser answered the second POST request from its cache"
+        },
+        {
+          "label": "C",
+          "text": "The API returned an error status that the code ignored"
+        },
+        {
+          "label": "D",
+          "text": "The fetch call threw an error that no catch block handled"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "trKN8c5gEhBX",
+      "setup": "An agent generated an inventory app. The sale form loads the stock count, subtracts one in the browser, and sends the new total on save. You test it in browser tabs A and B.",
+      "question": "Which sequence is most likely to expose a wrong stock count?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Load A, load B, save A, save B"
+        },
+        {
+          "label": "B",
+          "text": "Load A, save A, load B, save B"
+        },
+        {
+          "label": "C",
+          "text": "Load A, load B, reload A, save B"
+        },
+        {
+          "label": "D",
+          "text": "Load A, load B, save A, reload B"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "H/nbalkA8j7g",
+      "setup": "You changed a store address ten minutes ago. A query in your database client returns the new address, but each page reload gets the old one:\n```log\nGET /api/stores/7\n\nHTTP/1.1 200 OK\nCache-Control: public, max-age=86400\nAge: 5400\n\n{\"address\":\"12 Oak Street\"}\n```",
+      "question": "Why does the page still show the old address?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The save is in a transaction that has not committed yet"
+        },
+        {
+          "label": "B",
+          "text": "The API reads from a database replica that lags behind"
+        },
+        {
+          "label": "C",
+          "text": "The page still holds the old address in its component state"
+        },
+        {
+          "label": "D",
+          "text": "A shared cache returns a response from before the save"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "setup": "An AI tool wrote two candidate queries for the net value of each order:\n```sql\n-- Query A\nSELECT o.id, o.total - r.amount\nFROM orders o\nJOIN refunds r ON r.order_id = o.id;\n-- Query B\nSELECT o.id,\n  o.total - COALESCE(r.amount, 0)\nFROM orders o\nLEFT JOIN refunds r\n  ON r.order_id = o.id;\n```\nAn order has at most one refund. A finance export lists the correct net values.",
+      "question": "Which test best shows which query is correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An order with a partial refund, compared with the export"
+        },
+        {
+          "label": "B",
+          "text": "An order with no refund, reviewed by the AI tool"
+        },
+        {
+          "label": "C",
+          "text": "An order with a full refund, compared with the export"
+        },
+        {
+          "label": "D",
+          "text": "An order with no refund, compared with the export"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "setup": "A generated Express app gets its second tenant. Every row now has a `tenant_id`, and you add this middleware:\n```javascript\napp.use((req, res, next) => {\n  const { tenantId } = req.user;\n  req.db = scopeTo(db, tenantId);\n  next();\n});\n```\n`scopeTo` filters each query by tenant. All routes now use `req.db`, and nothing else changed.",
+      "question": "What can still mix the rows of both tenants?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two requests that arrive at the same moment"
+        },
+        {
+          "label": "B",
+          "text": "A cron script that queries open invoices"
+        },
+        {
+          "label": "C",
+          "text": "An export route that streams a CSV file"
+        },
+        {
+          "label": "D",
+          "text": "A copied link that the other tenant opens"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "rfCE2NVk/yFk",
+      "setup": "Your calendar shows the correct local time for every event, but lists some under the previous day. At UTC+4, this affects only events from 20:00 to midnight UTC. At UTC+2, the range starts at 22:00 UTC.",
+      "question": "Which bug in the code explains both ranges?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It ignores daylight saving time in the UTC offset"
+        },
+        {
+          "label": "B",
+          "text": "It hardcodes an evening hour as the cutoff"
+        },
+        {
+          "label": "C",
+          "text": "It subtracts the UTC offset instead of adding it"
+        },
+        {
+          "label": "D",
+          "text": "It groups timestamps by their UTC date"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "zkxuWv8TZMtY",
+      "setup": "You prompt an AI tool twice with \"Show the average review score for each product.\" You get two queries:\n```sql\n-- First answer\nSELECT product_id, AVG(score)\nFROM reviews\nGROUP BY product_id;\n\n-- Second answer\nSELECT product_id,\n  AVG(COALESCE(score, 0))\nFROM reviews\nGROUP BY product_id;\n```\nOn the same data, some averages differ.",
+      "question": "Which gap in your prompt explains the different averages?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How to count a review without a score"
+        },
+        {
+          "label": "B",
+          "text": "How to count a review with a score of zero"
+        },
+        {
+          "label": "C",
+          "text": "What to show for a product without reviews"
+        },
+        {
+          "label": "D",
+          "text": "How to round an average of whole numbers"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "/qKVsKPzi4Bi",
+      "setup": "A generated contact form lost every message for a week. This was its handler:\n```javascript\napp.post('/contact', async (req, res) => {\n  try {\n    await mailer.sendMail(toMail(req.body));\n  } catch (error) {\n    console.error(error);\n  }\n  res.json({ ok: true });\n});\n```\nThe agent replaced the expired SMTP password and rewrote the handler.",
+      "question": "Which test fails if the new handler still hides a lost message?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Stub sendMail to reject, and expect a logged error"
+        },
+        {
+          "label": "B",
+          "text": "Stub sendMail to resolve, and expect a success response"
+        },
+        {
+          "label": "C",
+          "text": "Stub sendMail to reject, and expect an error response"
+        },
+        {
+          "label": "D",
+          "text": "Use the new password, and expect a delivered message"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "q5JASuQQDjL2",
+      "setup": "You clone a generated Node app on a new laptop, run \"npm ci\", and it starts. In Docker, the same commit uses \"npm ci --omit=dev\". The install succeeds, but the app cannot find the module dayjs.",
+      "question": "Why does only the Docker image lack dayjs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The Node version in the image is too old for dayjs"
+        },
+        {
+          "label": "B",
+          "text": "Both package.json and the lockfile leave out dayjs"
+        },
+        {
+          "label": "C",
+          "text": "The lockfile pins a dayjs version that npm has removed"
+        },
+        {
+          "label": "D",
+          "text": "The agent listed dayjs as a development dependency"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "APaOWpbjIwI8",
+      "setup": "A generated pandas function averages CPU samples, and some samples are missing. You call it with two small lists:\n```python\n>>> print(average_cpu([10, None, 40]))\n20.0\n>>> print(average_cpu([40, None, 10]))\n30.0\n```",
+      "question": "How does the function handle a missing sample?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It replaces the gap with fillna(0)"
+        },
+        {
+          "label": "B",
+          "text": "It fills the gap with ffill()"
+        },
+        {
+          "label": "C",
+          "text": "It fills the gap with bfill()"
+        },
+        {
+          "label": "D",
+          "text": "It removes the gap with dropna()"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "mtmKsXp+nHN/",
+      "setup": "A generated HTTP client must retry every 5xx response and no 4xx response. The client retries each status code at or above one cutoff, which you cannot see. Your tests with 404 and 503 pass.",
+      "question": "Which two stubbed status codes prove that the cutoff is right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "499 and 501"
+        },
+        {
+          "label": "B",
+          "text": "500 and 501"
+        },
+        {
+          "label": "C",
+          "text": "400 and 500"
+        },
+        {
+          "label": "D",
+          "text": "499 and 500"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "FqzLQSsvEhXp",
+      "setup": "You add response times to your bug report for the AI. Both endpoints use the same server and database, and the times are stable across runs:\n```log\nGET /routes?parcels=20   0.2s\nGET /routes?parcels=100  8.1s\nGET /orders?limit=20     0.2s\nGET /orders?limit=100    0.2s\n```",
+      "question": "Which cause do these times let the AI rule out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An N+1 query, because /routes handles 20 parcels quickly"
+        },
+        {
+          "label": "B",
+          "text": "An overloaded server, because /orders stays fast"
+        },
+        {
+          "label": "C",
+          "text": "A slow algorithm, because 100 parcels is a small input"
+        },
+        {
+          "label": "D",
+          "text": "A slow query, because /orders uses the same database"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "YoOyzvj0uJEN",
+      "setup": "A report request returns a 504 after 30 seconds. The AI raised the timeout in the browser client, app server and database to 120 seconds. All three settings are live, but the 504 still arrives after exactly 30 seconds.",
+      "question": "Which cause fits a cutoff that none of the fixes moved?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app server crashes while it builds the report"
+        },
+        {
+          "label": "B",
+          "text": "The database query needs more than 120 seconds"
+        },
+        {
+          "label": "C",
+          "text": "A proxy in front of the app times out"
+        },
+        {
+          "label": "D",
+          "text": "The browser client aborts the request too early"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "setup": "A generated Java service must run for a week with a 1 GB heap. You soak-test it under constant load:\n```log\nhour=10 heap_after_full_gc=310MB errors=0\nhour=30 heap_after_full_gc=530MB errors=0\nhour=50 heap_after_full_gc=750MB errors=0\n```",
+      "question": "What does this log suggest about the full week?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stays up, because 50 hours show no errors"
+        },
+        {
+          "label": "B",
+          "text": "It stays up, because garbage collection frees memory near the limit"
+        },
+        {
+          "label": "C",
+          "text": "It runs out of memory, because 1 GB never fit this load"
+        },
+        {
+          "label": "D",
+          "text": "It runs out of memory, because live objects keep accumulating"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "2kcZJKOmzqq8",
+      "setup": "A worker runs this code for each sale:\n```javascript\nconst { stock } = await getItem(id);\nawait setStock(id, stock - quantity);\n```\nWith one worker, the stock was always right. You add a second worker for the same number of sales, and the stock is sometimes too high.",
+      "question": "Which fault makes the stock too high?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One worker overwrites the other's update"
+        },
+        {
+          "label": "B",
+          "text": "Some `setStock` calls time out under the extra load"
+        },
+        {
+          "label": "C",
+          "text": "The code miscounts sales with several items"
+        },
+        {
+          "label": "D",
+          "text": "A retry runs the code twice for one sale"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "CIBPbFf25dvi",
+      "setup": "A generated admin page fetches the whole `audit_log` table and filters it by account in the browser. The table grows by a million rows a year. Support needs entries from any year and from seconds ago.",
+      "question": "Which change keeps the page fast and still serves support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cache the full table in Redis and refresh it nightly"
+        },
+        {
+          "label": "B",
+          "text": "Fetch the last 30 days and archive older rows offline"
+        },
+        {
+          "label": "C",
+          "text": "Compress the response and virtualize the list"
+        },
+        {
+          "label": "D",
+          "text": "Filter by account in an indexed query and paginate"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "LO24SAu+gLiY",
+      "setup": "An AI agent wrote a report that sums all order amounts. The total is higher than in the `orders` table, which has 240 rows. You add a log line after each step:\n```log\nload orders: 240 rows\nload customers: 80 rows\norders LEFT JOIN customers\n  ON email: 252 rows\nsum amounts: done\n```",
+      "question": "Which fault do these row counts point to?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The join matches some orders to several customers"
+        },
+        {
+          "label": "B",
+          "text": "The sum includes orders that have no customer"
+        },
+        {
+          "label": "C",
+          "text": "The join adds customers who have no orders"
+        },
+        {
+          "label": "D",
+          "text": "The load step reads some orders twice"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "6mm4UqSj5tw1",
+      "setup": "Rentals cost $10 an hour, but `rentalPrice` has a bug and bills one extra hour. `receiptTotal` adds a $5 fee to the price that it receives. An AI agent wrote this test:\n```typescript\ntest(\"receipt for 2 hours\", () => {\n  const price = rentalPrice(2);\n  const total = receiptTotal(price);\n  expect(total).toBe(price + 5);\n});\n```",
+      "question": "What happens when you run this receipt test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It passes, with 25 on both sides"
+        },
+        {
+          "label": "B",
+          "text": "It fails, with 35 expected and 45 received"
+        },
+        {
+          "label": "C",
+          "text": "It fails, with 25 expected and 35 received"
+        },
+        {
+          "label": "D",
+          "text": "It passes, with 35 on both sides"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "310SsRAntZdM",
+      "setup": "An agent packaged your Python CLI as a wheel for new users. The CLI loads every module and template at startup. Your dev image and your teammate's laptop already have all dependencies.",
+      "question": "Which single install best shows whether the CLI starts for a new user?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The wheel, in your dev image"
+        },
+        {
+          "label": "B",
+          "text": "An editable install, in a plain Python image"
+        },
+        {
+          "label": "C",
+          "text": "The wheel, in your teammate's global Python"
+        },
+        {
+          "label": "D",
+          "text": "The wheel, in a plain Python image"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "setup": "An agent wrote this Compose file. On your laptop, db is always running.\n```yaml\nservices:\n  app:\n    build: .\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    env_file: db.env\n```\nOn a new machine, \"docker compose up\" ends with the app unable to connect to Postgres. The same command works on the second try.",
+      "question": "Which fault did your laptop hide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compose starts app before db, because app comes first"
+        },
+        {
+          "label": "B",
+          "text": "Compose starts app while the Postgres image still downloads"
+        },
+        {
+          "label": "C",
+          "text": "The app starts before Postgres accepts connections"
+        },
+        {
+          "label": "D",
+          "text": "The app uses a hostname that only your laptop resolves"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "u3YD66fE2opY",
+      "setup": "Your generated shop reads its key with process.env.PAY_KEY || 'mock', where 'mock' selects a fake gateway that approves every card. Your key is in .env, which git ignores. A client deploys a fresh clone, and the README never mentions the key.",
+      "question": "What happens at the client's first checkout?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app confirms the order, and you get the money"
+        },
+        {
+          "label": "B",
+          "text": "The payment provider rejects the card as unauthorized"
+        },
+        {
+          "label": "C",
+          "text": "The app confirms the order, and nobody gets paid"
+        },
+        {
+          "label": "D",
+          "text": "The app crashes because the payment key is undefined"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "setup": "An AI agent generated a gallery of 20 product photos. Your accessibility test runs this loop:\n```javascript\nconst images = document.querySelectorAll('img');\nfor (const img of images) {\n  const alt = img.getAttribute('alt');\n  expect(alt).toBeTruthy();\n  expect(alt).not.toBe('image');\n}\n```",
+      "question": "Which gallery passes this test but still fails screen reader users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only the last photo has the alt text \"image\""
+        },
+        {
+          "label": "B",
+          "text": "One photo has no alt attribute"
+        },
+        {
+          "label": "C",
+          "text": "One photo has an empty alt attribute"
+        },
+        {
+          "label": "D",
+          "text": "Every photo has the alt text \"photo\""
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "setup": "A generated booking page has one Playwright test:\n```typescript\ntest('booking page', async ({ page }) => {\n  await page.goto('/booking');\n  await expect(page).toHaveScreenshot();\n});\n```\nThe baseline screenshot is correct. The calendar, the prices and the Book button all fit in the viewport.",
+      "question": "Which bug can reach production while this test stays green?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The stylesheet returns a 404 error"
+        },
+        {
+          "label": "B",
+          "text": "The price request returns an empty list"
+        },
+        {
+          "label": "C",
+          "text": "The prices appear in the wrong currency"
+        },
+        {
+          "label": "D",
+          "text": "The Book button loses its click handler"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "setup": "All 78 tests of an AI-built clinical app pass. Each one runs `expect(dose(patient)).toBe(expected)`. Before the release, a pharmacist finds that `expected` is medically wrong in 17 of them.",
+      "question": "What explains why those 17 tests passed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app calculates correct doses, unlike the test data"
+        },
+        {
+          "label": "B",
+          "text": "The assertion accepts any number that `dose` returns"
+        },
+        {
+          "label": "C",
+          "text": "The app calculates the same wrong doses as the test data"
+        },
+        {
+          "label": "D",
+          "text": "The faulty branches of `dose` never run in these tests"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "wVBHbyCwR4fU",
+      "setup": "An AI agent wrote an API and a JavaScript chart, and each passes its own tests. When you connect them, an event from 4 March 2026 appears on 21 January 1970. The API response contains `\"createdAt\": 1772582400`.",
+      "question": "What went wrong between the API and the chart?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two parts use different time units"
+        },
+        {
+          "label": "B",
+          "text": "The two parts use different time zones"
+        },
+        {
+          "label": "C",
+          "text": "The chart replaces an invalid time with zero"
+        },
+        {
+          "label": "D",
+          "text": "The API returns the wrong creation time"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "aEB1yJ+JNW7k",
+      "setup": "You give an agent notes from two teams. Mobile wrote: \"The app retries a request after a timeout.\" Backend wrote: \"Each POST to /orders creates an order.\" The agent builds both as described, and some customers get duplicate orders.",
+      "question": "Which missing decision in the notes caused the duplicates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How the backend handles a retry of a completed request"
+        },
+        {
+          "label": "B",
+          "text": "How the app displays an order after a successful retry"
+        },
+        {
+          "label": "C",
+          "text": "How many times the app retries a request"
+        },
+        {
+          "label": "D",
+          "text": "How long the app waits before a timeout"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "setup": "CI for your generated Android app in Kotlin runs only \"./gradlew assembleDebug\". The last five builds are green, so a teammate wants to skip the device test.",
+      "question": "Which bug can reach users while every build is green?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A library version that Gradle cannot find in any repository"
+        },
+        {
+          "label": "B",
+          "text": "A call that uses the old name of a renamed method"
+        },
+        {
+          "label": "C",
+          "text": "A saved draft that is gone after a restart"
+        },
+        {
+          "label": "D",
+          "text": "A nullable value passed to a parameter that is not nullable"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "QnLbDcoN+7iN",
+      "setup": "An agent generated your production service, which now needs a new feature. In a trial, the agent completed nine of ten features in a hand-written codebase, but only six in its own. A colleague concludes that regenerating the service is safer.",
+      "question": "Which comparison do you need before you accept this conclusion?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Extending or regenerating, scored on the new tests"
+        },
+        {
+          "label": "B",
+          "text": "Extending or regenerating, scored on the full test suite"
+        },
+        {
+          "label": "C",
+          "text": "Regenerating with two agents, scored on the new tests"
+        },
+        {
+          "label": "D",
+          "text": "Extending both codebases, scored on the full test suite"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "setup": "An AI testing agent filed 20 bug reports on your hand-written web app. Triaging one report takes you 15 minutes. In an evaluation on 120 websites, the agent's bug reports had a precision of 15 percent.",
+      "question": "At that precision, how much triage time do you budget for each real bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30 minutes"
+        },
+        {
+          "label": "B",
+          "text": "About 100 minutes"
+        },
+        {
+          "label": "C",
+          "text": "About 20 minutes"
+        },
+        {
+          "label": "D",
+          "text": "About 300 minutes"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "IplhjeJDfY3M",
+      "setup": "Your spec says that orders of 100 euros or more ship free, and all others pay 5 euros. An agent wrote the function and this test:\n```typescript\ntest('shipping fee', () => {\n  expect(shippingFee(99)).toBe(5);\n  expect(shippingFee(100)).toBe(5);\n  expect(shippingFee(101)).toBe(0);\n});\n```\nYou refactor the function and keep the test.",
+      "question": "Which violation of the spec makes this test fail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Charging 5 euros for an order of 101.50"
+        },
+        {
+          "label": "B",
+          "text": "Charging 5 euros for an order of 101"
+        },
+        {
+          "label": "C",
+          "text": "Charging 5 euros for an order of 100"
+        },
+        {
+          "label": "D",
+          "text": "Charging nothing for an order of 100"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "0V+WekyTZa4y",
+      "setup": "Your prompt said: \"Sort the users by name, ignoring case.\" The AI tool wrote:\n```python\nusers.sort(key=lambda u: u.full_name)\n```\nFull names start with the first name, and some are lowercase. You wanted last-name order.",
+      "question": "What caused the two sorting faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt caused the wrong sort key, the code the case bug"
+        },
+        {
+          "label": "B",
+          "text": "The prompt caused the wrong sort key and the case bug"
+        },
+        {
+          "label": "C",
+          "text": "The code caused the wrong sort key and the case bug"
+        },
+        {
+          "label": "D",
+          "text": "The code caused the wrong sort key, the prompt the case bug"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "ts2Fx9FfxCiD",
+      "setup": "A release calculates wrong invoice totals. It saves each total in Postgres, where the invoice page reads it, and sends it once by webhook to the customer's accounting system. You redeploy the previous version.",
+      "question": "Where do the wrong totals remain right after this rollback?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only on the pages, because the old code resends webhooks"
+        },
+        {
+          "label": "B",
+          "text": "Nowhere, because the old code recalculates them"
+        },
+        {
+          "label": "C",
+          "text": "Only in the customers' systems, because the pages reload"
+        },
+        {
+          "label": "D",
+          "text": "On the pages and in the customers' systems"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "aLTPbZDXUykz",
+      "setup": "You took over an app from a developer who left. You fix a bug and deploy the repository from your own hosting account. A day later, users still report the bug. You compare their URL with your deployment:\n```bash\n$ curl -sI https://app.example.com\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.0\n$ curl -sI https://my-app.example.net\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.1\n```",
+      "question": "Why do users still get version 1.4.0?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your build picked up an outdated commit"
+        },
+        {
+          "label": "B",
+          "text": "A CDN edge near them still serves a cached response"
+        },
+        {
+          "label": "C",
+          "text": "Their browsers still run a cached bundle"
+        },
+        {
+          "label": "D",
+          "text": "Their domain still routes to the old deployment"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "sP21yaWuCT1l",
+      "setup": "An agent benchmarks and edits a service's code until it meets this spec:\n```yaml\nwrite_p95_ms: 50\nwrite_ack: both_regions\n```\nThe service owner accepts any version that meets the spec. Servers stay in their present regions.",
+      "question": "Which finding does the agent need to take to the owner?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A network round trip between the regions takes 80 ms"
+        },
+        {
+          "label": "B",
+          "text": "Two versions meet the spec with different storage engines"
+        },
+        {
+          "label": "C",
+          "text": "The current version has a write p95 of 120 ms"
+        },
+        {
+          "label": "D",
+          "text": "A version that meets the spec could be 10 ms faster"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "wldOuE/+9uEn",
+      "setup": "An agent wrote this migration, an INSERT that sets region on new orders, and a CSV export of customers.\n```sql\nALTER TABLE orders ADD COLUMN region text;\nUPDATE orders SET region = 'EU';\nALTER TABLE orders\n  ALTER COLUMN region SET NOT NULL;\n```\nYou deploy once a day. Each deploy stops the app, migrates the database and starts the new code.",
+      "question": "Which plan keeps orders working and leaves the fewest suspects after a failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The migration, then the INSERT, then the export"
+        },
+        {
+          "label": "B",
+          "text": "The migration with the INSERT, then the export"
+        },
+        {
+          "label": "C",
+          "text": "The migration, the INSERT and the export together"
+        },
+        {
+          "label": "D",
+          "text": "The INSERT, then the migration, then the export"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "Rw7gTHl5gAQs",
+      "setup": "Release 7 added a CSV import, which ran once yesterday. Today the customer list shows duplicates. You roll the app back to release 6, and the duplicates remain. Both releases use the same database.",
+      "question": "Which test shows whether the import or an older bug in the list caused the duplicates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Release 5 on the current production database"
+        },
+        {
+          "label": "B",
+          "text": "Release 6 on a pre-import database backup"
+        },
+        {
+          "label": "C",
+          "text": "Release 7 with the import feature disabled"
+        },
+        {
+          "label": "D",
+          "text": "Release 6 in a fresh container and browser"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "0frwozabJAZN",
+      "setup": "An agent reports that your nightly backup works. Your app saves new orders every day. On June 12, you inspect the backup:\n```bash\n$ ls -l backup.db\n-rw-r--r-- 1 app app 41943040 Jun 12 02:00 backup.db\n$ sqlite3 backup.db \"PRAGMA integrity_check\"\nok\n$ sqlite3 backup.db \"SELECT MAX(created_at) FROM orders\"\n2026-03-04\n```",
+      "question": "Which fault in the backup job fits this output?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It copies a database that the app no longer uses"
+        },
+        {
+          "label": "B",
+          "text": "It cuts off the file before the newest rows"
+        },
+        {
+          "label": "C",
+          "text": "It stopped running in March"
+        },
+        {
+          "label": "D",
+          "text": "It writes the new backups to a different directory"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "ab9RoJdWVKwd",
+      "setup": "An agent wrote your proration function, which has five branches. The billing lead knows the rules and has one hour for you. Calculating one invoice by hand takes six minutes. Nearly all production invoices take the first branch.",
+      "question": "What do you give the billing lead, to learn whether the function follows the rules?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fifty recent results of the function, to scan for errors"
+        },
+        {
+          "label": "B",
+          "text": "Ten random production invoices, to calculate by hand"
+        },
+        {
+          "label": "C",
+          "text": "Ten invoices across the five branches, to calculate by hand"
+        },
+        {
+          "label": "D",
+          "text": "The agent's walkthrough of the five branches, to approve"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "2pAep71nTiXy",
+      "setup": "A generated report filters the paid orders of May, joins the customers, and sums the amounts. It shows 9,600 euros. Your payment provider lists 300 paid orders for May, worth 9,000 euros. You query the joined rows: 300 rows, 300 distinct order IDs, 9,600 euros.",
+      "question": "Which single fault in the report explains these numbers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The join drops orders without a customer"
+        },
+        {
+          "label": "B",
+          "text": "The join duplicates some orders"
+        },
+        {
+          "label": "C",
+          "text": "The final sum counts some orders twice"
+        },
+        {
+          "label": "D",
+          "text": "The filter selects some wrong orders"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "oGas85UzMx9h",
+      "setup": "You wrote a deploy runbook, and you test it yourself on a fresh VM with only the operating system. You run each command in order, exactly as written, and they all succeed.",
+      "question": "Which fault can still stop a colleague who follows this runbook?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It mentions the staging database without a host"
+        },
+        {
+          "label": "B",
+          "text": "It runs npm ci but never installs Node"
+        },
+        {
+          "label": "C",
+          "text": "It loads the .env file before the step that creates it"
+        },
+        {
+          "label": "D",
+          "text": "It pulls an image tag that was never published"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "setup": "Two groups of learners built the same app with an AI tool. Only group B had to explain the code. Both groups' apps passed the same tests equally well. Without the tool, 77% of group A and 39% of group B then failed to change their own working app.",
+      "question": "Why did the test results not predict this gap?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They missed edge cases in group A's code"
+        },
+        {
+          "label": "B",
+          "text": "They came before group A's code began to regress"
+        },
+        {
+          "label": "C",
+          "text": "They never measured who can modify the code"
+        },
+        {
+          "label": "D",
+          "text": "They averaged away the weaker learners in group A"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "dL5R2PLpW4PS",
+      "setup": "An AI platform hosts your app, and its price rises to $90 a month on Friday. You can export the code and data, but the app has never run elsewhere. Migration takes a week, and downtime costs $300 a day.",
+      "question": "When is it cheapest to cancel the platform?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Once the migration starts, to freeze all writes"
+        },
+        {
+          "label": "B",
+          "text": "Once the new host serves production traffic"
+        },
+        {
+          "label": "C",
+          "text": "Before Friday, once you export code and data"
+        },
+        {
+          "label": "D",
+          "text": "Once the exported code builds on the new host"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "yfrQ9BwXZ8rl",
+      "setup": "An AI tool generated this booking form. Every tester picked a date with a mouse, but a customer who uses only a keyboard cannot.\n```html\n<input name=\"fullName\">\n<div class=\"date-picker\"\n     onclick=\"openCalendar()\">\n  Pick a date\n</div>\n<input name=\"email\" type=\"email\">\n```",
+      "question": "Which fault in the date picker stops the keyboard user first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It hides its focus outline"
+        },
+        {
+          "label": "B",
+          "text": "It cannot receive focus"
+        },
+        {
+          "label": "C",
+          "text": "It ignores the Enter key"
+        },
+        {
+          "label": "D",
+          "text": "It has no ARIA label"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "w4N0qBw9WSm+",
+      "setup": "You're a frontend developer with no backend experience, and nobody can review your work this month. You still add up each day's revenue in a spreadsheet. An agent will write your first backend feature.",
+      "question": "Which feature lets you recognize a wrong result without help?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A login endpoint that stores password hashes"
+        },
+        {
+          "label": "B",
+          "text": "A nightly job that calculates sales totals"
+        },
+        {
+          "label": "C",
+          "text": "A retry queue for failed card payments"
+        },
+        {
+          "label": "D",
+          "text": "A stock counter that many users update at once"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "MBc8KaeV5hya",
+      "setup": "You ask an agent for all accounts that haven't accepted the new terms. It writes:\n```sql\nWITH candidates AS (\n  SELECT id FROM accounts\n  WHERE created_at < '2026-01-01'\n)\nSELECT c.id FROM candidates c\nLEFT JOIN acceptances a\n  ON a.account_id = c.id\nWHERE a.account_id IS NULL;\n```\nYou inspect the rows that each step keeps and drops. All of them match the SQL.",
+      "question": "Which fault does your inspection miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Older accounts without an acceptance are left out"
+        },
+        {
+          "label": "B",
+          "text": "Accounts that accepted the terms are included"
+        },
+        {
+          "label": "C",
+          "text": "Accounts with two acceptances appear twice"
+        },
+        {
+          "label": "D",
+          "text": "Accounts created in 2026 are left out"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "0rI7tHpy5S4E",
+      "setup": "You debug a flaky test in a long AI session. The model keeps calling an API endpoint that you removed, despite two corrections. Its three fixes for the test failed, and you discarded them uncommitted.",
+      "question": "How do you continue debugging the flaky test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Start a new session, and let it read the repo"
+        },
+        {
+          "label": "B",
+          "text": "Start a new session, and summarize the failed fixes"
+        },
+        {
+          "label": "C",
+          "text": "Start a new session, and paste the old transcript"
+        },
+        {
+          "label": "D",
+          "text": "Stay in this session, and correct the endpoint again"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "8pIiJZJOQAUK",
+      "setup": "Your coding agent follows AGENTS.md: \"The API runs on one instance. Keep per-client rate-limit counters in process memory. Log to stdout.\" You now run three instances behind a round-robin load balancer.",
+      "question": "Which update to AGENTS.md keeps the agent's new code correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Delete the instance count, and keep the other two rules"
+        },
+        {
+          "label": "B",
+          "text": "Write \"three instances\", and replace the logging rule"
+        },
+        {
+          "label": "C",
+          "text": "Write \"three instances\", and keep the other two rules"
+        },
+        {
+          "label": "D",
+          "text": "Write \"three instances\", and replace the counter rule"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "qy/F4V5sqcXQ",
+      "setup": "Your team's coding agent reads AGENTS.md once, at session start. You push a new date format in that file. Your teammate has session A open, starts session B, pulls your commit, and then starts session C.",
+      "question": "Which of your teammate's sessions have the new date format?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All of the sessions"
+        },
+        {
+          "label": "B",
+          "text": "None of the sessions"
+        },
+        {
+          "label": "C",
+          "text": "Only the newest session"
+        },
+        {
+          "label": "D",
+          "text": "Both of the new sessions"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "setup": "You asked an AI tool for an accessible dashboard. You scan the finished page with axe, an automated accessibility checker, and it reports no violations.",
+      "question": "Which fault is the scan most likely to miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The sales chart's alt text describes a logo"
+        },
+        {
+          "label": "B",
+          "text": "The search input has no label"
+        },
+        {
+          "label": "C",
+          "text": "The delete icon button has no accessible name"
+        },
+        {
+          "label": "D",
+          "text": "The gray body text has 2:1 contrast on white"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "APaOWpbjIwI8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two objectives agree: find how a function treats a missing value from small inputs and their outputs. The player needs the meaning of four pandas methods, but must also calculate the averages and match them to 20.0 and 30.0, so the question is more than vocabulary. The player explains observed output by a hidden behavior, and diagnosis fits that.",
+  "flags": []
+}

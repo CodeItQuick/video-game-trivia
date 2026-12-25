@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224822492",
+  "questions": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Records"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a verdict that rests on a stored expected value from a verdict that depends on the evaluator.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a committed test runs with no AI model, also when a model wrote it",
+          "a type check gives the same result for the same code",
+          "an agent that checks a page calls its model on each run"
+        ],
+        "essentialContext": [
+          "Decisive clue: only one of the four steps uses an agent when the script runs",
+          "the page and the files in the repository stay the same",
+          "AI evaluators often disagreed about the same generated web app"
+        ],
+        "misconceptionTested": "each check that an agent wrote depends on the model of that agent",
+        "evidenceClaimIds": [
+          "vibe_coding-36"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Code from another model gives other type errors.",
+            "whyPlausible": "A new model does write different code when it generates the page again.",
+            "whyIncorrect": "The code stays the same, and the compiler uses no model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A test that an agent wrote needs that agent to run.",
+            "whyPlausible": "The agent chose what the test expects, and another model can choose something else.",
+            "whyIncorrect": "The test is a committed file, so its expected values stay the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A comparison with an old system is only an opinion about the new page.",
+            "whyPlausible": "The old page can have mistakes too.",
+            "whyIncorrect": "Both totals stay the same, so the comparison gives the same result as before.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Cost of a Fault"
+      ],
+      "intent": {
+        "learningObjective": "Choose which generated database change to check again, by what a fault destroys.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an UPDATE overwrites the old value of a column, and a rollback of the code does not restore it",
+          "a view stores no rows of its own",
+          "a column that is calculated from another stored column can be calculated again",
+          "an index holds a copy of column values, and a dropped index removes no row"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "essentialContext": [
+          "Decisive clue: one UPDATE writes to the existing column total, and the other UPDATE writes to a column that was just added",
+          "the review found the least evidence for data-intensive production code",
+          "all four changes pass their tests",
+          "one change gets another check"
+        ],
+        "misconceptionTested": "changes that pass their tests are equally ready for release",
+        "evidenceClaimIds": [
+          "vibe_coding-09"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A new view changes or copies the rows that it selects.",
+            "whyPlausible": "The statement creates a database object over the invoices, and a wrong condition hides an overdue invoice.",
+            "whyIncorrect": "The view only stores a query, so you can drop or correct it, and each invoice stays the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two updates of a whole table are equally hard to undo.",
+            "whyPlausible": "This change also writes a value to every invoice.",
+            "whyIncorrect": "The column is new and its source, total, stays in the table, so you can calculate it again.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An index changes the rows of its table.",
+            "whyPlausible": "A new index on a large table does cause problems, because it slows each write.",
+            "whyIncorrect": "An index stores a copy of the due dates, so you can drop it and lose nothing.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

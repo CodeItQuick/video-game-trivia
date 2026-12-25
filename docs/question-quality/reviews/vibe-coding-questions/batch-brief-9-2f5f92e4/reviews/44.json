@@ -1,0 +1,55 @@
+{
+  "questionKey": "HteH1PCs0IqS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The rewritten import service gave the same results as the old one on 5,000 CSV files, but nobody compared XML. A wrong import charges customers at once. How far does this evidence let you shift production traffic?",
+  "inferredObjective": "The player limits a rollout to the input class that the comparison covered, and keeps the old service for the rest.",
+  "inferredConcept": "Test evidence covers only the class of inputs that was exercised, so the scope of a rollout follows the scope of the evidence.",
+  "givenInformation": [
+    "In shadow mode the new service matched the old one on 5,000 CSV files",
+    "Production also receives XML files",
+    "Each import charges customers immediately",
+    "The old service can stay up"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The match is strong evidence for CSV and none for XML. An XML error charges a customer at once, and the old service can continue to take the XML files.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "it matched the old service on 5,000 CSV files",
+    "Production also receives XML files.",
+    "Each import charges customers immediately.",
+    "The old service can stay up."
+  ],
+  "assumedKnowledge": [
+    "Shadow mode runs the new service on real input without an effect, and compares the results",
+    "A different file format goes through different parser code"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The shadow run covered no XML file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 5,000 CSV files represent the CSV files of production.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A router can send files to one service or the other by format.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A cautious first rollout step is wanted, such as a canary.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for the most traffic \"that the shadow run lets you move\", so the limit is the evidence of that run." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new service proved itself on many files, and a daily check finds XML errors.", "assumptions": ["A wrong charge that lasts up to a day is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "Charges are immediate, so a daily check comes after the harm. The run has no XML evidence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small files are simpler, and large files bring load and memory problems.", "assumptions": ["File size is the untested dimension"], "contradictsScenario": false, "standing": "wrong", "reason": "The gap in the evidence is the format. Small XML files are also untested.", "resolvedBy": "" },
+    { "answer": "C", "argument": "CSV is verified at scale, and the old service takes the XML files.", "assumptions": ["Traffic can be split by format"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses all of the evidence and does not go past it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A small canary is the standard way to limit harm in a rollout.", "assumptions": ["Some wrong charges are acceptable in the sample"], "contradictsScenario": true, "standing": "wrong", "reason": "A random sample contains untested XML files that charge customers, and it holds back CSV files that the run verified.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The largest set of files that the shadow run gives evidence for", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "MBc8KaeV5hya",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives rest on one limit: a check against the query cannot find a difference between the query and the request. The reviewer names the unrequested filter, which is the case of that limit in this question. The player shows where the inspection stops, so conceptual understanding fits, and must read the join and the date filter to exclude the other faults.",
+  "flags": []
+}

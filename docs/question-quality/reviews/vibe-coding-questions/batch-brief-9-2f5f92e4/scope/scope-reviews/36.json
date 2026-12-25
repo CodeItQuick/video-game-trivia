@@ -1,0 +1,100 @@
+{
+  "questionKey": "agIjMs0Dx0PA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated booking page on the web.",
+      "inEvidence": "Generated web apps from 14 coding systems, and 4 apps from 3 vibe coding systems.",
+      "standing": "match",
+      "explanation": "A booking page with a calendar and a button is an ordinary instance of a generated web app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page is checked only by a comparison with a correct screenshot.",
+      "inEvidence": "Systems were scored on visual match and on behavior as separate measures.",
+      "standing": "match",
+      "explanation": "The screenshot test is a check of visual match with no check of behavior, which is the gap that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The Book button does nothing on a click while the page looks right.",
+      "inEvidence": "\"Can look right and still fail in behavior\", with \"unresponsive controls\" in audited deliveries.",
+      "standing": "match",
+      "explanation": "A button without its click handler is an unresponsive control.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look is correct and the behavior is broken.",
+      "inEvidence": "13 of 14 systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "Both sides put the failure in behavior and the success in appearance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "States no rate and no model.",
+      "inEvidence": "Named systems of 2026, small app samples, separate web and mobile scores.",
+      "standing": "match",
+      "explanation": "The limits qualify the rates. The question uses no rate, so its answer stays the same with them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which bug can reach production\".",
+      "inEvidence": "Moderate grade, \"can look right and still fail\".",
+      "standing": "match",
+      "explanation": "Both use \"can\", so the question claims a possibility only.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score\" is a benchmark. \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" measured failures in generated output"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A screenshot test stays green when a click handler is lost.",
+      "inEvidence": "Visual match and behavior come apart.",
+      "severity": "none",
+      "explanation": "The setup shows that the test only compares pixels. The question makes no causal claim about generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One bug that is possible on one page.",
+      "inEvidence": "Rates across systems and deliveries.",
+      "severity": "none",
+      "explanation": "The question does not say that this page has the bug.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Can reach production\".",
+      "inEvidence": "Unresponsive controls 90.1 percent of the time in audited deliveries.",
+      "severity": "none",
+      "explanation": "The wording is weaker than the measured rate and never says \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks what a given test cannot detect.",
+      "inEvidence": "Differences in benchmark scores between look and behavior.",
+      "severity": "none",
+      "explanation": "No failure is explained with a benchmark score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A \"generated\" page with no named tool.",
+      "inEvidence": "14 coding systems, 3 vibe coding systems and three models.",
+      "severity": "none",
+      "explanation": "The finding covers many systems, and the question does not extend it to all of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

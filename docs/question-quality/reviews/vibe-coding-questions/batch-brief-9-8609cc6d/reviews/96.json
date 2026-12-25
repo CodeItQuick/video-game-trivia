@@ -1,0 +1,50 @@
+{
+  "questionKey": "7Rbb0sat6ole",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI logs \"done and working\" when it saves code. What can you conclude from that log line about the state of the change, check and revise loop?",
+  "inferredObjective": "The player can separate a claim of the author of a change from evidence of a verification.",
+  "inferredConcept": "A status that the producer writes about its own work is not proof of verification.",
+  "givenInformation": [
+    "A round is a change by the AI, a check by you, and a revision if there is a fault.",
+    "The AI writes its line as soon as it saves the code.",
+    "The newest line says that the discount is done and working.",
+    "No other line is about the discount.",
+    "You do not remember where you stopped."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The AI writes the line at the moment of the save, before you can check. So the line proves the save only, and no other line records a check.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The AI adds a line to the project notes as soon as it saves its code.",
+    "It is the only line about the discount."
+  ],
+  "assumedKnowledge": [
+    "An AI can say that code works without a test of it."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The AI wrote the line before your check.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the AI writes it as soon as it saves its code." },
+    { "text": "A revision also produces a line, so one line means one save.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The word \"working\" reports the result of a check.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says who writes the line and when, and you do the check later." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The line says \"working\", which is what a check without a fault looks like.", "assumptions": ["Somebody wrote the line after your check."], "contradictsScenario": true, "standing": "wrong", "reason": "The AI writes at the save, so the line cannot report your check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The word \"done\" can describe the end of a revision.", "assumptions": ["An earlier line about the discount exists."], "contradictsScenario": true, "standing": "wrong", "reason": "A revision needs an earlier save with its own line, and there is only one line.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The feature is done and works, so you can take the next item.", "assumptions": ["A round ends when the AI saves."], "contradictsScenario": true, "standing": "wrong", "reason": "A round includes your check, and the line gives no evidence of one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It claims only what the time and the author of the line support.", "assumptions": ["The notes are the record to consult."], "contradictsScenario": false, "standing": "defensible", "reason": "The save is certain, and a check appears in no line.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

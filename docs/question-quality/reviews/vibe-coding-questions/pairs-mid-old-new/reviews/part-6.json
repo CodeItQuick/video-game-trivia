@@ -1,0 +1,16 @@
+[
+  {
+    "pair": 71,
+    "answerX": "D",
+    "answerY": "B",
+    "outsiderX": true,
+    "outsiderY": true,
+    "knowledgeX": "",
+    "knowledgeY": "A Playwright test drives the running app through a user workflow, while a type check, an API contract test and a page-load smoke test can all pass when that workflow is broken.",
+    "deeper": "Y",
+    "faster": "Y",
+    "clearer": "Y",
+    "strongerWrongAnswers": "Y",
+    "reason": "Y needs the player to know which failures each kind of automated check can detect, while X only needs the player to match the trial to the vague page of wishes."
+  }
+]

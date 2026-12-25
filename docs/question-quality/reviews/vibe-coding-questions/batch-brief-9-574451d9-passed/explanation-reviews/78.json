@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NfwcLhWfELud",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A worker that starts fresh knows a decision only if somebody hands it over or stores it where the worker looks.",
+    "situation": "In a long chat, you agreed with an agent that nobody edits the legacy folder. The agent now wants to start a helper agent for a large cleanup. The helper gets only the prompt that the main agent writes, and that prompt does not name the folder.",
+    "action": "Add the rule about the legacy folder to the prompt of the helper before it starts.",
+    "difference": "The task is to prevent a loss before a delegation, not to explain one from a pattern of outputs. The deciding fact is the content of a prompt, not the times and the consistency of sessions.",
+    "stopsWhere": "It gives no advice when the session received the rule and ignored it. Another copy of the rule does not help there, and an automatic check does.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the rule was missing from the start of each later session\" matches a rule that exists only in the first chat.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Friday afternoon, the weekend update, the context window and the choice for each file all come from the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the pattern: the type \"changes between sessions and never inside one\", which points to a rule that never arrived.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the context window, it says that such a loss \"causes a change in the middle of a session\", which the setup excludes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report has its own sentence, and \"That is one project\" separates it from the advice about a project file.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says one developer, 283 sessions, one build and 2026. These are the limits that matter for the advice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write a lasting decision \"in a project file that each new session reads\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The times, the separate sessions and the single type in each one are in the setup. It does not claim a new fact about where the rule was stored.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"lost coherence until the project knowledge was written down\" keeps the wording of the claim and adds no other cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says how a decision reaches a session. The second gives the deciding pattern of the money types.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a fresh session has only what it receives also decides what to put in the prompt of a helper agent.", "suggestedFix": "" }
+  ]
+}

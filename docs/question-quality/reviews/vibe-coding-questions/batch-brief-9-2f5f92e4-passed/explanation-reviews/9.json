@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KWBMTmCK/4Bl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A request that leaves a case open lets each correct program choose its own rule, so name the case and the rule before you ask.",
+    "situation": "You ask an agent for a function that merges two contact lists and removes duplicates. Some people appear in both lists with different phone numbers, and the request does not say which number to keep.",
+    "action": "Before you prompt, look for contacts that conflict, and state which list wins or that both numbers stay.",
+    "difference": "The task is to write a request for a merge, not to explain two results that exist. The deciding fact is a conflict between two present values, with no missing value and no average.",
+    "stopsWhere": "It gives the wrong focus when the request does state the rule and the program breaks it. Then the code has a fault, and more words in the prompt are not the repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "One query skips a `NULL` score and the other counts it as zero, so the open rule is how to count a review without a score.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It explains the two displayed queries and the displayed prompt, and it refers to the other gaps by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows the missing score through both queries: the first 'divides only by the reviews that have a score', and the second 'counts those reviews as zeros'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The literal 0 in the second query can point a player to real zero scores. 'A real zero counts the same way in both queries' removes that reading.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing is presented as a study result. The statements concern SQL functions and the prompt.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It passes because the question has no evidence entry.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Look for nullable columns before you prompt, and say how a missing value counts' is a habit that prevents this difference.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup does not say that some scores are missing, but 'On the same data, some averages differ' implies it, because the queries differ only for `NULL`.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reason for the lower average is the behavior of `COALESCE`, which is subject knowledge and not a cause for a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, 'When a prompt leaves a case open'. The second gives the case that decides here, a `NULL` score that `AVG` skips.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to name the open case tells a person what to add to a request for a merge of two lists with conflicts.", "suggestedFix": "" }
+  ]
+}

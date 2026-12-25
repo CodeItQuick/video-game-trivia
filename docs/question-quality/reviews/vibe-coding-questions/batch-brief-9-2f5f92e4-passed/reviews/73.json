@@ -1,0 +1,50 @@
+{
+  "questionKey": "0frwozabJAZN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The backup file is from last night and is intact, but its newest order is three months old. What does the job do wrong?",
+  "inferredObjective": "The player can read a file timestamp, an integrity check and a query together to find the cause of stale backup data.",
+  "inferredConcept": "A job that runs successfully can still process the wrong source, so check the freshness of the content",
+  "givenInformation": [
+    "The app saves new orders every day",
+    "The backup file was modified on June 12 at 02:00",
+    "The SQLite integrity check returns ok",
+    "The newest order in the backup is from 2026-03-04"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The job wrote a sound file last night, so it runs and the file is complete. Old rows in a new and intact file point to an old source database.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Your app saves new orders every day",
+    "Jun 12 02:00 backup.db",
+    "ok",
+    "2026-03-04"
+  ],
+  "assumedKnowledge": [
+    "The time in ls -l is the last modification time",
+    "PRAGMA integrity_check reports errors on a truncated SQLite file"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The backup job wrote the file at 02:00 on June 12", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "created_at holds the date on which the app saved the order", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the app moved to another database in March, a nightly copy of the old file has a new timestamp, passes the check and holds no later orders.", "assumptions": ["The old database file still exists"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the timestamp, the check and the old maximum date together.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A copy that stops early loses the end of the file, where new rows often are.", "assumptions": ["The integrity check does not notice the lost pages"], "contradictsScenario": true, "standing": "wrong", "reason": "SQLite records the page count and links its pages, so a cut file does not return ok.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The newest order is from March 4, which is what a job that stopped then leaves behind.", "assumptions": ["Something else changed the file time in June"], "contradictsScenario": true, "standing": "wrong", "reason": "The file was written on June 12 at 02:00, so a nightly job still runs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the output path changed in March, the inspected file is the last one at the old path.", "assumptions": ["The old file has a March timestamp"], "contradictsScenario": true, "standing": "wrong", "reason": "The inspected file has the timestamp of last night, so the job still writes to this path.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

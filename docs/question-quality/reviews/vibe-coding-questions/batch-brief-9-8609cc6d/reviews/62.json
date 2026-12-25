@@ -1,0 +1,62 @@
+{
+  "questionKey": "fbSGpjDxLCJf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A faulty billing app ran from Monday to Wednesday noon and was then rolled back. Which wrong bills are beyond the reach of the rollback?",
+  "inferredObjective": "The player can separate the effects that a rollback repairs from the effects that already left the system.",
+  "inferredConcept": "A rollback does not undo side effects that left the system.",
+  "givenInformation": [
+    "The new app starts on Monday morning and each bill is wrong.",
+    "Each bill appears on the web page at once.",
+    "Each bill also goes into a letter, and a driver takes the letters of the day to the post at six.",
+    "The fault is found on Wednesday at noon and the old app returns.",
+    "The old app corrects every bill that the company can still change."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The company controls its web pages and the Wednesday letters that still wait for the driver. The letters of Monday and Tuesday are in the post, so nobody can change them.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "a driver takes the letters of the day to the post at six",
+    "On Wednesday at noon",
+    "It corrects every bill that the company can still change."
+  ],
+  "assumedKnowledge": [
+    "A company can change its own web page after publication, but not a posted letter."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The Wednesday letters are still in the building at noon.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company can change bills on its web pages.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A posted letter cannot be called back.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The Wednesday letters count as sent because the app already wrote them.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"takes the letters of the day to the post at six\" put the departure after noon." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only the letters of two days left the company before the rollback.", "assumptions": ["Web pages stay editable"], "contradictsScenario": false, "standing": "defensible", "reason": "The timeline and the correction rule leave exactly these letters.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Customers already saw the wrong pages on Monday and Tuesday, so those are out as well.", "assumptions": ["A published page cannot change"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks what still shows a wrong amount, and the company can change its web pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The old app writes correct bills again and replaces the faulty ones.", "assumptions": ["Posted letters can be replaced"], "contradictsScenario": true, "standing": "wrong", "reason": "The old app corrects only what the company can still change, and posted letters are not in that set.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The new app also wrote wrong letters on Wednesday morning.", "assumptions": ["The Wednesday letters left before noon"], "contradictsScenario": true, "standing": "wrong", "reason": "The driver comes at six, so the Wednesday letters are still in reach at noon.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "It writes 100 bills a day", "reason": "The count plays no part in the answer, because the answers name days and not numbers." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"It writes 100 bills a day\" gives a number that no answer uses. The player drops it when the answers show only days.",
+      "recommendation": "Write \"Each bill that it writes has a wrong amount.\""
+    }
+  ],
+  "verdict": "keep"
+}

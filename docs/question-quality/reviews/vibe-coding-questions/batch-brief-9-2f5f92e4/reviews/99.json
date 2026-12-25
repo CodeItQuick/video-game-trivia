@@ -1,0 +1,110 @@
+{
+  "questionKey": "FTnHPQ0GS7BY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Low-contrast text was readable indoors, but the real users stand in the sun with the same phones and eyes. Which single test tells you most about them?",
+  "inferredObjective": "The player can find the variable that differs between a test and real use, and design the test around it.",
+  "inferredConcept": "A test predicts real use when it reproduces the condition that differs, not when it has more or other participants.",
+  "givenInformation": [
+    "The text is light gray on white.",
+    "Office testers read it easily.",
+    "Technicians have the same phones and equally good eyesight.",
+    "Technicians work in direct sunlight."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Phones and eyesight are equal, so light is the only difference. A tester outside on a clear day reproduces it, and the person does not matter.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "the same phones and equally good eyesight",
+    "work in direct sunlight"
+  ],
+  "assumedKnowledge": [
+    "Sunlight on a screen lowers the visible contrast."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Phones and eyesight do not differ between the groups.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Outside on a clear day gives light that is close to the light at the work place.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "User tests need real users, and a technician is one.",
+      "assumptions": ["Technicians differ from testers in a way that affects reading."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Their eyesight and phones are equal, and the desk removes the sunlight, which is the only difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A dim screen is hard to read, so it simulates the poor visibility outside without a trip.",
+      "assumptions": ["A dim screen indoors has the same effect as glare."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Low brightness dims text and background together, but sunlight adds reflected light that washes out the contrast. A test in real sunlight is available.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A larger sample makes the result more reliable.",
+      "assumptions": ["The office result is uncertain because of the sample size."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "More readers in the same light repeat the known result and say nothing about sunlight.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It changes exactly the one condition that differs and keeps the rest equal.",
+      "assumptions": ["The tester represents a technician, as the equal eyesight implies."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only test in the light of the real work place.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How closely the test matches the reading conditions of the technicians. The setup names the one condition that differs.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "You can run one more test.",
+      "reason": "The question already asks for the one test that predicts best."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You can run one more test.\" repeats the limit that \"Which test best predicts\" already sets, and no answer is rejected by it.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

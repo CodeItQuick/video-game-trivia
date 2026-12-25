@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224989889",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "setup": "An AI agent wrote these four database changes, and all four pass their tests. You have time to check one of them again, so you choose the change whose fault is the hardest to undo.\n```sql\nCREATE VIEW overdue AS\n  SELECT * FROM invoices\n  WHERE due_date < CURRENT_DATE;\n\nUPDATE invoices SET total = subtotal + tax;\n\nALTER TABLE invoices ADD COLUMN total_cents INT;\nUPDATE invoices SET total_cents = ROUND(total * 100);\n\nCREATE INDEX invoices_due ON invoices (due_date);\n```",
+      "question": "Which change do you check again?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The change that adds total_cents"
+        },
+        {
+          "label": "B",
+          "text": "The change that sets total"
+        },
+        {
+          "label": "C",
+          "text": "The change that adds overdue"
+        },
+        {
+          "label": "D",
+          "text": "The change that adds invoices_due"
+        }
+      ]
+    }
+  ]
+}

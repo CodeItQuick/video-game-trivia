@@ -1,0 +1,24 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "score": 80,
+      "verdict": "keep",
+      "why": "The score is 80 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The phrase \"the change whose fault is the hardest to undo\" is stiff. A developer speaks of a change that is hard to roll back, and \"whose fault\" first reads as blame. Fix: Write \"the change that is the hardest to roll back if it is wrong\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: Three answers say \"The change that adds\" and only answer B says \"sets\". The different verb draws the eye to B, although the player still needs the SQL to know why it matters. Fix: Name each change with the same neutral words, for example \"The change for total\" and \"The change for total_cents\"."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

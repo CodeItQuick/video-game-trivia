@@ -1,0 +1,54 @@
+{
+  "questionKey": "oZcTQGaG26Fn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The Pay button works on desktop and on a phone held sideways, but not on the same phone held upright. Which bug explains all of that?",
+  "inferredObjective": "The player can use the one condition that differs between a working and a failing case to find the cause, and sees that desktop tests do not cover narrow layouts.",
+  "inferredConcept": "Isolate a cause by the single variable that changes between the passing and the failing case",
+  "givenInformation": [
+    "The CI jobs use desktop Chrome and pass",
+    "A tap on Pay does nothing on a phone in portrait mode",
+    "Pay works on the same phone in landscape mode"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Phone, browser and touch input stay the same between portrait and landscape. The width of the screen changes. An overlay that appears only on narrow screens blocks the tap in portrait and is absent in landscape and on the desktop.",
+  "confidence": 0.98,
+  "decisiveClues": ["On the same phone in landscape mode, Pay works", "desktop Chrome"],
+  "assumedKnowledge": [
+    "A responsive layout changes with the width of the viewport",
+    "A transparent element on top of a button receives the tap"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The rotation changes only the size of the viewport, not the device or browser", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The CI browser has a wide window", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Desktop tests send mouse events, so a missing touch handler passes CI and fails on a phone.", "assumptions": ["Touch fails in each orientation"], "contradictsScenario": true, "standing": "wrong", "reason": "The same phone takes a touch in landscape mode, and Pay works there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "CI has a fast network, and a phone in the field does not.", "assumptions": ["The network was slow only during the portrait attempts"], "contradictsScenario": false, "standing": "edge-case", "reason": "The orientation does not change the network, so this needs a coincidence.", "resolvedBy": "" },
+    { "answer": "C", "argument": "CI covers only desktop Chrome, so a gap in mobile browser support stays hidden.", "assumptions": ["The browser lacks the API"], "contradictsScenario": true, "standing": "wrong", "reason": "The payment works in the same browser in landscape mode.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only the width separates the failure from both successes, and an invisible cover explains a tap with no reaction.", "assumptions": ["Portrait mode is below the breakpoint and landscape mode is above it"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the desktop, the portrait and the landscape result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Eight", "reason": "The number of jobs changes no step. Only the browser matters." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The count in \"Eight CI jobs\" has no role in the answer.",
+      "recommendation": "Write \"CI runs your checkout test in desktop Chrome, and it passes.\""
+    }
+  ],
+  "verdict": "keep"
+}

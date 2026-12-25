@@ -1,0 +1,46 @@
+{
+  "questionKey": "Af4NThf8ju9V",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Most screens work on invented data, but nobody tried the real partner API. Which work now shows best if the launch in four weeks is realistic?",
+  "inferredObjective": "The player can find the largest unknown in a plan and test it early with a thin real integration.",
+  "inferredConcept": "Reduce the largest schedule risk first with an early end-to-end integration",
+  "givenInformation": [
+    "Ten of twelve screens are ready on mock JSON",
+    "You wrote the mock yourself",
+    "Production uses a partner's API that nobody on the team has called",
+    "The launch is in four weeks"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The partner's API is the untested part. One real connection shows if the mock has the correct shape, how access works, and how much rework the ten screens need.",
+  "confidence": 0.96,
+  "decisiveClues": ["mock JSON that you wrote", "Production uses a partner's API, which nobody on your team has called yet"],
+  "assumedKnowledge": ["Integration with an external API often reveals differences in data, authentication and limits", "Work on a mock gives no evidence about the real API"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Nobody on the team used the real API", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The partner's sandbox behaves like the production API", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The task must show the speed of the remaining screen work", "answer": "D", "removedByText": true, "resolvedBy": "Ten of twelve screens exist, and \"which nobody on your team has called yet\" names the larger unknown" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Production APIs fail, so a mock with failures finds missing error handling early.", "assumptions": ["The normal responses of the mock are correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The failures are again invented by the team, so the task gives no fact about the partner's API.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One screen on the real interface tests access, data shape and behavior at a low cost.", "assumptions": ["A sandbox is available, as the answer says"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only task that touches the unknown on which all twelve screens depend.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Performance problems found late can delay a launch.", "assumptions": ["The volume of mock data resembles production"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures only the screens with invented data. The partner's response times and data stay unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Measured speed for the last screens gives a direct number for the remaining work.", "assumptions": ["The screens are the main remaining work"], "contradictsScenario": true, "standing": "wrong", "reason": "Ten finished screens already show that speed. The remaining uncertainty is the integration, which this number omits.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How much uncertainty about the launch date the task removes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

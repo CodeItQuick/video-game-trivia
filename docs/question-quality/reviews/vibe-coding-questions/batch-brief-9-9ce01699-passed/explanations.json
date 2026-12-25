@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "explanationKey": "WGl990PELeHx",
+      "setup": "An AI agent wrote these four database changes, and all four pass their tests. You have time to check one of them again, so you choose the change whose fault is the hardest to undo.\n```sql\nCREATE VIEW overdue AS\n  SELECT * FROM invoices\n  WHERE due_date < CURRENT_DATE;\n\nUPDATE invoices SET total = subtotal + tax;\n\nALTER TABLE invoices ADD COLUMN total_cents INT;\nUPDATE invoices SET total_cents = ROUND(total * 100);\n\nCREATE INDEX invoices_due ON invoices (due_date);\n```",
+      "question": "Which change do you check again?",
+      "correctAnswer": "The change that sets total",
+      "wrongAnswers": {
+        "a": "The change that adds overdue",
+        "b": "The change that adds total_cents",
+        "e": "The change that adds invoices_due"
+      },
+      "explanation": "A fault is hard to undo when it destroys the only copy of some data. The change that sets total overwrites the only copy of each old total. If an old total included a discount, no rollback of the code brings it back. The view stores no rows, so you can drop it. The total_cents column is new, and you can calculate it again from total. An index holds only a copy of the due dates, so you can drop it too. Next time, ask of each statement which data it destroys.",
+      "evidence": []
+    }
+  ]
+}

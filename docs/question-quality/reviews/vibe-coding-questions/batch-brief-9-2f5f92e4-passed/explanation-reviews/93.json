@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ArIsz2z7ptX/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fresh start removes the wrong material and also the useful facts that exist nowhere else. Carry over only those facts.",
+    "situation": "You planned an export feature with an agent in a long chat that went well. In the chat, you said that customer files must stay in the EU, and nobody wrote this in the ticket or the code. You now start a separate session to build the feature.",
+    "action": "Write the EU rule into the prompt or the ticket of the new session. Leave out the discussion, and let the session read the code for the rest.",
+    "difference": "The task is to go from planning to building, and nothing failed. The deciding fact is a requirement that only the chat holds, not failed attempts and a repeated mistake.",
+    "stopsWhere": "It does not say what to do when you cannot tell which old messages are wrong. A summary that you write then can carry the mistake into the new session.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The removed endpoint must go, and the knowledge about the failed fixes must stay\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The removed endpoint, the two corrections, the three discarded fixes, the repo and the transcript are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains why a summary is necessary: the fixes were discarded before a commit, so \"neither the code nor the git history shows them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the repo learns that such a session \"can propose the same three fixes again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is concrete: \"write down the open fault and what you already tried\" before you leave a long session.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the fixes were discarded uncommitted and that two corrections failed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported, so there is no cause to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about what a fresh session drops, and sentence two names the endpoint and the failed fixes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a new session loses each fact that you do not carry over decides what to write down when planning ends, with no failure involved.", "suggestedFix": "" }
+  ]
+}

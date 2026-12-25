@@ -1,0 +1,51 @@
+{
+  "questionKey": "GxFr0smFIhQ8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A colleague claims that beginners switch to manual edits because most of the generated code is wrong. Which observation from the course speaks against that explanation?",
+  "inferredObjective": "The player can work out what an explanation predicts and recognize the evidence that conflicts with it.",
+  "inferredConcept": "An explanation is tested by evidence that conflicts with its prediction, not by evidence that merely goes along with it.",
+  "givenInformation": [
+    "Beginners edit by hand more often on harder tasks.",
+    "The colleague says that they do so when most of the code is wrong.",
+    "The colleague generates a page again when one price of fifty is wrong."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If most of the code was wrong, repairs by hand would be large. Edits of one or two lines point to small faults in code that is mostly right.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "They edit by hand when most of the code is wrong."
+  ],
+  "assumedKnowledge": [
+    "The size of an edit is a sign of how much of the code was wrong."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The colleague's reason is that most of the code is wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page did not get a long series of small edits that together replaced most of its code.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say in answer A that the edits by hand changed one or two lines of a page in total." }
+  ],
+  "otherReadings": [
+    { "reading": "The record must contradict the colleague's own habit of a new generation for one wrong price.", "answer": "A", "removedByText": true, "resolvedBy": "The question names \"the reason that your colleague gives for edits by hand\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small edits show that people edit by hand when little is wrong, which is the opposite of the claim.", "assumptions": ["The size of the edits reflects the amount of wrong code."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only record that conflicts with \"most of the code is wrong\".", "resolvedBy": "" },
+    { "answer": "B", "argument": "Longer work can mean careful fine tuning instead of large repairs.", "assumptions": ["The extra time went to small changes."], "contradictsScenario": false, "standing": "wrong", "reason": "Longer work on a hard task also fits large repairs, so it does not decide against the claim.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It gives direct data about faults in the first code, which is what the claim is about.", "assumptions": ["More faults still means that only a small part is wrong."], "contradictsScenario": false, "standing": "wrong", "reason": "More faults on hard tasks supports the direction of the claim.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Fewer requests show that beginners gave up on the AI for some other reason.", "assumptions": ["The number of requests says something about the reason for an edit."], "contradictsScenario": false, "standing": "wrong", "reason": "Fewer requests follow from more edits by hand under any reason, so the record is neutral.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which course record", "developerSays": "Which finding from the course data" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"Which course record\" is a stiff phrase, and \"record\" can first suggest a best score or a file about a learner.", "recommendation": "Write \"Which finding from the course contradicts\"." }
+  ],
+  "verdict": "keep"
+}

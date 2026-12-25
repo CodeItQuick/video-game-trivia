@@ -1,0 +1,26 @@
+{
+  "explanationKey": "jBiCi5NL41n3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If a result needs several independent things to succeed together, its chance is the product of their chances, so each added part lowers it.",
+    "situation": "A checkout page calls six external services in sequence, and each call must succeed. Each service is available 99 percent of the time, and their failures are independent. A manager wants to promise 99 percent availability for the page.",
+    "action": "Multiply the six values, which gives about 94 percent. Do not promise 99 percent. Remove a call or add a fallback first.",
+    "difference": "The task is a decision about an availability promise, not the forecast for a set of generated apps. The deciding fact is the number of required services in one request path.",
+    "stopsWhere": "It gives a wrong number when the failures share a cause, such as services in one data center. The attempts are then not independent.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"0.46 to the power of four, or about 4 percent\" is the marked answer, and the calculation is correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the four apps and the 46 percent of the setup, and it names the wrong answers by their values. ViBench only identifies the benchmark that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that you multiply the chances when independent attempts \"must all succeed\", and then applies this to four apps.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The 12 percent answer looks like a reasonable reduction. The text shows its error: it \"divides that chance by four\" and does not multiply.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark sentence gives only the 46 percent for Claude Opus 4.6, as `evidence` does. The product comes from arithmetic, and the advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the benchmark, the year and the model, and warns that \"Your apps can have another rate\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to count the first attempts in a release plan and to \"plan time for a second attempt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rate, the number of apps, the single attempts and the independence are all given before the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the 46 percent and gives no reason why the model reached that rate.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The multiplication rule is first and the chance for each app is second. The benchmark comes only near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The product rule decides an availability promise for a page with six required services.", "suggestedFix": "" }
+  ]
+}

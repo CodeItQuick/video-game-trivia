@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/cJv0vOFbeat",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check of appearance finds only faults that change the appearance. A fault in behavior stays hidden until somebody uses the control.",
+    "situation": "A team accepts a new admin tool from a supplier on the basis of a slide deck with screenshots of each page. The contract pays on acceptance, and the tool must export invoices.",
+    "action": "Do not accept on the screenshots. Do one export in the running tool, and open the file, before you sign.",
+    "difference": "The task is to accept a delivery and release a payment, and not to name a bug that a test misses. The deciding fact is that nobody ran the export, and there is no automated baseline.",
+    "stopsWhere": "When the requirement is the appearance itself, such as the brand color of a poster, the picture is sufficient evidence and a click adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It never clicks Book, and a button without a handler looks the same\" supports the lost click handler as the bug that stays hidden.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the one screenshot, the baseline, the Book button and the three other displayed bugs, without a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the test compares pixels, the lost handler changes no pixel, and no step clicks the button.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picks the empty list reads that it \"removes the prices\" and that the test catches this \"although it has no assertion about styles or data\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result of 13 out of 14 systems is attributed to a 2026 benchmark and agrees with the claim. The advice to remove a handler is separate, after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the 14 systems for the one result that it uses. The remaining limits belong to studies that it does not cite.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"remove the handler of one important button and run your tests\" is an experiment that a player can do on any suite.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the prices and the button fit in the viewport and that the baseline is correct, so the pixel argument needs no new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the lower behavior scores and gives no reason for them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the difference between how a page looks and what its controls do. The second sentence says that this test only compares one screenshot.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between appearance and behavior decides the acceptance of a supplier tool that is shown only in screenshots.", "suggestedFix": "" }
+  ]
+}

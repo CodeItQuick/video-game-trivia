@@ -1,0 +1,48 @@
+{
+  "questionKey": "LiUIF1tPy/He",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Laptop bookings are right, upright phones select the neighboring seat, and phones held sideways are right. Which fault explains all three observations?",
+  "inferredObjective": "The player can diagnose a layout fault from the conditions in which it appears and disappears, and can see why tests on one device missed it.",
+  "inferredConcept": "A fault that follows the width of the viewport is a responsive layout fault, and tests on one screen size do not reveal it.",
+  "givenInformation": [
+    "Visitors select a seat on a map.",
+    "Eight colleagues on the same kind of laptop each got the right seat.",
+    "Many phone visitors get the seat beside the one they want.",
+    "The same phone turned sideways gives the right seat."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A turn of the phone changes the width of the screen and little else. On a narrow screen the touch targets are small and close, so a finger hits the neighbor. A wide laptop never shows this.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "the seat beside the one they want",
+    "When they turn the same phone sideways, they get the right seat.",
+    "on the same kind of laptop"
+  ],
+  "assumedKnowledge": [
+    "A page shrinks its content on a narrow screen, and small adjacent touch targets cause wrong taps."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The seat map scales with the width of the screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The phone, the browser and the network stay the same when the phone turns.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tests used laptops only, so code that a phone browser does not support stays unnoticed.", "assumptions": ["The booking fails on phones."], "contradictsScenario": true, "standing": "wrong", "reason": "Phone visitors do get a seat, and the same phone books the right one when it is sideways.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A launch brings many visitors at once, and eight testers possibly never booked at the same moment.", "assumptions": ["The wrong seat depends on the load and not on the device."], "contradictsScenario": true, "standing": "wrong", "reason": "A conflict between visitors does not disappear when one visitor turns the phone, and it does not select the adjacent seat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Phones commonly have slower connections, and a map that is still loading can move under the finger.", "assumptions": ["The connection is faster when the phone is sideways."], "contradictsScenario": true, "standing": "wrong", "reason": "The orientation does not change the connection, so slow loading does not explain the right seat in the sideways position.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Less width puts the seats close together, so a finger lands on the neighbor.", "assumptions": ["The map shrinks to fit the screen."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the adjacent seat, the cure by rotation and the good results on laptops.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,58 @@
+{
+  "questionKey": "aUodPtwC4tRI",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Every test compares the calculated dose with an expected value, and all pass. In 17 tests the expected value is medically wrong. How is it possible that these tests are green?",
+  "inferredObjective": "The player reasons that a green equality test proves only that code and expected value agree, so a wrong expected value means a wrong calculated dose.",
+  "inferredConcept": "A test is only as correct as its oracle. Code and test can share the same error and agree.",
+  "givenInformation": [
+    "All 78 tests pass",
+    "Each test asserts that dose(patient) is exactly the expected value",
+    "The expected value is medically wrong in 17 tests"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "toBe passes only when both values are the same. The expected dose is wrong and the test passes, so dose returns the same wrong number.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "expect(dose(patient)).toBe(expected)",
+    "`expected` is medically wrong in 17 of them"
+  ],
+  "assumedKnowledge": [
+    "toBe is a strict equality check in Jest and Vitest"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The 17 tests pass and use the shown assertion.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "toBe fails when the two numbers differ.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the origin of the error, such as one AI that wrote both the code and the tests.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks why the tests passed, and the answers describe only the relation between app and test data." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The pharmacist complains only about the expected values, so the defect seems to be in the test data alone.", "assumptions": ["A test passes when the two values differ"], "contradictsScenario": true, "standing": "wrong", "reason": "A correct dose is not equal to a wrong expected value, so these tests fail and do not pass.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Weak assertions are a frequent reason for green tests on wrong code.", "assumptions": ["toBe checks only that a number is present"], "contradictsScenario": true, "standing": "wrong", "reason": "The shown assertion compares with one exact value.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Equality holds, one side is wrong, so the other side is wrong in the same way.", "assumptions": ["toBe is strict equality"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the assertion and the pass result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Missing coverage often hides faulty code from a green suite.", "assumptions": ["Correct branches return the wrong expected values"], "contradictsScenario": true, "standing": "wrong", "reason": "If only correct branches run, dose returns correct values that do not equal the wrong expected ones, and the tests fail.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Before the release, ", "reason": "The time of the discovery has no effect on why the tests passed." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Before the release,\" gives a time that no step to the answer uses. The player drops it at once.",
+      "recommendation": "Start the sentence with \"A pharmacist finds\"."
+    }
+  ],
+  "verdict": "keep"
+}

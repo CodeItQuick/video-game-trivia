@@ -1,0 +1,100 @@
+{
+  "questionKey": "cnfeqfS1xu/B",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An agent-written settings page, and an agent-written migration over stored invoices.",
+      "inEvidence": "Vibe coding evidence for prototypes and user-interface work against production, data-intensive and safety-critical use.",
+      "standing": "match",
+      "explanation": "The page falls under user-interface work, and a recalculation of every stored invoice total is data-intensive production work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A release decision after both parts pass their tests.",
+      "inEvidence": "A review of 28 peer-reviewed and 19 grey sources, with a survey and interviews.",
+      "standing": "match",
+      "explanation": "The question brings in the finding only as a fact about the literature, so the release situation is a fair place to apply it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The migration is \"the less studied part\".",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The answer speaks of the amount of study only. The options that turn it into a failure rate or into found defects are wrong answers. The risk to stored data comes from the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most evidence for UI prototypes, least for data-intensive production code.",
+      "inEvidence": "\"Strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use\".",
+      "standing": "match",
+      "explanation": "The order of the two groups is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Asks which reason \"these facts support\".",
+      "inEvidence": "The result is a map of evidence and not a failure rate.",
+      "standing": "match",
+      "explanation": "The question makes the player respect this limit, because the option about more frequent failures is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A literature review found\", and data that is \"at risk\".",
+      "inEvidence": "Moderate grade, multivocal review.",
+      "standing": "match",
+      "explanation": "The source is named as a review, and \"at risk\" does not say that the migration is wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Little study plus exposed data is a reason to wait.",
+      "inEvidence": "A distribution of evidence.",
+      "severity": "none",
+      "explanation": "The question gives a reason for a decision. It does not say that little study causes defects.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One migration is delayed.",
+      "inEvidence": "The state of the literature as a whole.",
+      "severity": "none",
+      "explanation": "The question does not predict that this migration fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Stored data is \"at risk\".",
+      "inEvidence": "No failure rate was measured.",
+      "severity": "none",
+      "explanation": "The risk follows from a write to every stored total, and no probability is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurs in the scenario.",
+      "inEvidence": "No benchmark was used.",
+      "severity": "none",
+      "explanation": "There is no failed task to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI-built software\" in general.",
+      "inEvidence": "A review of vibe coding across many sources.",
+      "severity": "none",
+      "explanation": "The finding already spans a literature and not one tool, and the question keeps the same categories.",
+      "suggestedFix": ""
+    }
+  ]
+}

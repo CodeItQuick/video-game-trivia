@@ -1,0 +1,62 @@
+{
+  "questionKey": "UmzCMMZSKZKb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An AI tool works alone against a fixed list of label requirements and can ask the client one thing. Which situation can only the client settle?",
+  "inferredObjective": "The player can tell a conflict between a requirement and reality, which needs the owner, from a deviation or a preference that the requirements already settle.",
+  "inferredConcept": "Escalate only when the specification cannot be met or does not decide, and handle everything else without the owner.",
+  "givenInformation": [
+    "The list fixes the width, the shade of red and the text size, with no reasons.",
+    "Every label that meets the list is accepted.",
+    "The tool draws, measures and corrects labels alone.",
+    "The brewer answers only one question this week."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "If the bottles are too narrow, a label that meets the list does not fit. The tool cannot correct that by itself, because the list gives no reason that shows which side can change.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "it gives no reasons",
+    "The brewer accepts every label that meets the list.",
+    "measures them and corrects them without help"
+  ],
+  "assumedKnowledge": [
+    "A requirement that conflicts with reality needs a decision of its owner."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The tool can correct a label that misses the listed width.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool has no authority to change a value on the list.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The tool must ask whenever it sees a possible improvement of the design.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"accepts every label that meets the list\" show that the listed red is good enough." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The client may prefer one of the two designs.", "assumptions": ["The brewer has a preference beyond the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The brewer accepts each label that meets the list, so either design is fine.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The listed width no longer fits the product, and no work of the tool can solve that.", "assumptions": ["The bottles cannot be changed by the tool"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only event where the list itself is the problem.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A better red could sell more bottles, and the brewer would want to know.", "assumptions": ["The rating of the tool counts more than the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The list fixes the shade, and a label with that shade is accepted. The work continues without an answer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A finished label breaks a requirement, and that is a serious fault.", "assumptions": ["The tool cannot repair the width"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool measures and corrects its labels without help.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "worth the one question", "decidedBy": "The event that the list and the tool cannot settle without the brewer.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "It fixes the width", "developerSays": "The list specifies the width" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"It fixes the width\", the pronoun can point to the tool for a moment, and \"fixes\" can mean \"repairs\". The rest of the sentence clears it up.",
+      "recommendation": "Write \"The list specifies the width, the shade of red and the size of the text\"."
+    }
+  ],
+  "verdict": "keep"
+}

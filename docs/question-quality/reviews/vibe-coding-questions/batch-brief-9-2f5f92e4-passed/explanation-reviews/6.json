@@ -1,0 +1,26 @@
+{
+  "explanationKey": "M6sINFMd7kKR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A control covers only the paths that pass through it, so list all paths to the protected thing.",
+    "situation": "A web form rejects orders above a credit limit with a check in the browser code. Partners also send orders through a public API that writes to the same order table.",
+    "action": "Put the limit check where both paths meet, such as the order service, and test an order above the limit through each path.",
+    "difference": "The task is to place a business limit, not to find a leak between tenants. The deciding fact is a partner API that skips the browser, with no middleware and no scheduled job.",
+    "stopsWhere": "It gives no help when the path does pass through the control but the control itself is wrong, for example a limit that compares two currencies.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A cron script starts its own process, has no `req`, and still queries the unfiltered `db`' supports the cron script and no other answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed middleware, export route, copied link and simultaneous requests. The two systems belong to the 2026 report and are not treated as the app of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that Express runs the middleware for HTTP requests and that the script is outside them, so the filter never reaches its queries.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who fears a race on a shared handle learns that 'two simultaneous requests have two `req` objects, so their tenants stay apart'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report is marked by 'In a 2026 report, one team', and its content matches the claim about effort and left-out constraints. The advice to list every path starts with 'Next time' and is not given as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The small sample is visible in 'one team took two AI-built systems toward production', and the year is given.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'List every path to the database, including jobs, and test each one with two tenants' is a task that a player can do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the script still uses the unfiltered handle follows from 'All routes now use `req.db`, and nothing else changed'. The rest is knowledge of Express and cron.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says where the effort of the team went, which the claim also says. It gives no further reason for the generator to leave constraints out.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "'An access rule protects only the code paths that run through it' is the idea, and the next sentence gives the deciding fact that the middleware runs for HTTP requests.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which paths go around a control decides where to put a credit limit when a partner API skips the web form.", "suggestedFix": "" }
+  ]
+}

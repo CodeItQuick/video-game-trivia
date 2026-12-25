@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9X1ouzw8iJhf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Compare the cost of an outage with the cost of two systems in parallel. If the outage costs more, keep the old system until the new one does the real work.",
+    "situation": "A team replaces an internal report server. Its license costs $4,000 for each further month and renews tomorrow. The new report tool needs another week. Five people read the reports, and they lose about $50 of work for each day without them.",
+    "action": "Let the license end now and accept a week without reports, because the overlap costs $4,000 and the gap costs about $350.",
+    "difference": "The task is a license renewal for an internal tool, and the cost comparison points the other way. The deciding fact is an expensive overlap with a cheap outage, so the action is the opposite of the action in the question.",
+    "stopsWhere": "It gives no complete advice when both systems cannot run at the same time, for example when both would charge the same customers. Then the overlap itself causes damage that a monthly fee does not show.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the old one until the new one does its work\" is the same moment as a new host that serves production traffic.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Friday, the $90, the $300, the week of migration, the build and the write freeze are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the two amounts: \"A month of overlap costs $90, and one day offline costs $300.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the successful build reads that it \"does not show that the app starts, reaches its database or receives requests\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so nothing can be confused with a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"run your app on a second host before a price change makes the move urgent\", and the cost comparison is usable too.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both costs and the duration are in the setup. That a cancelled platform serves nobody and that writes can be synced at cutover is knowledge of hosting.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding to give a cause for.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the rule about downtime and two systems, and the second gives the two costs that decide this case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule has a condition, \"when downtime costs more than running two systems\", so it also decides a case where the overlap is the expensive part.", "suggestedFix": "" }
+  ]
+}

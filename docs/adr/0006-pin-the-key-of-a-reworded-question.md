@@ -2,6 +2,10 @@
 
 **Status:** accepted by the user on 2026-12-22. QUIZ-1206 proposed it. The user accepted
 the rule for a material edit that leaves the hash the same on the same day (QUIZ-1266).
+On 2026-12-25 the user kept this decision for the rewrites of E106 (QUIZ-1347). Criterion 13.5 of
+[E106](../question-quality/e106-acceptance-criteria.md) keeps the identifier while the objective stays the same.
+This page wins: a rewrite that changes a fact or an answer is material, so it gets a new key also with the same objective.
+The results of the old and the new version then stay apart, and the past answers stay in `answer_event`.
 
 The key of a question is a hash of its stem and its answers
 (`domain/src/question-key.ts`). Each edit of those words gives a new key. The

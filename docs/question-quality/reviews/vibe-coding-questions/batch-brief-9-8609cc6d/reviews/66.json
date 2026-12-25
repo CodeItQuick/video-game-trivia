@@ -1,0 +1,60 @@
+{
+  "questionKey": "l5mQv6oX5j9R",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A team wants to learn what non-programming shop owners need, but its chats come from developers and programming students. How many of these chats represent the shop owners?",
+  "inferredObjective": "The player can see that a convenient sample does not contain the target users, and that a similar group is not a substitute.",
+  "inferredConcept": "User research needs a sample from the target group.",
+  "givenInformation": [
+    "The next version is for shop owners who never programmed.",
+    "Eight chats are from professional developers.",
+    "Two chats are from students who learn to program.",
+    "A survey found different reasons for non-developers, novices and professionals."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Shop owners are non-developers. The chats come from professionals and novices, and the survey separates both groups from non-developers.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "shop owners who never programmed",
+    "two are from students who learn to program",
+    "non-developers, novices and professionals came to such tools for different reasons"
+  ],
+  "assumedKnowledge": [
+    "The needs of one user group do not carry over to another group without evidence."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The students belong to the novices and the shop owners to the non-developers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No chat writer is also a shop owner.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students are close enough to the owners, because both have little experience.", "answer": "C", "removedByText": true, "resolvedBy": "The survey sentence lists novices and non-developers as groups with different reasons." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Professionals know the limits of such tools and can name useful features.", "assumptions": ["Expertise replaces the view of the user"], "contradictsScenario": true, "standing": "wrong", "reason": "The survey says that professionals use the tools for different reasons than non-developers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All writers did the same activity that the owners will do.", "assumptions": ["The same activity means the same needs"], "contradictsScenario": true, "standing": "wrong", "reason": "The groups do the same activity for different reasons, so the activity does not make them alike.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students lack experience, and they are the nearest group in the sample.", "assumptions": ["Novices and non-developers want the same"], "contradictsScenario": true, "standing": "wrong", "reason": "Students want to learn to program, the owners do not, and the survey keeps the two groups apart.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The sample holds no member of the target group, so it cannot speak for that group.", "assumptions": ["The survey groups match the groups of the setup"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the two groups in the sample and the survey result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "ten of its own chats with an AI", "developerSays": "ten chats that team members had with an AI" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"ten of its own chats with an AI\" and then \"Eight are from professional developers\" leave open if team members or users of the tool wrote the chats. The answer is the same in both cases.",
+      "recommendation": "Say who wrote them, for example \"ten chats that its members had with an AI\"."
+    }
+  ],
+  "verdict": "keep"
+}

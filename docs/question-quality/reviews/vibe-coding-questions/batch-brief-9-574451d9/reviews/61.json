@@ -1,0 +1,98 @@
+{
+  "questionKey": "ipjdFOa/aT6u",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Signup uses the edited pattern, and the import follows the old prompt. Which name passes the first and fails the second?",
+  "inferredObjective": "The player reads two regular expressions and sees that code generated from an outdated prompt brings back the old rule.",
+  "inferredConcept": "A manual change that never reaches the specification is lost when code is generated from that specification again.",
+  "givenInformation": [
+    "The prompt asks for 3 to 20 lowercase letters",
+    "Signup now accepts a letter, then 2 to 19 letters, digits or hyphens",
+    "The import comes from the same prompt in a fresh session with no repo access"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "maria-lopez starts with a letter and has an allowed hyphen, so signup accepts it. The import knows only the letters rule of the prompt, so it rejects the hyphen.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "+const USERNAME = /^[a-z][a-z0-9-]{2,19}$/;",
+    "Usernames have 3 to 20 lowercase letters.",
+    "from the same prompt, without repo access"
+  ],
+  "assumedKnowledge": [
+    "How to read character classes, quantifiers and anchors in a regular expression",
+    "A fresh session does not know about a manual edit that it cannot read"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The import does not know the edited pattern",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The generated import checks usernames against the rule in the prompt",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The name has a separator, which the letters-only import rejects.",
+      "assumptions": ["Signup accepts an underscore"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The new class contains a hyphen and no underscore, so this name cannot sign up.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The import can apply some stricter rule of its own to a plain name.",
+      "assumptions": ["The import rejects ten lowercase letters"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten lowercase letters satisfy the prompt, so both sides accept the name.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The hyphen is legal only after the manual edit, and the import never saw that edit.",
+      "assumptions": ["The import validates what the prompt says"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only name that matches the new pattern and breaks the prompt's rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Digits are new in the signup rule, and the import does not permit them.",
+      "assumptions": ["A digit can be the first character"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The new pattern demands a letter in the first position, so signup rejects the name.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The rule in the prompt, which is the only source that the import session has.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

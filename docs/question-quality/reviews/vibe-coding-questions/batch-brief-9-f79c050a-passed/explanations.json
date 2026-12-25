@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "explanationKey": "tb/cURTd0LXR",
+      "setup": "In a benchmark, a model built whole web apps from a specification. Only 62 percent of their workflows worked. The same model wrote your booking app. Your pipeline releases it when the build passes, and you can add one check.",
+      "question": "Which check finds the kind of failure that this benchmark counts?",
+      "correctAnswer": "A Playwright test that moves a reservation",
+      "wrongAnswers": {
+        "a": "A strict type check of the code",
+        "b": "A smoke test that loads the pages",
+        "e": "A contract test of the API routes"
+      },
+      "explanation": "A check finds the failures of a benchmark only if it measures the same outcome. This benchmark counts workflows, which are series of steps that a user finishes. The Playwright test does such a series in a real browser: it opens a reservation, picks a new time and saves it. A type check never runs the app. A smoke test shows that each page loads, and not that a reservation arrives. A contract test shows that each route keeps its format, and a correct route does not help when the page never calls it. In a 2026 benchmark of 16 models, the best one passed 61.8 percent of the workflows, so expect some failures. Your app can have another rate. Next time you read a benchmark, ask what it counts, and add a check of your own that counts the same thing.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "4Exp8a5LSvcZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI-built software: one page and three SQL changes to invoice data.",
+      "inEvidence": "Vibe coding for prototypes, user-interface work, production and data-intensive use.",
+      "standing": "match",
+      "explanation": "The page is user-interface work, and the SQL changes work on stored production data, so both sides of the review occur.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All parts pass their tests, and one part can get a second check.",
+      "inEvidence": "A review of where evidence for vibe coding is strong or weak.",
+      "standing": "match",
+      "explanation": "The scenario uses the map of evidence to set a priority, and nothing in it conflicts with the reviewed uses.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of evidence: 'the most evidence' and 'the least'.",
+      "inEvidence": "Evidence is strongest for prototypes and interface work and weakest for data-intensive production use.",
+      "standing": "match",
+      "explanation": "The setup speaks of evidence and not of failures. The cost of a fault is a separate criterion that the SQL shows, because one UPDATE overwrites the old total.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less evidence for data work gives more reason to check it.",
+      "inEvidence": "The weakest evidence is for data-intensive and production use.",
+      "standing": "match",
+      "explanation": "The ranking of the two areas is the same as in the review.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The review reports where evidence exists, and the choice also needs the cost of a fault.",
+      "inEvidence": "'Describes where evidence exists, not a measured failure rate'.",
+      "standing": "match",
+      "explanation": "The setup does not say that data code fails more, so it respects the most important limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The choice is 'judged by the review and the cost of a fault'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question names its two criteria and does not say that the total column is wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'A literature review found the most evidence' for UI prototypes.",
+      "inEvidence": "A description of the available evidence.",
+      "severity": "none",
+      "explanation": "The setup reports the finding and says nothing about what makes data code fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One part gets priority for a check.",
+      "inEvidence": "A picture of whole areas of use.",
+      "severity": "none",
+      "explanation": "The answer sets where to look and does not call this part defective.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No failure rate is stated.",
+      "inEvidence": "No failure rate was measured.",
+      "severity": "none",
+      "explanation": "The question speaks of the amount of evidence and the cost, not of a frequent fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "All four parts pass their tests.",
+      "inEvidence": "A literature review.",
+      "severity": "none",
+      "explanation": "There is no failure to explain in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "AI-built software in general, as the review describes it.",
+      "inEvidence": "47 sources, a survey and interviews.",
+      "severity": "none",
+      "explanation": "The basis is a broad review and not one tool or a group of students.",
+      "suggestedFix": ""
+    }
+  ]
+}

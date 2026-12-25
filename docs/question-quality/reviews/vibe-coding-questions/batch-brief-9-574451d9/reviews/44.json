@@ -1,0 +1,122 @@
+{
+  "questionKey": "xjH0VXhIyQsE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The rewritten import was tested one file at a time on a random sample. How large a share of files, and how much concurrency, does that evidence justify in production?",
+  "inferredObjective": "The player sees that a sequential shadow run says nothing about concurrent imports, and decides how far a random sample generalizes to all files.",
+  "inferredConcept": "Test evidence covers only the conditions under which the test ran.",
+  "givenInformation": [
+    "5,000 randomly sampled production files gave the same balances as the old service",
+    "The shadow run awaits each file before the next one",
+    "Production runs batchSize files at the same time",
+    "A wrong balance is billed immediately",
+    "The old service can stay up",
+    "Import speed does not matter"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The sample is random, so it represents all files. The run was sequential, so only a batch size of 1 repeats the tested condition. The question asks for the widest release, so all files wins over 5%.",
+  "confidence": 0.62,
+  "decisiveClues": [
+    "5,000 randomly sampled production files",
+    "await importFile(file);",
+    "widest release"
+  ],
+  "assumedKnowledge": [
+    "Concurrent imports can race on the same customer balance, and a sequential run cannot show that",
+    "A random sample generalizes to the population it comes from"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    {
+      "text": "The shadow run processed files one at a time",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Files imported at the same time can touch the same balance",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The small error rate that 5,000 clean files cannot exclude is acceptable, although a wrong balance is billed immediately",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "State the error rate that the business accepts, or remove the facts about immediate billing and the old service"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which release is prudent, given that errors are billed at once and the old service can carry the rest of the files?",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Say which leftover risk is acceptable, or drop the facts that argue for a gradual rollout"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A 5% share limits the damage while the team observes the real concurrent code path.",
+      "assumptions": ["A small share makes an untested concurrency level acceptable"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The shadow run never ran two imports at once, wrong balances are billed at once, and speed has no value here.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Zero mismatches in 5,000 files still allows an error rate of about 0.06%. Each error bills a customer, and the old service can take the other 95% at no cost, so a canary is the most that the evidence justifies.",
+      "assumptions": ["The leftover error rate is too high for immediate billing"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Two stated facts, immediate billing and an old service that can stay up, are the usual reasons for a gradual rollout, and no fact says that the leftover risk is acceptable.",
+      "resolvedBy": "Remove the two facts, or state that the leftover error rate of the sample is acceptable"
+    },
+    {
+      "answer": "C",
+      "argument": "The random sample stands for every production file, and a batch size of 1 is the same sequential execution that was tested.",
+      "assumptions": ["The leftover sampling risk is acceptable"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the widest option that stays inside the tested execution mode and the sampled population.",
+      "resolvedBy": "Remove the facts that argue for a canary, or state the accepted risk"
+    },
+    {
+      "answer": "D",
+      "argument": "Every sampled file matched, so the import logic is proven for all of them.",
+      "assumptions": ["Concurrency does not affect balances"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Promise.all runs 20 imports together, which the sequential loop of the shadow run never did.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "widest",
+      "decidedBy": "The largest share of files and batch size whose risk the evidence covers. The accepted leftover risk sets that limit.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "State the accepted error rate, or say that only the tested conditions count"
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"A wrong balance is billed immediately. The old service can stay up\" are the standard arguments for a canary, so an experienced developer can pick 5% with a batch size of 1. \"randomly sampled\" and \"widest\" argue for all files with a batch size of 1. The text does not say how much leftover error is acceptable, so both answers stand.",
+      "recommendation": "If all files is the intended share, remove those two facts or state that the leftover sampling error is acceptable. If 5% is intended, state an error limit that 5,000 clean files cannot prove."
+    }
+  ],
+  "verdict": "reword"
+}

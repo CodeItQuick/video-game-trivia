@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qEs0cQ7xk7k4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A clean environment removes your files and tools but not your own knowledge, so you cannot see the gaps that you fill from memory. Only a person without that knowledge finds them.",
+    "situation": "A developer writes the error messages of a billing screen. One message says \"Reconcile the ledger first\". The developer clicks through each error in a new browser profile and always knows what to do next. The screen goes to customers who never saw the internal ledger tool.",
+    "action": "Do not accept your own walkthrough as proof that the messages are clear. Give the screen to a person who does not know the ledger tool, and note where that person asks a question.",
+    "difference": "The task is to judge the wording of a user interface, not to test setup steps on a machine. The deciding fact is an internal term that customers do not know, not a missing connection value in a document.",
+    "stopsWhere": "It gives no help when the fault depends on the environment and not on knowledge, such as a firewall that blocks only the colleague's network. A naive reader meets that fault but cannot explain it from the page.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You fill in the host from memory and do not notice the gap. A colleague has only the page\" supports the missing host as the fault that survives the author's run.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the staging database, npm ci without Node, the .env file and the unpublished tag, which are the four displayed answers, and the bare VM of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the clean machine \"does not remove what you know\", so the author supplies the host without a sign of the gap.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the missing Node learns that \"npm ci fails on a bare VM\", so the author's own run finds that fault.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a thing to do: \"ask a person who did not build the app to ship one small change from the runbook, and note each question\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the player wrote the runbook and tests it alone on a bare VM. That the author knows the host follows from the authorship.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause of a finding is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a clean machine does not remove knowledge. Sentence two applies it to the staging database that the runbook mentions.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that the author fills gaps from memory decides who must judge the wording of an error message, which is a different task.", "suggestedFix": "" }
+  ]
+}

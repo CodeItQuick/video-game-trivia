@@ -1,0 +1,71 @@
+{
+  "questionKey": "E6OKO8YdEZCP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The first step of a three-step app sometimes misreads handwritten amounts, and new prompts do not help. The result is needed tomorrow. What do you ask the AI tool to build next so that the amounts are right?",
+  "inferredObjective": "The player can place a human check directly after an unreliable step, before its errors reach the later steps.",
+  "inferredConcept": "Put human verification at the point where an unreliable output enters a pipeline.",
+  "givenInformation": [
+    "The first part reads a photo of a recipe card and shows the amounts",
+    "It reads a 1 as a 7 on three of 30 cards",
+    "Two better prompts did not change that",
+    "The second part multiplies the amounts, and the third prints a shopping list",
+    "The dyer has her cards beside her and buys the dye tomorrow"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The reader stays unreliable after two prompts, and the dyer has the source cards. Her correction directly after the first part stops a wrong amount before the multiplication.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "two better prompts did not change that",
+    "The dyer has her cards beside her, and she buys the dye tomorrow."
+  ],
+  "assumedKnowledge": [
+    "An error in the input of a pipeline goes through each later step",
+    "A model that reads handwriting is not made fully reliable by a prompt"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The dyer can compare the amounts with her cards and correct them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A third prompt has no better chance than the first two.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The second and third parts exist already, or a later request can still build them before tomorrow.", "kind": "missing", "changesAnswer": false, "resolvedBy": "One clause that says if the second and third parts are built." }
+  ],
+  "otherReadings": [
+    { "reading": "The next request must finish the app, because the list is needed tomorrow.", "answer": "C", "removedByText": true, "resolvedBy": "The words 'has the correct amounts' in the question make correctness the goal, and a finished list with a 7 for a 1 fails it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The person with the source checks the amounts at the step that fails, before they spread.", "assumptions": ["The dyer notices a 7 that is a 1 on her card"], "contradictsScenario": false, "standing": "defensible", "reason": "It handles the known error now, with the people and the material that the scenario gives.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Examples in a prompt are a different technique from a better instruction, and they can help a model.", "assumptions": ["Examples remove the error completely by tomorrow"], "contradictsScenario": false, "standing": "wrong", "reason": "Two prompts failed, and a third gives no assurance for the list of tomorrow.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A misread 7 makes an amount larger, so a warning on large amounts finds it, and the app is complete.", "assumptions": ["A wrong amount looks large on the list"], "contradictsScenario": false, "standing": "wrong", "reason": "A correct amount can be large, and a wrong one can be small. After the multiplication, the list no longer matches the cards.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A tested multiplication is a solid base for the shopping list.", "assumptions": ["The multiplication is the source of risk"], "contradictsScenario": true, "standing": "wrong", "reason": "The known error is in the reading. Correct multiplication of a wrong amount gives a wrong list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The goal that the shopping list of tomorrow has the correct amounts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the shopping list of tomorrow", "developerSays": "tomorrow's shopping list" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The second part multiplies the amounts for an order, and the third prints a shopping list' sounds as if these parts exist. Answers C and D then request them as new work, so the player adjusts the picture.",
+      "recommendation": "Write 'The second part will multiply the amounts for an order, and the third will print a shopping list.'"
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the shopping list of tomorrow' is a stiff phrase.",
+      "recommendation": "Write 'tomorrow's shopping list'."
+    }
+  ],
+  "verdict": "keep"
+}

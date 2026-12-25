@@ -1,0 +1,100 @@
+{
+  "questionKey": "e8Gx6Nr0hmSf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product team that builds screens with an AI agent.",
+      "inEvidence": "22 product team members and 85 surveyed users of vibe coding.",
+      "standing": "match",
+      "explanation": "The team with a launch date and generated screens belongs to the interviewed kind of team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ten of twelve screens work on mock JSON, and the connection to the partner's API did not start.",
+      "inEvidence": "Work after the minimum viable product, when a front-end prototype must connect to backends and APIs.",
+      "standing": "match",
+      "explanation": "Almost complete screens on mock data, with production next, is the step from prototype to integration.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The real integration is the largest unknown for the launch date.",
+      "inEvidence": "Integration with 'backends, APIs and deployment pipelines is the main bottleneck'.",
+      "standing": "match",
+      "explanation": "A main bottleneck is what decides a schedule, so a first test of it tells the team the most about the date.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The remaining screens tell less than the connection to the partner.",
+      "inEvidence": "Front-end prototypes are the common use, and integration holds the work back.",
+      "standing": "match",
+      "explanation": "Both place the difficulty in the integration and not in the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One partner API and a launch in four weeks.",
+      "inEvidence": "Tools of 2025, models not named, and self-reported experience.",
+      "standing": "match",
+      "explanation": "The advice to try the integration early stays useful with the limits, and the question gives no size or duration of the delay.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which task 'tells you the most'.",
+      "inEvidence": "Moderate grade, 'the main bottleneck'.",
+      "standing": "match",
+      "explanation": "The question ranks four tasks by information and does not promise that the launch slips.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An early sandbox test gives information about the date.",
+      "inEvidence": "Teams report integration as the main bottleneck.",
+      "severity": "none",
+      "explanation": "The question does not say that the test makes the launch earlier or that generated code causes a delay.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best task for this team to learn about its date.",
+      "inEvidence": "A pattern across interviewed and surveyed people.",
+      "severity": "none",
+      "explanation": "The answer picks where the largest risk is expected, and does not say that this team will hit it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that integration always delays a launch.",
+      "inEvidence": "A main bottleneck in reports.",
+      "severity": "none",
+      "explanation": "The task reveals if a problem exists, so the outcome stays open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed yet in the scenario.",
+      "inEvidence": "Interview and survey reports.",
+      "severity": "none",
+      "explanation": "The question plans work and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A product team with a partner API.",
+      "inEvidence": "Product team members, with several tools.",
+      "severity": "none",
+      "explanation": "The evidence comes from product teams, so professionals are not a new group.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "Kp5JMyueSJ46",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated order API that a coding agent extends.",
+      "inEvidence": "Agent-built backends across eight web frameworks.",
+      "standing": "match",
+      "explanation": "An order API from an agent is one such backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four requirements are added to an API that already passes its tests.",
+      "inEvidence": "Structural requirements accumulated, in 80 greenfield and 20 feature tasks.",
+      "standing": "match",
+      "explanation": "More requirements on one backend is the studied change, and the feature tasks cover work on existing code. The two rounds are a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The likeliest failure is in the data layer, here an ORM relation.",
+      "inEvidence": "Assertion pass rates fell, 'with data-layer defects the leading cause'.",
+      "standing": "match",
+      "explanation": "The relation that loads order items is the only option in the data layer, and test failures are the measure in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "As requirements accumulate, data-layer defects lead the failures.",
+      "inEvidence": "As structural requirements accumulate, backends fail more, and data-layer defects lead.",
+      "standing": "match",
+      "explanation": "The setup has the same order: more requirements, then failures, with the data layer first.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The framework of the API is not named.",
+      "inEvidence": "Mid-tier models did well on minimal frameworks and worse on convention-heavy ones.",
+      "standing": "match",
+      "explanation": "The framework changes how often tasks fail. The boundary does not say that it changes the leading cause, so the choice stays the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The likeliest failure'.",
+      "inEvidence": "Moderate grade, 'the leading cause'.",
+      "standing": "match",
+      "explanation": "A leading cause supports a statement about what is likeliest, and the question does not promise a failure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'80 greenfield and 20 feature tasks across eight web frameworks, 2026' with 'assertion pass rates'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Data-layer defects 'are the leading cause of failures'.",
+      "inEvidence": "The claim has 'data-layer defects the leading cause'.",
+      "severity": "none",
+      "explanation": "The causal word comes from the claim, which compared baseline tasks with fully specified tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The likeliest failure for this API.",
+      "inEvidence": "The leading cause across 100 tasks.",
+      "severity": "none",
+      "explanation": "The question asks for what is likeliest, and the answer is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Likeliest', without a statement that the relation breaks.",
+      "inEvidence": "A leading share of the failures.",
+      "severity": "none",
+      "explanation": "The superlative ranks the options and does not make the failure certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player isolates a risk before the work starts.",
+      "inEvidence": "Defect causes across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The separate round exists to find the real suspect by test, so the benchmark does not replace a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Generated backends', with no framework or model named.",
+      "inEvidence": "Eight web frameworks and models of more than one tier.",
+      "severity": "none",
+      "explanation": "The finding covers several frameworks, so the general words do not come from one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

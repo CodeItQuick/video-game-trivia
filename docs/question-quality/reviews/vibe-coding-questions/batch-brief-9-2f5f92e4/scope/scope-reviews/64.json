@@ -1,0 +1,100 @@
+{
+  "questionKey": "gfBhAfZAsdvM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Novices who generated sites with an AI site builder.",
+      "inEvidence": "\"Twelve novices with Wix ADI\", an AI full-site generator.",
+      "standing": "match",
+      "explanation": "The users are novices in both, and the setup calls the studied tool \"a similar builder\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each owner has one customization to do after the site exists.",
+      "inEvidence": "Completion fell \"as the work moves to customization\", after onboarding.",
+      "standing": "match",
+      "explanation": "The work is the later customization stage. The question uses the rate of the last tasks only under \"if next month goes the same way\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of owners who \"need a developer's help\".",
+      "inEvidence": "Task completion of 67 and then 33 percent, and non-technical users \"blocked past prototyping\".",
+      "standing": "wider",
+      "explanation": "The study measured tasks that were not completed. It did not measure who then needs a developer. An owner can try again, use support or drop the change, and the claim gives no fact that rules this out.",
+      "suggestedFix": "Ask \"how many owners do not complete their customization?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Onboarding succeeds and customization mostly fails.",
+      "inEvidence": "Novices \"finish onboarding but fail more as the work moves to customization\".",
+      "standing": "match",
+      "explanation": "The fall from the first stage to the later stage is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A study of a similar builder\", with no sample size.",
+      "inEvidence": "Twelve novices, one product, 2025.",
+      "standing": "match",
+      "explanation": "The sample is small, but the question asks for a count under a stated assumption, so the player does not learn the rate as a fixed fact about every builder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 10\", \"if next month goes the same way\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The condition and the word \"about\" hold the forecast at the level of an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". The words name no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Counts the customizations that do not succeed.",
+      "inEvidence": "Completion rates by stage.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the failures and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "About 10 of 15 owners.",
+      "inEvidence": "A completion rate for a group.",
+      "severity": "none",
+      "explanation": "The result stays a count for a group, under an explicit condition, and no owner is singled out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Two thirds of the customizations fail \"if next month goes the same way\".",
+      "inEvidence": "33 percent completion.",
+      "severity": "none",
+      "explanation": "The question applies the rate as a rate and leaves five owners who succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for a forecast.",
+      "inEvidence": "A user study and not a benchmark.",
+      "severity": "none",
+      "explanation": "No single failure is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Moves a rate from \"a similar builder\" to the team's own builder.",
+      "inEvidence": "One product, Wix ADI, with twelve novices.",
+      "severity": "none",
+      "explanation": "The transfer is an assumption that the question states openly, for the same type of user and the same type of tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

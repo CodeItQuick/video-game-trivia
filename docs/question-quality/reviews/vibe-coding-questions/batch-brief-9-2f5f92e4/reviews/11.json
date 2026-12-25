@@ -1,0 +1,45 @@
+{
+  "questionKey": "0G/ETSG5mZJ2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four reports run on UTC timestamps for New York users. Which one gives the same result if a day is cut at UTC midnight or at New York midnight?",
+  "inferredObjective": "The player can tell a report that depends on calendar boundaries from a report that uses an elapsed time window.",
+  "inferredConcept": "Calendar buckets depend on a time zone, and elapsed durations do not",
+  "givenInformation": [
+    "Order timestamps are stored in UTC",
+    "Users are in New York and order around the clock",
+    "The prompt does not say which time zone defines a day"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The past 24 hours is a window between two instants. It never uses midnight, so the zone does not change which orders fall in it. The other three reports assign orders to calendar dates or months.",
+  "confidence": 0.98,
+  "decisiveClues": ["order around the clock", "which of the two time zones defines a day"],
+  "assumedKnowledge": ["A UTC timestamp is an instant, and its calendar date depends on the zone", "A rolling 24-hour window has no calendar boundary"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Some orders fall in the hours when the UTC date and the New York date differ", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that users order around the clock" },
+    { "text": "The 24-hour window is measured from the current instant", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A month is so long that a shift of a few hours does not matter, so monthly revenue is the same", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for a report that comes out the same, and users order around the clock, so orders near the month boundary move" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A shift of four or five hours is tiny beside a month, so the totals look equal.", "assumptions": ["No orders arrive near a month boundary"], "contradictsScenario": true, "standing": "wrong", "reason": "Orders in the last New York evening of a month already belong to the next month in UTC.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first order is the same row in either zone, so its date looks fixed.", "assumptions": ["No first order falls in the New York evening"], "contradictsScenario": true, "standing": "wrong", "reason": "The row is the same, but an evening order in New York has the next date in UTC.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The filter compares instants with now minus 24 hours, and no step converts to a date.", "assumptions": ["The window is a rolling one"], "contradictsScenario": false, "standing": "defensible", "reason": "An elapsed window selects the same rows in each zone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both orders shift by the same offset, so the gap between them stays the same.", "assumptions": ["A shared offset keeps the day difference"], "contradictsScenario": true, "standing": "wrong", "reason": "The shift can move only one of two orders over midnight, so consecutive days become the same day or a gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "the same", "decidedBy": "Equality of the report result under a UTC day and a New York day", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

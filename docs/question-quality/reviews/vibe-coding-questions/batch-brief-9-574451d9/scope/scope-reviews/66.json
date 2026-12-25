@@ -1,0 +1,100 @@
+{
+  "questionKey": "SAEHk1USXCuh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Professionals, novices and non-developers who use an AI app builder.",
+      "inEvidence": "Non-developers, novices and professionals who vibe code.",
+      "standing": "match",
+      "explanation": "The three groups are the same three groups, and an AI app builder is a tool for vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team samples its users for interviews with a query that drops users without a GitHub row.",
+      "inEvidence": "A survey and a review of first-hand accounts about what draws people to vibe coding.",
+      "standing": "match",
+      "explanation": "Interviews about reasons for use apply the finding that the groups differ. The sign-up channels and the query are facts of the scenario, and the setup does not credit them to research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reasons for use that the interviews cover.",
+      "inEvidence": "'What draws people to vibe coding differs by experience'.",
+      "standing": "match",
+      "explanation": "Both concern the reasons for use in each group. The question does not name any particular reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Different groups have different reasons, so a sample without one group lacks its reasons.",
+      "inEvidence": "Motives vary with the experience group.",
+      "standing": "match",
+      "explanation": "The setup keeps the link between group and reason, and the answer follows from who remains in the sample.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "States only that the reasons differ.",
+      "inEvidence": "A 2026 survey and a 2025 grey literature review, in which speed and accessibility are the main motives.",
+      "standing": "match",
+      "explanation": "Motives that groups share do not change which groups the query reaches, so the missing limit does not mislead a player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks whose reasons the interviews are 'most likely to cover', with 'most' users per sign-up channel.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question leaves room for a non-developer with a GitHub account.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'The same 2026 survey as -02, with a 2025 grey literature review of 518 first-hand accounts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The groups use the product for different reasons.",
+      "inEvidence": "Motives differ by experience.",
+      "severity": "none",
+      "explanation": "The setup states a difference between groups and does not say that experience produces the reasons.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks of the reasons of groups among the interview guests.",
+      "inEvidence": "Differences between groups.",
+      "severity": "none",
+      "explanation": "No reason is assigned to a single guest.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely to cover'.",
+      "inEvidence": "A difference between groups, with no rate in the claim.",
+      "severity": "none",
+      "explanation": "The answer is given as the likely coverage of a random sample.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Predicts who a query returns.",
+      "inEvidence": "Survey answers and first-hand accounts.",
+      "severity": "none",
+      "explanation": "The question explains no failed task of a system with a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI app builder with the three user groups.",
+      "inEvidence": "Vibe coders of the same three groups.",
+      "severity": "none",
+      "explanation": "The difference is stated as a fact about this product's users, in line with the wider finding, and is not extended to other products.",
+      "suggestedFix": ""
+    }
+  ]
+}

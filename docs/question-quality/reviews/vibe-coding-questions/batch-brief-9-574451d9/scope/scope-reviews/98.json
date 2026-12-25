@@ -1,0 +1,100 @@
+{
+  "questionKey": "oLBpmPdoFn86",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A novice developer who works with an AI assistant.",
+      "inEvidence": "Developers without accessibility training, among them 20 novice developers in a controlled study.",
+      "standing": "match",
+      "explanation": "The setup names a novice developer, which is the group of the 2025 study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant leaves an alt placeholder and tells the developer to replace it by hand.",
+      "inEvidence": "Developers skip manual steps that the assistant suggests, 'such as replacing placeholder alt text'.",
+      "standing": "match",
+      "explanation": "The event in the setup is the exact example that the claim gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The empty alt is released, so a screen reader announces nothing about the image.",
+      "inEvidence": "The measured result is that the manual step is skipped.",
+      "standing": "match",
+      "explanation": "The skipped step is the studied outcome. The answer also needs the fact that a screen reader ignores an image with an empty alt. The claim does not give that fact, but it is defined behavior of the tag in the setup and not a research result that the question credits to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The suggested step is not done, and the fault stays in the page.",
+      "inEvidence": "Developers skip the manual steps, and the boundary calls this a cause of another accessibility finding.",
+      "standing": "match",
+      "explanation": "Both go from a skipped step to an inaccessible result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Says 'in a study' and 'novice developers'.",
+      "inEvidence": "Two small studies with GitHub Copilot by one research group.",
+      "standing": "match",
+      "explanation": "The setup credits one study and keeps to its group. The small sample does not change which announcement is the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks what the screen reader will 'most likely' announce.",
+      "inEvidence": "Moderate grade, and no rate for the skipped steps.",
+      "standing": "match",
+      "explanation": "The words 'most likely' leave room for a developer who does replace the text.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The unreplaced placeholder leads to silence about the image.",
+      "inEvidence": "Developers skipped the replacement of placeholder alt text.",
+      "severity": "none",
+      "explanation": "The step from an empty alt to silence is technical behavior, not an association from the studies that is presented as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Predicts what one novice developer leaves in the page.",
+      "inEvidence": "A tendency in small groups of developers.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely announcement, so the developer's behavior is an expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'In a study, novice developers skipped manual steps like this one.'",
+      "inEvidence": "'They skip the manual steps it suggests'.",
+      "severity": "none",
+      "explanation": "The setup repeats the claim in the past tense for one study and does not say that all steps are always skipped.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Predicts a result from a tag that is shown.",
+      "inEvidence": "User studies, with no benchmark or corpus score.",
+      "severity": "none",
+      "explanation": "No measured difference across tasks is used to explain a system failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI assistant and a novice developer.",
+      "inEvidence": "GitHub Copilot with developers and novice developers.",
+      "severity": "none",
+      "explanation": "The case keeps the studied group, and the unnamed assistant shows the same behavior as in the claim: it suggests a manual step.",
+      "suggestedFix": ""
+    }
+  ]
+}

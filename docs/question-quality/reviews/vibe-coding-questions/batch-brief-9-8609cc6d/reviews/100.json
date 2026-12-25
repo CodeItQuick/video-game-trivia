@@ -1,0 +1,62 @@
+{
+  "questionKey": "V5hnlJrMdYfm",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You can test and release one of two app versions. Which plan picks the version that the study favors and tests it under the settings of the real users?",
+  "inferredObjective": "The player can use general evidence to pick a candidate and then test it with the users whose settings differ.",
+  "inferredConcept": "General evidence guides the choice, and a test with the real users checks it for the local case.",
+  "givenInformation": [
+    "There is a Compose version and a version with an older layout method.",
+    "Four students with normal text size found no fault in either.",
+    "The grandparents use the largest text size.",
+    "In the study, generated Compose screens were more accessible than the others.",
+    "There is time to test and release one version."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The study favors Compose. A grandfather's own phone has the largest text size, which the students did not test.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The grandparents who need the app set their phones to the largest text size.",
+    "AI-generated screens in Compose were more accessible than generated screens with other layout methods",
+    "uses both the study result and what you know about the grandparents"
+  ],
+  "assumedKnowledge": [
+    "A large system text size can break a layout that looks correct at normal size."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The grandfather's phone uses the largest text size.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says so about the grandparents." },
+    { "text": "The study favors Compose for generated screens.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives the result." },
+    { "text": "An enlarged picture of a screen does not show how the layout reacts to large text.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The test with a real grandparent matters most, and the version is free to choose.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a plan that also uses the study result." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It takes the version that the study favors and looks at it in a larger size.", "assumptions": ["A larger picture is the same as a larger text setting."], "contradictsScenario": false, "standing": "wrong", "reason": "A picture grows as a whole. It does not show cut or overlapping text at the largest setting.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses the better candidate and a real task on a phone with the critical setting.", "assumptions": ["The grandfather uses his normal settings."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that uses the study and tests the largest text size in the app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Compose fits the study, and more testers with a real task find more faults.", "assumptions": ["Students find the faults that grandparents meet."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan repeats a test that already found nothing, and it ignores the text size of the grandparents.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A real user with her own phone is the strongest test, and it covers the text size.", "assumptions": ["The study result does not have to count."], "contradictsScenario": true, "standing": "wrong", "reason": "It goes against the study, and the question requires its use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "with an older way to lay out screens", "developerSays": "with the older XML layouts" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"with an older way to lay out screens\" is vague beside the exact name Jetpack Compose. An Android developer expects the name of the method. The answer does not depend on it.",
+      "recommendation": "Name the method, for example \"with the older XML layouts\", if that is the method that the scenario means."
+    }
+  ],
+  "verdict": "keep"
+}

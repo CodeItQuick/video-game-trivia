@@ -1,0 +1,50 @@
+{
+  "questionKey": "PBUjjaWznFaB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Duplicates appear in both the new and the old version of an app, and both read the data that the import changed. Which test separates bad data from a bad list page?",
+  "inferredObjective": "The player can see that a rollback of the code leaves changed data in place, and can design a test that varies the data and holds the code.",
+  "inferredConcept": "To isolate a cause, change one factor and hold the others, and treat stored data as a factor apart from the code.",
+  "givenInformation": [
+    "Version 7 added an import, and it ran one time yesterday.",
+    "The list page shows some singers twice today.",
+    "Version 6 shows them twice too.",
+    "Both versions read the same data on one server."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Old code with old data removes the effect of the import. If the duplicates vanish, the import made them. If they stay, the list page had the fault before.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "You ran the import one time, yesterday.",
+    "Both versions read the same singer data on one server."
+  ],
+  "assumedKnowledge": [
+    "A return to an older version of the code does not restore the data.",
+    "A test that separates two causes must change only one of them."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The import wrote to the shared data on the server.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A copy of the data from before the import is available for the test.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The import is active code that doubles the singers at each view, so a switch-off removes its effect.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"You ran the import one time, yesterday\" show that its effect is already in the data." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clean laptop excludes leftovers of version 7 on the device.", "assumptions": ["The singer data is on the laptop"], "contradictsScenario": true, "standing": "wrong", "reason": "The laptop reads the same data on the server, so the duplicates appear for either cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It removes the import from the data and keeps the list page that shows the symptom.", "assumptions": ["The old data can be restored in a test copy"], "contradictsScenario": false, "standing": "defensible", "reason": "The two causes predict different results, so the test decides.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the import is off and the duplicates remain, the import looks innocent.", "assumptions": ["The import acts again at each view"], "contradictsScenario": true, "standing": "wrong", "reason": "The records of yesterday stay in the data, so the result is the same for both causes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A still older version could lack the fault of the list page.", "assumptions": ["The fault came with version 6"], "contradictsScenario": false, "standing": "wrong", "reason": "It reads the changed data too. Duplicates in version 5 fit bad data and also a fault that is older than version 5.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

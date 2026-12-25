@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "explanationKey": "Hxejyb55hmwq",
+      "setup": "In two benchmarks, AI evaluators often disagreed about the same generated web app. Your release script has four steps for a generated invoice page. Now you switch every AI agent in your project to another model. The page and the files in the repository stay the same.",
+      "question": "Which step is most likely to give a different verdict after the switch?",
+      "correctAnswer": "The agent that opens the page and checks the total",
+      "wrongAnswers": {
+        "a": "The type check of the code that an agent wrote",
+        "b": "The Playwright test that an agent wrote and committed",
+        "e": "The script that compares the total with the old page's total"
+      },
+      "explanation": "A check with a stored expected value gives the same verdict for the same page, whoever wrote the check. The committed Playwright test is now ordinary code. It runs with no model, and so do the type check and the comparison with the old total. Only the agent decides at run time what counts as correct, so its verdict can change with the model. In the two 2026 benchmarks, pairs of evaluators agreed on 31.8 to 93.6 percent of the steps. A stored check can still be wrong, so read its expected value one time. Next time an agent finds a fault, save that case as a test with a value from a source that you trust.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-36",
+          "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
+          "grade": "moderate",
+          "boundary": "Two 2026 end-to-end web application benchmarks with frontier models"
+        }
+      ]
+    }
+  ]
+}

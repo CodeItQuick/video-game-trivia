@@ -1,0 +1,50 @@
+{
+  "questionKey": "yfrQ9BwXZ8rl",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The date picker is a plain div with a click handler. What is the earliest obstacle that a person meets who moves through this form with the keyboard?",
+  "inferredObjective": "The player can read generated markup and see that a clickable div is not in the tab order, so a keyboard user never reaches it.",
+  "inferredConcept": "A custom control needs the keyboard behavior that a native control has, and reachability by focus comes before activation.",
+  "givenInformation": [
+    "The picker is a div with only a class and an onclick handler.",
+    "The two other fields are native inputs.",
+    "A mouse works, and a keyboard does not."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A div without tabindex is not focusable. The Tab key goes from the name field to the email field, so the user never gets to the point where Enter or an outline matters.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "<div class=\"date-picker\"",
+    "onclick=\"openCalendar()\"",
+    "first"
+  ],
+  "assumedKnowledge": [
+    "A div is not in the tab order without a tabindex attribute.",
+    "A keyboard user must focus a control before a key press can activate it."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The div has no tabindex and no native control inside it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Focus comes before activation when a person uses a keyboard.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated styles often remove the outline, and then a keyboard user does not know where the focus is.", "assumptions": ["The picker can receive focus.", "A style removes the outline."], "contradictsScenario": true, "standing": "wrong", "reason": "The markup shows no such style, and an element that never gets focus has no outline to hide.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tab skips the div, so the user cannot reach the control at all.", "assumptions": ["No script adds a tabindex."], "contradictsScenario": false, "standing": "defensible", "reason": "The shown div has no tabindex, and this obstacle comes before each other one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An onclick on a div does not fire on Enter, as it does on a button, so the key does nothing.", "assumptions": ["The user already has focus on the picker."], "contradictsScenario": false, "standing": "wrong", "reason": "The fault is real, but it comes second. The user must focus the div before Enter can matter.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Custom widgets need ARIA attributes so that assistive technology can use them.", "assumptions": ["The customer depends on a screen reader."], "contradictsScenario": true, "standing": "wrong", "reason": "A label changes what a screen reader announces. It adds no keyboard access, and the customer only uses a keyboard.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of keyboard use: move the focus to the control, then press a key. A frontend developer knows this order.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,63 @@
+{
+  "questionKey": "DAUGrqBr1M9I",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Of 30 generated sites, some need customization. If their owners succeed at the rate of the final tasks of the study, how many owners will fail and need help?",
+  "inferredObjective": "The player can pick the group that a completion rate applies to, and turn the rate into a number of expected failures.",
+  "inferredConcept": "Apply a rate only to the cases that face the risk, and plan support for the expected failures.",
+  "givenInformation": [
+    "30 sites exist and none has a maintainer.",
+    "15 sites need no change and close on Sunday.",
+    "15 sites stay online and need customization next month.",
+    "Completion in the study fell to 67 percent and then to 33 percent at customization.",
+    "The question tells the player to assume the rate of the last tasks."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only 15 sites need changes. With 33 percent completion about 5 owners succeed, so about 10 need a helper.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "The other 15 stay online, and each owner must customize the site next month.",
+    "then to 33 percent as the work moved to customization",
+    "go like the last tasks of the study"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The completion rate of the last tasks is 33 percent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The fair sites need no helper.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A helper is planned for each owner who is expected to fail, and not for all owners as a precaution.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The 33 percent is the share that needs help.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"task completion fell\" say that the percentage counts successes." },
+    { "reading": "The rate applies to all 30 sites.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"need no change and close on Sunday\" take out 15 sites." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two thirds of the 15 owners will not finish the customization.", "assumptions": ["One helper place for each expected failure"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the right group and the right side of the rate.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Beginners finished the start of the study, so nearly all owners can manage alone.", "assumptions": ["Next month resembles the start of the study"], "contradictsScenario": true, "standing": "wrong", "reason": "The question fixes the comparison to the last tasks and not to the start.", "resolvedBy": "" },
+    { "answer": "C", "argument": "33 percent of 15 is 5.", "assumptions": ["The percentage counts failures"], "contradictsScenario": true, "standing": "wrong", "reason": "Five is the number of owners who finish, so they are the ones without need of help.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two thirds of 30 sites have an owner who cannot finish.", "assumptions": ["All sites need customization"], "contradictsScenario": true, "standing": "wrong", "reason": "Half of the sites close on Sunday without a change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "last", "decidedBy": "The order of the study: start, then 67 percent, then 33 percent.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "twelve beginners", "reason": "The size of the study does not enter the calculation. \"Beginners\" is enough." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"twelve beginners\" puts one more number beside 30, 15, 67 and 33, and the calculation does not use it.",
+      "recommendation": "Write \"beginners\" without the count."
+    }
+  ],
+  "verdict": "keep"
+}

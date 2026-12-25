@@ -1,0 +1,26 @@
+{
+  "explanationKey": "MtKXHWKHdTvI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A successful run does not prove that a job used the correct source. Look in the output for a fact that only the correct source contains.",
+    "situation": "A test pipeline is green after you fix a payment bug. The log shows that all 212 tests passed. You added one test for the bug this morning, and its name is not in the log.",
+    "action": "Do not accept the green result as proof of the fix. Look for the new test in the output, and then find out which commit or folder the pipeline tested.",
+    "difference": "The task is to decide if a green pipeline proves a fix. The deciding fact is the absence of a new test name, not a file time, an integrity check and an old order date.",
+    "stopsWhere": "It gives no advice when the source is correct but the job changes the data wrongly. A known recent record is then present, and other records can still be wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the job \"copies a complete database that gets no new orders\", which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The file time, the integrity result, the order from March and the three other faults are all displayed. No answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It combines the three outputs: a file from last night, an intact structure and an old newest order leave only an old source.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the cut-off file reads that \"a truncated SQLite file fails the integrity check\", and the setup shows ok.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reasons from command output only, and no study is mentioned.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed as evidence, so no limit applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete habit: \"query the backup for a record that you created yesterday\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The daily new orders and the outputs are in the setup. \"The app writes to another database now\" is the conclusion from them. The remark about what the agent's report covers is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is explained. The behavior of file times and of the integrity check is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with a job that finishes without an error on the wrong source, and then sets the recent intact file against the newest order from March.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a recent known item in the output also shows that a green pipeline tested old code.", "suggestedFix": "" }
+  ]
+}

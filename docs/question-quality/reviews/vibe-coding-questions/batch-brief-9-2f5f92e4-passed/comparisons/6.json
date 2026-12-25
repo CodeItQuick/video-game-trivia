@@ -1,0 +1,7 @@
+{
+  "questionKey": "hGubibXEGw+s",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find the path that request middleware does not cover. The question 'What can still mix the rows of both tenants?' asks where a protection stops, so conceptual-understanding fits. The setup says that all routes use the scoped handle, but it does not say that jobs are outside it, so the player must supply that step.",
+  "flags": []
+}

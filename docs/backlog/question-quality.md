@@ -612,9 +612,10 @@ Some of them change a file that an E106 story changes too. Correct those in that
 | C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
 | A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
 
-**Progress on 2026-12-25:** each finding of the table is corrected, except E3. The note names the commit of each one.
+**Progress on 2026-12-25:** each finding of the table is corrected. The user decided E3: a `limits` claim never keys an answer. The note names the commit of each one.
 Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
-**Open:** the user picks the rule for E3.
+**Open:** the 3 findings that nobody reproduced yet, and 2 questions of E3. QUIZ-1347 corrected `mid.ts#56` and `mid.ts#71`, and QUIZ-1349
+decides on `staff.ts#56` and `staff.ts#71`.
 
 **Value alone:** the tools and the pages of E105 say and do the same thing.
 
@@ -624,7 +625,8 @@ Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12
 - Someone reproduces each finding of the part "Minor findings that no refuter tested" first, and then corrects or drops it
 
 ### QUIZ-1354 · The shares of the wrong answers are too low when a question has two versions
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25, commit `7a2be857`. `distractorsOf` counts only the answers that saw the same four choices as the last one.
 **Discovered by:** QUIZ-1351 on 2026-12-25. `distractorsOf` in `domain/src/question-metrics.ts` drops an old wrong answer whose words changed, and it
 still counts the old correct answers. The share of each present wrong answer is then too low. No shipped question has two versions of one key.
 QUIZ-1347 can make the first ones.
@@ -642,6 +644,24 @@ loses its citation. No present question has a backslash.
 **Acceptance Criteria:**
 - `append-questions.mjs --apply` with an unknown claim writes no file, and a test holds it
 - A question with a backslash keeps its citation, and a test holds it
+
+### QUIZ-1356 · A code block with an unknown language passes each check of a draft
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1347 on 2026-12-25. `mid.ts#31` had a block with the language `text`. `drafts-to-bank`, `question-rules.mjs` and
+`questions:review:blind` accepted it, and only `questions:check` failed, after all reviews. The new label needed three more reviews.
+**Value alone:** an author sees the wrong label before a reviewer reads the question.
+**Acceptance Criteria:**
+- `drafts-to-bank` refuses a draft whose block does not close or names an unknown language, and a test holds it
+
+
+### QUIZ-1357 · No check stops a limiting claim behind a key
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1347 on 2026-12-25. The user decided that a claim with the role `limits` never keys an answer (E3 of QUIZ-1351). A
+correction of `mid.ts#56` and `mid.ts#71` broke that rule, and the evidence review, the explanation review and `questions:check` passed.
+**Value alone:** an author who names a limiting claim in `evidenceClaimIds` gets a problem, with the objective and the claim.
+**Acceptance Criteria:**
+- `validate-objectives.mjs` reports a question that keys a claim with the role `limits` in its own objective, and a test holds it
+- `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until QUIZ-1349 decides
 
 ---
 
@@ -4438,7 +4458,13 @@ order changes only after QUIZ-1347.
 - `docs/question-quality/commands.md` and `workflow.md` explain the new output
 
 ### QUIZ-1347 · Rewrite one Vibe Coding file as the pilot
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. All 100 questions of `domain/src/vibe-coding-questions/mid.ts` are new, and each one has the verdict `keep`.
+The mean is 72.4 words, before 124.2. 86 questions need software knowledge, and 14 have a written exception. ADR 0006 records the
+identifiers: a question keeps its position, and new words give it a new key. The old versions stay in the player history.
+`docs/question-quality/mid-pilot-e106.md` compares both versions, with 100 blind pairs: the new question is deeper in 90 and the old one in none.
+**Recommendation:** revise, and then expand. Let developers judge this file first (QUIZ-1348). Reviewers put 57 questions above
+Intermediate, so also decide how difficult the tier `mid` must be. No player answered a new question yet.
 **Depends on:** QUIZ-1336, QUIZ-1338, QUIZ-1339, QUIZ-1340, QUIZ-1341, QUIZ-1342, QUIZ-1344, QUIZ-1346
 **Covers:** 9.3, 9.4, 13.5 to 13.10, 15.2 to 15.7
 **Discovered by:** the user on 2026-12-25. QUIZ-1333 replaced all 400 questions in one go, for 21.8 million tokens, before a player saw
@@ -4687,12 +4713,14 @@ to correct.
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
-| QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | Yes |
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |

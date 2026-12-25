@@ -1,0 +1,49 @@
+{
+  "questionKey": "CadhA5UgHd3E",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The cart is lost when a signed-out user reloads. Which pair of extra test results shows best which of those conditions cause the loss?",
+  "inferredObjective": "The player can choose control tests that each change one condition of a failing case.",
+  "inferredConcept": "Isolate a cause: change one factor at a time from the known failing case",
+  "givenInformation": [
+    "The app is a single-page app",
+    "Signed out plus a page reload empties the cart",
+    "Two more results go into the bug report"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The failing case has two conditions: signed out and reload. The first result of D changes only the reload, the second changes only the sign-in state, and both keep the cart. So the loss needs both conditions.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "a signed-out user adds an item and reloads the page",
+    "isolate the conditions that trigger the loss"
+  ],
+  "assumedKnowledge": [
+    "A controlled comparison changes one factor at a time",
+    "A route change in a single-page app does not reload the page"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The signed-out reload loses the cart", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A route change keeps the page in memory and a reload does not", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It shows that the loss is not limited to one browser and also occurs in a new tab.", "assumptions": ["The browser is a likely condition"], "contradictsScenario": false, "standing": "wrong", "reason": "Both results are signed out and both lose the cart, so no result shows what keeps it. The sign-in state stays untested.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It gives one passing and one failing case, which looks like a contrast.", "assumptions": ["A pass and a failure are enough to find the cause"], "contradictsScenario": false, "standing": "wrong", "reason": "The passing case differs from the failure in the action and in the sign-in state, so it does not show which one matters.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The signed-in reload keeps the cart, which proves that the signed-out state matters.", "assumptions": ["The role of the reload is already certain"], "contradictsScenario": false, "standing": "wrong", "reason": "Its first result changes both conditions, so it adds nothing about the reload for a signed-out user. D has the same useful result plus the missing one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each result removes one condition of the failure, and the cart survives each time.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "Only this pair separates the effect of the reload from the effect of the signed-out state.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the pair isolates the conditions that trigger the loss", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

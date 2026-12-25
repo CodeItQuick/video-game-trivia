@@ -1,0 +1,26 @@
+{
+  "explanationKey": "swiRGCQ9gCxR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A concurrency bug shows only under the order of steps that causes it, so a test must force that order.",
+    "situation": "A signup endpoint first checks that a username is free and then inserts it. The test suite sends signups one after another and always passes, but production has two accounts with one username.",
+    "action": "Write a test that holds both requests after the check and before the insert, then lets both insert.",
+    "difference": "The task is to reproduce a duplicate record on a server, not to choose clicks in two tabs for a stock total. The deciding fact is a gap between a check and an insert, and no value is overwritten.",
+    "stopsWhere": "It gives no direct advice when nobody knows which order causes the fault, for example a rare crash in a library with many threads. There a random stress test comes first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'If both tabs load 10 and each one sells a unit, both send 9' describes two loads and then two saves, which is the marked sequence.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed sequences by their content, such as 'If B loads after the save of A'. The count of 10 comes after 'If', so the player sees it as an example.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the loss: the browser calculates from the loaded count, both tabs send the same total, and 'the second save overwrites the first'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The sequence that ends with a reload of B looks close because both tabs load first. 'The other two sequences save only one sale, so no save can overwrite another' shows what it lacks.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no finding and says so: 'This follows from the read and write order, and no study is behind it'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Let two clients read the same value before either one writes' is a test recipe that a player can use at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the form 'subtracts one in the browser, and sends the new total on save'. The explanation needs no other scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is the overwrite of one save by another, which is how the described software works and not the cause of a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the need to repeat 'the interleaving that causes the bug' and then gives the deciding fact, that the browser calculates from the count that it loaded.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need to force the harmful order tells a person how to test a check-then-insert signup, which has a different task and a different fault.", "suggestedFix": "" }
+  ]
+}

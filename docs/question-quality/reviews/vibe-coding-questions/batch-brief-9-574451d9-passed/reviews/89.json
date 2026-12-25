@@ -1,0 +1,47 @@
+{
+  "questionKey": "2V6lgNyUuYQ8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The query joins orders to shipments before it averages the totals. Say if the average comes out too high, too low or right when the priciest orders have three shipments.",
+  "inferredObjective": "The player can predict the direction of the error when a one-to-many join repeats rows before an aggregate.",
+  "inferredConcept": "A one-to-many join repeats parent rows, so an aggregate over the parent column gives more weight to parents with more children.",
+  "givenInformation": [
+    "The query averages o.total after an inner join with shipments.",
+    "The most expensive orders have three shipments each.",
+    "Every other order has exactly one shipment."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each expensive order appears three times and each other order once, so the average moves toward the expensive totals.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "JOIN shipments s ON s.order_id = o.id;",
+    "The most expensive orders have three shipments each. All other orders have one."
+  ],
+  "assumedKnowledge": [
+    "A join returns one row for each matching pair.",
+    "AVG without DISTINCT uses every row in both the sum and the count."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "No order is without a shipment, so the inner join drops none.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The true average counts each order one time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If AVG removed duplicates, the repeated orders would not matter.", "assumptions": ["AVG acts like AVG(DISTINCT ...) per order"], "contradictsScenario": true, "standing": "wrong", "reason": "Plain AVG keeps repeated rows, and the query has no DISTINCT.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The join adds rows, so the sum is divided by a larger count.", "assumptions": ["The numerator stays the same"], "contradictsScenario": true, "standing": "wrong", "reason": "Each extra row also adds its large total to the sum, so the result rises.", "resolvedBy": "" },
+    { "answer": "C", "argument": "No total is invented or changed, so the average is built from true values.", "assumptions": ["Repeats do not change weights"], "contradictsScenario": true, "standing": "wrong", "reason": "The values are real, but the expensive ones count three times.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Three rows for each top order triple its weight against the cheaper orders.", "assumptions": ["The orders with three shipments have above-average totals"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that they are the most expensive ones, so the bias is upward.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xVS9suI/G+3v",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Compare the ways to make a small repair by the amount of tested behavior that each one can change, and take the one that changes the least.",
+    "situation": "One hour before a release, a security notice asks for a patch of a date library. The package manager can update only that library, or it can refresh all 200 dependencies. The full test run takes a night and passed yesterday.",
+    "action": "Update only the date library, test the pages that use it, and plan the refresh of the other packages for a later release with a full test run.",
+    "difference": "The task is a dependency update, and not the repair of a label. The deciding fact is the number of packages that change, and not a misspelled key that other data must match.",
+    "stopsWhere": "It gives the wrong advice when the smallest edit hides a serious fault, such as a caught error that loses payments. A delay of the release is better there than a small change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The value is only displayed, so a manual edit there changes nothing else\" supports the edit of only the value by hand.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the lookup, order.status, the key, the value, the passed suite and the tool that regenerates the file. The player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why the key must stay (the status holds the same misspelling) and why a manual edit is safer than a regenerated file.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A tidy developer wants to correct both words. The text says that the lookup then returns undefined, and \"This also happens when you correct both\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"check what reads a string before you correct it\", and to compare the reach of each repair.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The misspelled status follows from the visible label and the displayed code. The lack of time follows from ten minutes and a one-hour suite.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present. The undefined result is how an object lookup works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence asks \"how much tested behavior each way to make it can change\". The second gives the fact that the label appears, so the lookup already works.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison by tested behavior also decides between one updated package and a refresh of all packages.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "questionKey": "4Exp8a5LSvcZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page, a view, a new derived column and an overwrite of an existing column all pass their tests. Which one deserves the last check, given how little evidence covers such code and how much a fault costs?",
+  "inferredObjective": "The player sees which SQL statement destroys original data, and gives it the scarce review time.",
+  "inferredConcept": "Review effort goes first to the change that cannot be undone.",
+  "givenInformation": [
+    "All four parts pass their tests.",
+    "The review found the most evidence for UI prototypes and the least for data-intensive production code.",
+    "The view only reads invoices.",
+    "total_cents is a new column that is computed from total.",
+    "The last statement overwrites total in every invoice.",
+    "There is time to check one part."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The last UPDATE replaces the stored totals, so a wrong formula loses the original values. The view and the new column can be made again, and the page changes no stored data.",
+  "confidence": 0.93,
+  "decisiveClues": ["UPDATE invoices SET total = subtotal + tax;", "the cost of a fault"],
+  "assumedKnowledge": ["An UPDATE without WHERE overwrites every row.", "A view stores no data.", "A derived column can be calculated again from its source."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The cost of a fault is a criterion.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The old totals can contain values that subtotal + tax does not reproduce, such as a discount.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new derived column and a view can be corrected without a loss of data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The three SQL changes run in the shown order, so total_cents keeps values from before the correction of total and is the part with a visible fault.", "answer": "C", "removedByText": true, "resolvedBy": "\"the cost of a fault\" is the criterion, and stale cents can be calculated again from total." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Customers see the invoice page, so a fault there is visible at once.", "assumptions": ["Visibility is the main cost."], "contradictsScenario": true, "standing": "wrong", "reason": "The review found the most evidence for UI work, and a fault in the page is repaired with a new deploy.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The statement overwrites money values in all invoices, and the old values are gone after it.", "assumptions": ["No copy of the old totals is mentioned."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only part that destroys existing data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Rounding and the integer type are typical sources of money errors, and the column is filled before total changes.", "assumptions": ["A wrong value in the new column is as costly as a lost total."], "contradictsScenario": false, "standing": "wrong", "reason": "The column is derived, so a second UPDATE repairs it while its source exists.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The view does not filter paid invoices, so it probably lists invoices that nobody owes.", "assumptions": ["A wrong list leads to costly reminders."], "contradictsScenario": false, "standing": "wrong", "reason": "A view changes no data and can be replaced at any time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "A literature review found the most evidence on AI-built software for UI prototypes, and the least for data-intensive production code.", "reason": "It does not separate the three SQL parts. The cost of a fault already rejects the page, because the page destroys no data." }
+  ],
+  "unclearPhrases": [
+    { "quote": "found the most evidence on AI-built software for UI prototypes", "developerSays": "found that most studies of AI-built software cover UI prototypes" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The sentence \"A literature review found the most evidence on AI-built software for UI prototypes, and the least for data-intensive production code\" stands beside the SQL that decides the answer. The question tells the player to judge by it, so the player must weigh it. But it treats the three SQL parts alike, and the cost of a fault alone already rejects the page. The player also stops to ask if \"evidence\" means good results or only the number of studies.",
+      "recommendation": "Delete the sentence about the review, and ask \"Which part gets the extra check, judged by the cost of a fault?\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The code fills total_cents from total and only then changes total. A suspicious reader sees stale cents as a real fault in answer C and looks for a trick that the question does not intend.",
+      "recommendation": "Put the UPDATE of total before the statements for total_cents."
+    }
+  ],
+  "verdict": "reword"
+}

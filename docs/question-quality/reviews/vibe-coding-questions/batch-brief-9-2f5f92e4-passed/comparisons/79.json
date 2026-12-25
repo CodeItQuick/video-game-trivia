@@ -1,0 +1,7 @@
+{
+  "questionKey": "oGas85UzMx9h",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the faults that the author's own run finds from a gap that only a person without the author's knowledge meets. The question asks where a self-test stops, so conceptual understanding fits. The player reasons that three faults break a command on a bare VM and that a missing host breaks none.",
+  "flags": []
+}

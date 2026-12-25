@@ -1,0 +1,7 @@
+{
+  "questionKey": "/BQTUAvmawFn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "'A known case that separates two candidate queries' and 'the input where two queries differ', checked against a trusted source, are one concept. The player must work out what each join does to an order with no refund and then pick the independent check. The answers are tests to run, so practical-application fits, and no study result is necessary.",
+  "flags": []
+}

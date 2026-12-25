@@ -1,0 +1,63 @@
+{
+  "questionKey": "Cnr1Rkgg3vSv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The endpoint gave correct areas when an expert checked it, but production sometimes returns the area for somebody else's plot. Which situation did the expert probably never create?",
+  "inferredObjective": "The player can trace a wrong response to a variable that all requests share across an await, and can see that checks one at a time do not reveal it.",
+  "inferredConcept": "Shared mutable state fails only under concurrency, so sequential checks cannot find the race condition.",
+  "givenInformation": [
+    "The variable plot is declared outside the handler.",
+    "The handler awaits a log call between the assignment and the response.",
+    "The surveyor found the checked results correct.",
+    "Some users get the area of another user's plot.",
+    "A retry gives the right area."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "While one request waits for logRequest, a second request can overwrite the shared plot. The first request then responds with the area of the second plot. A retry with no overlap is right.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "let plot;",
+    "await logRequest(plot.id);",
+    "some users get the area of another user's plot",
+    "When they retry, the area is right"
+  ],
+  "assumedKnowledge": [
+    "A module-level variable in Node.js is shared by all requests.",
+    "Other requests can run while a handler awaits."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "All requests share the plot variable.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person who checks results by hand sends one request at a time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The shared variable and the await let one request replace the plot of another. This gives exactly the wrong owner and a correct retry.", "assumptions": ["Production has simultaneous users."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains each symptom, and the code shows the mechanism.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The plot lives in memory, so a restart clears it, and a request then finds no valid value.", "assumptions": ["The handler reads plot before it assigns it."], "contradictsScenario": true, "standing": "wrong", "reason": "Each request assigns plot before it reads it, so an empty variable after a restart has no effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A set of checks often leaves out irregular shapes, and an area formula can fail on them.", "assumptions": ["The fault is in areaOf."], "contradictsScenario": true, "standing": "wrong", "reason": "A formula fault gives the same wrong area on a retry, and it does not return the area of another plot.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If two plots share an id, the lookup can return the plot of another user.", "assumptions": ["The ids are not unique.", "The lookup returns a different plot on a retry."], "contradictsScenario": true, "standing": "wrong", "reason": "A lookup by a duplicate id normally returns the same row again, so a retry does not repair it. The shared variable explains the retry.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the code and with the two production symptoms.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "60 ", "reason": "No step uses the number of checked results. It is enough that the surveyor confirmed them." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The count in \"confirmed 60 results\" has no role in the answer. The player drops it at once.",
+      "recommendation": "Write \"confirmed the results\" without the number."
+    }
+  ],
+  "verdict": "keep"
+}

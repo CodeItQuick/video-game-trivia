@@ -1,0 +1,49 @@
+{
+  "questionKey": "SxC81m5vvWUD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The agent is good at trace analysis but picks caches where stale data is not allowed. You know where caches are allowed but are slow with traces. Who does which part for the endpoints that are left?",
+  "inferredObjective": "The player assigns each part of a task to the party that does it reliably, and keeps the decision that needs domain knowledge with the human.",
+  "inferredConcept": "Divide work between human and AI by proven strength: delegate the accurate analysis, and keep the judgment that needs context.",
+  "givenInformation": [
+    "The agent reads profiler traces accurately",
+    "The agent keeps caching endpoints that cannot serve stale data",
+    "You know which endpoints those are",
+    "Trace reading takes most of your day"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The agent is accurate at the part that is slow for you, and you have the knowledge that its choice of fixes lacks.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "It reads profiler traces accurately, but it keeps caching endpoints that can't serve stale data.",
+    "You know which endpoints those are, but reading traces takes most of your day."
+  ],
+  "assumedKnowledge": [
+    "A cache with a short expiry still serves stale data until it expires"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The strengths and weaknesses of the agent and of you are as described.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A short expiry does not satisfy an endpoint that cannot serve stale data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Avoid each risk of the agent, at any cost in time.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the agent reads traces \"accurately\" and that they take most of your day, so there is no gain in doing them yourself." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A short expiry limits how old the data gets and leaves you free for other work.", "assumptions": ["A few seconds of stale data are acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "These endpoints cannot serve stale data, and a short expiry still serves it for a time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each part goes to the party that does it well.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the caching error and also your slow step.", "resolvedBy": "" },
+    { "answer": "C", "argument": "After repeated errors, full control gives correct fixes.", "assumptions": ["Your time does not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "The fixes are correct, but you spend most of the day on traces that the agent reads accurately.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A human who checks the evidence gives the agent a sound base for its fixes.", "assumptions": ["The agent's errors come from its trace reading"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives each party the part that it does badly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

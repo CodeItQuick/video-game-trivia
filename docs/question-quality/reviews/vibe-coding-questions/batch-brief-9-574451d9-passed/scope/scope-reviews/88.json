@@ -1,0 +1,100 @@
+{
+  "questionKey": "VhpHCCz71zrJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Whole apps that an agent generates with the model from the benchmark.",
+      "inEvidence": "Whole applications built from a specification, with the 46 percent for Claude Opus 4.6.",
+      "standing": "match",
+      "explanation": "The words 'its model' tie the rate to the one model that was scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "New apps, each built in a single attempt.",
+      "inEvidence": "'Built a fully correct app first time in 46 percent of tasks'.",
+      "standing": "match",
+      "explanation": "A single attempt at a new app is the condition behind the rate. The step from benchmark tasks to these apps is an open assumption in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The chance that all four apps are correct.",
+      "inEvidence": "The share of tasks with a fully correct app.",
+      "standing": "match",
+      "explanation": "Full correctness is the measure in both. The joint chance is arithmetic: 0.46 to the fourth power is about 0.045.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A release that needs several apps is much less likely to be right than one app.",
+      "inEvidence": "Building a whole working application 'remains unreliable'.",
+      "standing": "match",
+      "explanation": "The low joint chance follows from the measured rate and agrees with the message of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'Assume the same rate here, and independent attempts.'",
+      "inEvidence": "A benchmark result for one model, with no statement about independence.",
+      "standing": "match",
+      "explanation": "The two facts that the claim does not give are the transfer of the rate and independence. The setup states both as assumptions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 4 percent', under stated assumptions.",
+      "inEvidence": "Strong grade, from four independent benchmarks.",
+      "standing": "match",
+      "explanation": "The answer is an approximate chance that depends on named assumptions.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Four independent 2026 benchmarks'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Calculates a chance.",
+      "inEvidence": "A success rate.",
+      "severity": "none",
+      "explanation": "The question names no cause for a correct or a faulty app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Applies the rate to four apps of one team.",
+      "inEvidence": "A rate across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The rate stays a probability, and the setup says 'assume the same rate here'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Asks 'how likely' the result is.",
+      "inEvidence": "46 percent of tasks.",
+      "severity": "none",
+      "explanation": "The answer is a likelihood and not a certain failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Looks forward to a release.",
+      "inEvidence": "Benchmark scores across tasks.",
+      "severity": "none",
+      "explanation": "There is no failed app whose cause the question gives.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses the rate for the same model only.",
+      "inEvidence": "The rate of Claude Opus 4.6.",
+      "severity": "none",
+      "explanation": "The setup does not give the rate to all models, and it marks the transfer to a real release as an assumption.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "questionKey": "mJ83SUrC3Cpl",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A campsite owner without code skills wants a first AI-built page. For which of four pages can he judge by himself if the output is wrong?",
+  "inferredObjective": "The player can select a first AI project whose output the owner can verify with his own knowledge.",
+  "inferredConcept": "Verifiability: give an AI tool a task whose result you can check independently",
+  "givenInformation": [
+    "Tomas cannot read code and speaks only Dutch",
+    "Nobody can help him this month",
+    "The tourist tax changed yesterday, and he does not know the new rules",
+    "Guests want to send him phone numbers",
+    "He works out the firewood order on paper each Friday"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "He already does the firewood calculation on paper, so he has an independent result to compare with the page. He has no such reference for the Polish text, the new tax or the safe storage of phone numbers.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Each Friday he counts the tents and works out the firewood order on paper.",
+    "he speaks only Dutch",
+    "he did not study the new rules",
+    "so that Tomas can notice a wrong result himself"
+  ],
+  "assumedKnowledge": [
+    "A page that collects personal data can lose or expose entries with no visible sign"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "His calculation on paper is a correct reference", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "He cannot judge Polish text or the new tax amount", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A form for phone numbers can fail in ways that he does not see, such as a lost entry or open access", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Advise the page that is most urgent for the guests", "answer": "A", "removedByText": true, "resolvedBy": "The words \"so that Tomas can notice a wrong result himself\" set the criterion" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The guests arrive soon, and a text page has little code that can fail.", "assumptions": ["Urgency decides, or he can judge the translation"], "contradictsScenario": true, "standing": "wrong", "reason": "He speaks only Dutch and has no helper, so a wrong Polish rule stays unnoticed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "He can send his own number through the form and see if it arrives.", "assumptions": ["One arrival shows that all entries arrive and stay private"], "contradictsScenario": false, "standing": "wrong", "reason": "He does not see entries that never arrive or strangers who can read the list. The firewood page gives him a full check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tax is a simple calculation, and a bill is easy to recalculate.", "assumptions": ["He knows the new rules"], "contradictsScenario": true, "standing": "wrong", "reason": "The rules changed yesterday and he did not study them, so he has no correct amount.", "resolvedBy": "" },
+    { "answer": "D", "argument": "He has the same result on paper each week.", "assumptions": ["He continues to do the paper calculation at first"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only page for which he already produces the expected output.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The ability of Tomas to notice a wrong result without help", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which first page do you advise", "developerSays": "Which page do you tell him to build first" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which first page do you advise\" is a stiff word order and sounds for a moment like the home page of a site.",
+      "recommendation": "Write \"Which page do you advise him to build first\"."
+    }
+  ],
+  "verdict": "keep"
+}

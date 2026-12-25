@@ -1,0 +1,51 @@
+{
+  "questionKey": "HrMAn2G0ItLT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A form reported success while the mail service rejected every message. The password is fixed, and the tool claims that failures now show an error. How do you test that claim?",
+  "inferredObjective": "The player can verify error handling by causing the failure on purpose in a safe copy.",
+  "inferredConcept": "To verify how a system handles a failure, you must cause that failure. A successful run does not exercise it.",
+  "givenInformation": [
+    "The form said \"Thank you\" while the mail service refused each message",
+    "The tool put in the correct mail password",
+    "The tool says that the form also shows an error after a refusal",
+    "A test copy of the site has the new password"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "With the correct password the service accepts messages, so the refusal path never runs. A wrong password in the copy causes a refusal, and the page then shows an error or a false 'Thank you'.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The AI tool now put in the correct mail password.",
+    "It says that the form also shows an error after a refusal.",
+    "whether the form still hides a refused message"
+  ],
+  "assumedKnowledge": [
+    "A mail service refuses a message when the login has a wrong password",
+    "Validation of an empty field is separate from the handling of a mail error"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A wrong password makes the mail service refuse the message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The password of the test copy can change with no effect on the real site.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The check must show that messages now reach the office.", "answer": "C", "removedByText": true, "resolvedBy": "The words 'still hides a refused message' ask about the page after a refusal, and not about delivery." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It causes an error on the form and shows if the form can display one.", "assumptions": ["The form handles an empty field and a refusal in the same way"], "contradictsScenario": false, "standing": "wrong", "reason": "The form can reject an empty field before it contacts the mail service, so no refusal occurs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A difference between sent and received messages shows a hidden loss.", "assumptions": ["The service refuses some of the ten messages"], "contradictsScenario": false, "standing": "wrong", "reason": "With the correct password, all ten probably arrive, and the display after a refusal stays untested.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It checks the whole way to the mailbox and does not trust the page.", "assumptions": ["Delivery also proves the handling of a refusal"], "contradictsScenario": false, "standing": "wrong", "reason": "It proves the password fix only. No message is refused.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It repeats the original failure safely and looks at exactly the thing that was wrong, the page.", "assumptions": ["A wrong password causes a refusal"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one check in which the mail service certainly refuses a message.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

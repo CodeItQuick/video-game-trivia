@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BiXvqL1LPAM+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Accept a root cause only if it predicts the exact edges of the fault, not only the fault itself.",
+    "situation": "Uploads fail for some users. A colleague blames a slow network. The logs show that each file up to 10 MB succeeds on every network, and each larger file fails at once.",
+    "action": "Reject the network as the cause, because it does not predict a sharp edge at 10 MB. Look for a size limit in the proxy or the server.",
+    "difference": "The task is to accept or reject the theory of a colleague about uploads. The deciding fact is a file size at which failures begin, and no clock, date or time zone is involved.",
+    "stopsWhere": "It gives little help for a fault with no stable edge, such as a random timeout under load, because there is no exact start or stop to explain.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The code shows local times but groups by the UTC date' is the marked bug, and the one-day difference that it describes matches 'the previous day' in the setup.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Both ranges, both offsets and the three other bugs are on the screen. The four and two hours follow from the stated start times.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that 20:00 UTC and 22:00 UTC are local midnight at the two offsets, and that the local date is ahead of the UTC date from then until midnight UTC.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A wrong sign is a familiar offset bug. 'A subtracted offset would also misplace events just after midnight UTC' conflicts with 'only events from 20:00 to midnight UTC'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It is a derivation from the stated hours and mentions no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so there is no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Report the exact boundary of the fault for two groups of users' tells a player what to collect for a bug report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The offsets, the hours and the correct local times are in the setup. The grouping by UTC date is the conclusion and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern the calendar bug and time zone arithmetic. No research result needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the demand that a cause explains 'where a fault starts and stops', then gives the fact that both ranges start at local midnight.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The demand to explain the edges rejects a slow network as the cause of uploads that fail exactly above 10 MB.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BV9OaTlU13aR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A passed check is evidence only for the conditions in which it ran, so a release must keep the conditions that can change the result.",
+    "situation": "A team tested a new PDF report generator on a staging server with 16 GB of memory, on the largest real reports, and each one finished. Operations plans to run it in production in containers with a limit of 1 GB. A container size of 16 GB is also available, and cost is not a concern.",
+    "action": "Release in the 16 GB container, or repeat the test under the 1 GB limit first. The passed test does not support the 1 GB release.",
+    "difference": "The task is the selection of a container size for a report generator, not the width of a rollout for an import. The deciding fact is a memory limit, not calls that overlap in time.",
+    "stopsWhere": "The principle does not say which differences matter. Production always differs from a check in some way, such as the date or the host name, and a strict reading blocks every release. A person needs knowledge of the system to see which difference can change the result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports both parts of the marked answer: \"A batch size of 1 runs the files as the check did\" and \"so all files can move\". No sentence supports a batch of 20 or a limit of 5%.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The shadow loop, Promise.all, the 20 files, the 5% release, the random sample and the accepted error are all in the setup, the code or the answers. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: a batch size of 1 repeats the sequential calls of the shadow run, and the random sample \"stands for all production files, within the error that your team accepts\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked all files with a batch of 20 learns that Promise.all overlaps the imports, and that \"two imports can read the same balance, and one update then overwrites the other\". The shadow run never exercised that.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research and says so: \"No study is behind this answer.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action for work: \"compare how the check and production call the code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two loops, the random sample, the accepted error and the unimportance of speed are in the setup. The lost update is given as a thing that \"can\" occur with concurrent imports, which is subject knowledge and not a new event of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The overwritten balance is an account of how concurrent software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, \"only under the conditions in which the check ran\". The second gives the deciding fact, that the shadow loop waits for each import before the next one.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a check covers only its own conditions decides the container size of a report generator, where the deciding fact is memory and not concurrency.", "suggestedFix": "" }
+  ]
+}

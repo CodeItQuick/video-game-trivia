@@ -1,0 +1,89 @@
+{
+  "questionKey": "3rpzixYqaKA2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which of these invalid amounts does parseAmount return as a number, with no error?",
+  "inferredObjective": "The player knows how Number() converts strings and can find the invalid input that a NaN check does not catch.",
+  "inferredConcept": "A validation that relies on a lenient conversion lets through the bad inputs that the conversion turns into a normal value.",
+  "givenInformation": [
+    "parseAmount converts the text with Number().",
+    "It throws an error only when the result is NaN.",
+    "It returns every other result."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Number('') is 0, which is not NaN, so the function returns 0 for a blank field. The other three strings give NaN and cause the error.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "const amount = Number(text);",
+    "if (Number.isNaN(amount)) {"
+  ],
+  "assumedKnowledge": [
+    "Number('') returns 0.",
+    "Number() returns NaN for a string that is not a complete numeric literal, unlike parseFloat."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "A blank field gives an empty string and not undefined.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Number('') returns 0 in JavaScript.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A parser can stop at the comma and return 1, which is a silent error.",
+      "assumptions": ["Number() reads a numeric prefix as parseFloat does."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Number('1,5') is NaN, so the function throws the error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "1/2 is a valid JavaScript expression, so it looks as if it becomes 0.5 or 1.",
+      "assumptions": ["Number() evaluates an expression or reads a prefix."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Number('1/2') is NaN, so the function throws the error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An empty string converts to 0, and the NaN check does not see it.",
+      "assumptions": ["The field gives an empty string."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed input that the function returns, as the amount 0.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The text starts with a number, and parseFloat returns 2 for it.",
+      "assumptions": ["Number() behaves as parseFloat does."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Number('2 cups') is NaN because the whole string must be numeric.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

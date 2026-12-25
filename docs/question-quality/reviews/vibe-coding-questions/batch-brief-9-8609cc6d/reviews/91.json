@@ -1,0 +1,50 @@
+{
+  "questionKey": "XyMI5aH1yQUD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Monthly totals hide some weeks without sensor data. Which extra figure on the page exposes the months with missing data?",
+  "inferredObjective": "The player can expose gaps in source data by a request for the count of records behind each aggregate.",
+  "inferredConcept": "Data completeness: an aggregate hides missing input, so show the coverage behind it.",
+  "givenInformation": [
+    "The page sums daily door counts into one number for each month.",
+    "The counter sent nothing for a few full weeks this year.",
+    "Nobody recorded the dates.",
+    "Each month still has a normal number, and the line is smooth."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A dead counter leaves days with no count. A month with far fewer counted days than calendar days is a month with an outage.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "The door counter was broken and sent nothing for a few full weeks this year.",
+    "The chart still has a normal number for each of the twelve months, and its line is smooth."
+  ],
+  "assumedKnowledge": [
+    "A total does not show how many records it contains.",
+    "Generated code can fill a gap with an estimate and give no notice."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The broken counter left days with no count in the source data.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the counter sent nothing." },
+    { "text": "The page can still tell a received count from a value that it filled in.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The missing weeks must appear as a dip, so a comparison of months finds them.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that each month has a normal number and that the line is smooth." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Days with a count, set against the days of the month, show where the counter was silent.", "assumptions": ["Silent days have no door count."], "contradictsScenario": false, "standing": "defensible", "reason": "It measures the gap itself and does not depend on the total.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An exact figure is more precise than a point on a chart, so an odd month is easier to see.", "assumptions": ["The totals of the affected months look odd."], "contradictsScenario": true, "standing": "wrong", "reason": "The totals already look normal, and more digits do not show what is missing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code can show how the page treats days without data.", "assumptions": ["The treatment of gaps also names the affected months."], "contradictsScenario": false, "standing": "wrong", "reason": "Code can explain the treatment of a gap, but it does not say in which months the gaps are.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lost weeks lower a sum, so an affected month stands out from the months beside it.", "assumptions": ["The outage changed the displayed numbers."], "contradictsScenario": true, "standing": "wrong", "reason": "The line is smooth, so no month stands out. A seasonal change can also cause a difference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

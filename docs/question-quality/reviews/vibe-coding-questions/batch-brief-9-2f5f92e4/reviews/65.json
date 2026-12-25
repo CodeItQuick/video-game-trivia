@@ -1,0 +1,43 @@
+{
+  "questionKey": "sP21yaWuCT1l",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent works alone until the service meets a latency target and a two-region write rule. Which discovery can it not solve itself, so that the owner must decide?",
+  "inferredObjective": "The player can see that a physical limit makes two requirements incompatible, and that only the owner can relax one of them.",
+  "inferredConcept": "Escalate when the requirements conflict with each other, not when the work is unfinished or when several solutions are acceptable.",
+  "givenInformation": [
+    "The write p95 target is 50 ms.",
+    "A write needs an acknowledgment from both regions.",
+    "The owner accepts any version that meets the spec.",
+    "The servers cannot move."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A write that waits for both regions needs at least one round trip between them, so it takes 80 ms or more. No code change reaches 50 ms while the regions stay fixed, so the owner must change the spec.",
+  "confidence": 0.96,
+  "decisiveClues": ["write_p95_ms: 50", "write_ack: both_regions", "Servers stay in their present regions.", "The service owner accepts any version that meets the spec."],
+  "assumedKnowledge": ["A synchronous write to two regions waits for at least one network round trip between them."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The acknowledgment of both regions must arrive before the write is complete.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One region receives the write and must wait for the other.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent can change only the code, not the spec.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The network delay alone is over the latency target, so the two lines of the spec cannot both hold.", "assumptions": ["The write is synchronous across regions."], "contradictsScenario": false, "standing": "defensible", "reason": "The regions are fixed and the agent edits only code, so only a change of the spec resolves the conflict.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A storage engine is a long-term choice that an owner often wants to make.", "assumptions": ["The owner cares which engine is used."], "contradictsScenario": true, "standing": "wrong", "reason": "The owner accepts any version that meets the spec, so the agent can pick either one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The service is far over its latency target, and an owner wants to know that.", "assumptions": ["The agent cannot reduce the latency."], "contradictsScenario": true, "standing": "wrong", "reason": "To lower the latency is the task of the agent, and this number alone does not show that the target is impossible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An extra gain in speed could be worth more work.", "assumptions": ["The owner wants more than the spec."], "contradictsScenario": true, "standing": "wrong", "reason": "The spec is already met, and the owner accepts that version.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

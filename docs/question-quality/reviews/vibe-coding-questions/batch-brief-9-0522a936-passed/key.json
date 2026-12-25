@@ -1,0 +1,240 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224580675",
+  "questions": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Cost of a Fault"
+      ],
+      "intent": {
+        "learningObjective": "Choose the untested path whose fault costs the most.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a hard delete removes the row, and only a backup can restore it",
+          "an idempotent job can run again with the same end result",
+          "a test with only inactive accounts does not show that the filter keeps active ones"
+        ],
+        "essentialContext": [
+          "Decisive clue: the job hard-deletes accounts with no backup, and a crash needs only a rerun",
+          "all ten tests use a few inactive accounts",
+          "production has 50,000 inactive accounts",
+          "there is time for one more test"
+        ],
+        "misconceptionTested": "the most likely untested failure is the one to test next",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Malformed data is always the first thing to test after valid data.",
+            "whyPlausible": "A null value does crash a lot of generated code.",
+            "whyIncorrect": "A crash loses no account, and you can fix the job and rerun it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Concurrency is always the most dangerous case.",
+            "whyPlausible": "Concurrent jobs do cause faults that are hard to find.",
+            "whyIncorrect": "The job is idempotent, and both runs delete the same inactive accounts.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The case that is certain to happen is the most important test.",
+            "whyPlausible": "Production has 50,000 inactive accounts, and the tests use only a few.",
+            "whyIncorrect": "A timeout stops the job, and a rerun continues it with no lost data.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": false,
+        "depthException": "The objective is to compare the cost of faults, and the setup says that nothing can restore a deleted account. The other cases need software knowledge to refute, but the cost decides.",
+        "reasoning": "evaluate"
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "intent": {
+        "learningObjective": "Choose the widest release whose conditions match those of the completed check.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "await inside a for loop finishes one call before the next one starts",
+          "Promise.all over a mapped array runs the calls concurrently",
+          "concurrent updates of the same record can lose a write"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "essentialContext": [
+          "Decisive clue: the shadow run awaits each import in a loop, and production passes a batch to Promise.all",
+          "the balances matched on 5,000 randomly sampled production files",
+          "the team accepts the small error that the sample can miss",
+          "import speed does not matter"
+        ],
+        "misconceptionTested": "a service that matched on real files is ready for each way of running it",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A match on real input covers every way of running the code.",
+            "whyPlausible": "The sample was large and random, and both snippets call the same function.",
+            "whyIncorrect": "The shadow loop never had two imports in progress, and a batch of 20 does.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A small canary makes an unchecked condition acceptable.",
+            "whyPlausible": "A canary is a standard way to limit the damage of a bad release.",
+            "whyIncorrect": "Its batches still run concurrently, and the shadow run never tried that.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A new service must always start with a small share of the traffic.",
+            "whyPlausible": "It is the most careful plan of the four, and it runs the files as the check did.",
+            "whyIncorrect": "The random sample matched under these conditions, so the check supports all files and not only 5%.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "intent": {
+        "learningObjective": "Predict whose reasons a set of user interviews can show from the query that selects the users.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a left join gives NULL in the right-hand columns when no row matches",
+          "a comparison with NULL, also with NOT LIKE, is not true, so WHERE drops the row"
+        ],
+        "essentialContext": [
+          "Decisive clue: the WHERE clause filters on a column of the left-joined GitHub table, and non-developers sign up only by email",
+          "the three groups use the builder for different reasons",
+          "most professionals and novices sign up with GitHub"
+        ],
+        "misconceptionTested": "a left join keeps every user in the result, so every group is in the sample",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A left join keeps every user, whatever the WHERE clause does.",
+            "whyPlausible": "The left join alone does keep users with no GitHub account.",
+            "whyIncorrect": "The WHERE clause tests g.login, which is NULL for a user who signed up by email, so that row is dropped.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The filter on company logins removes professionals in general.",
+            "whyPlausible": "Professionals do often have a GitHub login that belongs to a company.",
+            "whyIncorrect": "The pattern matches only logins that start with acme-, and the email users with a NULL login are dropped.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The query selects the users who have no GitHub account.",
+            "whyPlausible": "A left join with a test for IS NULL is a common way to find rows with no match.",
+            "whyIncorrect": "The WHERE clause has NOT LIKE and not IS NULL, so it keeps GitHub users and drops the others.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Largest Text Size"
+      ],
+      "intent": {
+        "learningObjective": "Choose a generated version and a repair for users whose font size differs from that of the testers.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "on Android, a size in sp grows with the system font size, and a size in dp does not",
+          "a fixed height cuts off content that grows, and a minimum height does not"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "essentialContext": [
+          "Decisive clue: the button height is 40dp, the label is 20sp, and the users set the largest system font size",
+          "the study found generated Compose screens more accessible than generated screens with other layouts",
+          "testers with default settings found no faults"
+        ],
+        "misconceptionTested": "if the testers can use the screen, the users can use it too",
+        "evidenceClaimIds": [
+          "vibe_coding-103"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A label that keeps its size is the repair for a label that does not fit.",
+            "whyPlausible": "With both sizes in dp, the button looks as it did for the testers.",
+            "whyIncorrect": "A label in dp ignores the largest font size, so it stays small for the users who need large text.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "With the right repair, the choice of the version does not matter.",
+            "whyPlausible": "The testers found no faults in either version, so the two seem equal.",
+            "whyIncorrect": "The study found generated Compose screens more accessible, and the same repair is possible there.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A layout that looks the same for each user is accessible to each user.",
+            "whyPlausible": "XML layouts are the older method, and fixed sizes keep the tested look.",
+            "whyIncorrect": "The label ignores the font size of the users, and the study favors the other version.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

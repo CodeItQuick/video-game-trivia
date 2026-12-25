@@ -1,0 +1,48 @@
+{
+  "questionKey": "zkxuWv8TZMtY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One prompt gave two average queries that differ in the COALESCE. Which rule that the prompt left out makes their results differ?",
+  "inferredObjective": "The player can trace different query results to the handling of NULL and to the missing rule in the prompt.",
+  "inferredConcept": "Missing values need an explicit rule: leave them out of an aggregate or count them as zero",
+  "givenInformation": [
+    "The prompt asks for the average review score of each product",
+    "The first query averages score",
+    "The second query replaces a NULL score with 0 before the average",
+    "Some averages differ on the same data"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "AVG skips NULL, but the second query counts a NULL as 0. The averages differ only for products that have a review with no score, and the prompt gives no rule for such a review.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "SELECT product_id, AVG(score)",
+    "AVG(COALESCE(score, 0))"
+  ],
+  "assumedKnowledge": [
+    "AVG ignores NULL values",
+    "COALESCE(score, 0) returns 0 when score is NULL"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A review with no score is stored with a NULL score", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both queries run on the same data", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The only difference between the queries is the treatment of a NULL score, and the prompt does not mention it.", "assumptions": ["Some reviews have a NULL score"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one input for which the two expressions give different averages.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The second query contains a 0, so the treatment of zero scores looks like the difference.", "assumptions": ["COALESCE changes a score of zero"], "contradictsScenario": true, "standing": "wrong", "reason": "Both queries count a stored zero as zero. COALESCE changes only NULL.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The prompt says each product, and a default of 0 often serves products that have no reviews.", "assumptions": ["One of the queries returns products with no reviews"], "contradictsScenario": true, "standing": "wrong", "reason": "Both queries read only the reviews table, so such a product is absent from both results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An average of integers can be cut or rounded in some databases, and the prompt gives no precision.", "assumptions": ["The queries round in different ways"], "contradictsScenario": true, "standing": "wrong", "reason": "Neither query rounds, and the same database treats both averages in the same way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

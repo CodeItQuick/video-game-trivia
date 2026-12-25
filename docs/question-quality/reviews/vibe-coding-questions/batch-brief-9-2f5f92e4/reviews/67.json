@@ -1,0 +1,45 @@
+{
+  "questionKey": "4erdO2ctSZ9n",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The agent wrote both the scoring code and its tests, and only the analyst knows the correct rules. What can she do in 20 minutes, without code, that best reveals incorrect scores?",
+  "inferredObjective": "The player can use a domain expert as an independent source of expected results for code that an agent wrote and tested itself.",
+  "inferredConcept": "A test finds a misunderstanding only when its expected values come from a source independent of the implementation.",
+  "givenInformation": [
+    "The same agent wrote the code and the passing tests.",
+    "I do not know the lending rules.",
+    "The analyst knows the rules but cannot read code.",
+    "She has 20 minutes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Scores that the analyst calculates by hand are independent of the agent. Any difference from the output of the service shows a wrong score, and the task needs no code and little time.",
+  "confidence": 0.97,
+  "decisiveClues": ["An agent implemented an analyst's loan-scoring rules and wrote the tests", "she can't read code and has only 20 minutes"],
+  "assumedKnowledge": ["Tests by the author of the code can repeat the same misunderstanding.", "Independent expected values are necessary to find an incorrect calculation."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The analyst can score a loan by hand in about two minutes.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The hand scores are compared with the output of the service.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent can misread a rule in the code and in the test in the same way.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The analyst knows the rules, so she can find a rule that has no test.", "assumptions": ["A passing test proves that the rule is implemented correctly."], "contradictsScenario": true, "standing": "wrong", "reason": "The agent wrote the tests, so a passing test can hold the same wrong expected value, and she cannot read the test code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Her numbers are an independent reference for the results.", "assumptions": ["The samples cover rules that matter."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the knowledge that only she has, fits her time and compares real scores with correct ones.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A difference between two runs shows a defect without any code reading.", "assumptions": ["The wrong scores vary from run to run."], "contradictsScenario": false, "standing": "wrong", "reason": "A consistent misreading of a rule gives the same wrong score in both runs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ambiguous rules are a usual cause of a wrong implementation, and she can clarify them.", "assumptions": ["Someone then implements and checks the reworded rules."], "contradictsScenario": false, "standing": "wrong", "reason": "New wording can prevent a later mistake, but it does not show which present scores are wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "If the task can show a difference between the present scores and the correct scores.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

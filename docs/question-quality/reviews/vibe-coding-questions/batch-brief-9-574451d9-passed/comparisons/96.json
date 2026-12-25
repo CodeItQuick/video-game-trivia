@@ -1,0 +1,7 @@
+{
+  "questionKey": "bbMI2G6JII0f",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that the progress entry shows the work of the agent and not the result of the CI check. The reviewer gives the reason in the order of events, which the marked answer also uses. The question asks what the entry proves, so evidence interpretation fits. The setup gives the shared commit and the tests that run only in CI, but the player must still derive the order.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "w4N0qBw9WSm+",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives choose work for an agent by whether the developer can judge the result alone. The player picks a feature under the limits of no backend experience and no reviewer, so practical application fits. The spreadsheet is a fact to reason from, because the player must connect it with the sales totals and see that the other features hide their faults.",
+  "flags": []
+}

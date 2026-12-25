@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "explanationKey": "/f0psmAGpc/1",
+      "setup": "An AI agent will generate four spreadsheets for you. In tests, spreadsheets that agents built from one request got worse once they chained more than a few calculations. You have time to build only one in small, checked steps.\n```log\nOrders  D2 =B2*C2, filled down 900 rows\nPrices  D2 =VLOOKUP(A2,List,2,0), filled down 90 rows\nLoan    C2 =B2*B3   C3 =C2+B4   C4 =C3*B5   C5 =C4-B6\nTaxes   C2 =B2*B$9  C3 =B3*B$9  C4 =B4*B$9  C5 =B5*B$9\n```",
+      "question": "Which spreadsheet do you build in steps, going by those tests?",
+      "correctAnswer": "Loan, with 4 formulas",
+      "wrongAnswers": {
+        "a": "Orders, with 900 products",
+        "b": "Prices, with 90 lookups",
+        "e": "Taxes, with 4 formulas"
+      },
+      "explanation": "The depth of the dependencies makes a chain, and not the number of formulas. In Loan, each formula reads the result of the formula before it. A mistake in the first cell moves through three more calculations. In Taxes, the four formulas look alike, but each one reads its own amount and the fixed rate in B9. The 900 products and the 90 lookups do not read each other either. In a 2026 benchmark, 18 agents fell short of professional standards on finance spreadsheets, and related studies saw worse results with more chained calculations. Nobody tested small steps there, so the split is our advice. Next time, trace the references before you choose what to split.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    }
+  ]
+}

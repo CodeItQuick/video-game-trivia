@@ -47,7 +47,8 @@ about the study.
 5. Write the setup, the question and the four answers. For each wrong answer, write what that player misunderstands. Then
    delete each sentence, name, date and number that changes no reasoning.
 6. Read the ledger rows. Give each row to the one question that it supports best, and use it one time at most. Aim at a row for half of your
-   questions. A question without a row is better than a question with a row that only comes near. Correct each part that goes past a claim.
+   questions. A question without a row is better than a question with a row that only comes near. Correct each part that goes past a claim. If a lesson needs five keyed
+   questions on a row, keep the row in one question (`domain/scripts/claims-without-question.ts` names the lessons).
 
 ## The words
 
@@ -136,12 +137,15 @@ each wrong answer, one per line, and after each fact write `setup`, `prerequisit
 that hold it, or the entry of `requiredKnowledge`. A fact that is only in a claim is `hidden`. One `hidden` fact means that the
 draft fails: put the fact into the setup, or change the question. Mark the decisive clue.
 
-Before you finish, do four tests for each question, and correct what you find:
+Before you finish, do five tests for each question, and correct what you find:
 
 1. Hide the key, and try to defend each wrong answer.
 2. Delete the decisive clue. Two or more answers must now be defensible. If the key still wins, the clue is not the clue.
 3. Delete each other sentence of the setup, one at a time. If the reasoning stays the same, the sentence stays deleted.
 4. Say in one sentence what the player does on the next project, with no name of a study.
+5. Give the question to a careful lawyer who knows no software. The lawyer matches words, does arithmetic and applies common sense. If the
+   lawyer finds the key, move the decisive software fact out of the text and into `requiredKnowledge`. In the pilot of E106, 53 of 100
+   first drafts failed this test ([the report](mid-pilot-e106.md)). If the claim leaves no place for such a fact, write a `depthException`.
 
 Do not change a file of the repository. Your answer is one sentence for each position that has a problem which
 you did not solve, or the word "done".

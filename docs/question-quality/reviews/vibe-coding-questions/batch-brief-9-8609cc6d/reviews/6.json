@@ -1,0 +1,106 @@
+{
+  "questionKey": "CmOrRJxWuk2n",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An app for one company becomes an app for two. Only the pages got a company check. Which path to the data still lacks one?",
+  "inferredObjective": "The player finds a data path outside the user interface that a tenant filter does not cover.",
+  "inferredConcept": "Tenant isolation must cover every path that reads the data, and background jobs are one of them",
+  "givenInformation": [
+    "A nightly job mails the managers one list of open repairs",
+    "A second company joins in the same database",
+    "Every repair, old or new, has a company number",
+    "Every page compares that number with the company of the signed-in manager",
+    "Nothing else changed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The job is not a page and did not change. It still builds one list of all open repairs, so its mail mixes both companies.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "a nightly job mails the managers one list of open repairs",
+    "Each page now compares that number",
+    "Nothing else in the app changed."
+  ],
+  "assumedKnowledge": [
+    "A scheduled job reads the database without the checks of the pages"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The nightly job has no company filter",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The managers of the second company also receive the mail, or the first company receives their repairs",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A forwarded link opens a page with the rights of the sender",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Each page compares the number with the company of the manager who is signed in"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Simultaneous requests can mix data when an app shares state between users.",
+      "assumptions": [
+        "The app keeps the current company in shared state"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each page compares with its own signed-in manager, and the setup gives no sign of shared state.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The job makes one list for all managers and did not get the company check.",
+      "assumptions": [
+        "The job reads all open repairs"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one data path of the setup without a check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Records from before a migration often lack the new field.",
+      "assumptions": [
+        "Old repairs have no company number"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that each repair, old or new, holds a company number.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A direct link to a record is a common way around a filter on a list page.",
+      "assumptions": [
+        "The detail page has no check"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each page has the check, and it uses the person who opens the link.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

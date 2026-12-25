@@ -1,0 +1,7 @@
+{
+  "questionKey": "qy/F4V5sqcXQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which sessions hold a changed instruction file. The setup gives the read at session start and the order of events, and the player works out the result, so prediction fits. The order of the pull and session B needs reasoning about git and not only careful reading of a hard sentence.",
+  "flags": []
+}

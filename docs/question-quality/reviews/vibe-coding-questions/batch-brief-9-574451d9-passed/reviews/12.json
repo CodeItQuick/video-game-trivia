@@ -1,0 +1,98 @@
+{
+  "questionKey": "1/lZ1Fe+FggC",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The lead changed a normal index build to a concurrent one on a large, busy table. Infer why, then find the other schema change that causes the same trouble.",
+  "inferredObjective": "The player can infer from one correction that a migration must not block writes for a long time, and knows which Postgres changes rewrite the table under a lock.",
+  "inferredConcept": "A schema change on a large live table must not hold a blocking lock for a time that grows with the number of rows.",
+  "givenInformation": [
+    "The table orders has 80 million rows.",
+    "The table takes writes all day.",
+    "The lead replaced CREATE INDEX with CREATE INDEX CONCURRENTLY.",
+    "The lead gave no reason."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A plain CREATE INDEX blocks writes for the whole build. A change from int to bigint rewrites all 80 million rows and the indexes on the column under an ACCESS EXCLUSIVE lock, so it blocks writes for a long time too. The other changes touch only the catalog and finish quickly.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "has 80 million rows and takes writes all day",
+    "+CREATE INDEX CONCURRENTLY orders_user_idx"
+  ],
+  "assumedKnowledge": [
+    "CREATE INDEX blocks writes during the build, and CONCURRENTLY avoids that.",
+    "A change from int to bigint rewrites the whole table under an exclusive lock.",
+    "Postgres drops a column, adds a nullable column and renames an index with a catalog change only."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The rule of the lead is that a migration must not block writes for a long time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The type change is done directly with ALTER COLUMN TYPE and not with a new column and a backfill.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The rule is that each index statement must use CONCURRENTLY.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"has 80 million rows and takes writes all day\" point to the reason, which is blocked writes. A rename also has no concurrent form."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "int and bigint have different sizes on disk, so Postgres rewrites each row and rebuilds the index of id while it blocks all reads and writes.",
+      "assumptions": ["The change is one direct ALTER TABLE statement."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed change whose lock time grows with the 80 million rows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The drop takes an ACCESS EXCLUSIVE lock, and it looks as if Postgres must remove data from each row.",
+      "assumptions": ["The drop rewrites the table."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Postgres only marks the column as dropped in the catalog. The lock is very short.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A new column on 80 million rows looks like a write to each row.",
+      "assumptions": ["Postgres writes a NULL into each present row."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A nullable column with no default changes only the catalog, so writes stop for a moment at most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It works on the same index as the correction and does not use CONCURRENTLY.",
+      "assumptions": ["A rename rebuilds the index or blocks writes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A rename changes one catalog entry and does not build the index again.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

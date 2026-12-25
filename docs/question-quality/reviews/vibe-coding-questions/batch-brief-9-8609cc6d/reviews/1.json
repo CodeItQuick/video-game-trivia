@@ -1,0 +1,114 @@
+{
+  "questionKey": "OIvkKIgdpgWu",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three people book and all see a success message, but the stored list lacks the second booking of an hour that was already taken. What happened to that booking?",
+  "inferredObjective": "The player uses the entries that are present and absent in the stored list to see that a success message does not prove a successful save.",
+  "inferredConcept": "A success message in the interface is not evidence that the server accepted the write",
+  "givenInformation": [
+    "Lena booked Monday at nine at noon",
+    "Omar booked the same hour at one",
+    "Ida booked Tuesday at two",
+    "All three saw a green confirmation",
+    "At three another computer lists Lena and Ida, but not Omar"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Only the booking that conflicts with an earlier one is absent. Ida's later booking is present, so the list is recent and the page does send bookings. A refusal that the page did not report fits every fact.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Omar books the same hour",
+    "Each of them sees a green confirmation.",
+    "It shows Lena and Ida, but not Omar."
+  ],
+  "assumedKnowledge": [
+    "A page can show a success message without a look at the response of the server"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The list on the other computer comes from the shared stored data",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The booking of Omar conflicts with the booking of Lena",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The second computer shows a cached list from before the booking of Omar",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The list shows Ida, who booked at two, after Omar"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Another computer can show a cached list, so a recent booking can be absent.",
+      "assumptions": [
+        "The list dates from before one o'clock"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list contains the booking of Ida from two o'clock, which is later than the booking of Omar.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two bookings for one slot often overwrite each other when the app has no conflict check.",
+      "assumptions": [
+        "The last write wins for one hour"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An overwrite leaves Omar in the list and removes Lena. The list shows the opposite.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A generated page can show a confirmation with no request behind it.",
+      "assumptions": [
+        "No booking leaves the browser"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The bookings of Lena and Ida reached another computer, so the page does send bookings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The hour was taken, so the app rejected the second booking, and the page showed success for every submit.",
+      "assumptions": [
+        "The app has a rule against two bookings of one hour"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with the conflict, the green message and the final list.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The agreement of each explanation with the three entries and the final list",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

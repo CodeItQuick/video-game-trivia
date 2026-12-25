@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xa8bjIhYcMi6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A completed call is not a successful call. Report success only after the code reads the result that the other side returned.",
+    "situation": "A nightly shell script runs a database dump, ignores the exit code, and then writes 'backup complete' to a status page. The disk has been full since Monday, and the status page is green each day.",
+    "action": "Make the script check the exit code before it writes the message, then fill a test disk on purpose and see what the status page says.",
+    "difference": "The task is to make a backup report trustworthy, not to explain a missing booking. The deciding fact is an ignored exit code of a process, with no HTTP request, no fetch and no unique row.",
+    "stopsWhere": "It gives no help when the server returns a success status for work that it did not do, because then the code checks the response and still reports a false success.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'This handler never reads response.ok, so the toast also appears after a refusal' is the marked answer: an error status that the code ignored.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Slot 9, the toast, the await and the one-row rule are all in the setup. The statuses 409 and 500 are examples of an error status and not claimed as facts of the log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the one-row rule stops the second save, fetch 'resolves normally for a status such as 409 or 500', and the handler does not read the status.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that fetch threw reads 'If fetch had thrown, the function would have stopped before the toast', which the visible toast contradicts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only the behavior of fetch, await and the browser.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Send a request that the server must refuse, and see what the page says' is a test that a player can run on any form.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one-row rule, the repeated slot and the handler without a status check are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause of one appears. The rest is how fetch works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea, 'proves a save only if the code checks the response first'. Sentence two is the deciding fact, one row per slot.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a success message needs a checked result decides what to change in a backup script that ignores an exit code.", "suggestedFix": "" }
+  ]
+}

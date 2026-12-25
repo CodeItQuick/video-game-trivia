@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mYtXxzt5w9n4",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Equal counts do not prove equal members. Compare the identities of the items with the source.",
+    "situation": "You move user accounts to a new login provider. The old system has 5,000 active accounts, and the new one also shows 5,000. The manager wants to delete the old system today. The import file came from a list that also contained closed accounts.",
+    "action": "Do not delete the old system on the basis of the count. Compare the account IDs of the two systems first, because closed accounts can hide the absence of active ones.",
+    "difference": "The task is to approve an irreversible deletion after a migration. The deciding fact is a mixed import list behind an equal count, and there is no wrong total and no pipeline step to locate.",
+    "stopsWhere": "It gives no help when the IDs match but the content of the records is wrong, such as a changed email address. An ID comparison finds nothing there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It eliminates the sum and both join faults, and says \"That leaves the filter\", which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 300 rows, 300 distinct IDs and 9,600 euros, and it discusses the displayed faults.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how the filter fits: it misses some paid orders and selects the same number of others with higher amounts, so the count stays and the total rises.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a join that duplicates orders \"leaves fewer distinct IDs than rows, and here both are 300\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument uses only the numbers of the report, with no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence field holds no claim, so the check passes.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to compare the IDs of the first step with the source, \"and not only the count\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "All numbers are in the setup. The exchange of orders is offered as what the filter \"can\" do, not as a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the numbers of the scenario with the behavior of filters and joins, and it reports no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A correct row count doesn't prove that the correct rows are there\", and then gives the total that is already wrong in the joined rows.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between an equal count and equal members decides whether an old login system can be deleted.", "suggestedFix": "" }
+  ]
+}

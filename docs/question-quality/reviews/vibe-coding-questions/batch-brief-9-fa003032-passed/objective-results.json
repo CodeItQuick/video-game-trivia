@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a check whose verdict is fixed in code or data from a check that a model judges at run time. The written one names the stored expected value, and the blind one names the fixed program, which is a slightly wider statement of the same concept. The text tests it: the model changes, the page and the files do not, and the player finds the one step that still asks a model. The question goes from a change forward to its result, so prediction fits. The benchmark sentence is background, and the answer needs no measured result. Two wrong answers also mention an agent, so the word alone does not give the key.",
+      "flags": []
+    }
+  ]
+}

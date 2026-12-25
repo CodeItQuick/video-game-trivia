@@ -1,0 +1,7 @@
+{
+  "questionKey": "EjRH88rOdya/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective uses the pattern of the missing records to find the change that broke them. The blind one compares good and bad records for the property that separates them, which is the same task in wider words. The question asks why orders are lost, and the answers are causes, so diagnosis fits. The log supplies the data that rejects each wrong cause, and the text does not state the date format.",
+  "flags": []
+}

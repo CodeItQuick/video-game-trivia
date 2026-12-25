@@ -1,0 +1,62 @@
+{
+  "questionKey": "gfBhAfZAsdvM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Fifteen site owners must each do one customization. If they succeed at the 33% rate of the study, how many fail and need a developer?",
+  "inferredObjective": "The player can turn a task completion rate into an estimate of the support work, with the correct group as the base.",
+  "inferredConcept": "To forecast demand from a success rate, apply the failure rate to the items that really face the task.",
+  "givenInformation": [
+    "30 sites exist, and 15 demo sites are deleted.",
+    "Each of the other 15 sites needs one customization by its owner.",
+    "Novices completed 33% of the customization tasks in a study.",
+    "The question tells the player to assume the same rate."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "33% of 15 customizations succeed, which is about 5. The other 10 owners do not finish and need help.",
+  "confidence": 0.96,
+  "decisiveClues": ["Each of the other 15 needs one customization by its owner next month", "completed only 33% of the last customization tasks", "If next month goes the same way"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The study rate applies to these owners.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An owner who does not complete the customization needs a developer.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The deleted sites need no customization.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two thirds of 15 customizations fail.", "assumptions": ["Each failed customization is one owner who needs help."], "contradictsScenario": false, "standing": "defensible", "reason": "The base of 15 and the failure rate of 67% both follow from the text.", "resolvedBy": "" },
+    { "answer": "B", "argument": "33% of 15 is 5.", "assumptions": ["33% is the share that needs help."], "contradictsScenario": true, "standing": "wrong", "reason": "33% is the share that completes the task, so 5 is the number of owners who succeed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two thirds of the 30 generated sites is 20.", "assumptions": ["All 30 sites need a customization."], "contradictsScenario": true, "standing": "wrong", "reason": "The 15 demo sites are deleted, so only 15 owners face the task.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The novices finished onboarding, so nearly all owners can handle a small change.", "assumptions": ["Success in onboarding predicts success in customization."], "contradictsScenario": true, "standing": "wrong", "reason": "The study shows a low completion rate for customization despite the finished onboarding.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "on Friday", "reason": "The day of the deletion changes nothing, because the customizations come next month." }
+  ],
+  "unclearPhrases": [
+    { "quote": "the last customization tasks", "developerSays": "the customization tasks at the end of the study" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the last customization tasks\" does not say last of what. The reader stops to ask if these tasks differ from the one customization of each owner.",
+      "recommendation": "Write \"completed only 33% of the customization tasks\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"on Friday\" has no effect on the count.",
+      "recommendation": "Delete \"on Friday\"."
+    }
+  ],
+  "verdict": "keep"
+}

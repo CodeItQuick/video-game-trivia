@@ -1,0 +1,61 @@
+{
+  "questionKey": "BofIsq8EYmyf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Agents in a test often left out storage behind good-looking pages. Your new dashboard shows clients that nobody entered. Which of four statements claims more than this evidence supports?",
+  "inferredObjective": "The player can tell a justified suspicion about generated software from a claim that still needs a test.",
+  "inferredConcept": "A frequent pattern and a suspicious sign justify a check, but they do not prove the fault in one case.",
+  "givenInformation": [
+    "In the test, agents often wrote only the visible pages",
+    "Fancy effects hid the missing storage",
+    "The dashboard shows twelve clients and smooth charts on its first day",
+    "The clinic entered no client and connected no records",
+    "Nobody tested the dashboard yet"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The test says 'often' and not 'always', and sample clients can be on the screen of a dashboard that also has working storage. The missing storage is thus only a suspicion.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "They often wrote only the visible pages",
+    "the clinic entered no client and connected no records yet",
+    "before anybody tests the dashboard"
+  ],
+  "assumedKnowledge": [
+    "A generated application can show sample data and still have a working database"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The clients on the screen can be sample data while storage exists.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Records of the clinic reach the dashboard only when the clinic enters or connects them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test is about other websites, so a statement about these charts goes beyond it.", "assumptions": ["A possibility needs proof from this dashboard"], "contradictsScenario": false, "standing": "wrong", "reason": "The statement says only 'can', and the test shows that effects hid missing storage.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Clients on the screen are at least a sign of storage, so the statement is too strong.", "assumptions": ["A display is evidence of stored data"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody entered these clients, so their display proves nothing about storage. The statement stays inside the facts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The team did not look for the source of the twelve clients, so it cannot exclude the records.", "assumptions": ["The records reached the agent in another way"], "contradictsScenario": true, "standing": "wrong", "reason": "The clinic entered no client and connected no records, so the statement follows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It states missing storage as a fact, although only a pattern in other projects and sample data point to it.", "assumptions": ["Nobody looked at the storage"], "contradictsScenario": false, "standing": "defensible", "reason": "The facts permit a dashboard with sample clients and with storage, so this claim is beyond them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "further", "decidedBy": "The facts of the setup: a conclusion that they do not prove goes further", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "goes further than these facts", "developerSays": "is not supported by these facts" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'goes further than these facts' is a less direct way to ask for the conclusion that the facts do not support.",
+      "recommendation": "Write 'Which conclusion about the clinic dashboard do these facts not prove?'"
+    }
+  ],
+  "verdict": "keep"
+}

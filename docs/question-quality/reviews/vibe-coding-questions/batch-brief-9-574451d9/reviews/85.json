@@ -1,0 +1,49 @@
+{
+  "questionKey": "wQ9+TOGwPvNx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Finance checks the business rules but not the SQL. Which of the four listed bugs does this PostgreSQL statement really have?",
+  "inferredObjective": "The player sees that 2 / 100 is integer division in PostgreSQL and gives 0, and reads the WHERE and SET clauses correctly to reject the other bugs.",
+  "inferredConcept": "The types of the operands decide the result of an operation, so a correct business rule can still compute a wrong value.",
+  "givenInformation": [
+    "The database is PostgreSQL.",
+    "The fee is total_cents * (2 / 100), and the rate must be 2%.",
+    "The job changes unpaid invoices with due_date before CURRENT_DATE.",
+    "The finance team confirms the rate and the terms but reads no SQL."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Both literals are integers, so 2 / 100 is 0 in PostgreSQL. Every fee is then total_cents times 0. The other three bugs do not exist in this statement.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "total_cents * (2 / 100)",
+    "PostgreSQL",
+    "due_date < CURRENT_DATE"
+  ],
+  "assumedKnowledge": [
+    "PostgreSQL truncates the division of two integers.",
+    "A comparison with NULL is not true, so WHERE drops the row.",
+    "UPDATE with SET replaces the old value."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "PostgreSQL uses integer division for two integer literals.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Date limits often have an error of one day, and the job compares with the current date.", "assumptions": ["The comparison includes today."], "contradictsScenario": true, "standing": "wrong", "reason": "The operator is < and not <=, so an invoice that is due today is not in the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The brackets make the database compute 2 / 100 first, and that integer division gives 0.", "assumptions": ["Integer literals stay integers in PostgreSQL."], "contradictsScenario": false, "standing": "defensible", "reason": "The product is 0 for every row, whatever the type of total_cents is.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A job runs again and again, and the statement has no guard against invoices that already have a fee.", "assumptions": ["The job adds the fee to an old value."], "contradictsScenario": true, "standing": "wrong", "reason": "SET computes fee_cents from total_cents and replaces the old fee, so a second run gives the same value.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The statement has no explicit check for a missing due date.", "assumptions": ["NULL counts as an early date."], "contradictsScenario": true, "standing": "wrong", "reason": "NULL < CURRENT_DATE is not true, so WHERE leaves these invoices out.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "FTnHPQ0GS7BY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the condition that differs between testers and users and to choose the test that contains it. The answers are tests that a team can run, so practical application fits. The player compares the equal phones and eyesight with the different light. This is reasoning from stated facts, and the technician at a desk stays a plausible wrong choice.",
+  "flags": []
+}

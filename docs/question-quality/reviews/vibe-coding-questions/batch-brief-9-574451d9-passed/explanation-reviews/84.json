@@ -1,0 +1,26 @@
+{
+  "explanationKey": "6osi+wrQbyPM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The approval of a subject expert covers the calculation. Faults from the way that software runs need a separate technical test.",
+    "situation": "An accountant approved the totals of a generated export on ten sample invoices. The export loads all invoices into memory, and the month-end run has two million of them.",
+    "action": "Accept the totals as checked, and run the export with a month-end volume before the release.",
+    "difference": "The task is to plan a release check, not to explain a production symptom. The deciding fact is the memory use at a large volume, not a variable that requests share.",
+    "stopsWhere": "It fails when the expert uses the running system under real conditions. A surveyor in a busy office can see the wrong plot and report the fault without knowledge of code.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"While one request waits for logRequest, another request can replace plot\" is the overlap of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "plot, logRequest, the retry and the three other cases are all displayed, and no answer is named by its position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the fault from the shared variable, through the wait, to the wrong area in the first response.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A duplicate id can seem to explain another user's plot. The text rejects it because it \"does not depend on the timing\", while a retry here is right.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so nothing can be taken for a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"also test it with parallel requests\" is a test that the player can add after an expert approves an endpoint.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The code shows the shared variable and the await, and the setup gives the symptom and the retry. The explanation only reasons from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes explain how the Express handler works. No research finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the two kinds of faults, and then says that plot \"is outside the handler, so all requests share it\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a wrong calculation and a runtime fault also tells a team to test the volume of an export that an accountant approved.", "suggestedFix": "" }
+  ]
+}

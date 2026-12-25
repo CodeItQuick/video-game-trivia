@@ -1,0 +1,26 @@
+{
+  "explanationKey": "59DmUoO7qoFH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Check the exact thing that the receiver gets, in conditions that do not supply what is missing from it.",
+    "situation": "You wrote a runbook that lets the night shift restore a database. You want to know whether it is complete. You can follow it yourself, ask the colleague who built the system, or ask a night operator with standard access who never did a restore.",
+    "action": "Give the published runbook to the night operator and do not help. You and the colleague would fill a missing step from memory or use access that the operator does not have.",
+    "difference": "The task is to check written instructions for people, not a software package. The deciding fact is the knowledge and access of the person who tries it, with no dependency or install mode.",
+    "stopsWhere": "It gives too little when users have varied environments, such as old Python versions or another operating system. One clean environment says nothing about conflicts with what they already have.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It asks for the artifact that users get and an environment that adds nothing, and ends with 'install the built artifact in a plain image'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The wheel, the templates, the teammate's laptop, the dev image and the editable install are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two faults, a missing template and an undeclared dependency, and says that they show 'only if nothing else supplies the missing part'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that an editable install finds the missing dependency, then says that it 'reads the templates from the repository', so a gap in the wheel goes unnoticed.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text rests on how packages work and mentions no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is given. The text still adds a useful limit of its own: a start does not show that each feature is correct.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a release step to do before publication.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that everything loads at startup and that both other environments have all dependencies. The faults are introduced with 'can', as possibilities.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding whose cause it could invent.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, and the second applies it to the wheel of the scenario, which can be incomplete. The preinstalled dependencies follow soon after, and nothing starts with a study or a number.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the real artifact and a neutral environment also decides who must try a runbook.", "suggestedFix": "" }
+  ]
+}

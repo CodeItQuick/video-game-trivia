@@ -1,0 +1,7 @@
+{
+  "questionKey": "Cnr1Rkgg3vSv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives name a race on a variable that all requests share, and both say that the checks of the surveyor did not show it. The setup gives symptoms, \"the area of another user's plot\" and a correct retry, and the player finds the condition that causes them. Diagnosis fits. The code shows the variable and the await, but the player must know that another request can run during the wait.",
+  "flags": []
+}

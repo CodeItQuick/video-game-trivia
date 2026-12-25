@@ -1,0 +1,26 @@
+{
+  "explanationKey": "7RekE0CMF6tz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A fresh start discards the corrections that the old version collected, so go through them and carry over each one that still applies.",
+    "situation": "A team replaces a six-year-old invoice import script with a new service. The old script has special branches, such as a skip for test accounts and a delay before one bank's file is read. The plan is to write the service from the one-page description of the import.",
+    "action": "List each special branch of the old script, find out which ones still apply, and put those into the requirements of the new service before the switch.",
+    "difference": "The task is to plan the replacement of a running system, and not to trace a fault in a query. The deciding fact is the set of undocumented branches in old code, and not the effect of a join.",
+    "stopsWhere": "It gives no advice on which old corrections are themselves wrong or cause the trouble. It also does not help when the new fault was never covered by an old correction.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An inner join keeps only rows that match in both tables, so a customer with no order disappears\" supports the dropped left join correction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the restart with a short prompt, the missing customers and the four quoted corrections, and it adds no other answer or number from outside the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains both joins: one removes the customer with no order, and the other \"keeps that customer and fills the order columns with NULL\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The NULL correction attracts a player who connects no purchases with NULL. The text answers that a NULL total is \"an empty value in a row that still exists\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. All statements are about SQL or are advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"go through the old corrections and keep each one that still applies\" at a restart.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the short prompt, the four dropped corrections and the customers with no purchase. The effects of joins, counts and groups are SQL knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the loss of good corrections in a fresh prompt. Sentence two gives the deciding mechanism for the customers with no order.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to carry over old corrections also decides how to prepare the replacement of an old import script.", "suggestedFix": "" }
+  ]
+}

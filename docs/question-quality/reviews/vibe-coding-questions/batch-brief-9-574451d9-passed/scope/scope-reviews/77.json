@@ -1,0 +1,100 @@
+{
+  "questionKey": "8q4PWR1BtQeE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who repair broken homework.",
+      "inEvidence": "106 students with GPT-4, and 103 crowdsourced participants.",
+      "standing": "match",
+      "explanation": "The repeat of the study keeps students as its participants.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "GPT-4 explanations against compiler messages, repeated with broken Java homework.",
+      "inEvidence": "GPT-4 explanations against compiler messages in six tasks.",
+      "standing": "match",
+      "explanation": "The comparison is the same. The claim does not name the language of the tasks, and the setup presents Java as the choice of the new comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Time to a program that does what the homework asks, and not the rated clarity.",
+      "inEvidence": "Perceived clarity apart from the speed of the fix, and 'objective debugging performance'.",
+      "standing": "match",
+      "explanation": "The question tests the same split between a felt gain and an objective repair. The setup itself defines a repaired program, so the end point does not depend on how the study defined a fix.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Explanations felt clearer but gave a faster repair in only one of six tasks.",
+      "inEvidence": "Clearer without a faster fix, with a win 'in 1 of 6 tasks'.",
+      "standing": "match",
+      "explanation": "Both the gain in clarity and the missing gain in speed are reported as found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Reports one study with GPT-4, students and six tasks.",
+      "inEvidence": "The same model, group and number of tasks.",
+      "standing": "match",
+      "explanation": "The setup states the limits that matter and draws no conclusion for other models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Reports a past result and asks for a measurement rule.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The firm answer follows from the stated definition of a repair, and the research result is kept as the result of one study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'A 2024 within-subjects study of 106 students with GPT-4', which compared GPT-4 explanations with compiler messages"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students found explanations clearer but were faster in only one task.",
+      "inEvidence": "A within-subjects comparison of the two kinds of message.",
+      "severity": "none",
+      "explanation": "The setup reports a result, and the design supports a comparison of effects.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Asks when to stop the timer for each repair.",
+      "inEvidence": "Results across participants.",
+      "severity": "none",
+      "explanation": "The rule for the timer predicts nothing about a single student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'In only one of six tasks'.",
+      "inEvidence": "'In 1 of 6 tasks'.",
+      "severity": "none",
+      "explanation": "The exact count is kept, including the one task with a gain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Selects an end point for a measurement.",
+      "inEvidence": "A user study of error messages.",
+      "severity": "none",
+      "explanation": "No failure of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students, GPT-4 and a new comparison.",
+      "inEvidence": "Students and GPT-4.",
+      "severity": "none",
+      "explanation": "The question asks how to measure again and does not assume that the old result holds for Java.",
+      "suggestedFix": ""
+    }
+  ]
+}

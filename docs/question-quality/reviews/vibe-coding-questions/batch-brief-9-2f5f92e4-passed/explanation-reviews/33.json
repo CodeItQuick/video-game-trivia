@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ppv07o8ZIzyR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A start is not the same as readiness. Work that depends on a service must wait for a signal that the service can do its job.",
+    "situation": "Each release causes 40 seconds of errors for customers. The deployment removes the old instances as soon as the new processes run. The new instances need 40 seconds to load a price list before they can answer.",
+    "action": "Add a check that succeeds only after the price list is loaded, and remove the old instances after that check passes.",
+    "difference": "The task is to plan the replacement of live instances without errors, not to explain a failed first start. The deciding fact is when the old instances go away, and there is no second try or hidden laptop state.",
+    "stopsWhere": "It does not help when the dependency fails later, for example a database that restarts at noon. A wait at the start is over by then, so the app must also reconnect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that depends_on 'does not wait until Postgres is ready', which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The short form, the file order, the second run and the laptop are displayed. The benchmark is clearly outside the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the gap between a started container and a ready database, and why the second run hides it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The download theory fits a new machine well, and the text answers it: 'Compose pulls the images before it starts the containers.'", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result has its own sentence that starts with 'In a 2026 benchmark' and matches the claim. The healthcheck advice is separate and does not claim a measured effect.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the seven models and the 136 tasks with their three technologies. The other parts of the boundary concern results that it does not use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete repair, a healthcheck with `condition: service_healthy`, and a test with all containers stopped.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The running database on the laptop and the successful second try are in the setup. That Postgres was already up on the second run is a conclusion from them, and the answer does not need it as a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that readiness was the largest failure stage and gives no reason why the models failed there.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The difference between started and ready comes first, followed by the short depends_on of the file. The benchmark comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The wait for readiness also decides when a release can remove its old instances.", "suggestedFix": "" }
+  ]
+}

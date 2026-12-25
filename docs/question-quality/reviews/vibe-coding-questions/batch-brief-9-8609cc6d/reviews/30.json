@@ -1,0 +1,115 @@
+{
+  "questionKey": "EtDypnoITCSA",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The price part charges one hour too many. I test the receipt part with an expected value that I build from that same wrong price. What result does the comparison give?",
+  "inferredObjective": "The player sees that a test whose expected value comes from the faulty output passes and hides the fault.",
+  "inferredConcept": "An expected value that is derived from the system under test repeats its errors, so the check cannot find them.",
+  "givenInformation": [
+    "The price is $10 an hour.",
+    "The price part charges one hour too many.",
+    "The receipt part takes this price and adds 10% tax.",
+    "The test books two hours.",
+    "The hand total starts from the price that the tool shows."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The tool shows $30 for two hours. The receipt adds $3, and the hand calculation adds $3 to the same $30, so both totals are $33 and the fault stays hidden.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "it charges one hour too many",
+    "The receipt part takes this price and adds 10% tax.",
+    "You take the price that the tool shows, add the tax by hand"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The hand total uses the price of the tool and not the correct price.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The receipt part calculates the tax correctly.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The hand total uses the correct price for two hours.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"You take the price that the tool shows\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The correct total is $22 and the receipt shows $33, so the extra hour makes a difference of $11.",
+      "assumptions": [
+        "The hand total starts from $20."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hand total starts from the shown price of $30, so the extra hour is on both sides.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The receipt part does work correctly, and two hours with tax cost $22.",
+      "assumptions": [
+        "The price part gives $20 for two hours."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The price part charges three hours, so neither total is $22.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tax on the extra hour is $1, so the tax looks like the place of the error.",
+      "assumptions": [
+        "Only the receipt includes the extra hour in its tax."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both taxes are calculated from the same $30, so both are $3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Both calculations start at $30 and add 10%, so they agree at $33.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the stated price error and from the way the test gets its expected value.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "Nobody checked it",
+      "reason": "The next words state the price error, so the missing check changes no step to the answer."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Nobody checked it\" adds nothing to the calculation, because the same sentence already says that the price is wrong.",
+      "recommendation": "Write only \"It charges one hour too many.\""
+    }
+  ],
+  "verdict": "keep"
+}

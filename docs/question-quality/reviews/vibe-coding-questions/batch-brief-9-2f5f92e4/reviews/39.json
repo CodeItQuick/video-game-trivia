@@ -1,0 +1,50 @@
+{
+  "questionKey": "adMDb+e9giJL",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "After you tidied a prompt and regenerated the endpoint, two emails that differ only in case both register. Which part of the change caused it?",
+  "inferredObjective": "The player reads a prompt diff as a change of the requirements and finds the valid rule that was deleted together with the obsolete ones.",
+  "inferredConcept": "A cleanup of a specification can silently delete a requirement that still applies",
+  "givenInformation": [
+    "The diff removes three lines and adds one",
+    "One removed line is \"Lowercase the email first.\"",
+    "The rule to reject an existing email stays",
+    "After the regeneration, addresses that differ in case can both sign up"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The diff deletes the instruction to lowercase the email. The new endpoint compares the addresses with their original case, so Ana@x.com and ana@x.com count as different.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "-Lowercase the email first.",
+    "Ana@x.com and ana@x.com can both sign up"
+  ],
+  "assumedKnowledge": [
+    "String comparison is usually case-sensitive",
+    "To lowercase an email is to normalize it"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The cleaned prompt no longer has the lowercase rule", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The regenerated check compares the emails with their case", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The status code changed in the same edit, and a client that expects 200 can send the request again.", "assumptions": ["The client treats 201 as a failure"], "contradictsScenario": true, "standing": "wrong", "reason": "A retry sends the same address, and the two addresses here differ in case.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The prompt had contradictions before, and leftovers of them make the output unreliable.", "assumptions": ["A contradiction is left after the cleanup"], "contradictsScenario": true, "standing": "wrong", "reason": "The three remaining lines agree with each other.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A check before an insert has a race, which is a common reason for duplicate accounts.", "assumptions": ["The two signups arrive at the same moment"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names a difference in case and no timing. The race also does not come from this change.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The removed line is the only one that made the two spellings equal.", "assumptions": ["The model does not add the rule by itself"], "contradictsScenario": false, "standing": "defensible", "reason": "It links the deleted line to the exact symptom.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause fits the diff and the pair of addresses that differ only in case", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

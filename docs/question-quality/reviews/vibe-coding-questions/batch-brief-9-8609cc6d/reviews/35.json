@@ -1,0 +1,56 @@
+{
+  "questionKey": "R2VYAVz+S3Mu",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An accessibility check requires a label on each picture and now forbids the label \"image\". What do you know for sure about the new labels when this check passes?",
+  "inferredObjective": "The player limits the conclusion from a green check to the exact conditions that the check tests.",
+  "inferredConcept": "A passing check proves only the rules that it encodes, and not the quality that the rules stand for.",
+  "givenInformation": [
+    "The first check required a label on each picture.",
+    "The added rule rejects the word \"image\".",
+    "The tool wrote new labels, and the check passes."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The check has two rules: a label is present, and it is not \"image\". It does not look at meaning, at the match with the painting or at duplicates.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "An automatic check passed because each picture had a label",
+    "the check now also rejects that word"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The check has no rules other than the two that the setup describes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A rule against one word does not measure the meaning of a label.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "What are the new labels probably like, now that the tool wrote them again?", "answer": "B", "removedByText": true, "resolvedBy": "The word \"prove\" in the question removes it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool had to replace the generic word, and the title of the painting is the natural replacement.", "assumptions": ["The tool used the titles."], "contradictsScenario": false, "standing": "wrong", "reason": "The check also passes with \"picture\" on each painting, so the pass does not prove it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rule was added to get useful labels, and the check is now green.", "assumptions": ["The rule measures usefulness."], "contradictsScenario": true, "standing": "wrong", "reason": "The rule rejects only one word and does not read the picture.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The old fault was one word on all twenty pictures, so a pass can look like the end of repetition.", "assumptions": ["The check compares labels with each other."], "contradictsScenario": true, "standing": "wrong", "reason": "Twenty equal labels with another word pass too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "These are exactly the two conditions of the check.", "assumptions": ["The check works as described."], "contradictsScenario": false, "standing": "defensible", "reason": "It claims no more than the two rules.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the label of each picture", "developerSays": "the alt text of each picture" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "A web developer says \"alt text\" for the text that a screen reader reads for a picture. \"label\" can briefly suggest a visible caption, although the same sentence explains it.",
+      "recommendation": "Introduce it once as \"the label (alt text) of each picture\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "gAe+QuCLYj7x",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that passing tests are evidence about the code and not about what its author can do. The setup shows both results and asks why one did not predict the other, so evidence interpretation fits. The percentages are given, so the player needs no knowledge of the study.",
+  "flags": []
+}

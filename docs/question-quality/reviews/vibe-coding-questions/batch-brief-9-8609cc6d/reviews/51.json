@@ -1,0 +1,58 @@
+{
+  "questionKey": "31/v18DLm7RP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Five versions of a hiking app compile. Why does that say little about whether saving a route works for a user?",
+  "inferredObjective": "The player can explain that a successful build does not exercise the behavior of the app, so a run on a device is still necessary.",
+  "inferredConcept": "A check only gives evidence about what it exercises: compile-time success is not runtime correctness.",
+  "givenInformation": [
+    "One AI model wrote five versions of the app.",
+    "All five versions build without an error.",
+    "A teammate wants to skip the test on a phone.",
+    "In a test of eight models, nearly all apps built and about half completed their task."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A build translates and packages the code and does not run the save feature. A runtime fault that loses a route is therefore invisible to any number of builds.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "all five build without an error",
+    "a hiker can save a route",
+    "nearly all of the apps built, and about half completed their task"
+  ],
+  "assumedKnowledge": [
+    "A build compiles and packages an app and does not run its features."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The build does not include an automated test that saves a route.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The five results are builds only, and nobody ran the app on a phone.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five is a small sample, and a rare build failure can appear in a longer series.", "assumptions": ["The doubt is about the reliability of the build."], "contradictsScenario": false, "standing": "wrong", "reason": "A thousand good builds still do not show that a route is saved, so the sample size is not the weakness.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A build on one computer can depend on local tools or files, so it can fail elsewhere.", "assumptions": ["The builds ran on one computer, which the setup does not say."], "contradictsScenario": false, "standing": "wrong", "reason": "This limits the proof that the app builds elsewhere. It does not touch the behavior of the save feature.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The build stops before any feature runs, so a fault in the save step stays hidden.", "assumptions": ["A build does not run the app."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the gap between what was checked and what the hiker needs, and the benchmark shows the same gap.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One model can repeat its own blind spot in all five versions, and another model can notice it.", "assumptions": ["A review by a second model is the missing evidence."], "contradictsScenario": false, "standing": "wrong", "reason": "Builds from two models leave the save feature just as untested, so the source of the code is not why a build is weak proof.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In a 2026 test of eight models on the same phone system, nearly all of the apps built, and about half completed their task.", "reason": "The nature of a build already decides the answer. The result only confirms it." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2026 test of eight models on the same phone system, nearly all of the apps built, and about half completed their task.\" is not necessary. It agrees with the answer, so the player does not have to weigh it, but it adds a year, a count and a platform that nothing uses.",
+      "recommendation": "Delete the sentence, or keep only \"In one benchmark, nearly all apps built, and about half completed their task.\""
+    }
+  ],
+  "verdict": "keep"
+}

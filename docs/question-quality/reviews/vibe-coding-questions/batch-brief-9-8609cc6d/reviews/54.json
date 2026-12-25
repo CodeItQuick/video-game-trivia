@@ -1,0 +1,61 @@
+{
+  "questionKey": "zqskfsV4AqgJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A colleague wants to replace a working, AI-written list with a new app. The data compares two existing lists. Which comparison tells if the replacement beats an extension of the current list?",
+  "inferredObjective": "The player can see that evidence about one difference does not support a decision between two other options, and can name the comparison that does.",
+  "inferredConcept": "To support a decision, compare the options of that decision: keep and extend, against rewrite.",
+  "givenInformation": [
+    "An AI model wrote the club's member list, and the list works.",
+    "The club wants event sign-up as well.",
+    "Nine of ten additions worked on a list that a developer wrote.",
+    "Six of ten additions worked on the model's own list.",
+    "The colleague concludes that one new app for both parts is better."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The club chooses between an extension of its present list, which the model wrote, and a new app. The trial never measured a new app, so this pair is missing.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "An AI model built the member list of a garden club, and the list works.",
+    "so one new app for both parts is the better plan"
+  ],
+  "assumedKnowledge": [
+    "Evidence for a plan must compare that plan with its real alternative."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The alternative to the new app is to add sign-up to the present list.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The club's present list is the one that the model wrote.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison must make the claim \"The model does worse on its own code\" more certain.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for support for \"this plan\", which is the new app, and not for the claim about the code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "These are the two real options of the club, and one of them has no data yet.", "assumptions": ["The club can extend its present list."], "contradictsScenario": false, "standing": "defensible", "reason": "Only this result can show that a new app is better than six good additions out of ten on the present list.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ten additions for each list are few, and a larger trial makes the gap of nine against six reliable.", "assumptions": ["The size of the gap is what the plan depends on."], "contradictsScenario": false, "standing": "wrong", "reason": "Even a certain gap between two old lists says nothing about the result of a new app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The way to request the new app affects its quality, so it must be known before the start.", "assumptions": ["The club already decided to build the new app."], "contradictsScenario": false, "standing": "wrong", "reason": "It compares two ways to do the plan, and not the plan with its alternative.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It includes the new app and uses the better of the two results as a strict baseline.", "assumptions": ["The club can use the list that the developer wrote."], "contradictsScenario": true, "standing": "wrong", "reason": "The club's list comes from the model, so additions to the developer's list are not an option of this decision.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the list of the model", "developerSays": "the model's list" },
+    { "quote": "the list of the developer", "developerSays": "the developer's list" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the list of the model\" and \"the list of the developer\" are stiff. For a moment they can mean a list that contains models or developers. The setup removes that meaning quickly.",
+      "recommendation": "Write \"the model's list\" and \"the developer's list\" in answers A, B and D."
+    }
+  ],
+  "verdict": "keep"
+}

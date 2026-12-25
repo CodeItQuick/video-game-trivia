@@ -1,0 +1,138 @@
+{
+  "questionKey": "OJFxg/zuIHqj",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two people will sell the same stock from item pages that stay open all day. Which short manual test exercises the data code in that situation?",
+  "inferredObjective": "The player designs a test that reproduces two clients with stale pages that write to one record.",
+  "inferredConcept": "Lost updates from concurrent clients that hold stale data",
+  "givenInformation": [
+    "An agent built a stock app from a long list of structure rules",
+    "In a test, agents failed more checks with such rules, and data code was the leading cause",
+    "Two employees sell the same items from tomorrow",
+    "Each keeps the item page open all day",
+    "There is time for one check of ten minutes"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both pages are open before either sale, so the second sale starts from an old count. The reload then shows if one sale was lost. This is the situation of tomorrow.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "two employees sell the same items",
+    "Each one keeps the item page open on a phone all day."
+  ],
+  "assumedKnowledge": [
+    "A page that was opened earlier can write back an old count and erase another sale"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Both employees have the page open before the other one sells",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An open page can hold an old count",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The check must examine the long list of rules, because the test blames such rules",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup names the code that reads and writes data as the leading cause, and the question also asks for the work of tomorrow"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It opens both pages first, writes from each, and then reads the stored count. It exposes a lost sale.",
+      "assumptions": [
+        "The pages stay open between the sales"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check with two open pages and two writes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It also sells from two phones and checks the stored count, so it tests reads and writes.",
+      "assumptions": [
+        "The second phone loads the item after the first sale"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The second phone loads a fresh count, so the check misses the page that stays open all day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It shows quickly that both phones read the same data.",
+      "assumptions": [
+        "A read fault is the main risk"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It makes no sale, so it does not test a write.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The app came from a list of rules, so a review against the list finds departures from it.",
+      "assumptions": [
+        "A broken structure rule predicts a wrong count"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Structure rules say nothing about the behavior of two simultaneous sellers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "In a 2026 test, agents failed more checks when such rules were added.",
+      "reason": "The two open pages and the shared items lead to the same check without the study."
+    },
+    {
+      "quote": "Faults in the code that reads and writes data were the leading cause.",
+      "reason": "The sales of tomorrow already make the stored count the risk, and each wrong answer fails on that alone."
+    },
+    {
+      "quote": " from a long list of rules for the structure of the code",
+      "reason": "It only prepares the study and answer D."
+    }
+  ],
+  "unclearPhrases": [
+    {
+      "quote": "agents failed more checks",
+      "developerSays": "the code of the agents failed more tests"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The study in \"In a 2026 test, agents failed more checks when such rules were added.\" and the sentence after it do not change the answer. The question makes the player weigh them with \"fits both the result of the 2026 test and the work of tomorrow\", but the work of tomorrow alone selects the check.",
+      "recommendation": "Remove the two study sentences and the list of rules. Ask which check fits the work of tomorrow. Let answer D compare the code with the original request."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"checks\" means automated tests in \"agents failed more checks\", and a manual trial in \"ten minutes for one check\".",
+      "recommendation": "If the study stays, write \"tests\" for the study."
+    }
+  ],
+  "verdict": "reword"
+}

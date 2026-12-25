@@ -1,0 +1,64 @@
+{
+  "questionKey": "NqdoAsl2xafG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Luis deployed a changed copy of the app from his own hosting account and sees the change at his new link. Why do the users still get the old version a day later?",
+  "inferredObjective": "The player can find out that a successful deployment went to a different place than the one that the users visit.",
+  "inferredConcept": "A deployment changes only its own target, and users stay on the target that their address points to.",
+  "givenInformation": [
+    "Rania built the app and it is online for forty walkers.",
+    "Luis changed one time in her files and deployed with his own account.",
+    "The hosting company reported success and gave him a link.",
+    "His link shows the new time.",
+    "One day later the walkers see the old time, also on phones that never opened the app."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A deployment from another account creates a second site with its own link. Nobody moved the address of the walkers, so it still serves the copy of Rania.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "with his own account",
+    "gives him a link, and there he sees the new time",
+    "also on phones that never opened the app before"
+  ],
+  "assumedKnowledge": [
+    "A deployment under another hosting account makes a separate site and does not replace the first one.",
+    "A browser cache holds only pages that the device opened before."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The live app runs in an account of Rania.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The walkers use the address that they always used and not the link of Luis.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The deployment replaced the live app, and a cache still serves the old page.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"also on phones that never opened the app before\" remove a cache on the phone." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two accounts mean two sites, and the walkers know only the first address.", "assumptions": ["The address was not moved"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the new time at the link, the old time for everybody else, and the new phones.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the local files were behind the live ones, the deployment would show old content.", "assumptions": ["The walkers see the deployment of Luis"], "contradictsScenario": true, "standing": "wrong", "reason": "His deployment shows the new time, so the age of the other files cannot explain the old time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Browsers often keep an old page after a release.", "assumptions": ["Each phone opened the app before"], "contradictsScenario": true, "standing": "wrong", "reason": "Phones with no earlier visit have no stored page and show the old time too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A hosting network can need some time before each server has the new version.", "assumptions": ["The deployment replaces the version of Rania", "The spread takes more than a day"], "contradictsScenario": true, "standing": "wrong", "reason": "The company reported success, the new version is live at its link, and a full day passed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits all observations: the other account, the working link, the full day and the new phones.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "Forty walkers use it each day.", "reason": "The number of users does not affect the diagnosis. The later sentence already introduces the walkers." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Forty walkers use it each day.\" adds a count that takes no part in the search for the cause.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

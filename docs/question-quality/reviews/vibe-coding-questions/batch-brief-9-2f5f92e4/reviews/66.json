@@ -1,0 +1,61 @@
+{
+  "questionKey": "+aiJW0eF+sdR",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The feature is for people with no programming experience, and I interviewed only developers and computer science students. How many of these interviews are with the intended audience?",
+  "inferredObjective": "The player can compare an interview sample with the target users and see that nobody in the sample belongs to them.",
+  "inferredConcept": "User research supports a product decision only when the participants belong to the group that the product is for.",
+  "givenInformation": [
+    "The mode is for people who have never programmed.",
+    "Eight interviews are with professional developers.",
+    "Two interviews are with computer science students.",
+    "A survey found different reasons for AI builders in three groups."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The target users never programmed. Professional developers and computer science students both program, so no interview covers the target group.",
+  "confidence": 0.97,
+  "decisiveClues": ["people who have never programmed", "eight professional developers and two computer science students"],
+  "assumedKnowledge": ["Computer science students write programs."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The target users have no programming experience.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two students already programmed.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Professionals can describe the product and its gaps in the most detail.", "assumptions": ["Product knowledge makes a person representative."], "contradictsScenario": true, "standing": "wrong", "reason": "Professionals are the opposite of people who never programmed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both groups have programming experience, and the target group has none.", "assumptions": ["Students of computer science program."], "contradictsScenario": false, "standing": "defensible", "reason": "The definition of the target group excludes all ten participants.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Feedback from any user of a product tells something about its next feature.", "assumptions": ["Use of the product is enough to represent the new audience."], "contradictsScenario": true, "standing": "wrong", "reason": "The new mode is for another audience, and the text does not say that all participants use the product.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students are the closest to beginners in this sample.", "assumptions": ["Little experience equals no experience."], "contradictsScenario": true, "standing": "wrong", "reason": "A beginner who studies programming is not a person who never programmed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In a survey, non-developers, novices and professionals had different reasons to use AI builders.", "reason": "The definition \"people who have never programmed\" already excludes developers and students, so the answer and each rejection stand without the survey." }
+  ],
+  "unclearPhrases": [
+    { "quote": "neither group stands for non-developers", "developerSays": "neither group represents non-developers" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The survey sentence is a study result beside the data of the setup. The player must match its three groups, with the new word \"novices\", to the interviewed groups, and then finds that \"people who have never programmed\" already decides the answer.",
+      "recommendation": "Delete the sentence that starts with \"In a survey\"."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"stands for\" is a stiff phrase here, and the question itself uses \"represent\".",
+      "recommendation": "Write \"None, because neither group represents non-developers\"."
+    }
+  ],
+  "verdict": "reword"
+}

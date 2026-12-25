@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0kKrFEgb34zW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A record cannot report the result of an event that occurs after the record is written. Get that result from a later source.",
+    "situation": "A change ticket for a database migration says \"migration successful, no customer impact\". The ticket was closed at 14:00. The migration job started at 22:00 the same day. An auditor asks you to confirm the result.",
+    "action": "Do not use the ticket as proof. Read the log of the job and the monitoring data from after 22:00.",
+    "difference": "The task is an audit answer about a production migration, not a decision to build on a commit. The deciding fact is a pair of times on a ticket, with no agent, commit or CI run.",
+    "stopsWhere": "It gives no advice when the record is newer than the check. The record can then report the result, but the principle does not say if the writer is honest or correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The entry is part of the commit, and CI tests that commit only after the push\" gives the same order as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes \"all tests pass\" from the entry and discusses the commit, CI and the integration tests, which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the answer from the order of events: the entry is in the commit, so it is older than the CI run on that commit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the words \"all tests pass\" learns that they \"cannot report the integration tests for this change\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says directly that \"No study is behind this answer\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim is attached, so no limit is necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action for the return to a project: \"read the CI result for the newest commit before you build on it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the change and the entry share a commit and that the integration tests run only in CI. The local run is only a possibility that the text sets aside.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The order of commit, push and CI is how the tools work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a record cannot contain a later result. The second says that the entry is in the commit that CI tests afterwards.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The order of record and event also decides whether a closed change ticket proves a migration that ran later.", "suggestedFix": "" }
+  ]
+}

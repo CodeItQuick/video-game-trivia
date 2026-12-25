@@ -1,0 +1,48 @@
+{
+  "questionKey": "rfCE2NVk/yFk",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Event times are right, but some events appear one day early. The affected UTC hours depend on the time zone. Which code error gives exactly those hours?",
+  "inferredObjective": "The player can derive a date-grouping error from the hours that it affects in two time zones.",
+  "inferredConcept": "A calendar day depends on the time zone, so group by the local date and not by the UTC date",
+  "givenInformation": [
+    "The local time of each event is correct",
+    "Some events are under the previous day",
+    "At UTC+4 the affected range is 20:00 to midnight UTC",
+    "At UTC+2 the range starts at 22:00 UTC"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "At UTC+4 the local day begins at 20:00 UTC, and at UTC+2 it begins at 22:00 UTC. From that hour to midnight UTC, the UTC date is one day behind the local date, which is the described error.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "shows the correct local time for every event",
+    "this affects only events from 20:00 to midnight UTC",
+    "At UTC+2, the range starts at 22:00 UTC."
+  ],
+  "assumedKnowledge": [
+    "Local time is UTC plus the offset, so the local date changes before the UTC date in zones east of UTC"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The displayed time uses the correct offset", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "UTC+4 is four hours ahead of UTC", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Daylight saving time is a frequent cause of events on the wrong day near midnight.", "assumptions": ["The offset is one hour wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "A one-hour error affects one hour near midnight, not four and two hours, and the displayed times are correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The error appears only in the evening hours of UTC, which looks like a fixed limit.", "assumptions": ["The cutoff is the same in both zones"], "contradictsScenario": true, "standing": "wrong", "reason": "One fixed hour cannot give a start at 20:00 in one zone and at 22:00 in the other.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A wrong sign moves events to an earlier day, and the size of the error grows with the offset.", "assumptions": ["The date calculation uses the wrong sign while the time calculation is right"], "contradictsScenario": true, "standing": "wrong", "reason": "At UTC+4 a date from UTC minus four hours is also one day behind for events from midnight to 04:00 UTC, but only 20:00 to midnight is affected.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The UTC date is behind the local date for exactly as many hours before midnight UTC as the offset.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It gives four hours at UTC+4, two hours at UTC+2, and correct displayed times.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

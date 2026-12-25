@@ -1,0 +1,7 @@
+{
+  "questionKey": "0V+WekyTZa4y",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to assign each wrong result to a gap in the request or to code that breaks the request. The text tests this with one fault of each kind. The answers are causes of a known result, so diagnosis fits. The player needs the case behavior of Python string comparison, which the written objective lists.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "3rpzixYqaKA2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which bad input gets through the check of the first step. The reviewer adds the mechanism, a lenient conversion that a NaN check does not catch, and the author lists the same conversion rules as required knowledge. The player works out what the function does with each input, so prediction fits. All four inputs are realistic for a recipe field, and none is excluded by its wording.",
+  "flags": []
+}

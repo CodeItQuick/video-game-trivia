@@ -1,0 +1,100 @@
+{
+  "questionKey": "NznccaldpTlH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three coding agents with different ranks on a general coding benchmark.",
+      "inEvidence": "Ten LLMs in DomainCodeBench, and coding agents such as Claude Code in KOCO-BENCH.",
+      "standing": "match",
+      "explanation": "The claim covers both models and a coding agent, so three ranked agents are an example of the systems studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The codebase uses a niche robotics framework.",
+      "inEvidence": "Specialized frameworks and 12 application domains.",
+      "standing": "match",
+      "explanation": "A niche framework is a case of 'specialized frameworks'. The claim does not list its domains, but its general statement still applies to this one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The choice rests on how each agent does on a robotics ticket, not on its general rank.",
+      "inEvidence": "General rank did not carry over to domain-specific results.",
+      "standing": "match",
+      "explanation": "Both concern performance on domain work. The use of one shared ticket is ordinary comparison logic that needs no extra finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The top-ranked agent is not assumed to be best for robotics.",
+      "inEvidence": "'top general-domain models did not consistently lead'",
+      "standing": "match",
+      "explanation": "The answer tests all three agents, which follows from a rank that does not transfer reliably.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A trial on the player's own type of work replaces the public rank.",
+      "inEvidence": "Ten LLMs and named benchmarks of 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The age and the size of the benchmarks do not change the advice, because the player measures the agents directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The best use of a budget of three runs, with no promise that the result is conclusive.",
+      "inEvidence": "Moderate grade, 'did not consistently lead'.",
+      "standing": "match",
+      "explanation": "The question asks how to spend limited runs and does not say that one ticket proves which agent is best.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026', with a score of 34.2 percent on project tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of a change is predicted.",
+      "inEvidence": "Benchmark ranks differ between general and domain tasks.",
+      "severity": "none",
+      "explanation": "The player picks a trial plan. The question does not say why ranks differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The ranks of three agents do not settle the choice.",
+      "inEvidence": "Top models did not lead consistently across domains.",
+      "severity": "none",
+      "explanation": "The question does not say that the first-ranked agent will lose. It asks for a direct test of each agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The general rank is open to doubt in robotics.",
+      "inEvidence": "'did not consistently lead'",
+      "severity": "none",
+      "explanation": "A trial of all three agents leaves room for the top agent to win, as the word 'consistently' does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No agent failed a task in the setup.",
+      "inEvidence": "Scores across many domain tasks.",
+      "severity": "none",
+      "explanation": "The benchmark finding supports a selection method and not the reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rule is applied to unnamed agents and one framework.",
+      "inEvidence": "Several LLMs, a coding agent and 12 application domains.",
+      "severity": "none",
+      "explanation": "The finding covers more than one tool and more than one domain, so this case is not a stretch from a single product.",
+      "suggestedFix": ""
+    }
+  ]
+}

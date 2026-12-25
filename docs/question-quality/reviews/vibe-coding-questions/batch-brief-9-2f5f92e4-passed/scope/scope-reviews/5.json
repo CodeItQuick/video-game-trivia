@@ -1,0 +1,97 @@
+{
+  "questionKey": "/BQTUAvmawFn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Someone who must pick between two SQL queries that an AI tool wrote.",
+      "inEvidence": "Non-programmers choosing between candidate SQL programs from Codex, and 18 users who checked LLM data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "\"An AI tool wrote two candidate queries\" is one case of \"candidate SQL programs\". The question does not claim a result for a special group of people.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The two queries run on one chosen order, and the result is compared with a list of correct net values.",
+      "inEvidence": "People chose between the outputs of candidate programs \"on chosen inputs\".",
+      "standing": "match",
+      "explanation": "Both situations have several candidates, a concrete input and a choice by output. The export makes the choice easier than in the study, and it does not change the method.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a test shows which of the two queries is correct.",
+      "inEvidence": "How often people picked the correct program from its outputs: 75 percent accuracy against expert annotators.",
+      "standing": "match",
+      "explanation": "Both are about the selection of the correct candidate from its behavior. The claim does not say that an order without a refund separates the queries, but the JOIN and the LEFT JOIN in the setup show it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A concrete input with a known result helps to identify the correct query.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\".",
+      "standing": "match",
+      "explanation": "In both, the check on a concrete input leads to a better judgment of the program.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Two short queries, at most one refund for each order, and a trusted export.",
+      "inEvidence": "A 2022 text-to-SQL study with Codex, and a 2025 study of 18 users on data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "The question stays with SQL on tabular data. The age of the models does not change which input separates the two queries.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test \"best shows\" which query is correct, out of four tests.",
+      "inEvidence": "Moderate grade, with 75 percent accuracy when people judged the outputs.",
+      "standing": "match",
+      "explanation": "The question ranks four tests and does not promise that people always judge outputs correctly. The export replaces the human judgment that caused the errors in the study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy\" is a measured accuracy, and tests \"shown visually improved detection of issues\" is a comparison of conditions with 18 users" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The chosen order shows which query is correct.",
+      "inEvidence": "A check on concrete inputs \"lets people judge programs\", and shown tests \"improved detection\".",
+      "severity": "none",
+      "explanation": "The question predicts no effect beyond what the two outputs show, and the SQL in the setup fixes those outputs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One test for one pair of queries.",
+      "inEvidence": "An accuracy of 75 percent across many choices.",
+      "severity": "none",
+      "explanation": "The question does not turn the 75 percent into a promise for this person. The comparison with the export decides the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which test best shows\" asks for the best of four options.",
+      "inEvidence": "People selected the correct program often, but not always.",
+      "severity": "none",
+      "explanation": "\"Best\" is a ranking of the tests. It does not say that such checks always succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained by a measured rate.",
+      "inEvidence": "An accuracy across a set of SQL choices.",
+      "severity": "none",
+      "explanation": "The question asks for a test and does not use the study to say why the AI tool wrote a wrong query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool that writes SQL.",
+      "inEvidence": "Codex candidates in 2022 and LLM data-wrangling scripts in 2025.",
+      "severity": "none",
+      "explanation": "The advice depends on the outputs of the two queries and not on the tool that wrote them. The question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "questionKey": "hGubibXEGw+s",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Middleware now gives each HTTP request a database handle that is limited to the tenant of the user. Which path can still read rows of both tenants?",
+  "inferredObjective": "The player can find a code path that bypasses protection in request middleware.",
+  "inferredConcept": "A control protects only the entry points that pass through it",
+  "givenInformation": [
+    "The app has two tenants and each row has a tenant_id",
+    "The middleware sets req.db to a handle for the tenant of the user",
+    "scopeTo filters each query by tenant",
+    "All routes use req.db",
+    "Nothing else changed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A cron script runs with no HTTP request, so the middleware never runs for it. It still queries with the unfiltered handle and gets the invoices of both tenants.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "app.use((req, res, next) => {",
+    "All routes now use `req.db`, and nothing else changed."
+  ],
+  "assumedKnowledge": [
+    "Express middleware runs only for HTTP requests",
+    "A cron script runs outside the request cycle",
+    "Each request has its own req object"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The cron script has no tenant filter of its own", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The cron script queries the database directly and does not call a route", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "scopeTo returns a handle for one request and does not change the shared db", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code uses one shared db, and two requests at once can overwrite shared state.", "assumptions": ["scopeTo stores the tenant in the shared db object"], "contradictsScenario": false, "standing": "wrong", "reason": "The scoped handle is stored on req, which is separate for each request, and scopeTo is said to filter each query.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The script starts from a timer and not from a request, so it has no req.db and keeps its old query.", "assumptions": ["The script was not updated"], "contradictsScenario": false, "standing": "defensible", "reason": "The text says that only the routes changed, and a cron script is not a route.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stream continues after the handler returns and reads many rows, so it looks like a special case.", "assumptions": ["The stream does not use req.db"], "contradictsScenario": true, "standing": "wrong", "reason": "It is a route, and all routes use req.db. The filter is part of the query whose rows are streamed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A link with the id of a record is the usual way to reach the data of another tenant.", "assumptions": ["The route finds the record by id only"], "contradictsScenario": true, "standing": "wrong", "reason": "The tenant comes from the signed-in user and not from the link, so the query for the other tenant finds no row.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

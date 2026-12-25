@@ -1,0 +1,7 @@
+{
+  "questionKey": "dGALSeVeCfGV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective predicts the result of a fix to a setting that two features share. The reviewer predicts which changes leak between objects made with spread. Both ask for the effect of a write to shared state, and the reviewer only names the JavaScript mechanism. The answers are end states after a stated change, so prediction fits. The player needs the behavior of a shallow copy, which the required knowledge lists, and not only the meaning of a term.",
+  "flags": []
+}

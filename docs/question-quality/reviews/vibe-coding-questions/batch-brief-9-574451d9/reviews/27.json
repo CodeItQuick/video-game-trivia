@@ -1,0 +1,48 @@
+{
+  "questionKey": "e8Gx6Nr0hmSf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Most of the UI exists on invented data, and nobody has called the real partner API yet. Which work this week best shows if the launch in four weeks is realistic?",
+  "inferredObjective": "The player tests the largest unknown of a project first, which here is the real behavior of an external API.",
+  "inferredConcept": "Reduce the largest integration risk early, with a thin slice through the real dependency.",
+  "givenInformation": [
+    "Ten of twelve screens are built.",
+    "The screens use mock JSON that the player's side wrote.",
+    "Production will use a partner's API.",
+    "The team has only read the OpenAPI file of that API.",
+    "Launch is in four weeks."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The only untested part is the partner's API. One screen with sandbox data tests access, data shape and behavior, and so shows how much integration work is left.",
+  "confidence": 0.96,
+  "decisiveClues": ["on mock JSON that you wrote", "So far, your team has only read its OpenAPI file"],
+  "assumedKnowledge": ["An API often behaves differently from its specification.", "A partner sandbox answers with the partner's own implementation."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Nobody has called the partner's API yet.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A specification file can differ from the real API in fields, errors, limits and access.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A sandbox is closer to production than anything that is generated from the file.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The launch date depends on the speed at which the remaining screens are built.", "answer": "B", "removedByText": true, "resolvedBy": "\"ten of twelve screens\" shows that the build speed is mostly known, and \"has only read its OpenAPI file\" shows the unknown part." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A typed client shows at compile time where the mock JSON and the partner's schema disagree on all screens.", "assumptions": ["The file describes the API exactly."], "contradictsScenario": false, "standing": "wrong", "reason": "It uses the same file that the team already read, so it tells nothing about access or real responses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The time for two screens gives a measured rate for the remaining UI work.", "assumptions": ["The UI is the main work that remains."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten screens already show the rate. The integration has no data at all.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One end-to-end call through a finished screen shows real access, real data and the cost to adapt a screen.", "assumptions": ["The partner offers a sandbox, as the answer says."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only task that touches the partner's own system.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All screens run against the documented schema, so every mismatch with the hand-written JSON appears at once.", "assumptions": ["The file matches the real API."], "contradictsScenario": false, "standing": "wrong", "reason": "The mock server repeats the file. It cannot show where the partner's system differs from it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How much of the unknown work before launch the task shows.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

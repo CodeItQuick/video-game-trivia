@@ -1,0 +1,7 @@
+{
+  "questionKey": "rHSrQhcdhNw8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the input that separates two readings of \"no discount\", and the reviewer wants the input where a default for an absent value differs from a default for a falsy value. Those are the same idea and the same task. The player runs each body through both lines and says what results, so prediction fits. The operators decide the answer, and the author lists them as required knowledge.",
+  "flags": []
+}

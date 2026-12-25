@@ -1,0 +1,61 @@
+{
+  "questionKey": "Lkz7UX9SSkHx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A converter page passed 60 tests by one person. Two people then used it together and got one identical size for different plots, but later each plot came out right. Which untested condition caused that?",
+  "inferredObjective": "The player can recognize a fault that depends on simultaneous users, such as shared state, from a wrong result that later disappears with the same input.",
+  "inferredConcept": "Concurrency: state shared between users gives faults that a test by one user does not show",
+  "givenInformation": [
+    "60 hand-checked plots were correct when she tested alone",
+    "At noon two colleagues entered two different plots and both saw the same size",
+    "At three the same entries gave correct sizes"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The same inputs work later, so neither the plot, the unit nor the formula is the cause. The identical size for two people at one time points to a result that the users share.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "two colleagues convert two different plots, and both see the same size",
+    "each of them enters the same plot again, and both sizes are correct"
+  ],
+  "assumedKnowledge": [
+    "A server can keep a value in one place for all users, so that one request overwrites the value of another"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The two colleagues used the page at the same time at noon", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The surveyor tested alone", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The colleagues did not send their entries at the same instant at three", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say that they enter the plots one after the other at three" }
+  ],
+  "otherReadings": [
+    { "reading": "At three, both colleagues enter one and the same plot", "answer": "D", "removedByText": true, "resolvedBy": "The words \"each of them\" and \"again\" point to the own plot of each colleague" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A change after the test makes the 60 results worthless, and a repair before three explains the recovery.", "assumptions": ["Somebody changed the formula twice on that day"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests two changes, and a wrong formula normally gives two different wrong sizes for two plots.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Old plot measures have many units, and a test by one expert easily misses one.", "assumptions": ["The colleagues entered another unit at three"], "contradictsScenario": true, "standing": "wrong", "reason": "The same plots gave correct sizes at three, so the page can read these entries.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sixty plots do not cover all shapes and sizes.", "assumptions": ["The plots of the colleagues are outside the tested range"], "contradictsScenario": true, "standing": "wrong", "reason": "The same plots were correct later, so their shape or size is not the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two users at once is the only condition that is present at noon and absent from her test.", "assumptions": ["The page keeps one result for all visitors"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the identical size and the later correct sizes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with the identical size at noon and the correct sizes at three", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "each of them enters the same plot again", "developerSays": "each of them enters their own plot again" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"each of them enters the same plot again\" comes directly after \"the same size\", so a quick reader can think that both enter one common plot.",
+      "recommendation": "Write \"each of them enters their own plot again\"."
+    }
+  ],
+  "verdict": "keep"
+}

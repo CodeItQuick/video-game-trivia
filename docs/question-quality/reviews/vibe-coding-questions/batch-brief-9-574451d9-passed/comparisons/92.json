@@ -1,0 +1,7 @@
+{
+  "questionKey": "V8TNIp9jSMi0",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author states the task in general words: find the first wrong intermediate value. The reviewer states the same trace for this case, through two proxy hops to the last entry of X-Forwarded-For. The reviewer is narrower, but the player does the same thing, and the question asks for \"the first one with a wrong value\". The player goes from the wrong tax rate back to its origin, so diagnosis fits. The header behavior is in the knowledge that the author expects, and the player must apply it and not only know a term.",
+  "flags": []
+}

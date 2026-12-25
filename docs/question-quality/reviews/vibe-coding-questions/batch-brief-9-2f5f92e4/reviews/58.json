@@ -1,0 +1,43 @@
+{
+  "questionKey": "IplhjeJDfY3M",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The test contains one expectation that disagrees with the spec. Which behavior both breaks the spec and turns this test red?",
+  "inferredObjective": "The player can compare a test with a spec and say which faults the test detects, misses or wrongly demands.",
+  "inferredConcept": "A test detects only the faults that contradict its own assertions, also when an assertion is wrong",
+  "givenInformation": [
+    "Orders of 100 euros or more ship free, and all others pay 5 euros",
+    "The test expects 5 for 99, 5 for 100 and 0 for 101",
+    "The function is refactored and the test stays"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The spec wants 0 for 101, and the test asserts 0 for 101. A fee of 5 breaks both. The fault at 100 agrees with the wrong assertion, and 101.50 is not tested.",
+  "confidence": 0.98,
+  "decisiveClues": ["orders of 100 euros or more ship free", "expect(shippingFee(101)).toBe(0);", "expect(shippingFee(100)).toBe(5);"],
+  "assumedKnowledge": ["A test checks only the inputs in its assertions"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The spec is correct, and the assertion for 100 is wrong", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each answer describes one wrong result, and the other results stay correct", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any change that makes the test fail, whether or not it breaks the spec", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a \"violation of the spec\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The order is above 100 euros, so a fee breaks the spec, and the test covers values above 100.", "assumptions": ["The assertion for 101 also covers 101.50"], "contradictsScenario": true, "standing": "wrong", "reason": "It is a violation, but no assertion uses 101.50. A function can fail there and still return 0 for 101.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Spec and assertion agree on 0 for 101, so a fee of 5 breaks both.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that meets both conditions of the question.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The boundary at 100 is the usual place for this bug, and the test has a line for it.", "assumptions": ["The assertion for 100 follows the spec"], "contradictsScenario": true, "standing": "wrong", "reason": "The assertion expects 5 for 100, so this violation passes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The test fails, because it expects 5 for 100.", "assumptions": ["The test defines the spec"], "contradictsScenario": true, "standing": "wrong", "reason": "The spec wants free shipping at 100, so this is correct behavior and no violation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

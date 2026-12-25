@@ -1,0 +1,97 @@
+{
+  "questionKey": "WShC9LPOURWX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Agents that generate websites, and one dashboard that an agent built.",
+      "inEvidence": "Agents asked to build a website, and six app builder platforms.",
+      "standing": "match",
+      "explanation": "A dashboard from an agent is one of the web products that the claim is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A fresh build shows a list of customers before any data was entered or connected.",
+      "inEvidence": "Fresh builds in which the visible frontend hides missing data processing and storage.",
+      "standing": "match",
+      "explanation": "The filled list plays the role of the surface that can \"mask missing data processing and storage\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the storage behind the page is shown to work.",
+      "inEvidence": "Whether builds had working data processing and storage, with separate frontend, backend and database tests.",
+      "standing": "match",
+      "explanation": "Both are about storage as something apart from what the page displays. That the customers are sample data follows from \"you entered no data and connected no data source\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A page that looks complete is no proof of storage.",
+      "inEvidence": "The visual side is present while the data side is missing.",
+      "standing": "match",
+      "explanation": "The gap has the same shape in both: visible frontend, uncertain backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In benchmarks, agents often generated a website frontend with no working storage\".",
+      "inEvidence": "FullStack-Bench and six platforms, with models of 2026.",
+      "standing": "match",
+      "explanation": "The setup names the source of the result as benchmarks and puts it in the past tense. Nothing extends it to later models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The storage is \"unproven\".",
+      "inEvidence": "Agents \"tend to\" generate the frontend only, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Unproven\" fits a tendency, and the answer that the storage is missing is marked as wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The facts support a limited conclusion about one dashboard.",
+      "inEvidence": "A tendency of agents to leave out storage.",
+      "severity": "none",
+      "explanation": "The question asks what the facts support and names no cause for missing storage.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The storage of this dashboard stays an open point.",
+      "inEvidence": "A frequent result across many builds.",
+      "severity": "none",
+      "explanation": "The wrong answer \"missing, because agents usually leave it out\" is the overstatement, and the question rejects it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agents \"often\" generated a frontend without working storage.",
+      "inEvidence": "Agents \"tend to generate the frontend only\".",
+      "severity": "none",
+      "explanation": "\"Often\" and \"tend to\" have the same strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the dashboard is declared.",
+      "inEvidence": "Benchmark scores for frontend, backend and database.",
+      "severity": "none",
+      "explanation": "The benchmark serves as a reason for doubt, and not as an explanation of a defect in this build.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Agents\" in benchmarks, without a claim on all agents.",
+      "inEvidence": "A benchmark of agents and six platforms.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool, and the words \"in benchmarks\" keep the statement there.",
+      "suggestedFix": ""
+    }
+  ]
+}

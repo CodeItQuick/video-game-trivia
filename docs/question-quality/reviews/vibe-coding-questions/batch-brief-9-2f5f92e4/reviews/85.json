@@ -1,0 +1,48 @@
+{
+  "questionKey": "iKdszPXGmPwG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I review late-fee code with a ticket of one line, and the people who know the agreed terms are absent. Which mistake am I least able to notice by reading the code?",
+  "inferredObjective": "The player can separate faults that a code review shows from faults that only a comparison with the business requirement shows.",
+  "inferredConcept": "A review can only find a deviation from a requirement that the reviewer knows.",
+  "givenInformation": [
+    "The ticket gives no rate and no terms.",
+    "The reviewer reads every line.",
+    "The finance team knows the negotiated terms and does not take part."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The right rate is in neither the ticket nor the code, and the people who know it are absent. A wrong rate looks like any valid constant. The other three faults are visible in the code or contradict the ticket.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Your ticket says only \"Charge late fees on overdue invoices\"",
+    "The finance team negotiated the terms with customers and isn't on the review"
+  ],
+  "assumedKnowledge": [
+    "A reviewer can find logic faults in the code, but cannot check a business value without its source."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The reviewer does not know the negotiated rate.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A careful developer can see a wrong comparison, a double addition and an unguarded null in code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code is correct as code. Only a person with the contract can say that the number is wrong.", "assumptions": ["Nobody gave the reviewer the terms."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault for which the reviewer has no source to compare with.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A wrong operator is one character, and reviewers often read past such a boundary fault.", "assumptions": ["The reviewer does not compare the condition with the ticket."], "contradictsScenario": true, "standing": "wrong", "reason": "The ticket says \"overdue\", so the reviewer has the rule that this comparison breaks, and reads every line.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A repeated fee can come from the structure of a loop, which is harder to see than a single wrong line.", "assumptions": ["The reviewer does not trace the loop."], "contradictsScenario": true, "standing": "wrong", "reason": "The double addition is in the code, and no business knowledge is necessary to see that it is wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A missing check is an omission, and reviewers find it harder to see code that is not there.", "assumptions": ["The reviewer does not think of unpaid invoices."], "contradictsScenario": false, "standing": "wrong", "reason": "An overdue invoice often has no payment date, so a developer expects this case. The knowledge to find it is available, but the correct rate is not.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "If the reviewer has the information that is necessary to see the fault. The setup says which information is absent.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

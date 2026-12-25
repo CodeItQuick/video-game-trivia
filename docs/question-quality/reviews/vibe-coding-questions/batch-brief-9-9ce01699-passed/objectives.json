@@ -1,0 +1,58 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "setup": "An AI agent wrote these four database changes, and all four pass their tests. You have time to check one of them again, so you choose the change whose fault is the hardest to undo.\n```sql\nCREATE VIEW overdue AS\n  SELECT * FROM invoices\n  WHERE due_date < CURRENT_DATE;\n\nUPDATE invoices SET total = subtotal + tax;\n\nALTER TABLE invoices ADD COLUMN total_cents INT;\nUPDATE invoices SET total_cents = ROUND(total * 100);\n\nCREATE INDEX invoices_due ON invoices (due_date);\n```",
+      "question": "Which change do you check again?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The change that adds total_cents"
+        },
+        {
+          "label": "B",
+          "text": "The change that sets total"
+        },
+        {
+          "label": "C",
+          "text": "The change that adds overdue"
+        },
+        {
+          "label": "D",
+          "text": "The change that adds invoices_due"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose which generated database change to check again, by what a fault destroys.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an UPDATE overwrites the old value of a column, and a rollback of the code does not restore it",
+          "a view stores no rows of its own",
+          "a column that is calculated from another stored column can be calculated again",
+          "an index holds a copy of column values, and a dropped index removes no row"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read SQL changes and tell a change that overwrites existing data from changes that only add an object that can be dropped.",
+        "inferredConcept": "Spend limited review time on the irreversible change: an operation that destroys original data needs more care than one that adds something derived.",
+        "selectedReason": "The UPDATE has no WHERE clause and replaces the stored total of every invoice. If the formula is wrong, for example because some totals held a discount, the old values are gone and only a backup returns them. The view, the index and the new column can each be dropped with no loss of original data.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "the change whose fault is the hardest to undo",
+          "UPDATE invoices SET total = subtotal + tax;",
+          "ALTER TABLE invoices ADD COLUMN total_cents INT;"
+        ],
+        "assumedKnowledge": [
+          "An UPDATE replaces the stored values, and the table keeps no copy of the old ones after the commit.",
+          "A view and an index hold no original data, so DROP removes them safely.",
+          "A new column that is computed from another column can be dropped or computed again."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

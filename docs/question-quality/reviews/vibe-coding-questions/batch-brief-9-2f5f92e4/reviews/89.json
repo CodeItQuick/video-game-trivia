@@ -1,0 +1,50 @@
+{
+  "questionKey": "kHKMYha0rCJy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The query averages order totals after a join with shipments, and costly orders have more shipments. Is the result above, below or the same as the real average for each order?",
+  "inferredObjective": "The player can predict how a one-to-many join repeats rows and in which direction this moves an average.",
+  "inferredConcept": "A one-to-many join changes the unit of an aggregate, so entities with more matches get more weight.",
+  "givenInformation": [
+    "The query joins orders with shipments and averages o.total.",
+    "The most expensive orders have three shipments each.",
+    "Every other order has one shipment."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The join gives one row for each shipment. The most expensive orders count three times and the others once, so the average moves up.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "JOIN shipments s ON s.order_id = o.id",
+    "The most expensive orders have three shipments each",
+    "All other orders have one"
+  ],
+  "assumedKnowledge": [
+    "A join returns one row for each matching pair.",
+    "AVG counts every row, also a repeated one."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Each order has at least one shipment, so the join drops no order.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AVG without DISTINCT includes repeated rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The repeated rows are the same order, and an aggregate treats them as one value.", "assumptions": ["AVG removes duplicates."], "contradictsScenario": true, "standing": "wrong", "reason": "AVG removes duplicates only with DISTINCT, and the query does not have it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The join gives more rows than orders, and a larger divisor makes an average smaller.", "assumptions": ["The sum does not change."], "contradictsScenario": true, "standing": "wrong", "reason": "Each extra row also adds its total to the sum. The added totals are the highest ones, so the average rises.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The high totals appear three times and the low ones once, so the weighted average is above the real one.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the behavior of the join and from which orders have more shipments.", "resolvedBy": "" },
+    { "answer": "D", "argument": "No row has an invented amount, so the average uses only correct data.", "assumptions": ["Correct values in each row give a correct average."], "contradictsScenario": true, "standing": "wrong", "reason": "The values are real, but some appear three times, which changes their weight.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "compare with", "decidedBy": "The average with one row for each order, which \"true average order value\" states.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

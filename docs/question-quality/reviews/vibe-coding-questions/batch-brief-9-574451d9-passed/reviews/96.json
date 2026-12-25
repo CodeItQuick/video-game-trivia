@@ -1,0 +1,58 @@
+{
+  "questionKey": "bbMI2G6JII0f",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent writes \"all tests pass\" in a file that is part of the same commit as the code, but some tests run only in CI after a commit. What can you conclude for certain?",
+  "inferredObjective": "The player can see that a note inside a commit was written before CI ran on that commit, so it cannot report that CI result.",
+  "inferredConcept": "A claim cannot be evidence for an event that happens after the claim was written.",
+  "givenInformation": [
+    "The agent commits the change and its progress entry together.",
+    "The integration tests run only in CI.",
+    "The entry says that the retry logic is done and all tests pass."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "CI needs the commit before it can test it, and the entry is already in that commit. So the code was committed before CI tested it, and the claim cannot cover the integration tests.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "commits each change together with its entry in progress.md",
+    "The integration tests run only in CI."
+  ],
+  "assumedKnowledge": [
+    "CI runs on a commit after the commit exists."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "CI tests committed code only.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The retry logic is in the same commit as the entry.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the claim \"all tests pass\" is worth as a report of CI.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"commits each change together with its entry\" put the claim before the CI run." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The entry says that all tests pass, and the integration tests run only in CI, so CI must be green.", "assumptions": ["The agent wrote the entry after the CI run on this commit"], "contradictsScenario": true, "standing": "wrong", "reason": "The entry is part of the commit, so it existed before CI could test that commit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Code and note enter the repository in one commit, and CI starts from that commit.", "assumptions": ["CI runs after a commit"], "contradictsScenario": false, "standing": "defensible", "reason": "The order follows from the workflow and holds whether the claim is true or not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The word \"done\" beside \"all tests pass\" can close a series of failures and repairs.", "assumptions": ["An earlier CI run of the retry logic failed"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the entry mentions a failure or a repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The latest CI result that the agent could see is the one for the previous commit, so the claim can refer to it.", "assumptions": ["The agent read that result"], "contradictsScenario": false, "standing": "wrong", "reason": "It is possible, but the entry does not prove it, and the previous commit does not contain this change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "What does this entry prove about the retry logic?", "developerSays": "What do you know for certain about the retry logic?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What does this entry prove\" points at the words of the entry, and these prove nothing. The correct answer follows from the commit workflow, so the player looks for an answer such as \"nothing\" and reads the question again.",
+      "recommendation": "Ask \"What do you know for certain about the retry logic?\""
+    }
+  ],
+  "verdict": "keep"
+}

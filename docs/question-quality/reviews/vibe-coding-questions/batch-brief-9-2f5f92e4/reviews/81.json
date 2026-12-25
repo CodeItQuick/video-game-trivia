@@ -1,0 +1,54 @@
+{
+  "questionKey": "dL5R2PLpW4PS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "My host gets more expensive on Friday, and moving away takes a week. At which point of the move does ending the old subscription cost me the least in total?",
+  "inferredObjective": "The player can order a hosting cutover so that the old host stays up until the new one carries the live traffic, and can see that a small subscription fee is less than the cost of an outage.",
+  "inferredConcept": "Keep the old system running until its replacement is proven under real use, because overlap costs less than an outage.",
+  "givenInformation": [
+    "The platform hosts the app and will cost $90 a month from Friday.",
+    "Code and data can be exported.",
+    "The app has never run on another host.",
+    "Migration takes a week.",
+    "Downtime costs $300 a day."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "One day of downtime costs more than three months of the platform. Any cancellation before the new host serves users causes downtime, so the overlap is the cheap choice.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "its price rises to $90 a month",
+    "the app has never run elsewhere",
+    "Migration takes a week, and downtime costs $300 a day"
+  ],
+  "assumedKnowledge": [
+    "Cancelling a hosting platform takes the app offline.",
+    "A successful build does not prove that an app runs correctly in production."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Downtime costs far more per day than the platform costs per month.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app goes offline when the platform is cancelled.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Cheapest means the lowest platform bill only, so the player avoids the new price.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"downtime costs $300 a day\" put the outage into the total cost." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Writes during a migration can be lost, and a cancelled platform accepts no writes, so the exported data stays consistent.", "assumptions": ["An outage of a week is acceptable."], "contradictsScenario": true, "standing": "wrong", "reason": "It takes the app down for the week of migration, about $2,100. A write freeze does not need a cancellation.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The old host covers users until the new host does. The extra cost is at most a month of $90.", "assumptions": ["The new host carries the live traffic before the cancellation."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed moment with no gap in service, and the overlap costs less than one day of downtime.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The export holds everything that you need, and a cancellation before Friday avoids the higher price.", "assumptions": ["The app can run elsewhere at once."], "contradictsScenario": true, "standing": "wrong", "reason": "The migration still takes a week, so the saving of $90 costs days of downtime at $300.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A build on the new host shows that the code is portable, so the rest is only a switch of DNS.", "assumptions": ["A build proves that the app works with its data and traffic."], "contradictsScenario": true, "standing": "wrong", "reason": "The app never ran elsewhere, and a build does not test runtime services, data or traffic. Users still depend on the old host.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "cheapest", "decidedBy": "The total of the platform fee and the downtime cost, both given in dollars.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

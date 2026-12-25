@@ -1,0 +1,100 @@
+{
+  "questionKey": "2zIEYwmPk08I",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A coding agent that gets feature requests for an existing repository.",
+      "inEvidence": "Two agent frameworks with four leading models on feature implementation in existing repositories.",
+      "standing": "match",
+      "explanation": "The type of system and the type of work are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ten independent requests that are \"similar\" to those of the benchmark.",
+      "inEvidence": "Pure natural-language requests in an existing repository.",
+      "standing": "match",
+      "explanation": "The setup says that the benchmark requests are similar, and it makes the match with the benchmark a condition. The hours are details of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "About 30 percent success, so about seven of ten attempts fail and need two more hours each.",
+      "inEvidence": "\"Succeeded on 29.94 percent of tasks\".",
+      "standing": "match",
+      "explanation": "The measure is success for each task in both. The budget is 10 hours plus 7 times 2 hours, with the cost of a failure given by the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most attempts fail, so the budget must be larger than ten hours.",
+      "inEvidence": "The work \"is hard\", with success below one third.",
+      "standing": "match",
+      "explanation": "The low success rate raises the budget in the right direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names \"the best agent\" in \"a benchmark\".",
+      "inEvidence": "Best pairing only, models of 2025.",
+      "standing": "match",
+      "explanation": "The question keeps the limit that this is the best result. The year is missing, but \"if your agent matches the benchmark\" stops a player from a direct transfer to a newer agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 24 hours\", \"if your agent matches the benchmark\".",
+      "inEvidence": "Moderate grade, one benchmark.",
+      "standing": "match",
+      "explanation": "The answer is an approximate budget under a stated condition.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Failed attempts add hours.",
+      "inEvidence": "A success rate.",
+      "severity": "none",
+      "explanation": "The extra hours are a premise of the setup and not an effect assigned to the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A budget for one set of ten requests.",
+      "inEvidence": "A rate over the tasks of a benchmark.",
+      "severity": "none",
+      "explanation": "A budget is an expected value, and both \"about\" and the \"if\" clause keep it from a promise for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Plans for about seven failures in ten.",
+      "inEvidence": "About 70 percent of tasks failed for the best pairing.",
+      "severity": "none",
+      "explanation": "The rate stays a rate. No single request is said to fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for a time budget.",
+      "inEvidence": "Benchmark success rate.",
+      "severity": "none",
+      "explanation": "The question does not ask why an attempt failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the rate to \"your agent\" on a condition.",
+      "inEvidence": "Eight or fewer pairings of 2025.",
+      "severity": "none",
+      "explanation": "The player accepts the rate for the calculation only, because the question says \"if your agent matches the benchmark\".",
+      "suggestedFix": ""
+    }
+  ]
+}

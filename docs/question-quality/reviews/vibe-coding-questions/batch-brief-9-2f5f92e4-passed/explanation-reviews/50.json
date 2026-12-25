@@ -1,0 +1,26 @@
+{
+  "explanationKey": "A1T2Yf/aa2Jy",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Two correct statements from different owners can cause a fault in combination. Somebody must follow one case through both to find the decision that nobody made.",
+    "situation": "Operations deletes logs after 30 days. Compliance exports logs for the auditor at the end of each quarter. Both rules are approved, and you must configure the logging of a new service.",
+    "action": "Follow one log line from the first week of a quarter through both rules. It is deleted before the export, so ask the two owners who keeps it until then.",
+    "difference": "The task is to configure retention before a fault occurs, and not to diagnose duplicates. The deciding fact is that 30 days is shorter than a quarter, and no retry or repeated write is involved.",
+    "stopsWhere": "When one of the statements is false, a trace of the combination starts from a wrong fact. That case needs a check of the statement itself.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Neither team decided how the backend recognizes that retry\" names the marked missing decision.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the timeout, the retry, the POST and the notes of two teams, and it discusses each displayed answer by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The backend can create the order before the timeout, so the retry is a second POST that creates a second order unless the backend recognizes it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"One retry is enough for a duplicate, so a lower limit only makes duplicates rarer\" tells the player why the number of retries is not the cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result, only reasoning about requests and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"trace one failed request through both before you prompt the agent\" is a step that the player can add to the preparation of notes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both notes and the duplicate orders are in the setup. That a server can finish after a client timeout is general knowledge, and it is stated as a possibility.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so no finding gets an unsupported cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea and points to the two notes as facts that are each true. Sentence two gives the decisive point about the timeout, that it shows only a missing response.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To follow one item through two correct rules finds the gap between log deletion and a quarterly export.", "suggestedFix": "" }
+  ]
+}

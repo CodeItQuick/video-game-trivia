@@ -1,0 +1,56 @@
+{
+  "questionKey": "qJmvtdAKHxEy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The expensive version was scored after three correction rounds, and the cheap one after its first answer. Which missing measurement puts both on equal terms?",
+  "inferredObjective": "The player can find the uncontrolled difference in a comparison of two tools and name the measurement that removes it.",
+  "inferredConcept": "Controlled comparison: give each candidate the same task, the same effort and the same checks",
+  "givenInformation": [
+    "The team takes the cheap version if it does about as well",
+    "The expensive version passed nine of ten checks after three rounds of corrections",
+    "The cheap version got the same first request and passed six of the same checks with its first answer"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Task, request and checks are equal already. Only the number of correction rounds is different, so the cheap version needs the same three rounds before its score is compared.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "After three rounds of corrections, it passed nine of ten checks.",
+    "Its first answer passed six of the same checks."
+  ],
+  "assumedKnowledge": [
+    "A fair comparison changes one factor only"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The correction rounds are the only difference in the treatment of the two versions", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Correction rounds usually raise the score", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten checks are few, and more checks give a more reliable score.", "assumptions": ["The cheap version gets the same additional checks"], "contradictsScenario": false, "standing": "wrong", "reason": "More data for one side only leaves the difference in rounds and adds a new difference in checks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One page is a small sample, and a second page shows if the result holds.", "assumptions": ["The expensive version builds the second page too"], "contradictsScenario": false, "standing": "wrong", "reason": "The expensive version has no score on that page, so nothing equal exists to compare with.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A public ranking tests both versions under one set of conditions.", "assumptions": ["The tasks of the ranking are like the order page"], "contradictsScenario": false, "standing": "wrong", "reason": "It does not repair the unequal rounds of this comparison, and its tasks are not the work of the team.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both versions then have the same request, rounds and checks.", "assumptions": ["The corrections are of a similar kind"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one difference that the setup shows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": ", and a different model writes the code in each one", "reason": "The words \"an expensive and a cheap version\" are enough for the comparison" }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \", and a different model writes the code in each one\" explains why the versions differ, and no answer depends on it.",
+      "recommendation": "Delete the clause."
+    }
+  ],
+  "verdict": "keep"
+}

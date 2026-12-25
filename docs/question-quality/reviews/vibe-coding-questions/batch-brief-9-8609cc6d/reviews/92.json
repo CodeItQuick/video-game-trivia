@@ -1,0 +1,50 @@
+{
+  "questionKey": "pVOWvEk3y5Ap",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A grant calculator sometimes applies the wrong rate. Which intermediate value lets an ordinary applicant see that the result is wrong?",
+  "inferredObjective": "The player can locate the faulty step of a pipeline and show the intermediate value that the user can judge.",
+  "inferredConcept": "Show the intermediate result that the user can verify from personal knowledge.",
+  "givenInformation": [
+    "The page goes from postcode to region, from region to rate, and from rate to grant.",
+    "Some grants had the wrong rate.",
+    "The table was correct, and the row matched the region that the page found.",
+    "Applicants do not know the rates or the formula.",
+    "There is space for one line."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The table and the row lookup are correct, so the step from postcode to region is wrong. An applicant knows the region of her home, so she sees a wrong one.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The table was correct, and the page took the right row for each region that it found.",
+    "Applicants do not know the rates or the formula."
+  ],
+  "assumedKnowledge": [
+    "People know the region in which they live."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The fault is in the step from postcode to region.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup clears the table and the row lookup." },
+    { "text": "An applicant recognizes a wrong region for her own address.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is the wrong rate, so the line must show the rate.", "answer": "D", "removedByText": true, "resolvedBy": "The sentence \"Applicants do not know the rates or the formula.\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The amount before the rate lets an applicant see how much the rate changed it.", "assumptions": ["The applicant knows which change is correct."], "contradictsScenario": true, "standing": "wrong", "reason": "The amount comes before the faulty value has an effect, and the applicant does not know the formula.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The region is the value that went wrong, and each applicant can compare it with her address.", "assumptions": ["Applicants know their region."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only wrong value in the chain that an applicant can judge.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Applicants know their income and family size, so they can find an input error.", "assumptions": ["The fault is in these inputs."], "contradictsScenario": true, "standing": "wrong", "reason": "The fault is the rate. These inputs stay correct when the region is wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The rate is the value that was wrong, so the page must show it.", "assumptions": ["Applicants can tell a wrong rate from a right one."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that applicants do not know the rates.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

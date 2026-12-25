@@ -1,0 +1,60 @@
+{
+  "questionKey": "kpQzvARnSZjq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The office worker confirmed that the data matches each described step of a query. Which error is still possible, because the steps themselves do not match her request?",
+  "inferredObjective": "The player can separate the check that a query does what its description says from the check that the description matches the request.",
+  "inferredConcept": "Verification against validation: a correct execution of the wrong specification still gives a wrong result",
+  "givenInformation": [
+    "Each member owes the fee this year",
+    "She wants all members who did not pay yet",
+    "Step 1 keeps only members who joined before this year",
+    "Step 2 keeps those with no payment this year",
+    "All kept and removed rows agree with the steps"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Step 1 removes everybody who joined this year, although each member owes the fee. The rows agree with that step, so her check does not show the fault.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Each member of a rowing club owes a fee this year.",
+    "Keep the members who joined before this year.",
+    "She compares each row with the sentence, and all rows agree."
+  ],
+  "assumedKnowledge": [
+    "A generated query can add a condition that the request does not contain"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "New members owe the fee too", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Her comparison of the rows is without errors", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The payment data itself is complete", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first step drops new members before anybody looks at their payments.", "assumptions": ["At least one new member did not pay"], "contradictsScenario": false, "standing": "defensible", "reason": "The step conflicts with the request, and a check of rows against the step does not find that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two filters in sequence can remove too many people.", "assumptions": ["A row was removed against the text of a step"], "contradictsScenario": true, "standing": "wrong", "reason": "Both steps keep these members, and she saw that all kept and removed rows agree.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A payment that nobody recorded leaves a paid member on the list.", "assumptions": ["The payment data has gaps"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests gaps in the data, and step 2 removes each member with a recorded payment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The steps speak of the date of entry, so an error with new members is plausible.", "assumptions": ["Step 1 kept a new member"], "contradictsScenario": true, "standing": "wrong", "reason": "Step 1 removes new members, and she checked this with the dates. A new member who did not pay also belongs on the list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "She compares each row with the sentence", "developerSays": "She checks each row against the text of its step" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"She compares each row with the sentence\" uses \"the sentence\" for a thing that the setup calls a step. A quick reader can think of her request to the AI for a moment.",
+      "recommendation": "Write \"She checks each row against the text of its step, and all rows agree\"."
+    }
+  ],
+  "verdict": "keep"
+}

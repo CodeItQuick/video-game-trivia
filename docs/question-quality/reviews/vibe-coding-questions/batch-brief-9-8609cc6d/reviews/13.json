@@ -1,0 +1,61 @@
+{
+  "questionKey": "ayQaoNskA4rf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test found that models do worse with Chinese instructions. Your Chinese request and its English translation both give a page with the same wrong price for helpers. Which statement agrees with both observations?",
+  "inferredObjective": "The player can separate an effect of the prompt language from an error that comes from a requirement missing in the prompt.",
+  "inferredConcept": "When a fault stays after one factor changes, look for the cause in what both cases share, here an omitted requirement.",
+  "givenInformation": [
+    "In a 2024 test, nine models solved fewer tasks with Chinese instructions than with English ones",
+    "The request lists prices for adults, children and dogs",
+    "Helpers travel free, and you did not know the Chinese word for them",
+    "An exact English translation gives a second page",
+    "Both pages charge helpers the full price, and the other prices are correct"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The test shows that language can matter. The helper price is wrong in both languages because neither request mentions helpers, so a sentence about them is the fix.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Your request lists the prices for adults, children and dogs.",
+    "An exact English translation of your request gives a second page.",
+    "Both pages charge helpers the full price, and all other prices are correct."
+  ],
+  "assumedKnowledge": [
+    "An AI tool cannot know a business rule that the request does not state"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The request does not mention the free travel of helpers.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The free travel is a rule of this ferry that a model does not know by itself.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "An English request also gives you the word for helpers, so it corrects the price.", "answer": "B", "removedByText": true, "resolvedBy": "The words 'An exact English translation of your request' keep the gap, and the second page has the same wrong price." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model with ferry knowledge can know that helpers often travel free and add the rule.", "assumptions": ["Free travel for helpers is the same on each ferry"], "contradictsScenario": false, "standing": "wrong", "reason": "Prices are a choice of the operator. The request lists the other prices and leaves this one out, so the missing sentence is the direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The test shows better results in English, so an English request is the safer choice.", "assumptions": ["The English request gives the correct helper price"], "contradictsScenario": true, "standing": "wrong", "reason": "The English translation gave the same wrong price.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It accepts the language effect of the test and names the gap that both requests share.", "assumptions": ["Neither request mentions helpers"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one statement that agrees with the test, the two pages and the content of the request.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The two ferry pages have the same prices, so the language made no difference.", "assumptions": ["Two pages tell more than the test"], "contradictsScenario": true, "standing": "wrong", "reason": "The test found a difference between the languages, and the missing words in the request caused the error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "nine", "reason": "The number of models has no part in the reasoning." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The count in 'nine AI models for code' does not help to accept or reject an answer.",
+      "recommendation": "Write 'AI models for code'."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,45 @@
+{
+  "questionKey": "wldOuE/+9uEn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I have a schema change that adds a required column, the code that fills it, and an unrelated export. How do I divide them over daily deploys so that orders never fail and each deploy contains as little as possible?",
+  "inferredObjective": "The player can find which changes depend on each other and must ship together, and separate the independent change.",
+  "inferredConcept": "Make each release as small as possible, but keep changes together when either one alone breaks the system.",
+  "givenInformation": [
+    "The migration adds region, fills existing rows and sets NOT NULL with no default.",
+    "The new INSERT sets region on new orders.",
+    "The export reads customers and is separate from orders.",
+    "There is one deploy each day, and the app is stopped while the database migrates."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "With only the migration live, the old INSERT gives no region and violates NOT NULL for a day. With only the new INSERT live, the column does not exist. So these two ship together, and the independent export ships later to keep each deploy small.",
+  "confidence": 0.97,
+  "decisiveClues": ["ALTER COLUMN region SET NOT NULL;", "an INSERT that sets region on new orders", "Each deploy stops the app, migrates the database and starts the new code.", "You deploy once a day."],
+  "assumedKnowledge": ["An INSERT that omits a NOT NULL column without a default fails.", "An INSERT that names a column that does not exist fails.", "Smaller deploys leave fewer possible causes of a failure."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "Each step of a plan is a separate daily deploy.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The present INSERT does not set region.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The export does not need the region column.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three separate deploys leave one suspect each, and the schema goes before the code as usual.", "assumptions": ["The old code still works after the migration."], "contradictsScenario": true, "standing": "wrong", "reason": "The column is NOT NULL with no default, so orders from the old INSERT fail until the next daily deploy.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The dependent changes go live in one stop of the app, and the export stays separate.", "assumptions": ["The app takes no orders between the migration and the new code."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the smallest division in which orders work after every deploy.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One deploy keeps the schema and the code consistent, so orders work.", "assumptions": ["The number of changes in a deploy is not important."], "contradictsScenario": true, "standing": "wrong", "reason": "Orders work, but the unrelated export adds a suspect, and the question asks for the fewest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Code that already writes the value satisfies the NOT NULL rule when it arrives.", "assumptions": ["The INSERT accepts a column that is not there yet."], "contradictsScenario": true, "standing": "wrong", "reason": "The INSERT names a column that does not exist before the migration, so every order fails.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "fewest", "decidedBy": "The number of changes in one deploy, among the plans that keep orders working.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

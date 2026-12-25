@@ -1,0 +1,26 @@
+{
+  "explanationKey": "srWeOBL/lBSk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When a repair is stuck and the deadline is near, meet the real need with a smaller goal that does not touch the failing part.",
+    "situation": "A sales demonstration starts tomorrow morning. Sign-in through the customer's identity provider still fails after four repairs. The customer asked to see only the reporting screens, and the app also has local test accounts.",
+    "action": "Show the reporting screens with a local test account tomorrow, and repair the sign-in after the demonstration.",
+    "difference": "The task is to prepare a demonstration, and not to produce data from a large table. The deciding fact is that the audience does not need the external sign-in, and not where the memory runs out.",
+    "stopsWhere": "It gives no way out when the failing part is the thing that must be delivered, such as a demonstration of the sign-in itself. No smaller goal then avoids it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With GROUP BY in SQL, the database does the counting and returns only one row per month\" supports the grouping in SQL.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the log line, the query, toCsvLine, the orders array and the need for tonight, which the player sees in the setup and the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It locates the failure at the load of every order, and says that the grouped query returns only a few rows, so the load does not occur.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The text accepts that reduce() is \"also a smaller goal\", and then says that \"it needs the full orders array first\", which is the step that fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It refers to no study. The conclusions come from the displayed code.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty evidence list, no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to choose a smaller goal near a deadline and to \"find the last line that ran before you ask for another fix\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing log, the memory failure, the deadline and the monthly numbers are all in the setup. The place of the failure is a conclusion from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the failure of this program, and no research finding needs one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the smaller goal that avoids the failing part, and the next sentence gives the log line that never prints.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of a smaller goal without the failing part also decides how to save a demonstration with a broken sign-in.", "suggestedFix": "" }
+  ]
+}

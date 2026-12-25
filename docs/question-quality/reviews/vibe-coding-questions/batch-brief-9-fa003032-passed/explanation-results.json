@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "explanationKey": "Hxejyb55hmwq",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A decision that is fixed in stored code or data repeats for the same input, whoever wrote it. A decision that a model makes at run time can change when the model changes.",
+        "situation": "A lender must show an auditor next year that the same loan application gets the same result. The team has two designs. In one, a model drafts a rule table that people review and commit. In the other, a model reads each application and decides. The vendor retires its models every few months.",
+        "action": "Choose the committed rule table, because its result does not depend on the model that is available at the audit. Review the rules one time, because a stored rule can be wrong.",
+        "difference": "The task is to choose a design for repeatable business decisions, not to predict which release check changes. The deciding fact is the duty to reproduce an old decision after the vendor retires the model, not a switch of agents on an unchanged page.",
+        "stopsWhere": "The principle gives no advice when the input has no stable expected result, such as whether a new page layout is clear to users. No stored value can express that judgment, so a person or a model must judge at run time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

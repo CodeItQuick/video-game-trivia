@@ -1,0 +1,7 @@
+{
+  "questionKey": "Zl2yuskAu3qy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author describes the failure by its context, a service that already ran on the old machine. The reviewer describes its mechanism, a started container that is not ready. The question joins the two: 'Which fault did your laptop hide?' has the readiness gap as its answer, so the concept is one. The answers are causes of a failed start, so diagnosis fits. The second try and the behavior of Compose separate the causes.",
+  "flags": []
+}

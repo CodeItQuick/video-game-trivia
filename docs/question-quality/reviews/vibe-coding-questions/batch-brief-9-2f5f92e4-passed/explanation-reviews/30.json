@@ -1,0 +1,26 @@
+{
+  "explanationKey": "K03avYpe4mmu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A comparison cannot show an error that both sides contain. The reference must come from an independent source.",
+    "situation": "An operator copies a backup to a new disk. She then computes a checksum of the copy, saves it, and later compares the copy with that checksum. They match, and she wants to delete the original.",
+    "action": "Do not delete the original. Compute the checksum from the original file and compare the copy with that, because the saved one contains any copy error.",
+    "difference": "The task is to approve a deletion after a copy, not to predict the output of a unit test. The deciding fact is the file from which the checksum was made, with no function or price.",
+    "stopsWhere": "It gives no advice when no independent reference exists, such as output of a new simulation with no known result. The player then needs another kind of check, for example a property that must hold.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states the marked result directly: 'Both sides are 35, so the test is green'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It follows the displayed functions and the displayed assertion. The literal 25 is described as what a failing test needs, not as part of this test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the 30 from `rentalPrice(2)` into both the call and the expected value.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected the bug to be caught learns that a failure with 25 expected 'needs a literal 25 in the assertion'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the text is presented as research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim behind the question and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It advises literal expected values that the player worked out, and a test of the earlier function first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The hourly price, the extra hour and the $5 fee are in the setup, and 30 and 35 follow from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives a cause for a test result that the code determines, not for a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The shared expected value comes first as a general idea, and the next sentence gives the function that returns the wrong 30.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for an independent reference also decides whether a checksum proves a good copy.", "suggestedFix": "" }
+  ]
+}

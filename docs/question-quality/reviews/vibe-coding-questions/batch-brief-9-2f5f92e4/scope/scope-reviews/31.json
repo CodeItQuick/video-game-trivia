@@ -1,0 +1,97 @@
+{
+  "questionKey": "upWcX7YcFK9d",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Excel workbooks that an AI agent generates.",
+      "inEvidence": "Whole spreadsheet models from 18 agents, GPT models and ChatGPT.",
+      "standing": "match",
+      "explanation": "The artifact and its maker are the same: a spreadsheet that an agent builds from a request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Workbooks built from one prompt, one of them with 8 formulas that depend on each other.",
+      "inEvidence": "Agents that build a whole model from a request, once it \"chains more than a few calculations\".",
+      "standing": "match",
+      "explanation": "Eight formulas that \"each read the cell above\" form a chain of more than a few calculations. The other workbooks have many formulas but almost no chain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which workbook is most at risk of a worse result.",
+      "inEvidence": "The quality of the generated spreadsheet, which \"degrades\" with a longer chain.",
+      "standing": "match",
+      "explanation": "The setup says \"got worse\", which is the measured result in plain words. The benefit of small, checked steps is not in the claim, and the question gives it as a resource and not as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A longer chain goes with a worse workbook, and a larger count of rows does not matter here.",
+      "inEvidence": "The result gets worse as the chain passes a few calculations.",
+      "standing": "match",
+      "explanation": "Both use the length of the chain as the factor that lowers the quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The choice is made \"going by those tests\".",
+      "inEvidence": "Finance tasks in 2026, small problem statements with inconsistent models, and modeling assessments in 2025.",
+      "standing": "match",
+      "explanation": "The words \"in tests\" and \"going by those tests\" tie the choice to the studied tasks. No exact threshold is taught.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A priority for one workbook when time is short.",
+      "inEvidence": "Moderate grade, and some models were inconsistent.",
+      "standing": "match",
+      "explanation": "The question asks where the test results point. It does not say that the chained workbook will be wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with studies of GPT models on small problem statements and of ChatGPT on modeling assessments" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Workbooks \"got worse once they chained more than a few calculations\".",
+      "inEvidence": "\"The result degrades once the model chains more than a few calculations\".",
+      "severity": "none",
+      "explanation": "The setup repeats the finding as a test result and adds no \"because\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player protects the workbook with the highest risk.",
+      "inEvidence": "Lower quality across tasks with longer chains.",
+      "severity": "none",
+      "explanation": "The use of an average to set a priority does not state a sure result for this workbook.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The choice follows the tests, with no promise about errors.",
+      "inEvidence": "A degradation, with inconsistent models in one study.",
+      "severity": "none",
+      "explanation": "\"Going by those tests\" asks for the most probable weak point.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The workbooks do not exist yet, so no failure is explained.",
+      "inEvidence": "Scores across spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The test results guide a decision before the work and do not explain a fault after it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI agent\", with a result from tests of agents.",
+      "inEvidence": "18 agents, GPT models and ChatGPT.",
+      "severity": "none",
+      "explanation": "The evidence covers many agents, and the question limits its use to what the tests showed.",
+      "suggestedFix": ""
+    }
+  ]
+}

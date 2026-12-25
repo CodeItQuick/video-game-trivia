@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1r/bFtfPmOje",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Spend the scarce time of an expert on the item where the generated work can depart from her rule, and find that item yourself first.",
+    "situation": "An agent assembled a 40-page customer contract. A diff shows that 38 pages are copies of clauses that the lawyer approved last year. The agent wrote new text in the liability clause. The lawyer has 20 minutes.",
+    "action": "Give the lawyer the liability clause, and ask her what it must say. Do not use her time on the copied pages.",
+    "difference": "The task is to plan a document review, not to pick a test input. The deciding fact is a diff against approved text, not control flow in code.",
+    "stopsWhere": "It gives no advice when nobody can see where the work can depart from the rule, for example in the output of a closed model. A random sample is then the better use of the time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A renter therefore gets 5 points and then 10 more\" shows that the renter loan has the wrong score.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The cases, the points and the base score of 50 all match the displayed code, and each answer is named by its housing type.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"a case with no break continues into the next case\", so the renter score includes the family points.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The family case also lacks a break, which makes it tempting. The text says \"no case follows it\", so the missing break has no effect there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"read the generated code for the risky input first, and then ask the expert for the expected result\" is a step that a player can do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the points are correct, that the base score applies without a housing type, and that the analyst scores by hand.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The fall-through of a switch is knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea about the time of an expert. Sentence two names the missing break, which is the feature of the code that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of \"the input where the code can differ from the rule\" also decides how to use a lawyer's short review of a contract.", "suggestedFix": "" }
+  ]
+}

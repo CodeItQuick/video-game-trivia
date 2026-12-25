@@ -1,0 +1,26 @@
+{
+  "explanationKey": "M4kv5UA7Lweq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Compare each wrong result with the request. If the result follows the words, correct the request. If it breaks the words, correct the work.",
+    "situation": "A contractor builds a settings page from your ticket. The ticket says \"show the delete button to admins only\" and says nothing about a confirmation step. The page shows the button to all users, and one click deletes the account at once. You must decide which items are defects to send back and which need a change to the ticket.",
+    "action": "Send the visible button back as a defect, because it breaks the ticket. Add the confirmation step to the ticket as a new requirement, because the page follows the present words.",
+    "difference": "The task is to divide acceptance findings between a defect list and a change request for a person. The deciding facts are an access rule that was written and a safety step that was not, and no sort or language behavior is involved.",
+    "stopsWhere": "It gives no clear advice when the words have two fair readings or when a convention goes without saying, because the result then neither clearly follows nor clearly breaks the words.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the missing \"last name\" on the prompt and the ignored \"ignoring case\" on the code, which is the marked split.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes \"by name\" and \"ignoring case\" from the displayed prompt and discusses the displayed sort on the full name. \"The swapped answer\" identifies an answer by its content, not by a letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: a full-name sort \"fits those words\", and a code point comparison breaks the explicit case instruction.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames the code for both faults reads that a sort on the full name fits \"by name\", and that \"one source therefore cannot explain both faults\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare each wrong result with the prompt separately, then correct the prompt or the code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The wanted last-name order, the prompt and the code are all in the setup. The code point order of Python strings is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The cause of the case fault is how Python compares strings.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the test of following or breaking the words. The second applies it to the fact that the prompt says only \"by name\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of a result against the request also divides the findings of a contractor's delivery into defects and ticket changes.", "suggestedFix": "" }
+  ]
+}

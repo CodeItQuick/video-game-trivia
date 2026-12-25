@@ -1,0 +1,7 @@
+{
+  "questionKey": "nwVe7dck1A/5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks why the comparison of two models is unfair, and the reviewer names the exact reason: the script does not reset the working tree between the runs. This is a narrower statement of one concept. The answers are possible causes of an inflated score, so diagnosis fits. The player must read the loop and know that edits stay on disk, which the author expects.",
+  "flags": []
+}

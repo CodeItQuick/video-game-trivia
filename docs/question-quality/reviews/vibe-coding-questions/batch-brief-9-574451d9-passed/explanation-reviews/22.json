@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JwbSO+pOQuGN",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An observation is a fault only in comparison with a stated intention, so get the intention before you judge the observation.",
+    "situation": "An access audit of a support tool shows that contractors can open customer phone numbers. An auditor asks an engineer to remove this access as a security defect. The engineer has the role configuration and the access log, but nobody has shown the access policy for contractors.",
+    "action": "Ask for the policy that says what contractors are allowed to see, and compare the configuration with it before you change the role.",
+    "difference": "The task is to judge an access right in an audit, and not to debug the output of a program. The deciding fact is a policy for a role, and not the expected value for an input.",
+    "stopsWhere": "It gives no help when the observation is a fault under any intention, such as a crash or corrupted data. It also does not find the cause after the difference is known.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An output is wrong only in comparison with the intended output\" supports the intended result as the missing fact, and no sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the code, the printed total, an earlier fix, a suspected line and a stack trace, which are all in the displayed text. The course with 52 students is presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: wrongness is a comparison, and \"nobody told it what the program must print\", so one side of the comparison is absent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the stack trace reads that it \"belongs to a crash, and this program printed a total\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is limited to what the queries left out. \"The study did not measure whether that extra fact improves the repair\" keeps the closing advice apart from the result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2023, the single course, the 52 students and the number of queries are given. The model generation does not change what a player does with the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Write the expected result next to the actual one\" is a direct habit for bug reports and prompts.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the assistant gets the code but not the assignment, and that a total was printed. The explanation adds no other fact of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that many queries left out the intended behavior and does not say why the students did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the comparison with the intended output. Sentence two gives the deciding fact, that nobody told the assistant what the program must print.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a fault needs a stated intention also decides what to do with a doubtful access right in an audit.", "suggestedFix": "" }
+  ]
+}

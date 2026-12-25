@@ -1,0 +1,100 @@
+{
+  "questionKey": "Svpsv6mSdR9R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a programming course who use an AI model.",
+      "inEvidence": "355 introductory students in 2025.",
+      "standing": "match",
+      "explanation": "The setup names the same kind of group that produced the 13,305 interactions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Harder tasks brought more edits by hand.",
+      "inEvidence": "Builders move from prompting to manual editing as tasks get harder.",
+      "standing": "match",
+      "explanation": "The setup describes the studied shift with task difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Most manual edits were short fixes just before submission.",
+      "inEvidence": "'most of those edits are short last-mile repairs, often a single line'",
+      "standing": "match",
+      "explanation": "The size of the edits agrees. The claim says 'last-mile' and does not give the time before submission, but the shortness of the edits alone carries the argument against the teammate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Short final fixes speak against the idea that most of the generated code was wrong.",
+      "inEvidence": "Manual edits on harder tasks were mostly small repairs.",
+      "standing": "match",
+      "explanation": "Last-mile repairs imply that most of the code was kept, so the finding points away from the teammate's explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays inside one programming course.",
+      "inEvidence": "Introductory students, with a separate framework analysis.",
+      "standing": "match",
+      "explanation": "The question does not take the result to professional developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which finding 'would contradict' an explanation, with the word 'most'.",
+      "inEvidence": "Moderate grade, also with the word 'most'.",
+      "standing": "match",
+      "explanation": "The conditional form and the word 'most' keep the strength of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'13,305 interactions from 355 introductory students' and a 'framework analysis'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teammate offers a cause, and the player finds the evidence against it.",
+      "inEvidence": "Interaction logs show a pattern of edits.",
+      "severity": "none",
+      "explanation": "The question tests a causal guess and does not put another cause in its place.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks of 'students' and 'most manual edits'.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "The statement stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students edited 'more often', and 'most' edits were short.",
+      "inEvidence": "Builders shift with difficulty, and most edits are short.",
+      "severity": "none",
+      "explanation": "Both phrases describe frequency, and neither says 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The subject is a course-wide pattern.",
+      "inEvidence": "Data across many interactions.",
+      "severity": "none",
+      "explanation": "No single failed task is explained with corpus data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'In a programming course, students with an AI model'",
+      "inEvidence": "Introductory programming students.",
+      "severity": "none",
+      "explanation": "The setup names students as the group, so a player does not learn a rule about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

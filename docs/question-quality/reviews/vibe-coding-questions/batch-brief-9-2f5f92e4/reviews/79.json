@@ -1,0 +1,60 @@
+{
+  "questionKey": "oGas85UzMx9h",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The author ran every command of the runbook on a clean machine with success. Which kind of fault did that test not catch, so that another person still gets stuck?",
+  "inferredObjective": "The player can see that a test by the author finds broken commands but not knowledge that only the author has.",
+  "inferredConcept": "An author does not notice missing knowledge in a document, so a person without that knowledge must test it",
+  "givenInformation": [
+    "You wrote the runbook and you test it yourself",
+    "The VM is fresh and has only the operating system",
+    "You run each command in order, exactly as written",
+    "All commands succeed"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A missing Node, a missing .env file and a missing image each break a command on the fresh VM. A missing host in the text breaks no command, and the author already knows the host.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "you test it yourself",
+    "a fresh VM with only the operating system",
+    "in order, exactly as written, and they all succeed"
+  ],
+  "assumedKnowledge": [
+    "npm ci fails when Node is not installed",
+    "A pull of an image tag that does not exist fails",
+    "A shell command that loads a missing file fails"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The mention of the staging database is in the prose and not in a command", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The step that loads the .env file gives an error when the file is missing", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The author fills the gap from memory and does not notice it. A colleague does not know which host to use.", "assumptions": ["The colleague needs the host to do a step"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that agrees with the success of every command.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A missing prerequisite is a classic runbook fault that the machine of the author hides.", "assumptions": ["Node was already on the test machine"], "contradictsScenario": true, "standing": "wrong", "reason": "The VM had only the operating system, so npm ci fails in the test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An old .env file on the machine of the author can hide a wrong order of the steps.", "assumptions": ["A .env file was already there, or the loader ignores a missing file"], "contradictsScenario": true, "standing": "wrong", "reason": "A fresh VM has no .env file, and the commands ran in the written order, so the load step fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An image in the local cache can hide a tag that is not in the registry.", "assumptions": ["The image was already in the local cache"], "contradictsScenario": true, "standing": "wrong", "reason": "A fresh VM has no cached image, so the pull of an unpublished tag fails.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "mentions the staging database without a host", "developerSays": "refers to the staging database but does not give its hostname" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"mentions the staging database without a host\" can read for a moment as a database that has no host, and not as a runbook that leaves the hostname out.",
+      "recommendation": "Write \"It mentions the staging database but not its hostname\"."
+    }
+  ],
+  "verdict": "keep"
+}

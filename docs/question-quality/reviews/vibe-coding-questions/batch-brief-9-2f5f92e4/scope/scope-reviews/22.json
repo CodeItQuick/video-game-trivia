@@ -1,0 +1,97 @@
+{
+  "questionKey": "NGyQNtSQizU2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a programming course who ask an AI debugging assistant for help.",
+      "inEvidence": "52 students with an LLM teaching assistant, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "The course setting and the novices are the same, and the boundary limits the finding to \"students on course tasks\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A typical message is \"Fix this\", with a screenshot of a wrong total and no assignment.",
+      "inEvidence": "Short requests, many with \"no description of the problem or the intended behavior\".",
+      "standing": "match",
+      "explanation": "\"Fix this\" is an example of a brief request that leaves out the intended behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which required field helps the assistant most to trace a bug.",
+      "inEvidence": "What the queries of students contained and left out.",
+      "standing": "different",
+      "explanation": "The studies described the content of requests. The claim reports no result on how well an assistant finds a bug with one field or another, and that is the fact that the answer needs.",
+      "suggestedFix": "Ask which information such messages most often lack, with the answer \"What the program was meant to do\", or add a claim that measured the effect of inputs and expected outputs."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More context of one kind leads to better help from the assistant.",
+      "inEvidence": "Novices leave out context. No effect of the omission or of its repair is stated.",
+      "standing": "wider",
+      "explanation": "The question adds an effect on the assistant to a finding that stops at the behavior of the students.",
+      "suggestedFix": "Keep the question on what the students leave out, and remove \"helps the assistant most\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An assistant for a course, with no model or year named.",
+      "inEvidence": "GPT-3.5 era queries from 2023 and a 2025 lab study, not builders of whole apps.",
+      "standing": "match",
+      "explanation": "The question stays inside course work, which is the main limit. The age of the model does not change what the typical message in the setup lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One field helps \"most\", ahead of a stack trace, a suspected line and an earlier fix.",
+      "inEvidence": "A moderate grade for a description of requests, with no ranking of kinds of context.",
+      "standing": "wider",
+      "explanation": "A ranking of four fields needs a comparison between them, and neither the claim nor the boundary has one.",
+      "suggestedFix": "Ask which field supplies the intended behavior that these messages lack."
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\", with no assigned conditions named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A required field with inputs and expected output helps the assistant to trace the bug.",
+      "inEvidence": "Observed requests with little context, and no measured effect on the help.",
+      "severity": "material",
+      "explanation": "The correct answer is a prediction of the effect of a change to the form. The evidence shows only what is missing, so the answer depends on an effect that it does not contain.",
+      "suggestedFix": "Ask what the typical message leaves out, in place of what helps the assistant most."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"A typical message\" stands for the messages of the course.",
+      "inEvidence": "\"Mostly\" short requests, and \"many\" without the intended behavior.",
+      "severity": "none",
+      "explanation": "The word \"typical\" keeps the statement at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Short messages are called typical.",
+      "inEvidence": "Novices \"mostly send short requests with little context\".",
+      "severity": "none",
+      "explanation": "\"Typical\" and \"mostly\" agree, and the question does not say that every student writes so.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain a failed task of a system.",
+      "inEvidence": "A corpus of queries and a lab study.",
+      "severity": "none",
+      "explanation": "The wrong total is only the example of a message. Its cause is not derived from the corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students of a programming course.",
+      "inEvidence": "Students on course tasks.",
+      "severity": "none",
+      "explanation": "The question does not carry the finding to professionals or to other products.",
+      "suggestedFix": ""
+    }
+  ]
+}

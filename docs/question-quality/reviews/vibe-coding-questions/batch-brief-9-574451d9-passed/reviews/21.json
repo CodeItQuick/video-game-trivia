@@ -1,0 +1,97 @@
+{
+  "questionKey": "WXSnIajSog3m",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Both median functions have a bug. Which of the four assertions fails because of it?",
+  "inferredObjective": "The player knows that the default JavaScript sort compares numbers as strings, and can choose an input and an expected value that make the bug visible.",
+  "inferredConcept": "Agreement between two implementations does not show a fault that they share. A known correct value for a triggering input does.",
+  "givenInformation": [
+    "Both functions return the median of an odd number of scores.",
+    "medianA uses sort() with no comparator.",
+    "medianB uses toSorted() with no comparator.",
+    "Both functions take the middle element."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The default sort puts [9, 10, 11] in the order 10, 11, 9, so medianA returns 11 and not 10. The assertion fails and shows the bug. The other three assertions pass.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "const sorted = [...scores].sort();",
+    "return scores.toSorted()[middle];"
+  ],
+  "assumedKnowledge": [
+    "sort() and toSorted() with no comparator compare the elements as strings.",
+    "An assertion exposes a bug when it fails on the faulty code."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The scores are numbers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The random lists have an odd length, as the functions require.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only one of the two functions has the bug, so a comparison finds it.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The code shows that both functions sort with no comparator and take the same middle index."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A thousand random inputs cover many cases, and a difference between two implementations shows an error.",
+      "assumptions": ["The functions fail in different ways."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both functions sort in the same wrong order and take the same index, so they always agree and the assertion passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The list [9, 10, 11] triggers the string order, so a check on it must show the bug.",
+      "assumptions": ["Only one function sorts as strings."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both functions return 11 for this list, so the comparison passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It uses a known correct value and an unsorted list, so it tests the sort.",
+      "assumptions": ["The string order of these numbers is wrong."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "All three numbers have three digits, so the string order equals the numeric order. medianA returns 200 and the assertion passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The numbers have different digit counts, and the expected value 10 is the known median.",
+      "assumptions": ["The default sort compares strings."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "medianA returns 11, so this is the only assertion that fails.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

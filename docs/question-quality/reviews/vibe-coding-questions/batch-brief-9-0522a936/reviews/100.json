@@ -1,0 +1,113 @@
+{
+  "questionKey": "eARlTraaXqIY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two generated versions of an Android screen have fixed-height buttons, and the users have the largest font. Which version do you take, and which change do you make, for the best accessibility?",
+  "inferredObjective": "The player can fix clipped text at a large font scale with a flexible container, keep the text scalable, and use a stated general result to choose between two versions that look equal.",
+  "inferredConcept": "Let the layout grow with the text size of the user, and do not stop the text from scaling",
+  "givenInformation": [
+    "Both versions have buttons 40dp high with 20sp labels",
+    "Testers with default settings found no faults",
+    "The users set the largest system font size",
+    "A study found generated Compose screens more accessible than generated screens with other layouts"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Labels in sp grow with the font setting and do not fit in a fixed 40dp height. A minimum height lets the button grow. A label in dp ignores the setting that the users need. The two versions share the known fault, so the study decides for Compose.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "the buttons are 40dp high with 20sp labels",
+    "Your users set the largest system font size.",
+    "A study found generated Compose screens more accessible than generated screens with other layouts."
+  ],
+  "assumedKnowledge": [
+    "The sp unit scales with the system font size and dp does not",
+    "Text that outgrows a fixed height is clipped",
+    "A minimum height lets a button grow with its content"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    {
+      "text": "Generated Compose screens tend to have fewer accessibility faults than XML ones.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "A study found generated Compose screens more accessible"
+    },
+    {
+      "text": "At the largest font size, a 20sp label needs more than 40dp of height.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The largest Android font scale is up to about two times"
+    },
+    {
+      "text": "A label that ignores the font setting is an accessibility fault.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Android accessibility guidance on text in sp"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A label in dp always fits in the button, so nothing is clipped, and Compose has the better record.",
+      "assumptions": ["Only clipping counts as a fault"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The users chose the largest font because they need it, and dp takes this away from the label.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The minimum height repairs the known fault, and the testers found no difference between the versions.",
+      "assumptions": ["The two versions have equally few hidden faults"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The repair is right, but the study gives Compose the better chance on faults that a default-settings test does not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The button grows with the large label, and the version comes from the group with the better result.",
+      "assumptions": ["The general result is a fair guide for this screen"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It joins the correct repair with the only stated evidence that separates the versions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A fixed label size keeps the tested look of the XML screen for every user.",
+      "assumptions": ["The look at default settings is the goal"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It stops the scaling that the users set, and it takes the version with the weaker record.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The stated study result for the version, and the behavior at the largest font for the change",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "fewest",
+      "decidedBy": "The number of accessibility faults for users with the largest font size",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

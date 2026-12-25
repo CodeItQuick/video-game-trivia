@@ -1,0 +1,48 @@
+{
+  "questionKey": "3XhOAhyZ6PQ2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI raised a timeout that two features share, although you told it to leave the search folder alone. What is the effect on each feature?",
+  "inferredObjective": "The player sees that a limit on files does not limit behavior, because a shared setting changes each feature that reads it.",
+  "inferredConcept": "A change to a shared dependency affects each consumer, also when the consumer's code is unchanged",
+  "givenInformation": [
+    "Export needs a timeout of 60 seconds",
+    "Search needs two seconds, so that a cache takes over when its backend hangs",
+    "The prompt forbids changes in src/search/",
+    "Both features read config/shared.yaml, where timeoutMs goes from 2000 to 60000"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Export now has its 60 seconds. Search reads the same value, so it waits up to a minute for a hung backend before the cache takes over.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The AI edits the config that both read",
+    "Search needs two seconds, because its backend often hangs and a cache must take over."
+  ],
+  "assumedKnowledge": [
+    "60000 milliseconds are 60 seconds",
+    "A fallback starts only after the timeout ends"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Export and search both read timeoutMs from the shared file", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The cache takes over only after the timeout", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new value is right for export and thirty times too long for search.", "assumptions": ["Search does not override the shared value"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with both stated needs and with the one shared value.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The prompt told the AI to leave search alone, so the search settings must be as before.", "assumptions": ["The instruction also guards the shared config"], "contradictsScenario": true, "standing": "wrong", "reason": "The diff changed the value that search reads, and export now has the timeout that it needs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "No file in src/search/ changed, so search runs the same code as before.", "assumptions": ["Unchanged code means unchanged behavior"], "contradictsScenario": true, "standing": "wrong", "reason": "The search code reads its timeout from the edited config, so its behavior changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One value cannot satisfy two different needs, so the shared setting is a design fault.", "assumptions": ["The new value also fails export"], "contradictsScenario": true, "standing": "wrong", "reason": "The value 60000 is exactly what export needs, so export works.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

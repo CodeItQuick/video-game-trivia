@@ -1,0 +1,55 @@
+{
+  "questionKey": "394BvG6fklxq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An expert has an hour, which is enough for ten hand calculations. Which material makes that hour show whether the page applies all five duty rules correctly?",
+  "inferredObjective": "The player can choose test cases that cover each rule and get expected results from a source that is independent of the AI.",
+  "inferredConcept": "Good verification needs cases that cover every branch and an independent source of the expected result.",
+  "givenInformation": [
+    "The page has five rules.",
+    "The expert has one hour and needs six minutes for each order.",
+    "Her results are compared with the page.",
+    "Almost all orders of last week use only the first rule.",
+    "An earlier AI summary described a rule that the page did not follow."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Ten hand calculations fill the hour. Orders spread over the rules exercise all five, and her own results do not depend on what the AI says.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Almost all orders of last week use only the first rule.",
+    "The last summary by the AI described a rule that the page did not follow.",
+    "She needs six minutes to work out one order by hand"
+  ],
+  "assumedKnowledge": [
+    "Test cases must reach each rule to say something about it.",
+    "A reviewer who only approves given steps tends to accept them."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Orders of last week rarely reach rules two to five.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "What the AI says about the rules can differ from what the page does.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "You can select or make up orders that reach each rule.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real orders show how the page does on the work that users really have, with independent results.", "assumptions": ["Last week's orders use all the rules."], "contradictsScenario": true, "standing": "wrong", "reason": "Almost all of them use only the first rule, so four rules stay almost untested.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Approval is faster than calculation, so three times as many orders fit in the hour.", "assumptions": ["The steps by the AI show what the page really does."], "contradictsScenario": true, "standing": "wrong", "reason": "The AI already described behavior that the page did not have, so approved steps do not prove the page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The expert knows the rules, and a corrected summary covers all five in little time.", "assumptions": ["The page behaves as the summary says."], "contradictsScenario": true, "standing": "wrong", "reason": "It checks a description, and the last description did not match the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It fits the hour, reaches every rule and gives independent results to compare with the page.", "assumptions": ["The ten orders are chosen so that each rule is used."], "contradictsScenario": false, "standing": "defensible", "reason": "It alone joins coverage of the five rules with independent expected results.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Ten orders across the rules", "developerSays": "Ten orders that together use all five rules" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "answer D", "category": "comprehension", "severity": "minor", "explanation": "\"across the rules\" is a compressed phrase, and the player must infer that the orders use all five rules.", "recommendation": "Write \"Ten orders that cover all the rules, for her to work out by hand\"." }
+  ],
+  "verdict": "keep"
+}

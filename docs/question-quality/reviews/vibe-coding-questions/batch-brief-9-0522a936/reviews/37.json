@@ -1,0 +1,99 @@
+{
+  "questionKey": "NC2Y8PZI62lf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A job permanently deletes inactive accounts and nothing can restore them. The tests hold inactive accounts only. Which single extra test is worth the most?",
+  "inferredObjective": "The player can find the untested case whose failure does permanent damage, and rank it above cases that a rerun repairs.",
+  "inferredConcept": "Risk-based testing: first prove that a destructive operation leaves alone what it must not touch",
+  "givenInformation": [
+    "The job hard-deletes inactive accounts each night",
+    "The database has no backup",
+    "The job is idempotent and can run again after a crash",
+    "All accounts in the ten tests are inactive",
+    "Production has 50,000 inactive accounts"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "No present test can fail when the job deletes active accounts too. That fault loses customer data for good, while a crash or a skipped account is repaired by a later run.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "hard-deletes inactive accounts",
+    "the database has no backup",
+    "The job is idempotent, so you can rerun it after a crash.",
+    "all inactive"
+  ],
+  "assumedKnowledge": [
+    "A test set with only matching rows cannot show a filter that matches too much",
+    "A hard delete removes the row permanently"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Deleted accounts cannot be restored.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "the database has no backup"
+    },
+    {
+      "text": "The loss of an active account is worse than an inactive account that stays.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The purpose of the job"
+    },
+    {
+      "text": "A failure at volume is a crash or a timeout and not a wrong deletion.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The usual effect of a large batch on a delete job"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated code often forgets null values, and one null email can stop the nightly run.",
+      "assumptions": ["The job reads the email"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The worst effect is a crash or a skipped account that must go anyway, and a fixed job can run again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tests use a few rows and production has 50,000, so a timeout or a lock appears only at real size.",
+      "assumptions": ["A stop in the middle does lasting damage"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that a rerun after a crash is safe, so a failure at this size is recoverable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tests never show that the filter spares anybody, and a mistake there is permanent.",
+      "assumptions": ["Active accounts share the table with the inactive ones"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers the one fault that is both invisible to the ten tests and impossible to undo.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A slow run can overlap with the next one, and concurrent deletes can block each other.",
+      "assumptions": ["Two runs at once delete something that one run keeps"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both runs want the same rows gone, so an overlap gives a lock or an error and no extra loss.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

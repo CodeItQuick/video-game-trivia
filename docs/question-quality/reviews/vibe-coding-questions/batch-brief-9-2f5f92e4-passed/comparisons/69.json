@@ -1,0 +1,7 @@
+{
+  "questionKey": "wldOuE/+9uEn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Small deploys that work without the next one, in the written objective, and the separation of dependent from independent changes, in the review, are one concept. The player chooses a deploy plan under a daily limit and two goals, so practical application fits. The choice needs the effect of NOT NULL and of a missing column on an INSERT, and the author expects that knowledge.",
+  "flags": []
+}

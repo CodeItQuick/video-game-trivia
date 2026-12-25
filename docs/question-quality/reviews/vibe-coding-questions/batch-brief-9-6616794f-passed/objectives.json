@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "setup": "An AI agent will generate four spreadsheets for you. In tests, spreadsheets that agents built from one request got worse once they chained more than a few calculations. You have time to build only one in small, checked steps.\n```log\nOrders  D2 =B2*C2, filled down 900 rows\nPrices  D2 =VLOOKUP(A2,List,2,0), filled down 90 rows\nLoan    C2 =B2*B3   C3 =C2+B4   C4 =C3*B5   C5 =C4-B6\nTaxes   C2 =B2*B$9  C3 =B3*B$9  C4 =B4*B$9  C5 =B5*B$9\n```",
+      "question": "Which spreadsheet do you build in steps, going by those tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Orders, with 900 products"
+        },
+        {
+          "label": "B",
+          "text": "Prices, with 90 lookups"
+        },
+        {
+          "label": "C",
+          "text": "Taxes, with 4 formulas"
+        },
+        {
+          "label": "D",
+          "text": "Loan, with 4 formulas"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a spreadsheet with a long chain of calculations from one that only has many formulas.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a formula that reads the cell of another formula depends on its result",
+          "a $ before the row number keeps the reference on that row",
+          "VLOOKUP reads a table and not the result of the row above"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read formulas, trace which result feeds which, and tell a dependent chain from many independent calculations, so that the checking effort goes to the risky task.",
+        "inferredConcept": "The risk of one-shot generation grows with the depth of dependent steps, not with the volume of independent, repeated work.",
+        "selectedReason": "Loan is the only spreadsheet where a formula reads the result of an earlier formula, and it does so through four calculations in a row. The formulas of the other three read only inputs, so their chains are one calculation deep.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "got worse once they chained more than a few calculations",
+          "C3 =C2+B4   C4 =C3*B5   C5 =C4-B6"
+        ],
+        "assumedKnowledge": [
+          "How spreadsheet cell references work, and that a filled-down formula repeats independently in each row",
+          "That B$9 is a fixed row reference to one shared input"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "2V6lgNyUuYQ8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to predict how rows that a join repeats change an average. The reviewer adds the direction of the error, which the question asks for. The player works forward from the query and the shipment counts to a result, so prediction fits. The needed knowledge of JOIN and AVG is the knowledge that the author lists.",
+  "flags": []
+}

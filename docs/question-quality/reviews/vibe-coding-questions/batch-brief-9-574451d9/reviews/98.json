@@ -1,0 +1,68 @@
+{
+  "questionKey": "oLBpmPdoFn86",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A route map ships with an empty alt attribute, because the novice probably did not fill it in. What does a blind visitor hear?",
+  "inferredObjective": "The player knows that an empty alt attribute hides an image from a screen reader, and sees that a content image then disappears without a warning.",
+  "inferredConcept": "An empty text alternative marks an image as decorative, so assistive technology skips it; a missing alternative behaves differently.",
+  "givenInformation": [
+    "The generated tag has alt=\"\".",
+    "The image is a route map on a contact page.",
+    "A novice was told to fill in the text by hand.",
+    "Novices in a study skipped such manual steps."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The step was probably skipped, so alt stays empty, and screen readers ignore an image with an empty alt.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "alt=\"\"",
+    "novice developers skipped manual steps like this one"
+  ],
+  "assumedKnowledge": [
+    "Screen readers skip an image with an empty alt, but often read the file name when alt is absent."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The novice released the tag with the empty alt.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Screen readers treat an empty alt as decorative.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The novice followed the instruction and wrote a description.", "answer": "B", "removedByText": true, "resolvedBy": "The sentence \"In a study, novice developers skipped manual steps like this one.\" together with \"most likely\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Screen readers are known to read route-map.png when an image has no usable text.", "assumptions": ["The alt attribute is absent"], "contradictsScenario": true, "standing": "wrong", "reason": "The attribute is present and empty, which tells the screen reader to skip the image.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The assistant told the developer exactly what to do, and the step is short.", "assumptions": ["The developer did the step"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives evidence that novices skip such steps and none that this one did it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An empty alt declares a decorative image, so the reader passes over it in silence.", "assumptions": ["The tag ships unchanged"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the standard behavior for the tag shown, and the setup makes an unchanged tag likely.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A screen reader announces the role of an element even when it has no name.", "assumptions": ["The image keeps its image role"], "contradictsScenario": true, "standing": "wrong", "reason": "An empty alt removes the image role from what the screen reader presents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The study result about skipped manual steps, and then the standard behavior for an empty alt.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "replace the alt placeholder by hand", "developerSays": "fill in the empty alt text" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"replace the alt placeholder by hand\" suggests placeholder text, but the tag shows an empty value. The player looks at the tag again to find the placeholder.",
+      "recommendation": "Write \"fill in the empty alt text\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In a study, novice developers skipped manual steps like this one.\" serves only to tell the player that the tag shipped unchanged. The player infers in two steps what one plain fact can say.",
+      "recommendation": "Replace the study sentence with \"The developer released the tag unchanged.\""
+    }
+  ],
+  "verdict": "keep"
+}

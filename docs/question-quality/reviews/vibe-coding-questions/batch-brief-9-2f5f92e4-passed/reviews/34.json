@@ -1,0 +1,49 @@
+{
+  "questionKey": "u3YD66fE2opY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A shop falls back to a fake payment gateway when its key is absent. A client deploys it without the key. What does the first purchase do?",
+  "inferredObjective": "The player traces a missing environment variable through a fallback value and sees that the shop fails silently.",
+  "inferredConcept": "A silent default for missing configuration hides a failure that must stop the program",
+  "givenInformation": [
+    "The key falls back to 'mock' when PAY_KEY is absent",
+    "'mock' selects a fake gateway that approves every card",
+    "The key is in .env, and git ignores that file",
+    "The client deploys a fresh clone, and the README does not mention the key"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The clone has no .env, so the expression gives 'mock'. The fake gateway approves the card with no charge, and the shop confirms an unpaid order.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "process.env.PAY_KEY || 'mock'",
+    "a fake gateway that approves every card",
+    "Your key is in .env, which git ignores."
+  ],
+  "assumedKnowledge": [
+    "A file that git ignores is absent from a clone",
+    "The || operator gives the right side when the left side is undefined"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The client does not set PAY_KEY, because the README never mentions it", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The ignored .env was never committed", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If your key travels with the code, the client's sales go to your account.", "assumptions": ["The clone contains your key"], "contradictsScenario": true, "standing": "wrong", "reason": "Git ignores .env, so your key is not in the clone.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A provider rejects a request that has an invalid key such as 'mock'.", "assumptions": ["'mock' goes to the real provider as a key"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that 'mock' selects a fake gateway, so no request reaches the provider.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The fallback turns the missing key into an approval with no charge.", "assumptions": ["PAY_KEY is absent"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the fallback expression and the absent .env file.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Missing configuration usually gives an undefined value and an error at its first use.", "assumptions": ["There is no fallback"], "contradictsScenario": true, "standing": "wrong", "reason": "The || expression replaces undefined with 'mock', so the value is never undefined.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

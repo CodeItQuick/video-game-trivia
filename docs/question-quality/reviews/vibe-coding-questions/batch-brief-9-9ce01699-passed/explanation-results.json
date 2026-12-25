@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "explanationKey": "WGl990PELeHx",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A fault is hard to undo when it destroys data that exists nowhere else. Data that can be derived again from a surviving source is cheap to lose.",
+        "situation": "A team has storage for a nightly backup of only one of three folders on a file server: the photos that customers uploaded, the thumbnails that a job makes from those photos, and the search index that a job builds from the photo captions in the database. The customers did not promise to keep their originals.",
+        "action": "Back up the uploaded photos, because they are the only copy. Let the jobs build the thumbnails and the search index again after a loss.",
+        "difference": "The task is to assign backup storage before a loss, not to pick a code change to review. The deciding fact is which folder has no source to rebuild it from, and no statement that overwrites a column is involved.",
+        "stopsWhere": "A change that sends a wrong email to each customer, or that makes private data public, destroys no data, but nobody can undo it. The principle looks only at lost data, so it ranks such a change as safe.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

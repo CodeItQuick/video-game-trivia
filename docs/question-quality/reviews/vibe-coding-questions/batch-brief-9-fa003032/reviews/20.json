@@ -1,0 +1,118 @@
+{
+  "questionKey": "G/ARPpudnzKx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A release script runs four checks on an unchanged invoice page. Only the model behind the AI agents changes. Which check can now report something else?",
+  "inferredObjective": "The player can tell a check that calls a model each time it runs from a check that a model only helped to write, and knows that only the first depends on the model in use.",
+  "inferredConcept": "A judgment made by a model at run time depends on the model, while a fixed program gives the same result for the same input, whoever wrote it.",
+  "givenInformation": [
+    "AI evaluators often disagreed about the same generated web app in two benchmarks.",
+    "The release script has four steps for a generated invoice page.",
+    "Every AI agent in the project moves to another model.",
+    "The page and the repository files stay the same."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The agent that opens the page is the only step that calls the model during the release. The comparison script, the committed test and the type check are fixed code that runs on unchanged input.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "you switch every AI agent in your project to another model",
+    "The page and the files in the repository stay the same."
+  ],
+  "assumedKnowledge": [
+    "A committed Playwright test runs as ordinary code and calls no model.",
+    "A type checker is a deterministic tool, whoever wrote the code that it checks."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The committed test and the checked code are not generated again after the switch.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The page and the files in the repository stay the same."
+    },
+    {
+      "text": "A Playwright test and a type check run without a model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The new model writes the Playwright test again, so the test itself changes.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The word \"committed\" and the sentence \"The page and the files in the repository stay the same.\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A comparison with an old page can fail when something about the generation changes.",
+      "assumptions": ["The new or the old page changes after the switch."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page stays the same and the script is fixed code, so it compares the same two totals.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An agent wrote the test, and browser tests are sometimes flaky, so its result can move.",
+      "assumptions": ["The new model writes the test again, or the test is flaky."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test is a committed file that stays the same. Flakiness has no link to the model switch.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agent reads and judges the page with the model at each run, so another model can navigate or judge differently.",
+      "assumptions": ["The agent is one of the switched agents."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step whose verdict comes from the replaced model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An agent wrote the checked code, and another model writes other types.",
+      "assumptions": ["The new model writes the code again."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code does not change, and the type checker applies the same rules to it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which step uses the replaced model when it runs, while its other inputs stay the same.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "In two benchmarks, AI evaluators often disagreed about the same generated web app.",
+      "reason": "The model switch and the unchanged files decide the answer without the benchmark result."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In two benchmarks, AI evaluators often disagreed about the same generated web app.\" is background. The player needs only the model switch and the unchanged files, and the sentence also hints at the evaluator step.",
+      "recommendation": "Delete the first sentence of the setup."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,2809 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798223558407",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "4UhnWRYO+zZT",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Refused Booking"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why one confirmed write is missing when the writes before and after it arrived.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "fetch resolves for an HTTP error status and rejects only when the request itself fails",
+          "await pauses the function, and a rejected promise stops it",
+          "a database refuses a row that breaks a unique constraint",
+          "a browser does not answer a repeated POST from its cache"
+        ],
+        "essentialContext": [
+          "Decisive clue: the handler awaits fetch and shows the toast without a look at the response",
+          "the database allows one row per slot",
+          "the repeated slot got a toast and no row"
+        ],
+        "misconceptionTested": "if the page shows a success message, the server accepted the data",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "fetch throws for each HTTP error status.",
+            "whyPlausible": "Some HTTP clients, such as axios, do throw for an error status, and the handler has no catch block.",
+            "whyIncorrect": "An error from the awaited call stops the function, so the toast on the next line would not appear.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Code after an async call always runs before the response.",
+            "whyPlausible": "Without await, the toast would appear before the response.",
+            "whyIncorrect": "The handler awaits fetch, so the toast waits for the response.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A browser caches each request that has the same URL and body.",
+            "whyPlausible": "Browsers do answer repeated GET requests from the cache.",
+            "whyIncorrect": "The handler sends a POST, and a browser sends each POST to the server.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "trKN8c5gEhBX",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Shared Count"
+      ],
+      "intent": {
+        "learningObjective": "Choose the test sequence that shows if two open pages can change one stored count without a lost update.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": false,
+        "depthException": "The setup states how the form saves the count, and the objective is to order the steps. A reader who follows the numbers in both tabs finds the answer without a name for the fault.",
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "a lost update: two clients read one value, and the later write replaces the earlier one",
+          "a loaded page keeps its old value until it loads again"
+        ],
+        "essentialContext": [
+          "Decisive clue: the browser subtracts from the count that it loaded, and sends the new total",
+          "each save subtracts one",
+          "A and B are two tabs of the same app"
+        ],
+        "misconceptionTested": "one save after another in two tabs tests the same thing as two pages that are open together",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Two tabs and two saves are enough, and the order does not matter.",
+            "whyPlausible": "This sequence does use both tabs, and it does save two sales.",
+            "whyIncorrect": "B loads the count after the first save, so its new total includes that sale.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "If a second tab shows the new count, the count is safe.",
+            "whyPlausible": "The reload does show whether the save of A reached the database.",
+            "whyIncorrect": "Only A saves, so no second total can overwrite the first one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A page that is open for a while saves a wrong total by itself.",
+            "whyPlausible": "B does save from a count that it loaded earlier.",
+            "whyIncorrect": "Nobody saved between the load and the save of B, so its count is still correct.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "H/nbalkA8j7g",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Old Copy"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a page that does not get the stored data, although the save worked.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "the Age header gives the seconds that a response spent in a shared cache",
+          "other database sessions do not see an uncommitted change",
+          "a page reload clears the component state"
+        ],
+        "essentialContext": [
+          "Decisive clue: the response has an Age of 5400 seconds, and the save was ten minutes ago",
+          "the database client returns the new address",
+          "the response body has the old address after a reload"
+        ],
+        "misconceptionTested": "a reload always shows what the app stored",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Old data after a reload means that the save is not complete.",
+            "whyPlausible": "An open transaction does hide a change from other sessions.",
+            "whyIncorrect": "The database client is another session, and it returns the new address.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Component state survives a page reload.",
+            "whyPlausible": "Stale state is a common reason for old data on a page that stays open.",
+            "whyIncorrect": "A reload clears the state, and the response itself has the old address.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each old read behind a correct primary database comes from a replica.",
+            "whyPlausible": "Replication lag does give an old value after a successful save.",
+            "whyIncorrect": "The Age header shows a stored response that is 90 minutes old, so the API did not read anything for it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Known Cases"
+      ],
+      "intent": {
+        "learningObjective": "Choose a known case that separates two candidate queries.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an inner join drops a row with no match, and a left join keeps it",
+          "COALESCE replaces NULL with the given value",
+          "an AI tool can confirm its own mistake"
+        ],
+        "essentialContext": [
+          "Decisive clue: query A uses JOIN, and query B uses LEFT JOIN with COALESCE",
+          "an order has at most one refund",
+          "the finance export lists the correct net values"
+        ],
+        "misconceptionTested": "each case with a known answer is an equally good test",
+        "evidenceClaimIds": [
+          "vibe_coding-75"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Any case with a known result separates the two queries.",
+            "whyPlausible": "A partial refund exercises the subtraction, and the export has the correct value.",
+            "whyIncorrect": "With a refund row, both joins match and both queries return the same value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The tool that wrote both queries knows which one is right.",
+            "whyPlausible": "The input does separate the queries, and the tool can explain each join.",
+            "whyIncorrect": "The opinion comes from the author of both queries, and the export has an independent value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An extreme value always exposes a difference.",
+            "whyPlausible": "A net value of zero is a typical edge case.",
+            "whyIncorrect": "A full refund still has a refund row, so both queries return zero.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply"
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Separate Customers"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the code paths that a request-level tenant filter covers from the path that it does not reach.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "Express middleware runs only for HTTP requests",
+          "a cron script runs outside the request cycle of the web server",
+          "each request has its own req object",
+          "req.user is the user who sends the request"
+        ],
+        "essentialContext": [
+          "Decisive clue: the tenant filter is created in Express middleware and lives on req",
+          "all routes use req.db",
+          "nothing else changed"
+        ],
+        "misconceptionTested": "a tenant filter on every route isolates the tenants in the whole app",
+        "evidenceClaimIds": [
+          "vibe_coding-52"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A streamed response bypasses the middleware.",
+            "whyPlausible": "Export code often has its own query and is easy to forget.",
+            "whyIncorrect": "The export is a route, so the middleware runs first and the route queries through req.db.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A link carries the access rights of the person who copied it.",
+            "whyPlausible": "Share links and signed URLs do work that way.",
+            "whyIncorrect": "The middleware takes the tenant from req.user, and that is the person who opens the link.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Simultaneous requests share the state that middleware sets.",
+            "whyPlausible": "A tenant in a global variable does leak between simultaneous requests.",
+            "whyIncorrect": "The filter is a property of req, and each request has its own req object.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "rfCE2NVk/yFk",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Dates & Time Zones"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a wrong day from the point where the fault starts for two groups of users.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer who builds with an AI tool",
+        "needsSoftwareKnowledge": false,
+        "depthException": "The two ranges are arithmetic on hours, and the objective is a cause that fits both groups. A reader who converts midnight UTC to each local time finds it.",
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "local time at UTC+4 is the UTC time plus four hours",
+          "the local date and the UTC date of one timestamp can differ",
+          "daylight saving time usually moves the clock by one hour"
+        ],
+        "essentialContext": [
+          "Decisive clue: the affected events start at 20:00 UTC for UTC+4 and at 22:00 UTC for UTC+2, and stop at midnight UTC",
+          "each event shows the correct local time",
+          "the affected events appear under the previous day"
+        ],
+        "misconceptionTested": "a fault in the evening comes from a fixed hour in the code",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A fault that starts at a certain hour comes from an hour in the code.",
+            "whyPlausible": "For one group of users, the fault does start at one fixed hour.",
+            "whyIncorrect": "The two groups have different start times, and one hardcoded value gives both the same one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Any event on the previous day comes from an offset with the wrong sign.",
+            "whyPlausible": "A subtraction does move some events to an earlier day.",
+            "whyIncorrect": "At UTC+4, a subtraction also puts an event at 02:00 UTC on the previous day, and only events from 20:00 are affected.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Daylight saving time explains most date bugs.",
+            "whyPlausible": "Daylight saving time is a common cause of events near midnight on the wrong day.",
+            "whyIncorrect": "It moves an event by one hour, and the affected ranges are four and two hours long.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "zkxuWv8TZMtY",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Missing Value"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a difference between two generated queries as a rule that the prompt leaves out.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "AVG skips NULL values in SQL",
+          "COALESCE(score, 0) returns 0 when the score is NULL, and otherwise returns the score",
+          "GROUP BY returns a group only for values that have a row"
+        ],
+        "essentialContext": [
+          "Decisive clue: only the second query wraps the score in COALESCE(score, 0)",
+          "both queries run on the same data, and some averages differ",
+          "the prompt says only \"Show the average review score for each product\""
+        ],
+        "misconceptionTested": "COALESCE only protects a query against an empty result, so it does not change an average",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "COALESCE inside AVG supplies a zero for a group that has no rows.",
+            "whyPlausible": "Developers do use COALESCE around an aggregate to replace an empty result.",
+            "whyIncorrect": "Both queries read only the reviews table, so a product without reviews has no group in either result.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "SQL treats 0 and NULL as the same value.",
+            "whyPlausible": "The second query has a 0 in it, and some languages treat both as false.",
+            "whyIncorrect": "COALESCE leaves a score of 0 as it is, and AVG counts that 0 in both queries.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Different averages come from integer division or rounding.",
+            "whyPlausible": "Some databases do cut off the decimals when they average integers.",
+            "whyIncorrect": "Both queries average the same column in the same database, so they treat decimals the same way.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "/qKVsKPzi4Bi",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Hidden Refusal"
+      ],
+      "intent": {
+        "learningObjective": "Choose the test that makes a hidden failure happen again after a repair.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "a catch block that does not rethrow or return lets the code after it run",
+          "a stub can make a dependency succeed or fail on purpose",
+          "a mail server accepts a send again when the password is correct"
+        ],
+        "essentialContext": [
+          "Decisive clue: the catch block logs the error, and the handler then sends ok: true",
+          "the agent replaced the expired password, so a normal send works again"
+        ],
+        "misconceptionTested": "a feature that works again also reports its next failure",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test of the success response also covers the failure.",
+            "whyPlausible": "The success response is the part that was wrong during the week.",
+            "whyIncorrect": "With a send that succeeds, the catch block never runs, so the test passes with the bug.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An error in the log is an error that nobody misses.",
+            "whyPlausible": "This test does cause the failure, and a log is useful for the developer.",
+            "whyIncorrect": "The old handler logged the error too, so the test passes with the bug.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A delivered message proves the complete repair.",
+            "whyPlausible": "It does show that the new password works.",
+            "whyIncorrect": "The send succeeds with the new password, so the test never reaches the catch block.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "q5JASuQQDjL2",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Package Groups"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a missing package from what differs between two installs of the same commit.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "npm ci installs what the lockfile lists, and --omit=dev skips the devDependencies",
+          "npm stops with an error when it cannot download a pinned version",
+          "a package that does not support the Node version is still installed or stops the install"
+        ],
+        "essentialContext": [
+          "Decisive clue: only the Docker image runs the install with --omit=dev",
+          "the laptop is new, and the app starts there",
+          "both installs use the same commit, and the install in the image succeeds"
+        ],
+        "misconceptionTested": "if the app starts on another laptop, its list of dependencies is correct",
+        "evidenceClaimIds": [
+          "vibe_coding-65"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A missing module always means that nobody declared it.",
+            "whyPlausible": "An undeclared package is a common reason for this error.",
+            "whyIncorrect": "The new laptop got dayjs from the same commit, so the lockfile lists it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "npm silently skips a package that does not support the Node version.",
+            "whyPlausible": "The image and the laptop can have different Node versions.",
+            "whyIncorrect": "npm installs the package with a warning or stops with an error, so the module is not silently absent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "npm continues when it cannot download a pinned version.",
+            "whyPlausible": "Authors do sometimes remove a version from the registry.",
+            "whyIncorrect": "The install in the image succeeds, and a missing version stops npm ci.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "APaOWpbjIwI8",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose how a generated function treats a missing value from two inputs that you can work out by hand.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "ffill() repeats the previous value, and bfill() copies the next value",
+          "fillna(0) puts a zero in the gap, and dropna() removes the gap",
+          "how to calculate an average"
+        ],
+        "essentialContext": [
+          "Decisive clue: the same numbers in reverse order give 30 and not 20",
+          "the missing sample is between 10 and 40"
+        ],
+        "misconceptionTested": "a function that returns a reasonable number treats a missing value correctly",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A missing number counts as zero.",
+            "whyPlausible": "Generated code does often replace a missing value with zero, and 20 is below the middle of 10 and 40.",
+            "whyIncorrect": "With a zero, both lists give the same average of about 16.7.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An average always skips a missing value.",
+            "whyPlausible": "The mean of pandas does skip missing values by default.",
+            "whyIncorrect": "Without the gap, both lists give 25.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The direction of the fill makes no difference to the average.",
+            "whyPlausible": "A backfill also depends on the order, and it gives the same two numbers.",
+            "whyIncorrect": "A backfill gives 30 for the first list and 20 for the second list.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze"
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "mtmKsXp+nHN/",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Limits of a Rule"
+      ],
+      "intent": {
+        "learningObjective": "Choose the two inputs that prove where a rule starts.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "the 4xx codes are 400 to 499, and the 5xx codes are 500 to 599",
+          "a stub can return any status code",
+          "a comparison can be off by one or more in both directions"
+        ],
+        "essentialContext": [
+          "Decisive clue: the client must retry every 5xx response and no 4xx response",
+          "the client retries each code at or above one cutoff",
+          "the cutoff is not visible"
+        ],
+        "misconceptionTested": "a test at the limit itself proves where the rule starts",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The limit and the next value prove the start.",
+            "whyPlausible": "The code 500 does expose a cutoff that is too high.",
+            "whyIncorrect": "A cutoff of 450 also retries both codes, so a retried 4xx response stays hidden.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One value on each side of the limit is enough.",
+            "whyPlausible": "The two codes surround 500 closely.",
+            "whyIncorrect": "A cutoff of 501 passes both tests, and the client then never retries a 500.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The first code of each class covers both classes.",
+            "whyPlausible": "One test for each class looks like full coverage.",
+            "whyIncorrect": "A cutoff of 450 passes both tests, and the client then retries 450 to 499.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": false,
+        "depthException": "The setup explains the two groups of codes, and the objective is the choice of two values next to a limit. That idea is the same for each number.",
+        "reasoning": "apply"
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "FqzLQSsvEhXp",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Facts Over Volume"
+      ],
+      "intent": {
+        "learningObjective": "Interpret the slow and the fast cases of a report as a limit on the possible causes.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer who builds with an AI tool",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "an N+1 query runs one extra query for each row, so its cost grows with the rows",
+          "an overloaded server slows down all of its endpoints",
+          "one slow query does not make each other query on the database slow",
+          "the time of some algorithms grows much faster than the input"
+        ],
+        "essentialContext": [
+          "Decisive clue: /orders stays at 0.2 seconds, while /routes needs 8.1 seconds with 100 parcels",
+          "both endpoints use the same server and database",
+          "the times are stable across runs"
+        ],
+        "misconceptionTested": "a report of a slow case names the place of the fault",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A database that answers one endpoint quickly answers all of them quickly.",
+            "whyPlausible": "A fast endpoint does show that the database itself is healthy.",
+            "whyIncorrect": "/routes can run another query than /orders, and that query can be slow alone.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An N+1 query is slow for each size of the list.",
+            "whyPlausible": "The pattern is present with 20 parcels too.",
+            "whyIncorrect": "Its cost grows with the parcels, so a fast response with 20 does not exclude it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An algorithm matters only for thousands of items.",
+            "whyPlausible": "Most loops over 100 items do finish at once.",
+            "whyIncorrect": "Five times more parcels take about 40 times longer, which fits an algorithm that grows faster than its input.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "YoOyzvj0uJEN",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "What Stays The Same"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault from the one symptom that did not change through several fixes.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer who builds with an AI tool",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "a proxy or gateway sends a 504 when the server behind it does not answer in time",
+          "a client that aborts a request does not receive a status code",
+          "a proxy has its own timeout setting"
+        ],
+        "essentialContext": [
+          "Decisive clue: the 504 still arrives after exactly 30 seconds, while three timeouts are now 120 seconds",
+          "the client, the app server and the database have the new timeout",
+          "all three settings are live"
+        ],
+        "misconceptionTested": "one more fix of the same kind will find the correct setting",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A timeout that remains means that the new limit is still too low.",
+            "whyPlausible": "A slow query is a common reason for a slow report.",
+            "whyIncorrect": "The database limit is 120 seconds, and the request ends after 30, so another limit applies first.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The client that shows a timeout is the part that timed out.",
+            "whyPlausible": "Many HTTP clients do have a timeout of their own.",
+            "whyIncorrect": "The client received a 504, and a client that aborts receives no status code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each 5xx status comes from a crash of the app.",
+            "whyPlausible": "A large report can exhaust the memory of an app server.",
+            "whyIncorrect": "A 504 reports a missing answer and not a crash, and it arrives at exactly 30 seconds each time.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Long Runs"
+      ],
+      "intent": {
+        "learningObjective": "Interpret what a 50-hour soak test supports about a service that must run for a week.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "memory that remains after a full garbage collection is still referenced",
+          "a Java service fails when its live objects fill the heap"
+        ],
+        "essentialContext": [
+          "Decisive clue: the heap after a full collection grows by the same amount in each 20 hours",
+          "the load is constant",
+          "the heap limit is 1 GB, and the service must run for a week"
+        ],
+        "misconceptionTested": "a service with no errors at the end of a long test is ready for a longer time",
+        "evidenceClaimIds": [
+          "vibe_coding-79"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A service without errors has no problem that is still growing.",
+            "whyPlausible": "Fifty hours under load is longer than many teams test.",
+            "whyIncorrect": "The heap grew by 440 MB in 40 hours, and more than 100 hours of the week remain.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Garbage collection can always reclaim memory when the heap gets full.",
+            "whyPlausible": "Heap use before a collection does rise and fall in a healthy service.",
+            "whyIncorrect": "The log shows the heap after a full collection, so this memory was not reclaimable.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Growing memory means that the service needs a larger heap.",
+            "whyPlausible": "An undersized heap also ends in an out-of-memory error.",
+            "whyIncorrect": "The load is constant, and at hour 10 it needed only 310 MB.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 26,
+      "questionKey": "2kcZJKOmzqq8",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Shared Data"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a lost update that appears only when two workers change the same value.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "two workers can interleave between a read and a write",
+          "a write replaces the value that was saved before it",
+          "a retry can run the same code again"
+        ],
+        "essentialContext": [
+          "Decisive clue: the error appears only with the second worker, although the number of sales is the same",
+          "the code reads the stock, and then writes a new value in a second call",
+          "the stock is too high, and not too low"
+        ],
+        "misconceptionTested": "code that is correct for one worker stays correct for two",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Any concurrency problem can be explained by a duplicate run.",
+            "whyPlausible": "Queues do deliver a job twice, and a second worker makes that more visible.",
+            "whyIncorrect": "A second run subtracts the quantity again, so the stock gets too low.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A wrong number always comes from a wrong calculation.",
+            "whyPlausible": "Subtracting one item for a sale of two does leave the stock too high.",
+            "whyIncorrect": "The same code gave the right stock with one worker.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A second worker means more load on the database.",
+            "whyPlausible": "A write that times out does leave the stock too high.",
+            "whyIncorrect": "The two workers share the same number of sales, so there is no extra load.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 28,
+      "questionKey": "CIBPbFf25dvi",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Growing Data"
+      ],
+      "intent": {
+        "learningObjective": "Choose a change that keeps a page fast while its table grows for years.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an index lets the database find matching rows without a scan of the table",
+          "pagination limits the rows in each response",
+          "compression and list virtualization do not reduce the number of rows that the browser receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: the page fetches the whole table, and then filters it by account in the browser",
+          "the table grows by a million rows a year",
+          "support needs entries from any year and from seconds ago"
+        ],
+        "misconceptionTested": "a page that is fast with the first data only needs a little tuning later",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A cache solves the cost of a large response.",
+            "whyPlausible": "Redis does take the repeated query away from the database.",
+            "whyIncorrect": "The browser still receives the full table, and a nightly copy lacks the entries from seconds ago.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Old log entries only need to exist somewhere.",
+            "whyPlausible": "A retention window is a common way to keep a log table small.",
+            "whyIncorrect": "Support needs entries from any year, and the offline archive is not on the page.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A smaller transfer and fewer DOM nodes solve the growth.",
+            "whyPlausible": "Both changes make a long list noticeably faster today.",
+            "whyIncorrect": "The browser still receives and filters every row, and the table grows each year.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "LO24SAu+gLiY",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Hidden Steps"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which step of a report is wrong from the results between the steps.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a left join keeps each row of the left table, and repeats it for each match in the right table",
+          "a left join does not add unmatched rows of the right table"
+        ],
+        "essentialContext": [
+          "Decisive clue: the row count is 240 after the load and 252 after the join",
+          "the orders table has 240 rows",
+          "orders is on the left side of the join",
+          "the total is higher than in the orders table"
+        ],
+        "misconceptionTested": "a left join never returns more rows than the left table has",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A total that is too high means that the input was read twice.",
+            "whyPlausible": "Orders that are loaded twice do raise the total.",
+            "whyIncorrect": "The load returns 240 rows, and the table has 240 rows.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A left join also keeps the unmatched rows of the right table.",
+            "whyPlausible": "A full join does add such rows, and developers confuse the two joins.",
+            "whyIncorrect": "The customers table is on the right side, so a customer without orders gives no row.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An unmatched order adds an extra row or an extra amount.",
+            "whyPlausible": "A left join does keep orders without a customer.",
+            "whyIncorrect": "Such an order is one of the 240 rows and keeps one row, so it does not explain 252 rows.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 30,
+      "questionKey": "6mm4UqSj5tw1",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Unchecked Price"
+      ],
+      "intent": {
+        "learningObjective": "Predict the result of a test that takes its expected value from an unchecked earlier part.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an assertion compares the received value with the expected value",
+          "a variable keeps the value that the function returned, also when that value is wrong"
+        ],
+        "essentialContext": [
+          "Decisive clue: the test uses the result of rentalPrice for the input and for the expected value",
+          "rentalPrice bills one extra hour at $10 an hour",
+          "receiptTotal adds a $5 fee to the price that it receives"
+        ],
+        "misconceptionTested": "a test of a later part also finds the bug of the part before it",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The expected value of a test is the correct value.",
+            "whyPlausible": "The correct total for two hours is 25, and the code does return 35.",
+            "whyIncorrect": "The expected value is price + 5, and price already holds the wrong 30.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A green test means that the amount is correct.",
+            "whyPlausible": "The test does pass, and 25 is the correct total for two hours.",
+            "whyIncorrect": "rentalPrice bills three hours, so both sides start from 30.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The bug adds an hour again in the second function.",
+            "whyPlausible": "A fault can grow when several functions use it.",
+            "whyIncorrect": "receiptTotal receives the price and only adds the fee, so the extra hour counts once.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 32,
+      "questionKey": "310SsRAntZdM",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Contest File"
+      ],
+      "intent": {
+        "learningObjective": "Choose the last check that uses both the exact artifact and the clean environment of the user.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "requiredKnowledge": [
+          "a wheel can lack a data file or a declared dependency that the project needs",
+          "an editable install loads the files from the repository",
+          "packages that an environment already has can hide a dependency that nobody declared"
+        ],
+        "essentialContext": [
+          "Decisive clue: new users get the wheel, and the dev image and the laptop of the teammate already have all dependencies",
+          "the CLI loads every module and template at startup"
+        ],
+        "misconceptionTested": "any other laptop is a clean machine",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The laptop of another person is a clean machine.",
+            "whyPlausible": "It does run the exact wheel away from your own laptop.",
+            "whyIncorrect": "The laptop of your teammate has all dependencies, so an undeclared one goes unnoticed.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The repository and the wheel hold the same files.",
+            "whyPlausible": "The plain image does reveal an undeclared dependency.",
+            "whyIncorrect": "New users get the wheel, and an editable install reads the templates from the repository.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each container is a clean environment.",
+            "whyPlausible": "A container does isolate the CLI from the packages on your laptop.",
+            "whyIncorrect": "The dev image has all dependencies, so an undeclared one goes unnoticed.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Start Order"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a start that fails on a new machine because a service was already running on the old one.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "requiredKnowledge": [
+          "the short form of depends_on sets the start order and does not wait until the service is ready",
+          "a database needs some time after its start before it accepts connections",
+          "Compose pulls the images before it starts the containers"
+        ],
+        "essentialContext": [
+          "Decisive clue: the same command works on the second run, with no change to the files",
+          "depends_on lists db with no condition",
+          "on your laptop, db is always running"
+        ],
+        "misconceptionTested": "a startup configuration that works each day on my laptop is complete",
+        "evidenceClaimIds": [
+          "vibe_coding-80"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A connection that fails on a new machine has a wrong address.",
+            "whyPlausible": "A hostname that exists on one machine only is a common fault after a move.",
+            "whyIncorrect": "The second run uses the same hostname on the new machine, and the app connects.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Compose starts the services in the order of the file.",
+            "whyPlausible": "The file does list app above db.",
+            "whyIncorrect": "depends_on makes Compose start the db container first.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Compose starts a container while another image still downloads.",
+            "whyPlausible": "A new machine does have to download the image on the first run.",
+            "whyIncorrect": "Compose pulls the images first, and depends_on holds app back until the db container starts.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "u3YD66fE2opY",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Payment Key"
+      ],
+      "intent": {
+        "learningObjective": "Predict what an app does for a client when a setting is missing and the code has a fallback.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a clone does not contain a file that git ignores",
+          "an environment variable that nobody set is undefined, and || then gives the value on its right",
+          "a fake gateway moves no money"
+        ],
+        "essentialContext": [
+          "Decisive clue: the code falls back to 'mock', and that value selects a gateway that approves every card",
+          "your key is in .env, which git ignores",
+          "the README never mentions the key"
+        ],
+        "misconceptionTested": "a missing setting always stops the app or shows an error",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An app crashes when an environment variable is missing.",
+            "whyPlausible": "Many apps do stop at startup without a required variable.",
+            "whyIncorrect": "The || operator replaces the undefined value with 'mock'.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each checkout sends a request to the real payment provider.",
+            "whyPlausible": "A real provider does reject a request without a valid key.",
+            "whyIncorrect": "The value 'mock' selects the fake gateway, which approves every card.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The repository brings the key of the developer along.",
+            "whyPlausible": "With your key in the code, the money would go to your account.",
+            "whyIncorrect": "The key is in .env, and git ignores that file.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Accessible Pictures"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish what an automated alt text check proves from what it leaves open.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "getAttribute returns null for a missing attribute",
+          "null and an empty string are falsy, so toBeTruthy fails",
+          "querySelectorAll returns each matching element",
+          "a screen reader reads the alt text aloud, so the text must describe the photo"
+        ],
+        "essentialContext": [
+          "Decisive clue: the two assertions reject only a falsy alt text and the word \"image\"",
+          "the loop visits each img element",
+          "the photos show products"
+        ],
+        "misconceptionTested": "a green accessibility test means that the alt text helps a user",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The test skips an image that has no alt attribute.",
+            "whyPlausible": "Some checks do look only at attributes that exist.",
+            "whyIncorrect": "The selector takes each img element, and getAttribute returns null, which is falsy.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An empty attribute counts as a present alt text.",
+            "whyPlausible": "HTML does permit an empty alt attribute for a decorative image.",
+            "whyIncorrect": "An empty string is falsy, so toBeTruthy fails.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The test looks only at the first image.",
+            "whyPlausible": "The similar method querySelector does return only the first match.",
+            "whyIncorrect": "The loop runs over each match of querySelectorAll, so the last photo fails the second assertion.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply"
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Tests"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the bugs that a screenshot test catches from the bugs that it misses.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "toHaveScreenshot compares the rendered page with a baseline image",
+          "a missing click handler does not change how a button looks",
+          "a page without its stylesheet looks different"
+        ],
+        "essentialContext": [
+          "Decisive clue: the test opens the page and takes a screenshot, and it clicks nothing",
+          "the calendar, the prices and the Book button are in the viewport",
+          "the baseline screenshot is correct"
+        ],
+        "misconceptionTested": "a page that matches its design also works",
+        "evidenceClaimIds": [
+          "vibe_coding-100"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test notices a failed request only if it checks the network.",
+            "whyPlausible": "The test has no assertion about a response, and page.goto still succeeds.",
+            "whyIncorrect": "The page renders without its styles, so the screenshot differs from the baseline.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A screenshot test covers the layout and ignores the data.",
+            "whyPlausible": "The price list comes from the backend, and the test never mentions it.",
+            "whyIncorrect": "The prices are in the viewport, so their absence changes the screenshot.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Wrong content needs an assertion on the text.",
+            "whyPlausible": "Developers do test a price format with a text assertion.",
+            "whyIncorrect": "Another currency changes the visible text in the viewport, so the pixels differ.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply"
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Hidden Faults"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why wrong output stayed hidden behind passing tests before a release.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "toBe passes only when the returned number is identical to the expected number"
+        ],
+        "essentialContext": [
+          "Decisive clue: expected is wrong in 17 tests that pass",
+          "each test compares the result of dose with expected through toBe"
+        ],
+        "misconceptionTested": "wrong test data behind a green suite says nothing about the code",
+        "evidenceClaimIds": [
+          "vibe_coding-19"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Passing tests hide a fault only when they do not run it.",
+            "whyPlausible": "Uncovered branches are a common place for a hidden fault.",
+            "whyIncorrect": "The 17 tests got a wrong dose back from the function, so the faulty logic ran.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Generated assertions check only that a result exists.",
+            "whyPlausible": "Weak assertions such as toBeDefined are common in generated tests.",
+            "whyIncorrect": "The tests use toBe, which fails for each other number.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An error in the test data leaves the code correct.",
+            "whyPlausible": "The pharmacist found the error in the test data, and not in the code.",
+            "whyIncorrect": "A correct dose is not equal to a wrong expected value, so toBe would fail.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "wVBHbyCwR4fU",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that appears only when two parts exchange their data.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a Unix timestamp counts from 1 January 1970",
+          "a current timestamp has ten digits in seconds and 13 digits in milliseconds",
+          "a JavaScript Date counts milliseconds",
+          "time zones differ by hours"
+        ],
+        "essentialContext": [
+          "Decisive clue: createdAt is 1772582400, and the event appears on 21 January 1970",
+          "the event is from 4 March 2026",
+          "the chart uses JavaScript",
+          "the API and the chart each pass their own tests"
+        ],
+        "misconceptionTested": "if the connected app is wrong, then one of the two parts is broken alone",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong date on the chart comes from a wrong value in the API.",
+            "whyPlausible": "The fault appeared when the chart started to use the API.",
+            "whyIncorrect": "The value 1772582400 is 4 March 2026 in seconds, so the API returns the correct time.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A date in 1970 always means a missing or invalid value.",
+            "whyPlausible": "An empty time that becomes 0 is a common cause of a date in 1970.",
+            "whyIncorrect": "Zero is 1 January 1970, and the event appears 20 days later.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A date that changes between two parts changed because of the time zone.",
+            "whyPlausible": "Time zones do move events to the day before or after.",
+            "whyIncorrect": "Time zones differ by hours, and the event moves by 56 years.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "aEB1yJ+JNW7k",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Team Facts"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault that comes from two correct facts whose interaction nobody worked out.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a request that times out on the client can still succeed on the server",
+          "a POST is not idempotent unless the server makes it so"
+        ],
+        "essentialContext": [
+          "Decisive clue: the app retries after a timeout, and each POST creates an order",
+          "the agent built both notes as described",
+          "some customers get duplicate orders"
+        ],
+        "misconceptionTested": "a request is complete when each team described its own part correctly",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Duplicates come from too many retries.",
+            "whyPlausible": "Retries without a limit are a known fault, and fewer retries give fewer duplicates.",
+            "whyIncorrect": "Each POST creates an order, so a single retry of a completed request is enough.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A longer timeout prevents a retry of a completed request.",
+            "whyPlausible": "A short timeout does cause retries of slow requests that succeed.",
+            "whyIncorrect": "A response can also get lost, so a retry of a completed request stays possible at each timeout.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The duplicate is only an effect of how the app shows the order.",
+            "whyPlausible": "A list that adds the same order two times is a common client bug.",
+            "whyIncorrect": "The second POST creates a real second order, whatever the app displays.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Build Result"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the faults that a build finds from the faults that appear only when the app runs.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "the difference between a compile error and a runtime bug",
+          "assembleDebug resolves libraries, compiles and packages the app, and runs no tests",
+          "the Kotlin compiler checks method names and null safety"
+        ],
+        "essentialContext": [
+          "Decisive clue: the app is in Kotlin, and CI runs only assembleDebug",
+          "the teammate wants to skip the device test"
+        ],
+        "misconceptionTested": "more green builds are proof that the app works",
+        "evidenceClaimIds": [
+          "vibe_coding-98"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A wrong method name appears only when the line runs.",
+            "whyPlausible": "In JavaScript or Python, this bug does appear at runtime.",
+            "whyIncorrect": "The app is in Kotlin, and its compiler rejects an unknown method.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A missing library appears only when the app loads it.",
+            "whyPlausible": "In an interpreted language, a missing library does fail at startup.",
+            "whyIncorrect": "Gradle resolves the libraries during assembleDebug, and stops when one is missing.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A null error always appears at runtime.",
+            "whyPlausible": "In Java, the same mistake compiles and fails with a NullPointerException.",
+            "whyIncorrect": "The Kotlin compiler rejects a nullable value for a parameter that is not nullable.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "QnLbDcoN+7iN",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Comparison"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the comparison that a trial made from the comparison that a rewrite decision needs.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a rewrite can lose behavior that the old code had",
+          "tests of a new feature do not find a regression in the old features"
+        ],
+        "essentialContext": [
+          "Decisive clue: the trial compared features in two codebases, and the colleague wants to regenerate the whole service",
+          "the service is in production",
+          "the service is code that the agent generated"
+        ],
+        "misconceptionTested": "if an agent does worse on its own code, a rewrite from zero is better",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More proof that generated code is a weaker base also proves that a rewrite is better.",
+            "whyPlausible": "Ten features are a small trial, and the full test suite is the correct measure.",
+            "whyIncorrect": "It compares the same two codebases again, and no service is regenerated.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The open question is which agent rewrites the service best.",
+            "whyPlausible": "Another agent can produce a better service.",
+            "whyIncorrect": "Both sides are rewrites, so the option to extend the service is missing.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The tests of the new feature show if a rewrite is safe.",
+            "whyPlausible": "It compares the two real options, and the feature is the reason for the change.",
+            "whyIncorrect": "The service is in production, and a rewrite can break old behavior that the new tests do not run.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "AI Testers"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the triage time that the reports of an AI tester cost for each real bug.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "precision is the share of the reports that are real bugs",
+          "a false positive also costs triage time"
+        ],
+        "essentialContext": [
+          "Decisive clue: the bug reports had a precision of 15 percent",
+          "one report takes 15 minutes to triage",
+          "the agent filed 20 reports"
+        ],
+        "misconceptionTested": "a bug report from an AI tester is almost the same as a bug",
+        "evidenceClaimIds": [
+          "vibe_coding-76"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A precision of 15 percent means that 15 percent of the reports are false.",
+            "whyPlausible": "With 85 percent real bugs, the budget is almost 20 minutes.",
+            "whyIncorrect": "Precision is the share of real bugs, so 85 percent of the reports are false.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A noisy tester costs about one false report for each real bug.",
+            "whyPlausible": "Doubling an estimate is a common allowance for noise.",
+            "whyIncorrect": "At 15 percent, almost six false reports come with each real bug.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The whole list is the cost of one real bug.",
+            "whyPlausible": "Twenty reports of 15 minutes do take 300 minutes.",
+            "whyIncorrect": "At 15 percent, 20 reports hold about three real bugs, so the time divides between them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "IplhjeJDfY3M",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Shared Mistake"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a fault that tests by the author of the code catch from a fault that they share.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "how to read an assertion in a unit test",
+          "a unit test covers only the inputs that it asserts"
+        ],
+        "essentialContext": [
+          "Decisive clue: the test expects a fee of 5 for an order of 100, and 0 for an order of 101",
+          "the spec says that orders of 100 euros or more ship free",
+          "the test stays the same after the refactoring"
+        ],
+        "misconceptionTested": "tests that the AI wrote catch each violation of the spec",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test of the boundary value catches a wrong result at the boundary.",
+            "whyPlausible": "It does violate the spec, and the test has an assertion for 100.",
+            "whyIncorrect": "That assertion expects 5, so the test accepts the wrong fee.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A failed test always points at a violation of the spec.",
+            "whyPlausible": "The test does fail for this result.",
+            "whyIncorrect": "The spec says that an order of 100 ships free, so this result is correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An assertion for one amount covers all larger amounts.",
+            "whyPlausible": "It does violate the spec, and the test has an assertion for 101.",
+            "whyIncorrect": "No assertion calls the function with 101.50, so the test cannot see that result.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "0V+WekyTZa4y",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Two Faults"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which wrong results come from the prompt and which ones come from the code.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "Python sorts strings by code point, so uppercase letters come before lowercase ones",
+          "the key argument of sort selects the value to compare"
+        ],
+        "essentialContext": [
+          "Decisive clue: the prompt says \"ignoring case\" and says only \"by name\"",
+          "the code sorts on full_name with no case conversion",
+          "full names start with the first name, and some are lowercase",
+          "you wanted the users sorted by last name"
+        ],
+        "misconceptionTested": "all faults in one generated result have one source",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A vague prompt explains every fault in the result.",
+            "whyPlausible": "The word \"name\" is vague, and it does explain the sort key.",
+            "whyIncorrect": "The prompt says \"ignoring case\", and the code compares the names with their case.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A prompt that is clear to its writer has only one reading.",
+            "whyPlausible": "You had the last name in mind, so the code looks wrong in both places.",
+            "whyIncorrect": "The prompt never mentions the last name, and a sort on the full name fits \"by name\".",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An unwanted sort key is a coding mistake, and an edge case such as letter case is a gap in the prompt.",
+            "whyPlausible": "Prompts do often leave out edge cases.",
+            "whyIncorrect": "This prompt covers letter case, and it leaves the sort key open.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 62,
+      "questionKey": "ts2Fx9FfxCiD",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Way Back"
+      ],
+      "intent": {
+        "learningObjective": "Predict which effects of a faulty release remain after a rollback of the code.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a redeploy of an older version does not change saved rows",
+          "a webhook call that was delivered cannot be recalled"
+        ],
+        "essentialContext": [
+          "Decisive clue: the invoice page reads the saved total from Postgres",
+          "each total goes to the customer's system once, by webhook",
+          "the only action is a redeploy of the previous version"
+        ],
+        "misconceptionTested": "a rollback undoes each effect of a release",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A rollback undoes everything that the new version did.",
+            "whyPlausible": "When a release changes only how a page looks, a rollback does repair everything.",
+            "whyIncorrect": "The totals are saved rows, and a redeploy does not recalculate them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A redeploy sends the outgoing messages again with correct data.",
+            "whyPlausible": "Webhook senders do retry deliveries that failed.",
+            "whyIncorrect": "Each total goes out once, and a redeploy does not create a new event for it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Everything inside your own app is correct again after a rollback.",
+            "whyPlausible": "The page does run the old, correct code again.",
+            "whyIncorrect": "The page reads the saved total from Postgres, and that row is still wrong.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 63,
+      "questionKey": "aLTPbZDXUykz",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Account Handover"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a fix by a new maintainer does not reach the users.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "one repository can have several live deployments, and a domain routes to one of them",
+          "no-store tells browsers and CDNs not to keep a response",
+          "curl sends a new request and has no browser cache"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "essentialContext": [
+          "Decisive clue: you deployed from your own hosting account, and the two URLs report different versions",
+          "both responses are marked no-store",
+          "your deployment reports 1.4.1"
+        ],
+        "misconceptionTested": "a person who has the repository and can deploy it can repair the app for its users",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An old version after a deploy always comes from the browser cache.",
+            "whyPlausible": "Browsers do often keep an old bundle after a deploy.",
+            "whyIncorrect": "curl has no browser cache, and it also gets 1.4.0 from the users' URL.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A deploy replaces the version at each URL as soon as the CDN cache expires.",
+            "whyPlausible": "A CDN does often serve an old response after a deploy.",
+            "whyIncorrect": "The response is marked no-store, so a CDN does not keep it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An old version in production means that the build used old code.",
+            "whyPlausible": "A build from the wrong branch is a common deploy mistake.",
+            "whyIncorrect": "Your deployment reports 1.4.1, so the build has the fix.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "sP21yaWuCT1l",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Written Goals"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a gap to a written goal, which the agent can close, from a conflict inside the goal, which its owner must settle.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a write that waits for an acknowledgment from another region takes at least one network round trip",
+          "p95 is the latency that 95% of the requests stay within"
+        ],
+        "essentialContext": [
+          "Decisive clue: the spec wants an acknowledgment from both regions and a write p95 of 50 ms",
+          "the owner accepts any version that meets the spec",
+          "the agent changes only the code, and the servers stay in their regions"
+        ],
+        "misconceptionTested": "the owner must decide each open point, also when the written goal settles it",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each missed target needs a decision of the owner.",
+            "whyPlausible": "A p95 of more than twice the target looks like the most serious finding.",
+            "whyIncorrect": "The spec gives the target, and the agent has the task to benchmark and edit until the code meets it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A choice between two valid designs always belongs to the owner.",
+            "whyPlausible": "A storage engine is a large design choice, and owners often have a preference.",
+            "whyIncorrect": "The owner accepts any version that meets the spec, so either one is fine.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A possible improvement must go to the owner before the work ends.",
+            "whyPlausible": "Lower latency is usually welcome.",
+            "whyIncorrect": "The version meets the spec already, so the owner accepts it without the extra speed.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "wldOuE/+9uEn",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Parts That Belong Together"
+      ],
+      "intent": {
+        "learningObjective": "Choose deploys that are small and that still work without the next deploy.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an INSERT that omits a NOT NULL column with no default fails",
+          "an INSERT that names a missing column fails",
+          "a new fault can come from each change in the deploy"
+        ],
+        "essentialContext": [
+          "Decisive clue: the migration makes region NOT NULL with no default, and only the new INSERT sets region",
+          "the next deploy is a day later",
+          "a deploy stops the app, so old code never runs on the new schema",
+          "the export reads customers, and not orders"
+        ],
+        "misconceptionTested": "the smallest possible change is always the best next change",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A schema change is always safe when it goes before the code.",
+            "whyPlausible": "Schema first is the usual order for a nullable column, and each deploy has one suspect.",
+            "whyIncorrect": "The column is NOT NULL with no default, so the old INSERT fails for a day.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Code that already sets the column prepares the app for the constraint.",
+            "whyPlausible": "The new INSERT does satisfy NOT NULL as soon as the constraint arrives.",
+            "whyIncorrect": "The column does not exist before the migration, so the new INSERT fails for a day.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "If two changes need each other, the whole batch goes together.",
+            "whyPlausible": "Orders keep working, and there is only one deploy.",
+            "whyIncorrect": "The export of customers works alone, so it only adds a suspect after a failure.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "Rw7gTHl5gAQs",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Shared Data"
+      ],
+      "intent": {
+        "learningObjective": "Choose the test that separates a bug in the old code from bad rows that the new release wrote.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a rollback of the app does not undo its writes to the database",
+          "a list query can create duplicates from correct rows, for example with a join"
+        ],
+        "essentialContext": [
+          "Decisive clue: both releases use the same database",
+          "the import ran yesterday, before the rollback",
+          "release 6 shows the duplicates too"
+        ],
+        "misconceptionTested": "a bug that also appears after a rollback was always there",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A clean environment is free of the effects of the new release.",
+            "whyPlausible": "A fresh container and browser do remove cached files and local state.",
+            "whyIncorrect": "Release 6 still reads the same database, with each row that the import wrote.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A feature has no effect after somebody disables it.",
+            "whyPlausible": "To disable one feature is a common way to isolate a bug.",
+            "whyIncorrect": "The import ran yesterday, and its rows are still in the database.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An older release is enough to go back in time.",
+            "whyPlausible": "Older releases do help to find the commit that introduced a bug.",
+            "whyIncorrect": "Release 5 reads the rows of the import too, so duplicates there have the same two possible causes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 73,
+      "questionKey": "0frwozabJAZN",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Backups"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a backup fault from the backup itself when the agent reports success.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "ls -l shows the time of the last change to a file",
+          "an SQLite integrity check reports a truncated database file",
+          "a backup job reads from a configured source"
+        ],
+        "essentialContext": [
+          "Decisive clue: the newest order in the backup is from March 4, and the file is from June 12",
+          "the app saves new orders every day",
+          "the integrity check returns ok"
+        ],
+        "misconceptionTested": "if the agent confirms that the backup works, a second look adds nothing",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Old data in a backup means that the job no longer runs.",
+            "whyPlausible": "The orders do end in March.",
+            "whyIncorrect": "The file changed at 02:00 on June 12, so the job ran last night.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Missing new rows mean that the copy is incomplete.",
+            "whyPlausible": "An interrupted copy does lose the end of a file.",
+            "whyIncorrect": "The integrity check returns ok, and a truncated database file fails it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Stale data means that you opened an old backup.",
+            "whyPlausible": "A wrong output path is a common mistake in a backup script.",
+            "whyIncorrect": "This file has the time of last night, so the job writes its backups here.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "ab9RoJdWVKwd",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Expert Time"
+      ],
+      "intent": {
+        "learningObjective": "Choose the material that turns one hour of an expert into independent evidence about a function.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a test case exercises only the branches that it reaches",
+          "an explanation of code by an agent can differ from what the code does"
+        ],
+        "essentialContext": [
+          "Decisive clue: nearly all production invoices take the first of five branches",
+          "one hour is enough for ten invoices by hand",
+          "the billing lead knows the rules"
+        ],
+        "misconceptionTested": "an expert who approves the account of the agent checks the code",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A random sample of production data is always the best test data.",
+            "whyPlausible": "It is realistic, and the amounts by hand are independent of the agent.",
+            "whyIncorrect": "Nearly all of these invoices take the first branch, so four branches get little or no test.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "If the description of the code is correct, the code is correct.",
+            "whyPlausible": "It covers all five branches, and an expert finds a wrong rule in a text quickly.",
+            "whyIncorrect": "The walkthrough is text from the agent, and the function can behave differently.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More cases always give more coverage.",
+            "whyPlausible": "The hour then covers five times as many invoices.",
+            "whyIncorrect": "Recent results come from production, where nearly all invoices take the first branch.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "2pAep71nTiXy",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Report Totals"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which step of a report first goes wrong when the row count of that step looks right.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a join can duplicate rows or drop rows without a match",
+          "two sets of the same size can hold different rows"
+        ],
+        "essentialContext": [
+          "Decisive clue: the joined rows have 300 distinct order IDs and already add up to 9,600 euros",
+          "the payment provider lists 300 paid orders worth 9,000 euros",
+          "the report filters, then joins, then sums"
+        ],
+        "misconceptionTested": "a step with the correct number of rows is a correct step",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A total that is too high after a join always comes from duplicated rows.",
+            "whyPlausible": "Duplicated rows are a common fault of a join.",
+            "whyIncorrect": "The 300 rows have 300 distinct order IDs.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "If the row count is right, the fault must be in the sum.",
+            "whyPlausible": "The count of 300 matches the payment provider, so the earlier steps look correct.",
+            "whyIncorrect": "A separate query of the joined rows also gives 9,600 euros.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Any wrong total after a join comes from rows without a match.",
+            "whyPlausible": "An inner join does drop rows without a match.",
+            "whyIncorrect": "Dropped orders leave fewer than 300 rows, and the join has 300.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "oGas85UzMx9h",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Notes for Others"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the faults in a runbook that its author can find from the ones that only another reader meets.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "npm ci needs Node, and a bare operating system does not have the project's tools or files",
+          "loading a missing file or pulling a tag that does not exist fails"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "essentialContext": [
+          "Decisive clue: the author of the runbook is the person who tested it",
+          "the VM has only the operating system",
+          "each command ran in order, exactly as written, and succeeded"
+        ],
+        "misconceptionTested": "a runbook that works for its author on a clean machine works for each reader",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An author never notices a missing tool, because the author already has it.",
+            "whyPlausible": "On the author's own laptop, a missing install step does stay hidden.",
+            "whyIncorrect": "The VM has only the operating system, so npm ci fails there without Node.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An author corrects a wrong order without noticing, so the test hides it.",
+            "whyPlausible": "People who know a deploy do often run its steps in the correct order by habit.",
+            "whyIncorrect": "You ran the commands in the written order, and the VM had no .env file yet.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A local copy of an image hides a wrong tag from the author.",
+            "whyPlausible": "On a laptop, a cached image does hide a tag that the registry does not have.",
+            "whyIncorrect": "The bare VM has no local images, so the pull fails for the author too.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Work Without the AI"
+      ],
+      "intent": {
+        "learningObjective": "Interpret equal test results as evidence about the code and not about the ability of its authors to change it.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a test suite checks the behavior of the code at the time of the run"
+        ],
+        "needsSoftwareKnowledge": false,
+        "depthException": "The claim is about what learners can do, and the objective is to see what a result did not measure. A technical step would decide the answer in place of the claim.",
+        "reasoning": "analyze",
+        "essentialContext": [
+          "Decisive clue: the apps still worked, and the learners failed to change them without the tool",
+          "the apps of both groups passed the same tests equally well",
+          "both results compare the same two groups"
+        ],
+        "misconceptionTested": "if the app works, the person who built it can also maintain it",
+        "evidenceClaimIds": [
+          "vibe_coding-50"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A gap between two groups of builders must come from defects in their code.",
+            "whyPlausible": "A test suite does often miss edge cases.",
+            "whyIncorrect": "The learners started from a working app and failed at a change, so a missed defect is not what the second result measures.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A result for a whole group always hides the differences that matter.",
+            "whyPlausible": "An average does hide the weak members of a group.",
+            "whyIncorrect": "The failure rates are also results for whole groups, and they show the gap.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Generated code breaks with time, and that is what makes upkeep hard.",
+            "whyPlausible": "Software does break later when its dependencies change.",
+            "whyIncorrect": "The apps still worked when the learners had to change them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "dL5R2PLpW4PS",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Leaving a Platform"
+      ],
+      "intent": {
+        "learningObjective": "Choose when to leave a platform by comparing its fee with the cost of downtime.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a build shows that the code compiles, and not that the app serves requests",
+          "a cancelled hosting account no longer serves the app",
+          "writes made during a migration can be synced at cutover"
+        ],
+        "needsSoftwareKnowledge": false,
+        "depthException": "The objective is a comparison of a monthly fee with the cost of downtime. The setup gives both amounts.",
+        "reasoning": "evaluate",
+        "essentialContext": [
+          "Decisive clue: downtime costs $300 a day, and a month of overlap costs $90",
+          "the migration takes a week",
+          "the app has never run elsewhere"
+        ],
+        "misconceptionTested": "a complete export is the same as an app that runs somewhere else",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "With the code and the data in hand, the platform is no longer necessary.",
+            "whyPlausible": "The export does hold everything that you own.",
+            "whyIncorrect": "The migration takes a week, and each day offline costs more than the whole $90.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Code that builds on the new host is ready to replace the old deployment.",
+            "whyPlausible": "A green build does rule out missing packages and compile errors.",
+            "whyIncorrect": "The app has never run elsewhere, and a build serves no requests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The largest risk of a migration is a write that the new database misses.",
+            "whyPlausible": "An export does become stale when new writes arrive.",
+            "whyIncorrect": "The app is then offline for the week of the migration, at $300 a day.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "yfrQ9BwXZ8rl",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Users"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a keyboard user cannot use a control that each tester used with a mouse.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a div without a tabindex is not in the tab order",
+          "a key press goes to the element that has the focus",
+          "an ARIA label does not make an element focusable"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "essentialContext": [
+          "Decisive clue: the date picker is a div with an onclick handler and no tabindex",
+          "the customer uses only a keyboard",
+          "the question asks for the fault that stops the user first"
+        ],
+        "misconceptionTested": "if each tester could pick a date, the date picker works for everybody",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A control that Tab seems to skip only lacks its visible outline.",
+            "whyPlausible": "Many stylesheets do remove the focus outline.",
+            "whyIncorrect": "The div has no tabindex, so it never has a focus to show.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An ARIA attribute makes a custom control work with the keyboard.",
+            "whyPlausible": "ARIA is the usual advice for custom controls.",
+            "whyIncorrect": "A label changes the announced name, and the div stays outside the tab order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A keyboard problem always starts with a missing key handler.",
+            "whyPlausible": "A div with only an onclick handler does ignore Enter.",
+            "whyIncorrect": "The user cannot focus the div, so the missing key handler comes second.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "w4N0qBw9WSm+",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "intent": {
+        "learningObjective": "Choose a first agent-written feature from the results that the developer can judge without help.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a login works in the same way with a weak password hash",
+          "a retry can repeat a payment that succeeded",
+          "concurrent updates can lose a change that a single user never sees"
+        ],
+        "essentialContext": [
+          "Decisive clue: you add up each day's revenue in a spreadsheet yourself",
+          "you have no backend experience",
+          "nobody can review your work this month"
+        ],
+        "misconceptionTested": "a small and common feature is always the safer first project",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": false,
+        "depthException": "The objective is to match a feature to the results that one person can judge. The setup says which result that is.",
+        "reasoning": "evaluate",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A login that accepts the right password is implemented correctly.",
+            "whyPlausible": "A login is a standard feature, and you can try it in the browser.",
+            "whyIncorrect": "A weak hash changes nothing that you see, and you have no backend experience to find it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A payment that goes through after a retry shows a correct queue.",
+            "whyPlausible": "You can trigger a failed payment and see that the retry succeeds.",
+            "whyIncorrect": "A double charge after a lost response needs a failure that you do not know to test.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A counter is so simple that a mistake is visible at once.",
+            "whyPlausible": "You can change the stock and see the new number.",
+            "whyIncorrect": "A lost update needs overlapping requests, and your own clicks come one after another.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "MBc8KaeV5hya",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Query Steps"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a fault that a check of rows against the query steps finds from a fault that it misses.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a LEFT JOIN with IS NULL keeps only the rows without a match",
+          "code can match its own logic and still miss the request"
+        ],
+        "essentialContext": [
+          "Decisive clue: the first step keeps only accounts created before 2026",
+          "the request is for all accounts that have not accepted the new terms",
+          "the inspection compares the rows with the SQL, and all match"
+        ],
+        "misconceptionTested": "if each step does what its SQL says, the result answers the request",
+        "evidenceClaimIds": [],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A LEFT JOIN returns all accounts, also those that accepted.",
+            "whyPlausible": "Without the last line, a LEFT JOIN does keep each candidate.",
+            "whyIncorrect": "The IS NULL condition drops each account with an acceptance.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A join to a table with several matches always leaves duplicates in the result.",
+            "whyPlausible": "The join does create two rows for such an account.",
+            "whyIncorrect": "Both rows have an acceptance, so the IS NULL condition drops both.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A join drops each row without a match.",
+            "whyPlausible": "An inner join does drop such a row.",
+            "whyIncorrect": "The query uses a LEFT JOIN, which keeps the account and gives it NULL.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "0rI7tHpy5S4E",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Chat"
+      ],
+      "intent": {
+        "learningObjective": "Choose what to carry from a long session into a new one.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "earlier messages of a session influence the later output of the model",
+          "changes that were never committed do not appear in the git history",
+          "a new session does not see the chat of an older session"
+        ],
+        "essentialContext": [
+          "Decisive clue: the three failed fixes were discarded uncommitted",
+          "the model keeps calling the removed endpoint, despite two corrections"
+        ],
+        "misconceptionTested": "a new session can learn everything that matters from the repo",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The newest correction always wins over the older messages.",
+            "whyPlausible": "A correction often does work, and this session knows the failed fixes.",
+            "whyIncorrect": "Two corrections already failed, and the old messages about the endpoint stay in the session.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The repo shows a new session all that the old session knew.",
+            "whyPlausible": "The current repo does correct the endpoint, which is the most visible fault.",
+            "whyIncorrect": "The failed fixes were never committed, so the new session can try them again.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More context always gives the model a better start.",
+            "whyPlausible": "The transcript does hold all three failed fixes.",
+            "whyIncorrect": "It also holds the messages about the removed endpoint, which misled the model before.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "8pIiJZJOQAUK",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Outdated Note"
+      ],
+      "intent": {
+        "learningObjective": "Choose which rules of a project file to correct after one fact changed.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "instances do not share process memory",
+          "a round-robin load balancer spreads the requests of one client over the instances",
+          "each instance can log to its own stdout"
+        ],
+        "essentialContext": [
+          "Decisive clue: the file keeps per-client counters in process memory",
+          "three instances now run behind a round-robin load balancer",
+          "the agent follows AGENTS.md"
+        ],
+        "misconceptionTested": "a changed fact makes only one sentence of a project file wrong",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Only the sentence that names the old fact is out of date.",
+            "whyPlausible": "The number of instances is the one thing that visibly changed.",
+            "whyIncorrect": "Counters in process memory see only a part of the requests of each client on three instances.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Several instances cannot log to stdout.",
+            "whyPlausible": "Logs from several instances do need to be collected in one place.",
+            "whyIncorrect": "Each instance can write to its own stdout, and the counters stay wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A project file does no harm after the old fact is gone from it.",
+            "whyPlausible": "No instance count is better than a wrong one.",
+            "whyIncorrect": "The rule for counters in process memory stays in the file, and the agent follows it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "qy/F4V5sqcXQ",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Shared Notes"
+      ],
+      "intent": {
+        "learningObjective": "Predict which sessions receive a rule that somebody adds to a shared project file.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a push updates the remote, and not the working copy of a teammate",
+          "git pull updates the files in the local working copy"
+        ],
+        "essentialContext": [
+          "Decisive clue: the agent reads AGENTS.md once, at session start",
+          "the teammate starts session B before the pull and session C after it",
+          "session A was already open"
+        ],
+        "misconceptionTested": "a rule in a shared project file reaches each session at once",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "analyze",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An open session notices when its project file changes on disk.",
+            "whyPlausible": "After the pull, all three sessions run beside the new file.",
+            "whyIncorrect": "The agent reads the file once, at session start, and sessions A and B started before the pull.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A push changes the file for each session that starts later.",
+            "whyPlausible": "Session B does start after the push.",
+            "whyIncorrect": "The push updates the remote, and session B reads the local file before git pull.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A session knows only the rules that somebody types in its chat.",
+            "whyPlausible": "Nobody told any session about the new format.",
+            "whyIncorrect": "The agent reads AGENTS.md at session start, and session C starts after the pull.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Request and Result"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the accessibility faults that an automated checker detects from the ones that need a person.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an automated checker finds missing labels, empty names and low contrast ratios",
+          "an automated checker cannot judge the meaning of alt text"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "essentialContext": [
+          "Decisive clue: an automated checker reported no violations"
+        ],
+        "misconceptionTested": "a request for an accessible page and a clean scan show that a blind user can use the page",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A checker sees only the visible page, and not how a label belongs to an input.",
+            "whyPlausible": "An input can look labeled on the screen when the markup has no label.",
+            "whyIncorrect": "The link between a label and an input is in the markup, so the scan finds a missing one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only a person can judge if a text is readable.",
+            "whyPlausible": "Readability sounds like a matter of opinion.",
+            "whyIncorrect": "The contrast ratio is a calculation from two colors, and a checker does it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A checker accepts a button that has an icon but no name.",
+            "whyPlausible": "The icon makes the purpose clear to a person who sees it.",
+            "whyIncorrect": "An empty accessible name is in the markup, so the scan finds it.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}
