@@ -131,6 +131,16 @@ body {
   outline-offset: 2px;
 }
 
+/* ── Question setup ──
+   QUIZ-1336. The facts before a question are normal text on every screen, so
+   the question stays the most visible text. */
+.question-setup {
+  display: block;
+  max-width: 35rem; /* About 75 characters of DM Sans. */
+  margin-bottom: 1rem;
+  line-height: 1.625;
+}
+
 /* ── Question and round fade ──
    The quiz questions and the lesson game rounds (QUIZ-711) fade with
    <Transition name="question" mode="out-in">. Opacity only, and the leave

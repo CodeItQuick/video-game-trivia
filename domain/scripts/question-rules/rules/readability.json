@@ -28,6 +28,10 @@
             "UI", "UK", "UML", "UN", "URI", "URL", "US", "USA", "USB", "UTC", "UTF", "UUID", "UX", "VI", "VII", "VM", "VP",
             "VPN", "WAN", "WIP", "XML", "XSS", "YAGNI", "YAML"
         ],
+        "knownNames": [
+            "AFL", "AMQP", "ARIA", "BERT", "DPDK", "HDFS", "JDBC", "JPA", "MPI", "MQTT", "NTP", "POWER", "QUIC", "SAML",
+            "SPARC", "TLA", "WAVE", "WCAG"
+        ],
         "codeWords": [
             "GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "SELECT", "INSERT", "UPDATE", "FROM", "WHERE",
             "JOIN", "ORDER", "GROUP", "BY", "LIMIT", "OFFSET", "NULL", "NOT", "AND", "OR", "IS", "IN", "IF", "EXPLAIN",
