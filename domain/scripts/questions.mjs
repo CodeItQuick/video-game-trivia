@@ -151,17 +151,21 @@ async function results(checks, options) {
 const withoutWarnings = output => output.split('\n').filter(line => !/^QQ\d+ (?:Warning|Review) {2}/.test(line)).join('\n');
 
 function printFindings(findings) {
-    if (findings.length > 0) {console.log(`\nThe questions to revise:\n${findingsText(findings)}\n`);}
+    const blocking = findings.filter(one => one.severity === 'blocking');
+    const advice = findings.filter(one => one.severity === 'advisory');
+    if (advice.length > 0) {console.log(`\nAdvice on the changed questions, which fails nothing:\n${findingsText(advice)}`);}
+    if (blocking.length > 0) {console.log(`\nThe questions to revise:\n${findingsText(blocking)}\n`);}
 }
 
-function print(command, all, { json, seconds }) {
+function print(command, all, { json, seconds, reference }) {
     if (WITH_OWN_OUTPUT.has(command)) {
         const [{ output, errors = '' }] = all;
         process.stdout.write(json && errors === '' && !output.startsWith('{') ? `${JSON.stringify({ message: output.trim() })}\n` : output);
         process.stderr.write(errors);
         return;
     }
-    const findings = command === 'check' ? findingsOf(all) : [];
+    // An old bank has hundreds of warnings, so the advice is for the changed questions only.
+    const findings = command === 'check' ? findingsOf(all, { withAdvice: reference !== undefined }) : [];
     if (json) {
         console.log(JSON.stringify({ command, seconds, ...(command === 'check' && { findings }), results: all }, undefined, 2));
         return;
@@ -207,7 +211,7 @@ async function main() {
     const options = { targets: targets.map(target => path.resolve(target)), reference, changed, json: values.json, batch: values.batch ?? '10', again: values.again };
     const from = performance.now();
     const all = await results(checksOf(options), options);
-    print(command, all, { json: values.json, seconds: secondsSince(from) });
+    print(command, all, { json: values.json, seconds: secondsSince(from), reference });
     return exitCodeOf(all);
 }
 

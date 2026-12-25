@@ -32,8 +32,9 @@ export const REPAIRS = {
     QQ037: 'State needsSoftwareKnowledge and reasoning in the intent, as docs/question-quality/difficulty.md says. Ask a recall question only in the junior or mid tier',
 };
 
-const LINE = /^(?:(QQ\d+) )?(?:Error {2})?(\S.*?\.ts) #(\d+)(?: [a-z]+)?: (.+)$/gm;
-const isBlocking = ([line]) => !/^QQ\d+ (?:Warning|Review) {2}/.test(line) && !/ \(accepted: .+\)$/.test(line);
+const LINE = /^(?:(QQ\d+) )?(?:(Error|Warning|Review) {2})?(\S.*?\.ts) #(\d+)(?: [a-z]+)?: (.+)$/gm;
+const isAccepted = ([line]) => / \(accepted: .+\)$/.test(line);
+const severityOf = level => level === 'Warning' || level === 'Review' ? 'advisory' : 'blocking';
 
 /**
 The file of a place. The rules name it from the repository root, and the other checks from the folder of the banks.
@@ -49,13 +50,14 @@ One finding for each problem of a catalogue or a mapping. A problem that names n
 function objectiveFindings({ check, output, errors = '' }) {
     const named = `${output}\n${errors}`.matchAll(/^(?:cannot read )?(docs\/learning-objectives\/\S+\.json): (.+)$/gm).toArray();
     const problems = named.length > 0 ? named.map(([, file, message]) => ({ file, message })) : [{ file: 'docs/learning-objectives', message: errors.trim() }];
-    return problems.map(({ file, message }) => ({ rule: OBJECTIVES, question: file, check, message, repair: REPAIRS[OBJECTIVES] }));
+    return problems.map(({ file, message }) => ({ severity: 'blocking', rule: OBJECTIVES, question: file, check, message, repair: REPAIRS[OBJECTIVES] }));
 }
 
 /**
-One finding for each failure that names a question, and for each problem of the objectives.
+One finding for each failure that names a question, and for each problem of the objectives. `blocking` fails the command.
+With `withAdvice`, each open Warning and Review of a rule is an `advisory` finding too, and it fails nothing.
 */
-export function findingsOf(results) {
+export function findingsOf(results, { withAdvice = false } = {}) {
     const banks = new Map();
     const keyAt = (file, index) => {
         // The name of a bank outside this repository gives no file, so its finding has no key.
@@ -64,11 +66,15 @@ export function findingsOf(results) {
         return raw && questionKey(asQuestion(raw));
     };
     const failed = results.filter(one => one.exitCode === 1);
-    const ofQuestions = failed.flatMap(({ check, output, errors = '' }) =>
-        `${output}\n${errors}`.matchAll(LINE).filter(one => isBlocking(one)).map(([, rule = SCHEMA, name, index, message]) => {
+    // The advice is in the output of a check that passed too, and a blocking line there is no failure.
+    const isAsked = ({ exitCode }, level) => severityOf(level) === 'blocking' ? exitCode === 1 : withAdvice;
+    const ofQuestions = results.flatMap(({ check, exitCode, output, errors = '' }) =>
+        `${output}\n${errors}`.matchAll(LINE).filter(one => !isAccepted(one) && isAsked({ exitCode }, one[2])).map(([, rule = SCHEMA, level, name, index, message]) => {
             const file = fileOf(name);
             const question = `${path.basename(path.dirname(file))}/${path.basename(file)} #${index}`;
-            return { rule, questionKey: keyAt(file, Number(index)), question, check, message: message.trim(), repair: REPAIRS[rule] ?? 'Correct what the message names' };
+            const severity = severityOf(level);
+            const other = severity === 'blocking' ? 'Correct what the message names' : 'Revise the question, or keep it when the advice does not fit';
+            return { severity, rule, questionKey: keyAt(file, Number(index)), question, check, message: message.trim(), repair: REPAIRS[rule] ?? other };
         }).toArray());
     return [...ofQuestions, ...failed.filter(one => one.check === 'objectives').flatMap(one => objectiveFindings(one))];
 }
