@@ -35,7 +35,7 @@ export const formatExamples = [
     },
     {
         format: 'standard',
-        setup: 'A flaky test passes and fails on the same code. Tonight you can check only 50 tests for that. Each test that existed last week passed its last 300 runs.',
+        setup: 'Tonight you have time to check only 50 tests for flakiness. Every test that existed last week passed its last 300 runs.',
         question: 'Which tests do you check first?',
         a: 'The tests that take the longest to run',
         b: 'The tests that cover the most code',
@@ -44,11 +44,11 @@ export const formatExamples = [
     },
     {
         format: 'scenario',
-        setup: 'A flaky test passes and fails on the same code. Your Java service has 40 flaky tests. Last sprint, two developers fixed six of them one at a time, and each fix took a day. The failures often appear together in one nightly run. Your manager asks for a faster plan to fix the other 34.',
+        setup: 'Your Java service has 40 flaky tests. Last sprint, two developers fixed six of them, one at a time. The failures often appear together in the same nightly run. Your manager wants the other 34 fixed faster.',
         question: 'Which plan do you give your manager?',
-        a: 'Continue to fix each test alone, in order of failure count',
-        b: 'Delete the flaky tests, and write each one again from nothing',
-        c: 'Group the tests that fail together, and fix the cause of each group',
-        e: 'Rerun each failed test three times, and report only a repeated failure',
+        a: 'Keep fixing one test at a time, by failure count',
+        b: 'Delete the flaky tests, and rewrite each one from scratch',
+        c: 'Group tests that fail together, and fix each shared cause',
+        e: 'Rerun failed tests three times, and report only repeated failures',
     },
 ];

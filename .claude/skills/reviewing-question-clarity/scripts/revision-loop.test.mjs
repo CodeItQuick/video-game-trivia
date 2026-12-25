@@ -45,6 +45,14 @@ test('a draft keeps the objective and the necessary context, and can change its 
     assert.deepEqual(changedIntent({ intent }, { intent: { ...intent, learningObjective: 'Name it.', essentialContext: [] } }), ['learningObjective', 'essentialContext']);
 });
 
+test('a draft keeps the technical depth that the original states, and can add it to an old question', () => {
+    const old = { learningObjective: 'Predict it.' };
+    const stated = { ...old, needsSoftwareKnowledge: true, reasoning: 'analyze' };
+
+    assert.deepEqual(changedIntent({ intent: old }, { intent: stated }), []);
+    assert.deepEqual(changedIntent({ intent: stated }, { intent: { ...stated, needsSoftwareKnowledge: false, reasoning: 'recall' } }), ['needsSoftwareKnowledge', 'reasoning']);
+});
+
 const side = (critical, lost) => ({
     verdict: { critical: critical.map(kind => ({ kind, reason: 'It is.' })) },
     score: { dimensions: lost.map(name => ({ name, points: 4, of: 10, reasons: ['major: It is.'] })) },

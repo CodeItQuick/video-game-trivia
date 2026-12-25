@@ -94,18 +94,18 @@ export const assessmentTypeExamples = [
     },
     {
         format: 'scenario',
-        setup: 'Each December, your company stops all deploys for four weeks. The waiting changes then ship together in January, and that week has the most outages. A model scores the risk of each change from its size, its files and its past failures. The goal is fewer outages without a long queue of changes.',
-        question: 'Which rule fits this goal best?',
-        a: 'Stop all deploys for two weeks, and ship the queue in two parts',
-        b: 'Let a manager approve each change, and stop the changes without approval',
-        c: 'Let low-risk changes ship, and stop the changes with a high score',
-        e: 'Let small changes ship, and stop the changes over 100 lines',
+        setup: 'Each December, your company freezes deploys for four weeks. The queued changes ship together in January, and that week has the most outages. A model scores the risk of each change from its size, files and past failures.',
+        question: 'Which rule cuts outages without a long queue?',
+        a: 'Freeze deploys for two weeks, and ship in two halves',
+        b: 'Ship changes that a manager approves, and hold the rest',
+        c: 'Ship low-risk changes, and hold those with a high score',
+        e: 'Ship small changes, and hold those over 100 lines',
         intent: {
             learningObjective: 'Choose a deploy rule that uses the measured risk of a change in place of the calendar.',
             assessmentType: 'practical-application',
             intendedAudience: 'a senior platform engineer',
             requiredKnowledge: ['what a deploy is'],
-            essentialContext: ['the changes of the stop ship together', 'a model scores the risk of each change', 'the goal is fewer outages without a long queue'],
+            essentialContext: ['the queued changes ship together', 'a model scores the risk of each change', 'the goal is fewer outages without a long queue'],
             evidenceClaimIds: ['devops-59'],
             distractors: [
                 {

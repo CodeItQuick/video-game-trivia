@@ -1,17 +1,19 @@
-// The thirteen strategies of a person who guesses from the answers alone. QUIZ-1229.
+// The fifteen strategies of a person who guesses from the answers alone. QUIZ-1229 and QUIZ-1343.
 //
 // A strategy gets the texts of the four answers, and nothing else. It gives one score for
 // each answer, and the guess is the answer with the highest score. It gives no score when the
 // answers do not show the form that it looks for, and then it makes no choice. The harness
 // breaks a tie, so no strategy knows a position.
 //
-// Each measure reads the form of a text and not its meaning. "Technical" is a word that is in
+// A script decides each strategy but one: fresh agents decide "most careful", and careful.mjs says how.
+// Each measure of a script reads the form of a text and not its meaning. "Technical" is a word that is in
 // no list of common words, and "complete" is a subject, a finite verb and a connector.
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { quantitiesOf } from '../question-rules/rules/numeric-answers.mjs';
 import { absolutesIn, qualifiersIn } from '../question-rules/rules/qualified-key.mjs';
 import { stem, wordsOf } from '../question-rules/rules/shared-vocabulary.mjs';
+import { carefulStrategy } from './careful.mjs';
 
 const settingsAt = place => JSON.parse(readFileSync(new URL(place, import.meta.url), 'utf8'));
 const settingsOfRule = name => settingsAt(`../question-rules/rules/${name}.json`).settings;
@@ -23,6 +25,17 @@ const numeric = settingsOfRule('numeric-answers');
 
 const generalWords = new Set([...vocabulary.stopWords, ...vocabulary.commonWords].map(word => stem(word)));
 const exception = new RegExp(String.raw`\b(?:${lists.exceptions.join('|')})\b`, 'i');
+
+const anyOf = words => String.raw`\b(?:${words.join('|')})\b`;
+const { checks, checked, actions, controls, asks, people, reviewers, reviews, refusals } = lists.advice;
+// "Review it", "add more tests", "ask a senior engineer" and "a manual review". A topic, such as "Test names", is no advice.
+const advice = new RegExp([
+    String.raw`(?:^|[,.;:]\s+|\b(?:and|then|first)\s+)${anyOf(checks)}\s+${anyOf(checked)}`,
+    String.raw`${anyOf(actions)}(?:\s+[^\s,.;]+){0,3}?\s+${anyOf(controls)}`,
+    String.raw`${anyOf(asks)}(?:\s+[^\s,.;]+){0,3}?\s+${anyOf(people)}`,
+    String.raw`${anyOf(reviewers)}\s+${anyOf(reviews)}`,
+].join('|'), 'i');
+const refusal = new RegExp(anyOf(refusals), 'i');
 
 const lengthOf = answer => answer.trim().length;
 const sum = numbers => numbers.reduce((total, one) => total + one, 0);
@@ -87,5 +100,7 @@ export const strategies = [
     { name: 'most moderate number', scoresOf: moderateNumbers },
     { name: 'most similar', scoresOf: similarities },
     { name: 'most different', scoresOf: negative(similarities) },
+    { name: 'generic advice', scoresOf: each(answer => Number(advice.test(answer) && !refusal.test(answer))) },
+    carefulStrategy(settingsAt('careful-choices.json')),
     { name: 'random', scoresOf: answers => answers.map(() => 0), isRandom: true },
 ];

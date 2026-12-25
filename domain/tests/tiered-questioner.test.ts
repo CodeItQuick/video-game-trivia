@@ -320,6 +320,9 @@ describe('TieredQuestioner', () => {
             requiredKnowledge: [],
             essentialContext: [],
             evidenceClaimIds: [],
+            needsSoftwareKnowledge: true,
+            reasoning: 'analyze',
+            depthException: 'A reason',
         };
         const q = new TieredQuestioner(
             [{ question: 'Q?', a: 'w1', b: 'w2', c: 'right', e: 'w3', intent }],

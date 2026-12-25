@@ -1,7 +1,7 @@
 // Decides whether a count of the guesses is a pattern or chance. QUIZ-1230.
 //
-// Twelve strategies on a small bank give one high number by chance. So each interval is wide
-// enough for all twelve together (Bonferroni), and a high accuracy gives an action only when
+// Fourteen strategies on a small bank give one high number by chance. So each interval is wide
+// enough for all of them together (Bonferroni), and a high accuracy gives an action only when
 // the whole interval is above chance.
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
@@ -14,6 +14,7 @@ The folder of the questions of one branch of a role.
 */
 export const bankOfBranch = ({ questionerType }) => questionerType === 'developer' ? 'dev-questions' : `${questionerType}-questions`;
 
+const NOT_MEASURED = 'Not measured';
 const TOO_FEW = 'Too few choices';
 const NOT_PROVEN = 'Not proven';
 
@@ -41,7 +42,8 @@ export function intervalOf({ correct, choices }, comparisons, { confidence } = t
 
 /**
 A count with its accuracy, its interval and the action. Two labels mean that the sample is too
-small for a conclusion: too few choices, or a high accuracy that chance can give.
+small for a conclusion: too few choices, or a high accuracy that chance can give. A strategy that read
+no question is not measured, and it has no accuracy.
 */
 export function judged(count, comparisons, settings = thresholds) {
     const { correct, choices, questions } = count;
@@ -49,7 +51,9 @@ export function judged(count, comparisons, settings = thresholds) {
     const interval = intervalOf(count, comparisons, settings);
     const [lowest] = settings.actions;
     let action = settings.actions.find(one => accuracy <= one.upTo)?.name;
-    if (choices < settings.minimumChoices) {
+    if (questions === 0) {
+        action = NOT_MEASURED;
+    } else if (choices < settings.minimumChoices) {
         action = TOO_FEW;
     } else if (accuracy > lowest.upTo && interval.low <= CHANCE) {
         action = NOT_PROVEN;
@@ -59,7 +63,7 @@ export function judged(count, comparisons, settings = thresholds) {
 
 function orderOf({ actions }) {
     const [lowest, ...others] = actions.map(one => one.name);
-    return [TOO_FEW, lowest, NOT_PROVEN, ...others];
+    return [NOT_MEASURED, TOO_FEW, lowest, NOT_PROVEN, ...others];
 }
 
 /**

@@ -1,6 +1,6 @@
 # Author brief
 
-Version: `author-brief-2`. The loop of `scripts/revision-loop.mjs` uses it.
+Version: `author-brief-3`. The loop of `scripts/revision-loop.mjs` uses it.
 
 Give a fresh agent the text between the two lines, with each placeholder filled by an
 absolute path. Give it nothing else. The author sees the key and the findings. So an
@@ -33,6 +33,8 @@ change the bank file.
    `essentialContext` and `evidenceClaimIds` stay word for word. Each entry of
    `essentialContext` is still a fact in the setup or the question. If you cannot remove a
    defect without a new objective, keep the objective and say so in the response.
+   Keep `needsSoftwareKnowledge`, `reasoning` and `depthException` too. If the intent does not have the
+   first two, write them, as `<docs/question-quality/difficulty.md>` says.
 3. Say no more than the ledger row and its boundary say.
 4. Write a rationale for each of `a`, `b` and `e` in `intent.distractors`, by rule 9 of
    `distractor-rules.md`.

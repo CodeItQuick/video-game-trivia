@@ -15,7 +15,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
-import { added, changesBetween, dimensionsOf, measureOf, readingOf } from './question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
@@ -56,14 +56,14 @@ const BANK_COLUMNS = {
 const counted = (title, counts, whole) => table([[title, 'count', 'share'], ...Object.entries(counts).toSorted(([one], [two]) => one.localeCompare(two)).map(([name, count]) => [name, count, percent(count, whole)])]);
 
 /**
-The reading effort now, and in the baseline when the report compares whole banks.
+Values with a target now, and in the baseline when the report compares whole banks.
 */
-function readingText(reading, before) {
+function targetText(title, now, before) {
     const old = new Map(before.map(one => [one.name, one.value]));
-    return table([['Reading effort', 'target', 'now', 'baseline'], ...reading.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
+    return table([[title, 'target', 'now', 'baseline'], ...now.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
 }
 
-function textOf({ total, dimensions, banks, reading, readingBefore, changes, strongest }) {
+function textOf({ total, dimensions, banks, reading, readingBefore, depth, depthBefore, changes, strongest }) {
     const { questions, words, guesses } = total;
     return [
         table([
@@ -84,7 +84,8 @@ function textOf({ total, dimensions, banks, reading, readingBefore, changes, str
         Object.keys(total.rules).length > 0 ? counted('Defects by rule', total.rules, questions) : 'Defects by rule: none',
         counted('Types', total.types, questions),
         table([['Guess', 'choices', 'accuracy (chance 25%)'], ...Object.entries(guesses).map(([name, one]) => [name, one.choices, percent(one.correct, one.choices)])]),
-        readingText(reading, readingBefore),
+        targetText('Reading effort', reading, readingBefore),
+        targetText('Technical depth', depth, depthBefore),
         table([['Words of a question', 'mean'], ...Object.entries(words).map(([name, count]) => [name, mean(count, questions)])]),
         table([Object.keys(BANK_COLUMNS), ...Object.entries(banks).map(([name, one]) => Object.values(BANK_COLUMNS).map(cellOf => cellOf(one, name, strongest)))]),
         changesText(changes),
@@ -141,8 +142,13 @@ async function main() {
     const total = added([empty, ...Object.values(banks)]);
     // A part of a bank has no baseline, so the column is empty when one target is a file.
     const isAllWhole = Object.keys(whole).length === Object.keys(banks).length;
-    const readingBefore = compared && isAllWhole ? readingOf(compared.before) : [];
-    const result = { total, dimensions: dimensionsOf(reviews.questions), banks, strongest, reading: readingOf(total), readingBefore, changes: compared?.changes };
+    const before = compared && isAllWhole ? compared.before : {};
+    const result = {
+        total, dimensions: dimensionsOf(reviews.questions), banks, strongest,
+        reading: readingOf(total), readingBefore: readingOf(before),
+        depth: depthSharesOf(total), depthBefore: depthSharesOf(before),
+        changes: compared?.changes,
+    };
     console.log(values.json ? JSON.stringify(result, undefined, 2) : textOf(result));
 }
 

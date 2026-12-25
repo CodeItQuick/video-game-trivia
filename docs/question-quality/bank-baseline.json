@@ -39,6 +39,12 @@
       "answer": 0,
       "withReason": 0
     },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
+    },
     "plain": {
       "letters": 47345,
       "words": 8980,
@@ -93,6 +99,14 @@
         "choices": 202,
         "correct": 48
       },
+      "generic advice": {
+        "choices": 9,
+        "correct": 7
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 105
@@ -136,6 +150,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 42535,
@@ -191,6 +211,14 @@
         "choices": 199,
         "correct": 42
       },
+      "generic advice": {
+        "choices": 7,
+        "correct": 3
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 108
@@ -235,6 +263,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 34063,
@@ -290,6 +324,14 @@
         "choices": 223,
         "correct": 80
       },
+      "generic advice": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 104
@@ -336,6 +378,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 39573,
@@ -391,6 +439,14 @@
         "choices": 182,
         "correct": 59
       },
+      "generic advice": {
+        "choices": 6,
+        "correct": 2
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 95
@@ -434,6 +490,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 46019,
@@ -489,6 +551,14 @@
         "choices": 347,
         "correct": 86
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 103
@@ -532,6 +602,12 @@
       "total": 4,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 52549,
@@ -587,6 +663,14 @@
         "choices": 288,
         "correct": 78
       },
+      "generic advice": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 89
@@ -631,6 +715,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 44125,
@@ -686,6 +776,14 @@
         "choices": 217,
         "correct": 49
       },
+      "generic advice": {
+        "choices": 8,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 98
@@ -732,6 +830,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 39784,
@@ -787,6 +891,14 @@
         "choices": 189,
         "correct": 40
       },
+      "generic advice": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 93
@@ -831,6 +943,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 33038,
@@ -886,6 +1004,14 @@
         "choices": 287,
         "correct": 121
       },
+      "generic advice": {
+        "choices": 11,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 93
@@ -932,6 +1058,12 @@
       "total": 2,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 43585,
@@ -987,6 +1119,14 @@
         "choices": 266,
         "correct": 66
       },
+      "generic advice": {
+        "choices": 4,
+        "correct": 2
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 97
@@ -1031,6 +1171,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 42156,
@@ -1086,6 +1232,14 @@
         "choices": 385,
         "correct": 98
       },
+      "generic advice": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 96
@@ -1128,6 +1282,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 45443,
@@ -1183,6 +1343,14 @@
         "choices": 155,
         "correct": 37
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 94
@@ -1231,6 +1399,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 41827,
@@ -1286,6 +1460,14 @@
         "choices": 214,
         "correct": 66
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 105
@@ -1326,6 +1508,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 56341,
@@ -1381,6 +1569,14 @@
         "choices": 524,
         "correct": 144
       },
+      "generic advice": {
+        "choices": 20,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 549,
         "correct": 137
@@ -1423,6 +1619,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 32405,
@@ -1478,6 +1680,14 @@
         "choices": 294,
         "correct": 140
       },
+      "generic advice": {
+        "choices": 8,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 95
@@ -1527,6 +1737,12 @@
       "total": 3,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 46929,
@@ -1582,6 +1798,14 @@
         "choices": 275,
         "correct": 78
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 396,
         "correct": 110
@@ -1629,6 +1853,12 @@
       "total": 1,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 42235,
@@ -1684,6 +1914,14 @@
         "choices": 367,
         "correct": 92
       },
+      "generic advice": {
+        "choices": 4,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 100
@@ -1727,6 +1965,12 @@
       "total": 3,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 39933,
@@ -1782,6 +2026,14 @@
         "choices": 272,
         "correct": 76
       },
+      "generic advice": {
+        "choices": 2,
+        "correct": 2
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 105
@@ -1825,6 +2077,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 40102,
@@ -1880,6 +2138,14 @@
         "choices": 395,
         "correct": 130
       },
+      "generic advice": {
+        "choices": 2,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 94
@@ -1921,6 +2187,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 31364,
@@ -1976,6 +2248,14 @@
         "choices": 397,
         "correct": 170
       },
+      "generic advice": {
+        "choices": 4,
+        "correct": 2
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 120
@@ -2020,6 +2300,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 48249,
@@ -2075,6 +2361,14 @@
         "choices": 123,
         "correct": 28
       },
+      "generic advice": {
+        "choices": 2,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 92
@@ -2120,6 +2414,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 42797,
@@ -2175,6 +2475,14 @@
         "choices": 262,
         "correct": 68
       },
+      "generic advice": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 109
@@ -2224,6 +2532,12 @@
       "total": 2,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 44034,
@@ -2279,6 +2593,14 @@
         "choices": 268,
         "correct": 66
       },
+      "generic advice": {
+        "choices": 4,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 110
@@ -2319,6 +2641,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 37303,
@@ -2374,6 +2702,14 @@
         "choices": 192,
         "correct": 69
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 95
@@ -2418,6 +2754,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 44151,
@@ -2473,6 +2815,14 @@
         "choices": 149,
         "correct": 33
       },
+      "generic advice": {
+        "choices": 3,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 90
@@ -2516,6 +2866,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 34453,
@@ -2571,6 +2927,14 @@
         "choices": 221,
         "correct": 108
       },
+      "generic advice": {
+        "choices": 5,
+        "correct": 3
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 103
@@ -2615,6 +2979,12 @@
       "total": 0,
       "answer": 0,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 44616,
@@ -2670,6 +3040,14 @@
         "choices": 156,
         "correct": 28
       },
+      "generic advice": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most careful": {
+        "choices": 0,
+        "correct": 0
+      },
       "random": {
         "choices": 400,
         "correct": 84
@@ -2710,6 +3088,12 @@
       "total": 364,
       "answer": 24,
       "withReason": 0
+    },
+    "depth": {
+      "stated": 0,
+      "withException": 0,
+      "needsSoftwareKnowledge": 0,
+      "recall": 0
     },
     "plain": {
       "letters": 121770,
@@ -2764,6 +3148,14 @@
       "most different": {
         "choices": 383,
         "correct": 80
+      },
+      "generic advice": {
+        "choices": 6,
+        "correct": 1
+      },
+      "most careful": {
+        "choices": 35,
+        "correct": 20
       },
       "random": {
         "choices": 400,

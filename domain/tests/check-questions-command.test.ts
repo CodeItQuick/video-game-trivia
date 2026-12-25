@@ -13,6 +13,8 @@ const intent = {
     distractors: ['a', 'b', 'e'].map(optionId => ({
         optionId, misconception: 'A belief', whyPlausible: 'A reason', whyIncorrect: 'A fact', isInvented: true,
     })),
+    needsSoftwareKnowledge: false,
+    reasoning: 'apply',
 };
 
 // Each run starts git and ts-node, which take seconds on a busy computer.
@@ -82,7 +84,8 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.errors).toContain('QQ027 area-questions/rookie.ts #2: a new or changed question has no learning objective');
         expect(run.errors).toContain('QQ028 area-questions/rookie.ts #2: no rationale for the wrong answer a, b, e.');
         expect(run.errors).toContain('QQ031 area-questions/rookie.ts #2: a new or changed question has no explanation');
-        expect(run.output).toBe('2 questions in 1 banks checked, 3 problem(s)\n');
+        expect(run.errors).toContain('QQ037 area-questions/rookie.ts #2: the intent does not state needsSoftwareKnowledge and reasoning');
+        expect(run.output).toBe('2 questions in 1 banks checked, 4 problem(s)\n');
         expect(run.exitCode).toBe(1);
     });
 

@@ -18,6 +18,8 @@ const suiteQuestion = {
         requiredKnowledge: ['what a test suite is'],
         essentialContext: ['the test passes alone'],
         evidenceClaimIds: ['software_testing-14'],
+        needsSoftwareKnowledge: true,
+        reasoning: 'analyze',
     },
 };
 const plainQuestion = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
@@ -45,7 +47,7 @@ describe('blindForm', () => {
 
         const text = JSON.stringify(blind);
 
-        expect(text).not.toMatch(/"[abce]"|explanation|rows behind|tags|Test Isolation|intent|Diagnose|software_testing-14|mmr|correct|slots/);
+        expect(text).not.toMatch(/"[abce]"|explanation|rows behind|tags|Test Isolation|intent|Diagnose|software_testing-14|mmr|correct|slots|needsSoftwareKnowledge|analyze/);
     });
 
     it('names the slot behind each label, the correct label, the tags and the intent in the key', () => {
@@ -64,6 +66,8 @@ describe('blindForm', () => {
                 requiredKnowledge: ['what a test suite is'],
                 essentialContext: ['the test passes alone'],
                 evidenceClaimIds: ['software_testing-14'],
+                needsSoftwareKnowledge: true,
+                reasoning: 'analyze',
             },
         }]);
     });

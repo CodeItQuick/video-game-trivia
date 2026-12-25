@@ -4227,7 +4227,21 @@ too simple and its texts are too long. QQ016 now also warns on six good question
 - A short question gets no Warning for too few words. A test shows that a deleted necessary fact is not a repair for a length Warning
 
 ### QUIZ-1339 · Write a question in the words of a developer
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. The author brief and the question skills ask for the words of a developer, the established term, and only the details that
+change the reasoning. `examples/short-pairs.ts` shows three long questions with their short forms. Two fresh agents wrote ten questions each on
+the same ten situations, one with the old brief and one with the new one. The reviewers did not know the set of a question:
+
+| Measure | Old brief | New brief |
+|---|---|---|
+| Mean words of a question | 119.5 | 89.9 |
+| Questions over 100 words | 9 | 1 |
+| Reading grade | 4.2 | 5.1 |
+| Unnatural phrases | 34, in 9 questions | 5, in 5 questions |
+| Verdict of one blind review | 7 `keep`, 3 `reword` | 8 `keep`, 2 `reword` |
+
+The new questions are still 5 words over the target, and the grade is below 8. Five of the ten hold a code block, so they need QUIZ-1344. This is
+one writer for each brief, so the difference in verdicts proves nothing.
 **Covers:** 2.1, 2.4 to 2.9, 3.1, 3.3 to 3.10, 4.1 to 4.9, 5.1, 5.6, 5.8 to 5.10, 7.1 to 7.6, 7.9, 8.1 to 8.9, 9.1, 9.2, 9.5 to 9.8, 9.11 to 9.13, 9.15, 10.6 to 10.8, 14.11, 15.1
 **Discovered by:** the user on 2026-12-25. The author brief asks for Simplified Technical English, and it produces text such as
 "the laptop of the builder" and "draw the chats by lot".
@@ -4248,7 +4262,11 @@ too simple and its texts are too long. QQ016 now also warns on six good question
 - `questions:validate-skills` passes
 
 ### QUIZ-1340 · Give each question a technical difficulty and the knowledge that it needs
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `docs/question-quality/difficulty.md` defines the four levels for all banks, and `question-intent.ts` maps each tier to its level.
+The intent states `needsSoftwareKnowledge` and `reasoning`, and QQ037 asks for both on a new or changed question. QQ037 also fails a recall question
+in the senior or staff tier. `questions:report` prints three shares against 70%, 60% and 20%, and it counts exceptions and unlabeled questions apart.
+No present question states the fields, so no share has a value yet.
 **Covers:** 5.2 to 5.5, 5.11, 6.1, 6.2, 6.4 to 6.6, 6.8, 6.9
 **Discovered by:** the user on 2026-12-25. The tier of a question is only the file that holds it. Nothing says which reasoning a tier needs.
 
@@ -4301,7 +4319,11 @@ too simple and its texts are too long. QQ016 now also warns on six good question
 - The key, the tier and the intent stay out of the blind input
 
 ### QUIZ-1343 · Find a key that is only the careful or the generic advice
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `guess-keys.mjs` has two more strategies, and its report names who decided each one. A script finds generic advice: 30 of 125
+choices are the key, 24.0%, and no bank has the 30 choices that a conclusion needs. Fresh agents find the most careful answer from the four
+answers alone, through `careful-answers.mjs`. In 100 Vibe Coding questions, 35 have a most careful answer, and it is the key in 20, 57.1%, with an
+interval of 33.8% to 77.7%. The report names the 20 questions, and QUIZ-1347 can use them. The other banks are not measured.
 **Covers:** 9.9, 9.10, 10.4, 10.5
 **Discovered by:** the user on 2026-12-25. The strategies of `guess-keys.mjs` look at the form of an answer. None picks "add a test"
 or "ask an expert".
@@ -4570,11 +4592,11 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
+| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |

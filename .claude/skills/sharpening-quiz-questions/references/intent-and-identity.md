@@ -41,6 +41,8 @@ intent: {
     misconceptionTested: 'a failure that appears only in the suite is a fault of the runner',
     evidenceClaimIds: ['software_testing-14'],
     distractors: [ /* one entry for each of a, b and e: distractor-rules.md, rule 9 */ ],
+    needsSoftwareKnowledge: true,
+    reasoning: 'analyze',
 }
 ```
 
@@ -54,6 +56,9 @@ intent: {
 | `misconceptionTested` | Optional. The wrong belief that the strongest wrong answer states. |
 | `evidenceClaimIds` | The claim ids that the question keys, from the ledger of the area. An empty list when the area has no ledger. |
 | `distractors` | One entry for each of `a`, `b` and `e`: the misconception, why it is plausible, why it is incorrect, and its claim id or `isInvented: true`. `references/distractor-rules.md`, rule 9, has the fields and an example. |
+| `needsSoftwareKnowledge` | `true` when the player needs the knowledge or the experience of a developer, and then `requiredKnowledge` names it. |
+| `reasoning` | `recall`, `apply`, `analyze` or `evaluate`: the hardest step to the key. `docs/question-quality/difficulty.md` has the rubric of the four levels. |
+| `depthException` | Optional. Why an introductory or nontechnical objective needs only recall or no software knowledge. |
 
 - Valid objective: `'Diagnose a test that fails only after another test as shared state.'`
 - Invalid objective: `'Flaky tests.'` It names a topic, and not what the player does.
@@ -84,6 +89,9 @@ the question, and write the old value and the reason in the report.
 | The necessary context | `intent.essentialContext`: each entry is still a sentence of the setup or the question |
 | The assessment type | `intent.assessmentType` |
 | The tier | the `mmr` and the bank file |
+
+A rewrite also keeps `needsSoftwareKnowledge` and `reasoning` when the intent has them. If it has not, write
+both from the old words. The two fields alone change no approval and no `id`.
 
 - Valid: the setup changes from `'fifteen lines of setup tangled with the actual check'` to `'fifteen lines of setup mixed with the check'`. Each entry of `essentialContext` is still there.
 - Invalid: the rewrite cuts `'it fails right after one other test'` to fit a word budget. The key now depends on a fact that the player does not have.
@@ -237,5 +245,6 @@ also fails an intent that is not valid, a rationale that is not complete, a clai
 that is not in the ledger of the area, an `id` that two questions of one bank share,
 and an `id` that has not the shape of a key. It compares with the commit where your
 branch left `main`, so it does not see a rationale that your branch wrote and then left
-behind. Run it with `--since HEAD` too, before each commit. A wrong `id` of the correct shape passes, so copy the key and do
+behind. Rule QQ037 fails a new or changed question that does not state `needsSoftwareKnowledge` and `reasoning`. It also fails a recall question in
+the senior or staff tier, with or without `--since`. Run the command with `--since HEAD` too, before each commit. A wrong `id` of the correct shape passes, so copy the key and do
 not type it.

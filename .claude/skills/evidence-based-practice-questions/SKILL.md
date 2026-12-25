@@ -7,6 +7,12 @@ description: "Use when the technical question banks in domain/src/*-questions/ s
 
 ## Overview
 
+> **Make the question easy to understand and difficult to answer.**
+>
+> Minimize the cognitive effort required to understand the scenario. Maximize the proportion of cognitive effort spent applying the technical knowledge being assessed.
+>
+> A developer who understands the subject should understand what is being asked immediately. A learner who lacks that knowledge should still understand the question, even if they cannot answer it correctly.
+
 The technical banks test whether a candidate can recall what a tool is. Of the
 40 `devops-questions` items, roughly four touch anything the research speaks to;
 the rest ask what a Kubernetes Pod or a Dockerfile is. Meanwhile the things
@@ -465,16 +471,16 @@ Two constraints bind every question written here, stem and answers alike:
 - **No em dashes and no en dashes.** Use a comma or two sentences. A colon is
   allowed only when all four answers use one (`sharpening-quiz-questions`, Hard
   Constraint 1). `grep -n "—\|–" <file>` must come back empty.
-- **Gloss the technical terms the candidate needs in order to answer**, inline
-  and in the fewest words that carry it. This quiz measures a decision, not whether
-  the candidate shares your vocabulary.
-  Gloss in the stem, never in `c` (it lengthens the correct answer and marks it),
-  and never gloss the term the question is actually testing.
+- **Turn the finding into an engineering situation, in the words of a developer.** The study
+  name, the year, the sample size and the benchmark stay out of the setup, unless the answer
+  needs them. Do not ask the player to remember a statistic, and do not widen the finding.
+  If the player must interpret research, the `learningObjective` says so.
 
-A question may also carry an optional `explanation`, one short paragraph shown to the
-player after answering. This is the natural place to say what the evidence actually
-found, so write it from the keyed claim rather than from intuition. Do not cite paper
-numbers in it: the ledger holds the citation, the player sees the finding.
+Each question carries an `explanation`, one short paragraph shown to the player after
+answering. It starts with the general idea and the decisive fact. Then it says what the
+evidence found, in the limits of the claim. Keep apart what a study found, what is an
+established technical fact and what is advice. Do not cite paper numbers in it: the ledger
+holds the citation, and `evidenceClaimIds` keeps the claim.
 
 `sharpening-quiz-questions` holds the full form rules.
 
