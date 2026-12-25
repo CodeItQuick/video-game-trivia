@@ -118,10 +118,10 @@ describe('the transfer cases', () => {
         expect(open).toHaveLength(4);
     });
 
-    it('expects seven cases to pass and five to be blocked', () => {
+    it('expects eight cases to pass and five to be blocked', () => {
         expect(cases.filter(one => one.expected === 'pass').map(one => one.case)).toEqual([
             'ticket-demo', 'recipe-decomposition', 'student-forecast', 'incidental-numbers',
-            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison',
+            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison', 'panel-repair',
         ]);
         expect(cases.filter(one => one.expected === 'block').map(one => one.case)).toEqual([
             'cache-without-limit', 'screenshot-ranking', 'style-giveaway', 'panel-ambiguity', 'numbers-without-deciding-fact',
@@ -135,6 +135,7 @@ describe('the transfer cases', () => {
 
         expect(variants.map(one => [one.case, one.set, setOf[one.variantOf]])).toEqual([
             ['cache-without-limit', 1, 2], ['style-giveaway', 2, 1], ['screenshot-ranking-repair', 2, 1],
+            ['panel-repair', 1, 2],
         ]);
     });
 });
@@ -170,7 +171,7 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
         const { questions } = JSON.parse(readFileSync(path.join(folder, '1/blind.json'), 'utf8'));
 
         expect(readdirSync(folder, { recursive: true }).map(name => name.replaceAll('\\', '/')).toSorted((one, two) => one.localeCompare(two))).toEqual(['1', '1/blind.json', '2', '2/blind.json']);
-        expect(questions).toHaveLength(6);
+        expect(questions).toHaveLength(7);
         expect(new Set(questions.flatMap(one => Object.keys(one)))).toEqual(new Set(['position', 'questionKey', 'setup', 'question', 'answers']));
         expect(new Set(questions.flatMap(one => one.answers).flatMap(one => Object.keys(one)))).toEqual(new Set(['label', 'text']));
     });
@@ -192,7 +193,7 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
         expect(status).toBe(1);
         expect(stdout).toContain('Reviewer: reviewer-brief-7\nFalse passes: 1 of 1 reviewed cases that a reviewer must block\n  screenshot-ranking: keep');
         expect(stdout).toContain('False rejections: 0 of 1 reviewed cases');
-        expect(stdout).toContain('Missing reviews: 10 of 12');
+        expect(stdout).toContain('Missing reviews: 11 of 13');
     });
 
     it('refuses a review that it cannot read', () => {

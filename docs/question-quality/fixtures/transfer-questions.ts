@@ -543,6 +543,26 @@ const transferQuestions = [
         "tags": [
             "Whole-App Generation"
         ]
+    },
+    {
+        "case": "panel-repair",
+        "set": 1,
+        "origin": "variant",
+        "variantOf": "panel-ambiguity",
+        "id": "N6Iyq4kcn5ON-2",
+        "questionKey": "N6Iyq4kcn5ON-2",
+        "version": "N6Iyq4kcn5ON",
+        "setup": "An AI model writes analysis scripts, and experienced data analysts check them in a review tool. The tool shows the request, the script and the final numbers. The analysts read such scripts easily. But they often leave the tool and run the script again, because they want to see how many rows each filter and join keeps. You can add one panel.",
+        "question": "Which panel fits the checks that these analysts most likely do outside the tool?",
+        "a": "A written explanation of each step in the script",
+        "b": "A second script for the request from another model",
+        "c": "The tables that the script makes between its steps",
+        "e": "The results of unit tests for the script functions",
+        "mmr": 400,
+        "tags": [
+            "Checking Unread Code",
+            "Intermediate Tables"
+        ]
     }
 ];
 
