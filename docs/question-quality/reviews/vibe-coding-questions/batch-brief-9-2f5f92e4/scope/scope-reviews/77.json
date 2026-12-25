@@ -1,0 +1,100 @@
+{
+  "questionKey": "7V4ZZONT74oB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a study, and a programming class that is assumed to match it.",
+      "inEvidence": "106 students with GPT-4, described as novices.",
+      "standing": "match",
+      "explanation": "The words 'If your class matches the study' tie the class to the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same six broken programs, with compiler messages or GPT-4 explanations.",
+      "inEvidence": "GPT-4 explanations against compiler messages in six tasks.",
+      "standing": "match",
+      "explanation": "The class repeats the tasks and the two conditions of the study. The ten minutes for each repair is only a number for the sum.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Time to repair, kept apart from how clear the explanation felt.",
+      "inEvidence": "The error 'is clearer without making them fix it faster', with a win in 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The question uses the speed of the fix, and it keeps perceived clarity as a separate result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Explanations feel clearer but speed up one repair only.",
+      "inEvidence": "Higher perceived clarity, and almost no gain in speed.",
+      "standing": "match",
+      "explanation": "Both parts point the same way as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names GPT-4, students and the six programs.",
+      "inEvidence": "A 2024 study with GPT-4 and 106 students.",
+      "standing": "match",
+      "explanation": "The model, the group and the tasks are all in the setup, so the result does not travel further.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "An upper bound, 'at most', under the condition that the class matches.",
+      "inEvidence": "Moderate grade, one win in six tasks.",
+      "standing": "match",
+      "explanation": "One repair of ten minutes cannot save more than ten minutes, so the bound follows from the condition and the count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'A 2024 within-subjects study of 106 students' that compares GPT-4 explanations with compiler messages"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "GPT-4 explanations 'sped up only one repair'.",
+      "inEvidence": "A within-subjects comparison of the two types of message.",
+      "severity": "none",
+      "explanation": "The compared conditions support an effect of the explanation on repair speed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result is moved to one class.",
+      "inEvidence": "An average result over 106 students.",
+      "severity": "none",
+      "explanation": "The transfer is an explicit assumption, 'If your class matches the study', and not a claim about any real class.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "How much time explanations 'can' save 'at most'.",
+      "inEvidence": "A win in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "An upper limit does not promise that the class saves ten minutes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player computes a limit on saved time.",
+      "inEvidence": "A comparison of messages in six tasks.",
+      "severity": "none",
+      "explanation": "The question does not ask why a repair failed or went slowly.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4 and a programming class on the same six programs.",
+      "inEvidence": "GPT-4 and students.",
+      "severity": "none",
+      "explanation": "The tool and the type of learner are unchanged, and no other model is mentioned.",
+      "suggestedFix": ""
+    }
+  ]
+}

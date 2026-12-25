@@ -1,0 +1,52 @@
+{
+  "questionKey": "gqhrPLhmKFCQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The large model had four tries at the ticket and the small model had one. Which additional measurement lets me compare the two models on equal terms?",
+  "inferredObjective": "The player can see an unequal number of attempts in a model comparison and can name the run that makes the conditions equal.",
+  "inferredConcept": "A fair comparison changes only the factor under test and holds the other conditions equal.",
+  "givenInformation": [
+    "Both models get the same ticket in an agent loop.",
+    "The large model is at attempt 4 with 9 passed and 1 failed.",
+    "The small model is at attempt 1 with 6 passed and 4 failed.",
+    "The purpose is to judge the small model for this repository."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The ticket and the ten tests are the same, and only the number of attempts differs. The fourth attempt of the small model removes that difference.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "the same ticket",
+    "model=large attempt=4",
+    "model=small attempt=1"
+  ],
+  "assumedKnowledge": [
+    "An agent loop uses the failures of one attempt to improve the next one, so later attempts normally score higher."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The two log lines come from different attempt numbers.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "More attempts in a loop can raise the number of passed tests.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Fair means a sample of more than one ticket, so that one lucky ticket does not decide.", "answer": "A", "removedByText": true, "resolvedBy": "The log shows attempt 4 against attempt 1. A first attempt at another ticket, for one model only, keeps that difference." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One ticket is a small sample, and a second ticket tells more about the small model.", "assumptions": ["The large model also runs the second ticket."], "contradictsScenario": true, "standing": "wrong", "reason": "Only the small model gets the second ticket, and only one attempt. The difference in attempts stays, and a difference in tickets comes on top.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A public benchmark tests both models under one set of conditions.", "assumptions": ["The benchmark represents this repository."], "contradictsScenario": true, "standing": "wrong", "reason": "The goal is a decision for your repository. General scores do not repair the unequal runs on your ticket.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More tests give a more exact measure of the quality of the large model's solution.", "assumptions": ["The small model runs the same larger suite."], "contradictsScenario": true, "standing": "wrong", "reason": "It adds a second difference, the test suite, and the small model still has only one attempt.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With four attempts for each model at one ticket, the model is the only difference that remains.", "assumptions": ["The loop and the tests do not change."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one unequal condition that the log shows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "fair", "decidedBy": "Equal conditions for both models. The log shows the one condition that differs.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

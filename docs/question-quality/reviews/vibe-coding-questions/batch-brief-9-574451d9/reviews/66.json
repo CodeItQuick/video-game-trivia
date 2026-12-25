@@ -1,0 +1,62 @@
+{
+  "questionKey": "SAEHk1USXCuh",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A SQL query picks 30 random users for interviews. Which of the three user groups does its result represent?",
+  "inferredObjective": "The player sees that a WHERE condition on the right table of a LEFT JOIN drops the rows with NULL, so users with no GitHub account never get an interview.",
+  "inferredConcept": "A filter that treats missing values as non-matches silently removes a group from a sample.",
+  "givenInformation": [
+    "Three groups use the builder for different reasons.",
+    "Most professionals and novices sign up with GitHub.",
+    "Most non-developers sign up by email.",
+    "The query left-joins github_accounts and filters on g.login NOT LIKE 'acme-%'.",
+    "The query takes 30 random rows."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "For an email user, g.login is NULL, and NULL NOT LIKE 'acme-%' is NULL, so WHERE drops the row. Only GitHub users remain, and those are mainly professionals and novices.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "Most professionals and novices sign up with GitHub, and most non-developers by email.",
+    "LEFT JOIN github_accounts g",
+    "WHERE g.login NOT LIKE 'acme-%'"
+  ],
+  "assumedKnowledge": [
+    "A LEFT JOIN gives NULL for a missing right row.",
+    "NULL NOT LIKE a pattern is not true, so WHERE removes the row."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A user who signs up by email has no row in github_accounts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "So few non-developers sign up with GitHub that a random sample of 30 GitHub users contains none of them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say that non-developers sign up only by email." }
+  ],
+  "otherReadings": [
+    { "reading": "The interviews cover a group when at least one of the 30 guests belongs to it. Some non-developers use GitHub, so a sample of 30 probably has one.", "answer": "B", "removedByText": false, "resolvedBy": "State that all non-developers sign up by email, or ask which group the query leaves out." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The filter works on GitHub accounts, so a reader can think that it removes the GitHub users and leaves the email users.", "assumptions": ["NOT LIKE removes every GitHub login."], "contradictsScenario": true, "standing": "wrong", "reason": "The pattern removes only logins that start with acme-, and the email users have a NULL login that the filter drops.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The LEFT JOIN keeps all users. Even with the NULL rows dropped, \"most\" leaves some non-developers on GitHub, and 30 random guests probably include one.", "assumptions": ["A noticeable share of the GitHub users are non-developers."], "contradictsScenario": false, "standing": "edge-case", "reason": "The query drops the group that signs up by email, so non-developers are at best a stray few. The text does not exclude those few.", "resolvedBy": "State that non-developers sign up only by email." },
+    { "answer": "C", "argument": "The WHERE condition makes the LEFT JOIN act as an inner join, so only GitHub users stay, and those are professionals and novices.", "assumptions": ["Email users have no github_accounts row."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from how SQL treats NULL and from the sign-up habits in the setup.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Acme colleagues are professionals, so the filter that removes them can seem to remove the professionals.", "assumptions": ["All professionals have an acme- login."], "contradictsScenario": true, "standing": "wrong", "reason": "The filter removes only the colleagues, and the other professionals on GitHub stay.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The groups that are present in a random sample of 30 GitHub users. The share of non-developers in that sample is not given.", "isStated": false, "changesAnswer": true, "resolvedBy": "State that all non-developers sign up by email, so the sample holds none of them." }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"most non-developers by email\" leaves some non-developers with a GitHub account. If only 5% of the GitHub users are non-developers, 30 random guests include at least one of them in about 79% of the draws. Then a player who understands the NULL trap can still defend answer B.",
+      "recommendation": "Change the clause to \"and non-developers sign up only by email\"."
+    }
+  ],
+  "verdict": "reword"
+}

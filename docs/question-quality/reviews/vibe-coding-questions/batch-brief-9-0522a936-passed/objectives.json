@@ -1,0 +1,205 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "setup": "A generated nightly job hard-deletes inactive accounts, and the database has no backup. The job is idempotent, so you can rerun it after a crash. The ten tests use a few accounts, all inactive. Production has 50,000 of them.",
+      "question": "You have time for one more test, so which case do you cover?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An inactive account with a null email"
+        },
+        {
+          "label": "B",
+          "text": "A batch of 50,000 inactive accounts"
+        },
+        {
+          "label": "C",
+          "text": "An account that is still active"
+        },
+        {
+          "label": "D",
+          "text": "Two runs of the job at once"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the untested path whose fault costs the most.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a hard delete removes the row, and only a backup can restore it",
+          "an idempotent job can run again with the same end result",
+          "a test with only inactive accounts does not show that the filter keeps active ones"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the untested case whose failure does permanent damage, and rank it above cases that a rerun repairs.",
+        "inferredConcept": "Risk-based testing: first prove that a destructive operation leaves alone what it must not touch",
+        "selectedReason": "No present test can fail when the job deletes active accounts too. That fault loses customer data for good, while a crash or a skipped account is repaired by a later run.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "hard-deletes inactive accounts",
+          "the database has no backup",
+          "The job is idempotent, so you can rerun it after a crash.",
+          "all inactive"
+        ],
+        "assumedKnowledge": [
+          "A test set with only matching rows cannot show a filter that matches too much",
+          "A hard delete removes the row permanently"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "setup": "An AI agent rewrote your import service. In a shadow run on 5,000 randomly sampled production files, its customer balances matched the old service. Your team accepts the small error that such a sample can miss, and import speed doesn't matter.\n```javascript\n// shadow run, on a copy of the database\nfor (const file of files) {\n  await importFile(file);\n}\n\n// production\nfor (const batch of chunk(files, batchSize)) {\n  await Promise.all(\n    batch.map((file) => importFile(file)),\n  );\n}\n```",
+      "question": "What is the widest release that the shadow run supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All files, with a batch size of 1"
+        },
+        {
+          "label": "B",
+          "text": "5% of files, with a batch size of 1"
+        },
+        {
+          "label": "C",
+          "text": "All files, with a batch size of 20"
+        },
+        {
+          "label": "D",
+          "text": "5% of files, with a batch size of 20"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the widest release whose conditions match those of the completed check.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "await inside a for loop finishes one call before the next one starts",
+          "Promise.all over a mapped array runs the calls concurrently",
+          "concurrent updates of the same record can lose a write"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate what a trial covered from what it did not: it covered the variety of files, and it did not cover concurrent imports.",
+        "inferredConcept": "Evidence from a trial extends only to the conditions that the trial reproduced",
+        "selectedReason": "A random sample with an accepted error represents all files. A batch size of 1 makes the production loop sequential, as in the shadow run. A larger batch adds concurrent balance updates that nobody tested.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "5,000 randomly sampled production files",
+          "Your team accepts the small error that such a sample can miss",
+          "await importFile(file);",
+          "await Promise.all("
+        ],
+        "assumedKnowledge": [
+          "Promise.all over a mapped batch starts the imports concurrently",
+          "Concurrent updates of the same balance can cause lost updates",
+          "A random sample represents the population that it comes from"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "setup": "Professionals, novices and non-developers use your AI app builder for different reasons. Most professionals and novices sign up with GitHub, and non-developers sign up only by email. You pick interview guests with this query, which should skip your Acme colleagues:\n```sql\nSELECT u.id, u.email\nFROM users u\nLEFT JOIN github_accounts g\n  ON g.user_id = u.id\nWHERE g.login NOT LIKE 'acme-%'\nORDER BY random()\nLIMIT 30;\n```",
+      "question": "Whose reasons are the interviews most likely to cover?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Those of novices and non-developers"
+        },
+        {
+          "label": "B",
+          "text": "Those of professionals and novices"
+        },
+        {
+          "label": "C",
+          "text": "Those of professionals, novices and non-developers"
+        },
+        {
+          "label": "D",
+          "text": "Those of non-developers only"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict whose reasons a set of user interviews can show from the query that selects the users.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a left join gives NULL in the right-hand columns when no row matches",
+          "a comparison with NULL, also with NOT LIKE, is not true, so WHERE drops the row"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a WHERE condition on the right table of a LEFT JOIN removes the rows with no match, and can say which users the sample loses.",
+        "inferredConcept": "A filter on a nullable attribute silently excludes the people who lack it, and this biases the sample",
+        "selectedReason": "A user with no GitHub account has a NULL login. NULL NOT LIKE 'acme-%' is NULL, so WHERE drops the row. All non-developers disappear, and most professionals and novices stay.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "non-developers sign up only by email",
+          "LEFT JOIN github_accounts g",
+          "WHERE g.login NOT LIKE 'acme-%'"
+        ],
+        "assumedKnowledge": [
+          "A LEFT JOIN gives NULL in the right columns when no row matches",
+          "A comparison with NULL is not true, and WHERE keeps only true rows"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "setup": "An AI tool generated your Android screen in both Jetpack Compose and XML layouts. In each version, the buttons are 40dp high with 20sp labels. Testers with default settings found no faults. Your users set the largest system font size. A study found generated Compose screens more accessible than generated screens with other layouts.",
+      "question": "Which version and change most likely leave the fewest accessibility faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compose, with the label size in dp"
+        },
+        {
+          "label": "B",
+          "text": "XML, with 40dp as the minimum height"
+        },
+        {
+          "label": "C",
+          "text": "Compose, with 40dp as the minimum height"
+        },
+        {
+          "label": "D",
+          "text": "XML, with the label size in dp"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a generated version and a repair for users whose font size differs from that of the testers.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "on Android, a size in sp grows with the system font size, and a size in dp does not",
+          "a fixed height cuts off content that grows, and a minimum height does not"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can fix clipped text at a large font scale with a flexible container, keep the text scalable, and use a stated general result to choose between two versions that look equal.",
+        "inferredConcept": "Let the layout grow with the text size of the user, and do not stop the text from scaling",
+        "selectedReason": "Labels in sp grow with the font setting and do not fit in a fixed 40dp height. A minimum height lets the button grow. A label in dp ignores the setting that the users need. The two versions share the known fault, so the study decides for Compose.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "the buttons are 40dp high with 20sp labels",
+          "Your users set the largest system font size.",
+          "A study found generated Compose screens more accessible than generated screens with other layouts."
+        ],
+        "assumedKnowledge": [
+          "The sp unit scales with the system font size and dp does not",
+          "Text that outgrows a fixed height is clipped",
+          "A minimum height lets a button grow with its content"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

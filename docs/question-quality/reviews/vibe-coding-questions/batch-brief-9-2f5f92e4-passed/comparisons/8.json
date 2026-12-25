@@ -1,0 +1,7 @@
+{
+  "questionKey": "rfCE2NVk/yFk",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a diagnosis of a wrong day from the start of the fault for two groups, and the reviewer derives a date-grouping error from the affected hours in two zones. These are the same task. The setup is dense, but the time zone calculation decides the answer and not a hard sentence. The answers are bugs that explain a symptom, which is diagnosis.",
+  "flags": []
+}

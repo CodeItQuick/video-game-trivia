@@ -1,0 +1,95 @@
+{
+  "questionKey": "FsFWdwv7845P",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A cart is lost in a new tab, and it lives either in React memory or in sessionStorage. Which extra observation has a different outcome for the two storage places?",
+  "inferredObjective": "The player can choose an observation that tells in-memory React state apart from sessionStorage, because the player knows how long each one lives.",
+  "inferredConcept": "A diagnostic test is useful only when the competing hypotheses predict different results for it.",
+  "givenInformation": [
+    "The app is a single-page app.",
+    "The cart is empty in a new tab that the user opens by typing the URL.",
+    "The cart is either in a React context at the app root or in sessionStorage."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A full reload destroys the JavaScript memory, so a context cart is empty. sessionStorage survives a reload in the same tab, so that cart stays. The other three tests give the same result for both suspects.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The cart is either in a React context at the app root or in sessionStorage."
+  ],
+  "assumedKnowledge": [
+    "React context lives in page memory and is lost on a full reload.",
+    "sessionStorage belongs to one tab and survives a reload of that tab.",
+    "A client-side route change does not unmount a provider at the app root."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The reload happens in the tab where the user filled the cart.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A route change in a single-page app does not reload the document.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Only one of the two places holds the cart.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A private window has isolated storage, so it shows if the cart depends on browser storage.",
+      "assumptions": ["One of the suspects is shared between windows."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A private window starts with new memory and a new sessionStorage, so the cart is empty for both suspects.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A second browser shows if the cart is bound to the client and not to an account.",
+      "assumptions": ["One of the suspects is on the server."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both suspects are local to one browser, so the cart is empty in each case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Navigation can lose component state, while storage stays, so a lost cart after navigation points to React.",
+      "assumptions": ["The provider unmounts on a route change."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The context is at the app root of a single-page app, so it stays mounted. The cart survives for both suspects.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A reload clears page memory but not the sessionStorage of the tab, so the two suspects predict opposite results.",
+      "assumptions": ["The reload is in the same tab."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed test with a different outcome for each suspect.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

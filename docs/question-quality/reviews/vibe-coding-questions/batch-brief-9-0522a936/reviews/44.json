@@ -1,0 +1,122 @@
+{
+  "questionKey": "xjH0VXhIyQsE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The new importer matched the old one when it processed a random sample one file at a time. Production can process files in parallel batches. How far can you roll out on that evidence?",
+  "inferredObjective": "The player can separate what a trial covered from what it did not: it covered the variety of files, and it did not cover concurrent imports.",
+  "inferredConcept": "Evidence from a trial extends only to the conditions that the trial reproduced",
+  "givenInformation": [
+    "The balances matched on 5,000 randomly sampled production files",
+    "The team accepts the remaining sampling error",
+    "Import speed does not matter",
+    "The shadow run awaited each file before the next one",
+    "Production runs the files of one batch concurrently"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A random sample with an accepted error represents all files. A batch size of 1 makes the production loop sequential, as in the shadow run. A larger batch adds concurrent balance updates that nobody tested.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "5,000 randomly sampled production files",
+    "Your team accepts the small error that such a sample can miss",
+    "await importFile(file);",
+    "await Promise.all("
+  ],
+  "assumedKnowledge": [
+    "Promise.all over a mapped batch starts the imports concurrently",
+    "Concurrent updates of the same balance can cause lost updates",
+    "A random sample represents the population that it comes from"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The sample represents all production files well enough.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "randomly sampled, and the team accepts the small error"
+    },
+    {
+      "text": "Two files can touch the same customer balance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "Usual for customer imports. If it is false, the shadow run still did not test concurrency."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A careful rollout always starts with a small share of the traffic, whatever the trial showed.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"widest release that the shadow run supports\" and the accepted sampling error"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With one file per batch, production does what the shadow run did, on files that the sample represents.",
+      "assumptions": ["The sampling error is acceptable"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both the file population and the sequential execution have evidence, and slow imports cost nothing here.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A canary limits the damage of a rare file type that the sample did not contain.",
+      "assumptions": ["The remaining sampling error is too large for the team"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The evidence holds, but the release is narrower than it allows, because the team accepts that error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same importFile function matched on thousands of files, so the batch size is only a speed setting.",
+      "assumptions": ["Imports in parallel never affect each other"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The shadow run never had two imports at the same time, so it says nothing about races on balances.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A small share of the files is a safe place to try the parallel batches.",
+      "assumptions": ["A smaller release replaces the missing evidence"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A smaller share limits the damage, but 20 files at once is still untested.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "widest",
+      "decidedBy": "The largest share of files and the largest batch size that the shadow run covers",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "the small error that such a sample can miss",
+      "developerSays": "the small risk that the sample missed a bad file"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"the small error that such a sample can miss\" is stiff. \"Error\" can be a statistical error rate or one small bug, and the player pauses to pick the first meaning.",
+      "recommendation": "Write \"Your team accepts the small risk that the sample missed a bad file\"."
+    }
+  ],
+  "verdict": "keep"
+}

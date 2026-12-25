@@ -1,0 +1,81 @@
+{
+  "explanationKey": "WGl990PELeHx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault is hard to undo when it destroys data that exists nowhere else. Data that can be derived again from a surviving source is cheap to lose.",
+    "situation": "A team has storage for a nightly backup of only one of three folders on a file server: the photos that customers uploaded, the thumbnails that a job makes from those photos, and the search index that a job builds from the photo captions in the database. The customers did not promise to keep their originals.",
+    "action": "Back up the uploaded photos, because they are the only copy. Let the jobs build the thumbnails and the search index again after a loss.",
+    "difference": "The task is to assign backup storage before a loss, not to pick a code change to review. The deciding fact is which folder has no source to rebuild it from, and no statement that overwrites a column is involved.",
+    "stopsWhere": "A change that sends a wrong email to each customer, or that makes private data public, destroys no data, but nobody can undo it. The principle looks only at lost data, so it ranks such a change as safe.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The change that sets total overwrites the only copy of each old total\" supports the marked answer, and each other change is described as one that you can drop or calculate again.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the four displayed changes by their content: total, the view, total_cents and the index on due dates. It uses no letter or position. The discount is introduced with \"If\", so it reads as an example and not as a part of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: the UPDATE replaces the only copy of the old totals, and \"no rollback of the code brings it back\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The total_cents change is the strongest wrong answer because it also runs an UPDATE on every row. The explanation answers it: the column \"is new, and you can calculate it again from total\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The explanation reports no research, and no sentence reads as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "`evidence` is empty, so there is no boundary to state.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a usable habit: \"ask of each statement which data it destroys\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The deciding fact, an UPDATE that overwrites total on the existing rows, is in the displayed SQL. The discount is a conditional example of a possible fault, and the answer holds without it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports no research finding, so it gives no cause for one. Its causes are about how views, columns and indexes work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea, that a fault is hard to undo \"when it destroys the only copy of some data\". The second gives the deciding fact, that the change overwrites each old total.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea of the only copy against data that can be calculated again decides which folder to back up, which is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

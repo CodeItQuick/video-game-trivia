@@ -1,0 +1,7 @@
+{
+  "questionKey": "H/nbalkA8j7g",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is wider: find why a page does not get stored data after a good save. The reviewer states the case in the text, stale data in a shared cache. Both ask the player to locate the stale layer. The meaning of the Age header is necessary but not sufficient, because the player must compare 5400 seconds with ten minutes. The four answers are causes, so diagnosis fits.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "/qKVsKPzi4Bi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective wants a test that makes a hidden failure happen again, and the reviewer describes a regression test that forces the failure and checks the response. The reviewer is more exact about the assertion, but the concept is one. The player selects a test for a repaired handler, so practical-application fits. Two answers use a rejection, so the player must also reason about what the old handler already did.",
+  "flags": []
+}

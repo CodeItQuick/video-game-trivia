@@ -1,0 +1,65 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224989889",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Cost of a Fault"
+      ],
+      "intent": {
+        "learningObjective": "Choose which generated database change to check again, by what a fault destroys.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an UPDATE overwrites the old value of a column, and a rollback of the code does not restore it",
+          "a view stores no rows of its own",
+          "a column that is calculated from another stored column can be calculated again",
+          "an index holds a copy of column values, and a dropped index removes no row"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "evaluate",
+        "essentialContext": [
+          "Decisive clue: one UPDATE writes to the existing column total, and the other UPDATE writes to a column that was just added",
+          "all four changes pass their tests",
+          "the change whose fault is the hardest to undo gets the check"
+        ],
+        "misconceptionTested": "changes that pass their tests are equally ready for release",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A new view changes or copies the rows that it selects.",
+            "whyPlausible": "The statement creates a database object over the invoices, and a wrong condition hides an overdue invoice.",
+            "whyIncorrect": "The view only stores a query, so you can drop or correct it, and each invoice stays the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Two updates of a whole table are equally hard to undo.",
+            "whyPlausible": "This change also writes a value to every invoice.",
+            "whyIncorrect": "The column is new and its source, total, stays in the table, so you can calculate it again.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An index changes the rows of its table.",
+            "whyPlausible": "A new index on a large table does cause problems, because it slows each write.",
+            "whyIncorrect": "An index stores a copy of the due dates, so you can drop it and lose nothing.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

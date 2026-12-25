@@ -1,0 +1,63 @@
+{
+  "questionKey": "CTNm5PZfheeQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I know only that one intern has better grades and that such grades go with better results on average. Which statement about the two pull requests can I base on that? The word \"identify\" makes this hard to say with certainty.",
+  "inferredObjective": "The player knows that a group correlation can guide where to look first, but cannot settle the quality of one piece of work.",
+  "inferredConcept": "A correlation across a group supports a tentative priority, not a conclusion about an individual case.",
+  "givenInformation": [
+    "Two interns each opened a pull request with AI code.",
+    "One intern has higher computer science grades.",
+    "In a study, such grades correlated with better results."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Rollbacks, bug counts and safety to merge are facts about the code, and a correlation cannot establish them for one pull request. A review order is only a choice under uncertainty, so a weak signal of risk is enough for it.",
+  "confidence": 0.8,
+  "decisiveClues": ["from the grades alone", "such grades correlated with better results"],
+  "assumedKnowledge": ["A correlation in a group does not determine an individual result.", "A review queue can be ordered by expected risk."],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The review queue is ordered by expected risk, and not by age, size or urgency.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say in the setup that you review the riskier pull request first." },
+    { "text": "\"identify\" asks for certainty about the outcomes but only for a tentative choice about the queue.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Ask which decision the grades can support, and state the certainty in each answer." },
+    { "text": "A correlation does not decide an individual case.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"identify\" means to make the best guess from the correlation. Then the pull request of the intern with higher grades is the one that probably has fewer bugs.", "answer": "C", "removedByText": false, "resolvedBy": "Replace \"identify\" with words that separate a sure conclusion from a tentative priority." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Lower grades go with worse results, so that pull request has the higher risk of a rollback.", "assumptions": ["The group trend holds for this pair and predicts a rollback."], "contradictsScenario": false, "standing": "wrong", "reason": "A correlation does not tell that a specific change will need a rollback, and possibly neither one does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To order the queue needs only a hint about risk, and the correlation gives one.", "assumptions": ["The queue is ordered by risk."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that is a decision under uncertainty and does not claim a fact about the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Better results in the study probably include fewer bugs, so the higher grades point to the cleaner pull request.", "assumptions": ["A probable guess counts as identification."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if \"identify\" means a best guess, because the correlation does not establish the bug count of one pull request.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The stronger intern needs less supervision, so green CI is sufficient there.", "assumptions": ["Grades can replace a review."], "contradictsScenario": false, "standing": "wrong", "reason": "Grades do not show the quality of the code, and CI finds only what its tests cover.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The rule that orders the review queue, such as the expected risk or the age of the pull request.", "isStated": false, "changesAnswer": true, "resolvedBy": "State that the riskier pull request gets the first review." }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which pull request can you identify from the grades alone?", "developerSays": "What can you decide about the pull requests from the grades alone?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which pull request can you identify\" has two likely meanings: know for sure, or make the best guess. With the best guess, \"The one that contains fewer bugs\" has the same support as the review order. The phrase also does not fit a review order, which a person decides and does not identify.",
+      "recommendation": "Ask \"Which decision can the grades alone support?\" and write the answers as decisions or as sure claims."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Nothing says what puts a pull request \"first in your review queue\". With a queue ordered by age or urgency, the grades do not identify that pull request, and no answer is left.",
+      "recommendation": "Add to the setup that you review the riskier pull request first."
+    }
+  ],
+  "verdict": "reword"
+}

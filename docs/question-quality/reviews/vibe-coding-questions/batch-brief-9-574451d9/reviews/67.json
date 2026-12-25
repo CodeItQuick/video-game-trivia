@@ -1,0 +1,48 @@
+{
+  "questionKey": "SdeFwYLPEhhJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "For which housing type does this switch give a score that differs from the rules, so that one hand calculation shows the bug?",
+  "inferredObjective": "The player finds the missing break in a switch and picks the one input whose result it changes.",
+  "inferredConcept": "A test exposes a defect only when its input runs the faulty path and the expected result differs from the actual one.",
+  "givenInformation": [
+    "The base score is 50.",
+    "The points are 20 for owner, 5 for renter and 10 for family, and they are correct.",
+    "A loan with no housing type keeps the base score.",
+    "Only the owner case has a break.",
+    "The analyst can score one loan by hand."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The renter case has no break, so it falls through and also adds 10. The code gives 65, and the rules give 55. The other three inputs give the correct score.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "case 'renter': score += 5;",
+    "The points for each housing type below are correct"
+  ],
+  "assumedKnowledge": [
+    "A JavaScript switch case with no break continues into the next case."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The rules give a renter only the 5 points of its own type.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A case with no break falls through.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Owner gives the largest change of the score, so an error there matters most.", "assumptions": ["The owner case has a defect."], "contradictsScenario": true, "standing": "wrong", "reason": "The owner case ends with break and gives 70, which is correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A renter gets 5 and then also the 10 points of family, so the hand score of 55 does not match 65.", "assumptions": ["The switch falls through."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only input for which the code and the rules differ.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The switch has no default case, and a missing default is a frequent source of errors.", "assumptions": ["A loan with no housing type needs its own handling."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that this loan keeps the base score, and the code returns 50.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The family case also has no break, so it looks as defective as the renter case.", "assumptions": ["A missing break in the last case changes the result."], "contradictsScenario": true, "standing": "wrong", "reason": "Family is the last case, so nothing follows it, and the score of 60 is correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

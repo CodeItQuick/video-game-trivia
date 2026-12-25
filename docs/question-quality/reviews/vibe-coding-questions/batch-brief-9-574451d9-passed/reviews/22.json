@@ -1,0 +1,44 @@
+{
+  "questionKey": "2HrcqEjL/AR9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The assistant sees the code and the printed total, but no assignment. Which piece of information does it need before anyone can call the total wrong?",
+  "inferredObjective": "The player knows that a bug report needs the expected result, because actual output alone does not show a fault.",
+  "inferredConcept": "A bug is a difference between expected and actual behavior, so a report needs both.",
+  "givenInformation": [
+    "The assistant gets the student's code.",
+    "The assistant does not get the assignment.",
+    "The message says only \"Fix this\".",
+    "The screenshot shows the total that the program printed."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The printed total is the actual result. Only a comparison with the intended result for the same input shows if it is wrong.",
+  "confidence": 0.98,
+  "decisiveClues": ["but not the assignment", "decides whether that total is wrong"],
+  "assumedKnowledge": ["A wrong output is an output that differs from the expected one."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The assistant does not know the task that the program must do.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Code shows what the program does, and not what the assignment wanted.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which missing fact helps the assistant most to locate the bug?", "answer": "A", "removedByText": true, "resolvedBy": "The question asks what \"decides whether that total is wrong\", and not where the fault is." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The suspected line focuses the search and often leads straight to the calculation of the total.", "assumptions": ["The total is already known to be wrong."], "contradictsScenario": false, "standing": "wrong", "reason": "A suspicion helps to locate a fault, but it does not show that the total is wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The last fix shows what the student changed, so the assistant does not propose it again.", "assumptions": ["The total is already known to be wrong."], "contradictsScenario": false, "standing": "wrong", "reason": "An attempted fix gives history. It gives no value to compare the total with.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the intended result, the assistant compares two numbers and knows if there is a bug.", "assumptions": ["The assignment is absent, as the setup says."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that supplies the expected side of the comparison.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stack trace is the standard evidence in a bug report and points to a line.", "assumptions": ["The program crashed."], "contradictsScenario": true, "standing": "wrong", "reason": "The program printed a total, so a crash is not the problem, and a trace does not judge a value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,42 @@
+{
+  "questionKey": "Rw7gTHl5gAQs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Duplicates stay after a code rollback on the same database. Which experiment separates bad rows from the import from a display bug that already existed in the list?",
+  "inferredObjective": "The player can design a test that changes only the suspected data and holds the code constant.",
+  "inferredConcept": "To separate two possible causes, change one of them, hold the other constant, and pick a test whose result differs for each cause.",
+  "givenInformation": [
+    "The import of release 7 ran once yesterday.",
+    "Duplicates show today and remain in release 6.",
+    "Both releases use the same database."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Release 6 shows duplicates on the current data. If they disappear with the data from before the import, the import caused them. If they remain, the list code of release 6 has the bug.",
+  "confidence": 0.97,
+  "decisiveClues": ["which ran once yesterday", "You roll the app back to release 6, and the duplicates remain", "Both releases use the same database."],
+  "assumedKnowledge": ["A code rollback leaves imported rows in the database.", "A controlled test changes one factor at a time."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A backup from before the import exists.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An older bug in the list also shows on the data from before the import.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rollback did not remove the imported rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An even older release can show if the list bug came with release 6.", "assumptions": ["The bug is not in release 5."], "contradictsScenario": false, "standing": "wrong", "reason": "The database still has the imported rows, so duplicates in release 5 fit both causes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code stays the same and only the imported data goes away.", "assumptions": ["The backup is from shortly before the import."], "contradictsScenario": false, "standing": "defensible", "reason": "Each of the two causes predicts a different result of this test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the import off, the suspected feature is out of the system.", "assumptions": ["The import causes duplicates only while it is enabled."], "contradictsScenario": true, "standing": "wrong", "reason": "The import already ran and its rows remain, so the duplicates show for both causes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A clean environment removes old caches and leftover state of release 7.", "assumptions": ["The duplicates come from a cache."], "contradictsScenario": false, "standing": "wrong", "reason": "It still reads the same database, so it does not separate the imported rows from a list bug.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

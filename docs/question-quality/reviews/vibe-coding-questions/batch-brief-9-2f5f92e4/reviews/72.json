@@ -1,0 +1,49 @@
+{
+  "questionKey": "NznccaldpTlH",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "With only three runs, how do you compare three agents so that you pick the right one for a niche robotics codebase?",
+  "inferredObjective": "The player can plan a small comparison that uses relevant work and holds the task constant.",
+  "inferredConcept": "A fair comparison changes one variable and uses a task from the target domain",
+  "givenInformation": [
+    "Three agents are candidates and one must be chosen",
+    "The codebase uses a niche robotics framework",
+    "The agents rank first, fourth and ninth on a general benchmark",
+    "Three trial runs are available"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "One shared robotics ticket gives each agent a run, tests the relevant framework, and leaves the agent as the only difference.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "a codebase that uses a niche robotics framework",
+    "Your budget covers three trial runs",
+    "general coding benchmark"
+  ],
+  "assumedKnowledge": [
+    "Tickets differ in difficulty, so different tickets confuse the comparison",
+    "A general benchmark says little about a niche framework"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A general rank does not transfer reliably to a niche framework", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each run covers one agent on one ticket", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The ticket is identical for all agents, so the comparison between them is fair.", "assumptions": ["Skill with React predicts skill with the robotics framework"], "contradictsScenario": true, "standing": "wrong", "reason": "React is common in training data, so the result does not show how an agent handles a niche framework.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All runs use the real domain, and three tickets cover more of the codebase.", "assumptions": ["The three tickets are equally difficult"], "contradictsScenario": false, "standing": "wrong", "reason": "A difference in the results can come from the ticket and not from the agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The leader is the likely choice, and three samples show how reliable it is in the domain.", "assumptions": ["The general rank holds for robotics work"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives no data on the other two agents, so it cannot show that one of them is better here.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Every agent does the same relevant work, so the outputs are directly comparable.", "assumptions": ["The ticket is typical of the codebase"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that is relevant to the framework, covers all candidates and controls the task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "YHKSpi0W35xh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Novices who own sites from an AI site builder.",
+      "inEvidence": "Twelve novices with Wix ADI, an AI full-site generator.",
+      "standing": "match",
+      "explanation": "The setup calls the study tool 'a similar builder' and the site owners are novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The site exists, and each owner makes one customization that resembles the later study tasks.",
+      "inEvidence": "Novices finished onboarding and then did customization tasks.",
+      "standing": "match",
+      "explanation": "'Your owners' changes resemble those tasks' puts the case at the same stage of the work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of customizations that stay unfinished.",
+      "inEvidence": "Task completion of 33 percent at the last step.",
+      "standing": "match",
+      "explanation": "Unfinished tasks are the complement of completion: 67 percent of 15 is about 10.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Onboarding succeeds, and later customization mostly fails.",
+      "inEvidence": "Novices 'finish onboarding but fail more as the work moves to customization'.",
+      "standing": "match",
+      "explanation": "The order from success to failure is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The study size is absent, but the estimate holds only 'if your owners do as well as those novices'.",
+      "inEvidence": "Twelve novices and one product.",
+      "standing": "match",
+      "explanation": "The condition tells the player that the transfer is an assumption, so the small sample does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 10', under a stated condition.",
+      "inEvidence": "Moderate grade, 33 percent.",
+      "standing": "match",
+      "explanation": "'About' and 'if' keep the number an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A completion rate moves to a new group, with no reason for the failures.",
+      "inEvidence": "Measured task completion.",
+      "severity": "none",
+      "explanation": "The setup reports what novices completed 'in a study' and names no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A count for a group of 15 owners.",
+      "inEvidence": "A rate for a group of novices.",
+      "severity": "none",
+      "explanation": "The question does not say which owner fails, and it states the assumption of equal success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 10' of 15 stay unfinished.",
+      "inEvidence": "33 percent completion.",
+      "severity": "none",
+      "explanation": "The rate stays a rate, and five owners still finish.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed site is explained.",
+      "inEvidence": "Completion across tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a count, not for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Another builder, which the setup calls similar.",
+      "inEvidence": "Wix ADI only.",
+      "severity": "none",
+      "explanation": "The setup limits the transfer to a similar builder, similar tasks and equal performance, and does not extend it to all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

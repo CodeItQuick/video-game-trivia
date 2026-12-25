@@ -1,0 +1,49 @@
+{
+  "questionKey": "ab9RoJdWVKwd",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You have one hour of a billing expert. Which material lets that person show whether every rule in the proration function is right?",
+  "inferredObjective": "The player can spend scarce expert time on independent expected results that cover each branch.",
+  "inferredConcept": "Independent expected values with coverage of every case verify logic better than a review of its output",
+  "givenInformation": [
+    "The function has five branches and an agent wrote it",
+    "The billing lead knows the rules",
+    "One hour is available and one hand calculation takes six minutes",
+    "Nearly all production invoices take the first branch"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Ten calculations fit in the hour. A spread across the branches checks all five, and a hand calculation does not depend on the result of the function.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "which has five branches",
+    "Nearly all production invoices take the first branch",
+    "has one hour for you"
+  ],
+  "assumedKnowledge": [
+    "A test finds a fault only in a branch that it runs",
+    "A person who sees a plausible result tends to accept it"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "You can build or find invoices for the rare branches", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "You compare the hand calculations with the output of the function afterwards", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fifty results cover much more than ten, and an expert often sees a strange amount quickly.", "assumptions": ["Wrong amounts look wrong at a glance"], "contradictsScenario": true, "standing": "wrong", "reason": "Recent results come almost all from the first branch, and a calculation takes six minutes, so a scan cannot confirm an amount.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Real invoices with independent calculations check the cases that matter to most customers.", "assumptions": ["The sample reaches the rare branches"], "contradictsScenario": true, "standing": "wrong", "reason": "Nearly all random invoices take the first branch, so the other four stay unchecked.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two invoices for each branch fit in the hour and give independent expected amounts.", "assumptions": ["Two invoices show a wrong rule in a branch"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone combines coverage of all branches with results that do not come from the agent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The walkthrough covers every branch, and the expert can compare each rule with the real one.", "assumptions": ["The walkthrough describes what the code really does"], "contradictsScenario": false, "standing": "wrong", "reason": "The agent can describe the intended rule while the code does something else, so approval checks the text and not the function.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

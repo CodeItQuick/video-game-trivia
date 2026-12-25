@@ -1,0 +1,100 @@
+{
+  "questionKey": "2xz/hhVOjSU9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"AI-built software\" in general, with four generated database changes as the case.",
+      "inEvidence": "\"The evidence for vibe coding\", from a review of 47 sources and a study of users.",
+      "standing": "wider",
+      "explanation": "The setup credits the review with a finding on all \"AI-built software\". The claim speaks only of vibe coding, and it does not say that the review covered other ways to build with AI.",
+      "suggestedFix": "Replace \"AI-built software\" with \"vibe-coded software\" in the first sentence."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Generated SQL that changes an invoices database, as an example of data-intensive production code.",
+      "inEvidence": "Evidence is weakest for \"production, data-intensive and safety-critical use\".",
+      "standing": "match",
+      "explanation": "Changes to stored invoices are a plausible case of production work with data. The passed tests are an added detail that does not move the case out of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The review found \"the least evidence\". The choice between the changes uses \"the cost of a fault\".",
+      "inEvidence": "The strength of the evidence by type of use, \"not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The setup keeps to the amount of evidence and does not turn it into a failure rate. The claim does not rank faults by cost, but the question gives that as its own criterion, and the SQL shows that only this UPDATE overwrites an existing column.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less evidence for data-intensive production code is a reason for an extra check.",
+      "inEvidence": "Evidence is weakest for production and data-intensive use, and strongest for prototypes and user-interface work.",
+      "standing": "match",
+      "explanation": "The order of strong and weak evidence is the same, and more care where evidence is thin does not reverse it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"found the least evidence\" and makes no statement on how often such code fails.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The most important limit is present in the words of the setup. A player learns that the evidence is thin, and not that this code is worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A literature review found\", followed by a choice on the cost of a fault.",
+      "inEvidence": "A moderate grade, from a multivocal review and a mixed-methods study.",
+      "standing": "match",
+      "explanation": "The setup names one review as its source and states no more certainty than that. The answer predicts no fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"So you have one of these generated database changes checked again.\"",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "\"So\" gives the reason for a decision of the player. It does not say that AI or data work causes faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One of four changes gets an extra check.",
+      "inEvidence": "The state of the evidence over many sources.",
+      "severity": "none",
+      "explanation": "The question does not say that the chosen change has a fault. It selects the change where a fault would cost the most.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No rate of faults is stated.",
+      "inEvidence": "\"Not a measured failure rate\".",
+      "severity": "none",
+      "explanation": "The choice rests on cost and not on frequency, so there is no likelihood to overstate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "All four changes pass their tests, and no failure is explained.",
+      "inEvidence": "The claim holds no benchmark result.",
+      "severity": "none",
+      "explanation": "There is no failed task for which the question gives a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The review's finding is stated for \"AI-built software\".",
+      "inEvidence": "The review and the study are about vibe coding.",
+      "severity": "minor",
+      "explanation": "The label is larger than the one in the claim. A player who learns the exact finding still gives the extra check to the same change, and the answer does not depend on the label.",
+      "suggestedFix": "Replace \"AI-built software\" with \"vibe-coded software\" in the first sentence."
+    }
+  ]
+}

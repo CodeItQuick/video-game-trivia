@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5P1QglWErkKJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A change has an effect only when it reaches the instance that the users really use, so find out which instance serves them.",
+    "situation": "You raise the connection limit in a database console to stop timeouts. The console shows the new limit, but the timeouts continue. The connection string of the app names a read replica that has its own settings.",
+    "action": "Look up which database the app connects to, and change the limit on the replica, because the change on the primary does not reach the app.",
+    "difference": "The task is to apply a configuration change to the correct database. The deciding fact is the host in a connection string, not version headers from two web addresses or the takeover of a project.",
+    "stopsWhere": "It gives no advice when the change is on the correct instance and has no effect for another reason, such as a process that reads its settings only at the start.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"their domain still routes to the old one\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two versions, the no-store header, curl and the second hosting account are all in the setup, and the rejected causes are named by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the routing from the facts: a deploy from another account leaves two live deployments, and each URL answers with a different version.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It rejects the CDN cache because \"the response is marked no-store\", which is the detail that a player who picked it missed.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study or measured result is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It says to get access to the production account and domain at a takeover, and to ship one small change there early.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The separate hosting account and both version headers are given. The two live deployments follow from them. The available previous developer belongs to the advice for a later takeover and is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding to explain. The statements about no-store and curl are knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a fix must land in \"the deployment that serves their domain\", and the second gives the other hosting account as the deciding fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which instance serves the users also finds a database limit that was changed on the wrong server.", "suggestedFix": "" }
+  ]
+}

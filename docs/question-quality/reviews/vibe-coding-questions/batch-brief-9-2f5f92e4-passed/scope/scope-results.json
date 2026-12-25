@@ -1,0 +1,188 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "q5JASuQQDjL2",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents' measured that '68.3 percent of artifacts ran out of the box in a clean environment' and sorted the failures by cause. The text names no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\", which the researchers set up on BaxBench backend scenarios"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "claimIds": [
+        "vibe_coding-80"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and \"expert review found semantic structure barriers that persisted\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score\" is a benchmark. \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" measured failures in generated output"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy\" is a measured accuracy, and tests \"shown visually improved detection of issues\" is a comparison of conditions with 18 users"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and \"a 2025 agent-based tester on 120 human-built academic websites\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2026 between-subjects experiment with 78 AI-native learners' together with 'a 2026 mixed-methods study'. The figures in the question come from the experiment"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an evaluation of model output by 'expert review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

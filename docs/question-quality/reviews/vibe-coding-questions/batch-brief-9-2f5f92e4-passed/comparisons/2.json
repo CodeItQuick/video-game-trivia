@@ -1,0 +1,7 @@
+{
+  "questionKey": "trKN8c5gEhBX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both name a test that reveals a lost update between two clients. The player picks an order of loads and saves to run, which is an action, so practical-application fits. The answer comes from a trace of the stated read, subtract and save steps, and that is sound reasoning.",
+  "flags": []
+}

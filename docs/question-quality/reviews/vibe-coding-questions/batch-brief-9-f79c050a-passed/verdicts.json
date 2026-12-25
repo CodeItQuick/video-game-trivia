@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"Your pipeline releases it when the build passes, and you can add one check.\" does not take part in the answer, because the question asks only which check finds the kind of failure that the benchmark counts. Fix: Delete the sentence, or shorten it to \"You can add one check to its pipeline.\"",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

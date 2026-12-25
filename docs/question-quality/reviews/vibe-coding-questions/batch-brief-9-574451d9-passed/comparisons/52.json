@@ -1,0 +1,7 @@
+{
+  "questionKey": "Kp5JMyueSJ46",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to isolate the riskiest requirement when there are fewer rounds than requirements. The answer is an action under a limit of two rounds, so practical-application fits. The setup gives the research result, \"data-layer defects are the leading cause of failures\", so no study must be known. The player must still find which requirement changes the data layer, and the written knowledge asks for that.",
+  "flags": []
+}

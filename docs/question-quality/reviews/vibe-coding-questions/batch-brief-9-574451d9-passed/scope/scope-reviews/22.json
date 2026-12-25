@@ -1,0 +1,100 @@
+{
+  "questionKey": "2HrcqEjL/AR9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a programming course who use an AI debugging assistant.",
+      "inEvidence": "52 students with an LLM teaching assistant, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "The setup names the same group: students on course work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A student sends 'Fix this' with a screenshot, and the assistant has the code but not the assignment.",
+      "inEvidence": "Students asked an AI for debugging help with short requests and little context.",
+      "standing": "match",
+      "explanation": "'Fix this' is a short request without the intended behavior, which is the studied type of query.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The fact that the message lacks is the intended result.",
+      "inEvidence": "Many debugging queries gave no description of 'the problem or the intended behavior'.",
+      "standing": "match",
+      "explanation": "The correct answer is the item that the claim counts as absent. That a total needs an intended value to be wrong follows from the question's own words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Student messages leave out the intent.",
+      "inEvidence": "Novice queries mostly have little context and often omit the intended behavior.",
+      "standing": "match",
+      "explanation": "Both report an omission by the student, not surplus detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays in a course and does not speak of people who build whole apps.",
+      "inEvidence": "'Students on course tasks, not builders of whole apps', mostly GPT-3.5 era.",
+      "standing": "match",
+      "explanation": "The scenario respects the main limit. The model era does not change which fact is absent from the message.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'A typical message' has little context.",
+      "inEvidence": "Novices 'mostly send short requests with little context', with a moderate grade.",
+      "standing": "match",
+      "explanation": "'Typical' has about the same strength as 'mostly'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester' and 'a 2025 lab study of 20 introductory students with ChatGPT', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of short messages on the repair is stated.",
+      "inEvidence": "A description of what the queries contained.",
+      "severity": "none",
+      "explanation": "The question asks which fact decides if the total is wrong, and does not say that short messages cause bad fixes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The shown message is a typical one in this course.",
+      "inEvidence": "Many queries across the students lacked the intended behavior.",
+      "severity": "none",
+      "explanation": "The setup gives the message as a fact of the scenario and does not predict it for each student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'A typical message', not each message.",
+      "inEvidence": "'Mostly' and 'many'.",
+      "severity": "none",
+      "explanation": "The word 'typical' keeps the frequency below always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why the program printed a wrong total.",
+      "inEvidence": "The content of student queries.",
+      "severity": "none",
+      "explanation": "No corpus difference serves as the reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and an AI debugging assistant.",
+      "inEvidence": "Students with an LLM teaching assistant or ChatGPT.",
+      "severity": "none",
+      "explanation": "The finding about students stays with students.",
+      "suggestedFix": ""
+    }
+  ]
+}

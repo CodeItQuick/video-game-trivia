@@ -1,0 +1,7 @@
+{
+  "questionKey": "aUodPtwC4tRI",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks why wrong output stayed hidden behind passing tests. The reviewer infers the same explanation: the code and the expected value share one error, so the equality test passes. The written form is wider, but the task is the same. The player goes from passed tests with wrong expected values back to the cause, so diagnosis fits, and the setup does not say what the app returned.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "agIjMs0Dx0PA",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate visual faults, which a screenshot test finds, from lost behavior, which it does not find. The text tests this: three answers change the rendered page, and the lost click handler does not. The player shows where a kind of test stops, so conceptual-understanding fits. The player needs to know what toHaveScreenshot compares and that a handler is not visible, and the written objective asks for both.",
+  "flags": []
+}

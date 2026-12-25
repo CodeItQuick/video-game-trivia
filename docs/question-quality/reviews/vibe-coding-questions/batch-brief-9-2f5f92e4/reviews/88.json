@@ -1,0 +1,60 @@
+{
+  "questionKey": "VhpHCCz71zrJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each of four apps has a 46 percent chance to be right on its only try, with no influence on each other. What is the chance that every one is right?",
+  "inferredObjective": "The player can turn a success rate for one task into the chance that a release with several such tasks succeeds completely.",
+  "inferredConcept": "The chance that independent steps all succeed is the product of their chances, so it falls quickly with each step.",
+  "givenInformation": [
+    "The release needs four apps.",
+    "Each app gets one attempt.",
+    "The rate of a fully correct app is 46 percent for each first attempt.",
+    "The attempts are independent, and the rate applies here."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "0.46 multiplied by itself four times is about 0.045, which is nearest to 4 percent.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "46 percent of first attempts",
+    "Assume the same rate here, and independent attempts",
+    "all four apps"
+  ],
+  "assumedKnowledge": [
+    "The probabilities of independent events multiply."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The benchmark rate applies to these apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The attempts are independent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The chance that at least one of the four apps is correct.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"all four apps are correct\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four attempts give four chances, so the chance of success rises to about 91 percent.", "assumptions": ["One correct app is enough."], "contradictsScenario": true, "standing": "wrong", "reason": "This is the chance of at least one correct app. The release needs all four.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The risk is shared by four apps, and 46 divided by four is about 12.", "assumptions": ["Chances divide by the number of tasks."], "contradictsScenario": true, "standing": "wrong", "reason": "Independent chances multiply and do not divide by the count.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rate is the same for every app, and the attempts do not affect each other, so the rate stays at 46 percent.", "assumptions": ["The rate for one app is the rate for the set."], "contradictsScenario": true, "standing": "wrong", "reason": "46 percent is the chance for each single app. The set fails when one app fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The product of four chances of 0.46 is about 4.5 percent.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the stated rate and the stated independence, and no other option is near this value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": ", with no time for fixes", "reason": "The words \"in a single attempt\" already exclude a second try, so the calculation and the reasons stay the same." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"with no time for fixes\" repeats the limit that \"in a single attempt\" already gives.",
+      "recommendation": "Remove \", with no time for fixes\"."
+    }
+  ],
+  "verdict": "keep"
+}

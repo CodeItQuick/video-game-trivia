@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IlbELbL8rAWS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check proves something only about the cases that it reaches, and only when the expected result comes from a source other than the thing under test.",
+    "situation": "A model labels support messages in six languages, and most messages are in English. Two native speakers per language can each label a few messages. A teammate proposes that they look at the model's labels for last week's messages and mark the errors.",
+    "action": "Pick messages from all six languages, and let the speakers label them without the model's labels. Then compare the two sets of labels.",
+    "difference": "The task is to evaluate a language model with several reviewers. The deciding facts are the rare languages and the visible labels of the model, not the branches of a function and an hour of hand calculation.",
+    "stopsWhere": "It gives less useful advice when the goal is the total error cost in production. The common case then deserves most of the sample, because a rare path has little weight.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says to choose ten invoices \"to reach each of the five branches\" and to compare hand amounts with the output, as the marked answer does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The hour, the ten invoices, the five branches, the fifty results and the walkthrough all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two properties that make the marked material useful: it runs each code path, and its expected values are independent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that ten random invoices \"are independent too\", and then says that nearly all of them repeat the first branch.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. The remark that a quick scan misses a plausible wrong amount is not presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There are no research claims, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend expert time on expected values \"for the paths that production rarely takes\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives one hour, six minutes for each invoice, five branches and the dominant first branch. Ten invoices follow by arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is present, so no cause of a finding is invented.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives path coverage and an independent expected value. The second applies them to the hour and the five branches.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Coverage of rare cases and independent expected results also decide how native speakers check a model that labels messages.", "suggestedFix": "" }
+  ]
+}

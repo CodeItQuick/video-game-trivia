@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EOAD4boGN5eV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To know how a system handles a failure, cause the failure and check what the affected person sees.",
+    "situation": "A team adds a second payment provider that must take over when the first one is down. All tests run while both providers work, and the release is tomorrow.",
+    "action": "Block the first provider in a test environment, make a purchase, and check that the customer gets a paid order.",
+    "difference": "The task is to prove a new takeover path before a release, not to test the repair of an error handler. The deciding fact is that no test ran with a provider down, and no swallowed error exists.",
+    "stopsWhere": "It gives poor advice when nobody can cause the failure safely, for example the loss of the only production database. Then a review or a simulation must replace the test.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A stub that rejects repeats the failure, and the expected error response fails for any handler that swallows it' names both halves of the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The catch block, the log call, ok: true and the new password are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the assertion to the bug: the old handler sent ok: true after an error, so only a check of the response detects that behavior.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The test with a rejection and a logged error causes the right failure but checks the wrong thing. 'The old handler already logged the error, so a test for the log passes with the bug' says this.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation cites no study, so nothing can be confused with a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence behind the question, no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks for two tests after a repair of a silent failure: 'the feature works, and the caller learns when it does not'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The displayed handler already shows the caught error, the log and the unconditional response. The replaced password is also stated.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reasons given are the control flow of the handler and the effect of a stub. There is no finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'cause that failure and assert what the caller sees', followed by the fact that the old handler logged the error and still sent ok: true.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to cause the failure tells a team to block a payment provider before it trusts the takeover path.", "suggestedFix": "" }
+  ]
+}

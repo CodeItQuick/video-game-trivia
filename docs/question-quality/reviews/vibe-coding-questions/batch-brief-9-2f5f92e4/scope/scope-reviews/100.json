@@ -1,0 +1,100 @@
+{
+  "questionKey": "MgcbCuE2Bxjo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated Android app in Jetpack Compose and in XML layouts.",
+      "inEvidence": "Generated native Android screens, Compose against 'other layout methods'.",
+      "standing": "match",
+      "explanation": "XML layouts are presented as one of the other layout methods, so the pair fits the comparison in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Users set the largest font size, and the tests so far used the default size.",
+      "inEvidence": "Accessibility issues in seven mobile UI types. The claim does not mention font size.",
+      "standing": "match",
+      "explanation": "The font size is a detail of this case. The answer does not say that Compose holds up at that size, and it sends a tester to check it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Compose is the version to start from, because its screens were more accessible.",
+      "inEvidence": "'Jetpack Compose screens were more accessible than screens built with other layout methods'",
+      "standing": "match",
+      "explanation": "The setup repeats the measured result. The tester at the largest size follows from the users in the setup and not from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Compose over XML.",
+      "inEvidence": "Compose over other layout methods.",
+      "standing": "match",
+      "explanation": "The preferred toolkit is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The chosen version still needs a test with the users' setting.",
+      "inEvidence": "Generated screens carry faults too, and the evidence is one paper.",
+      "standing": "match",
+      "explanation": "The plan does not accept Compose as free of faults. The limit on explicit accessibility requests does not apply, because the setup has no such request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which plan 'fits both the study and your users'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a fit with the study and makes no promise about the result of the test.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'702 issues in four studies' of seven mobile UI types, which counts faults in generated screens. The text does not mention assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'A study found generated Compose screens more accessible'",
+      "inEvidence": "A difference in accessibility between toolkits.",
+      "severity": "none",
+      "explanation": "The setup reports the difference as a finding and does not say that a move to Compose will remove faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app, for which Compose is the version to test.",
+      "inEvidence": "A comparison across many screens.",
+      "severity": "none",
+      "explanation": "The group result selects a candidate, and a test on this app decides if it works for the users.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Compose is preferred but not assumed to pass.",
+      "inEvidence": "Compose screens were more accessible, and generated screens still carry faults.",
+      "severity": "none",
+      "explanation": "The need for a tester shows that better on the whole does not mean good each time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault was found at the default size, and none is explained.",
+      "inEvidence": "Issue counts across UI types.",
+      "severity": "none",
+      "explanation": "The player plans a test and does not trace a fault to the toolkit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI tool' that generated Android layouts.",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot on Android.",
+      "severity": "none",
+      "explanation": "The finding covers three tools, and the case stays with generated Android screens.",
+      "suggestedFix": ""
+    }
+  ]
+}

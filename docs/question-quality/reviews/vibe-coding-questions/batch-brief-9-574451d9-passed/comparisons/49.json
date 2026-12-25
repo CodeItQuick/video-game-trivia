@@ -1,0 +1,7 @@
+{
+  "questionKey": "BbPa4gtfxLkz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the optimization that can change the result and thus needs the developer. The blind one is narrower, because it names the old data of an async replica. The player chooses what to discuss under the limit \"as long as the endpoint still returns the current stock\", so practical-application fits. The text does not say that a replica lags, so the player must supply that knowledge.",
+  "flags": []
+}

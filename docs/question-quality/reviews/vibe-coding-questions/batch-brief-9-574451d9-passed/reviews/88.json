@@ -1,0 +1,50 @@
+{
+  "questionKey": "VhpHCCz71zrJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each of four independent generated apps is correct with probability 0.46. What is the probability that all four are?",
+  "inferredObjective": "The player can turn a success rate for one attempt into the chance that a release with several such parts works.",
+  "inferredConcept": "The probability that all independent parts succeed is the product of their probabilities, so it shrinks fast with the number of parts.",
+  "givenInformation": [
+    "The release needs four apps.",
+    "Each app gets a single attempt.",
+    "The success rate is 46 percent for each attempt.",
+    "The attempts are independent."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "0.46 to the fourth power is about 0.045, which is nearest to 4 percent.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "Your release needs four new apps.",
+    "46 percent of first attempts",
+    "Assume the same rate here, and independent attempts."
+  ],
+  "assumedKnowledge": [
+    "Probabilities of independent events multiply."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The benchmark rate applies to these apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The four results are independent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The chance that at least one of the four apps is correct.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"all four apps are correct\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four independent successes at 0.46 give 0.46 x 0.46 x 0.46 x 0.46, about 0.045.", "assumptions": ["Independence and one common rate"], "contradictsScenario": false, "standing": "defensible", "reason": "Both assumptions are in the setup, and the product rounds to this value.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model has a 46 percent rate, and the rate does not change between apps.", "assumptions": ["The four apps succeed or fail together"], "contradictsScenario": true, "standing": "wrong", "reason": "This is the chance for one app. The setup makes the attempts independent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Four apps share the rate, so 46 divided by 4 is about 12.", "assumptions": ["Chances divide by the number of parts"], "contradictsScenario": true, "standing": "wrong", "reason": "Joint probability is a product and not a division.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With four attempts, 1 minus 0.54 to the fourth power is about 91 percent.", "assumptions": ["One correct app is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "That is the chance of at least one success, and the release needs all four.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

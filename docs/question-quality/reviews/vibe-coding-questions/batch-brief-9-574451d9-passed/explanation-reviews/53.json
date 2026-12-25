@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cCeTjjWBt1Mw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A cause is credible only if it is present in every bad case and absent from every good case.",
+    "situation": "A test suite fails on two of five CI machines. The team wants to roll back a library upgrade. All five machines have the upgrade, but only the two that fail have a full disk.",
+    "action": "Do not roll back the library, because it does not separate the failing machines from the passing ones. Free the disk space on the two machines and run the suite again.",
+    "difference": "The person decides about a rollback of a dependency, not about a cause of lost records. The deciding fact is a resource state of machines, and no data format or value pattern is involved.",
+    "stopsWhere": "Two causes that occur together in the same bad cases both fit the pattern, so the principle cannot choose between them. A random fault also has good and bad cases with no visible difference.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A parser that expects the day first reads 05/13 as month 13, which does not exist\" supports the marked answer, and the three other causes are rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The orders 140 and 141, the date 05/13, the two users and the three changes are all in the setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the pattern, \"Every missing order has a day after the 12th\", and the mechanism, a month 13 that does not exist.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked pagination reads that it \"makes one cut in the list, but order 141 is shown after order 140 is lost\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"deploy one of the three changes at a time, and open old records after each one\", and to distrust the shown dates too.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The log gives the dates, the users and the order of the rows. That 05/03 becomes 5 March follows from the parser and is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported. The invalid month is knowledge of how date parsers work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that the cause must explain what separates missing from shown orders. Sentence two gives the deciding fact, the day after the 12th.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test \"must explain what separates the missing orders from the shown ones\" also decides a rollback question about CI machines, so the kind is new-situation.", "suggestedFix": "" }
+  ]
+}

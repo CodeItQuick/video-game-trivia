@@ -1,0 +1,7 @@
+{
+  "questionKey": "2pAep71nTiXy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to locate the faulty step of a report from its intermediate numbers. The author stresses the row count that looks right, and the reviewer lists the counts and sums that expose the step. The answers are faults that explain a known result, so diagnosis fits. The player must see that 300 distinct IDs can still be the wrong 300 orders, and the setup does not say so.",
+  "flags": []
+}

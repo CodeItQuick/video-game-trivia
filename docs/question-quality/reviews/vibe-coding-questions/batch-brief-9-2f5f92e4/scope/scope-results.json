@@ -1,0 +1,589 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy\" is a measured accuracy, and tests \"shown visually improved detection of issues\" is a comparison of conditions with 18 users"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 13,
+      "questionKey": "MCnVEFr/zTG9",
+      "claimIds": [
+        "vibe_coding-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"A retention rule fixes this bug\" is stated as a fact, although nobody tried it in the setup.",
+          "inEvidence": "The claim measures the effect of the prompt language. It has no result on the effect of an added requirement.",
+          "standing": "wider",
+          "explanation": "The two prompts show that the translation does not remove the bug. They do not show that the model obeys an added rule, and the claim does not supply that fact.",
+          "suggestedFix": "Change the correct answer to \"Language can matter, but this prompt lacks a retention rule\", and keep the wrong answers parallel."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "The retention rule \"fixes\" the bug, without a word such as \"likely\".",
+          "inEvidence": "No result on the effect of a stated rule on the generated code.",
+          "severity": "minor",
+          "explanation": "A certain repair is more than the evidence gives. A player would still do the same thing, which is to state the missing rule and look at the new code.",
+          "suggestedFix": "Say that the prompt lacks a retention rule, in place of \"a retention rule fixes this bug\"."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "WShC9LPOURWX",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "sARjyn6ji6m3",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Three human teammates who check a generated page by eye.",
+          "inEvidence": "\"Evaluators\" of generated web applications in two benchmarks, one of them purpose-built, with human experts as the reference.",
+          "standing": "wider",
+          "explanation": "The claim does not say that the evaluators who disagreed were people. It names human experts only as the standard for the purpose-built evaluator, so the fact that is missing is whether human testers disagreed with each other.",
+          "suggestedFix": "Name evidence on disagreement between human testers, or replace the teammates with three evaluators that give different verdicts."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "The verdicts settle nothing because each tester used a personal standard.",
+          "inEvidence": "The verdict \"depends on who checks\". No reason for the differences is given.",
+          "standing": "wider",
+          "explanation": "The claim gives the disagreement and not its source. The question supplies the source through \"by eye\" and a ticket that says only \"Show the total.\"",
+          "suggestedFix": "Change the correct answer to \"No expected total was stated to judge it against\", which the setup shows directly."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "\"Why\" is answered with the personal standard of each tester.",
+          "inEvidence": "Measured agreement between evaluators, without a cause of the disagreement.",
+          "severity": "minor",
+          "explanation": "The cause goes beyond the measured agreement. The practical lesson stays the same, because a player who knows only that the verdict depends on the checker would also ask for a fixed expected total.",
+          "suggestedFix": "Answer with the missing expected total in place of the personal standard."
+        },
+        {
+          "kind": "generalization",
+          "inQuestion": "A finding about benchmark evaluators is used for teammates who look at a page.",
+          "inEvidence": "The claim does not say if the evaluators that disagreed were people.",
+          "severity": "minor",
+          "explanation": "The step from evaluators to teammates is not in the evidence. A player would still act the same way, because the setup leaves the teammates without a common reference.",
+          "suggestedFix": "Use three evaluators in the setup, or add a claim about human testers."
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "NGyQNtSQizU2",
+      "claimIds": [
+        "vibe_coding-82"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\", with no assigned conditions named"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which required field helps the assistant most to trace a bug.",
+          "inEvidence": "What the queries of students contained and left out.",
+          "standing": "different",
+          "explanation": "The studies described the content of requests. The claim reports no result on how well an assistant finds a bug with one field or another, and that is the fact that the answer needs.",
+          "suggestedFix": "Ask which information such messages most often lack, with the answer \"What the program was meant to do\", or add a claim that measured the effect of inputs and expected outputs."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "More context of one kind leads to better help from the assistant.",
+          "inEvidence": "Novices leave out context. No effect of the omission or of its repair is stated.",
+          "standing": "wider",
+          "explanation": "The question adds an effect on the assistant to a finding that stops at the behavior of the students.",
+          "suggestedFix": "Keep the question on what the students leave out, and remove \"helps the assistant most\"."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "One field helps \"most\", ahead of a stack trace, a suspected line and an earlier fix.",
+          "inEvidence": "A moderate grade for a description of requests, with no ranking of kinds of context.",
+          "standing": "wider",
+          "explanation": "A ranking of four fields needs a comparison between them, and neither the claim nor the boundary has one.",
+          "suggestedFix": "Ask which field supplies the intended behavior that these messages lack."
+        }
+      ],
+      "overstated": [
+        {
+          "kind": "cause",
+          "inQuestion": "A required field with inputs and expected output helps the assistant to trace the bug.",
+          "inEvidence": "Observed requests with little context, and no measured effect on the help.",
+          "severity": "material",
+          "explanation": "The correct answer is a prediction of the effect of a change to the form. The evidence shows only what is missing, so the answer depends on an effect that it does not contain.",
+          "suggestedFix": "Ask what the typical message leaves out, in place of what helps the assistant most."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\", which the researchers set up on BaxBench backend scenarios"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 27,
+      "questionKey": "Af4NThf8ju9V",
+      "claimIds": [
+        "vibe_coding-51"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 31,
+      "questionKey": "upWcX7YcFK9d",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with studies of GPT models on small problem statements and of ChatGPT on modeling assessments"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "claimIds": [
+        "vibe_coding-80"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and \"expert review found semantic structure barriers that persisted\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score\" is a benchmark. \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" measured failures in generated output"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "EHUdu7YqEvY6",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The reason that a CI test missed a bug: the test stopped before the code that picks the winner.",
+          "inEvidence": "Whether a project executes, and whether it meets the specification.",
+          "standing": "wider",
+          "explanation": "The claim supports that the ending is where a generated game goes wrong. It does not measure which code a test reaches or why a test misses a bug. The answer comes from the \"first ten turns\" in the setup, plus the fact that the game does not end in ten turns, which neither the setup nor the claim gives.",
+          "suggestedFix": "Ask which part of the generated game the CI test leaves unchecked, with the answer \"The rule that ends the game and names the winner\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "cnfeqfS1xu/B",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "2zIEYwmPk08I",
+      "claimIds": [
+        "vibe_coding-17"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and \"a 2025 agent-based tester on 120 human-built academic websites\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 64,
+      "questionKey": "gfBhAfZAsdvM",
+      "claimIds": [
+        "vibe_coding-67"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". The words name no assigned conditions"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The number of owners who \"need a developer's help\".",
+          "inEvidence": "Task completion of 67 and then 33 percent, and non-technical users \"blocked past prototyping\".",
+          "standing": "wider",
+          "explanation": "The study measured tasks that were not completed. It did not measure who then needs a developer. An owner can try again, use support or drop the change, and the claim gives no fact that rules this out.",
+          "suggestedFix": "Ask \"how many owners do not complete their customization?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "+aiJW0eF+sdR",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "CTNm5PZfheeQ",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'predicted performance' and 'stayed significant after controlling for general cognitive skills' in a preregistered study of 100 students"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "NznccaldpTlH",
+      "claimIds": [
+        "vibe_coding-81"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026', with a score of 34.2 percent on project tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 76,
+      "questionKey": "Svpsv6mSdR9R",
+      "claimIds": [
+        "vibe_coding-24"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'13,305 interactions from 355 introductory students' and a 'framework analysis'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 77,
+      "questionKey": "7V4ZZONT74oB",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'A 2024 within-subjects study of 106 students' that compares GPT-4 explanations with compiler messages"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "jgKJZslRZO+o",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "'What explains the money types in all of these sessions?' gives one cause as settled.",
+          "inEvidence": "Moderate grade. The loss of coherence comes from an experience report by one developer.",
+          "standing": "wider",
+          "explanation": "The word 'explains' has no hedge, while the evidence for the cross-session loss is a single report on one build.",
+          "suggestedFix": "Ask 'What most likely explains the money types in all of these sessions?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The place of the rule, in one chat only, explains the types.",
+          "inEvidence": "One developer saw coherence return after project knowledge was written down, with no control.",
+          "severity": "minor",
+          "explanation": "The question gives a cause as fact on observational evidence. The player still learns the same practice as from the finding, which is to write the rule where each session reads it.",
+          "suggestedFix": "Use 'most likely explains' in the question."
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2026 between-subjects experiment with 78 AI-native learners' together with 'a 2026 mixed-methods study'. The figures in the question come from the experiment"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 88,
+      "questionKey": "VhpHCCz71zrJ",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an evaluation of model output by 'expert review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "jeQeV2HmEtqS",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "What the tag does after the skip: it passes the lint rule, ships, and a screen reader announces the placeholder.",
+          "inEvidence": "Whether developers ask for accessible code, and whether they do the suggested manual steps.",
+          "standing": "different",
+          "explanation": "The finding measured the skipped step, and the question makes that step a given. The answer needs a fact that the claim does not give, which is that screen readers announce the alt text of an image.",
+          "suggestedFix": "Ask for the studied behavior: 'What will the alt attribute most likely contain when this developer opens the pull request?', with the answer 'The placeholder text, unchanged'."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 100,
+      "questionKey": "MgcbCuE2Bxjo",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'702 issues in four studies' of seven mobile UI types, which counts faults in generated screens. The text does not mention assigned conditions"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

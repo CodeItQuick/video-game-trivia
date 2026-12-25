@@ -1,0 +1,7 @@
+{
+  "questionKey": "6mm4UqSj5tw1",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Each objective has the player follow a test whose expected value comes from faulty earlier code. The question asks what happens when the test runs, and the player can work it out from the setup, so prediction fits. The setup states the bug but not its effect on the assertion. Each wrong answer matches a different error in the trace of the value 30.",
+  "flags": []
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "h007iW1B66i0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Tests showed that agent-built spreadsheets degrade when calculations feed into further calculations. Given the formulas of four planned spreadsheets, pick the one that has such a chain, because it gains most from a stepwise, checked build.",
+  "inferredObjective": "The player can read formulas, trace which result feeds which, and tell a dependent chain from many independent calculations, so that the checking effort goes to the risky task.",
+  "inferredConcept": "The risk of one-shot generation grows with the depth of dependent steps, not with the volume of independent, repeated work.",
+  "givenInformation": [
+    "An agent will generate four spreadsheets.",
+    "Agent-built spreadsheets from one request got worse once they chained more than a few calculations.",
+    "There is time to build only one spreadsheet in small, checked steps.",
+    "Orders has one product formula filled down 900 rows.",
+    "Prices has one lookup formula filled down 90 rows.",
+    "In Loan, C3 uses C2, C4 uses C3 and C5 uses C4.",
+    "In Taxes, each of four formulas multiplies its own input by the fixed cell B9."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Loan is the only spreadsheet where a formula reads the result of an earlier formula, and it does so through four calculations in a row. The formulas of the other three read only inputs, so their chains are one calculation deep.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "got worse once they chained more than a few calculations",
+    "C3 =C2+B4   C4 =C3*B5   C5 =C4-B6"
+  ],
+  "assumedKnowledge": [
+    "How spreadsheet cell references work, and that a filled-down formula repeats independently in each row",
+    "That B$9 is a fixed row reference to one shared input"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Chained calculations are the factor that made the agent-built spreadsheets worse.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that they got worse once they chained more than a few calculations."
+    },
+    {
+      "text": "A chain means that one formula uses the result of another formula, not that a formula repeats over many rows.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The formulas in the log show the dependencies of each spreadsheet completely.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The log lists the formulas of each spreadsheet."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The spreadsheet with the most calculations carries the most risk.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The word \"chained\" in the setup, and \"filled down 900 rows\", which shows one repeated independent formula."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Orders has 900 calculated cells, by far the most, so an error there affects the most results.",
+      "assumptions": ["The number of calculations, not their dependency, lowers the quality."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each row multiplies two inputs of its own row. No product feeds another formula, so the tested weakness does not occur.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "VLOOKUP is the most complex function in the list, and a wrong column index or range breaks all 90 rows.",
+      "assumptions": ["The complexity of a single function is the risk that the tests found."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tests point at chains. Each lookup reads a key and a table, and no lookup uses the result of another one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Taxes has four separately listed formulas that all depend on B9, so they look linked, and a wrong rate spoils all of them.",
+      "assumptions": ["A shared input counts as a chain."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The four formulas share an input but do not read each other. The depth is one calculation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Every Loan formula after the first one reads the previous result, so an early mistake carries through to C5. That is the pattern that the tests flag.",
+      "assumptions": ["A run of four dependent calculations is the closest match to more than a few."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only spreadsheet with dependent calculations, so it is the only one that the tests give a reason to build in steps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

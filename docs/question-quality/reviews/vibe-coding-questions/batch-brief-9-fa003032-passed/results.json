@@ -1,0 +1,73 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224822492",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T18:59:39.150Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Records"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The new model writes the Playwright test again, so the test itself changes.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The word \"committed\" and the sentence \"The page and the files in the repository stay the same.\""
+        }
+      ],
+      "inferredObjective": "The player can tell a check that calls a model each time it runs from a check that a model only helped to write, and knows that only the first depends on the model in use.",
+      "inferredConcept": "A judgment made by a model at run time depends on the model, while a fixed program gives the same result for the same input, whoever wrote it.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "you switch every AI agent in your project to another model",
+        "The page and the files in the repository stay the same."
+      ],
+      "assumedKnowledge": [
+        "A committed Playwright test runs as ordinary code and calls no model.",
+        "A type checker is a deterministic tool, whoever wrote the code that it checks."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "In two benchmarks, AI evaluators often disagreed about the same generated web app.",
+            "reason": "The model switch and the unchanged files decide the answer without the benchmark result."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 47,
+        "questionWords": 13,
+        "answerWords": 40,
+        "totalWords": 100,
+        "removableWords": 13
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

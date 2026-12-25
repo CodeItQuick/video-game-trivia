@@ -1,0 +1,7 @@
+{
+  "questionKey": "F7Q5Zm5nfqSs",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The two objectives are almost equal: separate the faults that a build finds from the faults that appear only when the app runs. The player must sort a missing library, an old method name, a nullable value and a lost draft by the step that can find them. This asks where a green build stops as evidence, so conceptual-understanding fits. Knowledge of Gradle and Kotlin decides it, and the author lists that knowledge.",
+  "flags": []
+}

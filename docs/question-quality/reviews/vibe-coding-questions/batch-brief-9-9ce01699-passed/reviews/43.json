@@ -1,0 +1,136 @@
+{
+  "questionKey": "s95tO32ck8hF",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four database changes from an agent pass their tests, and there is time to check only one again. Which of the four is the hardest to reverse if it turns out to be wrong?",
+  "inferredObjective": "The player can read SQL changes and tell a change that overwrites existing data from changes that only add an object that can be dropped.",
+  "inferredConcept": "Spend limited review time on the irreversible change: an operation that destroys original data needs more care than one that adds something derived.",
+  "givenInformation": [
+    "All four changes pass their tests.",
+    "There is time to check one change again.",
+    "The criterion is the change whose fault is the hardest to undo.",
+    "One change creates a view on invoices.",
+    "One change overwrites the existing column total in every row with subtotal + tax.",
+    "One change adds the column total_cents and fills it from total.",
+    "One change creates an index on due_date."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The UPDATE has no WHERE clause and replaces the stored total of every invoice. If the formula is wrong, for example because some totals held a discount, the old values are gone and only a backup returns them. The view, the index and the new column can each be dropped with no loss of original data.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "the change whose fault is the hardest to undo",
+    "UPDATE invoices SET total = subtotal + tax;",
+    "ALTER TABLE invoices ADD COLUMN total_cents INT;"
+  ],
+  "assumedKnowledge": [
+    "An UPDATE replaces the stored values, and the table keeps no copy of the old ones after the commit.",
+    "A view and an index hold no original data, so DROP removes them safely.",
+    "A new column that is computed from another column can be dropped or computed again."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The fault to undo is the one that the change leaves in the database after it runs.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup gives the criterion: \"the change whose fault is the hardest to undo\"."
+    },
+    {
+      "text": "The column total already exists and holds values before the UPDATE runs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The code adds no column total, but it adds total_cents, so total is an existing column."
+    },
+    {
+      "text": "After the commit, the database does not return the old values of an UPDATE without a backup or a history table.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "This is the normal behavior of a relational database."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Check the change with the most complex logic or the most probable error, such as the rounding and the integer type of total_cents.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words \"you choose the change whose fault is the hardest to undo\" set the criterion to reversal and not to probability."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "This change alters the table and also writes to every row, and the rounding or the INT type can give wrong amounts.",
+      "assumptions": ["Later code already depends on total_cents and copied its wrong values elsewhere."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It writes only to a new column. The source column total stays as it was, so the team can drop total_cents or compute it again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It overwrites an existing amount on every invoice. A wrong formula destroys the original totals, and no later statement can compute them again.",
+      "assumptions": ["The old totals are not kept in another place that is easy to restore."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only one of the four changes that destroys existing data, so its fault is the hardest to undo.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A wrong date condition in the view gives a wrong list of overdue invoices, and people can act on that list.",
+      "assumptions": ["Staff send reminders from the view before somebody sees the fault."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A view stores no data. One statement replaces or drops it, and the invoices do not change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An index build on a large table can lock writes and slow production.",
+      "assumptions": ["The table is large and the build blocks writes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The lock is a cost at run time and not a lasting fault. DROP INDEX removes the index, and no row changes.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "the hardest to undo",
+      "decidedBy": "Whether the state before the change can be returned after the change runs, which the SQL of each change shows.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "the change whose fault is the hardest to undo",
+      "developerSays": "the change that is the hardest to roll back if it is wrong"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"the change whose fault is the hardest to undo\" is stiff. A developer speaks of a change that is hard to roll back, and \"whose fault\" first reads as blame.",
+      "recommendation": "Write \"the change that is the hardest to roll back if it is wrong\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Three answers say \"The change that adds\" and only answer B says \"sets\". The different verb draws the eye to B, although the player still needs the SQL to know why it matters.",
+      "recommendation": "Name each change with the same neutral words, for example \"The change for total\" and \"The change for total_cents\"."
+    }
+  ],
+  "verdict": "keep"
+}

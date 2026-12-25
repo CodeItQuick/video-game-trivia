@@ -1,0 +1,26 @@
+{
+  "explanationKey": "p/nVDsBzx9m5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An automatic check finds that something is present or breaks a computable rule. It does not judge whether the content has the right meaning for a person.",
+    "situation": "A team requires a doc comment on each public function, and a linter enforces it. An agent adds comments to 80 functions and the linter passes. The comment on `refundOrder` says that it creates an order.",
+    "action": "Keep the linter for missing comments, and have a person read the comments against the behavior of the functions before the team relies on them.",
+    "difference": "The task is to decide how to review code documentation, not to find what an accessibility scan misses. The deciding fact is a comment that contradicts its function, and no page, image or screen reader user is involved.",
+    "stopsWhere": "A checker that compares meaning, such as a model that sees both the image and its text, can find some of these faults. The principle then does not say how far to trust it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The sales chart has alt text, so the scan passes it\" says directly that the scan misses the wrong description.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed chart, label, button and contrast faults by content. The 300 interfaces are given as a separate analysis and not as a part of the dashboard.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a checker \"can see that a text exists, but it cannot judge whether the text helps anyone\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player can think that contrast needs a human eye. The text names \"a low contrast ratio\" and says that \"a rule can compute each one from the page\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is marked by \"In a 2026 analysis\" and matches the claim of 541 semantic violations in 300 interfaces. The advice is a separate imperative sentence and is not given as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year, the 300 interfaces and the three commercial models. The boundary has no other limit that changes the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the scan for computable faults and then to \"complete the main task with a screen reader\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The logo description, the clean scan and the other three faults are in the question. The blind user shows the effect of the fault and is not a new fact that decides the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only reason tied to the finding, that syntactic checkers \"cannot see\" the violations, is in the claim. The text does not say why the models made these faults.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates the presence of a text from its usefulness. The second applies this to the chart that has alt text about a logo, and the study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between presence and meaning also decides how to review doc comments that pass a linter.", "suggestedFix": "" }
+  ]
+}

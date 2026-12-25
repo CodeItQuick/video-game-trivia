@@ -1,0 +1,104 @@
+{
+  "questionKey": "TsUuYvQRmEes",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Weeks of source data are missing from some monthly totals, and the chart does not show it. Which extra item on the dashboard shows the months whose totals rest on incomplete data?",
+  "inferredObjective": "The player can expose incomplete input data behind an aggregate by a display of how many source records each aggregate contains.",
+  "inferredConcept": "An aggregate needs a completeness measure, because its value alone does not show missing input.",
+  "givenInformation": [
+    "Daily request counts are summed into one point per month.",
+    "The collector was down for several full weeks, and nobody knows when.",
+    "The line is smooth and has no dips."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A month normally has 28 to 31 daily records. A month with an outage of a full week has fewer, so the count points directly at the incomplete months.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "sums daily request counts into one point per month",
+    "down for several full weeks",
+    "a smooth line with no dips"
+  ],
+  "assumedKnowledge": [
+    "A collector that is down writes no daily records."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The collector writes no raw record for a day on which it is down.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Something, such as traffic growth or a gap fill, hides the drop that lost weeks cause in a sum.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "One clause that says why the totals did not drop, for example that traffic grew in the same months."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only the drawn line is smoothed, so the exact totals show the drops.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each point is the monthly sum and that the chart has no dips."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The code shows how gaps are treated, so a reader sees that missing days are silently ignored.",
+      "assumptions": ["Knowledge of the method is enough to find the affected months."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same code runs for each month, so it cannot tell a complete month from an incomplete one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Exact numbers show small drops that the eye misses on a line.",
+      "assumptions": ["The totals of incomplete months are visibly low."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The points already plot these totals and show no dip, and a total does not say how many days it contains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The number of daily records against the number of days in the month measures completeness directly.",
+      "assumptions": ["A day without collection leaves no raw record."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only item that changes when days are missing, whatever the total looks like.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Lost weeks lower a sum, so an anomaly marker normally catches them.",
+      "assumptions": ["The affected months leave the trend."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The line is smooth with no dips, so no month deviates and the marker stays silent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "A sum that loses a full week drops by about a quarter, but the setup says \"The chart still shows a smooth line with no dips\" and gives no cause. A careful developer stops to ask how that is possible. The answer stays the same.",
+      "recommendation": "Add the cause in a few words, for example that traffic grew and hid the drops."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,52 @@
+{
+  "questionKey": "dGALSeVeCfGV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two option objects are spread copies of one base object. After the export copy is changed at the top level and in a nested object, what values does the search copy hold?",
+  "inferredObjective": "The player predicts which changes leak between objects that were made with the spread operator.",
+  "inferredConcept": "A shallow copy duplicates top-level values and shares nested objects.",
+  "givenInformation": [
+    "base has timeoutMs 2000 and a nested retry object with attempts 1.",
+    "searchOptions and exportOptions are both spread copies of base.",
+    "The change sets exportOptions.timeoutMs to 60000.",
+    "The change sets exportOptions.retry.attempts to 5."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Spread copies timeoutMs by value, so search keeps 2000. It copies only the reference to retry, so the write through exportOptions also changes the attempts for search to 5.",
+  "confidence": 0.99,
+  "decisiveClues": ["const searchOptions = { ...base };", "+exportOptions.retry.attempts = 5;"],
+  "assumedKnowledge": ["Object spread makes a shallow copy.", "Nested objects are copied by reference."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Both objects come from a spread of the same base.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Spread copies one level only.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each object has its own copy, so writes to exportOptions do not touch searchOptions.", "assumptions": ["Spread makes a deep copy."], "contradictsScenario": true, "standing": "wrong", "reason": "Both copies hold the same retry object.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both objects come from base, so every change on one appears on the other.", "assumptions": ["The two names refer to one object."], "contradictsScenario": true, "standing": "wrong", "reason": "Spread makes a new outer object, so timeoutMs is separate.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The number at the top level is separate, and the nested object is shared.", "assumptions": ["Normal JavaScript spread behavior."], "contradictsScenario": false, "standing": "defensible", "reason": "It is what the shown code does at runtime.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One of the two values leaks, and the timeout looks like the shared one.", "assumptions": ["Top-level values are shared and nested ones are copied."], "contradictsScenario": true, "standing": "wrong", "reason": "It reverses the behavior of a shallow copy.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "So far, every AI fix for export has broken search.", "reason": "The code alone decides the values. The history of earlier fixes gives no step to the answer." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"So far, every AI fix for export has broken search.\" does not help to work out the values. It also hints that search breaks again, which weakens answer A before the player reads the code.",
+      "recommendation": "Delete that sentence and start the next one with \"For export, the AI adds two lines:\"."
+    }
+  ],
+  "verdict": "keep"
+}

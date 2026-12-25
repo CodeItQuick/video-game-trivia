@@ -1,0 +1,26 @@
+{
+  "explanationKey": "7mj/BFutpB/V",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Spend scarce checking time on the fault that nobody can reverse, before the faults that are more likely but easy to repair.",
+    "situation": "You have 20 minutes to review a release. It sends a price notice to a customer list by email, and it also changes the layout of an internal dashboard. The dashboard change is large and probably has a fault. You can roll it back in a minute.",
+    "action": "Use the 20 minutes on the recipient list and the text of the email, because nobody can recall a sent email. Let the dashboard wait.",
+    "difference": "The task is to divide review time, and not to pick a test case for a filter. The deciding fact is that a sent message cannot come back, and not that deleted rows have no backup.",
+    "stopsWhere": "It gives weak advice when the permanent fault is almost impossible and the repairable fault occurs each day at a high cost. The principle ranks by permanence and does not say how to weigh a large difference in probability.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A wrong filter deletes active accounts, and no backup brings them back' supports the test with an active account.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten tests, the null email, the large batch and the two runs are all on the screen. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the loss is permanent, and 'none of them shows that an active account survives'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the 50,000 accounts reads that a crash there is perhaps more likely, 'But a rerun finishes the work'. A repeatable crash also needs a code fix before the rerun, but the point stays: the crash loses no data that must stay.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and it presents its rule as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty. The text still says that one test does not cover each path.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write beside the green tests 'what they did not try, and what a fault there costs'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing backup, the safe rerun and the inactive test data are all in the setup. The wrong filter is a possible fault, and the text does not state it as a fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence ranks the permanent fault before the cheap ones. The second gives the deciding fact, which is that no backup restores an active account.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about permanent faults also decides how to divide review time between a mass email and a dashboard.", "suggestedFix": "" }
+  ]
+}

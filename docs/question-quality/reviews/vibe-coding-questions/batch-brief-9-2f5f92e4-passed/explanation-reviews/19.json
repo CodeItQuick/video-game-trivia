@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KjKBfGA6K020",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To prove where something changes, check the last value before the change and the first value after it. A wider gap leaves other positions possible.",
+    "situation": "A page became slow at some point in a series of 60 commits. A colleague blames commit 41, because commit 30 is fast and commit 41 is slow. You can build and time any commit.",
+    "action": "Time commit 40 before you accept the blame. Only a fast 40 next to a slow 41 proves that commit 41 brought the slowdown.",
+    "difference": "The task is to find the change that caused a regression, not to test a rule in code. The deciding fact is the untested gap between commits 30 and 41, and no specification says where the change must be.",
+    "stopsWhere": "It gives wrong confidence when the behavior changes more than once, for example a client that also skips 507. Two neighbors prove one change point only if there is a single cutoff.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the client 'must not retry 499 and must retry 500', which is the marked pair.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each pair that it discusses is a displayed answer. The cutoffs 450 and 501 are examples of what a pair fails to exclude, not facts of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the logic: 'If both tests pass, 500 is the only possible cutoff.'", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For 400 and 500 it says that they 'miss the same early cutoff', and the sentence before names that cutoff as 450, which retries client errors.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. The argument is plain logic about a cutoff.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a habit: write the expected results on both sides of a limit before the code runs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The single cutoff and the retry rule are in the setup. That the 5xx class starts at 500 is knowledge of HTTP.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of two neighboring values, and sentence two applies it to the start of 5xx at 500.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of two neighbors also decides which commit to time in a search for a regression.", "suggestedFix": "" }
+  ]
+}

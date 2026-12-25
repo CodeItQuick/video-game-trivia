@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AC/7Bjx4/QGW",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Estimate the remaining work from the group that really meets the hard step and from the share that fails at it. Do not use the full group or the share that succeeds.",
+    "situation": "A platform team must upgrade a framework in 40 services. Only 16 services use the module with the breaking change. In a pilot with similar services, the automatic migration tool finished 75% of such upgrades without help.",
+    "action": "Reserve engineers for about 4 services, and do not plan manual work for all 40 or for the 12 that the tool finishes.",
+    "difference": "The task is the assignment of engineers to a framework migration, and not the support of novices who change a site. The deciding fact is which services use the changed module, and the failure is in a tool and not in a person.",
+    "stopsWhere": "It gives the wrong number when the earlier group is not similar to the present one, for example when the pilot had only small services. The share that fails is then not known.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a completion rate of 33% leaves about two thirds unfinished, so about 10\" gives the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 15 sites, the demo sites and the 33% of the setup. It names the wrong answers by their displayed numbers, and not by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the two steps: take only the 15 sites that need a change, and then take the share that fails.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who took 33% of 15 and stopped reads that 5 \"is the share that succeeds\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text gives the study as twelve novices with one tool, and calls the result for the owners \"a rough start\". The advice about support is not presented as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"twelve novices with Wix ADI in 2025\" gives the size, the tool and the year, which are the limits that make the estimate uncertain.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"plan developer support for the changes after the first version\", which is more than the result of the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The 15 remaining sites, one change for each and the rate are all in the setup. The size of the study is a limit, and the answer does not need it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text does not say why the novices failed at customization.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the method, to \"count the people who face the hard step, and multiply by the share who fail at it\". The second applies it to the 15 sites. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of the correct group and the failing share also gives the number of engineers for a framework migration.", "suggestedFix": "" }
+  ]
+}

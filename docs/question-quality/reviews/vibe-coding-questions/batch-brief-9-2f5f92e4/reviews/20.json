@@ -1,0 +1,52 @@
+{
+  "questionKey": "sARjyn6ji6m3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three people look at the same invoice total and disagree if it is right. Why does their opinion not decide the matter?",
+  "inferredObjective": "The player sees that a manual check needs a defined expected result before its verdict means something.",
+  "inferredConcept": "A test needs an oracle: an agreed expected result",
+  "givenInformation": [
+    "All three see 182.40 for the same seed data on the same deploy",
+    "Two approve the total by eye and one calls it too low",
+    "The ticket gives no rule for the total"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The page and the data are the same for all three, so only their expectations differ. The ticket defines no expected total, so each person used a private one.",
+  "confidence": 0.96,
+  "decisiveClues": ["All three see a total of 182.40 for the same seed data.", "By eye", "The ticket says only: \"Show the total.\""],
+  "assumedKnowledge": ["A check needs an expected value or a calculation rule, for example for tax and discounts"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "No shared rule for the total exists for the testers", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup quotes the full ticket text and says that they judged by eye" }
+  ],
+  "otherReadings": [
+    { "reading": "Ask why this check does not prove that the page is right in production", "answer": "C", "removedByText": true, "resolvedBy": "The question asks only if 182.40 is right, and that value belongs to the seed data" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A split of two to one is weak evidence, and more testers give a clearer result.", "assumptions": ["A majority can decide if a sum is correct"], "contradictsScenario": true, "standing": "wrong", "reason": "A larger vote by eye still has no expected total to compare with.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One deploy at one moment misses faults that come and go.", "assumptions": ["The total changes between views"], "contradictsScenario": true, "standing": "wrong", "reason": "All three saw the same value, so the disagreement is not about unstable output.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Seed data is often too simple to show rounding or tax errors.", "assumptions": ["The question is about other data"], "contradictsScenario": true, "standing": "wrong", "reason": "The statement is true, but the open point is the total for this seed data.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without a defined calculation, each verdict shows only what that person expected.", "assumptions": ["The testers shared no other rule"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why the same number got opposite verdicts and why neither verdict decides.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "judged it by a personal standard", "developerSays": "had their own idea of the correct total" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"judged it by a personal standard\" is stiff. A developer talks about the expected total that each person had in mind.",
+      "recommendation": "Write \"Each tester had their own idea of the correct total\"."
+    }
+  ],
+  "verdict": "keep"
+}

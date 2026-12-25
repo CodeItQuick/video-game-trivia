@@ -1,0 +1,57 @@
+{
+  "questionKey": "F7Q5Zm5nfqSs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "CI only compiles and packages the debug app. Which of these four bugs does a successful compile not catch?",
+  "inferredObjective": "The player can separate the faults that a compile step finds from the faults that only show when the app runs.",
+  "inferredConcept": "A successful build proves that the code compiles, not that it behaves correctly",
+  "givenInformation": [
+    "CI runs only ./gradlew assembleDebug",
+    "The app is written in Kotlin",
+    "The last five builds are green",
+    "A teammate wants to skip the device test"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "assembleDebug resolves dependencies, compiles and packages. An unresolved library, an unresolved method name and a null type mismatch each stop it. A draft that is not persisted compiles without an error and fails only at run time.",
+  "confidence": 0.98,
+  "decisiveClues": ["runs only \"./gradlew assembleDebug\"", "in Kotlin"],
+  "assumedKnowledge": [
+    "assembleDebug compiles and packages the app and runs no tests",
+    "Gradle fails the build when it cannot resolve a dependency",
+    "The Kotlin compiler rejects unresolved names and nullable values for non-null parameters"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "CI runs no tests beside the build", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "assembleDebug compiles the Kotlin code and resolves the libraries", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The renamed method is called directly and not through reflection", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A dependency problem can stay hidden on a machine that has the library in its cache.", "assumptions": ["CI has a cached copy of the library"], "contradictsScenario": true, "standing": "wrong", "reason": "A version that Gradle cannot find stops the build, so the build is red and no app is produced.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A generated call by reflection with the old name compiles and crashes on the device.", "assumptions": ["The call uses reflection"], "contradictsScenario": false, "standing": "edge-case", "reason": "A normal Kotlin call to a name that no longer exists is an unresolved reference. Nothing in the text suggests reflection.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Lost state after a restart is a behavior fault. The compiler has no opinion on whether a draft is written to storage.", "assumptions": ["The build runs no behavior test"], "contradictsScenario": false, "standing": "defensible", "reason": "The code is valid Kotlin, so the build passes, and only a run of the app shows the loss.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Null errors are a classic run-time crash, and values from Java code can pass the compiler.", "assumptions": ["The value comes from Java without a null annotation"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer says that the value is nullable, and Kotlin reports a type mismatch for that at compile time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The last five builds are green, so a teammate wants to skip the device test.", "reason": "The question already says that every build is green, and the CI command alone decides the answer. The sentence gives only the motive." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The last five builds are green\" repeats \"while every build is green\" of the question, and the count has no use.",
+      "recommendation": "Shorten the second sentence to \"A teammate wants to skip the device test.\""
+    }
+  ],
+  "verdict": "keep"
+}

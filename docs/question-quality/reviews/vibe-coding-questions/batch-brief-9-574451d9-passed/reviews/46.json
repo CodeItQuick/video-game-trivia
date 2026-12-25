@@ -1,0 +1,88 @@
+{
+  "questionKey": "/E224ABjjz1n",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which property of another Node.js repository makes one of these release commands fail?",
+  "inferredObjective": "The player can read a shell script and find the assumption about the repository that it depends on.",
+  "inferredConcept": "Automation that works in one place carries hidden assumptions about its environment.",
+  "givenInformation": [
+    "The script stops at the first failing command because of set -e",
+    "It runs npm ci and npm test",
+    "It reads the version from package.json, then creates and pushes a tag",
+    "It names no branch, source folder or test runner"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "npm ci needs a package-lock.json or npm-shrinkwrap.json. With only yarn.lock it exits with an error, and set -e ends the script.",
+  "confidence": 0.98,
+  "decisiveClues": ["npm ci", "set -e", "It has yarn.lock as its only lockfile"],
+  "assumedKnowledge": [
+    "npm ci refuses to run without an npm lockfile",
+    "npm test runs whatever the test script of package.json names",
+    "Pushing a tag does not involve the default branch"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "npm ci fails when no npm lockfile exists",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The other repository has a test script in package.json that starts its own runner",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Release scripts often push to main, so a repository on develop breaks them.",
+      "assumptions": ["The script refers to main"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The script tags the current commit and pushes only the tag. No command names a branch.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The first command after set -e requires an npm lockfile, and this repository has none.",
+      "assumptions": ["npm ci does not read yarn.lock as a substitute"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "npm ci exits with an error in this state, so nothing after it runs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A script written for one folder layout can miss files in another layout.",
+      "assumptions": ["Some command reads src"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The only path in the script is package.json at the root.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The test step was built for a Vitest project, so Jest tests do not start.",
+      "assumptions": ["npm test is tied to one runner"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "npm test delegates to the test script of each repository, so the runner does not matter.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

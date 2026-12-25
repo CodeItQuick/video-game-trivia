@@ -1,0 +1,45 @@
+{
+  "questionKey": "1FFjX3zTth1R",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The heap that remains after a full garbage collection grows steadily under constant load. Will the service survive a week with 1 GB, and why?",
+  "inferredObjective": "The player can recognize a memory leak from the heap that remains after full collections, and can project it to the required run time.",
+  "inferredConcept": "Steady growth of retained memory under constant load is a leak that ends in exhaustion",
+  "givenInformation": [
+    "The heap limit is 1 GB",
+    "The service must run for a week",
+    "The load is constant",
+    "The heap after a full GC is 310, 530 and 750 MB at hours 10, 30 and 50",
+    "There are no errors so far"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Memory that remains after a full GC is reachable. It grows by 220 MB per 20 hours, so it reaches 1 GB near hour 75, long before hour 168.",
+  "confidence": 0.98,
+  "decisiveClues": ["constant load", "heap_after_full_gc=310MB", "heap_after_full_gc=530MB", "heap_after_full_gc=750MB", "1 GB heap"],
+  "assumedKnowledge": ["A full GC removes unreachable objects, so the remaining heap is approximately the live objects", "Live objects that grow under constant load indicate a leak"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The load stays constant for the week", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The linear growth continues, which is the normal projection from three equal steps", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The growth is a bounded cache that fills and then stops", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what the log suggests, and the log shows equal growth with no flattening" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fifty hours without an error is a good stability result.", "assumptions": ["Errors appear gradually before memory ends"], "contradictsScenario": true, "standing": "wrong", "reason": "The error count stays at zero until the heap is full, and the heap trend reaches the limit within the week.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The JVM collects more aggressively when the heap is almost full.", "assumptions": ["The growth is garbage that waits for collection"], "contradictsScenario": true, "standing": "wrong", "reason": "The values are measured after a full GC, so the collector already freed what it can.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The service does run out of memory, and a larger heap looks like the remedy.", "assumptions": ["The load needs more than 1 GB from the start"], "contradictsScenario": true, "standing": "wrong", "reason": "The same load used 310 MB at hour 10. The limit fits the load, and the growth over time is the problem.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each full GC leaves more behind, although the work per hour does not change.", "assumptions": ["The trend continues"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the correct outcome, and its cause agrees with the measured value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

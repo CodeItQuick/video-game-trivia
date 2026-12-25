@@ -1,0 +1,7 @@
+{
+  "questionKey": "1/lZ1Fe+FggC",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to infer the rule behind one correction and to find the migration that breaks it. The reviewer states the rule itself, no long block on writes, which the author keeps in the required knowledge. The player shows which cases the rule covers and which it does not, so conceptual-understanding fits. The setup says that the lead \"never explains the rule\", so it does not give the answer away.",
+  "flags": []
+}

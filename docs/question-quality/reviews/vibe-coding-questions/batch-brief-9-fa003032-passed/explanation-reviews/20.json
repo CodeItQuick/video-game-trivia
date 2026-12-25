@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Hxejyb55hmwq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A decision that is fixed in stored code or data repeats for the same input, whoever wrote it. A decision that a model makes at run time can change when the model changes.",
+    "situation": "A lender must show an auditor next year that the same loan application gets the same result. The team has two designs. In one, a model drafts a rule table that people review and commit. In the other, a model reads each application and decides. The vendor retires its models every few months.",
+    "action": "Choose the committed rule table, because its result does not depend on the model that is available at the audit. Review the rules one time, because a stored rule can be wrong.",
+    "difference": "The task is to choose a design for repeatable business decisions, not to predict which release check changes. The deciding fact is the duty to reproduce an old decision after the vendor retires the model, not a switch of agents on an unchanged page.",
+    "stopsWhere": "The principle gives no advice when the input has no stable expected result, such as whether a new page layout is clear to users. No stored value can express that judgment, so a person or a model must judge at run time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the agent decides at run time what counts as correct, so its verdict can change with the model\" supports the agent that opens the page and checks the total.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the committed Playwright test, the type check, the comparison with the old total and the agent, which are the four displayed steps. It uses no letter or position. The percentages are a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism: the agent decides at run time what is correct, while the other three steps run \"with no model\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the Playwright test because an agent wrote it reads that the verdict is the same \"whoever wrote the check\" and that the committed test \"is now ordinary code\" that runs with no model.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "One sentence reports the study: \"In the two 2026 benchmarks, pairs of evaluators agreed on 31.8 to 93.6 percent of the steps\", which matches the claim. The rule about stored checks and the advice to save a test do not read as results of the benchmarks.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"the two 2026 benchmarks\", so the player sees the number and the year of the sources. The setup already says that they concern a generated web app. The use of frontier models does not change the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action: when an agent finds a fault, \"save that case as a test with a value from a source that you trust\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the model switch, the unchanged page and the unchanged files, and the answers say which step is an agent and which test is committed. That a committed test runs with no model is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation reports the agreement range and does not say why the evaluators disagreed. The statement that the agent decides at run time tells how the software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea, that a stored expected value gives the same verdict for the same page. The second applies it to the scenario: the committed Playwright test is ordinary code. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a stored decision and a decision at run time settles the choice of a repeatable loan decision design, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

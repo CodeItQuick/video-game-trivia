@@ -1,0 +1,108 @@
+{
+  "questionKey": "bbMI2G6JII0f",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A progress note says that all tests pass, but the note is part of the same commit as the code, and the integration tests run only after a commit reaches CI. What can you really conclude?",
+  "inferredObjective": "The player can see that a status note written before a verification step cannot report the result of that step.",
+  "inferredConcept": "A claim cannot be evidence for a check that ran only after the claim was written.",
+  "givenInformation": [
+    "The change and its entry are in one commit.",
+    "The integration tests run only in CI.",
+    "The entry says that the retry logic is done and all tests pass."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The entry is inside the commit that CI must test, so it was written before that CI run. It cannot report a CI result for the retry logic.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "commits each change together with its entry in progress.md",
+    "The integration tests run only in CI."
+  ],
+  "assumedKnowledge": [
+    "CI tests a commit after the commit exists."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The retry logic and the entry are in the same commit.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "CI runs on a commit that already exists.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The words \"done, all tests pass\" sound like the end of a repair cycle.",
+      "assumptions": ["An earlier CI run of the retry logic failed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No fact mentions an earlier failed run, so the entry does not prove one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The entry says that all tests pass, and all tests include the integration tests in CI.",
+      "assumptions": ["The agent knew the CI result when it wrote the entry."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The entry is part of the commit, so it existed before CI could test that commit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The last CI result that the agent could know belongs to the previous commit, so the claim must refer to it.",
+      "assumptions": ["The agent looked at that result before it wrote the entry."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing shows that the agent read a CI result, and the previous commit does not contain this change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The change and the claim share a commit, and CI starts from a commit, so the commit came first.",
+      "assumptions": ["CI runs after the commit."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the workflow and needs no trust in the claim of the agent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "You return from a break and",
+      "reason": "The break has no effect on the conclusion."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"before CI tested it\" can also say that CI tested the commit later. A suspicious reader objects that the entry does not prove a later run.",
+      "recommendation": "Write \"before CI could test it\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You return from a break and\" adds a scene that no step to the answer uses.",
+      "recommendation": "Start the sentence with \"You read the newest entry\"."
+    }
+  ],
+  "verdict": "keep"
+}

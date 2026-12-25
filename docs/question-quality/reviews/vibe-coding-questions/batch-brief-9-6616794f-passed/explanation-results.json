@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "explanationKey": "/f0psmAGpc/1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Risk travels along dependencies. What matters is how many steps read the result of an earlier step, not how many steps there are, so trace what reads what before you decide where to spend care.",
+        "situation": "A nightly pipeline has 40 jobs. You find that one job, currency conversion, wrote wrong values last night. The job table shows that 36 jobs read only raw source files. Three jobs form a line: margin reads the conversion output, forecast reads margin, and the board report reads forecast. You must decide which jobs to run again before the morning.",
+        "action": "Trace the inputs of each job. Repair the conversion job, then run margin, forecast and the board report again in that order. Leave the 36 jobs that read only raw files.",
+        "difference": "The task is to limit the damage of a known error after the fact, not to choose which piece of work an agent builds in steps. The deciding fact is which jobs are downstream of one bad output, not which of four candidates has the longest chain.",
+        "stopsWhere": "It gives the wrong advice when independent items share one repeated defect. If the same wrong formula is filled down 900 rows, no row reads another, but all 900 are wrong. The depth of the dependencies does not show that risk.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "ts2Fx9FfxCiD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A bad release stored wrong totals and also pushed them to customers. After I put the old code back, which places still hold the wrong numbers?",
+  "inferredObjective": "The player knows that an application rollback does not repair stored data or data already sent to other systems.",
+  "inferredConcept": "A code rollback restores behavior, not the persistent data and external side effects that the bad code produced.",
+  "givenInformation": [
+    "The release saves wrong totals in Postgres.",
+    "The invoice page reads the saved totals.",
+    "Each total goes once by webhook to the customer's accounting system.",
+    "The previous version is redeployed."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The redeploy changes only code. The saved rows stay wrong and the page reads them, and the customers' systems already received the wrong values with no second send.",
+  "confidence": 0.98,
+  "decisiveClues": ["It saves each total in Postgres, where the invoice page reads it", "sends it once by webhook"],
+  "assumedKnowledge": ["A redeploy of application code does not change database rows."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The page shows the stored total and does not calculate it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The webhook is sent only one time for each total.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A redeploy does not restore the database.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If correct code sends the webhooks again, the accounting systems receive corrected values.", "assumptions": ["The old version resends past webhooks."], "contradictsScenario": true, "standing": "wrong", "reason": "Each total is sent once, and a redeploy does not trigger past events again.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The old code calculates totals correctly, so the numbers are right again.", "assumptions": ["Totals are calculated again for existing invoices."], "contradictsScenario": true, "standing": "wrong", "reason": "The page reads saved totals, so correct calculation code does not touch past invoices.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The pages are under our control and load fresh data, but the external systems are not.", "assumptions": ["A reload brings correct totals."], "contradictsScenario": true, "standing": "wrong", "reason": "A reload reads the same wrong rows from Postgres.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both copies of the wrong value are data, and the rollback only replaced code.", "assumptions": ["Nobody ran a data repair yet."], "contradictsScenario": false, "standing": "defensible", "reason": "The question asks about the moment right after the rollback, and nothing in the text corrects either copy.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

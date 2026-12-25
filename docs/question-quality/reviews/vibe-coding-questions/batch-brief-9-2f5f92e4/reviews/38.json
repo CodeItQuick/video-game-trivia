@@ -1,0 +1,47 @@
+{
+  "questionKey": "EHUdu7YqEvY6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test plays the opening of a card game and checks the moves. The winner is always wrong at the end of a real game. Why did the test stay green?",
+  "inferredObjective": "The player compares the path that a test executes with the place of the bug, and sees that the test stops before the end of the game.",
+  "inferredConcept": "A test cannot find a fault in code that it never executes",
+  "givenInformation": [
+    "The test uses a fixed seed",
+    "The test plays the first ten turns and asserts that each move is legal",
+    "Every finished game in production names the loser as the winner"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The test stops after the first ten turns, and the winner is picked when a game finishes. The bug occurs in every finished game, so chance, the seed and timing do not explain the miss.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "plays the first ten turns",
+    "every finished game names the loser as the winner"
+  ],
+  "assumedKnowledge": [
+    "A fixed seed makes the deal repeatable",
+    "The winner is computed at the end of a game"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The bug occurs in every finished game", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The test ends before the game does, as \"the first ten turns\" says", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One CI run often misses a fault that shows only sometimes.", "assumptions": ["The bug does not occur each time"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that every finished game has the bug.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Production runs many games at once and CI runs one, so shared state can mix up the players.", "assumptions": ["The error depends on timing"], "contradictsScenario": true, "standing": "wrong", "reason": "A race does not swap the winner in every single game.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fixed seed always gives the same deal, so the test never sees other hands.", "assumptions": ["Only some deals trigger the bug"], "contradictsScenario": true, "standing": "wrong", "reason": "All finished games have the bug, so any deal triggers it when the game reaches its end.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten opening turns do not reach the end of the game, where the winner is decided.", "assumptions": ["A game lasts longer than ten turns"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the test description and with a bug that occurs in each finished game.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

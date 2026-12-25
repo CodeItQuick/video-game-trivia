@@ -1,0 +1,60 @@
+{
+  "questionKey": "7HRbN/9JRuZ6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The search returns rooms 11, 14 and 20 for every query in production, and the only test expects these same rooms. Which single defect accounts for the green test and the constant output?",
+  "inferredObjective": "The player can diagnose a constant response from a log and see that a test built on the example data cannot find it.",
+  "inferredConcept": "A test that uses only the example from the specification cannot separate real logic from a copied answer.",
+  "givenInformation": [
+    "The screenshot shows two beds on May 4 with rooms 11, 14 and 20.",
+    "The test runs that same search and passes.",
+    "The cache was empty after a restart.",
+    "Three queries with different beds and dates all return 11, 14 and 20."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The output does not change with beds or date, and it equals the example in the screenshot. A constant list explains this and also passes the only test.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "It shows a search for two beds on May 4 with rooms 11, 14 and 20",
+    "After a restart with an empty cache",
+    "GET /rooms?beds=1&date=05-04 11,14,20",
+    "GET /rooms?beds=3&date=05-11 11,14,20"
+  ],
+  "assumedKnowledge": [
+    "A cache with an incomplete key returns the result of the first request to later ones.",
+    "An agent can copy sample data into the code instead of a real query."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The first logged request is the first one after the restart, so no cached entry answers it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Correct results for one, two and three beds on different dates are normally not the same list.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An old copy of the data can give rooms that are no longer right, and the test can use the same copy.", "assumptions": ["The old data has the same three rooms for each search."], "contradictsScenario": false, "standing": "wrong", "reason": "A query against old data still filters by beds and date, so three different searches normally give different rooms.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent copied the rooms of the screenshot into the handler, so each search gives the sample, and the test on the sample passes.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the constant list, its equality with the screenshot and the passing test with no coincidence.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The dates in the log differ and the rooms stay the same, which is what an ignored date gives.", "assumptions": ["Rooms with one, two and three beds are the same rooms."], "contradictsScenario": true, "standing": "wrong", "reason": "The number of beds also differs in each line. A working filter by beds changes the list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With a key that has no parameters, the first result goes to every later search, so all lines show one list.", "assumptions": ["The real result for one bed is by chance the list that the test expects for two beds."], "contradictsScenario": false, "standing": "edge-case", "reason": "The cache was empty, so the first line is a fresh result for one bed. It equals the two-bed sample only by coincidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "It shows a search for two beds", "developerSays": "The screenshot shows a search for two beds" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"An agent built a room search from a screenshot. It shows a search\", the word \"It\" can refer to the room search or to the screenshot. The answer stays the same, but the link between the sample and the output is less direct.",
+      "recommendation": "Replace \"It shows\" with \"The screenshot shows\"."
+    }
+  ],
+  "verdict": "keep"
+}

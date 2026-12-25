@@ -1,0 +1,175 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224580675",
+  "questions": [
+    {
+      "position": 20,
+      "questionKey": "OUsFNjYeJt1r",
+      "setup": "In two benchmarks, AI evaluators often disagreed about the same generated web app. Now three evaluators check your generated invoice page, which must show the old page's totals. The snapshot comes from the new page's first build.\n```javascript\n// New page\nconst total = invoiceTotal(items);\n\n// Evaluator 1: FAIL\nexpect(total).toMatchSnapshot();\n// Evaluator 2: PASS\nexpect(total).toBe(invoiceTotal(items));\n// Evaluator 3: PASS\nexpect(total).toBe(oldInvoice.total);\n```",
+      "question": "Which conclusion fits both the benchmarks and these checks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Verdicts vary by evaluator, and evaluator 1 shows a wrong total"
+        },
+        {
+          "label": "B",
+          "text": "Verdicts don't vary by evaluator, and two passes confirm the total"
+        },
+        {
+          "label": "C",
+          "text": "Verdicts vary by evaluator, and evaluator 3 confirms the total"
+        },
+        {
+          "label": "D",
+          "text": "Verdicts vary by evaluator, and evaluator 2 confirms the total"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "setup": "An AI agent will generate four spreadsheets for you. In tests, spreadsheets that agents built from one request got worse once they chained more than a few calculations. You have time to build only one in small, checked steps.\n```text\nOrders  D2 =B2*C2, filled down 900 rows\nPrices  D2 =VLOOKUP(A2,List,2,0), filled down 90 rows\nLoan    C2 =B2*B3   C3 =C2+B4   C4 =C3*B5   C5 =C4-B6\nTaxes   C2 =B2*B$9  C3 =B3*B$9  C4 =B4*B$9  C5 =B5*B$9\n```",
+      "question": "Which spreadsheet do you build in steps, going by those tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Prices, with 90 lookups"
+        },
+        {
+          "label": "B",
+          "text": "Taxes, with 4 formulas"
+        },
+        {
+          "label": "C",
+          "text": "Orders, with 900 products"
+        },
+        {
+          "label": "D",
+          "text": "Loan, with 4 formulas"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "setup": "A generated nightly job hard-deletes inactive accounts, and the database has no backup. The job is idempotent, so you can rerun it after a crash. The ten tests use a few accounts, all inactive. Production has 50,000 of them.",
+      "question": "You have time for one more test, so which case do you cover?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An inactive account with a null email"
+        },
+        {
+          "label": "B",
+          "text": "A batch of 50,000 inactive accounts"
+        },
+        {
+          "label": "C",
+          "text": "An account that is still active"
+        },
+        {
+          "label": "D",
+          "text": "Two runs of the job at once"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "setup": "A literature review found the least evidence on AI-built software for data-intensive production code. So you have one of these generated database changes checked again. All four pass their tests.\n```sql\nCREATE VIEW overdue AS\n  SELECT * FROM invoices\n  WHERE due_date < CURRENT_DATE;\n\nUPDATE invoices SET total = subtotal + tax;\n\nALTER TABLE invoices ADD COLUMN total_cents INT;\nUPDATE invoices SET total_cents = ROUND(total * 100);\n\nCREATE INDEX invoices_due ON invoices (due_date);\n```",
+      "question": "Which change gets the extra check, judged by the cost of a fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The change that adds total_cents"
+        },
+        {
+          "label": "B",
+          "text": "The change that adds invoices_due"
+        },
+        {
+          "label": "C",
+          "text": "The change that sets total"
+        },
+        {
+          "label": "D",
+          "text": "The change that adds overdue"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "setup": "An AI agent rewrote your import service. In a shadow run on 5,000 randomly sampled production files, its customer balances matched the old service. Your team accepts the small error that such a sample can miss, and import speed doesn't matter.\n```javascript\n// shadow run, on a copy of the database\nfor (const file of files) {\n  await importFile(file);\n}\n\n// production\nfor (const batch of chunk(files, batchSize)) {\n  await Promise.all(\n    batch.map((file) => importFile(file)),\n  );\n}\n```",
+      "question": "What is the widest release that the shadow run supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All files, with a batch size of 1"
+        },
+        {
+          "label": "B",
+          "text": "5% of files, with a batch size of 1"
+        },
+        {
+          "label": "C",
+          "text": "All files, with a batch size of 20"
+        },
+        {
+          "label": "D",
+          "text": "5% of files, with a batch size of 20"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "setup": "Professionals, novices and non-developers use your AI app builder for different reasons. Most professionals and novices sign up with GitHub, and non-developers sign up only by email. You pick interview guests with this query, which should skip your Acme colleagues:\n```sql\nSELECT u.id, u.email\nFROM users u\nLEFT JOIN github_accounts g\n  ON g.user_id = u.id\nWHERE g.login NOT LIKE 'acme-%'\nORDER BY random()\nLIMIT 30;\n```",
+      "question": "Whose reasons are the interviews most likely to cover?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Those of novices and non-developers"
+        },
+        {
+          "label": "B",
+          "text": "Those of professionals and novices"
+        },
+        {
+          "label": "C",
+          "text": "Those of professionals, novices and non-developers"
+        },
+        {
+          "label": "D",
+          "text": "Those of non-developers only"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "setup": "An AI tool generated your Android screen in both Jetpack Compose and XML layouts. In each version, the buttons are 40dp high with 20sp labels. Testers with default settings found no faults. Your users set the largest system font size. A study found generated Compose screens more accessible than generated screens with other layouts.",
+      "question": "Which version and change most likely leave the fewest accessibility faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compose, with the label size in dp"
+        },
+        {
+          "label": "B",
+          "text": "XML, with 40dp as the minimum height"
+        },
+        {
+          "label": "C",
+          "text": "Compose, with 40dp as the minimum height"
+        },
+        {
+          "label": "D",
+          "text": "XML, with the label size in dp"
+        }
+      ]
+    }
+  ]
+}

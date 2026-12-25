@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0HwlOKTVb0OX",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An average effect does not explain a single failure that has its own visible cause, and the single failure does not disprove the average.",
+    "situation": "A company report says that deployments on Friday fail more often than on other days. Your Friday deployment fails. The log shows that a required environment variable is absent on the new server. A manager wants to answer the failure with a ban on Friday deployments.",
+    "action": "Add the environment variable and a check for it, because the log shows the cause of this failure. Keep the Friday report as a separate question, and do not reject it because of this case.",
+    "difference": "The task is to select the response to a failed deployment, not to reconcile a prompt study with a SQL result. The deciding fact is a log entry about configuration, not a cascade in a schema.",
+    "stopsWhere": "It gives no answer when the single case has no visible mechanism. The average is then the best available hint about where to look first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It attributes the loss to `ON DELETE CASCADE` on the foreign key and keeps the benchmark valid with \"One bug also does not cancel the benchmark\". Both halves of the marked answer are supported.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The query, the foreign key, the unseen schema and the transaction are displayed. The 13 percent and the 2026 result are research findings that support the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the query deletes only from `users`, and the cascade makes \"the database\" delete the invoices.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the language learns that the agent never saw the cascade rule \"and an English prompt does not contain it either\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two dated sentences report the studies and match the claim. The advice follows separately after \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the limits that change the use: the years 2024 and 2026, \"nine code models\", \"small functions\" and the smaller effect for \"newer commercial models\". The Verilog and student details change nothing for this player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action and not a score: \"give the agent the schema before you blame the language of the prompt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already shows the cascade and says that the agent never saw the schema. The later numbers are findings and not facts of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the effect of Chinese instructions and the smaller effect in 2026 and gives no reason for either.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the general idea and says that this bug \"has its own visible cause\". Sentence two starts that cause with the query that touches only `users`, and the cascade follows directly. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between an average and a visible cause decides the response to a failed Friday deployment, with no prompt or database in it.", "suggestedFix": "" }
+  ]
+}

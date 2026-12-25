@@ -1,0 +1,50 @@
+{
+  "questionKey": "aEB1yJ+JNW7k",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app sends a request again after a timeout, and the backend makes an order for each POST. Customers get two orders. Which rule did the two teams fail to agree on?",
+  "inferredObjective": "The player finds the missing idempotency rule between a client that retries and a server that creates a record for each request.",
+  "inferredConcept": "A client that retries needs an idempotent operation on the server. The gap is at the boundary of two specifications that are each correct.",
+  "givenInformation": [
+    "The app retries a request after a timeout",
+    "Each POST to /orders creates an order",
+    "The agent built both as described",
+    "Some customers get duplicate orders"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A timeout does not show that the backend failed. If the first POST created the order and the answer came too late, the retry creates a second one. The notes do not say how the backend recognizes such a retry.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The app retries a request after a timeout.",
+    "Each POST to /orders creates an order."
+  ],
+  "assumedKnowledge": [
+    "A request that times out on the client can still complete on the server",
+    "Idempotent handling of a repeated request prevents a second record"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The app retries, and each POST creates an order.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The server can complete a request after the client stops waiting.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which setting of the app makes duplicates less frequent?", "answer": "D", "removedByText": true, "resolvedBy": "The question asks which missing decision caused the duplicates, and \"Each POST to /orders creates an order\" makes a duplicate possible at any timeout value." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With a rule for repeated requests, the backend returns the first order and creates no second one.", "assumptions": ["The first request completed on the backend"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this decision removes the duplicates for each retry count and timeout.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Unclear feedback after a retry can make a customer order again or see an order twice.", "assumptions": ["The duplicates are only a display problem or a second click"], "contradictsScenario": true, "standing": "wrong", "reason": "The customers get real duplicate orders, and the notes already explain them by the retry and the POST rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The number of retries sets how many extra orders are possible.", "assumptions": ["A limit prevents the first duplicate"], "contradictsScenario": false, "standing": "wrong", "reason": "One retry is enough for a duplicate, so a limit only lowers the number.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A longer timeout gives slow requests time to finish, so the app retries less often.", "assumptions": ["Slowness is the only cause of a timeout"], "contradictsScenario": false, "standing": "wrong", "reason": "It lowers the frequency, but a lost response still leads to a retry and a second order.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

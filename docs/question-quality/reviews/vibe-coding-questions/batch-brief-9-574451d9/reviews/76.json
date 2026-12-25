@@ -1,0 +1,61 @@
+{
+  "questionKey": "3/8z6AOV+7E1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Students mostly made tiny edits to AI code. When every function has many callers, which of these four changes stays a tiny edit?",
+  "inferredObjective": "The player tells a change inside one function from a change of its contract that forces an edit in every caller.",
+  "inferredConcept": "The size of a change depends on whether it alters an interface that other code relies on.",
+  "givenInformation": [
+    "Students edited AI-generated code by hand more often on harder tasks.",
+    "Most edits were short last-mile repairs, often a single line.",
+    "Each function has many callers."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A return of 0 for an empty list is one guard line inside the function, and the callers still receive a number. The other three changes alter the contract, so each caller needs an edit.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "short last-mile repairs, often a single line",
+    "each function in the generated code has many callers"
+  ],
+  "assumedKnowledge": [
+    "Callers of a function that becomes async must await its result.",
+    "A new required parameter or a new return type forces a change in each caller."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The pattern is the small size of the edits.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The callers use the returned value, so a contract change reaches them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The pattern is that manual edits go with harder tasks, so the hardest change fits.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"Most of those edits were short last-mile repairs, often a single line\" describe the edits themselves." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The keyword async is one word on one line, so the edit looks like a one-line repair.", "assumptions": ["The callers do not need the loaded value directly."], "contradictsScenario": true, "standing": "wrong", "reason": "The function then returns a promise, and its many callers must await it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One more parameter in the signature is a change of one line.", "assumptions": ["The callers already pass the value."], "contradictsScenario": true, "standing": "wrong", "reason": "The parameter is required, so each of the many callers must pass it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One guard for the empty list repairs an edge case that the generated code missed, and nothing outside the function changes.", "assumptions": ["The callers expect a number."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that keeps the parameters and the return type.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The return statement is one line, so a different return value is also a short edit.", "assumptions": ["No caller depends on the array."], "contradictsScenario": true, "standing": "wrong", "reason": "The many callers index or loop over the array, and each one must change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How small the complete edit is, compared with \"often a single line\".", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "more often on harder tasks", "reason": "The size of the edits decides the answer, and no answer depends on the difficulty of the task." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"more often on harder tasks\" is a second pattern of the edits that the answer does not use. The question then says \"that pattern\", and a suspicious reader checks which of the two it means.",
+      "recommendation": "Delete \"more often on harder tasks\"."
+    }
+  ],
+  "verdict": "keep"
+}

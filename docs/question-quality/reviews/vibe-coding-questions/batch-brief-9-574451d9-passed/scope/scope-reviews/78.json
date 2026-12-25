@@ -1,0 +1,100 @@
+{
+  "questionKey": "Q0wHDkBkseok",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer who builds services through several sessions with an AI tool.",
+      "inEvidence": "Developers in real IDE chat sessions, and one developer whose agents built 108,000 lines over 283 sessions.",
+      "standing": "match",
+      "explanation": "A developer who moves between AI sessions on one body of work is an example of the people and agents that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The rule was told to one session, and later work ran in new sessions.",
+      "inEvidence": "Agents lost coherence across sessions until project knowledge was written down.",
+      "standing": "match",
+      "explanation": "The setup has the two studied conditions: a change of session, and knowledge that was only told in chat. The separate services are a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Money types disagree between sessions and agree inside each session.",
+      "inEvidence": "Loss of coherence across sessions.",
+      "standing": "match",
+      "explanation": "Integer cents in one session and floats in the next ones is a concrete case of lost coherence across sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rule stayed in the first chat, so later sessions did not follow it.",
+      "inEvidence": "Coherence was lost until the knowledge was written down.",
+      "standing": "match",
+      "explanation": "Both put the inconsistency down to knowledge that does not reach the next session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The cause lies between sessions, because each session used one type throughout.",
+      "inEvidence": "The boundary leaves drift within one conversation to another subject.",
+      "standing": "match",
+      "explanation": "The words 'used one type throughout' keep drift within a conversation out of the case, as the boundary does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks what 'most likely explains' the types.",
+      "inEvidence": "Moderate grade, with the loss of coherence reported from one build.",
+      "standing": "match",
+      "explanation": "The question asks for the best explanation of a described pattern and does not promise that every new session forgets every rule.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The chat-only rule explains the later floats.",
+      "inEvidence": "Agents lost coherence 'until project knowledge was written down'.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely explanation, and the report's own sequence of loss and repair points to it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Explains the sessions of one developer.",
+      "inEvidence": "One long build, plus the habits of many developers.",
+      "severity": "none",
+      "explanation": "'Most likely' keeps the statement about this case a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Asks for the most likely explanation.",
+      "inEvidence": "Coherence was lost across sessions, with no rate.",
+      "severity": "none",
+      "explanation": "The question states no frequency and does not say that new sessions always differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains one pattern across sessions from the details in the setup.",
+      "inEvidence": "Session logs and an experience report, not a benchmark difference.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on when the rule was given and on which sessions broke it, and it asks only for the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks of 'an AI session' with no named tool.",
+      "inEvidence": "Cursor and GitHub Copilot sessions, and the agents of one build.",
+      "severity": "none",
+      "explanation": "The setup is one coding case of the studied kind and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

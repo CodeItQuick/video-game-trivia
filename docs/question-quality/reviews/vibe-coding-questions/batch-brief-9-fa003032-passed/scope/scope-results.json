@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Two 2026 end-to-end web application benchmarks with frontier models'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tpms2lPBJcqm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Find the condition in which real use differs from your test, and put that condition in the test. More tests under the old condition add little.",
+    "situation": "A data import passes its tests on a file with 200 rows. The customer has the same file format and the same server size, but sends files with 5 million rows. You have time for one more test before the delivery.",
+    "action": "Run the import on a generated file with 5 million rows. Do not use the time for more small files.",
+    "difference": "The task is a load check of a backend job, not a readability check with people. The deciding fact is the amount of data, and light, screens and testers have no part in it.",
+    "stopsWhere": "It gives no advice when you do not know how real use differs, such as a product with no users yet. You must first observe the use.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A tester outside on a clear day has that light and can stand in for a technician\" supports the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the equal phones and eyesight and the direct sunlight of the setup, and discusses each displayed test by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the light as \"the difference between the testers and the technicians\", so the test that has this light predicts best.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The technician at a desk attracts a player who wants real users. The text agrees that this is a real user, but one who \"reads in the light that you already tested\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation makes no reference to research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The check has no boundary to compare, because `evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"list how real use differs from your test setup, and change that condition first\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the equal phones, the equal eyesight and the sunlight. Glare on the glass is general knowledge about sunlight on a screen.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding, only the effect of light on a screen.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the need to reproduce the condition that differs. The next sentence says that only the light differs here.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea selects the one load test that matters for an import with much larger files.", "suggestedFix": "" }
+  ]
+}

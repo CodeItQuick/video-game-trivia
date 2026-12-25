@@ -1,0 +1,26 @@
+{
+  "explanationKey": "gls+txyBqveB",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An automated check gives proof only for the property that it compares. A quality that it does not compare needs a person or another check.",
+    "situation": "A pipeline rejects a pull request when its description has fewer than 100 characters. A manager reads the 100 percent pass rate as proof that reviewers get the reason for each change. Many descriptions are a pasted file list.",
+    "action": "Write down that the rule compares only length, and read a sample of descriptions next to their changes before you accept the claim.",
+    "difference": "The task is to judge a claim about team communication, and not to find an input that passes a loop. The deciding fact is that a length rule accepts a file list, and no accessibility or alt text is present.",
+    "stopsWhere": "When the compared property is the full requirement, such as a checksum of a copied file, a manual sample adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The word \\\"photo\\\" passes both assertions 20 times, but it tells a screen reader user nothing about a product\" supports the marked gallery on both conditions.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed loop, the 20 photos and the four displayed galleries. The 300 interfaces are a supporting finding, and not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the loop asserts, not empty and not \"image\", and shows that \"photo\" satisfies both while it describes no product.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the empty attribute it says that the result is an empty string, that this is falsy, and that toBeTruthy fails. So that gallery does not pass.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding starts with \"A 2026 analysis of 300 interfaces\" and repeats the evidence. The advice starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2026, the 300 interfaces and the three commercial models. The other parts of the boundary do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"write beside each check what it compares, and read some alt texts next to their photos\" is an action for the next review.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The loop, the photos and the alt texts are all displayed. The null and empty string results are knowledge of the DOM.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that syntactic checkers cannot see the violations, which is in the claim. It gives no reason why the models wrote them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a check proves only what its assertions compare. Sentence two says what this loop compares. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question \"what does this check compare\" decides how to read a pass rate for description length.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "questionKey": "V8TNIp9jSMi0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A new Irish proxy sits before the load balancer, and the code reads the last forwarded address. For a Spanish customer, at which line does the data first go wrong?",
+  "inferredObjective": "The player can trace X-Forwarded-For through two hops and see that the last entry is now the proxy and not the customer.",
+  "inferredConcept": "Each proxy hop appends the address of its caller, so code that picks a client address by a fixed position breaks when the number of trusted hops changes.",
+  "givenInformation": [
+    "Requests now pass the Irish proxy, then the load balancer, then the app.",
+    "The code takes the last address of X-Forwarded-For.",
+    "The code worked before the proxy came.",
+    "Every order now gets the Irish rate.",
+    "The traced order comes from Spain."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The header holds the Spanish address and then the address of the Irish proxy. The list is right, but at(-1) selects the proxy, so ip is the first wrong value. The lookup and the rate then follow correctly from it.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "Last week you put a reverse proxy in Ireland in front of it.",
+    "const ip = addresses.at(-1).trim();"
+  ],
+  "assumedKnowledge": [
+    "Each proxy appends the address of the caller to X-Forwarded-For.",
+    "at(-1) returns the last element."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The new proxy forwards the customer address in X-Forwarded-For.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A clause that says that both the proxy and the load balancer append the caller address. Without forwarding, the first wrong variable is header, which is not among the answers." },
+    { "text": "The geolocation of the proxy address gives Ireland.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The proxy sends no forwarded address, so the header and its list lack the Spanish address.", "answer": "A", "removedByText": true, "resolvedBy": "The code line for header comes before addresses. In this reading header is the first wrong variable, and no answer offers it." },
+    { "reading": "The word \"it\" means the app, so the proxy sits between the load balancer and the app.", "answer": "D", "removedByText": true, "resolvedBy": "The Irish rate shows that the last address is the Irish proxy, so the load balancer received the request from it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some reverse proxies add no X-Forwarded-For by default, and then the list has only the Irish address.", "assumptions": ["The proxy does not forward the customer address"], "contradictsScenario": false, "standing": "wrong", "reason": "With usual forwarding the list correctly holds both hops. Without forwarding, header is wrong before addresses, so this is still not the first one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The visible symptom is the tax rate, and this variable holds it.", "assumptions": ["All earlier values are right"], "contradictsScenario": true, "standing": "wrong", "reason": "The rate is right for country Ireland. The error comes from an earlier value.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Geolocation databases make mistakes, and here the country is wrong for a Spanish order.", "assumptions": ["The lookup receives the customer address"], "contradictsScenario": true, "standing": "wrong", "reason": "The fault began with the proxy and hits each order, so the lookup correctly locates a wrong input.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The last entry was the customer with one hop and is the proxy with two hops.", "assumptions": ["The load balancer appends the address of its caller"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the start date, the Irish rate and the code, and the values before it are right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The execution order of the five code lines.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not say that the new \"reverse proxy in Ireland\" forwards the customer address. Some proxies do this only when configured. A careful player then considers a list without the Spanish address and answer A, until the player sees that header would be wrong earlier.",
+      "recommendation": "Say in the setup that the proxy and the load balancer each append the address of their caller to the header."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "u3YD66fE2opY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to follow a missing setting through a fallback value to its result for the client. The text tests this: the player works out that the clone has no key, that the expression gives 'mock', and that the fake gateway moves no money. The answers are results at the first checkout, so prediction fits. The setup defines 'mock' but does not state the result.",
+  "flags": []
+}

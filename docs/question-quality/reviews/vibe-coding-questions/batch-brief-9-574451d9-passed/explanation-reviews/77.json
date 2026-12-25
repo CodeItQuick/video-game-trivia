@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YRRV2UFIi30v",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Measure the point where the real goal is reached, not an earlier signal that can occur without the goal.",
+    "situation": "A team must report how fast it can recover its database. The backup tool logs \"backup complete\" each night after four minutes. Nobody loaded a backup into a server, and the business needs the shop to take orders again.",
+    "action": "Do not report four minutes. Restore a backup on a spare server, and stop the clock when a test order succeeds.",
+    "difference": "The task is a recovery estimate for operations, not an experiment on a debugging aid. The deciding fact is that no restore was tried, and not the difference between compilation and behavior.",
+    "stopsWhere": "If the goal takes months to observe, such as customer retention, a team must act on an earlier signal, and the principle does not say which one is good enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"stop the timer when a test of that behavior passes\" and \"JUnit runs the code and compares its results\" both support the marked stop point.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the homework, javac, JUnit, the rating and a different error, which are all displayed. The 2026 study is supporting research and is not presented as a part of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the definition of a repair, \"a program that does what the homework asks\", to a tool that compares results with expected ones.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the choice of a clean javac run, it says that javac \"only checks that the code compiles\" and that a deleted line can silence the error and give a wrong result.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are marked with \"In a 2024 study\" and \"A 2026 study\", and they match the claim. The advice follows separately after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the 106 students, GPT-4 and the 103 people. The crowdsourced recruitment does not change where the player stops the timer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"time the path to working code\" is a practical way to judge any debugging aid, and not only a study result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that \"a repaired program must do what the homework asks\". The roles of javac and JUnit are knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that explanations felt clearer but rarely helped, and it gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the deciding definition of a repair. The second gives the general limit of a compiler. The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a stop point at the real goal, and not at a clean compile or a feeling, also decides how to time a database recovery. The kind is new-situation.", "suggestedFix": "" }
+  ]
+}

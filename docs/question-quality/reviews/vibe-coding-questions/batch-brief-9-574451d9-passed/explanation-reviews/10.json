@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eZZcWeUNBNi+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A bug report needs the exact input that failed, because a similar valid input can take the path that works.",
+    "situation": "A customer says that the CSV import of a payroll tool drops the last employee. Your own sample file imports correctly. The customer's file came from another program and has no line break after the last row. A teammate wants to send the AI your sample file and the sentence \"the last row is lost\".",
+    "action": "Ask the customer for the original file, import it yourself until the row is lost, and send that file with the expected number of rows.",
+    "difference": "The task is to collect an artifact for a parser fault, not to trace a pattern over four given strings. The deciding fact is the missing line break in the customer's file, not a character class.",
+    "stopsWhere": "The exact input is not sufficient when the fault depends on timing, load or server state, because the same input then works on a second run.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the part after the @ allows \"only \\w characters and one dot, so lee-shop.com fails\", which is the marked address.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each fragment that it discusses, lee-shop.com, kim_lee, kim.lee.7 and shop24, is in a displayed answer, and the pattern is the displayed one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is specific: \\w matches letters, digits and the underscore, \"but not the hyphen\", and the domain has a hyphen.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected the underscore reads \"The underscore in kim_lee is a \\w character\", so that address passes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research. The content is the behavior of a regular expression and a recommendation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached. The text also limits the \\w rule to \"a JavaScript regular expression\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"ask the user for the exact value, run it yourself, and put it in the report with the expected result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The pattern and the four addresses are on the screen, and the explanation uses no other fact about the users.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is the hyphen against \\w, which is knowledge of regular expressions and not a claim about a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the need for the exact failing input. The second gives the property of the displayed pattern that decides the case: \\w does not match the hyphen.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for the exact failing input decides which file to send in a CSV import fault, with no regular expression in the problem.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Ar7PKxJrCm05",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern a round-trip test that hides an output that another program cannot read. The written one asks for the result in that program, and the blind one adds the trace of the encoding that gives it. \"How does the note appear in Excel?\" asks what happens next, and the code decides it, so prediction fits. The player needs the behavior of encodeURIComponent() and of a CSV import, and the written knowledge lists both.",
+  "flags": []
+}

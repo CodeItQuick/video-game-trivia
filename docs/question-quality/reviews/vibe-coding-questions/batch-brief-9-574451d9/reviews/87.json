@@ -1,0 +1,51 @@
+{
+  "questionKey": "nwVe7dck1A/5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A shell loop runs two models on one ticket in one folder and counts passing tests. Find the flaw in the script that gives the second model an unfair advantage.",
+  "inferredObjective": "The player can spot that a comparison script does not reset the working tree between runs.",
+  "inferredConcept": "Each candidate in a comparison must start from the same clean state, or the earlier run contaminates the later one.",
+  "givenInformation": [
+    "The agent CLI edits files in the current folder.",
+    "The loop runs paid first and free second, on the same ticket.",
+    "No command resets the folder between runs.",
+    "Each run writes its test output to its own log file.",
+    "Paid passes 7 of 10 tests and free passes 9."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The loop has no git reset or fresh checkout, so the free model continues with the files that already pass 7 tests.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The agent CLI edits files in the current folder.",
+    "for model in paid free; do"
+  ],
+  "assumedKnowledge": [
+    "File edits stay on disk between loop iterations unless something reverts them.",
+    "The shell runs the commands in sequence, and > overwrites a separate file for each model name."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The script shown is complete, and the CLI does not restore the folder itself.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent command returns only when its edits are finished.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the agent works in the background, npm test sees a partial change and the score is unreliable.", "assumptions": ["The agent command returns early"], "contradictsScenario": false, "standing": "wrong", "reason": "The loop has no & and waits for the command. Tests on unfinished work also tend to lower a score, not raise it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Shared output between iterations is a common script bug and adds passes to the later run.", "assumptions": ["Both runs append to one file"], "contradictsScenario": true, "standing": "wrong", "reason": "The file name contains the model, and > truncates the file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A CLI that falls back to its default model hides which model did the work.", "assumptions": ["The --model value is ignored"], "contradictsScenario": true, "standing": "wrong", "reason": "The script passes $model correctly, and nothing suggests a fallback.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The second iteration opens a folder in which the ticket is already mostly solved.", "assumptions": ["Nothing cleans the folder"], "contradictsScenario": false, "standing": "defensible", "reason": "The text says that the edits land in the current folder, and the script never resets it. This raises the second score only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The visible behavior of the script, which supports one cause and no other.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

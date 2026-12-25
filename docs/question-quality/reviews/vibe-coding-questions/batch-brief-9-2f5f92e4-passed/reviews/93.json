@@ -1,0 +1,102 @@
+{
+  "questionKey": "0rI7tHpy5S4E",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A long AI session is stuck on outdated information, and its failed attempts exist only in the chat. What is the best way to go on with the debugging?",
+  "inferredObjective": "The player can decide when to drop a polluted context, and which knowledge to carry over because the repo does not hold it.",
+  "inferredConcept": "Reset a polluted context, and hand over only the useful facts that exist nowhere else.",
+  "givenInformation": [
+    "The session is long, and the model repeats a call to a removed endpoint after two corrections.",
+    "Three fixes for the flaky test failed.",
+    "The fixes were discarded and never committed."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Two ignored corrections show that the old context misleads the model, so a new session is right. The failed fixes are not in the repo, so a short summary must carry them over.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "despite two corrections",
+    "Its three fixes for the test failed, and you discarded them uncommitted."
+  ],
+  "assumedKnowledge": [
+    "Stale content in a long context keeps influencing a model.",
+    "A new session knows only the repo and what the prompt gives it."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The old conversation keeps the removed endpoint alive for the model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The repo holds no trace of the failed fixes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The current code no longer has the endpoint, so a clean session that reads the repo gets the true state with no bias.",
+      "assumptions": ["The new session needs nothing beyond the code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The fixes were never committed, so the new session can try the same three again. B has the same clean start without this loss.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It drops the misleading history and keeps the one result that cost effort.",
+      "assumptions": ["The new session can still read the code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It solves both the repeated endpoint error and the loss of the failed attempts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The full transcript loses no detail of the failed attempts.",
+      "assumptions": ["The wrong endpoint calls in the transcript do no harm in a new session."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The transcript brings back the same long context with the removed endpoint in it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The session already knows the test and the attempts, and one firm correction costs little.",
+      "assumptions": ["A third correction works where two did not."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Two corrections already failed, so another one is a repeat of a method without effect.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "you discarded them uncommitted",
+      "developerSays": "you reverted them and never committed them"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"you discarded them uncommitted\" is a compressed phrase, and it carries the fact that rejects answer A. A quick reader can miss it.",
+      "recommendation": "Write \"you reverted them and never committed them\"."
+    }
+  ],
+  "verdict": "keep"
+}

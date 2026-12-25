@@ -1,0 +1,7 @@
+{
+  "questionKey": "8pIiJZJOQAUK",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which written rules must change after one deployment fact changed. The answers are edits to a file, so practical application fits. The player needs to know that instances do not share memory and that stdout works for each instance, and the written knowledge lists both.",
+  "flags": []
+}

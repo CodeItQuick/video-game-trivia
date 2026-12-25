@@ -1,0 +1,7 @@
+{
+  "questionKey": "qJiTAYYG3kGv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective blames repeated rows on an order that the prompt left open, and the reviewer says that a sort column with duplicate values gives no total order. This is one concept. The player goes from the symptom, invoices on both pages of an unchanged table, back to the missing rule for equal dates, so diagnosis fits. The setup shows the queries but does not state that dates are equal, so the player must infer it.",
+  "flags": []
+}

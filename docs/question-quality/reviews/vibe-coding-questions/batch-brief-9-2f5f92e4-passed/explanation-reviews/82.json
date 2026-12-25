@@ -1,0 +1,26 @@
+{
+  "explanationKey": "d0eWidY5IX8u",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A keyboard user can operate a control only after the focus reaches it, so check where the focus is before you check how the control reacts to a key.",
+    "situation": "A button opens a dialog. The dialog element has a working Escape handler, and its Close button is a native button. After the dialog opens, the focus stays on the opening button behind it, and Escape does nothing for keyboard users.",
+    "action": "Do not rewrite the Escape handler. Move the focus into the dialog when it opens, because the dialog receives no key press before that.",
+    "difference": "Each control here is native and focusable, and the key handler exists. The task is to repair the behavior of a dialog, and the deciding fact is that the focus stays in the wrong place, not that an element cannot take it.",
+    "stopsWhere": "It does not help with a shortcut that the page handles at document level, because that handler runs wherever the focus is. A fault there has a different cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A div is not focusable by default, and this one has no tabindex\" supports the answer that the date picker cannot receive focus.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It describes the displayed markup: a div with no tabindex between the name and email inputs. The outline, the ARIA label and Enter are the other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains why the focus fault comes first: Tab moves \"from the name straight to the email\", so the user never arrives at the control.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It admits that \"the div also ignores Enter\" and then says that the user \"never gets far enough to press it there\", which answers the word \"first\" in the question.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has only knowledge of HTML and advice, and it reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a release check: \"put the mouse away and complete the main task with the keyboard\". The native button is a second usable point.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing tabindex is visible in the code, and the setup says that every tester used a mouse.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes describe how a browser handles focus. They do not explain a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule that the focus must reach a control, and then gives the div without a tabindex.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about focus before operation finds the fault of a dialog whose controls are all native and focusable.", "suggestedFix": "" }
+  ]
+}

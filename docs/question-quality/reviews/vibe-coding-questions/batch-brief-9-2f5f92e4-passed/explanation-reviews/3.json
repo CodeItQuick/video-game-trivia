@@ -1,0 +1,26 @@
+{
+  "explanationKey": "4VrO8PenumBw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A copy that was made before a change cannot contain the change, so compare the age of the copy with the time of the change.",
+    "situation": "You merged a fix to a parsing function at 14:00. A tester reports at 14:30 that the bug is still in the test build. The build page says that the installed package was built at 11:20.",
+    "action": "Do not debug the fix. The package is older than the merge, so make a new build and ask the tester to test that one.",
+    "difference": "The task is to decide whether a reported bug means that a code fix failed, and the deciding fact is a build time against a merge time. No HTTP response, header or stored data is involved.",
+    "stopsWhere": "The copy is newer than the change and is still wrong. Its age then does not rule out the change, so the principle does not say whether the save, the replica or the code is at fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A cache has held this response for 5,400 seconds, or 90 minutes, and you saved only ten minutes ago\" supports a cached response from before the save.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The Age value of 5,400, the ten minutes, the database client and the reload are all in the setup. The answers are discussed by content and not by letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the 90 minutes in the Age header with the ten minutes since the save, which shows why the response must be older than the change.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The replica is the strongest wrong answer, because it also gives old data. The text rejects it: \"a new answer from the API would not be 90 minutes old\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only the header and knowledge of HTTP caches.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare the database with the response before you ask an agent to repair the save\" is a debugging step that a player can use at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses is in the setup. The 90 minutes is only the Age value in another unit, and the agent appears only in the advice.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The statements about sessions, reloads and replicas say how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea, \"A cached copy that is older than a change cannot contain the change\". Sentence two gives the deciding Age value and the time of the save.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a copy that is older than a change also decides whether a test build can contain a merged fix.", "suggestedFix": "" }
+  ]
+}

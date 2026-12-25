@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HrSjajgSRnb5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A proposed cause must also predict the cases that work. If it predicts a failure where there is none, drop it.",
+    "situation": "Logins fail for customers in Germany an hour after a release. The same release runs in all regions, and logins in the other regions work. The team wants to roll the release back everywhere.",
+    "action": "Do not treat the release alone as the cause, because it would also break the other regions. Look first for what only Germany has, such as its identity provider or its settings.",
+    "difference": "The task is a decision about a rollback during an incident, not the reading of response times. The deciding fact is a release that is shared by working regions, not a fast endpoint.",
+    "stopsWhere": "It misleads when the working case is not really exposed to the cause, for example when a region still serves an old cached version. Then the good case excludes nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that an overloaded server 'would slow down both endpoints, but /orders stays at 0.2 seconds', which excludes that cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The endpoints, 0.2 seconds, 20 parcels and 100 items are all in the log. It names the causes by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason why the fast endpoint matters: overload is a shared cause, so it must show in both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The slow query gets a direct reply: 'One endpoint can run a slow query on a database that serves other queries quickly.'", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, and the text limits its own conclusion: the times 'don't name the slow step'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to report one slow case together with a similar fast case.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared server and database are in the setup. The remark that route planning often has a costly algorithm is general knowledge, and it only keeps a cause possible.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how queries and algorithms behave, which is subject knowledge, and reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'A cause must explain the fast cases as well as the slow ones', then gives the fast /orders times.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of a cause against the healthy cases also guides a rollback decision when only one region fails.", "suggestedFix": "" }
+  ]
+}

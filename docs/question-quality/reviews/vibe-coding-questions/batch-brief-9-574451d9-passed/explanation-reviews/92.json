@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sA/qwROQi/Vq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "In a chain of steps, the fault is in the first step that gets correct input and gives wrong output. Later steps only pass the error on.",
+    "situation": "A revenue chart shows half of the expected sales, and four teams each own one stage. The export has 10,000 rows, the cleaned table has 10,000, the table joined with regions has 4,800, and the chart shows 4,800. A manager wants to give the ticket to the chart team.",
+    "action": "Give the ticket to the team that owns the join with the regions, because that stage got all the rows and lost some. Leave the chart alone.",
+    "difference": "The person assigns work between teams instead of reading variables in one function. The deciding fact is a drop in row counts at a join, and proxies and the order of a header are not involved.",
+    "stopsWhere": "If each step obeys its own specification but two steps disagree about a unit, no single step has a wrong output, and the principle does not say which one to change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The list of addresses is correct, but the code takes its last entry, which is now the proxy in Ireland\" makes ip the first wrong value.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The list, the lookup, the tax table, the proxy in Ireland and the customer in Spain are all in the setup or the code.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains how each proxy appends its caller, so that the last entry changed from the customer to the reverse proxy.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked country learns that the lookup returns the correct result \"for that wrong address\", so the error started earlier.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no research in the text, only the behavior of the header and the code.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim stands behind this question, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"log each value between input and result, and stop at the first wrong one\" is a debugging method that a player can use at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the path through the reverse proxy and the load balancer. The single entry before last week follows from that path and the append rule.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is the append behavior of X-Forwarded-For, which is knowledge of the subject and not a cause for a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence tells the player to look for correct input with wrong output. The second applies it to the correct list and its last entry.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the first step with correct input and wrong output also decides which team owns a loss of rows. The kind is new-situation.", "suggestedFix": "" }
+  ]
+}

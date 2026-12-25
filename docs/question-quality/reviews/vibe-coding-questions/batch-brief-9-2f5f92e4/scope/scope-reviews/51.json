@@ -1,0 +1,100 @@
+{
+  "questionKey": "F7Q5Zm5nfqSs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated Android app in Kotlin.",
+      "inEvidence": "101 Android apps from 12 LLMs, plus OpenHarmony apps.",
+      "standing": "match",
+      "explanation": "Android apps made by LLMs are the main group in the claim. Kotlin is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "CI only assembles the app, and nobody has checked it on a device.",
+      "inEvidence": "Build success was compared with functional success.",
+      "standing": "match",
+      "explanation": "A green `assembleDebug` is a successful build with no statement about function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A saved draft disappears after a restart.",
+      "inEvidence": "Apps that build but are not functionally correct or do not complete the task.",
+      "standing": "match",
+      "explanation": "Lost data after a restart is a failure of function in an app that builds. The other options are errors that stop a build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The build is green and the app is broken.",
+      "inEvidence": "Built in 95 to 100 percent of tasks, completed in only 48 to 58 percent.",
+      "standing": "match",
+      "explanation": "Build success is ahead of working behavior on both sides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Uses no percentage and no model name.",
+      "inEvidence": "Three benchmarks of 2025 and 2026, with a large effect of agent design.",
+      "standing": "match",
+      "explanation": "The size of the gap varies with the agent, but the answer needs only that a build does not show function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which bug can reach users\".",
+      "inEvidence": "Moderate grade, \"hides whether a generated mobile app works\".",
+      "standing": "match",
+      "explanation": "The question states what is possible and not that this app has the bug.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A build step does not detect lost drafts.",
+      "inEvidence": "Build success and functional success differ.",
+      "severity": "none",
+      "explanation": "The question asks what a check leaves open. It does not say that something causes the bug.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A possible bug in one app.",
+      "inEvidence": "Success rates over sets of tasks.",
+      "severity": "none",
+      "explanation": "No rate is used as a forecast for the app of this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The bug \"can\" get through.",
+      "inEvidence": "Many built apps did not work.",
+      "severity": "none",
+      "explanation": "The question does not present a hidden bug as certain or frequent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure has happened yet.",
+      "inEvidence": "Benchmark gaps between build and function.",
+      "severity": "none",
+      "explanation": "The question looks at what the CI command cannot see and does not explain a past failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Your generated Android app\", with no named generator.",
+      "inEvidence": "12 LLMs on Android, 22 agent and model configurations, and eight LLMs on OpenHarmony.",
+      "severity": "none",
+      "explanation": "The gap was seen across many models on the same type of product.",
+      "suggestedFix": ""
+    }
+  ]
+}

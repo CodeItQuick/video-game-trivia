@@ -1,0 +1,7 @@
+{
+  "questionKey": "WXSnIajSog3m",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for an input with a known correct value that reveals a bug which two implementations share. The reviewer puts the default sort first, but the inferred concept repeats the written one: agreement does not show a shared fault. The player chooses the assertion to run, so practical-application fits. Two wrong answers compare the functions with each other and one uses a list that sorts correctly, so the choice needs the concept and not only the sort rule.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/u9RepD0ZBtl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A sort does not decide the order of rows with an equal key, so a result that depends on that order can change between runs unless you name a unique tiebreaker.",
+    "situation": "A nightly job copies the newest address of each customer to a shipping system. It sorts the address rows by updated_at and keeps the first. A bulk import gave all the rows of some customers the same updated_at, and their shipping address changes from night to night with no edit.",
+    "action": "Do not look for a hidden edit. Add a unique second sort key, such as the highest address id, so that each run keeps the same row.",
+    "difference": "The task is to select one record for each customer, not to split a list into pages. The deciding fact is that a bulk import wrote equal timestamps, not that rows repeat across two offsets.",
+    "stopsWhere": "A tiebreaker does not help when rows are inserted or deleted between two page requests. The offsets then shift although the order is complete.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It blames invoices that \"share a due date\" and an order that \"the prompt left open\", which is the missing rule for a tie.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The due date, the two pages and the offsets 0 and 50 are all in the displayed queries. The wrong answers are named by their subject.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the chain: SQL returns tied rows \"in any order\", each query \"can choose another one\", so a row at the end of page 1 can come back on page 2.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the sort direction learns that it \"applies to both queries in the same way\", so it cannot make the two pages disagree.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. The text states only SQL behavior and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"name a unique tiebreaker, such as by due date, then by id\" when asking for a sorted list.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared dates appear as a condition, \"When several invoices share a due date\", and the player infers them from the repeated rows and the unchanged table. They are not a new fact of the scenario.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the bug and comes from how SQL works. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A sort only fixes the order of rows that differ in the sort key\" and then applies this to invoices with the same due date.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about equal sort keys decides what to do when a job selects a different address each night, which is not a paging problem.", "suggestedFix": "" }
+  ]
+}

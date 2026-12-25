@@ -1,0 +1,107 @@
+{
+  "questionKey": "lpUW8KX61mHT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A benchmark shows that the prompt language affects results in general. A delete query written from a Chinese prompt also removed the invoices. Which statement is true about the benchmark and names the real cause of this one bug?",
+  "inferredObjective": "The player can trace the lost invoices to ON DELETE CASCADE in a schema that the agent did not have, and does not blame a general trend for a specific failure.",
+  "inferredConcept": "A general statistical effect does not prove the cause of one case. The mechanism of that case does.",
+  "givenInformation": [
+    "In the benchmark, code models solved fewer tasks with Chinese prompts than with English ones.",
+    "The Chinese prompt asked to delete a user and keep the invoices.",
+    "The agent wrote a correct single-row delete on users.",
+    "The foreign key of invoices has ON DELETE CASCADE.",
+    "The agent never saw the schema."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The benchmark supports that language can matter. The query deletes only the user, and the cascade on the foreign key removes the invoices. The agent did not see that schema, so an English prompt has the same gap.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "code models solved fewer tasks with Chinese prompts than with English ones",
+    "-- your schema, which it never saw",
+    "ON DELETE CASCADE"
+  ],
+  "assumedKnowledge": [
+    "ON DELETE CASCADE deletes the child rows when the parent row is deleted.",
+    "A transaction groups statements and does not stop a cascade."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The agent did not have the schema when it wrote the query.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The deleted user row triggers the cascade on the invoices.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The agent misread the instruction to keep the invoices because it was in Chinese.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The query touches only users, and the words \"your schema, which it never saw\" show that the agent had no way to know about the cascade."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Deletes that touch related data belong in a transaction, and a rollback can bring the invoices back.",
+      "assumptions": ["A transaction changes what the cascade deletes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The delete is one statement and succeeds. In a transaction, the cascade removes the same invoices at the commit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The cascade is the cause here, and the language of the prompt had no part in it.",
+      "assumptions": ["The benchmark result does not count."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The general claim that language does not matter contradicts the benchmark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The prompt was in Chinese, the models do worse in Chinese, and the agent did not keep the invoices.",
+      "assumptions": ["The same prompt in English gives a query that keeps the invoices."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The query follows the prompt as far as the agent can see. The cascade is in a schema that the agent never saw, in any language.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It accepts the benchmark as a general result and names the visible mechanism of this bug.",
+      "assumptions": ["The cascade on the foreign key deletes the invoices."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer whose two halves both agree with the given facts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Three answers share \"Language can matter\" and two share \"the foreign key explains this bug\". Only answer D has both repeated halves, so a test-wise player gets a weak hint. The hint does not replace the reasoning, because answers A and C stay plausible.",
+      "recommendation": "Change the first half of answer A to \"Language doesn't matter, and\", so that each first half appears two times."
+    }
+  ],
+  "verdict": "keep"
+}

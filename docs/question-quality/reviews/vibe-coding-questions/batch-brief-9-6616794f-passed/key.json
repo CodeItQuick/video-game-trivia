@@ -1,0 +1,66 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798225242506",
+  "questions": [
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Worth a Split"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a spreadsheet with a long chain of calculations from one that only has many formulas.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a formula that reads the cell of another formula depends on its result",
+          "a $ before the row number keeps the reference on that row",
+          "VLOOKUP reads a table and not the result of the row above"
+        ],
+        "essentialContext": [
+          "Decisive clue: in Loan, each formula after the first one reads the cell of the formula before it",
+          "the spreadsheets got worse once they chained more than a few calculations",
+          "you have time to build only one spreadsheet in small, checked steps"
+        ],
+        "misconceptionTested": "the largest piece of work is the one to split",
+        "evidenceClaimIds": [
+          "vibe_coding-99"
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Many rows make a long chain.",
+            "whyPlausible": "It is the largest sheet, and a mistake in 900 rows is hard to see.",
+            "whyIncorrect": "Each product reads only its own B and C cells, so the chain has one step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A more complex function is the same as a chain of calculations.",
+            "whyPlausible": "Lookups break easily, and this formula is the longest one.",
+            "whyIncorrect": "Each lookup reads the price list and not another lookup, so the chain has one step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Formulas that share one cell depend on each other.",
+            "whyPlausible": "It has as many formulas as Loan, and each one reads B9.",
+            "whyIncorrect": "B9 is an input and not a result, so no formula needs the result of another one.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

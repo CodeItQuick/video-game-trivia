@@ -1,0 +1,49 @@
+{
+  "questionKey": "dFAEAGUlkbRs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The test plays a seeded game for at most 200 turns and checks the winner inside an event handler. Which bug can exist while this test still passes?",
+  "inferredObjective": "The player sees that an assertion inside a callback does not run when the event never fires, so the test passes without it.",
+  "inferredConcept": "A test that does not require its assertion to run can pass with nothing checked.",
+  "givenInformation": [
+    "The game is a Node EventEmitter.",
+    "The first player with 50 points wins, usually after about 30 turns.",
+    "The winner is checked only in the \"end\" handler.",
+    "The loop stops at 200 turns or when game.over is true.",
+    "Each turn is checked against legalMoves().",
+    "The test passes."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "If no score ends the game, \"end\" never fires and the winner assertion never runs. The loop stops after 200 legal turns, and the test is green. Each of the other faults makes the test fail.",
+  "confidence": 0.97,
+  "decisiveClues": ["game.on(\"end\", (winner) => {", "i < 200 && !game.over"],
+  "assumedKnowledge": ["A handler runs only when its event is emitted.", "Node's emit() calls handlers synchronously, so a failed expect() inside one reaches the test.", "An uncaught exception fails a test."],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The test passes with the fault present.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "emit() is synchronous, so a wrong winner fails the test through playTurn().", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "playTurn() returns the card that was played, and legalMoves() is read before the turn.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A failed expect() in an event handler is lost, as in some asynchronous callbacks.", "answer": "C", "removedByText": true, "resolvedBy": "\"Node EventEmitter\" tells that the handler runs synchronously inside the call that emits the event." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An illegal move is a typical error in generated game code, and the test name does not mention legality.", "assumptions": ["The loop does not check legality."], "contradictsScenario": true, "standing": "wrong", "reason": "toContain() checks each move, so the fifth turn fails the test.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An exception can be swallowed somewhere in the event code.", "assumptions": ["Something catches the exception."], "contradictsScenario": true, "standing": "wrong", "reason": "playTurn() is called directly in the test with no try block, so its exception fails the test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The winner check sits in a callback, and assertions in callbacks often fail without an effect on the test.", "assumptions": ["The callback runs outside the test's call stack."], "contradictsScenario": true, "standing": "wrong", "reason": "An EventEmitter calls the handler synchronously, so the failed expect() is thrown through playTurn() into the test.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without an end, the callback never runs and the turn limit stops the loop quietly.", "assumptions": ["All 200 turns are legal."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fault that no executed assertion touches.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which fault is compatible with a passing run of the shown test.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

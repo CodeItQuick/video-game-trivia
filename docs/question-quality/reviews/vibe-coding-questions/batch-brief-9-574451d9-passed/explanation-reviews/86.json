@@ -1,0 +1,26 @@
+{
+  "explanationKey": "F7qXDIzcB822",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check that uses only the example that the author of the code saw cannot tell a real rule from a memorized result. Use an input that the author did not see.",
+    "situation": "A contractor writes a parser for supplier invoices from one sample PDF that you sent. The demo extracts the correct total from that same PDF. You must decide today if you accept the parser. You have 30 other invoices from the supplier.",
+    "action": "Do not accept the parser on the demo. Run it on some of the other invoices and compare the totals with the known ones.",
+    "difference": "The task is an acceptance decision before release, not the diagnosis of a fault from a log. The deciding fact is that the demo input is the sample that the contractor received, and no output shows a fault yet.",
+    "stopsWhere": "It gives no advice when the example is the full set of permitted inputs, such as a page with one fixed report. A fixed answer is then correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Hard-coded IDs explain that, and they also pass your test\" supports the marked answer for both the log and the test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The screenshot rooms, the changed beds and dates, the restart and the first request for one bed are all in the setup. It names the answers by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the rooms stay the same \"although the beds and the date change\", and a fixed answer also satisfies a test with the screenshot values.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The cache key is the strongest wrong answer because it also repeats one response. The text rules it out: the first request after the restart asked for one bed and \"already got the rooms for two\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and `evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable step: test with \"at least one input that the screenshot does not show\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses, such as the empty cache and the order of the requests, is already in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The behavior of a cache and of a query is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that an example-only test cannot detect a fixed answer. Sentence two gives the deciding fact: each search returns the screenshot rooms.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides the acceptance of an invoice parser that was shown only on its own sample, which is a different task.", "suggestedFix": "" }
+  ]
+}

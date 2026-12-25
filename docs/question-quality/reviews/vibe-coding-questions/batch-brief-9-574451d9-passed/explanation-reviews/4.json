@@ -1,0 +1,26 @@
+{
+  "explanationKey": "/5j444BKJQV3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test tells two suspected causes apart only when each cause predicts a different result for it.",
+    "situation": "A report endpoint is slow. The team suspects either a missing database index or a slow external currency service. A teammate proposes a load test with twice the traffic, which makes both causes slower. Another proposes one request with the currency service replaced by a local stub.",
+    "action": "Write the prediction of each suspect. Run the request with the stub, because it becomes fast only if the currency service is the cause. Skip the load test, because both suspects predict a slower endpoint.",
+    "difference": "The task is to find the source of latency on a server, not the place where browser state lives. The deciding fact is that the stub removes one suspect, not the lifetime of storage across a reload.",
+    "stopsWhere": "It gives no clear advice when both causes are active together, because a mixed result matches neither prediction. It also does not help when the real cause is not on the list.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a context cart loses its data on a reload and a sessionStorage cart \"survives the reload\", so the full reload is the test that separates them.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "React context, sessionStorage, the reload, the route change, the different browser and the private window are all displayed. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism for each suspect: a reload \"starts the JavaScript again\", while the browser \"keeps sessionStorage for the same tab\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the route change reads that it \"runs no reload, so both carts stay\", which shows that the test gives one result for both suspects.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, and the limit \"for the same tab\" is stated where it matters.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a work habit: \"write down what each suspected cause predicts, and report the test where the predictions differ\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the single-page app and the two suspects. The rest is knowledge of browsers and React.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no finding gets an invented cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that causes must predict different results. Sentence two gives the deciding fact that a React context loses its data on a reload.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of different predictions selects the stub test over the load test in a latency problem, which shares neither the task nor the deciding fact.", "suggestedFix": "" }
+  ]
+}

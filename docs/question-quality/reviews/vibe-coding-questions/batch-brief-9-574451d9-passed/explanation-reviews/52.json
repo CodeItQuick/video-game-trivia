@@ -1,0 +1,26 @@
+{
+  "explanationKey": "M5brM995IgTz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When there are fewer checks than changes, give the change with the highest risk its own check, so that its failure is easy to trace.",
+    "situation": "A team has two maintenance windows for five infrastructure changes. Four are new alert thresholds. One moves the login service to a new certificate authority, and the last two such moves caused an outage.",
+    "action": "Use one window only for the certificate move, and put the four threshold changes together in the other window.",
+    "difference": "The task is a schedule for production changes, and not the order of features for a coding agent. The deciding fact is the outage history of one type of change, and not the software layer that a requirement touches.",
+    "stopsWhere": "It gives no advice when all changes have the same risk, or when nobody knows which one is risky. A search by halves through the changes is the better method there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The ORM relation is the only requirement here that changes how the API reads its database\" gives the separate round to the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the four displayed requirements. The numbers of the study are support, and are not presented as facts of the order API.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the two necessary steps: the relation belongs to the data layer, and the change that is most likely to fail must be isolated.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The word \"data\" can attract a player to the data transfer object. The text says that it works \"at the API boundary\", so it is not in the data layer.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The drop of 27.28 points and the leading cause match the claim, and \"The study did not test separate rounds, so the isolation is advice\" marks the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 80 new backends, the 20 feature tasks and the eight frameworks. The difference between Flask and Django does not change which requirement to isolate.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can \"sort the requirements by layer, and give the riskiest one its own test run\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the two rounds and the leading cause of failures. The layer of each requirement is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause of the lower pass rates is data-layer defects, and the claim says the same. The text does not say why those defects occur.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"isolate the change that is most likely to fail\", then says that only the relation changes the database reads. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to isolate the riskiest change also decides the use of two maintenance windows, where no ORM or coding agent is present.", "suggestedFix": "" }
+  ]
+}

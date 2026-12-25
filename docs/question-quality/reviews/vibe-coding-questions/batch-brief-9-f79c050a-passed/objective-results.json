@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick the check that exercises the outcome that failed, here a complete user workflow. The written one states it as a match with a benchmark of whole apps, and the blind one states it as a match of check type to failure type, which is a wider statement of the same concept. The text tests this: the setup says that only 62 percent of the workflows worked, and the player picks one of four checks to add to the release pipeline.",
+      "flags": []
+    }
+  ]
+}

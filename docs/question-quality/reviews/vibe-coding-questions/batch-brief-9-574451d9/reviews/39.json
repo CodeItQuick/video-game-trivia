@@ -1,0 +1,44 @@
+{
+  "questionKey": "L4r8P9E3Cd8y",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A fresh prompt lost four earlier instructions, and the new sales query no longer lists customers without orders. Which lost instruction causes that?",
+  "inferredObjective": "The player connects missing rows in a report to the type of the join.",
+  "inferredConcept": "An inner join drops rows with no match, and an outer join keeps them.",
+  "givenInformation": [
+    "The report was corrected many times before the restart.",
+    "The new query runs.",
+    "It leaves out every customer who never bought anything.",
+    "Four old corrections are absent from the short prompt."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A customer without orders has no matching row in the orders table. An inner join removes that customer, and a left join from customers keeps the row.",
+  "confidence": 0.98,
+  "decisiveClues": ["it leaves out every customer who never bought anything"],
+  "assumedKnowledge": ["An inner join returns only rows with a match in both tables.", "A left join keeps unmatched rows of the left table with NULL values."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The report joins customers to their orders.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customers are absent from the result, and not present with an empty total.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Customers without orders have a NULL total, so this correction is about exactly those customers.", "assumptions": ["A NULL total hides the row."], "contradictsScenario": true, "standing": "wrong", "reason": "It changes the value in a row that exists. Here the whole row is absent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A row count gives 1 for a customer without orders, so this correction also concerns those customers.", "assumptions": ["A wrong count removes the customer."], "contradictsScenario": false, "standing": "wrong", "reason": "The type of count changes a number and does not remove a group from the result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two customers with one name merge into one line, so a customer seems to disappear.", "assumptions": ["The missing customers share a name with others."], "contradictsScenario": true, "standing": "wrong", "reason": "Merged names do not depend on purchases, and here every customer without a purchase is missing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The default join drops customers without a matching order, and this correction prevented that.", "assumptions": ["The query starts from the customers table."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why exactly the customers without orders are gone.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which lost instruction gives the described gap in the rows.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

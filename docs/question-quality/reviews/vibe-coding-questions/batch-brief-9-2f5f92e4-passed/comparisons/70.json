@@ -1,0 +1,7 @@
+{
+  "questionKey": "Rw7gTHl5gAQs",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the test that separates old code from bad rows. The reviewer describes the same choice more generally: change the data and hold the code constant. The answers are tests to run, so the player chooses an action and practical application fits. The player must see that only the pre-import backup removes the imported rows, and the text does not state that.",
+  "flags": []
+}

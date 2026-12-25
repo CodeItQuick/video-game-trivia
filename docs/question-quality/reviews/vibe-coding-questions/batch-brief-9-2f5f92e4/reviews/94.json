@@ -1,0 +1,90 @@
+{
+  "questionKey": "8pIiJZJOQAUK",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The API moved from one instance to three. Which line of the agent's instruction file is now wrong, apart from the instance count?",
+  "inferredObjective": "The player can find which written rules depend on a changed deployment fact, and update those rules with the fact.",
+  "inferredConcept": "When an architectural assumption changes, each rule that rests on it must change too.",
+  "givenInformation": [
+    "AGENTS.md states one instance, in-memory rate-limit counters per client, and logs to stdout.",
+    "The agent follows the file.",
+    "Three instances now run behind a round-robin load balancer."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Round robin spreads the requests of one client over three processes, so each in-memory counter sees only a part of them. The limit needs a shared store. Logs to stdout work with any number of instances.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Keep per-client rate-limit counters in process memory",
+    "three instances behind a round-robin load balancer"
+  ],
+  "assumedKnowledge": [
+    "Process memory is not shared between instances.",
+    "Round robin sends requests of one client to different instances.",
+    "Logs to stdout are collected per instance by the platform."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The rate limit applies to a client across the whole API, not to one instance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agent follows the rules as written.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The count goes out of date with each scaling step, so a file without it stays true for longer.",
+      "assumptions": ["The remaining rules do not depend on the count."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The counter rule stays, and new code still counts per process.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Three separate log streams are harder to read, so a central log target looks necessary.",
+      "assumptions": ["Stdout does not work with several instances."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Logs to stdout are correct for each instance, and the broken counter rule stays in the file.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The true instance count lets the agent work out the consequences itself.",
+      "assumptions": ["The agent ignores an explicit rule that conflicts with the count."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The agent follows the file, and the file still orders counters in process memory.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The count becomes true, and the only rule that needs one process is replaced.",
+      "assumptions": ["The new rule names a shared store."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes the rule that three instances break and leaves the rule that still holds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

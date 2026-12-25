@@ -1,0 +1,7 @@
+{
+  "questionKey": "QnLbDcoN+7iN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that the trial compared two codebases and never measured regeneration, and to pick the comparison that the decision needs. The reviewer also names the right measure, which is a wider statement of the same concept and agrees with the written knowledge about regressions. The question asks for the comparison that is missing before a conclusion, so evidence-interpretation fits. The setup gives the trial result, and the player reasons from it and from the word \"safer\" to the full test suite.",
+  "flags": []
+}

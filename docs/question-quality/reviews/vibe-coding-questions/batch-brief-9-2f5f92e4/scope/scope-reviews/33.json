@@ -1,0 +1,97 @@
+{
+  "questionKey": "Zl2yuskAu3qy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A Docker Compose file that an agent wrote.",
+      "inEvidence": "Deployment configuration by LLMs, with 136 Docker, Compose and Kubernetes tasks in one benchmark.",
+      "standing": "match",
+      "explanation": "Compose is named in the boundary, and the author of the file is a model in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first start on a new machine fails, although the setup worked on a laptop with a running database.",
+      "inEvidence": "Deployment tasks in which generated configuration must bring up services.",
+      "standing": "match",
+      "explanation": "A clean start of the services is the situation of a deployment task. The laptop is a scenario detail that explains why the fault was not seen before.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app starts before the database is ready for connections.",
+      "inEvidence": "Failures of deployment tasks, \"with service readiness the largest failure stage\".",
+      "standing": "match",
+      "explanation": "A database that does not yet accept connections is a readiness problem. The claim does not define the stage or name a start order, but the setup shows it with a first try that fails and a second that works.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A configuration that ignores readiness leads to a failed start.",
+      "inEvidence": "Generated configuration fails most at the readiness of services.",
+      "standing": "match",
+      "explanation": "In both, the weak point is in the configuration and it shows when the services come up.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small file with an app and Postgres, and no question of security.",
+      "inEvidence": "Cloud scenarios and container tasks, with the security compliance of templates left to `security`.",
+      "standing": "match",
+      "explanation": "The question stays with container start-up and does not use a success rate or a security result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One definite fault for one file.",
+      "inEvidence": "A moderate grade for rates across tasks.",
+      "standing": "match",
+      "explanation": "The certainty comes from the setup: a list-form `depends_on`, a database that was always running, and a second try that works. The rates are not used as proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The early start of the app explains the failed connection.",
+      "inEvidence": "Readiness was the stage with the most failures.",
+      "severity": "none",
+      "explanation": "The symptoms of the scenario carry the cause. The question does not present it as a causal result of the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A fault in one Compose file.",
+      "inEvidence": "Success rates of six and seven models across tasks.",
+      "severity": "none",
+      "explanation": "No rate is turned into a statement about this file.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup describes one failed start and gives no frequency.",
+      "inEvidence": "Many, but not all, deployment tasks failed.",
+      "severity": "none",
+      "explanation": "A player does not learn that generated Compose files always have this fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the fault from the file and from the two tries.",
+      "inEvidence": "\"Service readiness the largest failure stage\" across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question does ask for a diagnosis, but the setup does not mention the benchmark, and the observed behavior supports the answer without it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An agent wrote this Compose file\".",
+      "inEvidence": "Several LLMs on deployment tasks that include Compose.",
+      "severity": "none",
+      "explanation": "The question speaks of one file and extends nothing to other agents or platforms.",
+      "suggestedFix": ""
+    }
+  ]
+}

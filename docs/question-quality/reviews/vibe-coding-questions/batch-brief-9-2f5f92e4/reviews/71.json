@@ -1,0 +1,51 @@
+{
+  "questionKey": "AnsXIm0HDvV1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The agent is excellent at single functions with full docstrings. Which small trial best predicts how it does on a whole booking app that starts from a short product brief?",
+  "inferredObjective": "The player can design a trial that has the same kind of input and the same breadth of work as the real job.",
+  "inferredConcept": "An evaluation predicts real performance only when its tasks resemble the real work",
+  "givenInformation": [
+    "The agent solves 99 percent of a benchmark",
+    "Each benchmark task is one function with a complete docstring",
+    "The real work is a booking app",
+    "The input for the real work is a one-page product brief"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The benchmark leaves two things untested: work across several layers, and decisions from an incomplete brief. Only the vertical flow from the brief tests both.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "each task is one function with a complete docstring",
+    "build a booking app from a one-page product brief"
+  ],
+  "assumedKnowledge": [
+    "An app needs UI, API and database code that works together",
+    "A brief leaves gaps that a detailed specification fills",
+    "A public open-source app can be in the training data of a model"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The real app needs UI, API and database layers", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The agent will work from the brief and not from a detailed specification", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It is the only trial that covers a whole booking app, so it shows integration at full scale.", "assumptions": ["The detail of the input does not matter"], "contradictsScenario": true, "standing": "wrong", "reason": "The detailed specification removes the gaps that the one-page brief leaves, and the agent possibly saw the public app in training.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It starts from the real brief, and the schema and the types hold the main design decisions.", "assumptions": ["A good design predicts working code across the layers"], "contradictsScenario": false, "standing": "wrong", "reason": "It never shows whether the agent can connect the layers into behavior that runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twenty tasks in the booking domain give more samples than one flow.", "assumptions": ["The domain is the main unknown"], "contradictsScenario": true, "standing": "wrong", "reason": "It repeats the format of the benchmark, which the agent already solves.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A thin vertical slice from the brief tests the interpretation of the brief and the integration of the layers together.", "assumptions": ["One flow is representative of the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the real work in its input and in its breadth, and no other trial does both.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How closely the trial matches the input and the scope of the booking app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

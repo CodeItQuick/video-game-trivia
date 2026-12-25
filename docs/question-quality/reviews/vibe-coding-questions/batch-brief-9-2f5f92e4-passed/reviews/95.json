@@ -1,0 +1,88 @@
+{
+  "questionKey": "qy/F4V5sqcXQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The agent loads its instruction file one time at start. Given when three sessions start and when the new file arrives by git pull, which sessions loaded the new version?",
+  "inferredObjective": "The player can work out which running agent sessions hold a changed instruction file.",
+  "inferredConcept": "A process that loads configuration at start keeps the version that was on the local disk at that moment.",
+  "givenInformation": [
+    "The agent reads AGENTS.md once, at session start.",
+    "The new format is pushed.",
+    "Session A is open, B starts before the pull, and C starts after the pull."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Only the start of session C comes after the pull. A and B read the old local file and do not read it again.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "reads AGENTS.md once, at session start",
+    "starts session B, pulls your commit, and then starts session C"
+  ],
+  "assumedKnowledge": [
+    "A push does not change a teammate's local files until that person pulls."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The agent does not reload the file during a session.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The pushed file reaches the teammate's disk only with the pull.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "After the pull, the file on disk is new for each session on that machine.",
+      "assumptions": ["Open sessions read the file again."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The agent reads the file once, at start, so A and B keep the old text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The change was made on another machine, so the teammate's agent does not know it.",
+      "assumptions": ["The commit never reaches the teammate's copy before a start."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The teammate pulls the commit before session C starts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Session C is the only one that starts with the pulled file on disk.",
+      "assumptions": ["All sessions use the same local copy."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The order of the events and the single read leave only this session.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sessions B and C both start after the push, and each one reads the file at its start.",
+      "assumptions": ["A push makes the file available on the teammate's machine at once."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Session B starts before the pull, so it reads the old local file.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

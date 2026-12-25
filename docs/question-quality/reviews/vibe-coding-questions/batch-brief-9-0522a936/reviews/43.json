@@ -1,0 +1,106 @@
+{
+  "questionKey": "2xz/hhVOjSU9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four generated SQL changes pass their tests and one can get a second review. Which one does the most harm if it is wrong?",
+  "inferredObjective": "The player can tell a database change that overwrites source data from changes that only add an object that you can drop.",
+  "inferredConcept": "Review effort goes to the irreversible change",
+  "givenInformation": [
+    "All four changes pass their tests",
+    "One change creates a view",
+    "One change overwrites the total column in every invoice",
+    "One change adds a column and fills it from total",
+    "One change creates an index",
+    "The criterion is the cost of a fault"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The UPDATE replaces the stored total of each invoice, so a wrong formula destroys the old values. The other three add something that you can drop and build again.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "UPDATE invoices SET total = subtotal + tax;",
+    "judged by the cost of a fault"
+  ],
+  "assumedKnowledge": [
+    "An UPDATE with no WHERE clause changes every row and keeps no old value",
+    "A view and an index hold no source data",
+    "A derived column can be calculated again while its source is intact"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The invoices table has rows whose stored total matters.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"production code\" and the nature of invoices"
+    },
+    {
+      "text": "No quick restore of the old totals exists.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement about backups. With a backup, this change still costs the most to repair."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It changes the schema and writes to every row, and rounding or an INT limit can give wrong money amounts.",
+      "assumptions": ["Code already depends on total_cents, or the original amount is lost"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The total column stays as it was, so you can drop or fill total_cents again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An index build on a large table can block writes in production.",
+      "assumptions": ["The table is large and the build locks it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The block ends, no data changes, and one DROP INDEX reverses it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It overwrites money values in every row, and a discount or a manual correction in the old total disappears.",
+      "assumptions": ["Some old totals can differ from subtotal plus tax"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only statement that destroys existing data, so its fault is the hardest to undo.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The view does not exclude paid invoices, so it can already be wrong and lead to false reminders.",
+      "assumptions": ["Paid invoices stay in the table, and a process uses the view at once"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The criterion is cost and not likelihood. A corrected view definition repairs every later read.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "A literature review found the least evidence on AI-built software for data-intensive production code.",
+      "reason": "It applies equally to all four changes, so it neither supports nor rejects an answer."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A literature review found the least evidence on AI-built software for data-intensive production code.\" only motivates a second check. All four changes are database changes, so the player drops it at once.",
+      "recommendation": "Delete the sentence and start with: \"You have time to check one of these generated database changes again.\""
+    }
+  ],
+  "verdict": "keep"
+}

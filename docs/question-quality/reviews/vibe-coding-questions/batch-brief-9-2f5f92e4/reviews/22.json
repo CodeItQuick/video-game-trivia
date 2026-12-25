@@ -1,0 +1,46 @@
+{
+  "questionKey": "NGyQNtSQizU2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Students send code and a screenshot of a wrong total with almost no text. Which one extra required field gives the assistant what it lacks to find the bug?",
+  "inferredObjective": "The player can name the information that turns a vague report of a wrong result into a bug that somebody can reproduce and trace.",
+  "inferredConcept": "A useful bug report states the input and the expected result beside the actual result",
+  "givenInformation": [
+    "The assistant sees the code",
+    "The assistant does not see the assignment",
+    "A typical message has the words \"Fix this\" and a screenshot of a wrong total",
+    "Only one more field is possible"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The code and the actual output are present. The inputs and the correct total are absent, because the assistant does not see the assignment. With both, the assistant can follow the calculation to the point where it goes wrong.",
+  "confidence": 0.95,
+  "decisiveClues": ["It sees the student's code, but not the assignment", "a screenshot of a wrong total"],
+  "assumedKnowledge": ["To trace a wrong result, a debugger needs the input and the expected output", "A wrong total is a logic error that usually gives no stack trace"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The assistant does not know the correct behavior, because it does not see the assignment", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A program that prints a wrong total did not crash", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The field must help the student to learn and not only help the assistant to find the bug", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"helps the assistant most to trace such a bug\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A suspected line narrows the search, and the reason shows what the student believes.", "assumptions": ["The student's suspicion is usually correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The assistant already reads all the code. A beginner's guess can mislead it, and the correct total stays unknown.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The input lets the assistant run the code in its head, and the expected output tells it which result is correct.", "assumptions": ["The student knows the expected output from the assignment"], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies exactly the two facts that the code and the screenshot do not give.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stack trace points to the failing line, and it is standard in a bug report.", "assumptions": ["The program throws an error"], "contradictsScenario": true, "standing": "wrong", "reason": "The typical bug is a wrong total. No exception occurs, so there is no stack trace.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An earlier attempt excludes one cause and prevents a repeated suggestion.", "assumptions": ["The student tried a meaningful fix"], "contradictsScenario": false, "standing": "wrong", "reason": "It excludes one idea at most, and it does not say which total is correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the field adds to the search for the cause of a wrong total, beyond the code and the screenshot", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

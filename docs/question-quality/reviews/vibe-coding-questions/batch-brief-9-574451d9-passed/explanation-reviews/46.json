@@ -1,0 +1,26 @@
+{
+  "explanationKey": "HxlsOXQxT16I",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Something that works in one place can rely on a property of that place, so list what it expects and try it where that property differs.",
+    "situation": "The finance team in Berlin has a spreadsheet that adds up supplier costs. Four other offices want to use it. The total adds the amount column directly, and the Berlin data is all in euros. The Toronto office records some amounts in US dollars and some in Canadian dollars.",
+    "action": "List what each formula expects, such as one currency in the amount column. Then try the sheet with the Toronto data before the other offices get it.",
+    "difference": "The task is to share a calculation between offices, and not to run a release. The deciding fact is mixed currencies that make a total wrong with no error, and not a missing file that stops a command.",
+    "stopsWhere": "It gives little help when the tool will stay in one place, because a list of its expectations then costs time for no user. It also cannot find a dependency that nobody notices and that the trial place shares.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "npm ci \"installs exactly what package-lock.json lists\" and exits with an error without it, so a repository with only yarn.lock stops the script.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It explains npm ci, set -e, npm test and the pushed tag of the displayed script, and it covers the branch, the source folder and the test runner from the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the full chain: no npm lockfile, an error from npm ci, and then set -e ends the script.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The push makes the default branch look important. The text says that the script \"pushes a tag and names no branch\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"No study is behind this answer\" says directly that nothing here is a research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty. The text still names the npm shrinkwrap file as the one exception that matters.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Before the player shares a tool, the player must \"list the files and settings that each line expects\" and try it on a repository that differs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The script and the five other teams are in the setup, and the lockfile is in the answer. The needs of npm ci are knowledge of the tool.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains why a command fails, which is how software works, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The hidden dependency on one place comes first, and the need of npm ci for package-lock.json comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The list of local expectations also decides how to share a cost spreadsheet with offices that use other currencies.", "suggestedFix": "" }
+  ]
+}

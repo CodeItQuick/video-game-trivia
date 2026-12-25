@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OSkjDJhuMsWd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Give an agent the work whose wrong result you can recognize yourself, and do not choose by how small the work looks.",
+    "situation": "A support lead who speaks English and Spanish wants an agent to translate help pages. Pages in Spanish and in Japanese both wait. The Japanese pages are shorter, and no Japanese speaker is available before the release.",
+    "action": "Give the agent the Spanish pages first, because the lead can read them and see a wrong instruction. Hold the Japanese pages until a reader of Japanese can check them.",
+    "difference": "The work is translation and not backend code. The deciding fact is the language that the person reads, and not an independent calculation of the same number.",
+    "stopsWhere": "It gives no answer when the urgent work is work that you cannot judge, such as a security fix that must ship today. Then you need a reviewer or another check, and not another task.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You add up the revenue yourself, so you can compare the job's totals with your own\" supports the job that calculates sales totals.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The revenue sums, the login, the retry queue and the stock counter all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the comparison with a total that the developer already makes, which shows a wrong result without backend knowledge.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the login endpoint it says that a login \"works the same way with a weak password hash\", so the developer sees no sign of the fault.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and the opening rule is presented as the view of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a question to ask before a first task: \"which wrong result you can recognize, and not which feature looks small\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The spreadsheet total is in the setup. The hidden faults of hashes, retries and overlapping updates are knowledge of backend work.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is given, and the lost response and overlapping requests describe how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one states the rule about a result that you can judge, and sentence two gives the deciding fact that the player adds up the revenue.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule chooses which translation to delegate from the language that the person can read, so it works outside backend features.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "FqzLQSsvEhXp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One endpoint gets very slow with more input, and another endpoint on the same server stays fast. Which possible cause do these numbers exclude?",
+  "inferredObjective": "The player can use a control measurement to exclude a shared cause, and can see which causes the data leaves open.",
+  "inferredConcept": "A healthy component on shared infrastructure excludes a fault that would affect everything on it",
+  "givenInformation": [
+    "Both endpoints use the same server and database",
+    "The times are stable across runs",
+    "/routes goes from 0.2s to 8.1s when parcels go from 20 to 100",
+    "/orders stays at 0.2s for 20 and 100 rows"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An overloaded server slows all endpoints on it. /orders stays at 0.2s, and the times are stable, so general overload does not explain the 8.1s.",
+  "confidence": 0.95,
+  "decisiveClues": ["Both endpoints use the same server and database", "the times are stable across runs", "GET /orders?limit=100    0.2s"],
+  "assumedKnowledge": ["Overload affects all requests on a server", "N+1 queries and superlinear algorithms are quick at small sizes and slow at larger ones", "One slow query does not need the whole database to be slow"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Both endpoints run on the same server", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Server overload slows unrelated endpoints too", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The /routes request itself overloads the server while it runs, and /orders ran at another time", "answer": "B", "removedByText": true, "resolvedBy": "\"the times are stable across runs\", and /routes is also fast with 20 parcels, so the server as such is not the cause" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If each parcel caused a query, 20 parcels would already be slow.", "assumptions": ["Twenty extra queries take a visible time"], "contradictsScenario": false, "standing": "wrong", "reason": "Twenty short queries fit in 0.2s, so a quick small case does not exclude an N+1 query.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The second endpoint is a control on the same machine, and it shows no slowdown.", "assumptions": ["Overload is general"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this cause must also slow /orders, and the log shows that it does not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One hundred items is tiny for a computer, so the algorithm cannot matter.", "assumptions": ["The algorithm has a low growth rate"], "contradictsScenario": true, "standing": "wrong", "reason": "A route calculation can grow very fast with the input, and the jump from 0.2s to 8.1s for five times the input fits that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The database answers /orders quickly, so the database is healthy.", "assumptions": ["Database health and the speed of each query are the same thing"], "contradictsScenario": false, "standing": "wrong", "reason": "The /routes query can lack an index or join badly while the /orders query on the same database is fast.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "WShC9LPOURWX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A freshly generated dashboard shows customers that nobody entered. What can you conclude about the customers and about the storage?",
+  "inferredObjective": "The player recognizes invented display data and does not conclude from it that persistence works or is absent.",
+  "inferredConcept": "Separate what an observation proves from what it leaves open",
+  "givenInformation": [
+    "Benchmarks show that agents often build frontends with no working storage",
+    "The new dashboard lists twelve customers",
+    "You entered no data and connected no data source"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Nobody supplied the customers, so the agent made them up. The list can come from hard-coded values or from a seeded database, so the state of the storage is open.",
+  "confidence": 0.96,
+  "decisiveClues": ["often generated a website frontend with no working storage", "you entered no data and connected no data source"],
+  "assumedKnowledge": ["Generated user interfaces often contain hard-coded or seeded sample records", "A rendered list does not show where its rows come from"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The customers did not come from you or from a source that you connected", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that you entered no data and connected no data source" },
+    { "text": "The agent can put sample rows in code or in a seeded database", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Pick the most probable state of the storage", "answer": "D", "removedByText": true, "resolvedBy": "The question asks what the facts support, and the setup says often, not always" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It explains the unknown customers and claims nothing about storage that was not tested.", "assumptions": ["The agent invented the rows"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from the facts, and no fact shows a save or a reload.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Twelve records are on the screen, so something holds them.", "assumptions": ["The records were saved and loaded again"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody saved a customer, and a constant in the code shows the same list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list view is a read, and no one tested a write yet.", "assumptions": ["The list comes from a database"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact shows that a database exists, so a working read is also unproven.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The benchmark pattern and the invented rows both point to a frontend without a backend.", "assumptions": ["A frequent pattern holds for this app"], "contradictsScenario": false, "standing": "wrong", "reason": "A frequency in benchmarks does not prove the state of one app, which can have a seeded database.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

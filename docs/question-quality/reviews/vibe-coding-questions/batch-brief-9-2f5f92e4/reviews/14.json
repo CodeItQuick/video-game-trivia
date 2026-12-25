@@ -1,0 +1,46 @@
+{
+  "questionKey": "PnKpbkfzk0bV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An LLM sometimes misreads a digit in scanned contracts, and prompt changes failed. What do you put in place before tomorrow's import so that no wrong amount becomes an invoice?",
+  "inferredObjective": "The player adds a check against the source document when a model makes errors that look valid.",
+  "inferredConcept": "Verify unreliable output against its source before an action that depends on it",
+  "givenInformation": [
+    "30 scanned contracts",
+    "Three amounts have a 1 misread as a 7",
+    "Two prompt changes did not help",
+    "The import creates invoices tomorrow"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A wrong digit still gives a valid number, so only a comparison with the scan finds it. Thirty contracts are few enough to compare before tomorrow.",
+  "confidence": 0.97,
+  "decisiveClues": ["30 scanned contracts", "It misreads a 1 as a 7 in three of them", "two prompt changes didn't help", "Tomorrow"],
+  "assumedKnowledge": ["A schema check tests format and range, not agreement with the source", "Import tests with known input do not test the extraction"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A misread amount is still a valid number", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person can compare 30 contracts with the CSV before the import", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Improve the extraction for the long term", "answer": "B", "removedByText": true, "resolvedBy": "The words so that tomorrow's invoices are correct, and the two prompt changes that failed" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It compares each amount with the only source of truth and corrects it before the import.", "assumptions": ["The comparison is done with care"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that finds and repairs a plausible wrong digit in this batch.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Examples of the two digits target the exact error, which the earlier prompts possibly did not do.", "assumptions": ["The error comes from the instructions and not from the reading of the image"], "contradictsScenario": true, "standing": "wrong", "reason": "Two prompt changes already failed, and a third gives no evidence that the amounts are right.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An automatic gate before the import stops bad rows.", "assumptions": ["Misread amounts break the schema"], "contradictsScenario": true, "standing": "wrong", "reason": "An amount with a 7 in place of a 1 is a valid number and passes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The import creates the invoices, so tests protect the last step.", "assumptions": ["The import script is the faulty part"], "contradictsScenario": true, "standing": "wrong", "reason": "The error is in the extracted CSV, and a handwritten CSV avoids that error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The outcome that tomorrow's invoices are correct", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

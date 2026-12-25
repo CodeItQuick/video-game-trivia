@@ -1,0 +1,89 @@
+{
+  "questionKey": "qJiTAYYG3kGv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two paged queries sort only by due date and return some of the same invoices, although the data is static. What did the prompt fail to specify that causes this?",
+  "inferredObjective": "The player can see that LIMIT and OFFSET need a total order, and that a sort column with duplicate values does not give one.",
+  "inferredConcept": "Paging is stable only over a deterministic total order, so a non-unique sort key needs a unique tie-breaker.",
+  "givenInformation": [
+    "The prompt asks for invoices by due date, 50 per page.",
+    "The table does not change between the queries.",
+    "Both queries use ORDER BY due_date only, with LIMIT 50 and OFFSET 0 or 50.",
+    "Some invoices appear on both pages."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Many invoices can share a due date. SQL does not define the order of equal rows, so each query can order them differently, and a row at the page boundary can appear twice.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The table doesn't change, but some invoices appear on both pages",
+    "ORDER BY due_date"
+  ],
+  "assumedKnowledge": [
+    "The database can return rows with equal sort values in any order, and the order can differ between two queries."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Some invoices share a due date around the page boundary.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No insert or delete moves rows between the two queries.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A time zone conversion can move an invoice to another date and so to another page.",
+      "assumptions": ["The two queries convert the dates in different ways."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both queries sort by the same raw column with no conversion, so a time zone cannot move a row between them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The prompt gives no direction, and pages with opposite directions overlap.",
+      "assumptions": ["The two queries sort in different directions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both queries use the same default, which is ascending. The direction is consistent, so it does not repeat a row.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "due_date is not unique. With no second sort column, the order of equal rows is undefined, and the page boundary can cut a group of ties differently each time.",
+      "assumptions": ["Invoices share due dates."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only gap that lets two correct offsets over unchanged data return the same row.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Confusion between page 0 and page 1 is a common cause of a repeated page.",
+      "assumptions": ["The offset is calculated wrongly."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code shows offsets 0 and 50, which are correct. An offset error also repeats a whole page and not only some invoices.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

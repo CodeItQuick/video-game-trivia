@@ -1,0 +1,7 @@
+{
+  "questionKey": "7HRbN/9JRuZ6",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to diagnose that the search returns the sample data of the screenshot, so a test with the same values passes without testing the search. The author names the weak test and the reviewer names the copied constant, which are two sides of one fault. The question asks for one fault behind \"both the passing test and this log\", so it tests both sides. The answers are causes, so diagnosis fits. The player rules out the cache with the first request after the restart, which is sound reasoning.",
+  "flags": []
+}

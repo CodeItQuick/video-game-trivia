@@ -1,0 +1,81 @@
+{
+  "explanationKey": "tb/cURTd0LXR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check reveals a type of failure only when it measures the same outcome that the failure is counted in. A check of a nearby property can pass while that outcome is broken.",
+    "situation": "A company moves customer accounts to a new billing database. In the last migration, the finance team counted 300 accounts whose balance was wrong after the move. The present plan compares the number of rows in the old and the new tables, and there is time for one more check before the switch.",
+    "action": "Compute the balance of each account in both databases and compare the two values. The count of rows can match while balances are wrong, so it does not measure what the finance team counted.",
+    "difference": "The task is to verify migrated data, not to pick a release test for a generated web app. The deciding fact is that the past failures were wrong balances, so the right check is a data reconciliation, and a browser test of a user workflow is not the answer.",
+    "stopsWhere": "It gives no advice when the counted outcome is not the one that matters to the team. If a benchmark counts finished workflows but the main risk of the app is a leak of private data, a check that copies the benchmark misses that risk.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that the benchmark counts workflows and that \"The Playwright test does such a series in a real browser\", which supports the marked answer. Each other check is rejected.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the four displayed checks by name and the displayed count of workflows. \"picks a new time and saves it\" only spells out what it means to move a reservation. The 16 models and 61.8 percent are the research behind the 62 percent in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: the benchmark counts \"series of steps that a user finishes\", and the test performs such a series when it opens a reservation, picks a time and saves it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the smoke test reads that it \"shows that each page loads, and not that a reservation arrives\". The type check and the contract test also get a specific reason.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The result is marked with \"In a 2026 benchmark of 16 models\" and matches the 61.8 percent in the evidence. \"so expect some failures\" and \"Next time you read a benchmark\" read as advice of the author, and no sentence says that the study compared types of checks.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the number of models and that the figure belongs to the best one, and it warns that \"Your app can have another rate\". The other benchmarks in the boundary do not change which check to add.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: ask what a benchmark counts, \"and add a check of your own that counts the same thing\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the workflows, the booking app and the single extra check. The page that never calls a correct route is a general example of what a contract test misses, not a new fact about this app.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It reports the 61.8 percent and gives no cause for it. The sentences on what each test can see are knowledge of how software tests work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea, that a check must measure \"the same outcome\". The second gives the deciding fact, \"This benchmark counts workflows\". The study and its number come near the end.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that a check must measure the counted outcome decides a different task, the choice of a balance comparison over a row count in a data migration.",
+      "suggestedFix": ""
+    }
+  ]
+}

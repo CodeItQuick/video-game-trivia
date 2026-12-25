@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224822492",
+  "questions": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "setup": "In two benchmarks, AI evaluators often disagreed about the same generated web app. Your release script has four steps for a generated invoice page. Now you switch every AI agent in your project to another model. The page and the files in the repository stay the same.",
+      "question": "Which step is most likely to give a different verdict after the switch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script that compares the total with the old page's total"
+        },
+        {
+          "label": "B",
+          "text": "The Playwright test that an agent wrote and committed"
+        },
+        {
+          "label": "C",
+          "text": "The agent that opens the page and checks the total"
+        },
+        {
+          "label": "D",
+          "text": "The type check of the code that an agent wrote"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "setup": "A literature review found the least evidence on vibe-coded software for data-intensive production code. So you have one of these generated database changes checked again. All four pass their tests.\n```sql\nCREATE VIEW overdue AS\n  SELECT * FROM invoices\n  WHERE due_date < CURRENT_DATE;\n\nUPDATE invoices SET total = subtotal + tax;\n\nALTER TABLE invoices ADD COLUMN total_cents INT;\nUPDATE invoices SET total_cents = ROUND(total * 100);\n\nCREATE INDEX invoices_due ON invoices (due_date);\n```",
+      "question": "Which change gets the extra check, judged by the cost of a fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The change that adds total_cents"
+        },
+        {
+          "label": "B",
+          "text": "The change that adds invoices_due"
+        },
+        {
+          "label": "C",
+          "text": "The change that adds overdue"
+        },
+        {
+          "label": "D",
+          "text": "The change that sets total"
+        }
+      ]
+    }
+  ]
+}

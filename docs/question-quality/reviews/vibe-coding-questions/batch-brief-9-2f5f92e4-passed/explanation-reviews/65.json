@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+Db4nLFfNbfI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Work on a gap to the goal yourself. When the requirements of the goal exclude each other, stop and let the owner choose which one to relax.",
+    "situation": "You must give a client a data export by Friday. The contract says that the export holds every customer record and no personal data. Each customer record consists of a name and an email address. The export script is also only half finished.",
+    "action": "Finish the script without a question, but ask the contract owner now whether to drop the records or to permit masked personal data, because no script can satisfy both terms.",
+    "difference": "The task is to prepare a data delivery under a contract. The deciding fact is a contradiction between completeness and privacy, not a physical limit on the latency of a write.",
+    "stopsWhere": "It gives no advice when nobody knows whether the requirements conflict, for example when a target is only very hard. The principle does not say how long to try before the question goes to the owner.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It shows that the 80 ms round trip makes the 50 ms target impossible, and that \"only the owner can decide\" what to relax.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 50 ms p95, the acknowledgment by both regions, the 80 ms, the 120 ms, the storage engines and the 10 ms are all displayed in the spec or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a write that both regions acknowledge needs at least one round trip, \"so no code can bring the p95 to 50 ms\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a p95 of 120 ms is \"a gap that the agent can measure and work on\", so a miss alone is not a matter for the owner.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It presents an argument from the spec and cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, and therefore no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to tell an agent \"to stop when two requirements conflict\" in the spec.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The spec and the acceptance rule of the owner are in the setup. The 80 ms is the content of the marked finding itself, so the player sees it before the explanation.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no study result. The cost of an acknowledgment across regions is how networks work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the idea that a goal does not say what to give up when it is impossible. The second sentence gives the acknowledgment by both regions, which creates the conflict.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between an unfinished job and a contradictory goal decides what to ask about a contract for a data export.", "suggestedFix": "" }
+  ]
+}

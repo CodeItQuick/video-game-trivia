@@ -1,0 +1,26 @@
+{
+  "explanationKey": "iO8RMuoMUp58",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The cost of a change comes from how many other parts rely on the thing that changes, not from the length of the edit.",
+    "situation": "You want to rename two database columns before a release tomorrow. No query outside one service reads the first column. Seven reports of three other teams read the second column.",
+    "action": "Rename the first column now. Plan the second rename as a migration with the three teams.",
+    "difference": "The task is to schedule schema changes for a release, not to classify a code repair. The deciding fact is the list of outside readers of a column, not the signature or the return type of a function.",
+    "stopsWhere": "It underrates a local change that is hard in itself, such as a new algorithm inside one function. No caller changes, but the work is large.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the empty-list check \"one line inside the average function\" and says that the other repairs reach every caller.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each of the four repairs is discussed by its content, and the callers come from the last sentence of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The repair is small because \"its callers still receive a number\", so no other code changes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The word async is a tiny edit, but the text says that the function then \"returns a promise, which each caller must await\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences report only the move to manual edits and the short repairs. The rule about callers is not attributed to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 355 introductory students and the number of interactions, so the player sees the population.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"count the affected callers before you choose how to repair\" is a concrete habit.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the many callers and the pattern of short repairs. The numbers of the study are research, not scenario facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"as tasks got harder\" repeats the relation in the claim. It offers no story about why the students changed their method.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence ties the size of a repair to the code that relies on it, and the second applies that to the average function and its callers.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question \"what relies on this?\" also decides which database column a team can rename tomorrow.", "suggestedFix": "" }
+  ]
+}

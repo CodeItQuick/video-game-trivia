@@ -1,0 +1,7 @@
+{
+  "questionKey": "wQ9+TOGwPvNx",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to work out the wrong result that the SQL gives although the business rule is correct. The blind one names the mechanism, integer division in \"2 / 100\", and the written one names the wider case, an expert who does not read code. The setup carries that case with \"nobody there reads SQL\". The answers are results of the job, such as \"Every overdue invoice gets a zero fee\", and the player derives them from the statement, so prediction fits.",
+  "flags": []
+}

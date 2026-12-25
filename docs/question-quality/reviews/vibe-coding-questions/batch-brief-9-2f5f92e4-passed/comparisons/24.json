@@ -1,0 +1,7 @@
+{
+  "questionKey": "YoOyzvj0uJEN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives go from a cutoff that no fix moved to a component that nobody changed. The reviewer adds the 504 status, which the author lists as required knowledge. The answers are causes of a symptom, so diagnosis fits. The meaning of 504 helps, but the player can also exclude the three changed parts from the constant 30 seconds, so the question is not only vocabulary.",
+  "flags": []
+}

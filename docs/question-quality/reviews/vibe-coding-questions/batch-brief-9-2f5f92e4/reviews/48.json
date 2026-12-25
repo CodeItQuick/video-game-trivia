@@ -1,0 +1,51 @@
+{
+  "questionKey": "y+A0R0wL/Hu2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent wants to drop a column that looks unused from your repository and a snapshot. Another team's service reads the same database from its own repository. Who has the information that decides if the drop breaks something?",
+  "inferredObjective": "The player sees that a shared database has consumers outside the repository, and asks the owner of that consumer before a destructive schema change.",
+  "inferredConcept": "A shared data store is a public contract. Only its consumers can confirm that a part of it is unused.",
+  "givenInformation": [
+    "The agent sees only your repository and a database snapshot",
+    "The migration drops orders.legacy_ref",
+    "The column has 0 references in the repository and is 99% NULL",
+    "The reporting service is in its own repository and reads the same production database"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The open question is if the reporting service reads legacy_ref. The agent and your tests cannot see that service, and the reporting team knows its queries.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "A coding agent sees only your repository and a database snapshot.",
+    "The reporting team's service, in its own repository, reads the same production database."
+  ],
+  "assumedKnowledge": [
+    "A query that names a dropped column fails",
+    "The tests of one repository do not run the queries of another service"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The reporting service reads the same database from code that you and the agent do not see.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Your test suite does not run the reporting service.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other unknown consumer reads the database.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Safe means that no valuable data is lost with the column.", "answer": "A", "removedByText": true, "resolvedBy": "The setup ends with the reporting service that \"reads the same production database\", so the open risk is another reader." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One percent of the rows has a value, and those rows can show if the column still matters.", "assumptions": ["The stored values show who reads them"], "contradictsScenario": false, "standing": "wrong", "reason": "Rows show what was written, not which outside service reads the column.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A full test run without the column is the normal check before a schema change.", "assumptions": ["The tests cover the reporting service"], "contradictsScenario": true, "standing": "wrong", "reason": "The reporting service is in another repository, so your tests pass even if its queries break.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The original commit explains why the column exists.", "assumptions": ["The purpose of the past equals the use of today"], "contradictsScenario": false, "standing": "wrong", "reason": "History gives a hint about the purpose, but not the present queries of another team.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The team owns the only known outside consumer and can search its queries for the column.", "assumptions": ["The team knows its queries"], "contradictsScenario": false, "standing": "defensible", "reason": "It fills exactly the gap that the repository and the snapshot leave.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,98 @@
+{
+  "questionKey": "BbPa4gtfxLkz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The agent can ship any speedup that keeps the stock figure current. Which proposal can break that condition?",
+  "inferredObjective": "The player recognizes that a read from an asynchronous replica can return old data, while the other optimizations keep the result.",
+  "inferredConcept": "Some optimizations trade consistency for speed, and that trade needs the owner's decision.",
+  "givenInformation": [
+    "The endpoint reads from the primary database",
+    "The agent can ship alone if the endpoint still returns the current stock",
+    "Four fixes are proposed"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An async replica lags behind the primary, so the endpoint can return a stock value that is no longer current.",
+  "confidence": 0.98,
+  "decisiveClues": ["as long as the endpoint still returns the current stock", "async replica"],
+  "assumedKnowledge": ["Asynchronous replication has lag, so replica reads can be stale"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The limit of the agent's freedom is that the stock stays current",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An async replica can be behind the primary",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which fix has the most operational risk to ship, such as a schema change on a live table?",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"as long as the endpoint still returns the current stock\" give the only condition"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Moving the reads off the primary introduces replication lag, so customers can see stock that is already sold.",
+      "assumptions": ["Replication is not synchronous, as the answer says"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one proposal that can break the stated condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Parallel execution changes the order of reads, and order can matter.",
+      "assumptions": ["One query depends on the other"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer calls the queries independent, and both still read the primary.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An index build changes the database, can lock writes and slows later writes, so the owner wants to know.",
+      "assumptions": ["Operational risk also limits the agent"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The scenario permits each fix that keeps the stock current, and an index does not alter query results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Rewriting the matching logic can change which rows pair up, for example with duplicate keys.",
+      "assumptions": ["The rewrite has a bug"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A correct Map lookup gives the same result from the same fresh data. Staleness is inherent only in the replica.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "It means before the agent ships. The condition about current stock decides when that is necessary.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

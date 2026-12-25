@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BLyu7apZI0ta",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two parts that are each correct can give one shared value two meanings. Only a check across the boundary, or a stated meaning, finds this.",
+    "situation": "Sales exports a column named \"discount\" with the value 0.2 for 20 percent. Billing imports the column and treats 0.2 as 0.2 percent. Each team checked its own sheet, and the first invoices go out tomorrow.",
+    "action": "Send one known order through the export and the import, compare the invoice with the expected price, and rename the column so that it states the scale.",
+    "difference": "The task is to prevent a wrong invoice before a launch, and not to diagnose a displayed date. The deciding fact is a fraction read as a percentage, so no epoch or date knowledge helps.",
+    "stopsWhere": "When one part really sends a wrong value, a unit in the name changes nothing. The principle gives no help until somebody knows the correct value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The number is in seconds, and \"JavaScript dates count milliseconds\", so the two parts use different units, as the marked answer says.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The timestamp, the two dates and the passed tests of each part are the displayed ones. The other three causes are the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that the value is 4 March 2026 in seconds and about 20 days after 1 January 1970 in milliseconds. This gives exactly the symptom.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A different time zone moves an event by hours, and not by 56 years\" gives the size argument against time zones.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. The text holds arithmetic, knowledge of dates and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It recommends one test with a known value through both parts, and a unit in the contract or in the field name.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup names a JavaScript chart and shows the raw value. The unit of a JavaScript date is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding to explain. The cause that it gives is how timestamps work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with two parts that read the same value in different ways, and then gives the deciding value with its unit, seconds.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to send a known value across the boundary and to name its unit decides the discount case.", "suggestedFix": "" }
+  ]
+}

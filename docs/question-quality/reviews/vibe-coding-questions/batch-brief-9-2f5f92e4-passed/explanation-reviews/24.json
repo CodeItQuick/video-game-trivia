@@ -1,0 +1,26 @@
+{
+  "explanationKey": "wJyUkueY8bMv",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When several changes leave a symptom exactly as it was, stop work on the changed parts and examine a part that nobody changed.",
+    "situation": "A cloud bill grew by $4,000 a month. The team halved the app servers, moved to a smaller database and deleted old backups. The next bill shows that the extra $4,000 is still there.",
+    "action": "Do not shrink the servers again. List the services on the bill that no change touched, such as log storage or data transfer, and examine those first.",
+    "difference": "The task is to reduce a cost, not to diagnose a failed request. The deciding fact is an amount that three savings did not move, and no status code or time limit helps.",
+    "stopsWhere": "It gives wrong advice when a fix was never active, or when two causes each produce the same symptom. Then a part that was changed can still be at fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names a proxy or load balancer as the sender of a 504 and calls 'its own limit' the likely one, as the marked answer does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three raised timeouts, the 120 seconds and the fixed 30 seconds are the displayed facts, and no answer has a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two reasons support the proxy: no fix touched it, and a 504 is the status that a gateway sends when the server behind it is too slow.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the long query reads that it 'would meet a new limit at 120, not at 30'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses protocol knowledge and the scenario only. No sentence claims a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so the check passes by its rule.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to ask which component produces the symptom before the next prompt for a fix.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup does not mention a proxy, but the displayed 504 implies a gateway, and that link is knowledge of HTTP. No other scenario fact is new.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes that it gives concern status codes and timeouts, not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence sends the player to 'a part that no fix touched', and the second gives the cutoff that stayed at 30.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to leave the changed parts also directs a search for an unexplained cost.", "suggestedFix": "" }
+  ]
+}

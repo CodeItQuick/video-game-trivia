@@ -1,0 +1,49 @@
+{
+  "questionKey": "jgKJZslRZO+o",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One session was told to use integer cents. Later new sessions used floats. Which cause fits every session, also the one on the same afternoon?",
+  "inferredObjective": "The player knows that an instruction in one chat does not reach new sessions, and can reject causes that miss part of the timeline.",
+  "inferredConcept": "Session state is not shared, so a lasting rule must be in a place that every session loads",
+  "givenInformation": [
+    "The rule was given to one session on Friday morning",
+    "New sessions on Friday afternoon and on Monday used floats",
+    "Each session built a separate service",
+    "Each session used one type throughout"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A new session starts without the chat of an earlier one. The rule was only told to the first session, so all later sessions chose their own type.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "you told an AI session",
+    "New sessions that afternoon and on Monday used floats",
+    "used one type throughout"
+  ],
+  "assumedKnowledge": [
+    "A new AI session does not see the chat of an earlier session by default",
+    "A context window belongs to one session"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Nobody saved the rule in a project file or in a memory that sessions share", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The first session followed the rule", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models do lose early instructions when a conversation gets long.", "assumptions": ["All the work happened in one long session"], "contradictsScenario": true, "standing": "wrong", "reason": "The floats come from new sessions, whose context never held the rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A change of the model between Friday and Monday can change its habits.", "assumptions": ["Floats appeared only after the weekend"], "contradictsScenario": true, "standing": "wrong", "reason": "A session on Friday afternoon already used floats, before any weekend update.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The instruction lived in one chat, so only that session knew it.", "assumptions": ["The sessions share no memory"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the first session, the same afternoon and Monday with one cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Model output is sampled, so a choice without a rule can vary between runs.", "assumptions": ["The type varies inside a session"], "contradictsScenario": true, "standing": "wrong", "reason": "Each session used one type throughout, so the type does not change from file to file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

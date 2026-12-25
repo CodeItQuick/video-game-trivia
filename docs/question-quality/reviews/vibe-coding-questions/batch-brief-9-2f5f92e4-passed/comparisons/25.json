@@ -1,0 +1,7 @@
+{
+  "questionKey": "1FFjX3zTth1R",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks what a 50-hour soak test supports about a week. The reviewer states the same task more narrowly: read the retained heap as a leak and project it to the required time. The question asks what the log suggests, so evidence-interpretation fits, although prediction is near. The log gives all numbers, and two answers for each outcome make the player judge the reason.",
+  "flags": []
+}

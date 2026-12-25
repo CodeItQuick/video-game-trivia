@@ -1,0 +1,7 @@
+{
+  "questionKey": "lpUW8KX61mHT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective reads a benchmark beside a bug with another cause, and the reviewer says that a general effect does not prove the cause of one case. The concept and the task agree. The question asks which conclusion fits both the benchmark and the bug, so evidence-interpretation fits, although a part of the work is to trace the cascade. The setup gives the direction of the benchmark result, so the player needs no knowledge of the study.",
+  "flags": []
+}

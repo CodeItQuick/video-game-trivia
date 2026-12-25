@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Guso5izFsYtd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Put changes together only when the system breaks if one of them is late. Ship every other change alone.",
+    "situation": "You must turn on signature checks in a service that receives messages, add signatures in the service that sends them, and update a logging library in both. Messages without a signature are rejected after the check is on. The receiver ignores a signature while the check is off. You can release each service at any time.",
+    "action": "Ask for each change if the system works while the next one is late. Release the signatures of the sender alone, then the check of the receiver, and the library update in its own release.",
+    "difference": "The task is to order releases of two services. The deciding fact is that one order is safe, so nothing has to be combined, while the question has two parts that fail in each order.",
+    "stopsWhere": "It gives no complete advice when the parts depend on each other but cannot go live at the same moment, such as an API and an installed mobile app. A combined release is then impossible, and a compatible middle step is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the migration and the INSERT \"go together\" and that the export \"needs neither of them\", which is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the NOT NULL column, the INSERT, the customer export and the daily deploy, all from the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the failure of each separate order, and says why the export in the same deploy \"only adds one more suspect\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who ships the migration first reads that region is NOT NULL with no default, \"so the old INSERT fails for each new order\" until the next day.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result, only the behavior of the shown SQL and a rule from it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence behind the question, no population, year or study size applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a test to use at work: ask \"if the app still works when the next change is late\", and combine only what fails it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The SQL shows the constraint and the absent default, and the setup says that the new INSERT sets region. So the player can infer that the old INSERT omits it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The two failures come from database rules for a required column and a missing column, which are knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"The smallest safe change holds all the parts that cannot work alone\", and then gives the NOT NULL column with no default.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of a late next change decides the order of releases for signed messages between two services, where the result is to separate and not to combine.", "suggestedFix": "" }
+  ]
+}

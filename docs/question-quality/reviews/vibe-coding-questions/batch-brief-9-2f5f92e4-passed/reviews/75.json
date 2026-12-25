@@ -1,0 +1,48 @@
+{
+  "questionKey": "2pAep71nTiXy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The report total is 600 euros too high, but the joined rows have the right count and no repeated order. Which step of the filter, join and sum pipeline is wrong?",
+  "inferredObjective": "The player can use row counts, distinct counts and sums at an intermediate step to locate a fault in a query.",
+  "inferredConcept": "Reconcile the intermediate results of a pipeline with a trusted source to locate the faulty step",
+  "givenInformation": [
+    "The report filters paid May orders, joins customers and sums amounts",
+    "The report shows 9,600 euros",
+    "The provider lists 300 paid May orders worth 9,000 euros",
+    "The joined rows are 300 rows with 300 distinct order IDs and 9,600 euros"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The joined rows already total 9,600 euros, so the sum is right. No ID repeats and no row is missing from the count, so the join is right. The set of orders itself must be wrong.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "300 rows, 300 distinct order IDs, 9,600 euros",
+    "300 paid orders for May, worth 9,000 euros"
+  ],
+  "assumedKnowledge": [
+    "A join that duplicates orders gives more rows than distinct order IDs",
+    "A filter can swap orders, for example at a month boundary, and keep the same count"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The list of the payment provider is correct", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The report has one fault only", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An inner join removes orders that have no customer record, which is a common report fault.", "assumptions": ["The filter returned more than 300 orders"], "contradictsScenario": true, "standing": "wrong", "reason": "As the only fault it leaves fewer than 300 rows and a total under 9,000 euros.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A total that is too high after a join usually means that rows multiplied.", "assumptions": ["Some order IDs repeat in the joined rows"], "contradictsScenario": true, "standing": "wrong", "reason": "The 300 rows have 300 distinct order IDs, so no order repeats.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The count of orders is right and only the amount is too high, so the sum looks guilty.", "assumptions": ["The joined rows total 9,000 euros"], "contradictsScenario": true, "standing": "wrong", "reason": "The joined rows already hold 9,600 euros before the final sum, which adds nothing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If some May orders are replaced by others with larger amounts, the count stays at 300 and the total rises.", "assumptions": ["As many orders are wrongly included as are left out"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only single fault that gives 300 distinct orders with a wrong total before the sum.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

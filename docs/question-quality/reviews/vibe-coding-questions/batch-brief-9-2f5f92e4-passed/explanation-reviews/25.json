@@ -1,0 +1,26 @@
+{
+  "explanationKey": "62IGa9SDwu9A",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A trial without failures does not cover a longer period if something with a fixed limit fills up during the trial. Project the trend to the full period.",
+    "situation": "A support team tries a new process for two weeks before a three-month launch. Each customer got a reply within the promised two days. The queue of open tickets grew from 40 to 180, and the team cannot hire.",
+    "action": "Do not approve the launch from the kept promise alone. Project the queue over three months, and correct the difference between arriving and closed tickets first.",
+    "difference": "The task is to approve a staffing plan, not to read a memory log. The deciding fact is that tickets arrive faster than people close them, and no garbage collection or heap is involved.",
+    "stopsWhere": "It gives a false alarm when the growth levels off, for example a cache that fills to a set size and then stops. A rise during the trial does not prove a rise without end.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the rising number is 'memory that the code still references' and that 'the heap fills before the week ends', which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 310 MB at hour 10, the zero errors and the week are displayed. The studies stand apart as support and are not treated as part of the log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains why the number after a full collection shows live objects, and then uses the rate to reach the failure.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against the heap that was always too small, it says that the same load needed 310 MB at hour 10, 'so a larger heap only delays failure'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences start with 'Two studies from 2025 and 2026' and repeat the claim without additions. The advice starts with 'Next time', so it reads as the author's own.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the number of studies, the run length and 'most combinations'. It omits that human-written services aged in the same way, but it does not claim that generated code is worse, and neither the reading of the log nor the advice depends on who wrote the code.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can compare the test length with the required uptime and plot memory as well as errors.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The constant load, the 1 GB heap and the required week are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that memory grew in the studies and does not say why. The sentence about garbage collection explains the log, not the studies.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a run cannot clear a longer period while a limited resource fills, and then reads the rising heap number. The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The projection of a filling resource also decides whether a two-week staffing trial supports a longer launch.", "suggestedFix": "" }
+  ]
+}

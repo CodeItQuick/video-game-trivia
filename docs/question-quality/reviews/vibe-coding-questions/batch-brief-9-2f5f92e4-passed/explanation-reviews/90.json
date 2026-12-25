@@ -1,0 +1,26 @@
+{
+  "explanationKey": "duYnKdKitk6/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check of a result against the code proves only that the code does what it says. To find a wrong condition, compare the code with the request.",
+    "situation": "An agent writes a refund function and its unit tests in one step. The policy says that customers can return goods for 30 days. The function uses 14 days, the tests expect 14 days, and all tests pass.",
+    "action": "Do not accept the green tests as proof. Read the limit in the function and in the tests against the policy, and correct both to 30 days.",
+    "difference": "The task is a review of generated tests for a refund rule, not an inspection of query rows. The deciding fact is that the tests were made from the same wrong number as the code.",
+    "stopsWhere": "It gives no help when the request itself is wrong or vague, because then the code can match the request and still not do what the business needs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The first step keeps only those from before 2026\" and \"a newer account that never accepted is missing\" support the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first step, the LEFT JOIN and the last line are the parts of the displayed SQL, and the request for all accounts is in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the inspection misses the fault: the row of a newer account is absent and \"still matches the SQL\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected duplicates from the join learns that the last line keeps only accounts without an acceptance, so one with two acceptances \"is dropped\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an order of work: \"compare the condition of each step with your request first, and then inspect the rows\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The date filter and the word \"all\" are both on the screen before the player answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how the SQL works and reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that a check against the code does not show that the code does what you asked, and then names the request and the date filter.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between what the code says and what was asked also decides how to review tests that repeat a wrong limit.", "suggestedFix": "" }
+  ]
+}

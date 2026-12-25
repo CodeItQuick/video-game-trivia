@@ -1,0 +1,57 @@
+{
+  "questionKey": "NC2Y8PZI62lf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A nightly job deletes inactive accounts for good, and no backup exists. The present tests use little data. Which single extra test matters most?",
+  "inferredObjective": "The player spends limited test time on the failure that nobody can undo, which is the deletion of an account that must stay.",
+  "inferredConcept": "Rank tests by the cost of an irreversible failure, and test that a destructive operation leaves the wrong targets alone.",
+  "givenInformation": [
+    "The job hard-deletes inactive accounts each night.",
+    "The database has no backup.",
+    "The job is idempotent and can run again after a crash.",
+    "The ten tests contain only a few inactive accounts.",
+    "Production has 50,000 inactive accounts.",
+    "There is time for one more test."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If the job deletes an active account, the data is lost forever. A crash on a large batch or on a null email is repaired with a rerun, and two deletes of the same row have the same effect as one.",
+  "confidence": 0.88,
+  "decisiveClues": ["hard-deletes inactive accounts, and the database has no backup", "so you can rerun it after a crash", "contain only a few inactive accounts"],
+  "assumedKnowledge": ["A hard delete removes the row permanently.", "An idempotent job gives the same end state after a second run."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A wrong deletion cannot be undone.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A crash is harmless, because the job can run again.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No present test contains an active account.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The setup says directly that every account in the ten tests is inactive." }
+  ],
+  "otherReadings": [
+    { "reading": "The tests contain few inactive accounts beside other accounts, so active accounts are possibly covered and only the small volume is the gap.", "answer": "B", "removedByText": false, "resolvedBy": "Say that all accounts in the tests are inactive, for example \"The ten tests use a few accounts, all inactive\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The worst result is the loss of a live customer's account, and only this test shows that the job keeps such an account.", "assumptions": ["The present tests have no active account."], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the only failure that a rerun does not repair.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tests use a few accounts and production has 50,000, so a timeout or a long lock appears first in production.", "assumptions": ["Active accounts are already covered."], "contradictsScenario": false, "standing": "wrong", "reason": "A job that stops halfway deletes only accounts that it must delete, and the setup says that a rerun is possible.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code often forgets null values, and old accounts often have incomplete data.", "assumptions": ["The job reads the email."], "contradictsScenario": false, "standing": "wrong", "reason": "The account must be deleted in any case, so the worst effect is a crash that can be repaired.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two runs can overlap when a nightly run takes too long, and a race is hard to find later.", "assumptions": ["A second delete of the same row does harm."], "contradictsScenario": true, "standing": "wrong", "reason": "The job is idempotent, and both runs delete the same inactive accounts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "contain only a few inactive accounts", "developerSays": "use a few accounts, all of them inactive" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The ten tests contain only a few inactive accounts\" has two likely meanings. It can mean that the test data has nothing except inactive accounts, or that the number of inactive accounts is small. The next sentence, \"Production has 50,000 of them\", supports the second meaning. A player then does not know that active accounts are untested, and picks the large batch.",
+      "recommendation": "State the coverage gap directly: \"The ten tests use a few accounts, all inactive.\" Keep the sentence about the 50,000 accounts in production."
+    }
+  ],
+  "verdict": "reword"
+}

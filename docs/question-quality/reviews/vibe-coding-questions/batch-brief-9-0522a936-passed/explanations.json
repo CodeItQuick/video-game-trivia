@@ -1,0 +1,80 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "explanationKey": "7mj/BFutpB/V",
+      "setup": "A generated nightly job hard-deletes inactive accounts, and the database has no backup. The job is idempotent, so you can rerun it after a crash. The ten tests use a few accounts, all inactive. Production has 50,000 of them.",
+      "question": "You have time for one more test, so which case do you cover?",
+      "correctAnswer": "An account that is still active",
+      "wrongAnswers": {
+        "a": "An inactive account with a null email",
+        "b": "Two runs of the job at once",
+        "e": "A batch of 50,000 inactive accounts"
+      },
+      "explanation": "When time is short, test the fault that nobody can undo before the faults that are likely and cheap. A wrong filter deletes active accounts, and no backup brings them back. All ten tests use inactive accounts, so none of them shows that an active account survives. A null email or a large batch can crash the job, and that is perhaps more likely. But a rerun finishes the work. Two runs at once delete the same inactive accounts, and the second delete changes nothing. One test does not cover each path, so keep the other three cases on your list. Next time, write beside your green tests what they did not try, and what a fault there costs.",
+      "evidence": []
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "explanationKey": "BV9OaTlU13aR",
+      "setup": "An AI agent rewrote your import service. In a shadow run on 5,000 randomly sampled production files, its customer balances matched the old service. Your team accepts the small error that such a sample can miss, and import speed doesn't matter.\n```javascript\n// shadow run, on a copy of the database\nfor (const file of files) {\n  await importFile(file);\n}\n\n// production\nfor (const batch of chunk(files, batchSize)) {\n  await Promise.all(\n    batch.map((file) => importFile(file)),\n  );\n}\n```",
+      "question": "What is the widest release that the shadow run supports?",
+      "correctAnswer": "All files, with a batch size of 1",
+      "wrongAnswers": {
+        "a": "All files, with a batch size of 20",
+        "b": "5% of files, with a batch size of 20",
+        "e": "5% of files, with a batch size of 1"
+      },
+      "explanation": "A check supports a release only under the conditions in which the check ran. The shadow loop waits for each import before it starts the next one. Promise.all waits for a batch whose imports all started together. With 20 files, two imports can read the same balance, and one update then overwrites the other. A batch size of 1 runs the files as the check did. The random sample then stands for all production files, within the error that your team accepts, so all files can move. A 5% release limits the number of wrong balances, but it still runs unchecked concurrency. With a batch size of 1, a limit of 5% adds no safety that your team asked for. No study is behind this answer. Next time, compare how the check and production call the code.",
+      "evidence": []
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "explanationKey": "14dmHNOn0RKu",
+      "setup": "Professionals, novices and non-developers use your AI app builder for different reasons. Most professionals and novices sign up with GitHub, and non-developers sign up only by email. You pick interview guests with this query, which should skip your Acme colleagues:\n```sql\nSELECT u.id, u.email\nFROM users u\nLEFT JOIN github_accounts g\n  ON g.user_id = u.id\nWHERE g.login NOT LIKE 'acme-%'\nORDER BY random()\nLIMIT 30;\n```",
+      "question": "Whose reasons are the interviews most likely to cover?",
+      "correctAnswer": "Those of professionals and novices",
+      "wrongAnswers": {
+        "a": "Those of professionals, novices and non-developers",
+        "b": "Those of novices and non-developers",
+        "e": "Those of non-developers only"
+      },
+      "explanation": "A group that never enters your sample cannot tell you what it needs. The left join keeps a user with no GitHub account and fills the GitHub columns with NULL. In SQL, NULL NOT LIKE 'acme-%' is not true, so the WHERE clause then drops that user. Non-developers signed up by email, so they disappear. Most professionals and novices have a GitHub account, so most of them stay. The query drops only your Acme colleagues and the few who have no GitHub account. In a 2026 survey of 162 vibe coders, non-developers came for accessibility, and novices came to learn. Professionals used the tools most at work. One group therefore cannot speak for another. Next time, count the users of each group in the query result before you send invitations.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "explanationKey": "fM3w17sVUu0x",
+      "setup": "An AI tool generated your Android screen in both Jetpack Compose and XML layouts. In each version, the buttons are 40dp high with 20sp labels. Testers with default settings found no faults. Your users set the largest system font size. A study found generated Compose screens more accessible than generated screens with other layouts.",
+      "question": "Which version and change most likely leave the fewest accessibility faults?",
+      "correctAnswer": "Compose, with 40dp as the minimum height",
+      "wrongAnswers": {
+        "a": "Compose, with the label size in dp",
+        "b": "XML, with 40dp as the minimum height",
+        "e": "XML, with the label size in dp"
+      },
+      "explanation": "A general result helps you pick a starting point, and your users' settings show what you must still repair. A size in sp grows with the system font size, and a size in dp does not. At the largest setting, a 20sp label no longer fits a button that is fixed at 40dp, so the text is cut off. A minimum height lets the button grow with its label. A label in dp fits, but it ignores the setting that these users need. The study favors Compose over other layouts. It is one 2026 paper that found 702 issues across four studies, so Compose screens have faults too. Next time, run the main task with your users' settings.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-103",
+          "claim": "Generated native Android screens carry accessibility faults too, and the layout toolkit matters: across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods",
+          "grade": "moderate",
+          "boundary": "One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot. The same paper found that explicit requests for accessibility often added problems, which agrees with `-78`"
+        }
+      ]
+    }
+  ]
+}

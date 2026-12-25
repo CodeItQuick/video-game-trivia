@@ -1,0 +1,50 @@
+{
+  "questionKey": "agIjMs0Dx0PA",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The only test compares a picture of the page with a correct baseline. Which bug does that comparison not see?",
+  "inferredObjective": "The player knows that a screenshot test finds visual changes and does not find lost behavior.",
+  "inferredConcept": "A test can only detect faults that change what it observes",
+  "givenInformation": [
+    "The single test loads /booking and compares a screenshot",
+    "The baseline is correct",
+    "The calendar, the prices and the Book button are inside the viewport"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A button without its click handler looks the same, and the test never clicks it. The other three bugs change visible pixels.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "await expect(page).toHaveScreenshot();",
+    "The calendar, the prices and the Book button all fit in the viewport."
+  ],
+  "assumedKnowledge": [
+    "toHaveScreenshot compares the rendered pixels with the stored baseline",
+    "A click handler has no visible effect before a click"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The baseline shows the correct page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A lost handler does not change how the button looks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The test page gets its prices the same way on each run", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A price bug occurs only with production data, so the test page never shows it", "answer": "C", "removedByText": true, "resolvedBy": "The setup puts the prices in the compared viewport, and no words suggest different data in the test" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The HTML still loads, so a test that only opens the page can pass.", "assumptions": ["The test does not check the look of the page"], "contradictsScenario": true, "standing": "wrong", "reason": "An unstyled page differs strongly from the baseline screenshot.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An empty list is a successful response, so the page raises no error.", "assumptions": ["The test only notices errors"], "contradictsScenario": true, "standing": "wrong", "reason": "The prices vanish from the viewport, so the comparison fails.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A changed symbol is a small difference, and the layout stays the same.", "assumptions": ["The comparison ignores small text changes"], "contradictsScenario": false, "standing": "wrong", "reason": "The default comparison allows no differing pixels beyond the color tolerance, so changed characters fail the test.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The button renders as before, and no step of the test uses it.", "assumptions": ["The handler has no visual effect at rest"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only bug that leaves the picture unchanged.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

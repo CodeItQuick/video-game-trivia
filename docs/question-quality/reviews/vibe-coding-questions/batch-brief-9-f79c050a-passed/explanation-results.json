@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "explanationKey": "tb/cURTd0LXR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check reveals a type of failure only when it measures the same outcome that the failure is counted in. A check of a nearby property can pass while that outcome is broken.",
+        "situation": "A company moves customer accounts to a new billing database. In the last migration, the finance team counted 300 accounts whose balance was wrong after the move. The present plan compares the number of rows in the old and the new tables, and there is time for one more check before the switch.",
+        "action": "Compute the balance of each account in both databases and compare the two values. The count of rows can match while balances are wrong, so it does not measure what the finance team counted.",
+        "difference": "The task is to verify migrated data, not to pick a release test for a generated web app. The deciding fact is that the past failures were wrong balances, so the right check is a data reconciliation, and a browser test of a user workflow is not the answer.",
+        "stopsWhere": "It gives no advice when the counted outcome is not the one that matters to the team. If a benchmark counts finished workflows but the main risk of the app is a leak of private data, a check that copies the benchmark misses that risk.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

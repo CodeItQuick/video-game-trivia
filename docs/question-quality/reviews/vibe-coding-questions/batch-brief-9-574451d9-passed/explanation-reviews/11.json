@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AZW6ecCJZu0/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Words such as \"no\" or \"empty\" cover both a missing value and a value of zero, so a specification must say what happens for each.",
+    "situation": "You ask for a dashboard tile that shows \"no data\" when a sensor has no rainfall. Some sensors are offline and send nothing. Others are online and report 0 mm. Farmers decide on irrigation from the tile.",
+    "action": "Specify two cases in the request: show \"0 mm\" for an online sensor that reports zero, and \"no data\" only for a sensor that sent nothing.",
+    "difference": "The task is to write a display rule, not to trace two operators over a request body. The deciding fact is that an offline sensor and a dry day need different irrigation decisions.",
+    "stopsWhere": "The principle gives no advice when the domain has no valid zero, such as a person's height. Zero and missing are then both errors, and a separate rule adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"a discount of 0 becomes 10 with the first agent and stays 0 with the second\", which is the marked body.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two displayed operators, the default of 10 and the displayed bodies. \"The first agent\" is the label in the code comment, not a position of an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts the rules: `||` falls back \"for each falsy value, and 0 is falsy\", while `??` does so \"only for `null` and `undefined`\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the string zero it says that the string \"is not empty, so it is truthy, and both keep it\", which corrects the usual confusion with the number.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no study in the text, only language semantics and advice about prompts.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is usable in the next prompt: \"state what happens for zero and for a missing field\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The prompt text, both lines of code and the bodies are given. Truthiness is knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the behavior of two operators and gives no cause for a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that \"no\" can mean missing or zero. Sentence two gives the deciding fact that `||` replaces 0 because it is falsy.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between zero and missing decides the display rule for rain sensors, where no JavaScript operator is involved.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "LO24SAu+gLiY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A report total is too high, and the row count goes from 240 to 252 at a left join on email. What fault explains the 12 extra rows?",
+  "inferredObjective": "The player can use row counts after each step to find a join that duplicates rows and so inflates a sum.",
+  "inferredConcept": "Join fan-out: a join key that is not unique on the other side multiplies rows",
+  "givenInformation": [
+    "The orders table has 240 rows",
+    "The load step returns 240 orders",
+    "80 customers are loaded",
+    "The left join from orders to customers on email returns 252 rows",
+    "The report total is too high"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A left join returns each order one time if it has zero or one match. More than 240 rows means that some orders match two or more customers with the same email, and their amounts are added again.",
+  "confidence": 0.98,
+  "decisiveClues": ["load orders: 240 rows", "orders LEFT JOIN customers", "ON email: 252 rows", "The total is higher"],
+  "assumedKnowledge": ["A LEFT JOIN keeps each left row and repeats it for each match", "Unmatched right rows do not appear in a LEFT JOIN"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The load returned the correct 240 orders", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Email is not guaranteed to be unique in customers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only repeated matches can make a left join larger than its left table.", "assumptions": ["Some customers share an email"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the 12 extra rows and the total that is too high.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A left join keeps orders with no customer, and a reader can expect that the report drops them.", "assumptions": ["Such orders are not in the reference total"], "contradictsScenario": true, "standing": "wrong", "reason": "Those orders are part of the 240 rows and of the table total, so they add no row and no amount.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Extra rows after a join can come from records with no partner.", "assumptions": ["The join keeps unmatched customers"], "contradictsScenario": true, "standing": "wrong", "reason": "That is the behavior of a right or full join. Such rows also have no order amount, so the total stays the same.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Orders that are loaded twice also raise the total.", "assumptions": ["The load returns more rows than the table"], "contradictsScenario": true, "standing": "wrong", "reason": "The load step shows 240 rows, which equals the table. The count grows only at the join.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pLcFOHgbRUlh",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Delegate a change that keeps the visible behavior. Keep the decision with a person when the change gives up some behavior to gain something else.",
+    "situation": "An agent must lower the storage bill of an audit log. It can compress the old log files without loss, or it can delete the debug fields from them. The legal team sometimes reads those fields.",
+    "action": "Let the agent compress the files alone. Require a discussion before it deletes the fields, because the readers then get less than before.",
+    "difference": "The goal is a lower cost and not speed. The deciding fact is a permanent loss of information for a reader, and not the age of a value that a replica returns.",
+    "stopsWhere": "It gives the wrong advice for a change that keeps the behavior but is hard to undo or risky to run, such as an index build that locks a busy table. The result is the same, but a person must still agree to the time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the replica \"returns the old stock\" for a moment, which breaks the condition of the setup, and that the other fixes keep the result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The replica, the index, the independent queries and the `Map` are the four displayed fixes, and the stock endpoint is the displayed scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"An async replica applies each write a moment after the primary database\", so a read can return a value that is no longer current.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Independent queries can run together\" is short, but the first sentence gives the test, and a player can see that neither query changes the result of the other.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask which fix changes what the user sees\" when an agent optimizes something.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the primary database and the condition of current stock. The delay of an async replica is knowledge of the subject, and the lost sale is a consequence of it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears. The delay of the replica is how the software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence separates a change that keeps behavior from one that trades it for speed. The second gives the deciding property of the replica, its late writes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of kept or traded behavior also decides which storage saving an agent can make alone.", "suggestedFix": "" }
+  ]
+}

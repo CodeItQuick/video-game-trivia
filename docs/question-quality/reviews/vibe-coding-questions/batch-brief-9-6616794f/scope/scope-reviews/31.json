@@ -1,0 +1,100 @@
+{
+  "questionKey": "h007iW1B66i0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Spreadsheets that an AI agent generates, with a small loan calculation as the case to pick.",
+      "inEvidence": "\"Agents that build a whole spreadsheet model from a request\": 18 agents on finance spreadsheet tasks, GPT models on small problem statements, and ChatGPT on modeling assessments.",
+      "standing": "match",
+      "explanation": "The question is about agent-built spreadsheets, and a loan sheet is a specific case of the finance tasks and small problem statements that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An agent generates the spreadsheets, and the tests concern sheets \"built from one request\". In Loan, C3 uses C2, C4 uses C3 and C5 uses C4. In the other three sheets, no shown formula uses the result of another shown formula.",
+      "inEvidence": "The agent builds the whole model from a request, and the result degrades \"once the model chains more than a few calculations\".",
+      "standing": "match",
+      "explanation": "Loan is the only sheet whose calculations form a chain, so the studied condition points to it. Four linked steps are near the lower edge of \"more than a few\", but the question asks for a choice between sheets, and the other three have no chain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The spreadsheets \"got worse\", so the player gives the extra care to the sheet most at risk.",
+      "inEvidence": "The results \"fall short of professional modeling standards\", and \"the result degrades\" with longer chains.",
+      "standing": "match",
+      "explanation": "\"Got worse\" and \"the result degrades\" name the same general quality of the output. The question does not name a narrower measure, such as a number of errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More chained calculations go with a worse spreadsheet, so the chained sheet gets the careful build.",
+      "inEvidence": "\"The result degrades once the model chains more than a few calculations\".",
+      "standing": "match",
+      "explanation": "Both say that quality falls as the chain grows. The wrong answers rest on the number of rows or the number of formulas, and the claim does not support either one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the finding to \"in tests\" and to sheets built from one request. It gives small, checked steps as the alternative that the player has time for.",
+      "inEvidence": "The boundary names finance tasks, small problem statements, the Wall task and modeling assessments, with inconsistent models. It reports no test of a build in steps.",
+      "standing": "match",
+      "explanation": "The question does not say that the tests showed a gain from small steps. The steps are a given resource, and the tests decide only which sheet is most at risk. No limit in the boundary changes that choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what happened \"in tests\", and the question asks for a choice \"going by those tests\".",
+      "inEvidence": "The grade is moderate, from three evaluations, one of them \"with inconsistent models\".",
+      "standing": "match",
+      "explanation": "The question ties the answer to the tests and does not say that the Loan sheet will fail. That fits moderate evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", \"GPT models on small problem statements and the Wall task\" and \"evaluation of ChatGPT on spreadsheet modeling assessments\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Spreadsheets \"got worse once they chained more than a few calculations\".",
+      "inEvidence": "\"The result degrades once the model chains more than a few calculations\", from systems scored on set tasks.",
+      "severity": "none",
+      "explanation": "The setup reports the test result in nearly the same words as the claim, and it adds no \"because\" and no predicted effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player uses the test result to pick one of four sheets for the careful build.",
+      "inEvidence": "A pattern across the tasks of three evaluations.",
+      "severity": "none",
+      "explanation": "The question asks where to spend limited time \"going by those tests\". It does not state that this Loan sheet will be wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agent-built spreadsheets \"got worse\" in tests with longer chains.",
+      "inEvidence": "The claim itself states that the result \"degrades\", without a rate.",
+      "severity": "none",
+      "explanation": "The past tense and \"in tests\" keep it a reported result. The words \"always\" or \"will fail\" do not occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No sheet has failed yet. The player selects the one to protect before the build.",
+      "inEvidence": "Scores of agents across many spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure. It uses the pattern to rank the risk of future work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI agent\" with no product name, and spreadsheets \"that agents built\".",
+      "inEvidence": "18 agents in one benchmark, plus GPT models and ChatGPT in two other evaluations.",
+      "severity": "none",
+      "explanation": "The evidence covers many agents and not one tool, and the claim also speaks of agents in general. The selected case is a finance calculation, which is the domain of the largest test.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mXktMEf9UaJQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Work stays quick when its amount depends on what is needed now, and not on everything that was ever stored.",
+    "situation": "A nightly job recalculates the balance of every customer from all past invoices. It took ten minutes in the first year and takes five hours now. On a normal day, 2 percent of the customers have a new invoice.",
+    "action": "Recalculate only the customers with a new invoice, and start from their last saved balance. A larger machine only postpones the problem.",
+    "difference": "The task is to redesign a batch calculation, not to load a page. The deciding fact is the small share of customers that changed, and no browser, search or freshness need is involved.",
+    "stopsWhere": "It does not help when the task really needs all rows, such as a yearly total over every account. Then the work must grow, or a summary must be prepared earlier.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the indexed filter and pagination, and adds that 'every entry stays reachable'.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The nightly cache, the offline archive and the compressed, virtualized list are the displayed alternatives, named by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a separate reason for each part: the index finds the rows of one account, and pagination limits each response.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For compression and virtualization, it says that 'the browser still downloads and filters every row', so the cost still grows.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It states that no study is behind the answer, so nothing can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence attached, there is no population or year to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear: compare the rows that a request returns with the rows that the user needs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The filter by account, the growth and the need for old and new entries are given in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only how caches, indexes and lists work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that the data for a request must not grow with the table. Sentence two gives the page that downloads all accounts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea leads to an incremental calculation for a batch job that grew slow.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "aLTPbZDXUykz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks why the fix of a new maintainer does not reach users, and the reviewer names the same task with its cause: the production domain points to another deployment. The reviewer's words are only narrower. The player goes from two version headers back to a cause, so the type is diagnosis. The meaning of no-store helps to reject the caches, but the comparison of the two addresses is still necessary.",
+  "flags": []
+}

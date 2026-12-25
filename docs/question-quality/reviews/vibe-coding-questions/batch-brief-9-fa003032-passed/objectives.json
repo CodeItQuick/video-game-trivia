@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "setup": "In two benchmarks, AI evaluators often disagreed about the same generated web app. Your release script has four steps for a generated invoice page. Now you switch every AI agent in your project to another model. The page and the files in the repository stay the same.",
+      "question": "Which step is most likely to give a different verdict after the switch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script that compares the total with the old page's total"
+        },
+        {
+          "label": "B",
+          "text": "The Playwright test that an agent wrote and committed"
+        },
+        {
+          "label": "C",
+          "text": "The agent that opens the page and checks the total"
+        },
+        {
+          "label": "D",
+          "text": "The type check of the code that an agent wrote"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a verdict that rests on a stored expected value from a verdict that depends on the evaluator.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a committed test runs with no AI model, also when a model wrote it",
+          "a type check gives the same result for the same code",
+          "an agent that checks a page calls its model on each run"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a check that calls a model each time it runs from a check that a model only helped to write, and knows that only the first depends on the model in use.",
+        "inferredConcept": "A judgment made by a model at run time depends on the model, while a fixed program gives the same result for the same input, whoever wrote it.",
+        "selectedReason": "The agent that opens the page is the only step that calls the model during the release. The comparison script, the committed test and the type check are fixed code that runs on unchanged input.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "you switch every AI agent in your project to another model",
+          "The page and the files in the repository stay the same."
+        ],
+        "assumedKnowledge": [
+          "A committed Playwright test runs as ordinary code and calls no model.",
+          "A type checker is a deterministic tool, whoever wrote the code that it checks."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "h3n3wQYum00V",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective chooses an addition that is a new fact for the AI. The reviewer's concept is to add runtime context that the code does not show, instead of evidence that the AI already has. These are the same choice. The player compares each addition with what the AI has, and uses the rule for relative paths to see that the start directory matters. The answers are things to add to the next prompt, so practical application fits.",
+  "flags": []
+}

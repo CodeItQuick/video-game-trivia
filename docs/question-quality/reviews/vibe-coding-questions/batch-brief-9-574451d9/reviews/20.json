@@ -1,0 +1,108 @@
+{
+  "questionKey": "lJQcUWMUvztS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The new page must show the same totals as the old one. Of three checks, with one failure and two passes, which result says something about the correctness of the new total?",
+  "inferredObjective": "The player can judge a check by the source of its expected value, and accepts only a source that is independent of the new code.",
+  "inferredConcept": "A test gives evidence of correctness only when its expected value comes from a trusted source that is independent of the code under test.",
+  "givenInformation": [
+    "A generated page replaces an old invoice page, and no total may change.",
+    "The snapshot comes from the first build of the new page.",
+    "Evaluator A compares the total with the snapshot and fails.",
+    "Evaluator B compares invoiceTotal(items) with the same call and passes.",
+    "Evaluator C compares the total with the total of the old invoice and passes."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The old total is the reference, because no total may change. Evaluator C compares with it. Evaluator B compares the function with itself, and evaluator A compares with an earlier output of the same new page that nobody verified.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "no total may change",
+    "The snapshot comes from the new page's first build.",
+    "expect(total).toBe(invoiceTotal(items));",
+    "expect(total).toBe(oldInvoice.total);"
+  ],
+  "assumedKnowledge": [
+    "A snapshot test compares with a recorded output and shows a change, not an error.",
+    "An assertion that calls the tested function for its expected value passes also when the function is wrong."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The old totals are the reference for a correct total.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "oldInvoice and items describe the same invoice.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A failed test is always a sign that the new total is wrong.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The sentence \"The snapshot comes from the new page's first build.\" shows that the failure is only a difference from an earlier, unverified output."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Only evaluator C takes its expected value from the page whose totals must stay the same.",
+      "assumptions": ["The old invoice is for the same items."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check with an independent expected value that the requirement makes the reference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two evaluators agree, and agreement of independent checks makes the result stronger.",
+      "assumptions": ["Evaluator B can fail when the total is wrong."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Evaluator B uses the same function for both sides, so it passes with a wrong total too and adds no evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Evaluator B calculates the total again from the items and does not depend on old data.",
+      "assumptions": ["The second calculation is independent of the first one."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both sides call invoiceTotal(items), so the check proves only that the function repeats its result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The snapshot caught a changed total, and the requirement says that no total may change.",
+      "assumptions": ["The snapshot holds a correct total."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The snapshot is from the first build of the new page and not from the old page, so the failure does not show which of the two values is right.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The evaluators have the names A, B and C, and the answers have the labels A to D. Answer A is \"Only the pass from evaluator C\" and answer C is \"Only the pass from evaluator B\", so a player can mix up the two sets of letters.",
+      "recommendation": "Name the evaluators 1, 2 and 3 in the code and in the answers."
+    }
+  ],
+  "verdict": "keep"
+}

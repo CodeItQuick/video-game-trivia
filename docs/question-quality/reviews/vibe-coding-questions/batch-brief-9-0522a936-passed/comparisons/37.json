@@ -1,0 +1,7 @@
+{
+  "questionKey": "NC2Y8PZI62lf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks for the untested path with the most costly fault. The reviewer names the untested case with permanent damage and ranks it above repairable cases, which is the same decision in more detail. The player picks one test under a time limit, so practical-application fits. The player must connect the missing backup and the inactive test data, and the setup does not state that conclusion.",
+  "flags": []
+}

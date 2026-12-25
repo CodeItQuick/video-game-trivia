@@ -1,0 +1,26 @@
+{
+  "explanationKey": "K0pDD6kjHaPR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Old code on changed data is not the old state. To separate a code cause from a data cause, use the data from before the change, where the two causes give different results.",
+    "situation": "A search service returns poor results after an upgrade that also rebuilt its index. You go back to the old binary, and the results are still poor. A snapshot of the old index exists. A colleague concludes that the upgrade is innocent and blames the new queries of the users.",
+    "action": "Do not accept the conclusion yet. Run the old binary with the old index on the same queries. Good results there point to the rebuilt index, and poor results point to the queries.",
+    "difference": "The task is to test a colleague's conclusion about search quality. The deciding fact is an index that the upgrade rebuilt and a change in user queries, not duplicate rows from an import.",
+    "stopsWhere": "It gives no advice when the old state was not kept, or when the fault appears only with load or time. A restored copy then does not show the difference.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that on a backup from before the import \"the two causes give different results\", which supports the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Releases 5, 6 and 7, the fresh container, the disabled import and the shared database are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both outcomes and their meaning: duplicates that remain show an older bug, and duplicates that are gone show the import.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a disabled import \"does not remove the rows of yesterday\", so the test cannot clear or blame the import.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text argues from the design of the test and reports no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to take a database backup before a release that writes to existing tables, which makes this test possible.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The import that ran once yesterday and the shared database are in the setup, and the backup is in the marked answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no research finding. That a code rollback leaves data in place is how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a code rollback does not roll back data. The second gives the shared database that the import changed.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a return to the earlier data, not only the earlier code, decides how to test a claim about a rebuilt search index.", "suggestedFix": "" }
+  ]
+}

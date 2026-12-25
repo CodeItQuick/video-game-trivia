@@ -1,0 +1,60 @@
+{
+  "questionKey": "MBc8KaeV5hya",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I checked that each part of the query does what its SQL says. Which error remains, because the SQL itself does not do what I asked for?",
+  "inferredObjective": "The player can compare a generated query with the original request and find a filter that nobody asked for.",
+  "inferredConcept": "Verification against the implementation does not find a difference between the implementation and the requirement.",
+  "givenInformation": [
+    "The request is for all accounts that did not accept the new terms.",
+    "The first step keeps only accounts created before 2026-01-01.",
+    "The second step keeps accounts with no row in acceptances.",
+    "The inspection compares the rows with the SQL."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The request says all accounts, but the CTE drops those created from 2026 on. The drop agrees with the SQL, so an inspection against the SQL accepts it.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "all accounts that haven't accepted the new terms",
+    "WHERE created_at < '2026-01-01'",
+    "All of them match the SQL"
+  ],
+  "assumedKnowledge": [
+    "A LEFT JOIN with IS NULL on the right key keeps only the rows with no match."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The request includes accounts of every creation date.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The left join with IS NULL correctly finds accounts with no acceptance.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The inspection covers the dropped rows, so it already shows the 2026 accounts and does not miss them.", "answer": "D", "removedByText": true, "resolvedBy": "\"All of them match the SQL\" says that the rows were compared with the query and not with the request." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The join looks for a matching acceptance, so an account with none has nothing to join and disappears.", "assumptions": ["The join acts as an inner join."], "contradictsScenario": true, "standing": "wrong", "reason": "A LEFT JOIN keeps the unmatched accounts, and the IS NULL condition selects exactly these.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A LEFT JOIN keeps every candidate, also those with an acceptance.", "assumptions": ["No later condition removes them."], "contradictsScenario": true, "standing": "wrong", "reason": "The final WHERE removes each account that has a matching acceptance.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A join with two matching rows gives two rows for one account.", "assumptions": ["Matched rows stay in the result."], "contradictsScenario": true, "standing": "wrong", "reason": "The join does make two rows, but the IS NULL condition removes both.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The date filter excludes new accounts, and the request never mentions a date.", "assumptions": ["Some accounts were created in 2026."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed fault that the query has, and it agrees with the SQL while it breaks the request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "All of them match the SQL", "developerSays": "Each step does what its SQL says" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"the rows that each step keeps and drops. All of them match the SQL\", a dropped row that \"matches\" the SQL reads as a contradiction for a moment, because a match normally means that a query returns the row.",
+      "recommendation": "Replace the last sentence with \"Each step does what its SQL says.\""
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,87 @@
+{
+  "questionKey": "6u+++vu3taFW",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A name search found no reader of a column. Which team's query can still depend on it?",
+  "inferredObjective": "The player knows that SELECT * reads a column without naming it, so a text search cannot rule that reader out.",
+  "inferredConcept": "A text search finds explicit references only, and implicit dependencies stay hidden.",
+  "givenInformation": [
+    "The column is orders.legacy_ref",
+    "No code of any team contains the name",
+    "Billing sums total, shipping counts rows, search reads id and note",
+    "Support selects every column of one order"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only the support query returns legacy_ref. Its code can display or export all returned columns and never contain the name.",
+  "confidence": 0.98,
+  "decisiveClues": ["SELECT * FROM orders WHERE id = $1;", "found no use of that name"],
+  "assumedKnowledge": [
+    "SELECT * returns all columns",
+    "count(*) counts rows and does not return column values"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "SELECT * includes legacy_ref in its result",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The four queries are the ones that touch the table",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Support receives the column in each row, and generic code can show it to staff with no mention of its name.",
+      "assumptions": ["Code can use a column that it does not name"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only query whose result changes after the drop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Billing carries the highest cost of a mistake, so it deserves the question.",
+      "assumptions": ["The drop can affect the sum"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The query reads only total, and the drop leaves that column alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The shipping query also has a star, so it seems to touch every column.",
+      "assumptions": ["count(*) depends on the set of columns"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "count(*) returns a number of rows, which a column drop does not change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Search reads actual row data and possibly feeds an index with it.",
+      "assumptions": ["Its result contains legacy_ref"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The query lists id and note, so legacy_ref never reaches that team.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "fOBNo3FjAhK6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A label has a typo in its key and in its value, and there is no time to run the tests again. Which edit repairs the display with the least risk?",
+  "inferredObjective": "The player infers from the visible label that the misspelled key matches the stored status, and makes the smallest safe edit by hand.",
+  "inferredConcept": "Under time pressure, change only what the symptom needs and leave identifiers that other code or data depends on.",
+  "givenInformation": [
+    "The deploy is in ten minutes and the test suite takes one hour",
+    "Refunded orders show the misspelled label",
+    "The key and the value are both misspelled",
+    "The label is found with order.status as the key",
+    "The AI tool rewrites the whole file on each request"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The page shows the misspelled label, so the lookup succeeds and order.status holds refnuded. A changed key breaks that lookup. A manual edit of the value repairs the text and leaves the rest of the tested file as it is.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "refunded orders show a misspelled label",
+    "LABELS[order.status]",
+    "Your AI tool regenerates the whole file on every request.",
+    "one-hour test suite just passed"
+  ],
+  "assumedKnowledge": [
+    "An object lookup with a key that does not exist gives undefined",
+    "A regenerated file can contain changes that the earlier test run did not cover"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    {
+      "text": "The lookup works now, because the misspelled label is on the page",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The status value itself is therefore refnuded in the data",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests cannot run again before the deploy",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The status is spelled correctly in the data, so the key is a typo that also needs a repair",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"refunded orders show a misspelled label\" prove that the lookup finds the present key"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The prompt limits the change to the value, and the tool avoids a manual slip.",
+      "assumptions": ["The tool changes nothing else"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool writes the whole file again, so untested changes can enter and nobody can run the suite in ten minutes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The key is the identifier, so its repair seems to fix the root of the typo.",
+      "assumptions": ["The displayed text comes from the key"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The value supplies the text and stays misspelled, and the lookup for the stored status then fails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One string changes, the lookup stays intact, and the reviewer sees a one-word diff.",
+      "assumptions": ["The stored status matches the present key"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It repairs the reported symptom and touches no behavior that the passed tests covered.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Both strings are misspelled, so a complete cleanup avoids a second change later.",
+      "assumptions": ["order.status holds the correct spelling"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "With the correct spelling in the data, the present page shows no label from this entry. The key change removes the label for refunded orders.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

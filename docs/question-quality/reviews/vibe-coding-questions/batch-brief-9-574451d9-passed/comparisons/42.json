@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZABSAHCtWqw9",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective chooses a smaller goal that avoids the part that fails. The reviewer locates that part at the query, and then avoids it with an aggregation in the database. The reviewer's statement is narrower and more technical, but the player does the same thing: find the failing step and pick the plan that does not need it. The reduce() answer makes this necessary, because it is also a smaller goal and still loads all rows. The answers are plans under a deadline, so practical application fits.",
+  "flags": []
+}

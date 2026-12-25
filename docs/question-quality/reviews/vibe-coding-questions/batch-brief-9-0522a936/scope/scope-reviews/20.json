@@ -1,0 +1,100 @@
+{
+  "questionKey": "OUsFNjYeJt1r",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI evaluators of generated web apps, then three evaluators of one generated invoice page.",
+      "inEvidence": "Evaluators of generated apps in \"two 2026 end-to-end web application benchmarks with frontier models\".",
+      "standing": "match",
+      "explanation": "The invoice page is one generated web page, and the setup limits the finding to \"two benchmarks\". The claim does not say in words that the evaluators were AI, but it compares them with \"human experts\", which agrees with the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Several evaluators judge the same generated page, and each one uses its own assertion on the total.",
+      "inEvidence": "Several evaluators judged the same generated apps, and their agreement was measured step by step.",
+      "standing": "match",
+      "explanation": "The core situation is the same: one generated artifact and more than one checker. The three assertions are details of the example. They show how the verdict \"depends on who checks\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the verdicts of evaluators agree. The code alone shows which check confirms the total.",
+      "inEvidence": "\"Pairwise step-level agreement between evaluators\".",
+      "standing": "match",
+      "explanation": "\"Verdicts vary by evaluator\" is the measured outcome. The second half of the answer comes from the requirement for the old totals and from the comparison with oldInvoice.total, and the question does not credit it to the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A different evaluator can give a different verdict on the same app.",
+      "inEvidence": "\"Whether a generated app counts as working depends on who checks\".",
+      "standing": "match",
+      "explanation": "Both say that the verdict changes with the checker. The wrong answer that says \"don't vary\" is the opposite of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not name the evaluator that agreed with experts, and says that the finding comes from two benchmarks.",
+      "inEvidence": "Only a purpose-built evaluator reached 99 percent agreement with human experts.",
+      "standing": "match",
+      "explanation": "The missing limit does not change the answer. The answer itself shows that one evaluator can be reliable when its check fits the requirement, so a player does not learn to distrust all evaluators.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Evaluators \"often disagreed\", and verdicts \"vary by evaluator\".",
+      "inEvidence": "Agreement ranged from 31.8 to 93.6 percent, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Often\" is a fair short form of a range that starts at 31.8 percent, although the best pairs disagreed rarely. The setup does not say that evaluators always disagree.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Verdicts vary by evaluator.",
+      "inEvidence": "The verdict \"depends on who checks\", measured as pairwise agreement on the same apps.",
+      "severity": "none",
+      "explanation": "The question reports the variation that was measured. It gives no reason for the disagreement in the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Three named evaluators give one FAIL and two PASS verdicts on one page.",
+      "inEvidence": "Agreement rates over pairs of evaluators.",
+      "severity": "none",
+      "explanation": "The setup gives the three verdicts as facts of the case. The question does not derive them from the agreement rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Evaluators \"often disagreed\".",
+      "inEvidence": "Agreement from 31.8 to 93.6 percent.",
+      "severity": "none",
+      "explanation": "\"Often\" states a frequency and not a certainty, and the low end of the range supports it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Evaluator 3 confirms the total, and the other two checks do not settle it.",
+      "inEvidence": "The benchmarks do not say why one check passes or fails.",
+      "severity": "none",
+      "explanation": "The player reads the value of each check from the assertions, and not from a benchmark score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is given for \"two benchmarks\" and then illustrated with one web page.",
+      "inEvidence": "Two web application benchmarks with frontier models.",
+      "severity": "none",
+      "explanation": "The setup names the source, and the example stays with a generated web page.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "e8Gx6Nr0hmSf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective chooses the work that tests the external system behind the mock data. The reviewer chose to test the largest unknown first, and named the real behavior of the external API as that unknown. The reviewer's statement is wider, but the action is the same. The answers are four tasks for this week, so practical application fits. The player reasons from the mock JSON and the file that the team only read, and needs no result of a study.",
+  "flags": []
+}

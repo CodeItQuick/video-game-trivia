@@ -1,0 +1,47 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "G/ARPpudnzKx",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Two 2026 end-to-end web application benchmarks with frontier models'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which of four changes has the highest cost of a fault",
+          "inEvidence": "Where evidence about vibe coding exists, by type of use",
+          "standing": "different",
+          "explanation": "The claim ranks types of use by the strength of evidence. It does not measure the cost of a fault, and all four changes are in the same type of use, so it does not separate the correct answer from the others. The answer needs a fact that the claim does not give: an update that overwrites the stored total destroys the old values, while a view, a new column and an index leave them in place.",
+          "suggestedFix": "Let the choices differ in the type of use, for example a prototype, a user-interface change and a production data change, and ask which one the review gives the least evidence for. Or add a claim about the cost of a destructive data change."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

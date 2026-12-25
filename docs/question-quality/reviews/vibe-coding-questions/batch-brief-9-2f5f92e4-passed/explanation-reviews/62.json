@@ -1,0 +1,26 @@
+{
+  "explanationKey": "V/ZZ1axOUyKl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To undo a change of code does not undo the effects that the code already had. Find those effects before the release and limit them.",
+    "situation": "You plan a nightly job that deletes inactive accounts and emails each owner. A feature flag can stop the job at once. A colleague says that the flag makes a full first run safe.",
+    "action": "Do not count on the flag for the deletions and the emails, because it only stops new ones. Run the job first on a few accounts, and check them before the full run.",
+    "difference": "The task is to plan the first run of a destructive job, not to find wrong values after a rollback. The deciding fact is that deletions and emails are irreversible while the flag stops only future work.",
+    "stopsWhere": "It gives the wrong advice when the effects are derived again from sound source data, such as a cache or a search index that the old code rebuilds at the start. The rollback then does repair them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the page \"still shows the wrong totals\" and that the customers' systems \"keep their copies\", which are the two places in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The saved rows, the invoice page, the webhooks and the redeploy are all displayed. It uses no letter or position for an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces each copy: the old version \"does not touch the saved rows\", and the webhooks \"already left\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the page reload reads that the page reads the saved rows, \"so it still shows the wrong totals after a reload\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind this answer\", so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to mark the effects that a redeploy cannot undo before a release, and to release them to a small group first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that totals are saved in Postgres, that the page reads them there and that each total is sent once. The explanation only follows that flow.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding, and its causes are the ordinary behavior of a redeploy, a database and a webhook.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A rollback replaces the code, and not the effects that the code already had\", then names the saved rows that the old version leaves alone.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of effects that outlive the code decides how to start a job that deletes accounts and sends emails.", "suggestedFix": "" }
+  ]
+}

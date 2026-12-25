@@ -1,0 +1,51 @@
+{
+  "questionKey": "CU4Nv/uTeJ1w",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A release script passes its tests on your repository, and other teams want it. Which fact lowers the value of the test result for them specifically, and not equally for everybody?",
+  "inferredObjective": "The player finds the fact that limits how far a test result transfers to another environment, and separates it from weaknesses that apply to all users.",
+  "inferredConcept": "A test result transfers only as far as the tested environment resembles the target environment.",
+  "givenInformation": [
+    "An agent built the script in one day",
+    "Nobody has read the code",
+    "Eight end-to-end tests pass on your team's repository",
+    "Five other teams want to use the script"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only the tested repository is different between your team and the others. The number of tests, the build time and the unread code weaken the evidence for every team equally.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "passes eight end-to-end tests on your team's repository",
+    "weaker evidence for the other teams than for yours"
+  ],
+  "assumedKnowledge": [
+    "Repositories of different teams differ in layout, configuration and release steps"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tests ran only on your team's repository.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other teams release from repositories with a different setup.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which fact is the largest general weakness of this script?", "answer": "D", "removedByText": true, "resolvedBy": "The words \"weaker evidence for the other teams than for yours\" ask for a difference between the teams." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tests show that the script works with your layout and configuration, which the other teams do not share.", "assumptions": ["The repositories differ"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact that makes a difference between your team and the others.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Eight tests are few, and five more teams bring more cases.", "assumptions": ["The low count harms the other teams more than yours"], "contradictsScenario": false, "standing": "wrong", "reason": "The count is the same for all teams. More tests on the same repository leave the gap for the others in place.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fast work often misses cases that new users meet.", "assumptions": ["The build time affects teams differently"], "contradictsScenario": false, "standing": "wrong", "reason": "The build time is not a property of the test evidence, and it is equal for all teams.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Unread code can have assumptions about your team hard-coded in it.", "assumptions": ["A review finds such assumptions"], "contradictsScenario": false, "standing": "wrong", "reason": "The unread code is a risk for your team too. It does not explain why the test result is weaker for the others.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "weaker", "decidedBy": "The strength of the test evidence for the other teams against its strength for your team", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

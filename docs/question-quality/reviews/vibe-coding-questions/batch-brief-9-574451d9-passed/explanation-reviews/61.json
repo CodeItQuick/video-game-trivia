@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mzGhC9gT6uQ1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A change in a generated result does not go back to its source. The next result from that source follows the old rule, so change both.",
+    "situation": "During an incident, an engineer raises the memory limit of a service in the cloud console. The infrastructure template still has the old limit. Tomorrow a colleague creates a second region from that template.",
+    "action": "Put the new limit in the template before the colleague creates the region, and keep the live change.",
+    "difference": "The task is the setup of servers from a template, and no language model or username rule is present. The deciding fact is a console change that the template does not have.",
+    "stopsWhere": "It gives no useful advice when the source is never used again, such as a prompt for a script that runs one time. The correction of the source is then wasted work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Signup therefore accepts maria-lopez\" and the import \"most likely rejects the hyphen\" together give the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the four displayed usernames by their words, and it describes the displayed pattern and the displayed prompt.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains both sides: the second class accepts a hyphen in signup, and the old prompt \"permits only lowercase letters\" in the import.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The underscore looks like a similar separator. The text says that the class \"has no underscore, so maria_lopez fails in both places\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to correct \"the code that runs today and the prompt that you plan to use again\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the prompt, the changed pattern and the fresh session without repo access. The explanation adds only how the pattern reads.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No study appears, so no finding gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a manual edit \"does not reach the prompt\". The second gives the deciding character, the hyphen that the new class accepts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between an edited result and its unchanged source also predicts the wrong memory limit in a region from an old template.", "suggestedFix": "" }
+  ]
+}

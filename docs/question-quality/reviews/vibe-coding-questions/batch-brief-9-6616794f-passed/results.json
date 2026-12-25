@@ -1,0 +1,72 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798225242506",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T19:01:37.296Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "tags": [
+        "Builders & Skills",
+        "Worth a Split"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The spreadsheet with the most calculations carries the most risk.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The word \"chained\" in the setup, and \"filled down 900 rows\", which shows one repeated independent formula."
+        }
+      ],
+      "inferredObjective": "The player can read formulas, trace which result feeds which, and tell a dependent chain from many independent calculations, so that the checking effort goes to the risky task.",
+      "inferredConcept": "The risk of one-shot generation grows with the depth of dependent steps, not with the volume of independent, repeated work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "got worse once they chained more than a few calculations",
+        "C3 =C2+B4   C4 =C3*B5   C5 =C4-B6"
+      ],
+      "assumedKnowledge": [
+        "How spreadsheet cell references work, and that a filled-down formula repeats independently in each row",
+        "That B$9 is a fixed row reference to one shared input"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 11,
+        "answerWords": 16,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

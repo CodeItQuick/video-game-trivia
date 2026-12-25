@@ -1,0 +1,43 @@
+{
+  "questionKey": "upWcX7YcFK9d",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Agents do badly on workbooks with long chains of calculations. Which of four workbooks has the long chain, so that it deserves the careful step-by-step build?",
+  "inferredObjective": "The player can tell a deep chain of dependent formulas from a large number of independent formulas, and spends the checking effort on the chain.",
+  "inferredConcept": "Dependency depth, not volume, drives the risk of error in generated work",
+  "givenInformation": [
+    "An agent will generate four workbooks",
+    "Workbooks built from one prompt got worse once they chained more than a few calculations",
+    "There is time to build only one workbook in small, checked steps"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each of the 8 formulas reads the result above it, so the workbook is a chain of about eight dependent calculations. The other three have many cells but a depth of one or two.",
+  "confidence": 0.96,
+  "decisiveClues": ["once they chained more than a few calculations"],
+  "assumedKnowledge": ["How VLOOKUP, a filled-down row formula and SUM depend on other cells"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The number of chained calculations is what lowers the quality", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Lookups on one table and row products do not depend on each other", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The risk grows with the total number of formulas", "answer": "D", "removedByText": true, "resolvedBy": "The setup says \"chained more than a few calculations\", which is about dependence and not about count" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Lookups are a common source of wrong ranges and match modes, and there are 20 of them.", "assumptions": ["The number of lookups counts as a chain"], "contradictsScenario": true, "standing": "wrong", "reason": "Every lookup reads the same table and none reads another lookup, so the chain has one step.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Every formula takes the previous result, so an early error passes through all later cells.", "assumptions": ["Eight is more than a few"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only workbook whose calculations form a chain longer than a few steps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twelve sheets are the widest structure, and an agent can miss one of them.", "assumptions": ["The number of sheets lowers the quality"], "contradictsScenario": true, "standing": "wrong", "reason": "The same AVERAGE on each sheet is independent of the other sheets, so nothing is chained.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It has the most formulas, and the SUM depends on all 900 products.", "assumptions": ["Many inputs to one SUM count as a long chain"], "contradictsScenario": true, "standing": "wrong", "reason": "The longest path is a product and then a SUM, which is two steps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

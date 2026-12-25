@@ -1,0 +1,100 @@
+{
+  "questionKey": "0AogvVhdglD5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in general, and four student interns.",
+      "inEvidence": "100 tertiary students.",
+      "standing": "match",
+      "explanation": "The setup says 'among students' and keeps the four people inside the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work with an AI tool that generates code.",
+      "inEvidence": "A vibe coding environment that mirrors commercial tools.",
+      "standing": "match",
+      "explanation": "The function is generated code, and the environment of the study stands for the usual tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A correct explanation of code is the sign of better results with an AI tool.",
+      "inEvidence": "Computer-science achievement and writing skill predicted vibe coding performance, and debugging demanded a foundation in programming concepts.",
+      "standing": "match",
+      "explanation": "The result is performance in both. The study measured achievement and not the explanation of one function, but the explanation is the only sign of programming knowledge in the scenario, and only one intern reads the asynchronous code correctly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More programming knowledge goes with better results.",
+      "inEvidence": "Achievement positively predicted performance.",
+      "standing": "match",
+      "explanation": "The sign is the same, and both use 'predict'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names programming knowledge only and says that all four interns are confident.",
+      "inEvidence": "Writing skill also predicted performance, and achievement held after a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "The missing predictor does not change the answer, because the setup gives no difference in writing skill between the interns.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks whose explanation 'predicts' the best results.",
+      "inEvidence": "Moderate grade, from a preregistered study with a statistical prediction.",
+      "standing": "match",
+      "explanation": "A prediction is what the study supports, and the question does not promise the result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'both writing skill and computer-science achievement predicted performance' and 'after controlling for general cognitive skills', in 'a preregistered 2026 study of 100 tertiary students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Knowledge 'predicts' better results.",
+      "inEvidence": "Achievement predicted performance.",
+      "severity": "none",
+      "explanation": "The question keeps the predictive verb and does not say that knowledge produces the results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Picks the one intern whose explanation predicts the best results.",
+      "inEvidence": "A relation across 100 students.",
+      "severity": "none",
+      "explanation": "The question asks for a prediction among four people, which is the most likely result, and not for a certain result of that intern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Predicts better results'.",
+      "inEvidence": "A significant predictor of performance.",
+      "severity": "none",
+      "explanation": "Nothing in the setup or the answer says that knowledge always leads to a better result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Compares four explanations of a function.",
+      "inEvidence": "Student performance, not benchmark scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student interns and an unnamed AI tool.",
+      "inEvidence": "Tertiary students in an environment that mirrors commercial tools.",
+      "severity": "none",
+      "explanation": "The words 'among students' and 'student interns' stop the step to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "CTNm5PZfheeQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two student interns who differ in computer science grades.",
+      "inEvidence": "100 tertiary students, with computer-science achievement as a predictor.",
+      "standing": "match",
+      "explanation": "Student interns are a specific case of the tertiary students in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each intern opens a pull request with code from an AI tool.",
+      "inEvidence": "Students worked in a vibe coding environment that mirrors commercial tools.",
+      "standing": "match",
+      "explanation": "Both situations have a student who builds with an AI tool. The pull request is an added detail, and the finding still applies to the work behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Grades give an order for the review queue. They do not identify the bugs, the safe merge or the rollback.",
+      "inEvidence": "CS achievement predicted vibe coding performance.",
+      "standing": "match",
+      "explanation": "The review order follows from an expected difference in performance. The question rejects the results that the study did not measure, such as fewer bugs in one given pull request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Higher grades correlated with better results.",
+      "inEvidence": "CS achievement predicted performance and stayed significant after a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "The setup gives the same positive relation. The answer does not say which intern goes first, but it reverses nothing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the result to 'a study of students who built with AI'.",
+      "inEvidence": "One preregistered study of 100 tertiary students, plus a case study about debugging.",
+      "standing": "match",
+      "explanation": "The student limit is visible in the setup, and the case stays with students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Grades alone support only a priority, not a verdict on the code.",
+      "inEvidence": "Moderate grade, with a predictor of performance.",
+      "standing": "match",
+      "explanation": "The correct answer is the weakest of the four uses of the grades, which fits a predictor of moderate strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'predicted performance' and 'stayed significant after controlling for general cognitive skills' in a preregistered study of 100 students"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'such grades correlated with better results'",
+      "inEvidence": "Achievement predicted performance.",
+      "severity": "none",
+      "explanation": "The word 'correlated' keeps the finding an association.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The grades of two interns set only a review order.",
+      "inEvidence": "A relation across 100 students.",
+      "severity": "none",
+      "explanation": "The question teaches that the group relation cannot settle the quality of one pull request. The options that claim this are wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No result for either pull request is stated as certain.",
+      "inEvidence": "A predictor, which leaves exceptions.",
+      "severity": "none",
+      "explanation": "A place in a queue is a use of likelihood and promises no result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains no failure.",
+      "inEvidence": "The claim compares students, not failures of a system.",
+      "severity": "none",
+      "explanation": "There is no failed task whose cause the player must name.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to student interns.",
+      "inEvidence": "Tertiary students in an environment that mirrors commercial tools.",
+      "severity": "none",
+      "explanation": "The setup keeps the case with students and names the source as a student study. It does not extend to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

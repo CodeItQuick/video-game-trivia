@@ -1,0 +1,100 @@
+{
+  "questionKey": "3/8z6AOV+7E1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a programming course.",
+      "inEvidence": "355 introductory students.",
+      "standing": "match",
+      "explanation": "The setup names the studied group and is narrower than the word 'builders' in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Hand edits of AI-generated code, with functions that have many callers.",
+      "inEvidence": "Manual edits after prompting, on tasks that get harder.",
+      "standing": "match",
+      "explanation": "The studied situation is repeated. 'Suppose' marks the many callers as an added condition, which only helps to tell a local edit from a wide one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The size of the repair: short and often one line.",
+      "inEvidence": "'Most of those edits are short last-mile repairs, often a single line'.",
+      "standing": "match",
+      "explanation": "A guard for an empty list is a small local repair. The other options change what callers must pass or receive, so they spread over many places.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More hand edits on harder tasks.",
+      "inEvidence": "Builders move to manual editing 'as tasks get harder'.",
+      "standing": "match",
+      "explanation": "The increase goes the same way with difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Places the pattern in one programming course.",
+      "inEvidence": "Introductory students in 2025, plus a framework analysis.",
+      "standing": "match",
+      "explanation": "The setup carries the main limit, and the question does not say that short repairs are the better practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most of those edits' and 'often a single line'.",
+      "inEvidence": "The same two qualifiers, with a moderate grade.",
+      "standing": "match",
+      "explanation": "The question keeps both qualifiers and asks only which repair fits the pattern best.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'13,305 interactions from 355 introductory students' and 'a 2025 framework analysis'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students edited by hand more often on harder tasks.",
+      "inEvidence": "Manual edits rise as tasks get harder.",
+      "severity": "none",
+      "explanation": "The setup reports what students did and uses no causal word.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Matches an example repair to a group pattern.",
+      "inEvidence": "A pattern over 13,305 interactions.",
+      "severity": "none",
+      "explanation": "No student is predicted to make a particular edit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most' and 'often'.",
+      "inEvidence": "'Most' and 'often'.",
+      "severity": "none",
+      "explanation": "The frequency words are those of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Classifies a repair by its size.",
+      "inEvidence": "Logged student interactions.",
+      "severity": "none",
+      "explanation": "The question does not ask why the generated code was wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'That pattern' refers to students in a course.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The question does not extend the pattern to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

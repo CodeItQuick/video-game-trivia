@@ -1,0 +1,97 @@
+{
+  "questionKey": "1FFjX3zTth1R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One generated Java service.",
+      "inEvidence": "Generated service applications from Bolt and other LLM platforms on backend scenarios.",
+      "standing": "match",
+      "explanation": "A generated backend service is the studied kind of system. The claim does not name Java, and the log of the setup supplies the behavior of this service.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A soak test under constant load, with values up to hour 50.",
+      "inEvidence": "\"Sustained load: in 48- to 50-hour runs\".",
+      "standing": "match",
+      "explanation": "The load and the length of the test are those of the studies. The step from 50 hours to a week is a projection that the player makes from the log, and the question asks for it as a suggestion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Heap that grows until the 1 GB limit is reached.",
+      "inEvidence": "Memory that \"grew steadily\" during the runs.",
+      "standing": "match",
+      "explanation": "The measure is memory growth in both. The claim records no crash, but the log grows 220 MB in each 20 hours, and that rate passes 1 GB long before the end of the week.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Memory use goes up with time under load while errors stay at zero.",
+      "inEvidence": "Applications that pass functional tests degrade under sustained load, with growing memory.",
+      "standing": "match",
+      "explanation": "\"errors=0\" beside a rising heap is the same contrast as passed tests beside degradation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The service is generated, and no comparison with human code is made.",
+      "inEvidence": "Human-written implementations showed the same aging, so the finding is \"not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The word \"generated\" only describes the service. The answer blames accumulating objects and not the generator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does this log suggest\", followed by \"It runs out of memory\".",
+      "inEvidence": "Growth in \"most\" combinations, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Suggest\" marks the answer as a reading of the trend. The statement is about this log and not about each generated service.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\", which the researchers set up on BaxBench backend scenarios" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The service runs out of memory \"because live objects keep accumulating\".",
+      "inEvidence": "Steady memory growth under load, with no named mechanism.",
+      "severity": "none",
+      "explanation": "The reason is a reading of `heap_after_full_gc`, which shows what stays after a full collection. It is not presented as a cause that the studies found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A forecast for one service from its own log.",
+      "inEvidence": "A result for most combinations.",
+      "severity": "none",
+      "explanation": "The forecast uses the three values of this service and not the share of the studied applications.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks what the log suggests.",
+      "inEvidence": "Memory grew in most cases, not in all.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely outcome, and the trend makes that outcome the likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The growth of this heap is read from its own measurements.",
+      "inEvidence": "Runs on a set of backend scenarios.",
+      "severity": "none",
+      "explanation": "No difference between tasks of a benchmark is used to explain the growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One Java service, with no statement on other services.",
+      "inEvidence": "Bolt and other LLM platforms, studied by one group.",
+      "severity": "none",
+      "explanation": "The question does not say that all generated services leak or that a certain tool causes it.",
+      "suggestedFix": ""
+    }
+  ]
+}
