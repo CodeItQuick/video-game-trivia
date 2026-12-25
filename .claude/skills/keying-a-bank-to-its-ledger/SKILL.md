@@ -66,7 +66,8 @@ to a reviewed question. This skill is step 3.
 
 - **Owns:** the link from a question to its evidence: the `Questions` column of a ledger
   and `ENABLED_AREAS`.
-- **Input:** a ledger at L2 or better from `evidence-based-practice-questions`, and one bank.
+- **Input:** a ledger at L2 or better from `evidence-based-practice-questions`, one bank, and the
+  objectives of the area from `designing-learning-objectives`.
 - **Output:** a `Questions` reference for each keyed claim, and citations that reach the player.
 - **Next:** `sharpening-quiz-questions` for the words of each question.
   `validate-citation-wiring.mjs` is the check.
@@ -169,17 +170,26 @@ step 5 needs them and L1 produced none. Aim queries at practitioner *belief*, no
 only at findings: "microservices expected benefits not realized" and "CAP theorem
 misinterpretation" are what earned the folklore rows for `system_design`.
 
-### 4. Choose the claims per tier before writing anything
+### 4. Choose the objectives of the tier, then their claims
 
-List the keyable claims still showing `—`:
+**Objectives come first.** Read `docs/learning-objectives/<area>.json`. If it does not exist, run
+`designing-learning-objectives` and stop. Choose the objectives of this tier by what the role
+does and by the gaps in practice. Entry tiers take one clear decision. Senior tiers take
+decisions with trade-offs and constraints that interact. Use a different situation when an
+objective comes back.
+
+Then take the claims that those objectives link with the role `supports`. A `background`,
+`limits` or `unscored-prediction` link never keys an answer. An uncovered claim is not a reason to
+write a question. This list shows the keyable claims that still have `—`, as a check on evidence that no
+objective uses:
 
 ```bash
 grep "^| <area>-" docs/research/practice/<area>.md \
   | awk -F'|' '$7 ~ /—/ && ($4 ~ /strong|moderate/) {print $2, $4}'
 ```
 
-Assign ten to this tier by what the role actually does. Entry tiers take the
-everyday beliefs; senior tiers take claims about the evidence base itself.
+If a claim in the list belongs to a real decision that no objective names, propose the objective.
+Leave the other claims uncovered.
 
 ### 5. Convert one tier file
 

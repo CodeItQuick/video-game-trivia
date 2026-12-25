@@ -543,7 +543,7 @@ test('the command exits 0 when each question skill is valid', () => {
     const run = spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
 
     assert.equal(run.status, 0);
-    assert.equal(run.stdout, '\n6 question skills checked, 0 problem(s)\n');
+    assert.equal(run.stdout, '\n7 question skills checked, 0 problem(s)\n');
 });
 
 test('the command exits 1 and names the file and the problem', () => {
@@ -564,7 +564,7 @@ test('the command exits 1 and names the problem inside a skill file', () => {
     assert.equal(run.status, 1);
     assert.equal(
         run.stdout,
-        '.claude/skills/reviewing-question-clarity/SKILL.md: names references/gone.md, which does not exist\n\n6 question skills checked, 1 problem(s)\n',
+        '.claude/skills/reviewing-question-clarity/SKILL.md: names references/gone.md, which does not exist\n\n7 question skills checked, 1 problem(s)\n',
     );
 });
 

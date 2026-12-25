@@ -25,6 +25,7 @@ export const QUESTION_SKILLS = [
     'converting-a-bank-to-categories',
     'research-backed-questions',
     'reviewing-question-clarity',
+    'designing-learning-objectives',
 ];
 
 // The frontmatter patterns are not a full YAML parser. No package.json of this repo

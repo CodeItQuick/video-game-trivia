@@ -1,0 +1,45 @@
+{
+  "area": "vibe_coding",
+  "objectives": [
+    {
+      "id": "vibe_coding.remember-who-won",
+      "category": "Prompt Rankings",
+      "action": "Recall which side won the experiment",
+      "principle": "",
+      "prerequisites": [],
+      "misconception": "An AI directs a build as well as a person",
+      "takeaway": "People win",
+      "situations": [
+        {
+          "id": "vibe_coding.remember-who-won.the-study",
+          "pattern": "recall",
+          "description": "Twenty experiments compared two sides. Which side won?"
+        }
+      ],
+      "evidence": [
+        { "claimId": "vibe_coding-30", "role": "supports", "basis": "observed", "note": "The row is folklore." },
+        { "claimId": "vibe_coding-32", "role": "supports", "basis": "observed", "note": "The row is contested." },
+        { "claimId": "vibe_coding-29", "role": "supports", "basis": "unknown-mechanism", "note": "No source gives the cause." },
+        { "claimId": "vibe_coding-48", "role": "background", "basis": "observed", "note": "The row is retired." },
+        { "claimId": "vibe_coding-999", "role": "supports", "basis": "observed", "note": "The row does not exist." }
+      ]
+    },
+    {
+      "id": "vibe_coding.remember-who-won",
+      "category": "Builders & Skills",
+      "action": "Recall the size of the experiment",
+      "principle": "A large study is correct",
+      "prerequisites": ["The paper"],
+      "misconception": "The study was small",
+      "limits": ["None"],
+      "takeaway": "Remember the number",
+      "situations": [
+        { "id": "vibe_coding.remember-who-won.the-study", "pattern": "recall", "description": "How many people took part?" },
+        { "id": "vibe_coding.remember-who-won.the-study-again", "pattern": "recall", "description": "How many people took part?" }
+      ],
+      "evidence": [
+        { "claimId": "vibe_coding-29", "role": "proves", "basis": "observed", "note": "The role is not in the list." }
+      ]
+    }
+  ]
+}

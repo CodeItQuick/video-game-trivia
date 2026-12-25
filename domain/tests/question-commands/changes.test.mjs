@@ -11,7 +11,7 @@ describe('skillsToCheck', () => {
     it('names each question skill when the list of assessment types changed', () => {
         expect(skillsToCheck(['domain/src/question-intent.ts'])).toEqual([
             'sharpening-quiz-questions', 'evidence-based-practice-questions', 'keying-a-bank-to-its-ledger',
-            'converting-a-bank-to-categories', 'research-backed-questions', 'reviewing-question-clarity',
+            'converting-a-bank-to-categories', 'research-backed-questions', 'reviewing-question-clarity', 'designing-learning-objectives',
         ]);
     });
 });
