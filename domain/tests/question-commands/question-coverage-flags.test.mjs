@@ -23,6 +23,8 @@ describe('the incidental figures', () => {
         ['a figure of a trial that the essential context names', { setup: 'In a trial, 30 of the deployments worked.', intent: { essentialContext: ['30 deployments worked'] } }],
         ['a figure that an answer uses', { setup: 'A benchmark gave the model 20 tasks.', c: 'Run the 20 tasks again' }],
         ['a year and a label only', { setup: 'In a 2025 study, group 2 had no tests.' }],
+        ['the number of a trial', { setup: 'In trial 1 the tool chose, and in trial 2 you chose. Who chooses in trial 3?' }],
+        ['a free trial', { setup: 'The free trial permits 40 runs.' }],
         ['a code review with a size', { setup: 'A code review read 40 lines.' }],
         ['an answer that the given figures decide', { setup: 'In a trial, 5 of 10 runs failed.', question: 'Of the 5 of 10, how many fail in 20?', a: '5', b: '20', c: '10', e: '1' }],
     ])('does not flag %s', (_, fields) => {
