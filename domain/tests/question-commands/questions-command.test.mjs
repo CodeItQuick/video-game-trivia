@@ -75,6 +75,27 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         expect(findings).toMatchObject([{ rule: 'QQ001', questionKey: 'pinnedKey123', question: 'area-questions/rookie.ts #2', repair: 'Write a different wrong answer' }]);
     });
 
+    // The ref is a commit of this repository, so each question of the other repository is new. E105, finding H3.
+    it('check with a ref exits 1 for a new question with no review, and names the check and the rule', () => {
+        repository.writeBank([{ ...clean, id: 'pinnedKey123' }]);
+
+        const { status, stdout } = run('check', 'domain/src/area-questions', '--base', 'HEAD', '--json');
+
+        const { findings, results } = JSON.parse(stdout);
+        expect(results.filter(one => one.exitCode !== 0).map(one => one.check)).toEqual(['changed questions']);
+        expect(findings).toMatchObject([{ rule: 'QQ035', question: 'area-questions/rookie.ts #1' }]);
+        expect(status).toBe(1);
+    });
+
+    it('check with no ref only lists that question', () => {
+        repository.writeBank([clean]);
+
+        const { status, stdout } = run('check', 'domain/src/area-questions');
+
+        expect(stdout).toContain('reviews of the new questions:\npending ');
+        expect(status).toBe(0);
+    });
+
     it('validate-evidence checks the ledger of a bank question, and prints JSON', () => {
         const question = path.join(import.meta.dirname, '../../src/devops-questions/rookie.ts#3');
 

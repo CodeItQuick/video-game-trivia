@@ -46,7 +46,8 @@ One finding for each failure that names a question.
 export function findingsOf(results) {
     const banks = new Map();
     const keyAt = (file, index) => {
-        if (!banks.has(file)) {banks.set(file, readBankFile(file).questions);}
+        // The name of a bank outside this repository gives no file, so its finding has no key.
+        if (!banks.has(file)) {banks.set(file, existsSync(file) ? readBankFile(file).questions : []);}
         const raw = banks.get(file)[index - 1];
         return raw && questionKey(asQuestion(raw));
     };
@@ -62,6 +63,6 @@ export function findingsOf(results) {
 The findings as text, with each question one time.
 */
 export function findingsText(findings) {
-    const groups = Map.groupBy(findings, one => `${one.question}  key ${one.questionKey}`);
+    const groups = Map.groupBy(findings, one => one.questionKey ? `${one.question}  key ${one.questionKey}` : one.question);
     return [...groups].flatMap(([question, all]) => [question, ...all.flatMap(one => [`  ${one.rule}: ${one.message}`, `    Repair: ${one.repair}`])]).join('\n');
 }
