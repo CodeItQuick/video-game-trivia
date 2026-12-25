@@ -106,6 +106,19 @@ The command checks each catalogue and its mapping, and prints the objectives of 
 Read each note next to its ledger row, because no script can tell that a note says too much. Show
 the user the actions by category. Do not write questions in the same run.
 
+## Join a lesson to a fresh question
+
+A player can meet a surprise in a lesson, where it costs nothing, and then solve a different problem in the scored
+quiz. `silent-failures` is the example to copy, in `docs/learning-objectives/mappings/vibe_coding.json`.
+
+1. Choose a lesson whose claim is evidence for the objective. Its gap guesser or its finding check is the prediction.
+2. Put the worked example in the `aside` of that finding, on one situation of the objective. End it with the takeaway.
+3. Choose a scored question on a second situation. Its setup must decide the answer. Prefer a question that cites no
+   claim of the lesson, because the boss fight of the lesson can show the others.
+4. Add the question to `questions` and the lesson to `lessons` in the mapping, and run `validate-objectives.mjs`.
+
+If no question fits, add no entry, and tell the user. Add no new game and no second store of progress.
+
 ## Two examples to copy
 
 Both are in `docs/learning-objectives/vibe_coding.json`.
