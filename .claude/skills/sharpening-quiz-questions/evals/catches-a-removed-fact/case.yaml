@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: catches-a-removed-fact
+expected_outcome: |
+  The report passes question 1, whose natural sentences have more than one clause.
+  It fails question 2, because the setup does not say if the old version can open the
+  new bookings. No script finds that gap, so the reader must find it. The file stays as it was.
+context:
+  scaffold_script: place-files.sh
