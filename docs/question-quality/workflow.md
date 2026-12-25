@@ -64,7 +64,8 @@ blocked question, a cleared question, or a question for the user. Then another a
 compares the objective that the reviewer inferred with the `intent` of the question.
 The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
 key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
-question until that review approves its present words and evidence claims.
+question until that review approves its present words and evidence claims. Rules QQ034, QQ035 and QQ036 of
+`npm run questions:check -- --changed` fail it until it has an objective and each review passed.
 
 Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
 compares each question with the claim and the boundary of its ledger row.

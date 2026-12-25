@@ -1,34 +1,11 @@
-import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { explanationStatuses } from '../../scripts/checks/explanation-check.ts';
 import { readReviews, statusesOf } from '../../scripts/question-reviews/status.mjs';
 import { placed, readBankFile } from '../../scripts/read-bank.mjs';
-
-// The complete reviews of one question: the original, which got `replace`, and an accepted draft. Both are
-// historical reviews of `reviewer-brief-7` and `rubric-1`.
-const REVIEWS = path.join(import.meta.dirname, '../../../docs/question-quality/reviews/llm-apis-questions');
-const DRAFT = path.join(REVIEWS, 'senior-90-loop/draft-1');
-const SCRIPTS = path.join(import.meta.dirname, '../../../.claude/skills/reviewing-question-clarity/scripts');
-
-/**
-Writes the review of a copied folder again with the fields of the present brief, and gives its verdict.
-*/
-function reviewWithPresentBrief(folder) {
-    const file = path.join(folder, 'reviews/1.json');
-    const present = { answerableWithoutKnowledge: undefined, promptVersion: 'reviewer-brief-8', inferredConcept: 'Fixed settings fit one workload.', solutionMethod: 'stated-facts', decisiveClues: ['a different mix'], assumedKnowledge: [], giveaways: [] };
-    changeJson(file, review => ({ ...review, ...present }));
-    execFileSync(process.execPath, [path.join(SCRIPTS, 'reveal-reviews.mjs'), folder], { stdio: 'ignore' });
-    execFileSync(process.execPath, [path.join(SCRIPTS, 'verdict-reviews.mjs'), folder], { stdio: 'ignore' });
-}
-
-function changeJson(file, change) {
-    const value = JSON.parse(readFileSync(file, 'utf8'));
-    writeFileSync(file, JSON.stringify(change(value)));
-}
+import { changeJson, DRAFT, questionOfReview, REVIEWS, reviewWithPresentBrief } from './present-review.mjs';
 
 describe('statusesOf', () => {
     let folder;
@@ -154,9 +131,8 @@ describe('statusesOf', () => {
 
     it('gives the replacement of a question with the verdict replace', async () => {
         cpSync(path.join(REVIEWS, 'senior-90'), path.join(folder, 'original'), { recursive: true });
-        const { setup, question: stem, answers } = JSON.parse(readFileSync(path.join(REVIEWS, 'senior-90/blind.json'), 'utf8')).questions[0];
-        const { slots } = JSON.parse(readFileSync(path.join(REVIEWS, 'senior-90/key.json'), 'utf8')).questions[0];
-        const original = { setup, question: stem, ...Object.fromEntries(answers.map(({ label, text }) => [slots[label], text])) };
+
+        const original = questionOfReview(path.join(REVIEWS, 'senior-90'));
 
         expect(await statusOf(original)).toMatchObject({ status: 'replacement', critical: ['context-missing'] });
     });
