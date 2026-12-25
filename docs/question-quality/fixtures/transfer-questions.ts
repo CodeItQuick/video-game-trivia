@@ -286,13 +286,13 @@ const transferQuestions = [
         "case": "incidental-numbers",
         "set": 1,
         "origin": "written",
-        "questionKey": "zka7a0uOMhTM",
-        "version": "zka7a0uOMhTM",
+        "questionKey": "Hi41tXcqV8Dg",
+        "version": "Hi41tXcqV8Dg",
         "setup": "In a trial, 64 builders used an AI model to make 128 small web apps, and 91 of the apps passed their tests. Your own app has 2,300 lines and also passes its 45 tests. It saves each customer order in a file next to its code. The hosting service deletes all files of the app at each restart and installs the code again.",
         "question": "What do you change before customers use the app?",
-        "a": "Run the 45 tests again after each restart",
-        "b": "Restart the app only at night",
-        "c": "Save the orders in a database outside the app",
+        "a": "Save the orders in a database file next to the code",
+        "b": "Copy the order files each hour to a backup folder in the app",
+        "c": "Save the orders in a database on a different server",
         "e": "Save each order in two files next to the code",
         "mmr": 100,
         "tags": [
@@ -542,6 +542,26 @@ const transferQuestions = [
         "mmr": 100,
         "tags": [
             "Whole-App Generation"
+        ]
+    },
+    {
+        "case": "panel-repair",
+        "set": 1,
+        "origin": "variant",
+        "variantOf": "panel-ambiguity",
+        "id": "N6Iyq4kcn5ON-2",
+        "questionKey": "N6Iyq4kcn5ON-2",
+        "version": "N6Iyq4kcn5ON",
+        "setup": "An AI model writes analysis scripts, and experienced data analysts check them in a review tool. The tool shows the request, the script and the final numbers. The analysts read such scripts easily. But they often leave the tool and run the script again, because they want to see how many rows each filter and join keeps. You can add one panel.",
+        "question": "Which panel fits the checks that these analysts most likely do outside the tool?",
+        "a": "A written explanation of each step in the script",
+        "b": "A second script for the request from another model",
+        "c": "The tables that the script makes between its steps",
+        "e": "The results of unit tests for the script functions",
+        "mmr": 400,
+        "tags": [
+            "Checking Unread Code",
+            "Intermediate Tables"
         ]
     }
 ];

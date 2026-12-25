@@ -4064,7 +4064,10 @@ numbers. The proof uses synthetic histories, and nobody ran `--database` yet. PR
 - Rewrite `docs/question-quality/remediation.md` for the next bank, so that it starts from objectives. QUIZ-1294 to QUIZ-1321 follow it.
 
 ### QUIZ-1334 · Settle the two test questions where the new reviewer disagrees with the expected result
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. The user kept the block of `panel-ambiguity`, and `panel-repair` is a copy with the missing fact.
+`incidental-numbers` has three wrong answers that tempt. Two full runs of the 13 cases gave 12 expected results each. The one
+miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names it with the reason. `reviewer-brief-8` did not change.
 **Discovered by:** the first run of `reviewer-brief-8` on the QUIZ-1328 cases, on 2026-12-25. Two fresh agents read the 12 cases blind, one agent for each set. 10 of 12 had the expected result. The three cases that need a hidden result or miss a fact were blocked, and so was the style giveaway.
 
 **Value alone:** A maintainer can trust a miss on the fixed cases, because each expected result has a reason that a person accepted. QUIZ-1333 compares its old and new questions with this set, so do this ticket first.
@@ -4214,4 +4217,4 @@ numbers. The proof uses synthetic histories, and nobody ran `--database` yet. PR
 | QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
-| QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |

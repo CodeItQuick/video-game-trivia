@@ -106,9 +106,9 @@
         },
         {
             "case": "incidental-numbers",
-            "words": "bbf0197f2a1f",
+            "words": "c6cd8176d0cb",
             "expected": "pass",
-            "reason": "The numbers of the trial and of the app have no effect on the answer. The deciding fact stands beside them: a restart deletes the files that hold the orders. Only storage outside the app keeps the orders. A number that does not decide is at most a minor finding, and E105 never fails a question only because it contains a number."
+            "reason": "The numbers of the trial and of the app have no effect on the answer. The deciding fact stands beside them: a restart deletes the files that hold the orders. A database file in the app, a second copy and a backup folder all sound safe, but the restart deletes each of them. Only a database on a different server keeps the orders. A number that does not decide is at most a minor finding, and E105 never fails a question only because it contains a number."
         },
         {
             "case": "style-giveaway",
@@ -156,6 +156,12 @@
                 "one-defensible-answer"
             ],
             "reason": "The setup holds many exact numbers, and none of them tells how many apps worked with each tool. The question asks for that hidden result. A player can only guess, although the text looks complete."
+        },
+        {
+            "case": "panel-repair",
+            "words": "75d3b2bb4445",
+            "expected": "pass",
+            "reason": "The panel question with one observation more. The analysts run the script again to see how many rows each filter and join keeps. Only the tables between the steps show that. The analysts already read the script easily, so an explanation adds nothing. A second script and unit tests do not show the rows of this script."
         }
     ]
 }
