@@ -608,11 +608,11 @@ Some of them change a file that an E106 story changes too. Correct those in that
 |---|---|
 | G2, E5, F2, F3, H4 | Done in QUIZ-1342 on 2026-12-25 |
 | B1, B2, B3 | Done in QUIZ-1342 on 2026-12-25 |
-| H2, H3, H5 | In QUIZ-1346, which changes `questions:check` |
+| H2, H3, H5 | Done in QUIZ-1346 on 2026-12-25 |
 | C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
 | A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
 
-**Progress on 2026-12-25:** each finding of the table is corrected, except E3 and the three of QUIZ-1346. The note names the commit of each one.
+**Progress on 2026-12-25:** each finding of the table is corrected, except E3. The note names the commit of each one.
 Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
 **Open:** the user picks the rule for E3.
 
@@ -4409,9 +4409,13 @@ or "ask an expert".
 - The `interface-review` skill ran on the change
 
 ### QUIZ-1346 · Rank and gate questions by reading effort and technical depth
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1338, QUIZ-1340, QUIZ-1342
 **Covers:** 12.1, 12.4 to 12.6, 12.9, 13.1 to 13.4, 14.9, 14.10
+**Shipped:** 2026-12-25. `rank-questions.mjs` has eight levels, and a high reading effort with a low depth comes before a cosmetic defect. `--json` gives one record for
+each question, and `null` is a value that nobody measured. A finding is blocking or advisory. `questions:check -- --changed` prints the advice, and
+`questions:report` shows the shares of each bank. It also corrects H2, H3 and H5 of the E105 review. No question has a depth value yet, so the
+order changes only after QUIZ-1347.
 **Discovered by:** the user on 2026-12-25. `rank-questions.mjs` orders a bank by its defects, and it does not know length or depth.
 
 **Value alone:** a maintainer gets the list of questions to rewrite first, and the questions to leave alone.
@@ -4675,7 +4679,7 @@ to correct.
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
-| QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |

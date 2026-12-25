@@ -50,7 +50,18 @@ describe('findingsOf', () => {
         const output = [`QQ001 Error  ${file} #1 b: the same`, `QQ005 Warning  ${file} #1 c: a word`, `QQ002 Error  ${file} #1 b: overlap (accepted: a reason)`].join('\n');
 
         expect(findingsOf([{ check: 'rules', exitCode: 1, output }])).toEqual([
-            { rule: 'QQ001', questionKey: 'pinnedKey123', question: 'area-questions/rookie.ts #1', check: 'rules', message: 'the same', repair: 'Write a different wrong answer' },
+            { severity: 'blocking', rule: 'QQ001', questionKey: 'pinnedKey123', question: 'area-questions/rookie.ts #1', check: 'rules', message: 'the same', repair: 'Write a different wrong answer' },
+        ]);
+    });
+
+    it('gives a length as advice when a caller asks for advice, also from a check that passed', () => {
+        const output = [`QQ016 Warning  ${file} #1 setup: setup is 70w`, `QQ023 Review  ${file} #1 c: a broad claim`, `QQ005 Warning  ${file} #1 c: a word (accepted: a reason)`].join('\n');
+
+        const findings = findingsOf([{ check: 'rules', exitCode: 0, output }], { withAdvice: true });
+
+        expect(findings.map(one => [one.severity, one.rule, one.repair])).toEqual([
+            ['advisory', 'QQ016', 'Revise the question, or keep it when the advice does not fit'],
+            ['advisory', 'QQ023', 'Revise the question, or keep it when the advice does not fit'],
         ]);
     });
 
@@ -64,8 +75,25 @@ describe('findingsOf', () => {
         expect(finding).toMatchObject({ rule: 'question-schema', message: 'the intent has no intendedAudience' });
     });
 
+    // E105, finding H2.
+    it.each([
+        ['a broken mapping', { output: 'docs/learning-objectives/vibe_coding.json\n  Tests: 4 objective(s)\ndocs/learning-objectives/mappings/vibe_coding.json: question 1: a has no situation b\n' }, 'docs/learning-objectives/mappings/vibe_coding.json', 'question 1: a has no situation b'],
+        ['a mapping that is no JSON', { output: '', errors: 'cannot read docs/learning-objectives/mappings/vibe_coding.json: Unexpected token\n' }, 'docs/learning-objectives/mappings/vibe_coding.json', 'Unexpected token'],
+        ['an area with no ledger', { output: '', errors: 'the area x has no ledger docs/research/practice/x.md\n' }, 'docs/learning-objectives', 'the area x has no ledger docs/research/practice/x.md'],
+    ])('gives a rule and a repair to %s', (_, result, place, message) => {
+        expect(findingsOf([{ check: 'objectives', exitCode: 1, ...result }])).toEqual([
+            { severity: 'blocking', rule: 'objective-schema', question: place, check: 'objectives', message, repair: 'Correct the entry that the message names, as docs/learning-objectives/README.md says' },
+        ]);
+    });
+
+    it('prints the file of a problem that has no question key', () => {
+        const text = findingsText(findingsOf([{ check: 'objectives', exitCode: 1, output: 'docs/learning-objectives/x.json: has no objective\n' }]));
+
+        expect(text).toMatch(/^docs\/learning-objectives\/x\.json\n {2}objective-schema: has no objective\n/);
+    });
+
     it('reads no finding from a check that passed', () => {
-        expect(findingsOf([{ check: 'rules', exitCode: 0, output: `QQ001 Error  ${file} #1 b: the same` }])).toEqual([]);
+        expect(findingsOf([{ check: 'rules', exitCode: 0, output: `QQ001 Error  ${file} #1 b: the same` }], { withAdvice: true })).toEqual([]);
     });
 
     it('prints each question one time, with a repair for each rule', () => {

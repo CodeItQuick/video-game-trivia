@@ -118,6 +118,22 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(1);
     });
 
+    // E105, finding H5. The words stay the same, and the review read the old objective and the old claims.
+    it.each([
+        ['another objective', { learningObjective: 'Name a setting that the vendor fixed.' }, 'the objective or the type changed after the review'],
+        ['another claim', { evidenceClaimIds: ['llm_apis-01'] }, 'the claims changed after the evidence scope review'],
+    ])('exits 1 for a reviewed question with the same words and %s', (_, changed, why) => {
+        reviewWithPresentBrief(review);
+        repository.writeBank([old, approved], BANK);
+        repository.commit();
+        repository.writeBank([old, { ...approved, intent: { ...approved.intent, ...changed } }], BANK);
+
+        const { status, stdout } = check();
+
+        expect(stdout).toBe(`QQ035 llm-apis-questions/senior.ts #2: no finished review approves the present question: ${why}\n1 changed question(s) checked against reviewer-brief-9 and rubric-3, 1 finding(s)\n`);
+        expect(status).toBe(1);
+    });
+
     it.each([
         ['no entry in the mapping', { questions: [] }, 'the mapping of the area gives the question no objective'],
         ['a mapping of older words', mapped('OldOldOldOld'), 'the mapping holds the version OldOldOldOld, and the present words have the version OJWbrPK/VrZ/'],

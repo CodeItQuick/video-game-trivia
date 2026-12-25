@@ -1,21 +1,26 @@
 #!/usr/bin/env node
-// Ranks the bank files, and the questions of each file, by how much they need a fix. QUIZ-1249.
+// Ranks the bank files, and the questions, by how much they need a fix. QUIZ-1249 and QUIZ-1346.
 //
 //     node domain/scripts/rank-questions.mjs [target ...] [--usage <file>] [--json]
 //
 // A target is a bank file or a folder. With no target, the command ranks all banks. It joins the rules
-// and the reviews, and it changes no file. For one file it also lists each question with its reasons.
+// and the reviews with the reading effort and the technical depth, and it changes no file. It names the ten questions to fix
+// first, and all of them for one file. Then it names the questions to keep. A question with a factual or a critical defect
+// comes before one that is only long and shallow, because a wrong key harms a player more.
+//
+// `--json` gives one record for each question, with each metric of section 12 of the criteria of E106. `null` is unknown.
 //
 // `--usage` names the output of `npm run -s question:usage` in server/, which holds the displays and the
 // player reports of each question. Without it, the ranking holds neither.
 //
 // It exits 0 for each ranking, and 2 when it cannot run.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
-import { judged, LEVELS, rankedFiles } from './question-ranking/rank.mjs';
+import { effortByDepth, GROUPS, judged, LEVELS, ranked, rankedFiles } from './question-ranking/rank.mjs';
+import { recordOf } from './question-ranking/record.mjs';
 import { loadRules } from './question-rules/engine.mjs';
 import { asQuestion, bankFolders, readBanks } from './read-bank.mjs';
 import { jsonOf, REPOSITORY } from './run-script.mjs';
@@ -26,6 +31,10 @@ const DIST = '../../server/src/domain/dist';
 const { trackById } = require(`${DIST}/role-track.js`);
 const { bankQuestions } = require(`${DIST}/questioners/player-questioner.js`);
 const { questionKey } = require(`${DIST}/question-key.js`);
+const { allLessons } = require(`${DIST}/lessons/index.js`);
+const { lessonIndex } = require(`${DIST}/lessons/lesson-view.js`);
+const { citationsByStem } = require(`${DIST}/generated/practice-citations.js`);
+const MAPPINGS = path.join(REPOSITORY, 'docs/learning-objectives/mappings');
 
 // The track that a new player opens, by `defaultTrack` of frontend/src/track-link.ts.
 const FIRST_TRACK = 'ai-assisted-developer';
@@ -48,19 +57,77 @@ function firstKeys() {
     return new Set(first.map(question => questionKey(question)));
 }
 
+/**
+Gives the lessons of a question: each lesson of its area that teaches a claim behind its key, and each one
+whose worked example a mapping joins to it. An empty list says that no lesson has the question.
+*/
+function lessonsReader() {
+    const byClaim = lessonIndex(allLessons);
+    const files = readdirSync(MAPPINGS).filter(name => name.endsWith('.json')).map(name => path.join(MAPPINGS, name));
+    const joined = files.map(file => readFileSync(file, 'utf8')).flatMap(text => JSON.parse(text).lessons ?? []);
+    const byQuestion = Map.groupBy(joined, one => one.questionKey);
+    return ({ bank, question }, key) => {
+        const area = bank.replace(/-questions$/, '').replaceAll('-', '_');
+        const claims = (citationsByStem[question] ?? []).filter(one => one.role === 'key' && one.area === area);
+        const taught = claims.flatMap(one => byClaim[one.claimId] ?? []).map(one => one.id);
+        const shown = (byQuestion.get(key) ?? []).map(one => one.lessonId);
+        return [...new Set([...taught, ...shown])];
+    };
+}
+
+/**
+Gives the row of results.json for a review, or undefined when no finished review read the present words.
+*/
+function resultsReader() {
+    const folders = new Map();
+    return ({ isReviewed, folder, questionKey: reviewed }) => {
+        if (!isReviewed) {return;}
+        const file = path.join(REPOSITORY, folder, 'results.json');
+        if (!folders.has(file)) {folders.set(file, JSON.parse(readFileSync(file, 'utf8')).results);}
+        return folders.get(file).find(one => one.questionKey === reviewed);
+    };
+}
+
 const FILE_COLUMNS = {
     'file': one => one.file.replace('domain/src/', ''),
     'first test': one => one.isFirst ? 'yes' : '',
-    ...Object.fromEntries([...LEVELS, 'keep'].map(level => [level, one => one[level]])),
+    ...Object.fromEntries(GROUPS.map(level => [level, one => one[level]])),
     'reports': one => one.reports,
     'displays': one => one.displays,
 };
 
-function textOf(files, hasUsage) {
-    const lines = [table([Object.keys(FILE_COLUMNS), ...files.map(one => Object.values(FILE_COLUMNS).map(cellOf => cellOf(one)))])];
-    if (files.length === 1) {
-        lines.push(files[0].ranked.flatMap((one, at) => [`${at + 1}. ${one.place}  ${one.level}`, ...one.reasons.map(reason => `     ${reason}`)]).join('\n'));
-    }
+/**
+The JSON of a result. JSON has no `undefined`, and a metric that goes away does not say that it is unknown.
+*/
+// eslint-disable-next-line unicorn/no-null
+const jsonText = result => JSON.stringify(result, (_, value) => value === undefined ? null : value, 2);
+
+const FIRST = 10;
+
+const withFindings = questions => questions.flatMap((one, at) => [
+    `${at + 1}. ${one.place}  ${one.level}  ${one.measured.totalWords} words, depth ${one.depth.level}`,
+    ...one.findings.map(({ severity, text }) => `     ${severity}  ${text}`),
+]);
+
+/**
+The places of questions, with each file one time.
+*/
+const byFile = questions => [...Map.groupBy(questions, one => one.file)].map(([file, own]) => `  ${file} ${own.map(one => one.place.slice(file.length + 1)).join(', ')}`);
+
+function textOf({ files, questions, effort }, hasUsage) {
+    const isOneFile = files.length === 1;
+    const toFix = questions.filter(one => LEVELS.includes(one.level));
+    const shown = isOneFile ? toFix : toFix.slice(0, FIRST);
+    const of = level => questions.filter(one => one.level === level);
+    const unknown = questions.filter(one => one.effort.isHigh && one.depth.level === 'unknown').toSorted((one, two) => two.measured.totalWords - one.measured.totalWords);
+    const lines = [
+        table([Object.keys(FILE_COLUMNS), ...files.map(one => Object.values(FILE_COLUMNS).map(cellOf => cellOf(one)))]),
+        table([['Reading effort', 'depth low', 'depth enough', 'depth unknown'], ...Object.entries(effort).map(([name, counts]) => [name, counts.low, counts.enough, counts.unknown])]),
+        [`The questions to fix first, ${shown.length} of ${toFix.length}`, ...withFindings(shown)].join('\n'),
+        [`High reading effort and unknown depth, ${Math.min(FIRST, unknown.length)} of ${unknown.length}. Review these, or state their depth`, ...unknown.slice(0, FIRST).map(one => `  ${one.place}  ${one.measured.totalWords} words`)].join('\n'),
+        [`Unproven: ${of('unproven').length}. No check found a defect, and the depth is unknown or no review approved the present question`, ...(isOneFile ? byFile(of('unproven')) : [])].join('\n'),
+        [`Keep: ${of('keep').length}. No open finding, no word limit passed with no written reason, a known depth that is not low, and an approved review of the present question`, ...byFile(of('keep'))].join('\n'),
+    ];
     if (!hasUsage) {lines.push('No --usage file, so the reports and the displays are not counted.');}
     return lines.join('\n\n');
 }
@@ -80,17 +147,23 @@ async function main() {
     const issuesAt = Map.groupBy(open, one => `${one.file} #${one.index}`);
     const reviewAt = new Map(reviews.questions.map(one => [one.question, one]));
     const first = firstKeys();
+    const lessonsOf = lessonsReader();
+    const resultOf = resultsReader();
 
-    const questions = banks.flatMap(({ file, questions: own }) => {
+    const all = banks.flatMap(({ file, questions: own }) => {
         const isFirst = own.some(one => first.has(keyOf(one.raw)));
         return own.map(one => {
             const place = `${inRepository(file)} #${one.index}`;
             const key = keyOf(one.raw);
-            return judged({ place, file: inRepository(file), issues: issuesAt.get(place) ?? [], review: reviewAt.get(place), isFirst, reports: usage.reports[key], displays: usage.displays[key] });
+            const review = reviewAt.get(place);
+            return judged({
+                place, file: inRepository(file), questionKey: key, lessons: lessonsOf(one, key), issues: issuesAt.get(place) ?? [], review, record: recordOf(one, resultOf(review)),
+                isFirst, reports: usage.reports[key], displays: usage.displays[key],
+            });
         });
     });
-    const files = rankedFiles(questions);
-    console.log(values.json ? JSON.stringify({ files }, undefined, 2) : textOf(files, values.usage !== undefined));
+    const result = { files: rankedFiles(all), effort: effortByDepth(all), questions: ranked(all) };
+    console.log(values.json ? jsonText(result) : textOf(result, values.usage !== undefined));
 }
 
 try {

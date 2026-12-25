@@ -42,10 +42,10 @@ build passes and the linter gives 0 errors. `npm run e2e` did not run, because p
 | G2 | minor | `docs/question-quality/workflow.md`, `drafting-a-puzzle.md:139` | They say that the gates fail a question with no setup. 69 of the 400 questions pass both gates when the setup is removed | Correct the text | Corrected in `0928c1ca` |
 | G3 | minor | `docs/question-quality/commands.md:182` | It says that five scripts flag most banks. None of them does now | Correct the sentence | Corrected in `101c6e16` |
 | G4 | minor | `frontend/test/features/lessons/lesson-page.test.ts:759` | "Sends no result" checks one address only. The present code sends nothing | Check each POST | Corrected in `51f65db9` |
-| H2 | minor | `domain/scripts/question-findings.mjs:31` | A broken mapping gives exit 1 with no rule id and no repair. QUIZ-1332 asks for both | Give these failures a rule | Open |
-| H3 | minor | `domain/tests/question-commands/questions-command.test.mjs:59` | The gate for changed questions can go away, and each test stays green | Test `check` with a ref | Open |
+| H2 | minor | `domain/scripts/question-findings.mjs:31` | A broken mapping gives exit 1 with no rule id and no repair. QUIZ-1332 asks for both | Give these failures a rule | Corrected in `4ee4a3c3` |
+| H3 | minor | `domain/tests/question-commands/questions-command.test.mjs:59` | The gate for changed questions can go away, and each test stays green | Test `check` with a ref | Corrected in `bbe8e259` |
 | H4 | minor | `domain/scripts/question-reviews/gate.mjs` | A rejection by an old brief asks for a rewrite and not for a new review | Test the version before the status | Corrected in `4d704bcc` |
-| H5 | minor | `domain/tests/question-commands/check-reviews-command.test.mjs` | No test covers a new objective or a new claim with the same words | Add both | Open |
+| H5 | minor | `domain/tests/question-commands/check-reviews-command.test.mjs` | No test covers a new objective or a new claim with the same words | Add both | Corrected in `4673f6f7` |
 | H6 | minor | `domain/scripts/question-coverage/flags.mjs:66` | One question in each tier counts as a repeat, which is 100 of the 115 flags | Count inside one tier | Corrected in `c1267ae4` |
 
 ## Findings that were refuted

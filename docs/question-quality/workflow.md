@@ -105,11 +105,18 @@ repository root. `S` is
 | Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]`, or `npm run questions:guessability` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
 | Types | `node domain/scripts/question-types.mjs [<bank> ...]` | How many questions of each assessment type a bank has, against the target of `domain/scripts/question-types/targets.json`. It never exits 1. Step 4 reads it before a new round |
 | Report | `node domain/scripts/question-report.mjs [<bank> ...]`, or `npm run questions:report` | All of these numbers for each bank, and the changes since [the baseline](bank-baseline.json). It never exits 1 |
-| Ranking | `node domain/scripts/rank-questions.mjs [<bank> ...]` | The bank files by how much they need a fix, and the reasons for each question of one file |
+| Ranking | `node domain/scripts/rank-questions.mjs [<bank> ...]` | The bank files and the questions by how much they need a fix, the questions to keep, and one record for each question with `--json` |
 | Rule quality | `node domain/scripts/measure-rules.mjs`, or `npm run questions:regression` | The rules themselves, on the 106 questions of [the regression set](regression-set.md). Run it after a change to a rule |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md`, or `npm run questions:validate-evidence` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
+
+**Which question comes first.** The ranking puts a wrong key first, and then a question that is hard to read and needs little technical
+knowledge. Rewrite those first. For example, `sre.ts #7  disguised  104 words, depth low` takes 104 words to ask for a name. Do not change a question of the list `Keep`. A question that is
+`unproven` needs a review or a stated depth, and not a rewrite. The ranking changes no question. [The question commands](commands.md) explain each level.
+
+**What blocks.** A wrong fact, a wrong key, a second defensible answer and an Error of a rule are `blocking`. A length is `advisory`.
+`npm run questions:check -- --changed` prints both, and only a blocking finding fails the pull request.
 
 **No check of this table sees a necessary fact that is missing from a setup.** Friction fails a question of more than
 10 words with no setup, and Short form does so for 8 words or fewer in the short form. Without their setup, 69 of the 400 Vibe
