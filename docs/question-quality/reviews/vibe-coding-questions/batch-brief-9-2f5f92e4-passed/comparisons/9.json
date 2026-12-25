@@ -1,0 +1,7 @@
+{
+  "questionKey": "zkxuWv8TZMtY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Each objective traces different query results to a rule that the prompt does not give. The reviewer adds that the rule concerns NULL, which is the case in the text. The player goes from 'some averages differ' back to the gap that caused it, so diagnosis fits. The behavior of AVG and COALESCE is relevant knowledge that the player applies, and not a definition to recall.",
+  "flags": []
+}

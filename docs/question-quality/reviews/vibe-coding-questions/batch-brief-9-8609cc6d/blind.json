@@ -1,0 +1,2407 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798222840135",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "OIvkKIgdpgWu",
+      "setup": "An AI tool built the booking page of a music school. At noon, Lena books the room for Monday at nine. At one, Omar books the same hour. At two, Ida books Tuesday. Each of them sees a green confirmation. At three, the school opens the list on another computer. It shows Lena and Ida, but not Omar.",
+      "question": "What most likely happened to the booking that Omar made?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app saved it, and the other computer shows an older list"
+        },
+        {
+          "label": "B",
+          "text": "The app saved it, and it replaced the first booking of that hour"
+        },
+        {
+          "label": "C",
+          "text": "The app never got it, because the page sends no bookings at all"
+        },
+        {
+          "label": "D",
+          "text": "The app refused it, and the page showed green without a check"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "OJFxg/zuIHqj",
+      "setup": "An AI agent built a stock app for a shop from a long list of rules for the structure of the code. In a 2026 test, agents failed more checks when such rules were added. Faults in the code that reads and writes data were the leading cause. From tomorrow, two employees sell the same items. Each one keeps the item page open on a phone all day. You have ten minutes for one check.",
+      "question": "Which check fits both the result of the 2026 test and the work of tomorrow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open the item on both phones, sell one on each, and reload the count"
+        },
+        {
+          "label": "B",
+          "text": "Sell one on the first phone, open the item on the second, sell one there, and reload the count"
+        },
+        {
+          "label": "C",
+          "text": "Open each page on both phones, and compare the names and counts that they show"
+        },
+        {
+          "label": "D",
+          "text": "Read the code beside the list of rules, and mark each rule that it breaks"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "setup": "A member of a seed club changes her address in the club app, and the page shows the new one. She reloads the page, and the old address is back. An hour later, the office prints a label from the app database. It has the new address. She reloads again, and the page still shows the old one.",
+      "question": "What do the label and both reloads show about her change?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app stored it, but the page reads it from another place"
+        },
+        {
+          "label": "B",
+          "text": "The app did not store it, because a reload shows what is stored"
+        },
+        {
+          "label": "C",
+          "text": "The app stored it, but the reload put the old address back"
+        },
+        {
+          "label": "D",
+          "text": "The app stored it late, because the label came after the first reload"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "vnrSY2boptkh",
+      "setup": "The cart of your plant shop loses its content. Your message to the AI says: \"Signed out, I add a fern and reload the page. The cart must hold the fern, but it is empty.\" You have more test results, and the message has space for two of them.",
+      "question": "Which two results show the AI what the loss of the fern depends on?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Signed out, a page change keeps the fern. Signed in, a reload keeps it."
+        },
+        {
+          "label": "B",
+          "text": "Signed in, a page change keeps the fern. Signed in, a reload keeps it."
+        },
+        {
+          "label": "C",
+          "text": "Signed out, a second browser empties the cart. Signed out, a phone empties it."
+        },
+        {
+          "label": "D",
+          "text": "Signed out, a cart with one fern empties. Signed out, a cart with ten empties."
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "dl5q5JZdP2nN",
+      "setup": "An AI tool gives you two versions of a page that turns kilos of fabric into grams of dye. Both give the same amounts up to 10 kg, and different amounts above it. You cannot read code. A correct paper table from last month lists orders of 4, 8 and 14 kg. Today you dye 15 kg and 18 kg.",
+      "question": "Which test tells you the most about which version to use today?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Enter 14 kg in both, and compare with the paper table"
+        },
+        {
+          "label": "B",
+          "text": "Enter 18 kg in both, and compare with a second AI tool"
+        },
+        {
+          "label": "C",
+          "text": "Enter 8 kg in both, and compare with the paper table"
+        },
+        {
+          "label": "D",
+          "text": "Enter 15 kg in both, and ask the tool which amount is right"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "CmOrRJxWuk2n",
+      "setup": "An AI tool built a repair app for one property company. Managers sign in to see the repairs, and a nightly job mails the managers one list of open repairs. Next month a second company joins, in the same database. You told the AI tool that managers see only their own company. Each repair, old or new, now holds a company number. Each page now compares that number with the company of the manager who is signed in. Nothing else in the app changed.",
+      "question": "Which event can still show one company the repairs of the other company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Managers of both companies open the repair list at the same moment"
+        },
+        {
+          "label": "B",
+          "text": "The nightly job mails its list after the second company joins"
+        },
+        {
+          "label": "C",
+          "text": "A manager looks for a repair from before the second company joined"
+        },
+        {
+          "label": "D",
+          "text": "A manager opens a link that a manager of the other company forwarded"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "vrr28F8DP81a",
+      "setup": "You build a billing app for a dog hotel. Your request says: \"Charge $30 a night for each dog. Pickup is until 6 pm. With a third dog, take 10% off.\" The owner answers one question tonight. Tomorrow at noon, the Bell family picks up one dog after two nights. The Ruiz family picks up three dogs after four nights.",
+      "question": "What do you ask the owner tonight, so that both bills are correct tomorrow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How much of the bill does the 10% apply to?"
+        },
+        {
+          "label": "B",
+          "text": "How much does a pickup after 6 pm add to the bill?"
+        },
+        {
+          "label": "C",
+          "text": "How much does a night cost after the first week?"
+        },
+        {
+          "label": "D",
+          "text": "How much does the discount grow with a fourth dog?"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "+IKVjUT06YSZ",
+      "setup": "A yoga studio streams its classes. Its app shows the correct local hour to each viewer. Viewers four hours ahead see classes from 8 p.m. studio time listed one day early. For viewers two hours ahead, this starts with classes from 10 p.m. Morning classes have the correct day for everybody.",
+      "question": "Which cause explains why the wrong day starts at a different class for each group?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The studio enters its late classes under the day before"
+        },
+        {
+          "label": "B",
+          "text": "The app subtracts the clock difference when it must add it"
+        },
+        {
+          "label": "C",
+          "text": "The app lists each class under the day of the studio"
+        },
+        {
+          "label": "D",
+          "text": "The app starts a new day at a fixed hour of the evening"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "setup": "You and Ines send the same request to an AI tool: \"Show the average score of each diver.\" You both enter the same score sheet, with four dives in the contest. Both pages show 7.5 for Mia, who did all four. Leo got 8 points for each of his first three dives, and he missed the last one. Your page shows 8.0 for him, and her page shows 6.0.",
+      "question": "What explains the two different averages for Leo?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One page divides his points by a wrong number of dives"
+        },
+        {
+          "label": "B",
+          "text": "One page reads a wrong score for one of his dives"
+        },
+        {
+          "label": "C",
+          "text": "The request does not say how a missed dive counts"
+        },
+        {
+          "label": "D",
+          "text": "The request does not say how to round an average"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "setup": "Your site for old maps accepts your own photos of 3 MB. Two customers get an error with their scans of 30 MB. Both scans come from the same model of scanner. On your own computer, you now upload two more files. A photo of 30 MB works. A scan of 3 MB from one of the customers gives the error.",
+      "question": "Which conclusion about the failed uploads do you put in the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The error follows the customers, because uploads failed for them and worked for you"
+        },
+        {
+          "label": "B",
+          "text": "The error has two causes, because a large scan and a small scan fail for different reasons"
+        },
+        {
+          "label": "C",
+          "text": "The error follows the scanner, because its files fail at both sizes and photos do not"
+        },
+        {
+          "label": "D",
+          "text": "The error follows the size, because the customers sent much larger files than you did"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "8tGjLLFHHlnW",
+      "setup": "A bar is open from 6 pm to 2 am each day, and people order until it closes. For the owner, a sale at 1 am on Saturday belongs to Friday, because the night is not over. He asks an AI tool for lists of sales, and he does not explain this. The tool can also start a new day at midnight.",
+      "question": "Which list stays the same, whichever meaning of a day the AI tool uses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The time of the first sale on each Friday"
+        },
+        {
+          "label": "B",
+          "text": "The sales on each Friday from 8 pm to 11 pm"
+        },
+        {
+          "label": "C",
+          "text": "The total of all sales in each month"
+        },
+        {
+          "label": "D",
+          "text": "The sales on each Friday from 10 pm to 2 am"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "YQSO+PO7kWZz",
+      "setup": "Each week an AI tool plans who works at which station in a bakery. The manager says that she has no rules for the plan. Still, she moved Sam and two other people by hand last week, for reasons that she did not mention. You have the plan from before and after her changes. You want requests that need fewer corrections each week, and she answers one message.",
+      "question": "Which message helps you find the rules that your request leaves out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Can you mark the stations that you dislike in the next plan?"
+        },
+        {
+          "label": "B",
+          "text": "What was wrong with the old station of each person you moved?"
+        },
+        {
+          "label": "C",
+          "text": "Which stations do you want for those three people next week?"
+        },
+        {
+          "label": "D",
+          "text": "Can you send me each rule that the plan must follow?"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "ayQaoNskA4rf",
+      "setup": "In a 2024 test, nine AI models for code solved fewer tasks with Chinese instructions than with English ones. You ask an AI tool in Chinese for a ferry ticket page. Your request lists the prices for adults, children and dogs. Helpers of disabled passengers travel free, but you did not know the Chinese word for them. An exact English translation of your request gives a second page. Both pages charge helpers the full price, and all other prices are correct.",
+      "question": "Which conclusion fits both the 2024 test and your two ferry pages?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The language can change the result, but this price needs a model that knows ferries"
+        },
+        {
+          "label": "B",
+          "text": "Models work better in English, so a request written in English corrects this price"
+        },
+        {
+          "label": "C",
+          "text": "The language can change the result, but this price needs a sentence about helpers"
+        },
+        {
+          "label": "D",
+          "text": "Models work equally well in both languages, so the wording of a request matters little"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "E6OKO8YdEZCP",
+      "setup": "You build an app for a wool dyer in three parts. The first part reads a photo of a handwritten recipe card and shows the amounts. It reads a 1 as a 7 on three of 30 cards, and two better prompts did not change that. The second part multiplies the amounts for an order, and the third prints a shopping list. The dyer has her cards beside her, and she buys the dye tomorrow.",
+      "question": "What do you request next, so that the shopping list of tomorrow has the correct amounts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A step after the first part, where the dyer corrects the amounts it read"
+        },
+        {
+          "label": "B",
+          "text": "A third prompt for the first part, with examples of a 1 and a 7"
+        },
+        {
+          "label": "C",
+          "text": "The other two parts, with a warning beside each large amount on the list"
+        },
+        {
+          "label": "D",
+          "text": "The second part, with a test of its multiplication on amounts that you type"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "BofIsq8EYmyf",
+      "setup": "In a 2026 test, AI agents built websites. They often wrote only the visible pages, and fancy effects hid that the storage was missing. An AI agent also built the new dashboard of your animal clinic. On its first day, it shows twelve clients and smooth charts, but the clinic entered no client and connected no records yet. Your team writes down four conclusions before anybody tests the dashboard.",
+      "question": "Which conclusion about the clinic dashboard goes further than these facts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The charts can look this smooth with no storage behind them"
+        },
+        {
+          "label": "B",
+          "text": "The twelve clients are no proof that the dashboard stores clients"
+        },
+        {
+          "label": "C",
+          "text": "The twelve clients did not come from the records of the clinic"
+        },
+        {
+          "label": "D",
+          "text": "The agent built this dashboard without a place to store clients"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "HrMAn2G0ItLT",
+      "setup": "For a week, the contact form of a roofing firm said \"Thank you\" while the mail service refused each message. The AI tool now put in the correct mail password. It says that the form also shows an error after a refusal. You have a test copy of the site with the new password.",
+      "question": "Which check shows whether the form still hides a refused message?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send a message with no name, and see if the form shows an error"
+        },
+        {
+          "label": "B",
+          "text": "Send ten messages from the copy, and count how many reach the office"
+        },
+        {
+          "label": "C",
+          "text": "Send a message from the copy, and look for it in the office mailbox"
+        },
+        {
+          "label": "D",
+          "text": "Put a wrong password in the copy, send a message, and read the page"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "setup": "An AI tool built your app, and it starts on your laptop. You send the same files to Ana and Ben, who both have new laptops. The project list has two groups of packages: one to run the app, and one only for developers. Ana installs both groups, and the app starts. Ben wants only to run the app, so he installs the first group. The install shows no error, but the app stops with \"chart-kit is missing\".",
+      "question": "Which fault in the project files explains the results of both colleagues?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The list has chart-kit in the group that is only for developers"
+        },
+        {
+          "label": "B",
+          "text": "The files do not name the setting that tells the app where chart-kit is"
+        },
+        {
+          "label": "C",
+          "text": "The list names a version of chart-kit that new laptops cannot use"
+        },
+        {
+          "label": "D",
+          "text": "The list does not name chart-kit, and you installed it by hand"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It leaves it out, and divides by two"
+        },
+        {
+          "label": "B",
+          "text": "It counts it as 0, the value of all empty cells"
+        },
+        {
+          "label": "C",
+          "text": "It counts it as 3, the middle of the scale"
+        },
+        {
+          "label": "D",
+          "text": "It counts it as 3.9, the average of all classes"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "dCJOTo7PoeMb",
+      "setup": "An AI tool built the order page of your pottery. Ten or more mugs cost 6 euros each, and fewer cost 8 euros each. The page changes the price at one number of mugs, which you cannot see. You tested three mugs and forty mugs, and both prices were correct. You have time for two more orders.",
+      "question": "Which two orders show if the lower price starts at exactly the right number?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nine mugs and eleven mugs"
+        },
+        {
+          "label": "B",
+          "text": "Ten mugs and twenty mugs"
+        },
+        {
+          "label": "C",
+          "text": "Nine mugs and ten mugs"
+        },
+        {
+          "label": "D",
+          "text": "Ten mugs and eleven mugs"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "setup": "An AI tool built a page that adds up the hours of your saw. Three colleagues enter the same days of June last year, and each one sees 182 hours. They judge the total from memory. Two accept it, and one calls it too low. Last year, the mechanic added up each month by hand in a paper log.",
+      "question": "Which conclusion fits the three verdicts on the page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One colleague remembers June badly, so accept the 182 hours"
+        },
+        {
+          "label": "B",
+          "text": "The page loses some hours, so ask the AI tool to repair it"
+        },
+        {
+          "label": "C",
+          "text": "The verdict depends on the tester, so compare 182 with the log"
+        },
+        {
+          "label": "D",
+          "text": "Three testers are too few, so ask ten more colleagues"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "wj26Wt094bWT",
+      "setup": "You write the overtime rule of your bakery from memory, and send this request to two AI tools. Each tool builds a pay page. Each page prints the rule that it uses, and both match your request. For the same week of a baker, both pages show 640 euros.",
+      "question": "Which other amount for this week can show that the rule in both pages is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One that the first tool wrote into its own tests"
+        },
+        {
+          "label": "B",
+          "text": "One that a third AI tool calculates from your request"
+        },
+        {
+          "label": "C",
+          "text": "One that the payroll office calculates from the contract"
+        },
+        {
+          "label": "D",
+          "text": "One that you calculate by hand from your request"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "1MEDJif8vpO/",
+      "setup": "Beginners in your programming course ask an AI assistant about their exercises. It can read their code, but not the text of the exercise. A typical message is a picture of a wrong invoice total with the words \"Fix this\". The picture shows only the total. You can add one question above the message box.",
+      "question": "Which question gets the assistant the facts to check such a total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which numbers did you enter, and what total did you want?"
+        },
+        {
+          "label": "B",
+          "text": "Which repair did you try, and which new total did it give?"
+        },
+        {
+          "label": "C",
+          "text": "Which error text did you see, and when did it appear?"
+        },
+        {
+          "label": "D",
+          "text": "Which line do you suspect, and what must that line do?"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "Y8fkEZyR0zrY",
+      "setup": "The AI has all the code of your parcel app. You wrote only: \"Something is slow.\" Now you add: \"The route page needs eight seconds with more than 100 parcels, and one second with 20. Each other page needs one second with any number.\"",
+      "question": "What do your new sentences give the AI that it did not have in the code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The place in the code where the route page loses its time"
+        },
+        {
+          "label": "B",
+          "text": "The difference that a cause of the slow page must explain"
+        },
+        {
+          "label": "C",
+          "text": "The number of parcels that the route page is built to show"
+        },
+        {
+          "label": "D",
+          "text": "The reason why more parcels make the route page slow"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "setup": "Your app prints tags for wine bottles on a roll that is 60 mm wide. The right side of each tag is missing. Four repairs by the AI changed the left, right, top and bottom margin. Each repair moved the tag, but the print still stops 50 mm from the left edge.",
+      "question": "Which cause fits a print that stops at the same place after each repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tag in the app is wider than the roll in the printer"
+        },
+        {
+          "label": "B",
+          "text": "A paper setting is narrower than the roll in the printer"
+        },
+        {
+          "label": "C",
+          "text": "The AI removes the last repair each time that it makes a new one"
+        },
+        {
+          "label": "D",
+          "text": "The right margin in the app is still too large"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "27a1exCoVwra",
+      "setup": "A service opens the gates of a car park. It must run for a full week without a restart. An AI tool built one version, and a developer wrote another. Both versions pass every functional test, and those tests take ten minutes after a start. Then you run each version for 50 hours with normal traffic. Both still open the gates. The memory in use grew steadily in both, and it did not level off.",
+      "question": "Which version do these results clear for a week at the gates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Both versions, because each one still opened the gates after 50 hours"
+        },
+        {
+          "label": "B",
+          "text": "Both versions, because the functional tests cover each task of the service"
+        },
+        {
+          "label": "C",
+          "text": "Neither version, because the growth can fill the memory later in the week"
+        },
+        {
+          "label": "D",
+          "text": "The hand-written version, because generated code is the usual source of such growth"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "mQUk6cYtO3I7",
+      "setup": "A wine shop has a till app. For each sale, the app reads the stock count, takes off the bottles and saves the new count. On Friday, one till made 60 sales, and the evening count matched the shelf. On Saturday, two tills shared 60 similar sales at the same calm pace. The sales list holds each of the 60 sales with the correct bottles. The shelf has 41 bottles, but the app counts 44.",
+      "question": "Which fault best explains the three extra bottles in the count?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app takes off one bottle when a customer buys two"
+        },
+        {
+          "label": "B",
+          "text": "The app was too busy to take off the bottles of some sales"
+        },
+        {
+          "label": "C",
+          "text": "Some sales started from the same count, and one result was lost"
+        },
+        {
+          "label": "D",
+          "text": "The second till kept some sales on its own device, and never sent them"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "5ZBcbHsEPa3z",
+      "setup": "Your product team has a prototype of an order app for flower shops. An AI tool built ten screens on top of a stock file that you invented. Each screen took about an hour, and two similar screens are left. In the real app, the stock comes from the computer system of a wholesaler. Nobody on the team has connected anything to that system yet. The launch is in four weeks.",
+      "question": "Which work this week tells you the most about whether the launch date holds?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Make one finished screen show stock from the system of the wholesaler"
+        },
+        {
+          "label": "B",
+          "text": "Fill the stock file with 50,000 flowers, and measure each screen"
+        },
+        {
+          "label": "C",
+          "text": "Make the stock file answer late or not at all, and correct the screens"
+        },
+        {
+          "label": "D",
+          "text": "Build the last two screens, and measure how long each one takes"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "joQKriTtQ6om",
+      "setup": "An AI tool built a log page for 400 lifts. The page sends the whole log to the phone, and the technician then types a lift number. It is fast with the first week of entries. By law, each entry stays available for ten years. At a lift, a technician needs the entry that a colleague wrote an hour ago. An inspector who stands there can ask for any year of that lift.",
+      "question": "Which change keeps the page fast in year ten and still serves both people at the lift?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the whole log in a compressed form, with the newest entries on top"
+        },
+        {
+          "label": "B",
+          "text": "Ask for the lift number first, and send that lift in small parts"
+        },
+        {
+          "label": "C",
+          "text": "Send the last month of all lifts, and keep older years in an office file"
+        },
+        {
+          "label": "D",
+          "text": "Send the whole log to each phone at night, and search it there"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "setup": "One request to an AI tool made a report for a food bank. It reads 240 deliveries, adds them for each village, and divides the total by the number of villages. The report shows only the last result, an average of 800 kg. By hand you get 900 kg for your eight villages. You ask the tool to show the steps between. The total is 7,200 kg, as on your paper, and the village table has nine rows.",
+      "question": "Which fault in the steps explains the low average of the food bank?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first step misses some of the deliveries"
+        },
+        {
+          "label": "B",
+          "text": "The last step divides by deliveries and not by villages"
+        },
+        {
+          "label": "C",
+          "text": "The second step puts one village into two rows"
+        },
+        {
+          "label": "D",
+          "text": "The second step swaps the deliveries of two villages"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "EtDypnoITCSA",
+      "setup": "You rent out kayaks for $10 an hour. An AI tool built the price part of your booking tool. Nobody checked it, and it charges one hour too many. The receipt part takes this price and adds 10% tax. To test the receipt, you book two hours. You take the price that the tool shows, add the tax by hand, and compare your total with the receipt.",
+      "question": "What does your test of the kayak receipt show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A difference of $11, because the price has an extra hour"
+        },
+        {
+          "label": "B",
+          "text": "A match at $22, because the receipt part works correctly"
+        },
+        {
+          "label": "C",
+          "text": "A difference of $1, because the tax has an extra hour"
+        },
+        {
+          "label": "D",
+          "text": "A match at $33, because both totals use the same price"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "iSmvIwfOEn7W",
+      "setup": "An AI tool will build four spreadsheets for a festival. You have time to build one of them in small steps, with a check after each step. In a 2026 test, AI agents built whole finance spreadsheets from one request. The results got worse when a spreadsheet chained more than a few calculations. In a chain, each calculation uses the result of the one before.",
+      "question": "Which festival spreadsheet do you build in small steps, if you go by this test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ticket price: pay gives the tax, then the costs, then the loan, then the price"
+        },
+        {
+          "label": "B",
+          "text": "Stall fees: six different discounts, each one worked out from the same list price"
+        },
+        {
+          "label": "C",
+          "text": "Helper pay: the hours times the rate for each helper, on 12 separate pages"
+        },
+        {
+          "label": "D",
+          "text": "Food costs: the price times the number for each of 900 items, and then one total"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "fKcmN7jV5tjn",
+      "setup": "In one hour, you must upload your app to a student contest. The judges will start the upload file on an empty machine. An AI tool made this file from your project folder, and nobody started it yet. You have time for one check. You can rent an empty online machine, or borrow the laptop of Mia. She built her own entry with the same course kit as you.",
+      "question": "Which check do you choose, to find a missing part before the judges do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Start the upload file on the laptop of Mia, and try each feature"
+        },
+        {
+          "label": "B",
+          "text": "Start the upload file on the online machine, and try one feature"
+        },
+        {
+          "label": "C",
+          "text": "Start your project folder on the online machine, and try each feature"
+        },
+        {
+          "label": "D",
+          "text": "Start the upload file on your own laptop, and try each feature"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "fTrY1Kd09APS",
+      "setup": "An AI model wrote the start file of your choir app. It starts the database, and then the app. On your old computer, the database runs day and night. You copy the project folder to a new computer and run the start file. The app stops with \"no database answers\". Ten seconds later, the database reports that it is ready. You start the app again with the same settings, and it works.",
+      "question": "Which fault in the start file did the old computer hide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It leaves out a package that the app needs to reach the database"
+        },
+        {
+          "label": "B",
+          "text": "It starts a database version that the app cannot read"
+        },
+        {
+          "label": "C",
+          "text": "It gives the app an address that is correct only on the old computer"
+        },
+        {
+          "label": "D",
+          "text": "It does not wait until the database can answer the app"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "setup": "Your ticket app reads a payment key from a settings file that you made by hand. With no key, the app uses the test mode of the payment service. That mode accepts each card and moves no money. A theater gets all files except your settings file. It starts the app, and a visitor buys a ticket for 20 euros.",
+      "question": "What do you predict for the first ticket that the theater sells?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app refuses the card, and the visitor gets no ticket"
+        },
+        {
+          "label": "B",
+          "text": "The app stops before the sale, and the theater sees an error"
+        },
+        {
+          "label": "C",
+          "text": "The app accepts the card, and you get the 20 euros"
+        },
+        {
+          "label": "D",
+          "text": "The app accepts the card, and the 20 euros stay with the visitor"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "R2VYAVz+S3Mu",
+      "setup": "An AI tool built a museum page with twenty paintings. A screen reader reads the label of each picture aloud. An automatic check passed because each picture had a label, but every label was the word \"image\". You add one rule: the check now also rejects that word. The tool writes new labels, and the check passes.",
+      "question": "What does the second pass prove about the new labels?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Each label names the painting that it belongs to"
+        },
+        {
+          "label": "B",
+          "text": "Each label tells a blind visitor what the picture shows"
+        },
+        {
+          "label": "C",
+          "text": "Each label is different from the other nineteen labels"
+        },
+        {
+          "label": "D",
+          "text": "Each label exists and is not the old useless word"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "setup": "An AI tool built a booking page. Its only test opens the page and compares one picture with the design. You change three copies. In copy A, the Cancel button looks the same, but a press on it does nothing. In copy B, this button moves below the calendar. In copy C, a press on Book saves the wrong day.",
+      "question": "Which copies does the test reject?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Copy A, copy B and copy C"
+        },
+        {
+          "label": "B",
+          "text": "Copy B, and no other"
+        },
+        {
+          "label": "C",
+          "text": "Copy A and copy B"
+        },
+        {
+          "label": "D",
+          "text": "Copy A and copy C"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "setup": "An AI tool built the sign-up form of your climbing gym. It passed ten tests, each with a new adult and a correct email address. Many of the customers on Monday already have an account. The desk can repair a bad account in a minute. Your insurance ends if the form gives a pass to anybody under 16.",
+      "question": "You have time for one more test, so whose sign-up do you try?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two customers who sign up at the same time"
+        },
+        {
+          "label": "B",
+          "text": "A customer who already has an account"
+        },
+        {
+          "label": "C",
+          "text": "A customer who mistypes the email address"
+        },
+        {
+          "label": "D",
+          "text": "A customer who is fifteen years old"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "wEAdeWElEr54",
+      "setup": "An AI tool built a board game for two players. On Monday, two testers play the first ten turns of a game, and each move follows your rules. On Friday, four pairs play the same version to the end. All moves are correct again, but each of the four games names the loser as the winner.",
+      "question": "Why did the test on Monday miss this fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fault was on the screen, and the testers overlooked it"
+        },
+        {
+          "label": "B",
+          "text": "The fault is rare, and ten turns were too few to meet it"
+        },
+        {
+          "label": "C",
+          "text": "The fault needs more players than the test had"
+        },
+        {
+          "label": "D",
+          "text": "The fault is in the ending, and the test stopped before it"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "setup": "An AI tool plans the kennels of a dog shelter. Your request grew to 20 lines of corrections, and two of them disagree about the kennel at the door. Its plan always puts a dog there. Since your correction in line 9, each dog has its own kennel. A colleague starts again with six lines. They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty. Her plan leaves the door free, but two dogs share a kennel.",
+      "question": "What is the most likely reason that two dogs share a kennel in the new plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The empty kennel at the door leaves too few kennels for all the dogs"
+        },
+        {
+          "label": "B",
+          "text": "The new lines disagree with each other, as two of the old lines did"
+        },
+        {
+          "label": "C",
+          "text": "The new lines lack a rule that one of the old corrections had added"
+        },
+        {
+          "label": "D",
+          "text": "The tool forgets a rule about the dogs when it plans the kennel at the door"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "5O2y31DLaTJk",
+      "setup": "The menu and the search of your zoo site read the same wait time from a shared file. The menu works only with a long wait, and the search works only with a short one. Three times, a repair of one part broke the other. Now the search works. You write: \"Repair the menu, and change nothing in the search folder.\" The shared file is in another folder. The AI obeys, and it sets a long wait again.",
+      "question": "What do you see when you test the menu and the search after this repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Both parts work, because the search folder did not change"
+        },
+        {
+          "label": "B",
+          "text": "Both parts fail, because they read the same wait time"
+        },
+        {
+          "label": "C",
+          "text": "Only the menu works, because the search reads the long wait"
+        },
+        {
+          "label": "D",
+          "text": "Only the search works, because your limit protects it"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "JZRyTmSr6mxM",
+      "setup": "Your ferry app sends no tickets. Two repairs by the AI fail. After the second one, an error text names mail-keys.txt, a file that you did not know about. You put this text in your third request, and you ask again for a repair. The third repair fails with exactly the same error text. A colleague writes a fourth request to the same AI. It has new words, the same error text and the same goal.",
+      "question": "What makes the fourth request a repeat, when the third request was not one?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It asks for the same result as before"
+        },
+        {
+          "label": "B",
+          "text": "It comes after a repair that failed"
+        },
+        {
+          "label": "C",
+          "text": "It holds only facts sent before"
+        },
+        {
+          "label": "D",
+          "text": "It goes to an AI that failed before"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "yIqMg+GrWc0v",
+      "setup": "Your food bank app shows 900 deliveries with names and addresses. Above the list, it shows a total for each of the four districts, and you know that these totals are correct. The export of the list still fails after five repairs, and none of them showed why. Tonight, the board compares the districts in a report. The board must not see who gets food.",
+      "question": "Which plan gives the board what it needs tonight with the least risk?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Type the four totals into the report, and look for the export fault tomorrow"
+        },
+        {
+          "label": "B",
+          "text": "Take a picture of each page with deliveries, and add the pictures to the report"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI for the export once more, and add the file to the report"
+        },
+        {
+          "label": "D",
+          "text": "Copy the 900 deliveries into a sheet, and add up each district for the report"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "v1w4/HqaMdmZ",
+      "setup": "A theme park has two tools that an AI built from prompts. One is a prototype of a map screen. The other calculates how much weight a ride can carry. Both passed the same short test. A colleague found a review that sorted the published evidence on this way of building by type of use. The most evidence is about prototypes and screens. The least is about tools where a fault can injure people.",
+      "question": "Which reason to hold back only the weight calculator do these facts support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The review found serious faults in the tools that can injure people"
+        },
+        {
+          "label": "B",
+          "text": "A wrong weight can injure people, and little evidence covers such tools"
+        },
+        {
+          "label": "C",
+          "text": "Tools like the calculator turn out wrong more often than prototypes do"
+        },
+        {
+          "label": "D",
+          "text": "A calculator can hide more faults, and the short test misses them"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "setup": "A bakery gets 200 orders each evening, and a new app adds them up. You checked ten orders, all for whole loaves, and the app was right. Tonight 20 of the 200 orders are for cake by weight, and the other 180 are for whole loaves. The old way on paper is correct, and it stays for one more week. The staff has time for 40 orders on paper before the baking starts at two. A wrong sum means that a cafe gets the wrong goods.",
+      "question": "Which plan for tonight uses the app as widely as your check supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Paper for the 20 cake orders, and the app for the rest"
+        },
+        {
+          "label": "B",
+          "text": "Paper for 40 orders picked by chance, and the app for the rest"
+        },
+        {
+          "label": "C",
+          "text": "The app for all orders, and paper for the 20 cake orders tomorrow"
+        },
+        {
+          "label": "D",
+          "text": "Paper for the 40 largest orders, and the app for the rest"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "nF9eSkFWM3/K",
+      "setup": "A doctor built an advice app with an AI tool. She also has 78 automatic test cases. Each case compares the advice of the app with an expected result. All 78 pass, and users like the app, so she wants to open it to every patient. Then another doctor reviews the cases by hand. He finds that the expected result is medically wrong in 17 of them. The app never crashed.",
+      "question": "Why did these 17 cases pass before the review?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The cases did not reach the parts of the app that give wrong advice"
+        },
+        {
+          "label": "B",
+          "text": "The app gave the same wrong advice that the cases expected"
+        },
+        {
+          "label": "C",
+          "text": "The cases only noticed a crash, and wrong advice does not cause one"
+        },
+        {
+          "label": "D",
+          "text": "The app gave correct advice in the test, and its advice changed later"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "setup": "A nurse who cannot write code built a stock app for her clinic with an AI tool. It took her 13 hours. She wrote eight requirements from the daily work of her clinic. She tried each one on the real stock, and the app met all eight. Now a manager wants the app in six clinics on Monday. He says: \"It met every requirement, so it is ready for all of them.\"",
+      "question": "Which fact makes her check say less about the other five clinics than about hers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The nurse took the requirements from her daily work"
+        },
+        {
+          "label": "B",
+          "text": "The nurse who tried the app cannot write code"
+        },
+        {
+          "label": "C",
+          "text": "The check covered only eight requirements"
+        },
+        {
+          "label": "D",
+          "text": "The build of the app took only 13 hours"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "setup": "An AI tool built two parts for your physiotherapy practice. You checked the import: its list shows the same dates as your paper book. You checked the chart: you picked ten dates from a calendar, and it placed each one correctly. Now the chart gets its dates from the import. Visits on 4 March appear at 3 April, visits on 5 March appear at 3 May, and visits on 20 March are missing.",
+      "question": "What went wrong when you connected the import and the chart?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two parts write a date in a different order"
+        },
+        {
+          "label": "B",
+          "text": "The two parts read the clock of a different country"
+        },
+        {
+          "label": "C",
+          "text": "The import reads wrong dates from the file of visits"
+        },
+        {
+          "label": "D",
+          "text": "The chart sorts the dates as text and not by time"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "setup": "A kayak company wants a shorter booking form tonight, and no guest may miss a tour. An AI tool read 500 old forms and nothing else. It proposes to cut two fields that are usually empty: \"Fax number\" and \"Arrives by ferry\". The company has no fax. The guide reads each form, sets the meeting time, and answers messages tonight.",
+      "question": "What do you do with the two rarely used fields tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cut both fields, because almost no guest ever needed them"
+        },
+        {
+          "label": "B",
+          "text": "Cut the fax field, and ask the tool about the ferry guests"
+        },
+        {
+          "label": "C",
+          "text": "Keep both fields, because an empty field can still matter"
+        },
+        {
+          "label": "D",
+          "text": "Cut the fax field, and ask the guide about the ferry"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "You list the differences, and you write shorter instructions"
+        },
+        {
+          "label": "B",
+          "text": "The tool does both jobs, and it starts from your last map"
+        },
+        {
+          "label": "C",
+          "text": "The tool lists the differences, and you write the instructions"
+        },
+        {
+          "label": "D",
+          "text": "You list the differences, and the tool writes the instructions"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "BTKMBSw9jmWn",
+      "setup": "Ana knows the visitors of a fair, and Ben knows the old ticket system. Cem collects their facts and writes the requests to the AI tool. One request says: \"Families arrive together, and each person shows a ticket. The old system holds one ticket for each order.\" At the gate, the app asks each person for a ticket. A family of four with one order has one ticket, so three people wait outside.",
+      "question": "What went wrong in the team before the family came to the gate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nobody noticed that the tool had skipped a sentence of Cem"
+        },
+        {
+          "label": "B",
+          "text": "Nobody compared the fact from Ana with the fact from Ben"
+        },
+        {
+          "label": "C",
+          "text": "Cem did not get the fact about families that Ana knew"
+        },
+        {
+          "label": "D",
+          "text": "Cem did not get the fact about orders that Ben knew"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "31/v18DLm7RP",
+      "setup": "An AI model wrote five versions of your hiking app, and all five build without an error. A teammate says that five good builds replace a test on a phone. In a 2026 test of eight models on the same phone system, nearly all of the apps built, and about half completed their task.",
+      "question": "Why are five good builds weak proof that a hiker can save a route?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They are only five, and a longer series can show a failed build"
+        },
+        {
+          "label": "B",
+          "text": "They ran on one computer, and a clean computer can stop the build"
+        },
+        {
+          "label": "C",
+          "text": "They ended before the app ran, and a route can still get lost"
+        },
+        {
+          "label": "D",
+          "text": "They came from one model, and a second model can find more errors"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "PMrzE3UQHTBv",
+      "setup": "Your swim club app works for one team. The club wants 24 additions that do not need each other, and you add them one at a time. A request with its check takes one hour. The repair of a failed addition takes two more hours. You have 24 hours before the first race. In FeatBench, a 2025 benchmark, the best pair of AI agent and model succeeded on about 30 percent of the feature requests for existing code.",
+      "question": "If your work goes as in FeatBench, how many additions can you finish before the first race?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 additions"
+        },
+        {
+          "label": "B",
+          "text": "About 15 additions"
+        },
+        {
+          "label": "C",
+          "text": "About 7 additions"
+        },
+        {
+          "label": "D",
+          "text": "About 24 additions"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "8b+7Vn8LYm00",
+      "setup": "Version 4 of a repair shop app wrote dates like 05/25, and it showed each saved order. Version 5 added a login, a dark theme and dates like 25/05. The same three employees enter orders all month. Version 5 still shows the old orders from the first 12 days of May, June and July. It shows no later order from those months.",
+      "question": "Which fault in version 5 best explains the missing repair orders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The dark theme gives the text of finished orders the color of the page"
+        },
+        {
+          "label": "B",
+          "text": "The new date format does not fit the dates that version 4 saved"
+        },
+        {
+          "label": "C",
+          "text": "The list loads a fixed number of old orders and leaves out all the others"
+        },
+        {
+          "label": "D",
+          "text": "The login shows each employee only the orders that this person entered"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "setup": "An AI model built the member list of a garden club, and the list works. The club now wants event sign-up too. You let the model try the same ten small additions on two lists. On a list that a developer wrote, nine additions worked. On its own list, six worked. A colleague says: \"The model does worse on its own code, so one new app for both parts is the better plan.\"",
+      "question": "Which comparison does the colleague still need to support this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Additions to the list of the model, against a new app for both parts"
+        },
+        {
+          "label": "B",
+          "text": "More additions to the list of the developer, against more to the list of the model"
+        },
+        {
+          "label": "C",
+          "text": "One large request for a new app, against several small requests for it"
+        },
+        {
+          "label": "D",
+          "text": "Additions to the list of the developer, against a new app for both parts"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "LiUIF1tPy/He",
+      "setup": "An AI tool built your concert page, where visitors press a seat on a map. Eight colleagues book on the same kind of laptop, and each one gets the right seat. After the launch, many phone visitors get the seat beside the one they want. When they turn the same phone sideways, they get the right seat.",
+      "question": "Which fault fits the phone bookings and also the eight clean tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The booking code does not run in a phone browser"
+        },
+        {
+          "label": "B",
+          "text": "The page mixes up visitors who book at the same time"
+        },
+        {
+          "label": "C",
+          "text": "The seat map loads too slowly on a phone connection"
+        },
+        {
+          "label": "D",
+          "text": "The seats are too close together on a narrow screen"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "setup": "An AI built the invoice export of your shop. It tested the export many times, and it writes that all tests pass. You have not opened the file. A benchmark let 16 AI models build whole web apps, and scored each app from the outside. Models that tested their own work more also tended to build more apps that worked.",
+      "question": "Which decision about your work with AI can this benchmark result guide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which model to try first, if one tests its own work more"
+        },
+        {
+          "label": "B",
+          "text": "Which rows to check first, if you have only ten minutes"
+        },
+        {
+          "label": "C",
+          "text": "Whether to send this export unopened, if all its tests pass"
+        },
+        {
+          "label": "D",
+          "text": "How many tests to request, if this export has a fault"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "rXZTKmoCuppT",
+      "setup": "A colleague wrote the sign-up page of a university course by hand. An AI tester sends you twelve bug reports about it. You need 15 minutes to try one report. You tried four, and one bug was real. In a 2025 test on 120 academic websites, 85 percent of the bug reports of an AI tester were false.",
+      "question": "With the share from the 2025 test, how much checking time do you plan for each real bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 20 minutes"
+        },
+        {
+          "label": "B",
+          "text": "About 60 minutes"
+        },
+        {
+          "label": "C",
+          "text": "About 100 minutes"
+        },
+        {
+          "label": "D",
+          "text": "About 180 minutes"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "FtNs5gBiKtOi",
+      "setup": "A care home pays double for work on each public holiday, and single on all other days. The AI had a wrong idea: single pay when the holiday falls on a weekend. From this idea it wrote the pay code and thirty tests. The tests cover holidays and normal days, from Monday to Sunday, and all pass. Now the AI rewrites the code, and the tests stay the same.",
+      "question": "After the rewrite, which wrong payment makes one of the thirty tests fail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Double pay for a holiday on Sunday"
+        },
+        {
+          "label": "B",
+          "text": "Single pay for a holiday on Sunday"
+        },
+        {
+          "label": "C",
+          "text": "Double pay for a holiday on Monday"
+        },
+        {
+          "label": "D",
+          "text": "Single pay for a holiday on Monday"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "cZ9edxDj4STG",
+      "setup": "A museum opens its audio guide in ten minutes. You tested all its buttons this morning, which took an hour. Now you see that one button says \"Strat tour\". Your request said \"Start tour\". One line of the file holds only this text. Each time you ask the AI for a change, it writes the whole file again.",
+      "question": "What do you do about the \"Strat tour\" button before the museum opens?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the AI to correct the word, then test that button"
+        },
+        {
+          "label": "B",
+          "text": "Correct the word in the file, then test that button"
+        },
+        {
+          "label": "C",
+          "text": "Correct the word in the file, then test all the buttons"
+        },
+        {
+          "label": "D",
+          "text": "Ask the AI to correct the word, then test all the buttons"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "1VkSzDiA+JxE",
+      "setup": "Your request for a taxi firm says: \"List our drivers by name, from A to Z. Treat small and capital letters the same.\" The app shows Adam Young, Bella Archer, Carl Moss, Zoe Cole, bruno Dahl. The firm always sorts by family name.",
+      "question": "Where do the wrong places in this list of drivers come from?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "From the request for the first four, and from the code for bruno"
+        },
+        {
+          "label": "B",
+          "text": "Only from the request, which does not say which name counts"
+        },
+        {
+          "label": "C",
+          "text": "From the code for the first four, and from the request for bruno"
+        },
+        {
+          "label": "D",
+          "text": "Only from the code, which does not follow a request that is clear"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "setup": "In March you gave the AI this request for a ferry ticket page: \"Children under 6 travel free.\" In May the limit became 8. You changed the number in the code, and the page passes each test. Tomorrow the AI builds a separate page for groups. You give it the March request again, and no code.",
+      "question": "Why does the group page need more than your correction from May?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A page that passes its tests can still have a wrong limit"
+        },
+        {
+          "label": "B",
+          "text": "A correction by hand holds only until the AI works again"
+        },
+        {
+          "label": "C",
+          "text": "A correction of the code does not change the request"
+        },
+        {
+          "label": "D",
+          "text": "A request stops working when the limit behind it changes"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "fbSGpjDxLCJf",
+      "setup": "On Monday morning, a new app starts to write the bills of a water company. It writes 100 bills a day, and each one has a wrong amount. Every bill appears on the web page of the customer at once. It also goes into a letter, and a driver takes the letters of the day to the post at six. On Wednesday at noon, you notice the fault and go back to the old app. It corrects every bill that the company can still change.",
+      "question": "Which bills still show a wrong amount on Wednesday afternoon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The letters of Monday and Tuesday, but no web page"
+        },
+        {
+          "label": "B",
+          "text": "The letters and the web pages of Monday and Tuesday"
+        },
+        {
+          "label": "C",
+          "text": "None, because the old app replaces each wrong bill with a correct one"
+        },
+        {
+          "label": "D",
+          "text": "The letters of Monday, Tuesday and Wednesday, but no web page"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "NqdoAsl2xafG",
+      "setup": "Rania built the dog-walking schedule of an animal shelter with an AI, and she leaves in two weeks. Forty walkers use it each day. For a rehearsal, Luis changes one walking time in her files. He puts the app online with his own account at the same hosting company. The company reports success and gives him a link, and there he sees the new time. One day later, the walkers still see the old time, also on phones that never opened the app before.",
+      "question": "Why do the walkers most likely still see the old walking time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Their address still leads to the copy in Rania's account"
+        },
+        {
+          "label": "B",
+          "text": "Luis worked from older files than the ones that Rania has online"
+        },
+        {
+          "label": "C",
+          "text": "Their phones show a page that they stored earlier"
+        },
+        {
+          "label": "D",
+          "text": "The company still needs time to replace the old version"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "DAUGrqBr1M9I",
+      "setup": "In your course, 30 beginners each generated a website with an AI, and no site has a maintainer. 15 sites are for a fair on Saturday, need no change and close on Sunday. The other 15 stay online, and each owner must customize the site next month. In a 2025 study, twelve beginners used an AI site generator. They finished the start, but task completion fell to 67 percent and then to 33 percent as the work moved to customization.",
+      "question": "If next month's changes go like the last tasks of the study, for how many sites do you plan a helper?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 sites"
+        },
+        {
+          "label": "B",
+          "text": "About 1 site"
+        },
+        {
+          "label": "C",
+          "text": "About 5 sites"
+        },
+        {
+          "label": "D",
+          "text": "About 20 sites"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "UmzCMMZSKZKb",
+      "setup": "A brewer gives an AI tool a written list for a bottle label. It fixes the width, the shade of red and the size of the text, and it gives no reasons. The brewer accepts every label that meets the list. The tool draws labels, measures them and corrects them without help. The brewer is away this week and answers only one question.",
+      "question": "Which event is worth the one question to the brewer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two finished labels look different, and both of them meet the list"
+        },
+        {
+          "label": "B",
+          "text": "The new bottles are too narrow for the width on the list"
+        },
+        {
+          "label": "C",
+          "text": "The tool rates another shade of red higher than the listed one"
+        },
+        {
+          "label": "D",
+          "text": "A finished label is two millimeters wider than the list says"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "setup": "Your team makes a tool that builds apps from plain requests. The next version is for shop owners who never programmed. To choose its first feature, the team reads ten of its own chats with an AI. Eight are from professional developers, and two are from students who learn to program. In a 2026 survey, non-developers, novices and professionals came to such tools for different reasons.",
+      "question": "How many of the ten chats can the team count as the voice of the shop owners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Eight, because professionals know best what such a tool needs"
+        },
+        {
+          "label": "B",
+          "text": "All ten, because each writer built an app from plain requests"
+        },
+        {
+          "label": "C",
+          "text": "Two, because students are new to programming like the owners"
+        },
+        {
+          "label": "D",
+          "text": "None, because both groups can have other reasons than the owners"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "mvHeWTKlmBT3",
+      "setup": "A mountain guide and a developer built an app with an AI tool. It orders hikes by avalanche danger, and it stores the addresses of guests. The guide wrote the danger rules for the tool. She has 20 minutes for a check, and she cannot read code. The developer has a full day, and he knows nothing about snow.",
+      "question": "How does the guide use her 20 minutes to find mistakes that the developer cannot notice?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She opens each page on her phone, and notes the broken buttons"
+        },
+        {
+          "label": "B",
+          "text": "She reads her danger rules again, and corrects the unclear words"
+        },
+        {
+          "label": "C",
+          "text": "She orders ten hikes that she knows, and compares the app with it"
+        },
+        {
+          "label": "D",
+          "text": "She books as a guest, and tries to open the address of another"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "setup": "In a student course, Mara and Leo each built a shop app from requests to an AI. Both rate their own app eight out of ten. They write equally well, but Mara has the higher grade in computer science. In a 2026 study of 100 students, higher achievement in computer science went with better results in such work. Nobody tested the two apps yet.",
+      "question": "Which decision about the two apps can the teacher base on the grades alone?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which of the two apps can go online without a test"
+        },
+        {
+          "label": "B",
+          "text": "Which of the two apps gets the first test today"
+        },
+        {
+          "label": "C",
+          "text": "Which of the two students gave the correct rating"
+        },
+        {
+          "label": "D",
+          "text": "Which of the two apps works better for a customer"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "BBOrvC1sB6ub",
+      "setup": "You add three parts to the site of a tool library. A button lends a tool, a page ends a loan, and photos show the tools. The button and the photos go on the same page. Members borrow a tool for one day, and nobody else can borrow it until the loan ends in the app. Each version goes live after its check, and the next version follows one week later.",
+      "question": "Which plan lets members use each version, and leaves few possible causes when a check fails?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The button and the photos first, then the page that ends a loan"
+        },
+        {
+          "label": "B",
+          "text": "The button and the page that ends a loan first, then the photos"
+        },
+        {
+          "label": "C",
+          "text": "The button, the photos and the page that ends a loan in one version"
+        },
+        {
+          "label": "D",
+          "text": "The button first, then the page that ends a loan, then the photos"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "setup": "Version 7 of your choir app can import singers from a spreadsheet. You ran the import one time, yesterday. Today the list page shows some singers twice. You kept version 6, and its list page shows them twice too. Both versions read the same singer data on one server.",
+      "question": "Which test shows if the import or an older fault in the list page doubles the singers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Version 6, on a laptop that never ran version 7"
+        },
+        {
+          "label": "B",
+          "text": "Version 6, with the data from before the import"
+        },
+        {
+          "label": "C",
+          "text": "Version 7, with the import switched off"
+        },
+        {
+          "label": "D",
+          "text": "Version 5, with the same steps as on version 6"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "setup": "A boat rental office gives you one page of wishes for an app with accounts, bookings and a calendar. You must build from this page, because nobody will write exact rules. A seller shows you SWE-AGI, a 2026 benchmark. The best AI agent solved 19 of 22 tasks of 1,000 to 10,000 lines, and each task came with a precise official standard. You have one afternoon to try this agent.",
+      "question": "Which trial tells you the most about this agent for the boat rental app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Let it solve twenty short puzzles about dates and prices"
+        },
+        {
+          "label": "B",
+          "text": "Let it build the calendar from a precise official calendar standard"
+        },
+        {
+          "label": "C",
+          "text": "Let it repeat a task of 5,000 lines from the benchmark"
+        },
+        {
+          "label": "D",
+          "text": "Let it build the bookings from the page of the office"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "xEydD9nziyD5",
+      "setup": "You choose one of three AI tools for hospital stock code. The code uses an old framework that few people know. A general coding ranking puts the tools in places 1, 4 and 9. A study tested AI models on special frameworks from 12 fields, and the leaders in general coding did not consistently lead there. One small task with one tool takes two hours, and you have six hours.",
+      "question": "How do you use the six hours to choose a tool for the hospital stock code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give three different stock tasks to the tool in place 1"
+        },
+        {
+          "label": "B",
+          "text": "Give two stock tasks to place 1, and one of them to place 4"
+        },
+        {
+          "label": "C",
+          "text": "Give one task in a popular framework to each of the tools"
+        },
+        {
+          "label": "D",
+          "text": "Give the same stock task to each of the three tools"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "setup": "An AI built the nightly backup for a vet clinic. You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes. The log of last night says: \"Visits file: 40 of 40 MB copied.\" In the backup folder, you open the copy with the date of last night. The clinic adds visits each day, and it is June. The newest visit in the copy is from March.",
+      "question": "Which fault fits both the log and the copy that you opened?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The job copies a file that the clinic left in March"
+        },
+        {
+          "label": "B",
+          "text": "The job stopped in March and made no new copy after that"
+        },
+        {
+          "label": "C",
+          "text": "The job breaks off before it reaches the newest visits"
+        },
+        {
+          "label": "D",
+          "text": "The job saves its new copies in some other folder"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "394BvG6fklxq",
+      "setup": "An AI built a page that calculates import duty with five rules. A customs expert has one hour for you. She needs six minutes to work out one order by hand, and you compare her result with the page. Almost all orders of last week use only the first rule. The last summary by the AI described a rule that the page did not follow.",
+      "question": "What do you give the customs expert, to learn if the page follows the five rules?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ten orders of last week, for her to work out by hand"
+        },
+        {
+          "label": "B",
+          "text": "Thirty orders with steps by the AI, for her to approve"
+        },
+        {
+          "label": "C",
+          "text": "A new summary of the rules by the AI, for her to correct"
+        },
+        {
+          "label": "D",
+          "text": "Ten orders across the rules, for her to work out by hand"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "xta7JE5ZeGuZ",
+      "setup": "An AI built a theater report. Step 1 picks the paid orders of May. Step 2 adds the customer to each order. Step 3 adds up the amounts. The cashier has 300 paid orders and 9,000 euros on paper. The report shows 300 orders after step 1, and a total of 9,600 euros. After step 2, there are 300 rows, and no order number appears two times. You add up the amounts in these rows by hand, and you also get 9,600.",
+      "question": "Which fault in the theater report fits all of these numbers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Step 3 adds the amounts of some orders two times"
+        },
+        {
+          "label": "B",
+          "text": "Step 2 puts some orders in the list two times"
+        },
+        {
+          "label": "C",
+          "text": "Step 1 picks some orders that are not paid orders of May"
+        },
+        {
+          "label": "D",
+          "text": "Step 2 loses some orders that have no customer"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "GxFr0smFIhQ8",
+      "setup": "Beginners in a course build web pages with an AI. On harder tasks, they edit the code by hand more often. Your colleague explains: \"They edit by hand when most of the code is wrong. My page has one wrong price among fifty, so I generate it again.\"",
+      "question": "Which course record contradicts the reason that your colleague gives for edits by hand?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On hard tasks, most edits by hand changed one or two lines"
+        },
+        {
+          "label": "B",
+          "text": "On hard tasks, most beginners worked longer on each page"
+        },
+        {
+          "label": "C",
+          "text": "On hard tasks, the first code had more faults than on easy ones"
+        },
+        {
+          "label": "D",
+          "text": "On hard tasks, most beginners sent fewer requests to the AI"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "T+c5Ir5Ccx2A",
+      "setup": "In a 2024 study, students repaired six broken programs. GPT-4 explanations felt clearer than compiler messages, but they made the repair faster in only one program. Your class repairs the same six programs with compiler messages, in ten minutes each. You now switch to these explanations.",
+      "question": "If your class matches the study, how much of the hour can the explanations save at most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "30 minutes, half of the time for each program"
+        },
+        {
+          "label": "B",
+          "text": "10 minutes, the time of one program"
+        },
+        {
+          "label": "C",
+          "text": "20 minutes, a small part of each program"
+        },
+        {
+          "label": "D",
+          "text": "50 minutes, the time of five programs"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "2SPX/yYaqUQn",
+      "setup": "You build a large shop app alone, with many AI sessions. On Friday morning you settled the rounding of prices in one session. Two new sessions that afternoon rounded in another way, and so did the first one on Monday. Each session keeps its own way of rounding from its first price to its last.",
+      "question": "Which cause explains the rounding in all of these sessions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An update over the weekend changed how the AI rounds"
+        },
+        {
+          "label": "B",
+          "text": "The AI picks a way of rounding anew for each single price"
+        },
+        {
+          "label": "C",
+          "text": "The rounding rule is only in the chat from Friday morning"
+        },
+        {
+          "label": "D",
+          "text": "The rounding rule slips out of a session that gets long"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "BXASCxtJcK5x",
+      "setup": "You wrote four pages of notes for your warehouse app, and nobody else used them yet. Today you followed them yourself on an empty laptop. You did each line in the written order and copied each command exactly. At the end, your small change was online.",
+      "question": "Which line can still be in your notes and stop a colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"Paste the key\", which comes before the line that creates the key"
+        },
+        {
+          "label": "B",
+          "text": "\"Copy the address from this link\", where the link leads to a deleted page"
+        },
+        {
+          "label": "C",
+          "text": "\"Run npm strat\", where the command has a typing error"
+        },
+        {
+          "label": "D",
+          "text": "\"Restart the usual service\", where no line names the service"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "7L170ijCM9Za",
+      "setup": "In a course, each learner built a ticket app with an AI tool. Group A let the tool write freely. Group B had to explain the code before they went on. On Monday, the apps of both groups passed the same tests equally well. On Tuesday the tool was closed, and each learner had to change a price in their own app, which still worked. About three quarters of group A failed, and about four in ten of group B.",
+      "question": "Why did the tests on Monday not show the gap that appeared on Tuesday?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They ran one day too early, before the apps of group A started to fail"
+        },
+        {
+          "label": "B",
+          "text": "They tested what the apps do, and not what the learners can change"
+        },
+        {
+          "label": "C",
+          "text": "They compared whole groups, and that hid the weak learners in group A"
+        },
+        {
+          "label": "D",
+          "text": "They were too easy to find the faults in the apps of group A"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40, to $90 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Before Friday, after she exports the code and the bookings"
+        },
+        {
+          "label": "B",
+          "text": "On the day that the move starts, so that no booking changes during the work"
+        },
+        {
+          "label": "C",
+          "text": "As soon as the app takes real bookings at the new company"
+        },
+        {
+          "label": "D",
+          "text": "As soon as the developer can open the exported code and bookings"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "setup": "On your ferry page, the calendar is between the name field and the email field. The testers used a mouse, and they picked a day before they typed an email address. One regular customer uses only the keyboard, where the Tab key moves her to the next control. She types her name, presses Tab one time and types again. Her letters appear in the email field.",
+      "question": "What most likely keeps this customer from picking a day?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The calendar opens with a click, but it ignores the Enter key"
+        },
+        {
+          "label": "B",
+          "text": "The calendar has the focus, but the page does not show it"
+        },
+        {
+          "label": "C",
+          "text": "The calendar stays locked until the email field is filled in"
+        },
+        {
+          "label": "D",
+          "text": "The calendar is not one of the controls that Tab stops at"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "mJ83SUrC3Cpl",
+      "setup": "Tomas runs a campsite. He cannot read code, he speaks only Dutch, and nobody can help him this month. Polish guests arrive soon, and many guests want to send him their phone numbers. The town changed its tourist tax yesterday, and he did not study the new rules. Each Friday he counts the tents and works out the firewood order on paper. He wants to build one page with an AI tool.",
+      "question": "Which first page do you advise, so that Tomas can notice a wrong result himself?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A page that shows the campsite rules in Polish"
+        },
+        {
+          "label": "B",
+          "text": "A page that collects the phone numbers of guests"
+        },
+        {
+          "label": "C",
+          "text": "A page that adds the tourist tax to each bill"
+        },
+        {
+          "label": "D",
+          "text": "A page that works out the weekly firewood order"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "Lkz7UX9SSkHx",
+      "setup": "A land surveyor builds a web page with an AI tool. The page turns old plot measures into square meters. She works out 60 plots by hand, and the page gets each one right. Then she sends the link to her office. At noon, two colleagues convert two different plots, and both see the same size. At three, each of them enters the same plot again, and both sizes are correct.",
+      "question": "Which case that she did not test best explains the wrong size at noon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A change to the formula after her test was over"
+        },
+        {
+          "label": "B",
+          "text": "An entry in a unit that the page does not expect"
+        },
+        {
+          "label": "C",
+          "text": "A plot with a rare shape or an unusual size"
+        },
+        {
+          "label": "D",
+          "text": "A second person who uses the page at that time"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "VbmRP3V9MMKQ",
+      "setup": "An AI tool writes two things for a developer: a chart for one meeting and a rule that adds late fees to bills. She knows last month's sales of all four shops by heart. She looks at the finished chart and reads none of its code. She reads every line of the fee rule. The accountant has the contract with the fees, and she did not see it.",
+      "question": "Which mistake of the tool do you predict will pass her check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The chart shows the sales of two shops the wrong way round"
+        },
+        {
+          "label": "B",
+          "text": "The chart leaves out one of the four shops"
+        },
+        {
+          "label": "C",
+          "text": "The rule charges a higher fee than the contract allows"
+        },
+        {
+          "label": "D",
+          "text": "The rule adds the late fee to bills paid on time"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "hu3aX47EzmZM",
+      "setup": "An AI tool built a hotel page from one picture. The picture shows the filter \"two beds\", the date 4 May and three rooms. In a trial, your colleague entered two beds and 4 May, and the page showed the correct three rooms. Then ten guests used the page. Some changed only the beds, and some changed only the date. Each guest saw the same three rooms.",
+      "question": "What best explains why the trial passed and the guests saw the wrong rooms?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page has three fixed rooms, and the trial asked for exactly those"
+        },
+        {
+          "label": "B",
+          "text": "The page reads the beds and ignores the date, and the trial used one date"
+        },
+        {
+          "label": "C",
+          "text": "The page reads the real rooms of the hotel, and the trial read a test list"
+        },
+        {
+          "label": "D",
+          "text": "The page keeps the choice of the last visitor, and the trial had one visitor"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "qJmvtdAKHxEy",
+      "setup": "An AI product has an expensive and a cheap version, and a different model writes the code in each one. Your team takes the cheap version if it does about as well. A colleague let the expensive version build the order page of your farm shop. After three rounds of corrections, it passed nine of ten checks. You sent her first request to the cheap version. Its first answer passed six of the same checks.",
+      "question": "Which extra result makes the comparison of the two versions fair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score of the expensive version on ten additional checks"
+        },
+        {
+          "label": "B",
+          "text": "The score of the cheap version on a second page of the farm shop"
+        },
+        {
+          "label": "C",
+          "text": "The score of both versions in a public ranking of coding tools"
+        },
+        {
+          "label": "D",
+          "text": "The score of the cheap version after three rounds of corrections"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "qCzTsvCEgd+q",
+      "setup": "An AI tool built a timetable app for a dance school, and it was correct at the first try. A colleague sent the same request to the tool, and her app did not save. Your boss promises four different apps to four other schools, with no time for a second try. In ViBench, a 2026 benchmark, Claude Opus 4.6 built a fully correct app at the first try in 46 percent of the tasks. Suppose that each of your four apps has this chance, whatever happens to the others.",
+      "question": "How likely is it that all four schools get a correct app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About one in twenty"
+        },
+        {
+          "label": "B",
+          "text": "About nine in ten"
+        },
+        {
+          "label": "C",
+          "text": "About one in two"
+        },
+        {
+          "label": "D",
+          "text": "About one in nine"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "riNVmiTZ/VXT",
+      "setup": "A museum has a list of hours and a list of addresses for the same 50 volunteers, with one row for each person. Three volunteers are named Ana Silva, and each of them worked 60 hours. The other 47 have different names, and each worked 40 hours. AI code joins each hours row with every address row that has the same name. The page shows only the average hours of the joined rows.",
+      "question": "What do you predict for the average on the page, compared with the true average?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is correct, because each joined row has real hours"
+        },
+        {
+          "label": "B",
+          "text": "It is too high, because the 60 hours count more often"
+        },
+        {
+          "label": "C",
+          "text": "It is correct, because each name is in both lists"
+        },
+        {
+          "label": "D",
+          "text": "It is too low, because it divides by more than 50 rows"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "kpQzvARnSZjq",
+      "setup": "Each member of a rowing club owes a fee this year. The office worker asks an AI for the members who did not pay it yet. She cannot read the code. A tool shows two steps: \"1. Keep the members who joined before this year. 2. Of these, keep the members with no payment of the fee this year.\" For each step, she sees the rows that it keeps and removes, with all dates. She compares each row with the sentence, and all rows agree.",
+      "question": "Which fault can the final list of the rowing club still have?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "New members of this year who did not pay are missing"
+        },
+        {
+          "label": "B",
+          "text": "Members of earlier years who did not pay are missing"
+        },
+        {
+          "label": "C",
+          "text": "Members who already paid this year are on the list"
+        },
+        {
+          "label": "D",
+          "text": "New members of this year are on the list by mistake"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "setup": "An AI built a page that shows the visits to a swimming pool. It adds up the daily counts from the door into one number for each month. The door counter was broken and sent nothing for a few full weeks this year. Nobody wrote down when. The chart still has a normal number for each of the twelve months, and its line is smooth. You must tell the city which months it cannot trust.",
+      "question": "What do you ask the page to show, to find the months that the city cannot trust?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of days with a door count in each month"
+        },
+        {
+          "label": "B",
+          "text": "The exact number of visits behind each month"
+        },
+        {
+          "label": "C",
+          "text": "The code that draws the line, with a comment on each step"
+        },
+        {
+          "label": "D",
+          "text": "The months that differ most from their neighbors"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "pVOWvEk3y5Ap",
+      "setup": "An AI built a page for heating grants. It finds the region from the postcode, and it looks up the rate of that region in a table. Then it applies the rate to the income and the family size. Some grants had the wrong rate. The table was correct, and the page took the right row for each region that it found. Applicants do not know the rates or the formula. One more line fits above the grant.",
+      "question": "Which line helps an applicant notice a grant with this fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The amount before the page applied the rate"
+        },
+        {
+          "label": "B",
+          "text": "The region that the page found for the postcode"
+        },
+        {
+          "label": "C",
+          "text": "The income and family size that the page used"
+        },
+        {
+          "label": "D",
+          "text": "The rate that the page used for the grant"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "cUXHEk/Dt1AH",
+      "setup": "You build a website for a garden center in one chat of 200 messages. The chat still writes links to the page Rentals, which you dropped yesterday. You pasted the current page list into it two times, and the old name came back each time. You are also in the middle of a repair of the contact form. Three repairs failed, and only this chat describes them. A new chat sees the code and what you paste.",
+      "question": "How do you continue the repair of the contact form?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open a new chat, and paste the page list and the failed repairs"
+        },
+        {
+          "label": "B",
+          "text": "Open a new chat, and paste the current page list into it"
+        },
+        {
+          "label": "C",
+          "text": "Open a new chat, and paste all 200 messages with the page list at the end"
+        },
+        {
+          "label": "D",
+          "text": "Stay in this chat, and paste the current page list a third time"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "s1RKfTGnyxdy",
+      "setup": "Each new AI chat for your vet practice first reads a project file, and it follows each sentence. The file says: \"We have one clinic. A booking has exactly three fields: date, animal and owner. Owners pay by card.\" Last month you opened a second clinic. Owners still pay by card at both.",
+      "question": "Which change to the project file lets new chats build correct bookings?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Write \"two clinics\", and add the date when the second one opened"
+        },
+        {
+          "label": "B",
+          "text": "Write \"two clinics\", and add the clinic to the booking fields"
+        },
+        {
+          "label": "C",
+          "text": "Remove the clinic sentence, and let each chat ask about clinics"
+        },
+        {
+          "label": "D",
+          "text": "Write \"two clinics\", and keep the other two sentences as they are"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "8jEGQ2UZAjzr",
+      "setup": "Leo and Ana build one app for hospital shifts. An AI chat learns the date format only from its own messages and from the shared notes file. It reads the file one time, when the chat starts. At 9:00 each of them starts a chat, and the notes say \"month first\". At 10:00 Leo tells his chat to write the day first, and he corrects the notes. He does not tell Ana. At 11:00 Ana starts a second chat, and she keeps the first one open.",
+      "question": "Which of the three chats write the day first at noon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Leo's chat, and both of Ana's chats"
+        },
+        {
+          "label": "B",
+          "text": "Leo's chat, and only Ana's later chat"
+        },
+        {
+          "label": "C",
+          "text": "Leo's chat, and only Ana's earlier chat"
+        },
+        {
+          "label": "D",
+          "text": "Leo's chat, and neither of Ana's chats"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "7Rbb0sat6ole",
+      "setup": "You build a bakery shop in rounds. The AI makes a change, you check the result, and you ask for a revision if you find a fault. The AI adds a line to the project notes as soon as it saves its code. You come back after an hour, and you do not remember where you stopped. The newest line says: \"Discount for ten rolls: done and working.\" It is the only line about the discount.",
+      "question": "What does the newest line in the notes tell you about this round?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your check found no fault, and a revision is not necessary"
+        },
+        {
+          "label": "B",
+          "text": "Your check found a fault, and the AI already revised it"
+        },
+        {
+          "label": "C",
+          "text": "The round is complete, and the next change can start"
+        },
+        {
+          "label": "D",
+          "text": "The AI saved its change, and no check is on record"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "wmUNa8vZEhRz",
+      "setup": "You asked an AI for an accessible page on which patients book a visit to a clinic. A screen reader is a program that says the labels of a page aloud. An automatic checker looks at each field and each button, and it passes a label that contains any text. It reports no fault on your page. Nobody tried to book a visit by ear yet.",
+      "question": "What does the clean report tell you about a blind patient on this page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Each field has words for her to hear, but they are possibly useless"
+        },
+        {
+          "label": "B",
+          "text": "She can finish a booking, but it possibly takes her longer"
+        },
+        {
+          "label": "C",
+          "text": "She can tell the fields apart, but their order is possibly odd"
+        },
+        {
+          "label": "D",
+          "text": "She can get to each button by ear, but the path to it is possibly long"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "GGBtQhS4895R",
+      "setup": "Three new developers without accessibility training let an AI assistant write a museum page with six pictures. Each picture has a hidden text, which a screen reader says aloud to blind visitors. The assistant filled in \"Describe this picture here\" six times, and it told the developers to replace it. An hour later, the page is online and looks finished. In a 2025 study, novice developers skipped manual steps like this one.",
+      "question": "If these developers act like those in the study, what does a blind visitor hear at the pictures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A short description, because the assistant named the missing step"
+        },
+        {
+          "label": "B",
+          "text": "The file names, because the pictures have no description"
+        },
+        {
+          "label": "C",
+          "text": "Nothing, because nobody wrote a text for the pictures"
+        },
+        {
+          "label": "D",
+          "text": "The same sentence six times, because it is still in the page"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "setup": "An AI tool designed a job list for park rangers, with light gray text on white. Your testers read each line without a problem in the office. The rangers have the same phones and equally good eyes, but they read the list at noon, on open grass in full sun. You have one sunny lunch break for one more test.",
+      "question": "Which test tells you the most about whether the rangers can read the list at work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A tester reads the list in the office on the darkest screen setting"
+        },
+        {
+          "label": "B",
+          "text": "An office colleague reads the list on a phone on the lawn outside"
+        },
+        {
+          "label": "C",
+          "text": "A ranger reads the list on her phone at a desk in the office"
+        },
+        {
+          "label": "D",
+          "text": "Ten more colleagues read the list on their phones in the office"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "V5hnlJrMdYfm",
+      "setup": "An AI built your family photo app for Android two times: with Jetpack Compose, and with an older way to lay out screens. Four students with normal text size used both versions and found no fault. The grandparents who need the app set their phones to the largest text size. In a 2026 study, AI-generated screens in Compose were more accessible than generated screens with other layout methods. You have time to test and release one version.",
+      "question": "Which plan uses both the study result and what you know about the grandparents?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Take the Compose version, and let the students enlarge pictures of its screens"
+        },
+        {
+          "label": "B",
+          "text": "Take the Compose version, and let a grandfather share a photo on his phone"
+        },
+        {
+          "label": "C",
+          "text": "Take the Compose version, and let ten more students share a photo on their phones"
+        },
+        {
+          "label": "D",
+          "text": "Take the older version, and let a grandmother share a photo on her phone"
+        }
+      ]
+    }
+  ]
+}

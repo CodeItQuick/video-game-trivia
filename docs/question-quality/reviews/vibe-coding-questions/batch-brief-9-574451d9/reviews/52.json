@@ -1,0 +1,108 @@
+{
+  "questionKey": "Kp5JMyueSJ46",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four changes go in over two test rounds. Which one do you isolate, so that a failure of the most common kind points to a single change?",
+  "inferredObjective": "The player can tell which change belongs to the data layer and isolates the riskiest change to make a failure easy to trace.",
+  "inferredConcept": "Isolate the riskiest change so that a failure has one possible cause.",
+  "givenInformation": [
+    "The API passes its tests now",
+    "There are four independent requirements and two rounds",
+    "Tests run after each round",
+    "Data-layer defects are the leading cause of failures in generated backends as requirements accumulate"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The ORM relation is the only requirement that changes how data is read from the database, so it carries the likeliest type of failure.",
+  "confidence": 0.95,
+  "decisiveClues": ["data-layer defects are the leading cause of failures", "An ORM relation that loads order items"],
+  "assumedKnowledge": [
+    "An ORM belongs to the data layer",
+    "Data transfer objects, middleware and serializers belong to the request and response layers"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Data-layer defects cause the most failures",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Of the four, only the ORM relation is data-layer code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Relations bring joins, lazy loading and mapping mistakes, exactly the class of defect that the setup ranks highest.",
+      "assumptions": ["ORM code counts as data layer"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change with database access, so its own round leaves one suspect for a data-layer failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The object carries data and guards what reaches the database, so it seems part of the data layer.",
+      "assumptions": ["A data transfer object is data-layer code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It validates requests at the API boundary and runs no query.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Authentication runs before every request, so a mistake there breaks many tests at once.",
+      "assumptions": ["The breadth of a failure matters more than its likelihood"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks about the likeliest failure, and the setup places that in the data layer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Renamed fields break clients and existing assertions.",
+      "assumptions": ["Contract changes fail more often than data access"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The serializer shapes output after the data is loaded, so it is outside the leading cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "likeliest",
+      "decidedBy": "The setup names data-layer defects as the leading cause of failures.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "so that the likeliest failure has one suspect",
+      "developerSays": "so that you know which change caused the likeliest failure"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"so that the likeliest failure has one suspect\" is a stiff metaphor for the purpose of the isolation.",
+      "recommendation": "Write \"so that you know which change caused the likeliest failure\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "MCnVEFr/zTG9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Code models in a benchmark that got Chinese and English prompts, and one user with a Chinese prompt.",
+      "inEvidence": "Nine code models with Chinese instructions in 2024, and three reasoning models in 2026.",
+      "standing": "match",
+      "explanation": "\"Code models solved fewer tasks with Chinese prompts\" names the systems and the language that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same request goes to a model in Chinese and in an accurate English translation.",
+      "inEvidence": "Function-level benchmarks that compared instructions in different languages.",
+      "standing": "match",
+      "explanation": "The pair of prompts repeats the comparison of the benchmark for one case. The question keeps the benchmark and the user's own two prompts apart.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Language can change how many tasks are solved, and this bug is not such a case.",
+      "inEvidence": "The change of pass@1 between Chinese and English instructions.",
+      "standing": "match",
+      "explanation": "\"Solved fewer tasks\" is the measure of the claim. The missing retention rule is not in the claim, but the setup gives it: the prompt says \"all related rows\" and the law requires the invoices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Chinese prompts gave fewer solved tasks than English ones.",
+      "inEvidence": "\"Chinese instructions cut pass@1 by at least 13 percent across nine code models\".",
+      "standing": "match",
+      "explanation": "The disadvantage is on the side of the Chinese prompts in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Language can matter\", with no size and no model named.",
+      "inEvidence": "The cost shrinks with current commercial models, which showed \"only a slight English advantage\".",
+      "standing": "match",
+      "explanation": "The word \"can\" leaves room for models with almost no difference. A player does not learn that a translation always helps, because the setup shows a case in which it does not.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A retention rule fixes this bug\" is stated as a fact, although nobody tried it in the setup.",
+      "inEvidence": "The claim measures the effect of the prompt language. It has no result on the effect of an added requirement.",
+      "standing": "wider",
+      "explanation": "The two prompts show that the translation does not remove the bug. They do not show that the model obeys an added rule, and the claim does not supply that fact.",
+      "suggestedFix": "Change the correct answer to \"Language can matter, but this prompt lacks a retention rule\", and keep the wrong answers parallel."
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Language \"can matter\" for the number of solved tasks.",
+      "inEvidence": "The same benchmarks were scored with instructions in different languages.",
+      "severity": "none",
+      "explanation": "The claim itself says that Chinese instructions \"cut pass@1\", and the question uses the softer \"can matter\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The average language effect does not explain this one bug.",
+      "inEvidence": "Pass rates across many tasks.",
+      "severity": "none",
+      "explanation": "The question teaches the player not to apply the average to the single prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The retention rule \"fixes\" the bug, without a word such as \"likely\".",
+      "inEvidence": "No result on the effect of a stated rule on the generated code.",
+      "severity": "minor",
+      "explanation": "A certain repair is more than the evidence gives. A player would still do the same thing, which is to state the missing rule and look at the new code.",
+      "suggestedFix": "Say that the prompt lacks a retention rule, in place of \"a retention rule fixes this bug\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The bug stays in the English version, so the language is not the reason.",
+      "inEvidence": "A difference across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question rejects the use of the benchmark difference as a diagnosis. The diagnosis rests on the two prompts of the user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"In a benchmark, code models solved fewer tasks\".",
+      "inEvidence": "Nine code models lost at least 13 percent, and current commercial models lost little.",
+      "severity": "none",
+      "explanation": "The setup keeps the result inside \"a benchmark\", and \"can matter\" does not extend it to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

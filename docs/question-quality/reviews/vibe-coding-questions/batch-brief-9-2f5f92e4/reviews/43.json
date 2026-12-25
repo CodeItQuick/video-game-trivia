@@ -1,0 +1,51 @@
+{
+  "questionKey": "cnfeqfS1xu/B",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You hold back an AI-written migration of invoice totals but not an AI-written page. A review has much evidence on UI prototypes and little on data-heavy production code. Which justification follows from this, without a claim that the facts do not make?",
+  "inferredObjective": "The player separates thin evidence from evidence of failure, and combines it with the damage that a wrong change to stored data does.",
+  "inferredConcept": "Absence of evidence is not evidence of harm. Caution comes from uncertainty together with a high cost of an error.",
+  "givenInformation": [
+    "The agent wrote a settings page and a migration",
+    "The migration recalculates every stored invoice total",
+    "Both pass their tests",
+    "The review found the most evidence for UI prototypes and the least for data-intensive production code",
+    "Only the migration is delayed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The migration is data-intensive production code, so it is in the less studied area, and it rewrites stored invoice totals. The other answers claim a cause, a failure rate or a finding that the text does not give.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "a migration that recalculates every stored invoice total",
+    "the most evidence on AI-built software for UI prototypes, and the least for data-intensive production code"
+  ],
+  "assumedKnowledge": [
+    "A migration that overwrites stored values is harder to undo than a page change"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The review reports the amount of evidence and not the quality of the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A migration of all invoice totals counts as data-intensive production code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong recalculation damages stored business data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The least evidence means that the review saw the worst results there.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says \"found the most evidence\" and \"the least\", which is an amount of evidence and not a result." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models do better on common patterns, and pages are very common in public code.", "assumptions": ["The training data holds fewer migrations"], "contradictsScenario": false, "standing": "wrong", "reason": "The text says nothing about training data. Research coverage is not training coverage.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Little is known about AI code of this type, and an error changes every invoice total.", "assumptions": ["The migration is in the data-intensive class"], "contradictsScenario": false, "standing": "defensible", "reason": "Each half of the statement comes from a fact of the setup, and it claims nothing more.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Data work has many edge cases, so a higher failure rate sounds natural.", "assumptions": ["Someone measured the failure rates"], "contradictsScenario": false, "standing": "wrong", "reason": "No failure rate is given, and both parts pass their tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A warning about data-intensive code in a review sounds like a report of defects.", "assumptions": ["The review reports defects"], "contradictsScenario": true, "standing": "wrong", "reason": "The review found little evidence there. That is not a finding of serious defects.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

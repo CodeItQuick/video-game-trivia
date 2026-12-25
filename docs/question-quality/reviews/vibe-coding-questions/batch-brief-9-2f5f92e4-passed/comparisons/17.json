@@ -1,0 +1,7 @@
+{
+  "questionKey": "q5JASuQQDjL2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to trace a missing module to the difference between a full install and a production install. The reviewer names the specific cause, a runtime package in devDependencies. The flag '--omit=dev' is a strong clue, but the setup does not state how dayjs is listed, so the player must connect the flag with the symptom. The question goes from a symptom to a cause, which is diagnosis.",
+  "flags": []
+}

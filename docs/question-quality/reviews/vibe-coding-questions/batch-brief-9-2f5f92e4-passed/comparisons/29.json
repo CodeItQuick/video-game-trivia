@@ -1,0 +1,7 @@
+{
+  "questionKey": "LO24SAu+gLiY",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the results between steps to find the faulty step of a report. The reviewer is narrower and names the join that repeats rows, which the author has as required knowledge. The answers are faults behind a total that is too high, so diagnosis fits. The log shows that the count grows at the join but not why, so the player still needs to know how a left join treats matches.",
+  "flags": []
+}

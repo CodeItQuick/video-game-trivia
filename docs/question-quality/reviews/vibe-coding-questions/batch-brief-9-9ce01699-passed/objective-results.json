@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 43,
+      "questionKey": "s95tO32ck8hF",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to spend one review on the database change that destroys original data, and not on a change that adds something derived. The blind objective says \"overwrites existing data\" and the written one says \"what a fault destroys\", which is the same idea. The text tests it: the player must see that the UPDATE of total replaces stored values, while the view, the new column and the index can be dropped. The player chooses an action under a limit of one check, so practical-application fits. The setup states the criterion, \"the hardest to undo\", but not which change meets it, so the player still needs to know how each statement treats the data.",
+      "flags": []
+    }
+  ]
+}

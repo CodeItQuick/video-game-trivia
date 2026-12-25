@@ -1,0 +1,825 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "4UhnWRYO+zZT",
+      "explanationKey": "xa8bjIhYcMi6",
+      "setup": "An agent generated this booking handler. The database allows one row per slot.\n```javascript\nasync function book(slot) {\n  await fetch('/api/bookings', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ slot }),\n  });\n  showToast('Booked!');\n}\n```\nYou book slots 9, 9 and 10. Three toasts appear, but only two rows.",
+      "question": "Why did the repeated booking show a toast but add no row?",
+      "correctAnswer": "The API returned an error status that the code ignored",
+      "wrongAnswers": {
+        "a": "The fetch call threw an error that no catch block handled",
+        "b": "The toast appeared before the server sent its response",
+        "e": "The browser answered the second POST request from its cache"
+      },
+      "explanation": "A success message proves a save only if the code checks the response first. The database accepts one row per slot, so the API could not store slot 9 twice. fetch rejects when the network fails, but it resolves normally for a status such as 409 or 500. This handler never reads response.ok, so the toast also appears after a refusal. If fetch had thrown, the function would have stopped before the toast. The await keyword makes the toast wait for the response. Browsers do not answer a repeated POST from the cache. Next time, send a request that the server must refuse, and see what the page says.",
+      "evidence": []
+    },
+    {
+      "position": 2,
+      "questionKey": "trKN8c5gEhBX",
+      "explanationKey": "swiRGCQ9gCxR",
+      "setup": "An agent generated an inventory app. The sale form loads the stock count, subtracts one in the browser, and sends the new total on save. You test it in browser tabs A and B.",
+      "question": "Which sequence is most likely to expose a wrong stock count?",
+      "correctAnswer": "Load A, load B, save A, save B",
+      "wrongAnswers": {
+        "a": "Load A, save A, load B, save B",
+        "b": "Load A, load B, save A, reload B",
+        "e": "Load A, load B, reload A, save B"
+      },
+      "explanation": "A test finds a concurrency bug only if it repeats the interleaving that causes the bug. The browser calculates the total from the count that it loaded. If both tabs load 10 and each one sells a unit, both send 9. The second save overwrites the first, and one sale is lost. If B loads after the save of A, it starts from 9 and the total is correct. The other two sequences save only one sale, so no save can overwrite another. This follows from the read and write order, and no study is behind it. Next time, let two clients read the same value before either one writes.",
+      "evidence": []
+    },
+    {
+      "position": 3,
+      "questionKey": "H/nbalkA8j7g",
+      "explanationKey": "4VrO8PenumBw",
+      "setup": "You changed a store address ten minutes ago. A query in your database client returns the new address, but each page reload gets the old one:\n```log\nGET /api/stores/7\n\nHTTP/1.1 200 OK\nCache-Control: public, max-age=86400\nAge: 5400\n\n{\"address\":\"12 Oak Street\"}\n```",
+      "question": "Why does the page still show the old address?",
+      "correctAnswer": "A shared cache returns a response from before the save",
+      "wrongAnswers": {
+        "a": "The save is in a transaction that has not committed yet",
+        "b": "The page still holds the old address in its component state",
+        "e": "The API reads from a database replica that lags behind"
+      },
+      "explanation": "A cached copy that is older than a change cannot contain the change. The Age header says that a cache has held this response for 5,400 seconds, or 90 minutes, and you saved only ten minutes ago. An uncommitted change is invisible to your database client, which is another session. A reload clears the component state, and the old address is in the response itself. A lagging replica can return old data, but a new answer from the API would not be 90 minutes old. Next time, compare the database with the response before you ask an agent to repair the save.",
+      "evidence": []
+    },
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "explanationKey": "wGCrP+Sh7R7e",
+      "setup": "An AI tool wrote two candidate queries for the net value of each order:\n```sql\n-- Query A\nSELECT o.id, o.total - r.amount\nFROM orders o\nJOIN refunds r ON r.order_id = o.id;\n-- Query B\nSELECT o.id,\n  o.total - COALESCE(r.amount, 0)\nFROM orders o\nLEFT JOIN refunds r\n  ON r.order_id = o.id;\n```\nAn order has at most one refund. A finance export lists the correct net values.",
+      "question": "Which test best shows which query is correct?",
+      "correctAnswer": "An order with no refund, compared with the export",
+      "wrongAnswers": {
+        "a": "An order with a partial refund, compared with the export",
+        "b": "An order with no refund, reviewed by the AI tool",
+        "e": "An order with a full refund, compared with the export"
+      },
+      "explanation": "A test can choose between two versions only where their outputs differ and you know the correct result. An inner join drops an order with no refund row, and a left join keeps it. The queries differ only there, and the export holds the correct value. With a partial or a full refund, both queries return the same value. The AI tool wrote both queries, so its opinion is not independent. In a 2022 study, people who could not program chose between SQL candidates from the model Codex by their outputs on chosen inputs. They matched expert annotators at 75 percent accuracy. Next time, find where two versions disagree, and look up a trusted result there.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "explanationKey": "M6sINFMd7kKR",
+      "setup": "A generated Express app gets its second tenant. Every row now has a `tenant_id`, and you add this middleware:\n```javascript\napp.use((req, res, next) => {\n  const { tenantId } = req.user;\n  req.db = scopeTo(db, tenantId);\n  next();\n});\n```\n`scopeTo` filters each query by tenant. All routes now use `req.db`, and nothing else changed.",
+      "question": "What can still mix the rows of both tenants?",
+      "correctAnswer": "A cron script that queries open invoices",
+      "wrongAnswers": {
+        "a": "An export route that streams a CSV file",
+        "b": "A copied link that the other tenant opens",
+        "e": "Two requests that arrive at the same moment"
+      },
+      "explanation": "An access rule protects only the code paths that run through it. Express runs this middleware for HTTP requests. A cron script starts its own process, has no `req`, and still queries the unfiltered `db`. The export route streams from `req.db`, so the filter applies. A copied link carries no rights, because the filter uses the user who opens it. Two simultaneous requests have two `req` objects, so their tenants stay apart. In a 2026 report, one team took two AI-built systems toward production. Its effort moved to constraints that the generator had left out, such as tenant isolation and background processing. Next time, list every path to the database, including jobs, and test each one with two tenants.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "rfCE2NVk/yFk",
+      "explanationKey": "BiXvqL1LPAM+",
+      "setup": "Your calendar shows the correct local time for every event, but lists some under the previous day. At UTC+4, this affects only events from 20:00 to midnight UTC. At UTC+2, the range starts at 22:00 UTC.",
+      "question": "Which bug in the code explains both ranges?",
+      "correctAnswer": "It groups timestamps by their UTC date",
+      "wrongAnswers": {
+        "a": "It hardcodes an evening hour as the cutoff",
+        "b": "It subtracts the UTC offset instead of adding it",
+        "e": "It ignores daylight saving time in the UTC offset"
+      },
+      "explanation": "A root cause must explain where a fault starts and stops, and not only that it occurs. Both ranges start at local midnight: 20:00 UTC at UTC+4, and 22:00 UTC at UTC+2. From then until midnight UTC, the local date is one day ahead of the UTC date. The code shows local times but groups by the UTC date. One hardcoded cutoff would give both groups the same range. A subtracted offset would also misplace events just after midnight UTC. A daylight saving error shifts an event by one hour, so it cannot create ranges of four and two hours. Next time, report the exact boundary of the fault for two groups of users.",
+      "evidence": []
+    },
+    {
+      "position": 9,
+      "questionKey": "zkxuWv8TZMtY",
+      "explanationKey": "KWBMTmCK/4Bl",
+      "setup": "You prompt an AI tool twice with \"Show the average review score for each product.\" You get two queries:\n```sql\n-- First answer\nSELECT product_id, AVG(score)\nFROM reviews\nGROUP BY product_id;\n\n-- Second answer\nSELECT product_id,\n  AVG(COALESCE(score, 0))\nFROM reviews\nGROUP BY product_id;\n```\nOn the same data, some averages differ.",
+      "question": "Which gap in your prompt explains the different averages?",
+      "correctAnswer": "How to count a review without a score",
+      "wrongAnswers": {
+        "a": "What to show for a product without reviews",
+        "b": "How to count a review with a score of zero",
+        "e": "How to round an average of whole numbers"
+      },
+      "explanation": "When a prompt leaves a case open, two correct programs can return different results. `AVG` skips a `NULL` score, so the first query divides only by the reviews that have a score. `COALESCE` turns each `NULL` into 0, so the second query counts those reviews as zeros and gets a lower average. Both queries fit the prompt. A product without reviews has no row in the table, so neither query returns it. A real zero counts the same way in both queries. Neither query rounds, and both average the same column. Next time, look for nullable columns before you prompt, and say how a missing value counts.",
+      "evidence": []
+    },
+    {
+      "position": 16,
+      "questionKey": "/qKVsKPzi4Bi",
+      "explanationKey": "EOAD4boGN5eV",
+      "setup": "A generated contact form lost every message for a week. This was its handler:\n```javascript\napp.post('/contact', async (req, res) => {\n  try {\n    await mailer.sendMail(toMail(req.body));\n  } catch (error) {\n    console.error(error);\n  }\n  res.json({ ok: true });\n});\n```\nThe agent replaced the expired SMTP password and rewrote the handler.",
+      "question": "Which test fails if the new handler still hides a lost message?",
+      "correctAnswer": "Stub sendMail to reject, and expect an error response",
+      "wrongAnswers": {
+        "a": "Stub sendMail to resolve, and expect a success response",
+        "b": "Stub sendMail to reject, and expect a logged error",
+        "e": "Use the new password, and expect a delivered message"
+      },
+      "explanation": "To test how code handles a failure, cause that failure and assert what the caller sees. The old handler caught the error, logged it, and still sent ok: true. A stub that rejects repeats the failure, and the expected error response fails for any handler that swallows it. The old handler already logged the error, so a test for the log passes with the bug. With a stub that resolves, or with the new password, sendMail succeeds and the catch block never runs. Those tests show that the normal case works today. Next time an agent repairs a silent failure, test two things: the feature works, and the caller learns when it does not.",
+      "evidence": []
+    },
+    {
+      "position": 17,
+      "questionKey": "q5JASuQQDjL2",
+      "explanationKey": "cvEV0vSgOzCF",
+      "setup": "You clone a generated Node app on a new laptop, run \"npm ci\", and it starts. In Docker, the same commit uses \"npm ci --omit=dev\". The install succeeds, but the app cannot find the module dayjs.",
+      "question": "Why does only the Docker image lack dayjs?",
+      "correctAnswer": "The agent listed dayjs as a development dependency",
+      "wrongAnswers": {
+        "a": "Both package.json and the lockfile leave out dayjs",
+        "b": "The Node version in the image is too old for dayjs",
+        "e": "The lockfile pins a dayjs version that npm has removed"
+      },
+      "explanation": "When one commit works in one place and fails in another, look at what differs between the two installs. Only the image omits the packages under devDependencies. The app imports dayjs at runtime, so dayjs belongs under dependencies. If both files left out dayjs, the new laptop would not have it either. A Node version that is too old can break a package, but npm still installs the files. A version that npm removed stops the install with an error, and both installs succeeded. This kind of fault is common in generated code. In a 2026 study of 300 generated programs, about a third did not run in a clean environment, and half of those failures were missing dependencies and configuration. A full install on another laptop does not reveal this one. Next time, before you ship an app, start it from the same install command that production uses.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-65",
+          "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+          "grade": "moderate",
+          "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "APaOWpbjIwI8",
+      "explanationKey": "NZg7BdYq7cbc",
+      "setup": "A generated pandas function averages CPU samples, and some samples are missing. You call it with two small lists:\n```python\n>>> print(average_cpu([10, None, 40]))\n20.0\n>>> print(average_cpu([40, None, 10]))\n30.0\n```",
+      "question": "How does the function handle a missing sample?",
+      "correctAnswer": "It fills the gap with ffill()",
+      "wrongAnswers": {
+        "a": "It replaces the gap with fillna(0)",
+        "b": "It removes the gap with dropna()",
+        "e": "It fills the gap with bfill()"
+      },
+      "explanation": "To expose a hidden rule, run small inputs for which each possible rule gives a different result. The two lists hold the same numbers in reverse order, but the averages differ. So the order matters, and that rules out a zero and a removed gap. A forward fill repeats the sample before the gap: 10, 10 and 40 average 20, and 40, 40 and 10 average 30. A backfill copies the sample after the gap, so it gives 30 and 20. A zero gives about 16.7 for both lists, and a removed gap gives 25 for both. Next time, work out a tiny input and its reverse by hand before you trust an average over real data.",
+      "evidence": []
+    },
+    {
+      "position": 19,
+      "questionKey": "mtmKsXp+nHN/",
+      "explanationKey": "KjKBfGA6K020",
+      "setup": "A generated HTTP client must retry every 5xx response and no 4xx response. The client retries each status code at or above one cutoff, which you cannot see. Your tests with 404 and 503 pass.",
+      "question": "Which two stubbed status codes prove that the cutoff is right?",
+      "correctAnswer": "499 and 500",
+      "wrongAnswers": {
+        "a": "500 and 501",
+        "b": "499 and 501",
+        "e": "400 and 500"
+      },
+      "explanation": "A limit is proven only by the two neighboring values, one on each side of it. The 5xx class starts at 500, so the client must not retry 499 and must retry 500. If both tests pass, 500 is the only possible cutoff. The codes 500 and 501 also pass with a cutoff of 450, which retries client errors. The codes 400 and 500 miss the same early cutoff. The codes 499 and 501 pass with a cutoff of 501, which never retries a plain 500. Next time a rule has a limit, write the expected results on both sides of it before you run the code.",
+      "evidence": []
+    },
+    {
+      "position": 23,
+      "questionKey": "FqzLQSsvEhXp",
+      "explanationKey": "HrSjajgSRnb5",
+      "setup": "You add response times to your bug report for the AI. Both endpoints use the same server and database, and the times are stable across runs:\n```log\nGET /routes?parcels=20   0.2s\nGET /routes?parcels=100  8.1s\nGET /orders?limit=20     0.2s\nGET /orders?limit=100    0.2s\n```",
+      "question": "Which cause do these times let the AI rule out?",
+      "correctAnswer": "An overloaded server, because /orders stays fast",
+      "wrongAnswers": {
+        "a": "A slow query, because /orders uses the same database",
+        "b": "An N+1 query, because /routes handles 20 parcels quickly",
+        "e": "A slow algorithm, because 100 parcels is a small input"
+      },
+      "explanation": "A cause must explain the fast cases as well as the slow ones. An overloaded server would slow down both endpoints, but /orders stays at 0.2 seconds. The other three causes can sit inside /routes alone, so they stay possible. One endpoint can run a slow query on a database that serves other queries quickly. An N+1 query sends one query per parcel, so it can go unnoticed with 20. An algorithm that grows faster than its input can be slow with 100 items, and route planning is a typical case. The times narrow the search, but they don't name the slow step. Next time, report one slow case and a similar fast case before you paste more files.",
+      "evidence": []
+    },
+    {
+      "position": 24,
+      "questionKey": "YoOyzvj0uJEN",
+      "explanationKey": "wJyUkueY8bMv",
+      "setup": "A report request returns a 504 after 30 seconds. The AI raised the timeout in the browser client, app server and database to 120 seconds. All three settings are live, but the 504 still arrives after exactly 30 seconds.",
+      "question": "Which cause fits a cutoff that none of the fixes moved?",
+      "correctAnswer": "A proxy in front of the app times out",
+      "wrongAnswers": {
+        "a": "The database query needs more than 120 seconds",
+        "b": "The browser client aborts the request too early",
+        "e": "The app server crashes while it builds the report"
+      },
+      "explanation": "If a symptom stays the same after each fix, look for its cause in a part that no fix touched. Three timeouts moved to 120 seconds, and the cutoff stayed at 30. A 504 is a gateway timeout: a proxy or load balancer sends it when the server behind it takes too long. Its own limit is the likely one. A query of more than 120 seconds would meet a new limit at 120, not at 30. A client that aborts a request reports its own error and receives no 504. A crash usually gives a 502 or a 500, and seldom at the same second. Next time, ask which component produces the symptom before you prompt for another fix.",
+      "evidence": []
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "explanationKey": "62IGa9SDwu9A",
+      "setup": "A generated Java service must run for a week with a 1 GB heap. You soak-test it under constant load:\n```log\nhour=10 heap_after_full_gc=310MB errors=0\nhour=30 heap_after_full_gc=530MB errors=0\nhour=50 heap_after_full_gc=750MB errors=0\n```",
+      "question": "What does this log suggest about the full week?",
+      "correctAnswer": "It runs out of memory, because live objects keep accumulating",
+      "wrongAnswers": {
+        "a": "It stays up, because 50 hours show no errors",
+        "b": "It stays up, because garbage collection frees memory near the limit",
+        "e": "It runs out of memory, because 1 GB never fit this load"
+      },
+      "explanation": "A test run cannot clear a service for a longer period while its use of a limited resource keeps growing. A full collection frees everything that it can, so the rising number is memory that the code still references. At this rate, the heap fills before the week ends. Zero errors only describe the time before. The same load needed 310 MB at hour 10, so a larger heap only delays failure. Two studies from 2025 and 2026 ran AI-generated services for 48 to 50 hours. The services passed functional tests, but memory grew steadily in most combinations of app and environment. Next time, compare the test length with the required uptime, and plot memory as well as errors.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-79",
+          "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+          "grade": "moderate",
+          "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "2kcZJKOmzqq8",
+      "explanationKey": "XjmWvv+nsYoT",
+      "setup": "A worker runs this code for each sale:\n```javascript\nconst { stock } = await getItem(id);\nawait setStock(id, stock - quantity);\n```\nWith one worker, the stock was always right. You add a second worker for the same number of sales, and the stock is sometimes too high.",
+      "question": "Which fault makes the stock too high?",
+      "correctAnswer": "One worker overwrites the other's update",
+      "wrongAnswers": {
+        "a": "A retry runs the code twice for one sale",
+        "b": "The code miscounts sales with several items",
+        "e": "Some `setStock` calls time out under the extra load"
+      },
+      "explanation": "A read followed by a separate write is not atomic, so concurrent updates can get lost. Suppose that both workers read 50 and each sells one item. Both save 49, and one sale disappears from the stock. A retry would subtract the same sale twice, so the stock would be too low. A miscount of several items would also happen with one worker. The number of sales did not change, so no extra load explains timeouts. No study is behind this answer, because the code decides it. Next time you add a worker, look for each value that the code reads, changes and saves. Move the change into one atomic update.",
+      "evidence": []
+    },
+    {
+      "position": 28,
+      "questionKey": "CIBPbFf25dvi",
+      "explanationKey": "mXktMEf9UaJQ",
+      "setup": "A generated admin page fetches the whole `audit_log` table and filters it by account in the browser. The table grows by a million rows a year. Support needs entries from any year and from seconds ago.",
+      "question": "Which change keeps the page fast and still serves support?",
+      "correctAnswer": "Filter by account in an indexed query and paginate",
+      "wrongAnswers": {
+        "a": "Cache the full table in Redis and refresh it nightly",
+        "b": "Fetch the last 30 days and archive older rows offline",
+        "e": "Compress the response and virtualize the list"
+      },
+      "explanation": "A page stays fast when the data for one request does not grow with the whole table. Support looks at one account, but the page downloads all of them. An indexed filter finds the rows of that account, and pagination limits each response, while every entry stays reachable. A nightly cache misses the newest entries and still sends the full table. An offline archive removes the older years from the page. With compression and a virtualized list, the browser still downloads and filters every row. No study is behind this answer, because the query and the growth decide it. Next time, compare the rows that a request returns with the rows that the user needs.",
+      "evidence": []
+    },
+    {
+      "position": 29,
+      "questionKey": "LO24SAu+gLiY",
+      "explanationKey": "P3vogamU9pUp",
+      "setup": "An AI agent wrote a report that sums all order amounts. The total is higher than in the `orders` table, which has 240 rows. You add a log line after each step:\n```log\nload orders: 240 rows\nload customers: 80 rows\norders LEFT JOIN customers\n  ON email: 252 rows\nsum amounts: done\n```",
+      "question": "Which fault do these row counts point to?",
+      "correctAnswer": "The join matches some orders to several customers",
+      "wrongAnswers": {
+        "a": "The load step reads some orders twice",
+        "b": "The join adds customers who have no orders",
+        "e": "The sum includes orders that have no customer"
+      },
+      "explanation": "When each step shows its result, the first wrong result points to the step with the fault. The load returns 240 orders, as many as the table has. The join then returns 252 rows. A left join gives an order more than one row when several customers match it, for example two customers with the same email. The sum then counts that order twice. Orders read twice would raise the first count. Customers without orders do not appear, because `orders` is on the left side. Orders without a customer keep one row each, and they belong in the total. Next time, ask the agent to log the row count after each step from the start.",
+      "evidence": []
+    },
+    {
+      "position": 30,
+      "questionKey": "6mm4UqSj5tw1",
+      "explanationKey": "K03avYpe4mmu",
+      "setup": "Rentals cost $10 an hour, but `rentalPrice` has a bug and bills one extra hour. `receiptTotal` adds a $5 fee to the price that it receives. An AI agent wrote this test:\n```typescript\ntest(\"receipt for 2 hours\", () => {\n  const price = rentalPrice(2);\n  const total = receiptTotal(price);\n  expect(total).toBe(price + 5);\n});\n```",
+      "question": "What happens when you run this receipt test?",
+      "correctAnswer": "It passes, with 35 on both sides",
+      "wrongAnswers": {
+        "a": "It fails, with 25 expected and 35 received",
+        "b": "It passes, with 25 on both sides",
+        "e": "It fails, with 35 expected and 45 received"
+      },
+      "explanation": "A test cannot find a bug that its expected value shares with the code under test. `rentalPrice(2)` bills three hours and returns 30. The test passes that 30 to `receiptTotal`, and it also uses that 30 for the expected value. Both sides are 35, so the test is green while the customer pays too much. A failure with 25 expected needs a literal 25 in the assertion. A match at 25 needs a correct price. The bug counts once, because `receiptTotal` only adds the fee. The green test does show that the fee is correct. Next time, write expected values as literals that you worked out yourself, and test the earlier function first.",
+      "evidence": []
+    },
+    {
+      "position": 32,
+      "questionKey": "310SsRAntZdM",
+      "explanationKey": "59DmUoO7qoFH",
+      "setup": "An agent packaged your Python CLI as a wheel for new users. The CLI loads every module and template at startup. Your dev image and your teammate's laptop already have all dependencies.",
+      "question": "Which single install best shows whether the CLI starts for a new user?",
+      "correctAnswer": "The wheel, in a plain Python image",
+      "wrongAnswers": {
+        "a": "The wheel, in your teammate's global Python",
+        "b": "An editable install, in a plain Python image",
+        "e": "The wheel, in your dev image"
+      },
+      "explanation": "A release check needs the artifact that users get and an environment that adds nothing to it. The wheel can lack a template, and its metadata can lack a dependency. Both faults appear at startup, but only if nothing else supplies the missing part. Your teammate's laptop and your dev image already have each dependency, so an undeclared one goes unnoticed. A container is only as clean as its image. An editable install finds that fault, but it reads the templates from the repository, so a file that the wheel lacks goes unnoticed. A start does not show that each feature is correct. Next time, install the built artifact in a plain image before you publish it.",
+      "evidence": []
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "explanationKey": "ppv07o8ZIzyR",
+      "setup": "An agent wrote this Compose file. On your laptop, db is always running.\n```yaml\nservices:\n  app:\n    build: .\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    env_file: db.env\n```\nOn a new machine, \"docker compose up\" ends with the app unable to connect to Postgres. The same command works on the second try.",
+      "question": "Which fault did your laptop hide?",
+      "correctAnswer": "The app starts before Postgres accepts connections",
+      "wrongAnswers": {
+        "a": "The app uses a hostname that only your laptop resolves",
+        "b": "Compose starts app before db, because app comes first",
+        "e": "Compose starts app while the Postgres image still downloads"
+      },
+      "explanation": "A service that has started is not always ready to accept requests. In this short form, depends_on starts the db container first, but it does not wait until Postgres is ready. On the second run, Postgres was already up, as it always is on your laptop. A wrong hostname would fail on the second run too. The position in the file does not matter, because depends_on sets the order. Compose pulls the images before it starts the containers. In a 2026 benchmark, seven models tried 136 Docker, Compose and Kubernetes tasks, and service readiness was the largest failure stage. Next time, add a healthcheck with condition: service_healthy, and test with all containers stopped.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-80",
+          "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
+          "grade": "moderate",
+          "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "u3YD66fE2opY",
+      "explanationKey": "xL8QHt411qdf",
+      "setup": "Your generated shop reads its key with process.env.PAY_KEY || 'mock', where 'mock' selects a fake gateway that approves every card. Your key is in .env, which git ignores. A client deploys a fresh clone, and the README never mentions the key.",
+      "question": "What happens at the client's first checkout?",
+      "correctAnswer": "The app confirms the order, and nobody gets paid",
+      "wrongAnswers": {
+        "a": "The app crashes because the payment key is undefined",
+        "b": "The payment provider rejects the card as unauthorized",
+        "e": "The app confirms the order, and you get the money"
+      },
+      "explanation": "A fallback value can turn a missing setting into a silent failure. Git ignores .env, so the clone has no key, and nothing tells the client to set one. The expression then gives 'mock', and the fake gateway approves the card without a real charge. The fallback prevents a crash, and no request reaches the payment provider. Your account gets nothing, because your key never left your machine. A start without an error shows only that the app starts, and not that each setting arrived. Next time, stop the app at startup when a required key is missing in production, and deploy once from a fresh clone.",
+      "evidence": []
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "explanationKey": "gls+txyBqveB",
+      "setup": "An AI agent generated a gallery of 20 product photos. Your accessibility test runs this loop:\n```javascript\nconst images = document.querySelectorAll('img');\nfor (const img of images) {\n  const alt = img.getAttribute('alt');\n  expect(alt).toBeTruthy();\n  expect(alt).not.toBe('image');\n}\n```",
+      "question": "Which gallery passes this test but still fails screen reader users?",
+      "correctAnswer": "Every photo has the alt text \"photo\"",
+      "wrongAnswers": {
+        "a": "One photo has no alt attribute",
+        "b": "One photo has an empty alt attribute",
+        "e": "Only the last photo has the alt text \"image\""
+      },
+      "explanation": "An automated check proves only what its assertions compare. This loop asserts that each alt text is not empty and is not the word \"image\". The word \"photo\" passes both assertions 20 times, but it tells a screen reader user nothing about a product. A missing attribute gives null, and an empty one gives an empty string. Both are falsy, so toBeTruthy fails. The loop visits each photo, so the last one also fails the test. A 2026 analysis of 300 interfaces from three commercial models found 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see. Next time, write beside each check what it compares, and read some alt texts next to their photos.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "explanationKey": "/cJv0vOFbeat",
+      "setup": "A generated booking page has one Playwright test:\n```typescript\ntest('booking page', async ({ page }) => {\n  await page.goto('/booking');\n  await expect(page).toHaveScreenshot();\n});\n```\nThe baseline screenshot is correct. The calendar, the prices and the Book button all fit in the viewport.",
+      "question": "Which bug can reach production while this test stays green?",
+      "correctAnswer": "The Book button loses its click handler",
+      "wrongAnswers": {
+        "a": "The stylesheet returns a 404 error",
+        "b": "The price request returns an empty list",
+        "e": "The prices appear in the wrong currency"
+      },
+      "explanation": "A visual test sees how a page looks, and not what its controls do. This test opens the page and compares one screenshot with the baseline. It never clicks Book, and a button without a handler looks the same. The other three bugs change the pixels. A missing stylesheet breaks the layout, an empty list removes the prices, and a wrong currency changes their text. The test catches them although it has no assertion about styles or data. In a 2026 benchmark of 14 coding systems, 13 scored lower on behavior than on visual match. Next time, remove the handler of one important button and run your tests. If they stay green, add a test that clicks it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "explanationKey": "Xt1c05L9BfPe",
+      "setup": "All 78 tests of an AI-built clinical app pass. Each one runs `expect(dose(patient)).toBe(expected)`. Before the release, a pharmacist finds that `expected` is medically wrong in 17 of them.",
+      "question": "What explains why those 17 tests passed?",
+      "correctAnswer": "The app calculates the same wrong doses as the test data",
+      "wrongAnswers": {
+        "a": "The faulty branches of `dose` never run in these tests",
+        "b": "The assertion accepts any number that `dose` returns",
+        "e": "The app calculates correct doses, unlike the test data"
+      },
+      "explanation": "A test with a wrong expected value passes only when the code makes the same mistake. `toBe` demands the exact value, so the app returned the wrong dose in all 17 tests. Correct doses would differ from the wrong test data, and those tests would fail. The faulty logic did run, because its result was compared. In a 2026 case report, an app that a clinician built passed all 78 automated cases, and an independent review still corrected 17 expected results. That is one app, so it gives no rate for others. Next time a wrong result can harm someone, take the expected values from an independent source before you release.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "wVBHbyCwR4fU",
+      "explanationKey": "BLyu7apZI0ta",
+      "setup": "An AI agent wrote an API and a JavaScript chart, and each passes its own tests. When you connect them, an event from 4 March 2026 appears on 21 January 1970. The API response contains `\"createdAt\": 1772582400`.",
+      "question": "What went wrong between the API and the chart?",
+      "correctAnswer": "The two parts use different time units",
+      "wrongAnswers": {
+        "a": "The API returns the wrong creation time",
+        "b": "The chart replaces an invalid time with zero",
+        "e": "The two parts use different time zones"
+      },
+      "explanation": "Two parts can each pass their own tests and still read the same value in different ways. The value 1772582400 is 4 March 2026 as a Unix timestamp in seconds. JavaScript dates count milliseconds, so the chart reads the same number as about 20 days after 1 January 1970. The API is correct in its own unit. A time of zero gives 1 January 1970 in UTC, and not a date three weeks later. A different time zone moves an event by hours, and not by 56 years. Next time, write one test that sends a known value through both parts, and put the unit in the contract or in the field name.",
+      "evidence": []
+    },
+    {
+      "position": 50,
+      "questionKey": "aEB1yJ+JNW7k",
+      "explanationKey": "A1T2Yf/aa2Jy",
+      "setup": "You give an agent notes from two teams. Mobile wrote: \"The app retries a request after a timeout.\" Backend wrote: \"Each POST to /orders creates an order.\" The agent builds both as described, and some customers get duplicate orders.",
+      "question": "Which missing decision in the notes caused the duplicates?",
+      "correctAnswer": "How the backend handles a retry of a completed request",
+      "wrongAnswers": {
+        "a": "How many times the app retries a request",
+        "b": "How long the app waits before a timeout",
+        "e": "How the app displays an order after a successful retry"
+      },
+      "explanation": "Two facts can each be true and still cause a fault together, so somebody must work through the combination. A timeout tells the app that no response arrived. The backend can have created the order already. The retry is then a second POST, and it creates a second order. Neither team decided how the backend recognizes that retry. One retry is enough for a duplicate, so a lower limit only makes duplicates rarer. A longer timeout also makes them rarer, and a lost response still triggers a retry. The display changes what the customer sees, and not how many orders exist. Next time you combine notes from two teams, trace one failed request through both before you prompt the agent.",
+      "evidence": []
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "explanationKey": "dXlES9R582SO",
+      "setup": "CI for your generated Android app in Kotlin runs only \"./gradlew assembleDebug\". The last five builds are green, so a teammate wants to skip the device test.",
+      "question": "Which bug can reach users while every build is green?",
+      "correctAnswer": "A saved draft that is gone after a restart",
+      "wrongAnswers": {
+        "a": "A call that uses the old name of a renamed method",
+        "b": "A library version that Gradle cannot find in any repository",
+        "e": "A nullable value passed to a parameter that is not nullable"
+      },
+      "explanation": "A green check covers only the steps that it ran. assembleDebug resolves the libraries, compiles the code and packages the app, but it never opens the app. So a lost draft stays invisible. The Kotlin compiler rejects an unknown method and a nullable value for a parameter that is not nullable. Gradle stops when it cannot find a library. In a 2025 benchmark of 101 Android apps, the best of 12 models made 18.8 percent functionally correct. In a 2026 benchmark on OpenHarmony, 95 to 100 percent of the tasks built, and 48 to 58 percent were completed. Next time, name the behavior that a check really ran before you skip another one.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-98",
+          "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+          "grade": "moderate",
+          "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "QnLbDcoN+7iN",
+      "explanationKey": "KSvwXsY8kBkK",
+      "setup": "An agent generated your production service, which now needs a new feature. In a trial, the agent completed nine of ten features in a hand-written codebase, but only six in its own. A colleague concludes that regenerating the service is safer.",
+      "question": "Which comparison do you need before you accept this conclusion?",
+      "correctAnswer": "Extending or regenerating, scored on the full test suite",
+      "wrongAnswers": {
+        "a": "Extending both codebases, scored on the full test suite",
+        "b": "Regenerating with two agents, scored on the new tests",
+        "e": "Extending or regenerating, scored on the new tests"
+      },
+      "explanation": "A trial supports a plan only if it includes that plan and measures everything that the plan can break. The trial compared two starting points for a new feature, and nobody regenerated a service. So it does not say if a new service is safer than an extended one. The full test suite matters, because regenerated code can lose behavior that production relies on. The new tests cover only the feature, so they miss such a regression. Extending both codebases again repeats the trial, and a comparison of two agents leaves out the option to extend. Next time, name the two real options first, and run the old and the new tests on both.",
+      "evidence": []
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "explanationKey": "IcfVSDKpL/tx",
+      "setup": "An AI testing agent filed 20 bug reports on your hand-written web app. Triaging one report takes you 15 minutes. In an evaluation on 120 websites, the agent's bug reports had a precision of 15 percent.",
+      "question": "At that precision, how much triage time do you budget for each real bug?",
+      "correctAnswer": "About 100 minutes",
+      "wrongAnswers": {
+        "a": "About 20 minutes",
+        "b": "About 30 minutes",
+        "e": "About 300 minutes"
+      },
+      "explanation": "The cost of one real bug is the cost of one check divided by the precision. A precision of 15 percent means that about 1 report in 7 describes a real bug. Seven triages of 15 minutes take about 100 minutes. A budget of 20 minutes treats the 15 percent as the share of false reports. A budget of 30 minutes allows one false report per real bug. The full list takes 300 minutes, but you expect about three real bugs in it. In a 2025 study, 85 percent of the bug reports of one agent-based tester were false positives, on 120 human-built academic websites. Next time, treat each report as a lead, and budget time to reproduce it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-76",
+          "claim": "Handing the check of a generated web app to an AI testing agent is not yet reliable: every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps, and an agent tester's bug reports on 120 websites were 85 percent false positives",
+          "grade": "moderate",
+          "boundary": "A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites. The builder's delegation of a check stays here; model self-verification belongs to `llm_fundamentals`"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "IplhjeJDfY3M",
+      "explanationKey": "zjWygN2kZGsj",
+      "setup": "Your spec says that orders of 100 euros or more ship free, and all others pay 5 euros. An agent wrote the function and this test:\n```typescript\ntest('shipping fee', () => {\n  expect(shippingFee(99)).toBe(5);\n  expect(shippingFee(100)).toBe(5);\n  expect(shippingFee(101)).toBe(0);\n});\n```\nYou refactor the function and keep the test.",
+      "question": "Which violation of the spec makes this test fail?",
+      "correctAnswer": "Charging 5 euros for an order of 101",
+      "wrongAnswers": {
+        "a": "Charging 5 euros for an order of 100",
+        "b": "Charging nothing for an order of 100",
+        "e": "Charging 5 euros for an order of 101.50"
+      },
+      "explanation": "A test compares the code with the expected value in the test, and that value can be wrong too. The spec and the test agree that an order of 101 ships free, so a fee of 5 there breaks both. For an order of 100, the agent put its own misreading into the test. The test accepts the wrong fee and rejects free shipping. A fee for an order of 101.50 also breaks the spec, but no assertion uses it. Tests from the author of the code can catch a regression, and they miss a misunderstanding that both share. Next time, take the expected values at each boundary from the spec, and not from the agent that wrote the code.",
+      "evidence": []
+    },
+    {
+      "position": 60,
+      "questionKey": "0V+WekyTZa4y",
+      "explanationKey": "M4kv5UA7Lweq",
+      "setup": "Your prompt said: \"Sort the users by name, ignoring case.\" The AI tool wrote:\n```python\nusers.sort(key=lambda u: u.full_name)\n```\nFull names start with the first name, and some are lowercase. You wanted last-name order.",
+      "question": "What caused the two sorting faults?",
+      "correctAnswer": "The prompt caused the wrong sort key, the code the case bug",
+      "wrongAnswers": {
+        "a": "The prompt caused the wrong sort key and the case bug",
+        "b": "The code caused the wrong sort key and the case bug",
+        "e": "The code caused the wrong sort key, the prompt the case bug"
+      },
+      "explanation": "A result that follows your words points to a fault in the prompt, and a result that breaks them points to a fault in the code. The prompt says only \"by name\", and a sort on the full name fits those words. The missing \"last name\" is a fault of the prompt. The prompt also says \"ignoring case\", but Python compares strings by code point, so uppercase letters come before lowercase ones. That fault is in the code. One source therefore cannot explain both faults, and the swapped answer blames the code for the part that followed the prompt. Next time, compare each wrong result with the prompt separately, then correct the prompt or the code.",
+      "evidence": []
+    },
+    {
+      "position": 62,
+      "questionKey": "ts2Fx9FfxCiD",
+      "explanationKey": "V/ZZ1axOUyKl",
+      "setup": "A release calculates wrong invoice totals. It saves each total in Postgres, where the invoice page reads it, and sends it once by webhook to the customer's accounting system. You redeploy the previous version.",
+      "question": "Where do the wrong totals remain right after this rollback?",
+      "correctAnswer": "On the pages and in the customers' systems",
+      "wrongAnswers": {
+        "a": "Nowhere, because the old code recalculates them",
+        "b": "Only on the pages, because the old code resends webhooks",
+        "e": "Only in the customers' systems, because the pages reload"
+      },
+      "explanation": "A rollback replaces the code, and not the effects that the code already had. The old version calculates new invoices correctly, but it does not touch the saved rows. The invoice page reads those rows, so it still shows the wrong totals after a reload. The webhooks already left, and a redeploy does not send them again, so the customers' systems keep their copies. You need a data fix for Postgres and a correction for each customer. No study is behind this answer, because the flow of the data decides it. Next time, before a release, mark each effect that a redeploy cannot undo, such as saved data and outgoing messages. Release those effects to a small group first.",
+      "evidence": []
+    },
+    {
+      "position": 63,
+      "questionKey": "aLTPbZDXUykz",
+      "explanationKey": "5P1QglWErkKJ",
+      "setup": "You took over an app from a developer who left. You fix a bug and deploy the repository from your own hosting account. A day later, users still report the bug. You compare their URL with your deployment:\n```bash\n$ curl -sI https://app.example.com\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.0\n$ curl -sI https://my-app.example.net\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.1\n```",
+      "question": "Why do users still get version 1.4.0?",
+      "correctAnswer": "Their domain still routes to the old deployment",
+      "wrongAnswers": {
+        "a": "Their browsers still run a cached bundle",
+        "b": "A CDN edge near them still serves a cached response",
+        "e": "Your build picked up an outdated commit"
+      },
+      "explanation": "A fix reaches users only when it lands in the deployment that serves their domain. You deployed from another hosting account, so two deployments are now live. The users' URL answers with 1.4.0, and yours answers with 1.4.1, so their domain still routes to the old one. A cached bundle or a cached CDN response does not fit, because the response is marked no-store, and curl has no browser cache. An outdated commit does not fit either, because your deployment reports the new version. When you take over an app, get access to its production account and domain. Ship one small change there while the previous developer is still available.",
+      "evidence": []
+    },
+    {
+      "position": 65,
+      "questionKey": "sP21yaWuCT1l",
+      "explanationKey": "+Db4nLFfNbfI",
+      "setup": "An agent benchmarks and edits a service's code until it meets this spec:\n```yaml\nwrite_p95_ms: 50\nwrite_ack: both_regions\n```\nThe service owner accepts any version that meets the spec. Servers stay in their present regions.",
+      "question": "Which finding does the agent need to take to the owner?",
+      "correctAnswer": "A network round trip between the regions takes 80 ms",
+      "wrongAnswers": {
+        "a": "The current version has a write p95 of 120 ms",
+        "b": "Two versions meet the spec with different storage engines",
+        "e": "A version that meets the spec could be 10 ms faster"
+      },
+      "explanation": "A written goal can judge a result, but it does not say what to give up when the goal itself is impossible. A write that both regions acknowledge needs at least one round trip between them. That takes 80 ms, so no code can bring the p95 to 50 ms. Only the owner can decide whether to relax the latency or the acknowledgment. A p95 of 120 ms is a gap that the agent can measure and work on. The owner accepts any version that meets the spec, so two storage engines or 10 ms of extra speed need no decision. Next time you write a spec for an agent, tell it to stop when two requirements conflict.",
+      "evidence": []
+    },
+    {
+      "position": 69,
+      "questionKey": "wldOuE/+9uEn",
+      "explanationKey": "Guso5izFsYtd",
+      "setup": "An agent wrote this migration, an INSERT that sets region on new orders, and a CSV export of customers.\n```sql\nALTER TABLE orders ADD COLUMN region text;\nUPDATE orders SET region = 'EU';\nALTER TABLE orders\n  ALTER COLUMN region SET NOT NULL;\n```\nYou deploy once a day. Each deploy stops the app, migrates the database and starts the new code.",
+      "question": "Which plan keeps orders working and leaves the fewest suspects after a failure?",
+      "correctAnswer": "The migration with the INSERT, then the export",
+      "wrongAnswers": {
+        "a": "The migration, then the INSERT, then the export",
+        "b": "The INSERT, then the migration, then the export",
+        "e": "The migration, the INSERT and the export together"
+      },
+      "explanation": "The smallest safe change holds all the parts that cannot work alone, and nothing else. After the migration, region is NOT NULL and has no default, so the old INSERT fails for each new order. If the new INSERT goes first, it names a column that does not exist yet. Either order breaks orders until the deploy of the next day, so these two go together. The customer export needs neither of them. In the same deploy, it only adds one more suspect when something fails. Next time, ask for each change if the app still works when the next change is late, and combine only the changes that fail this test.",
+      "evidence": []
+    },
+    {
+      "position": 70,
+      "questionKey": "Rw7gTHl5gAQs",
+      "explanationKey": "K0pDD6kjHaPR",
+      "setup": "Release 7 added a CSV import, which ran once yesterday. Today the customer list shows duplicates. You roll the app back to release 6, and the duplicates remain. Both releases use the same database.",
+      "question": "Which test shows whether the import or an older bug in the list caused the duplicates?",
+      "correctAnswer": "Release 6 on a pre-import database backup",
+      "wrongAnswers": {
+        "a": "Release 6 in a fresh container and browser",
+        "b": "Release 7 with the import feature disabled",
+        "e": "Release 5 on the current production database"
+      },
+      "explanation": "A rollback of the code does not roll back the data that the new code wrote. The import already changed the shared database, so release 6 can show duplicates that release 7 created. On a backup from before the import, the two causes give different results. If the duplicates are still there, the list has an older bug. If they are gone, the import caused them. A fresh container and browser remove local state, and they still read the same rows. A disabled import does not remove the rows of yesterday. Release 5 goes back in the code only, so it has the same problem. Next time, take a database backup before a release that writes to existing tables.",
+      "evidence": []
+    },
+    {
+      "position": 73,
+      "questionKey": "0frwozabJAZN",
+      "explanationKey": "MtKXHWKHdTvI",
+      "setup": "An agent reports that your nightly backup works. Your app saves new orders every day. On June 12, you inspect the backup:\n```bash\n$ ls -l backup.db\n-rw-r--r-- 1 app app 41943040 Jun 12 02:00 backup.db\n$ sqlite3 backup.db \"PRAGMA integrity_check\"\nok\n$ sqlite3 backup.db \"SELECT MAX(created_at) FROM orders\"\n2026-03-04\n```",
+      "question": "Which fault in the backup job fits this output?",
+      "correctAnswer": "It copies a database that the app no longer uses",
+      "wrongAnswers": {
+        "a": "It stopped running in March",
+        "b": "It cuts off the file before the newest rows",
+        "e": "It writes the new backups to a different directory"
+      },
+      "explanation": "A job can finish without an error and still work on the wrong source. The file is from last night, and its structure is intact, but its newest order is from March. So the job runs and copies a complete database that gets no new orders. The app writes to another database now. A job that stopped in March leaves no file from June 12. A truncated SQLite file fails the integrity check. A job that writes to a different directory doesn't update this file at 02:00. The agent's report covers the run of the job, and not the age of the data. Next time, query the backup for a record that you created yesterday.",
+      "evidence": []
+    },
+    {
+      "position": 74,
+      "questionKey": "ab9RoJdWVKwd",
+      "explanationKey": "IlbELbL8rAWS",
+      "setup": "An agent wrote your proration function, which has five branches. The billing lead knows the rules and has one hour for you. Calculating one invoice by hand takes six minutes. Nearly all production invoices take the first branch.",
+      "question": "What do you give the billing lead, to learn whether the function follows the rules?",
+      "correctAnswer": "Ten invoices across the five branches, to calculate by hand",
+      "wrongAnswers": {
+        "a": "Ten random production invoices, to calculate by hand",
+        "b": "The agent's walkthrough of the five branches, to approve",
+        "e": "Fifty recent results of the function, to scan for errors"
+      },
+      "explanation": "A test case checks only the code path that it runs, and only against an expected value from an independent source. The hour is enough for ten invoices, so choose them to reach each of the five branches. You then compare the amounts by hand with the output. Ten random production invoices are independent too, but nearly all of them repeat the first branch. Fifty recent results have the same gap, and a quick scan misses a plausible wrong amount. The walkthrough covers each branch, but it is the agent's text about the code, and the code can behave differently. Next time, spend expert time on expected values for the paths that production rarely takes.",
+      "evidence": []
+    },
+    {
+      "position": 75,
+      "questionKey": "2pAep71nTiXy",
+      "explanationKey": "mYtXxzt5w9n4",
+      "setup": "A generated report filters the paid orders of May, joins the customers, and sums the amounts. It shows 9,600 euros. Your payment provider lists 300 paid orders for May, worth 9,000 euros. You query the joined rows: 300 rows, 300 distinct order IDs, 9,600 euros.",
+      "question": "Which single fault in the report explains these numbers?",
+      "correctAnswer": "The filter selects some wrong orders",
+      "wrongAnswers": {
+        "a": "The join duplicates some orders",
+        "b": "The final sum counts some orders twice",
+        "e": "The join drops orders without a customer"
+      },
+      "explanation": "A correct row count doesn't prove that the correct rows are there. The joined rows already add up to 9,600 euros, so the fault comes before the final sum. A join that duplicates orders leaves fewer distinct IDs than rows, and here both are 300. A join that drops orders leaves fewer than 300 rows. That leaves the filter. It can miss some paid orders of May and select the same number of other orders with higher amounts. The count stays 300, and the total rises. Next time, compare the IDs of the first step with the source, and not only the count.",
+      "evidence": []
+    },
+    {
+      "position": 79,
+      "questionKey": "oGas85UzMx9h",
+      "explanationKey": "qEs0cQ7xk7k4",
+      "setup": "You wrote a deploy runbook, and you test it yourself on a fresh VM with only the operating system. You run each command in order, exactly as written, and they all succeed.",
+      "question": "Which fault can still stop a colleague who follows this runbook?",
+      "correctAnswer": "It mentions the staging database without a host",
+      "wrongAnswers": {
+        "a": "It runs npm ci but never installs Node",
+        "b": "It loads the .env file before the step that creates it",
+        "e": "It pulls an image tag that was never published"
+      },
+      "explanation": "A clean machine removes your files and tools, but it does not remove what you know. When the runbook mentions the staging database, you fill in the host from memory and do not notice the gap. A colleague has only the page. The other faults stop everybody, so your own run finds them. Without Node, npm ci fails on a bare VM. A .env file that does not exist yet cannot load, and a registry cannot serve a tag that nobody published. Next time, ask a person who did not build the app to ship one small change from the runbook, and note each question.",
+      "evidence": []
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "explanationKey": "xKiMIDC1f0TR",
+      "setup": "Two groups of learners built the same app with an AI tool. Only group B had to explain the code. Both groups' apps passed the same tests equally well. Without the tool, 77% of group A and 39% of group B then failed to change their own working app.",
+      "question": "Why did the test results not predict this gap?",
+      "correctAnswer": "They never measured who can modify the code",
+      "wrongAnswers": {
+        "a": "They missed edge cases in group A's code",
+        "b": "They averaged away the weaker learners in group A",
+        "e": "They came before group A's code began to regress"
+      },
+      "explanation": "A test suite measures what the code does now, and not whether its author can change it. The apps still worked when the learners had to modify them, so missed edge cases or a later regression do not explain the failures. An average does not explain them either, because the second result also compares whole groups and shows a clear gap. The numbers come from a 2026 experiment with 78 learners who used Cursor. Its tasks were short, so it says nothing about months of upkeep. Before you rely on a generated app, turn the AI tool off and ask someone on the team to make one small change.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "dL5R2PLpW4PS",
+      "explanationKey": "9X1ouzw8iJhf",
+      "setup": "An AI platform hosts your app, and its price rises to $90 a month on Friday. You can export the code and data, but the app has never run elsewhere. Migration takes a week, and downtime costs $300 a day.",
+      "question": "When is it cheapest to cancel the platform?",
+      "correctAnswer": "Once the new host serves production traffic",
+      "wrongAnswers": {
+        "a": "Before Friday, once you export code and data",
+        "b": "Once the exported code builds on the new host",
+        "e": "Once the migration starts, to freeze all writes"
+      },
+      "explanation": "When downtime costs more than running two systems, keep the old one until the new one does its work. A month of overlap costs $90, and one day offline costs $300. If you cancel before Friday, you avoid the higher price and stay offline for the week of the migration. A green build shows that the code compiles. It does not show that the app starts, reaches its database or receives requests. A write freeze does protect the data, but a cancelled platform serves nobody, and you can sync the last writes at cutover. Next time, run your app on a second host before a price change makes the move urgent.",
+      "evidence": []
+    },
+    {
+      "position": 82,
+      "questionKey": "yfrQ9BwXZ8rl",
+      "explanationKey": "d0eWidY5IX8u",
+      "setup": "An AI tool generated this booking form. Every tester picked a date with a mouse, but a customer who uses only a keyboard cannot.\n```html\n<input name=\"fullName\">\n<div class=\"date-picker\"\n     onclick=\"openCalendar()\">\n  Pick a date\n</div>\n<input name=\"email\" type=\"email\">\n```",
+      "question": "Which fault in the date picker stops the keyboard user first?",
+      "correctAnswer": "It cannot receive focus",
+      "wrongAnswers": {
+        "a": "It hides its focus outline",
+        "b": "It has no ARIA label",
+        "e": "It ignores the Enter key"
+      },
+      "explanation": "A keyboard user can operate a control only after the focus reaches it. A div is not focusable by default, and this one has no tabindex, so Tab moves from the name straight to the email. A hidden outline matters only on an element that has the focus. An ARIA label changes what a screen reader announces, and not where Tab stops. The div also ignores Enter, but the user never gets far enough to press it there. A native button solves both problems, because it takes focus and reacts to Enter. The testers used a mouse, so none of them met this fault. Before a release, put the mouse away and complete the main task with the keyboard.",
+      "evidence": []
+    },
+    {
+      "position": 83,
+      "questionKey": "w4N0qBw9WSm+",
+      "explanationKey": "OSkjDJhuMsWd",
+      "setup": "You're a frontend developer with no backend experience, and nobody can review your work this month. You still add up each day's revenue in a spreadsheet. An agent will write your first backend feature.",
+      "question": "Which feature lets you recognize a wrong result without help?",
+      "correctAnswer": "A nightly job that calculates sales totals",
+      "wrongAnswers": {
+        "a": "A login endpoint that stores password hashes",
+        "b": "A retry queue for failed card payments",
+        "e": "A stock counter that many users update at once"
+      },
+      "explanation": "A good first task for an agent is one where you can tell a wrong result from a right one. You add up the revenue yourself, so you can compare the job's totals with your own. The other features can look correct while they are wrong. A login works the same way with a weak password hash. A retry queue can charge a card twice after a lost response, and a normal payment does not show that. A stock counter can lose an update when two requests overlap, and your single test does not. Next time you pick a first task, ask which wrong result you can recognize, and not which feature looks small.",
+      "evidence": []
+    },
+    {
+      "position": 90,
+      "questionKey": "MBc8KaeV5hya",
+      "explanationKey": "duYnKdKitk6/",
+      "setup": "You ask an agent for all accounts that haven't accepted the new terms. It writes:\n```sql\nWITH candidates AS (\n  SELECT id FROM accounts\n  WHERE created_at < '2026-01-01'\n)\nSELECT c.id FROM candidates c\nLEFT JOIN acceptances a\n  ON a.account_id = c.id\nWHERE a.account_id IS NULL;\n```\nYou inspect the rows that each step keeps and drops. All of them match the SQL.",
+      "question": "Which fault does your inspection miss?",
+      "correctAnswer": "Accounts created in 2026 are left out",
+      "wrongAnswers": {
+        "a": "Accounts that accepted the terms are included",
+        "b": "Accounts with two acceptances appear twice",
+        "e": "Older accounts without an acceptance are left out"
+      },
+      "explanation": "A check against the code shows that the code does what it says, and not that it does what you asked. You asked for all accounts, but the first step keeps only those from before 2026. A newer account that never accepted is missing, and its row still matches the SQL. The LEFT JOIN keeps an older account without an acceptance, and gives it NULL. The last line keeps only these accounts, so an account with one or two acceptances is dropped. Next time, compare the condition of each step with your request first, and then inspect the rows.",
+      "evidence": []
+    },
+    {
+      "position": 93,
+      "questionKey": "0rI7tHpy5S4E",
+      "explanationKey": "ArIsz2z7ptX/",
+      "setup": "You debug a flaky test in a long AI session. The model keeps calling an API endpoint that you removed, despite two corrections. Its three fixes for the test failed, and you discarded them uncommitted.",
+      "question": "How do you continue debugging the flaky test?",
+      "correctAnswer": "Start a new session, and summarize the failed fixes",
+      "wrongAnswers": {
+        "a": "Stay in this session, and correct the endpoint again",
+        "b": "Start a new session, and let it read the repo",
+        "e": "Start a new session, and paste the old transcript"
+      },
+      "explanation": "A fresh session drops the old mistakes, and it also drops each fact that you do not carry over. The removed endpoint must go, and the knowledge about the failed fixes must stay. You discarded the fixes before a commit, so neither the code nor the git history shows them. A session that reads only the repo can propose the same three fixes again. Another correction in the old session repeats a step that failed twice. The old transcript carries the failed fixes, and it also brings back each message about the old endpoint. No study is behind this answer. Next time you leave a long session, write down the open fault and what you already tried.",
+      "evidence": []
+    },
+    {
+      "position": 94,
+      "questionKey": "8pIiJZJOQAUK",
+      "explanationKey": "XZS5fXFWJFRQ",
+      "setup": "Your coding agent follows AGENTS.md: \"The API runs on one instance. Keep per-client rate-limit counters in process memory. Log to stdout.\" You now run three instances behind a round-robin load balancer.",
+      "question": "Which update to AGENTS.md keeps the agent's new code correct?",
+      "correctAnswer": "Write \"three instances\", and replace the counter rule",
+      "wrongAnswers": {
+        "a": "Write \"three instances\", and keep the other two rules",
+        "b": "Write \"three instances\", and replace the logging rule",
+        "e": "Delete the instance count, and keep the other two rules"
+      },
+      "explanation": "When one fact changes, a rule that was built on it can become wrong too. Process memory belongs to one instance. With round-robin routing, the requests of one client reach all three instances, so each counter sees only a part of them and the limit is too high. The counter rule was correct for one instance, and it became wrong together with the count. A new number alone leaves that rule in force, and so does a deleted number. The logging rule still works, because each instance can write to its own stdout. No study is behind this answer. Next time a fact changes, read the whole file and look for each rule that depended on the old fact.",
+      "evidence": []
+    },
+    {
+      "position": 95,
+      "questionKey": "qy/F4V5sqcXQ",
+      "explanationKey": "UdUIz623iORC",
+      "setup": "Your team's coding agent reads AGENTS.md once, at session start. You push a new date format in that file. Your teammate has session A open, starts session B, pulls your commit, and then starts session C.",
+      "question": "Which of your teammate's sessions have the new date format?",
+      "correctAnswer": "Only the newest session",
+      "wrongAnswers": {
+        "a": "All of the sessions",
+        "b": "Both of the new sessions",
+        "e": "None of the sessions"
+      },
+      "explanation": "A change in a shared file reaches only the readers who load the file after the change arrives. Your push updates the remote, and the teammate's copy stays old until git pull. Session B starts after your push but before the pull, so it reads the old file. The pull then updates the file on disk, but sessions A and B do not read it again. Session C starts after the pull, so it reads the new format. No study is behind this answer. Next time you change a shared rule, tell your team to pull and to start a new session.",
+      "evidence": []
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "explanationKey": "p/nVDsBzx9m5",
+      "setup": "You asked an AI tool for an accessible dashboard. You scan the finished page with axe, an automated accessibility checker, and it reports no violations.",
+      "question": "Which fault is the scan most likely to miss?",
+      "correctAnswer": "The sales chart's alt text describes a logo",
+      "wrongAnswers": {
+        "a": "The search input has no label",
+        "b": "The gray body text has 2:1 contrast on white",
+        "e": "The delete icon button has no accessible name"
+      },
+      "explanation": "An automated checker can see that a text exists, but it cannot judge whether the text helps anyone. The sales chart has alt text, so the scan passes it, although a blind user hears about a logo and learns nothing about sales. A missing label, a button without a name and a low contrast ratio are different. A rule can compute each one from the page. In a 2026 analysis, 300 interfaces from three commercial models held 541 semantic violations that syntactic checkers cannot see, such as meaningless alt text. Keep the scan for the faults that it can compute, and then complete the main task with a screen reader.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    }
+  ]
+}

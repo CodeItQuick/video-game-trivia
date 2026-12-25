@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yGBCzcpH/aTR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A correct account of what code does is a sign of skill with it. A confident tone is not.",
+    "situation": "You want to merge a regular expression that an agent wrote for email validation, and you feel sure about it. You write down what it accepts, and then you run three addresses. Your description is wrong for two of them.",
+    "action": "Do not take ownership of the expression yet. Learn it or replace it with something that you can explain, although you feel sure.",
+    "difference": "The task is a merge decision about your own work, not a forecast about other people. The deciding fact is a mismatch between your description and three test runs, not the behavior of an async callback.",
+    "stopsWhere": "It misleads when a person knows the code well but explains badly, for example in a second language. The explanation then shows less than the person knows.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"saveAll then returns without waiting for them\" says the same as the marked quote.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks about forEach, saveAll, the interns and their confidence, which are all in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the quote is true (forEach ignores the promises of its callback) and why a true quote matters (a correct explanation is a sign of skill).", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the await delays the return reads that forEach \"ignores the promises\" and that saveAll does not wait.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentence, with achievement as the predictor. The advice comes later, after \"Next time\", and is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 100 students, and the caution \"That is a tendency, and one answer is a small sample of what a person knows\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask a person to explain generated code before that person gets a part to own.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The link between knowledge and results is in the first sentence of the setup, and the code is displayed. No new scenario fact appears.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that achievement predicted performance and gives no cause for that. The reasons about promises are knowledge of JavaScript.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with confidence against a correct explanation, and then gives the fact about forEach that separates the four quotes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between a sure feeling and a correct account also decides if a developer can merge a generated expression.", "suggestedFix": "" }
+  ]
+}

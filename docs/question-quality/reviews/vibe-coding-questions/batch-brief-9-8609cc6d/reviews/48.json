@@ -1,0 +1,50 @@
+{
+  "questionKey": "DiVPAehbhNq7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An AI wants to remove two form fields because they are mostly empty. One is clearly dead, the other possibly matters for the meeting time. What do you do with each one tonight?",
+  "inferredObjective": "The player does not treat rare use as no use, and asks the person who uses the data before a removal.",
+  "inferredConcept": "Usage frequency does not show importance, so ask the person who knows the purpose before you remove something",
+  "givenInformation": [
+    "The form must be shorter tonight, and no guest may miss a tour",
+    "The AI tool read only 500 old forms",
+    "Both fields are usually empty",
+    "The company has no fax",
+    "The guide reads each form, sets the meeting time and answers messages tonight"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The fax field has no use without a fax, so it can go. The ferry field can affect the meeting time, the tool knows only the forms, and the guide who sets that time is available tonight.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "no guest may miss a tour",
+    "An AI tool read 500 old forms and nothing else.",
+    "The company has no fax.",
+    "The guide reads each form, sets the meeting time, and answers messages tonight."
+  ],
+  "assumedKnowledge": [
+    "A field that is rarely filled in can still decide something important"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The arrival by ferry can influence the meeting time", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The guide can answer before the form changes", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"answers messages tonight\"" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The data of 500 forms shows that hardly anybody fills in the fields, and the form must become shorter.", "assumptions": ["A rare field has no effect on a tour"], "contradictsScenario": true, "standing": "wrong", "reason": "One ferry guest with a wrong meeting time is enough to break the rule that no guest misses a tour.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It separates the two fields correctly, and the tool has already read all the forms.", "assumptions": ["The forms show how the ferry entry is used"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool read the forms \"and nothing else\", so it cannot know what the guide does with the entry.", "resolvedBy": "" },
+    { "answer": "C", "argument": "No field is lost, so no guest is at risk, and the cut can wait.", "assumptions": ["A shorter form is not needed tonight"], "contradictsScenario": true, "standing": "wrong", "reason": "The company wants a shorter form tonight, and the fax field has no use at all.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It removes the field that is surely useless and gets the missing fact from the person who sets the meeting time.", "assumptions": ["The guide replies tonight"], "contradictsScenario": false, "standing": "defensible", "reason": "It makes the form shorter now and protects the ferry guests.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "04ajCx7gY56I",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The export feature is broken and nobody knows why. A partner needs only user counts per region tonight, with no personal data, and you can query a copy of the database. What do you do tonight?",
+  "inferredObjective": "The player separates the urgent need from the broken feature and meets the need with a small aggregate query that exposes no personal data.",
+  "inferredConcept": "Deliver the outcome that is needed by the simplest safe route, instead of a repair of the original tool under time pressure.",
+  "givenInformation": [
+    "The export of user records still fails after five AI fixes",
+    "The cause is unknown",
+    "The partner needs the number of users per region tonight",
+    "The partner must not receive personal data",
+    "You can query a read replica"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A GROUP BY on the replica gives exactly the requested numbers tonight, holds no user records, and does not depend on the broken export or load the primary database.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "A partner needs the number of users per region tonight, but must not receive personal data.",
+    "You can query a read replica."
+  ],
+  "assumedKnowledge": [
+    "GROUP BY with a count returns one aggregate row per region",
+    "A read replica answers queries without a risk to the primary database"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The partner needs only counts and no personal data.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The users table has a region, or data that gives one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An export of user records and a dump of the users table hold personal data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The task is to repair the export for good.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for the plan that \"meets the partner's deadline\", and the need is only the number of users per region." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five blind fixes muddy the code, so a clean base and a personal debug session is the sound way to the cause.", "assumptions": ["The cause is found before tonight"], "contradictsScenario": false, "standing": "wrong", "reason": "It is good practice for the export later, but the cause is unknown, so the deadline is at risk. The partner does not need the export.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One more prompt is quick, and the export is the planned deliverable.", "assumptions": ["The sixth fix works", "The export has no personal data"], "contradictsScenario": true, "standing": "wrong", "reason": "Five fixes failed with no insight, and an export of user records gives the partner personal data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A dump goes around the broken code and is ready tonight.", "assumptions": ["The partner is allowed to hold user rows"], "contradictsScenario": true, "standing": "wrong", "reason": "The users table holds personal data, which the partner must not receive.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One query on the replica gives the exact numbers and nothing else.", "assumptions": ["Region is available in the data"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets the deadline, the content and the privacy rule, and it does not need the failing export.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "least risk", "decidedBy": "The risk to miss the deadline tonight and the risk to send personal data", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

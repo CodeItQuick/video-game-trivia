@@ -1,0 +1,7 @@
+{
+  "questionKey": "6u+++vu3taFW",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern a dependency that a code search cannot show. The written one asks who must confirm the drop, and the blind one names the reason: SELECT * reads the column without its name. The question asks for one action, a team to ask, so practical-application fits. The player must know what each query returns, which the written knowledge lists.",
+  "flags": []
+}

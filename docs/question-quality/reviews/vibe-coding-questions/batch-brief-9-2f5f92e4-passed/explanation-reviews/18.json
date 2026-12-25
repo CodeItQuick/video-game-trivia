@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NZg7BdYq7cbc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Choose small inputs for which each possible hidden rule predicts a different output, and let the output name the rule.",
+    "situation": "A vendor API returns prices with two decimals, and its documentation does not say how it rounds. Your invoices are sometimes one cent off. You can send any amount to a test endpoint.",
+    "action": "Send 0.125, 0.135 and -0.125, for which round-half-up, round-half-even and truncation predict different sets of results, and match the replies.",
+    "difference": "The task is to design the probes for an external service, not to read two given outputs. The deciding fact is an unknown rounding rule, and no value is missing and no order matters.",
+    "stopsWhere": "It misleads when the real rule is not among the rules that you considered, or when the result also depends on hidden state such as the time of day. A match on a few inputs is then no proof.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'10, 10 and 40 average 20, and 40, 40 and 10 average 30' gives the two printed results from a forward fill.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The lists and the averages 20 and 30 are displayed. The values 16.7 and 25 are calculations for the displayed alternatives.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what a forward fill does, 'repeats the sample before the gap', and calculates both outputs from that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who mixes up the two directions learns that a backfill 'copies the sample after the gap, so it gives 30 and 20', the reverse of the printed order.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument is arithmetic on two lists, and it reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed, so the check passes by its own rule.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Work out a tiny input and its reverse by hand before you trust an average over real data' is a quick check for generated code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both inputs and both outputs are printed in the setup, and the explanation reasons from these only.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no finding and therefore no cause of a finding. The effect of each fill method is subject knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with inputs 'for which each possible rule gives a different result', then gives the deciding fact: same numbers in reverse order, different averages.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of inputs that separate the candidate rules tells a person which amounts to send to discover an unknown rounding rule.", "suggestedFix": "" }
+  ]
+}

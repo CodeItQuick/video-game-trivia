@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier mid asks for Intermediate. Fix: Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The phrase \"the small error that such a sample can miss\" is stiff. \"Error\" can be a statistical error rate or one small bug, and the player pauses to pick the first meaning. Fix: Write \"Your team accepts the small risk that the sample missed a bad file\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier mid asks for Intermediate. Fix: Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier mid asks for Intermediate. Fix: Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Expert, and the tier mid asks for Intermediate. Fix: Change the technical reasoning to Intermediate, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

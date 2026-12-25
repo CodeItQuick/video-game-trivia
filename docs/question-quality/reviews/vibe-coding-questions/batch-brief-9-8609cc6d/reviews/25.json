@@ -1,0 +1,116 @@
+{
+  "questionKey": "27a1exCoVwra",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two versions of a gate service pass short functional tests and survive 50 hours, but their memory use climbs without a plateau. Do the results prove that either one can run for a week without a restart?",
+  "inferredObjective": "The player reads steady memory growth in a soak test as a risk for a longer run, whoever wrote the code.",
+  "inferredConcept": "A soak test is judged by the trend of resource use and not only by survival, because a leak fails after the test window.",
+  "givenInformation": [
+    "The service must run for a week without a restart.",
+    "Both versions pass functional tests of ten minutes.",
+    "Both versions ran for 50 hours with normal traffic and still open the gates.",
+    "The memory in use grew steadily in both and did not level off."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A week is 168 hours, more than three times the test. Memory that grows without a plateau can run out in that time, so the results do not show that either version is safe.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "It must run for a full week without a restart.",
+    "The memory in use grew steadily in both, and it did not level off."
+  ],
+  "assumedKnowledge": [
+    "Steady memory growth under constant load points to a leak, and a process fails when the memory is full."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The growth can continue after hour 50.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The available memory is limited, and the service fails when it is full.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The size of the free memory and the speed of the growth are not known.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Answer C says only that the growth \"can\" fill the memory. The numbers are not necessary, because the question asks what the present results clear."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Fifty hours of normal traffic without a failure is real evidence of stability for both versions.",
+      "assumptions": [
+        "Behavior in the first 50 hours continues for 168 hours."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The memory trend shows that the state at hour 50 is not the state at hour 168.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The full functional suite is green, so each task works.",
+      "assumptions": [
+        "Correct function after a start includes endurance."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tests take ten minutes, so they say nothing about a run of a week.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both versions show the pattern of a leak, and the requirement is much longer than the test.",
+      "assumptions": [
+        "The memory of the machine is limited."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that uses the memory trend and the length of a week.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated code often misses the cleanup of resources, so the version of the developer looks safer.",
+      "assumptions": [
+        "The growth occurs only in the generated version."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup reports the same growth in both versions, so the author of the code does not matter.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "Which version do these results clear for a week at the gates?",
+      "developerSays": "Which version do these results show is ready to run for a week?"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"do these results clear for a week at the gates\", the verb \"clear\" means approve. Beside results and memory, a reader can first think of clearing something.",
+      "recommendation": "Ask \"Which version do these results show is ready to run for a week?\""
+    }
+  ],
+  "verdict": "keep"
+}

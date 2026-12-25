@@ -1,0 +1,53 @@
+{
+  "questionKey": "7HRbN/9JRuZ6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A room search passes a test that repeats the example of the screenshot, but production returns the same three rooms for every search. Name the one bug that produces both facts.",
+  "inferredObjective": "The player can diagnose from a log that generated code returns the example data of its prompt, and can rule out a cache bug and a partial filter.",
+  "inferredConcept": "A test that reuses the example given to the code generator cannot tell real logic from a copied constant; output that never varies with the input reveals the constant.",
+  "givenInformation": [
+    "The agent worked from a screenshot with two beds, May 4 and rooms 11, 14 and 20.",
+    "The test runs exactly that search and passes.",
+    "The cache was empty after the restart.",
+    "Three requests with different beds and dates all return 11,14,20.",
+    "The first logged request asks for one bed, not two."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The output equals the screenshot for every input, including the first request that no cache can serve. A constant list gives this output and also satisfies the test.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "The screenshot shows a search for two beds on May 4 with rooms 11, 14 and 20.",
+    "After a restart with an empty cache",
+    "GET /rooms?beds=1&date=05-04 11,14,20"
+  ],
+  "assumedKnowledge": [
+    "A cache with an incomplete key still computes the first request after a restart from its real parameters.",
+    "Generated code sometimes returns the example values of its prompt."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The numbers at the end of each log line are the returned room IDs.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The one-bed request is the first one after the restart, so it is a cache miss.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The one-bed rooms are not by chance the same as the two-bed rooms.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first request fills a cache that ignores the parameters, and the later requests repeat its result.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"with an empty cache\" and the first log line, which asks for one bed and still gets the two-bed rooms of the screenshot." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Old data can make production differ from what people expect, while a test on known data passes.", "assumptions": ["The stale copy matches all three searches with the same rooms"], "contradictsScenario": false, "standing": "wrong", "reason": "A stale database still applies the bed and date filters, so three different searches do not give one identical list.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A constant 11,14,20 matches the test example and is independent of beds, date and cache.", "assumptions": ["The agent copied the IDs of the screenshot"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains each log line, the first one included, and the green test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A key such as /rooms gives each later search the first cached result, which looks like this log.", "assumptions": ["The uncached one-bed search returned exactly the rooms of the two-bed screenshot"], "contradictsScenario": false, "standing": "edge-case", "reason": "The first request is a miss and gets computed for one bed. It gives the screenshot rooms only by coincidence.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An ignored date explains why different days give the same rooms.", "assumptions": ["The bed filter gives the same rooms for one, two and three beds"], "contradictsScenario": true, "standing": "wrong", "reason": "The log lines differ in beds too, so a working bed filter changes the list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

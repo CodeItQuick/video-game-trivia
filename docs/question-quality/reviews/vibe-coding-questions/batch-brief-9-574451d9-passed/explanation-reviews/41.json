@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0CrT8pISoU7k",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Another request for help is useful only when it brings a fact that the helper does not have, and that fact often comes from the running system.",
+    "situation": "A report query takes 40 seconds in production. A database specialist has the query text and the table definitions, and suggested two indexes. Neither made the query faster. You can send the query again with a clearer description, or first collect something.",
+    "action": "Collect the actual execution plan from production and send it, because the query text and the table definitions do not show which plan the database uses.",
+    "difference": "The task is to make a slow query faster with the help of a person, and not to repair a missing file with an AI. The deciding fact is the plan that the database chose, and not the start directory of a process.",
+    "stopsWhere": "It does not say which of many runtime facts to collect. It also gives no help when the helper already has all the facts and reasons badly, because a new fact is then not the missing part.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A relative path resolves against the working directory of the process, which the repository does not record\" supports the start directory as the addition.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The repository, the error, the root of the repository and the repeated failure are displayed. Each rejected addition is one of the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the directory decides where the relative path points, and the AI cannot find this fact in what it has.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Fresh error output is the usual thing to paste. The text says that \"the latest run gave the same error again\", so it adds nothing.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, and the advice does not claim support from any.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Collect one fact from the running system before you prompt again\" tells the player what to do after a second identical failure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The error text shows the relative path, and the setup says that the file is in the root. The start outside the root is only a condition, with \"if\", and not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how a process resolves a relative path, which is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence defines a repeat as a prompt with \"no new fact about the fault\". The second says what the AI has and points to the relative path.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The demand for a new fact from the running system also decides what to send to a specialist about a slow query.", "suggestedFix": "" }
+  ]
+}

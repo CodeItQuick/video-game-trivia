@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IcfVSDKpL/tx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The price of one true result is the cost of one check divided by the share of results that are true, because the false results also cost time.",
+    "situation": "You choose between two secret scanners that find the same leaks. An alert of the first takes 4 minutes to check, and 5 percent of its alerts are real. An alert of the second takes 20 minutes, and 50 percent are real.",
+    "action": "Divide each cost by its precision. The first costs 80 minutes for each real leak, and the second costs 40. Choose the second, although each of its alerts takes longer.",
+    "difference": "The task is to choose a tool, and not to estimate a budget. The deciding fact is that check cost and precision point in opposite directions, so a low cost for one alert misleads.",
+    "stopsWhere": "When the tools find different numbers of real problems, the lowest cost for each one can still leave a critical leak undetected. Precision does not measure what a tool misses.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Seven triages of 15 minutes take about 100 minutes\" gives the marked budget, and 15 divided by 0.15 is 100.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 15 minutes, the 15 percent and the budgets of 20, 30 and 300 minutes are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rule, cost divided by precision, and then shows it as about 1 real bug in 7 reports.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The full list takes 300 minutes, but you expect about three real bugs in it\" shows that 300 is the total, and not the cost of one bug.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 85 percent of false positives is attributed to a 2025 study and agrees with the evidence. The advice to treat a report as a lead is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, \"one agent-based tester\" and \"120 human-built academic websites\", so a player sees that another tool or site can differ.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to divide the check cost by the precision and to budget time to reproduce each report. This is more than the result of the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The calculation uses only the triage time and the precision from the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the share of false positives and does not say why the tester was wrong so often.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the rule for the cost of one real bug. The precision in sentence two is the deciding fact of the setup, and the study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The division decides a choice between two scanners, which is not the budget task of the question.", "suggestedFix": "" }
+  ]
+}

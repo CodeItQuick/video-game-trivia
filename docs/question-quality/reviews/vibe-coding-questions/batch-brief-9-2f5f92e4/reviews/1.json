@@ -1,0 +1,50 @@
+{
+  "questionKey": "4UhnWRYO+zZT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The second booking of slot 9 told the user that it succeeded, but the database has no row for it. What happened in the request and the handler?",
+  "inferredObjective": "The player knows that fetch resolves on an HTTP error status, so code that does not check the response reports a false success.",
+  "inferredConcept": "A completed request is not a successful request: check the result before you report success",
+  "givenInformation": [
+    "The database allows one row per slot",
+    "The handler awaits fetch and discards the response",
+    "The toast runs after the await with no condition",
+    "Slots 9, 9 and 10 give three toasts and two rows"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The unique rule rejects the second row for slot 9, so the API answers with an error status. fetch resolves for such a status, and the code never reads response.ok, so the toast still appears.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The database allows one row per slot.",
+    "await fetch('/api/bookings', {",
+    "Three toasts appear, but only two rows."
+  ],
+  "assumedKnowledge": [
+    "fetch rejects only when no response arrives, and resolves for 4xx and 5xx statuses",
+    "A rejected await stops the function before the next statement"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The database refuses a second row for slot 9", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The API turns the refused insert into an error status", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "fetch does not reject on an error status", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A toast that does not wait for the server would appear for every booking, whatever the result.", "assumptions": ["The handler does not wait for the response"], "contradictsScenario": true, "standing": "wrong", "reason": "The code awaits fetch, and that promise resolves only when the response status and headers arrive.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The two requests for slot 9 are identical, and a cached reply would give a toast with no new row.", "assumptions": ["The browser serves a repeated POST from its cache"], "contradictsScenario": false, "standing": "wrong", "reason": "Browsers send each POST to the server and do not answer it from the HTTP cache. The one-row rule explains the missing row.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The one-row rule blocks the duplicate, the API reports an error, and the handler shows the toast because it never looks at the response.", "assumptions": ["The API reports the refused insert with an error status"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the toast and the missing row together with the shown code and the stated rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The handler has no try/catch, and a failed insert looks like something that throws.", "assumptions": ["fetch throws for a refused insert", "The toast still runs after the throw"], "contradictsScenario": true, "standing": "wrong", "reason": "A throw at the await skips showToast, but a third toast appeared.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

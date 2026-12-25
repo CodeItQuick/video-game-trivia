@@ -1,0 +1,7 @@
+{
+  "questionKey": "dFAEAGUlkbRs",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find what a green test does not check. The reviewer names the mechanism, an assertion in a callback that never runs, and the written objective names the result, a fault that the test hides. The player must follow the listener and the loop to separate one hidden fault from three that turn the test red. That is a limit of a test, so conceptual understanding fits. The elimination uses the behavior of the code and is sound.",
+  "flags": []
+}

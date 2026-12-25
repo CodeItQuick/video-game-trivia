@@ -1,0 +1,58 @@
+{
+  "questionKey": "BTKMBSw9jmWn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A request holds two facts from two experts that do not fit together. The app then blocks a family at the gate. Which failure in the team let this happen?",
+  "inferredObjective": "The player sees that collected facts still need a check against each other before they become a requirement.",
+  "inferredConcept": "Requirements from different sources must be reconciled, not only collected",
+  "givenInformation": [
+    "Ana knows the visitors, Ben knows the old ticket system, and Cem writes the requests",
+    "The request says that families arrive together and that each person shows a ticket",
+    "The same request says that the old system holds one ticket for each order",
+    "The app asks each person for a ticket",
+    "A family of four with one order has one ticket, so three people wait outside"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Both facts are in the request, so both reached Cem. Together they mean that a family with one order has too few tickets. The conflict stayed in the text because nobody put the two facts side by side.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Families arrive together, and each person shows a ticket. The old system holds one ticket for each order.",
+    "Cem collects their facts and writes the requests to the AI tool."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The sentence about families came from Ana, and the sentence about the old system came from Ben", "kind": "stated", "changesAnswer": false, "resolvedBy": "The first sentence of the setup gives the knowledge of each person" },
+    { "text": "The app uses the tickets of the old system", "kind": "stated", "changesAnswer": false, "resolvedBy": "The family with one order has one ticket at the gate" }
+  ],
+  "otherReadings": [
+    { "reading": "The app ignores the sentence about one ticket for each order, so the tool skipped it", "answer": "A", "removedByText": true, "resolvedBy": "The app does what \"each person shows a ticket\" asks, and the sentence about the old system gives no other rule for the gate" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app behaves as if the sentence about orders was not there, and a review of the output finds that.", "assumptions": ["The second sentence tells the tool to accept one ticket for a family"], "contradictsScenario": false, "standing": "wrong", "reason": "The second sentence only describes the old system. The app follows the request, and the request itself holds the conflict.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One ticket for each person and one ticket for each order cannot both work for a family, and a short comparison shows it.", "assumptions": ["Both facts were available before the build"], "contradictsScenario": false, "standing": "defensible", "reason": "Both facts stand next to each other in the request, and the conflict is still not solved.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app fails for families, so the knowledge about families looks lost on the way.", "assumptions": ["The request does not mention families"], "contradictsScenario": true, "standing": "wrong", "reason": "The request of Cem begins with \"Families arrive together\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "A gate that wants four tickets for one order looks like a team that did not know the ticket rule.", "assumptions": ["The request does not mention orders"], "contradictsScenario": true, "standing": "wrong", "reason": "The request says that the old system holds one ticket for each order.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the tool had skipped a sentence of Cem", "developerSays": "the tool ignored part of Cem's request" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a sentence of Cem\" is stiff, and it does not say directly that the request is meant.",
+      "recommendation": "Write \"Nobody noticed that the tool ignored part of Cem's request\"."
+    }
+  ],
+  "verdict": "keep"
+}

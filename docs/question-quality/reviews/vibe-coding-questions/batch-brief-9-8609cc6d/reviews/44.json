@@ -1,0 +1,63 @@
+{
+  "questionKey": "cmzdAJJpFqKe",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app was checked only with whole-loaf orders. Tonight there are also orders by weight, and the staff can do 40 orders by hand. How do you split the orders so that the app does everything that the check covers and nothing else?",
+  "inferredObjective": "The player limits the use of a new tool to the kind of input that was tested, and sends the untested kind to the proven method.",
+  "inferredConcept": "A test result only covers the kinds of input that were tested",
+  "givenInformation": [
+    "Ten checked orders were all for whole loaves, and the app was right",
+    "Tonight there are 180 whole-loaf orders and 20 cake orders by weight",
+    "The paper method is correct and still available",
+    "There is time for 40 paper orders before two",
+    "A wrong sum sends wrong goods to a cafe"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The check supports whole loaves and says nothing about weights. The 20 cake orders fit into the 40 paper slots, and the app takes the 180 orders of the checked kind.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "You checked ten orders, all for whole loaves, and the app was right.",
+    "20 of the 200 orders are for cake by weight",
+    "as widely as your check supports"
+  ],
+  "assumedKnowledge": [
+    "A quantity by weight is a different kind of input from a whole count"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Ten whole-loaf orders are accepted as support for the other whole-loaf orders", "kind": "stated", "changesAnswer": false, "resolvedBy": "The question takes the check as the measure of support" },
+    { "text": "Sums by weight can fail when sums of whole loaves are right", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The plan with the most orders in the app wins", "answer": "C", "removedByText": true, "resolvedBy": "The words \"as your check supports\" set the limit, and the check had no cake order" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each untested order goes to the proven method, and each order of the tested kind goes to the app.", "assumptions": ["The ten checked orders represent the whole-loaf orders"], "contradictsScenario": false, "standing": "defensible", "reason": "The split follows the exact border of the check and needs only half of the paper time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A random sample uses all the staff time and gives a fair picture of the error rate.", "assumptions": ["All orders are the same kind of risk"], "contradictsScenario": true, "standing": "wrong", "reason": "Most cake orders stay in the app by chance, although the check never covered them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app does all the work, and the cake orders still get a check on paper.", "assumptions": ["A wrong cake order can be corrected the next day"], "contradictsScenario": true, "standing": "wrong", "reason": "The goods are baked tonight, so a check tomorrow comes after the wrong delivery.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An error in a large order costs the most, so the safe method protects the most value.", "assumptions": ["The size of an order decides the risk of an app error"], "contradictsScenario": false, "standing": "wrong", "reason": "Size is not what the check left out. Small cake orders go through the app untested.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "as widely as", "decidedBy": "The kinds of order that the ten checked orders covered", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "and it stays for one more week", "reason": "The plan is for tonight, and the answers already show that paper is available." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"and it stays for one more week\" has no effect on a plan for tonight.",
+      "recommendation": "Write \"The old way on paper is correct and still available.\""
+    }
+  ],
+  "verdict": "keep"
+}

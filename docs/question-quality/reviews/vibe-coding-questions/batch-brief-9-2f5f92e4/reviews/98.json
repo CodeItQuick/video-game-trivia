@@ -1,0 +1,103 @@
+{
+  "questionKey": "jeQeV2HmEtqS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An image tag keeps its placeholder alt text. Does a lint rule for non-empty alt text stop it, and if not, what does a screen reader say?",
+  "inferredObjective": "The player can predict that placeholder text passes a presence check and reaches the users of assistive technology.",
+  "inferredConcept": "A check for presence accepts a placeholder, so the wrong content goes through to the user.",
+  "givenInformation": [
+    "The tag has alt=\"Describe this image\".",
+    "The developer must replace the placeholder by hand.",
+    "The lint rule requires a non-empty alt attribute.",
+    "The question supposes that the developer skips the step."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The placeholder is a non-empty string, so the lint rule passes. A screen reader announces the alt text, here the words \"Describe this image\".",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "alt=\"Describe this image\"",
+    "Your lint rule requires a non-empty alt attribute."
+  ],
+  "assumedKnowledge": [
+    "A screen reader announces the alt text of an image.",
+    "The file name is a fallback of some screen readers when the alt attribute is absent, and an empty alt makes them skip the image."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The lint rule checks only that the value is not empty.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Screen readers use the alt text when it is present.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Screen readers often read a file name when an image has no useful description.",
+      "assumptions": ["The alt attribute is absent."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The attribute is present with text, so the fallback to the file name does not occur.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The value is valid text for the linter and for the browser, so it goes to the user unchanged.",
+      "assumptions": ["No other check stops the tag."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the lint rule as described and from the normal behavior of a screen reader.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The lint rule exists to stop images without a real description.",
+      "assumptions": ["The rule recognizes placeholder text."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule only requires a non-empty value, and the placeholder is one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Screen readers skip images that have no meaningful alternative text.",
+      "assumptions": ["The alt value is empty."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only an empty alt marks an image as decorative. This one has text.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "In a study, novices skipped manual steps like this one.",
+      "reason": "The question already supposes that the developer skips the step, so the study changes no reason."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In a study, novices skipped manual steps like this one.\" does not help to find the answer, because the question itself says \"If this developer skips the step too\".",
+      "recommendation": "Delete the sentence, and remove \"too\" from the question."
+    }
+  ],
+  "verdict": "keep"
+}

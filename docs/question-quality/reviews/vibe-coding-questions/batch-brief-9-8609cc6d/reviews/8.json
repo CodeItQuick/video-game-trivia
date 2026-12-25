@@ -1,0 +1,105 @@
+{
+  "questionKey": "+IKVjUT06YSZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The local hour is right, but late classes have the wrong date, from a start time that depends on the viewer's offset. Which bug produces that pattern?",
+  "inferredObjective": "The player connects an offset-dependent threshold with midnight in the time zone of the viewer and finds the date that was not converted.",
+  "inferredConcept": "Date and time must be converted to a time zone together",
+  "givenInformation": [
+    "The local hour is correct for each viewer",
+    "Four hours ahead, the day is one early for classes from 8 p.m. studio time",
+    "Two hours ahead, it is one early for classes from 10 p.m.",
+    "Morning classes have the correct day"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "8 p.m. plus four hours and 10 p.m. plus two hours are both midnight for the viewer. From there the viewer is in the next day, but the app still shows the studio day.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Its app shows the correct local hour to each viewer.",
+    "Viewers four hours ahead see classes from 8 p.m. studio time listed one day early.",
+    "For viewers two hours ahead, this starts with classes from 10 p.m."
+  ],
+  "assumedKnowledge": [
+    "The date changes at local midnight, so a time zone conversion can change the date"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The thresholds of 8 p.m. and 10 p.m. are in studio time",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A viewer who is ahead reaches midnight before the studio does",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "10 p.m. is the local time of the viewers two hours ahead, and not studio time",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "\"this starts with classes from 10 p.m.\" continues the sentence that names studio time"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong date at the source gives late classes a day that is one early.",
+      "assumptions": [
+        "The studio makes the entry error for late classes"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An entry error starts at the same class for all viewers, but the start differs between the groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong sign is a common time zone bug, and its effect depends on the offset.",
+      "assumptions": [
+        "The same wrong sign applies to the hour"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A wrong sign gives wrong hours, and the hours are correct. For the date alone, it makes early morning classes wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The app converts the hour but keeps the date of the studio, so the error starts at the local midnight of each viewer.",
+      "assumptions": [
+        "The hour and the day are handled apart"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It predicts both thresholds, the direction of the error and the correct mornings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The errors occur in the evening only, so a wrong day boundary looks possible.",
+      "assumptions": [
+        "The boundary is one fixed hour"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An early start of a new day makes the date late and not early, and one fixed studio hour gives one threshold for both groups.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,62 @@
+{
+  "questionKey": "fTrY1Kd09APS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A startup script fails on a new computer the first time and works on a second try. Which defect of the script stayed invisible on the old computer, where the database was always up?",
+  "inferredObjective": "The player diagnoses a startup race from the order of events and from a retry that works with no change.",
+  "inferredConcept": "A started dependency is not yet a ready dependency, so the start order needs a readiness check.",
+  "givenInformation": [
+    "The script starts the database and then the app.",
+    "The database was always up on the old computer.",
+    "On the new computer the app stops because no database answers.",
+    "The database is ready ten seconds later.",
+    "A second start with the same settings works."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The app connected before the database was ready. Nothing but time changed before the second start, so the package, the version and the address are all correct.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Ten seconds later, the database reports that it is ready.",
+    "You start the app again with the same settings, and it works."
+  ],
+  "assumedKnowledge": [
+    "A database process needs time between its start and its first accepted connection."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Nothing else changed between the two starts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A database that runs all the time answers at once, so the script never had to wait on the old computer.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The move to another computer broke a setting that fits only the old one.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"again with the same settings, and it works\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new computer often lacks a driver that was installed by hand on the old one.", "assumptions": ["The package is absent on the new computer."], "contradictsScenario": true, "standing": "wrong", "reason": "The second start works with no installation.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The script can start another database version than the one that ran on the old computer.", "assumptions": ["The versions are incompatible."], "contradictsScenario": true, "standing": "wrong", "reason": "The app works with this same database on the second start.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fixed machine address is a classic cause of a failed connection after a move.", "assumptions": ["The address is wrong on the new computer."], "contradictsScenario": true, "standing": "wrong", "reason": "The same settings reach the database a little later.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The error comes before the ready message, and a later start succeeds.", "assumptions": ["The script starts the app at once after the database."], "contradictsScenario": false, "standing": "defensible", "reason": "It alone explains both the failure and the success of the unchanged retry.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "An AI model wrote the start file of your choir app.", "reason": "The author of the script and the kind of app do not affect the diagnosis." }
+  ],
+  "unclearPhrases": [
+    { "quote": "start file", "developerSays": "startup script" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "A developer says \"startup script\" and not \"start file\". The next sentence says what the file does, so the meaning is clear at once.",
+      "recommendation": "Write \"startup script\" in the setup and the question."
+    }
+  ],
+  "verdict": "keep"
+}

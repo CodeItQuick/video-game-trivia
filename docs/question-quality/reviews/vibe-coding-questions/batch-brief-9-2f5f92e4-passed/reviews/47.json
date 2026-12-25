@@ -1,0 +1,52 @@
+{
+  "questionKey": "wVBHbyCwR4fU",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The API sends a numeric timestamp for an event in March 2026, and the JavaScript chart shows a date in January 1970. What is the mismatch between the two parts?",
+  "inferredObjective": "The player recognizes a Unix timestamp in seconds that JavaScript reads as milliseconds.",
+  "inferredConcept": "Two components that are each correct can fail together when the unit of a shared value is not part of the contract.",
+  "givenInformation": [
+    "The API and the chart each pass their own tests",
+    "The chart is in JavaScript",
+    "An event from 4 March 2026 appears on 21 January 1970",
+    "The response contains createdAt 1772582400"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "1772582400 seconds after the epoch is 4 March 2026 UTC. JavaScript reads the number as milliseconds, which is about 20.5 days after the epoch, so 21 January 1970.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "appears on 21 January 1970",
+    "\"createdAt\": 1772582400",
+    "a JavaScript chart"
+  ],
+  "assumedKnowledge": [
+    "A JavaScript Date takes milliseconds since the epoch",
+    "A present-day Unix timestamp with ten digits is in seconds",
+    "The epoch is 1 January 1970"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "JavaScript dates use milliseconds since the epoch.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The number is a correct timestamp in seconds for 4 March 2026.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A date in January 1970 means that the timestamp was missing or invalid.", "answer": "C", "removedByText": true, "resolvedBy": "The chart shows 21 January and not 1 January, and the response contains a valid number." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The value is right in seconds, and the wrong date is exactly the result when the number is read as milliseconds.", "assumptions": ["The chart uses JavaScript dates"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both dates and the number exactly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Time zones are a common cause of wrong dates between a server and a browser.", "assumptions": ["A zone error can move a date by decades"], "contradictsScenario": true, "standing": "wrong", "reason": "A zone difference moves a date by hours, not by 56 years.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Dates in January 1970 are the typical sign of a zero timestamp.", "assumptions": ["The chart received an invalid value"], "contradictsScenario": true, "standing": "wrong", "reason": "Zero gives 1 January 1970, or 31 December 1969 in some zones. The chart shows 21 January.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The displayed date is wrong, so the source value can be wrong.", "assumptions": ["1772582400 is not the time of the event"], "contradictsScenario": true, "standing": "wrong", "reason": "The value is 4 March 2026 in Unix seconds, so the API returns the correct time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

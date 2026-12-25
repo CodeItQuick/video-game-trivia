@@ -1,0 +1,7 @@
+{
+  "questionKey": "4UhnWRYO+zZT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why a write that the page confirmed is not stored, and the text tests this with a handler that ignores the response. The reviewer names the mechanism, fetch that resolves on an error status, which the author lists as required knowledge. The answers are causes of a symptom, so diagnosis fits.",
+  "flags": []
+}

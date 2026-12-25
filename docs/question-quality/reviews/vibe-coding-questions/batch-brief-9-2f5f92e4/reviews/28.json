@@ -1,0 +1,43 @@
+{
+  "questionKey": "CIBPbFf25dvi",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page loads a complete, growing table and filters it in the browser. Which change makes it fast for the long term, while old and very new entries stay available?",
+  "inferredObjective": "The player can move a filter to the database with an index and pages, and can reject optimizations that break data age or freshness needs.",
+  "inferredConcept": "Fetch only the needed rows at the source, so that the cost does not grow with the table",
+  "givenInformation": [
+    "The page fetches the whole audit_log table",
+    "The browser filters by account",
+    "The table grows by a million rows a year",
+    "Support needs entries from any year",
+    "Support needs entries from seconds ago"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The database returns one page of rows for one account through an index, so the table size matters little. The query reads live data from all years.",
+  "confidence": 0.98,
+  "decisiveClues": ["fetches the whole `audit_log` table and filters it by account in the browser", "grows by a million rows a year", "from any year and from seconds ago"],
+  "assumedKnowledge": ["An index makes a filter fast on a large table", "Pagination limits the size of each response", "Compression and list virtualization do not remove the full table read"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "Support needs both old and very recent entries", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An index on the account column keeps the query fast as the table grows", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Redis serves reads from memory and removes load from the database.", "assumptions": ["Data that is one day old is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "A nightly refresh does not contain entries from seconds ago, and the page still transfers the full table.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A window of 30 days limits the data, and most support cases are recent.", "assumptions": ["Old entries are rarely needed at once"], "contradictsScenario": true, "standing": "wrong", "reason": "Support needs entries from any year, and an offline archive removes them from the page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Compression reduces the transfer, virtualization reduces the render time, and all data stays available.", "assumptions": ["The table stays small enough to load in full"], "contradictsScenario": true, "standing": "wrong", "reason": "The server still reads and the browser still holds every row, so the page gets slower with each year.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The work per request depends on one page of one account, and the data is live and complete.", "assumptions": ["The index covers the account filter"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that meets the speed need and both data needs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

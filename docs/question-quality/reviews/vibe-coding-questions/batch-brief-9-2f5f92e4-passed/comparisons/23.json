@@ -1,0 +1,7 @@
+{
+  "questionKey": "FqzLQSsvEhXp",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective uses slow and fast cases to limit the causes. The reviewer says the same with a control measurement that excludes a shared cause. The question asks what the shown times exclude, so evidence-interpretation fits. Each wrong answer also has a reason from the log, and the player must see that the reason does not exclude the cause.",
+  "flags": []
+}

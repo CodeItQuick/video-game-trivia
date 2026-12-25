@@ -1,0 +1,7 @@
+{
+  "questionKey": "CIBPbFf25dvi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants a change that keeps a page fast while the table grows. The reviewer names that change, a filter in the database with an index and pages, and the same limits on age and freshness. The answers are actions under stated limits, so practical-application fits. The cache and the 30-day window fail on the needs of support, which is elimination on substance, and compression fails on knowledge of the cost.",
+  "flags": []
+}

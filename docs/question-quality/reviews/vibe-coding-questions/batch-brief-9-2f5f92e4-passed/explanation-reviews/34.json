@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xL8QHt411qdf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A default value hides a missing setting, so the program continues in a wrong mode and nobody sees an error.",
+    "situation": "A nightly backup job reads its bucket name from the settings and uses a local temporary folder when the name is absent. The team moves the job to a new server, and nobody sets the bucket name. The job reports success each night, and the server disk is erased each week.",
+    "action": "Make the job stop when the bucket name is absent, and do one restore from the new server before you trust its success reports.",
+    "difference": "The task is to keep recoverable backups after a server move, and not to predict a checkout. The deciding fact is that the default folder is erased, and not that a fake gateway approves cards.",
+    "stopsWhere": "A default that is safe and visible, such as a page size of 20, needs no stop at startup. The principle does not say which settings are required.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the fake gateway approves the card without a real charge\" and \"Your account gets nothing\" support a confirmed order with no payment to anybody.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The .env file, the fresh clone, the 'mock' value and the fake gateway are all in the setup, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the chain: git ignores .env, the clone has no key, the expression gives 'mock', and the fake gateway approves the card.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a crash reads that \"The fallback prevents a crash\", after the sentence that shows how the expression gives 'mock'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. Each statement is about the code or is advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"stop the app at startup when a required key is missing in production, and deploy once from a fresh clone\" gives two actions for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The absent key follows from the ignored .env and the silent README, which the setup gives. \"your key never left your machine\" restates that fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The causes describe how git and the || operator work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a fallback makes a missing setting a silent failure. Sentence two gives the fact that the clone has no key and nobody tells the client.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a default that hides a missing setting decides the action for a backup job that writes to an erased folder.", "suggestedFix": "" }
+  ]
+}

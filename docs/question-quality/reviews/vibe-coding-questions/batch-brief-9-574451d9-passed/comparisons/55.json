@@ -1,0 +1,7 @@
+{
+  "questionKey": "wrRZSM7c5Gp8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the cause that explains a pass in one environment and a failure in another. The written one stresses what the CI environment cannot show, and the blind one stresses the viewport width as the variable that differs. The answers are bugs that must fit the symptoms, so diagnosis fits. Elimination works here through the facts about landscape mode, which is sound reasoning.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "I41GAbVQJy82",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When one author makes both sides of an exchange, their agreement proves nothing about an outside party, so check with the real consumer.",
+    "situation": "One developer writes a webhook sender and a fake receiver for its tests. Both compute the signature over the parsed JSON. The partner's published rules sign the raw request body. All tests are green, and the release is tomorrow.",
+    "action": "Do not accept the green tests as proof. Send a signed request to the partner's sandbox before the release.",
+    "difference": "The task is a release decision about request signing, not a prediction of the text in a cell. The deciding fact is which bytes the partner signs, and no character encoding or file import is involved.",
+    "stopsWhere": "If only the same program ever reads the data, such as a private cache, a round trip is a sufficient test, and an outside check adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"turns a space into %20 and a comma into %2C\" and \"The note stays in one cell\" together give exactly the marked text.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses encodeURIComponent(), the agent's parser, the test and Excel, and the player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the codes are visible: \"Excel does not decode URL encoding\". It also says why there is one cell.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a split at the comma learns that the note stays in one cell \"because its comma is gone\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a result of one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry for this question, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable habit: \"open the output in the program that your customers use\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The code, the note and the import into Excel are in the setup. The behavior of Excel and of encodeURIComponent() is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"the round trip hides the encoding\" explains how this code works, not why a research finding occurred.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the limit of a test that reads its own output. The next sentence gives the deciding fact, the encoding of the space and the comma.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence is general enough to decide a release of signed webhooks that only a self-written receiver tested, so the kind is new-situation.", "suggestedFix": "" }
+  ]
+}

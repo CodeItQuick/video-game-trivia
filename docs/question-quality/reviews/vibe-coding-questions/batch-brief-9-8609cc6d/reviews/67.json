@@ -1,0 +1,59 @@
+{
+  "questionKey": "mvHeWTKlmBT3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A domain expert has little time to check an app. Which check uses her knowledge of avalanches to reveal faults that her technical partner cannot see?",
+  "inferredObjective": "The player can give a domain expert the check that needs her knowledge: a comparison of the output with cases whose right result she knows.",
+  "inferredConcept": "Domain experts verify output against known cases, and technical checks go to the technical person.",
+  "givenInformation": [
+    "The app orders hikes by avalanche danger and stores guest addresses.",
+    "The guide wrote the danger rules, cannot read code and has 20 minutes.",
+    "The developer has a full day and knows nothing about snow."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Only the guide can say what the right order of the hikes is. A comparison with the app shows a wrong order, and the developer has no means to notice it.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "It orders hikes by avalanche danger",
+    "he knows nothing about snow",
+    "that the developer cannot notice"
+  ],
+  "assumedKnowledge": [
+    "A check against known cases tests the behavior of an app without a look at the code."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The guide can order familiar hikes by danger from her own experience.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developer can test buttons and access to addresses himself.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The mistakes are in the text of the danger rules, which only the guide understands.", "answer": "B", "removedByText": true, "resolvedBy": "The app is already built, and the correction in answer B concerns \"the unclear words\" and not the behavior of the app." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A quick walk through the pages needs no code and fits in 20 minutes.", "assumptions": ["The developer does not test the pages"], "contradictsScenario": true, "standing": "wrong", "reason": "The developer sees a broken button as well as she does, and he has a full day.", "resolvedBy": "" },
+    { "answer": "B", "argument": "She alone understands the rules, and an unclear rule can mislead the AI.", "assumptions": ["Clear rules guarantee a correct app"], "contradictsScenario": false, "standing": "wrong", "reason": "The rules are the input. Clear words do not show if the app follows them, so faults in its order stay hidden.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Her own order is an independent expected result for the main function.", "assumptions": ["She knows the hikes well"], "contradictsScenario": false, "standing": "defensible", "reason": "It tests the app, needs her knowledge and needs no code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A leak of guest addresses is serious, and the test needs no code.", "assumptions": ["The developer overlooks access control"], "contradictsScenario": true, "standing": "wrong", "reason": "Access to data is a technical check that the developer can do in his full day without knowledge of snow.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "tries to open the address of another", "developerSays": "tries to see another guest's address" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"tries to open the address of another\" ends without a noun, and \"open the address\" sounds like a web address before the player remembers the stored addresses of guests.",
+      "recommendation": "Write \"tries to see the address of another guest\"."
+    }
+  ],
+  "verdict": "keep"
+}

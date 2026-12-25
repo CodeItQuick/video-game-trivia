@@ -1,0 +1,97 @@
+{
+  "questionKey": "sARjyn6ji6m3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three human teammates who check a generated page by eye.",
+      "inEvidence": "\"Evaluators\" of generated web applications in two benchmarks, one of them purpose-built, with human experts as the reference.",
+      "standing": "wider",
+      "explanation": "The claim does not say that the evaluators who disagreed were people. It names human experts only as the standard for the purpose-built evaluator, so the fact that is missing is whether human testers disagreed with each other.",
+      "suggestedFix": "Name evidence on disagreement between human testers, or replace the teammates with three evaluators that give different verdicts."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same deploy and the same data get different verdicts, and the ticket gives no expected total.",
+      "inEvidence": "Different evaluators judged the steps of the same generated web applications.",
+      "standing": "match",
+      "explanation": "In both, the application is the same and the checker changes. One total on an invoice page is a specific case of a judged step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Verdicts on whether a displayed total is right.",
+      "inEvidence": "Agreement between evaluators on whether a generated app works, step by step.",
+      "standing": "match",
+      "explanation": "Two approvals and one rejection are an example of low agreement between checkers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The verdicts settle nothing because each tester used a personal standard.",
+      "inEvidence": "The verdict \"depends on who checks\". No reason for the differences is given.",
+      "standing": "wider",
+      "explanation": "The claim gives the disagreement and not its source. The question supplies the source through \"by eye\" and a ticket that says only \"Show the total.\"",
+      "suggestedFix": "Change the correct answer to \"No expected total was stated to judge it against\", which the setup shows directly."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A generated invoice page on a preview deploy.",
+      "inEvidence": "Two 2026 end-to-end web application benchmarks with frontier models.",
+      "standing": "match",
+      "explanation": "The page is a generated web application, and the lesson does not depend on the model that made it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "These verdicts \"can't\" settle the point.",
+      "inEvidence": "Agreement from 31.8 to 93.6 percent, with a moderate grade.",
+      "standing": "match",
+      "explanation": "The firm word is about three verdicts that already conflict and have no reference value. It does not say that testers never agree.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Why\" is answered with the personal standard of each tester.",
+      "inEvidence": "Measured agreement between evaluators, without a cause of the disagreement.",
+      "severity": "minor",
+      "explanation": "The cause goes beyond the measured agreement. The practical lesson stays the same, because a player who knows only that the verdict depends on the checker would also ask for a fixed expected total.",
+      "suggestedFix": "Answer with the missing expected total in place of the personal standard."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Three named verdicts differ in one case.",
+      "inEvidence": "Agreement rates across pairs of evaluators.",
+      "severity": "none",
+      "explanation": "The disagreement is given in the setup, and it is not derived from the rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup reports one split verdict.",
+      "inEvidence": "Agreement was sometimes low and sometimes 93.6 percent.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that testers always or usually disagree.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why the total is wrong, or that it is wrong.",
+      "inEvidence": "Agreement of evaluators in two benchmarks.",
+      "severity": "none",
+      "explanation": "No failure of the generated page is explained by the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding about benchmark evaluators is used for teammates who look at a page.",
+      "inEvidence": "The claim does not say if the evaluators that disagreed were people.",
+      "severity": "minor",
+      "explanation": "The step from evaluators to teammates is not in the evidence. A player would still act the same way, because the setup leaves the teammates without a common reference.",
+      "suggestedFix": "Use three evaluators in the setup, or add a claim about human testers."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "questionKey": "YQSO+PO7kWZz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A manager says she has no scheduling rules, but she corrects the AI plan by hand. With one message to her, what do you ask to uncover the unspoken rules?",
+  "inferredObjective": "The player can draw tacit requirements out of a stakeholder by asking about concrete corrections.",
+  "inferredConcept": "People who cannot state their rules can explain a specific past decision, and the explanation reveals the rule.",
+  "givenInformation": [
+    "An AI tool makes a weekly plan of people and stations",
+    "The manager says that she has no rules",
+    "She moved three people by hand and did not mention the reasons",
+    "You have the plan from before and after the changes",
+    "You want fewer corrections each week",
+    "She answers one message"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The moves show that rules exist although she denies them. A question about what was wrong in each real case makes her give the reasons, and these become rules for later requests.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "The manager says that she has no rules for the plan.",
+    "for reasons that she did not mention",
+    "You want requests that need fewer corrections each week"
+  ],
+  "assumedKnowledge": [
+    "Stakeholders often do not notice their own implicit requirements, and concrete examples bring them out"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The manager moved the people for reasons that can return in later weeks.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A direct request for rules gets the same reply as before, that she has none.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The aim is only a correct plan for next week.", "answer": "C", "removedByText": true, "resolvedBy": "The words 'fewer corrections each week' and 'find the rules' remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Her marks on the next plan give fresh examples of what she rejects.", "assumptions": ["A mark shows the reason behind it"], "contradictsScenario": false, "standing": "wrong", "reason": "A mark shows what she dislikes and not why. You already have that kind of information from the two plans.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It asks for the reason of each real move, which is the one thing that the two plans do not show.", "assumptions": ["She remembers the moves of last week"], "contradictsScenario": false, "standing": "defensible", "reason": "It fills the stated gap, and it does not need her to know that she has rules.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It gives exact placements for the three people who caused the corrections.", "assumptions": ["The same placement is right in each later week"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives three placements for one week, with no reason that applies to other people or weeks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It asks directly for the thing that you need, in one message.", "assumptions": ["She can list her rules"], "contradictsScenario": true, "standing": "wrong", "reason": "She already says that she has no rules, so the likely reply is an empty list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "she answers one message", "developerSays": "she will answer only one message" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'she answers one message' does not show at once that this is a limit. It can read as an event that happened.",
+      "recommendation": "Write 'she has time to answer only one message'."
+    }
+  ],
+  "verdict": "keep"
+}

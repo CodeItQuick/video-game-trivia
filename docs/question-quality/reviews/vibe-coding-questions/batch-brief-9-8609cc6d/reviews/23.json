@@ -1,0 +1,116 @@
+{
+  "questionKey": "Y8fkEZyR0zrY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI already has the source code. I now report which page is slow, at which number of parcels, and what stays fast. What kind of new information is that?",
+  "inferredObjective": "The player separates an observed symptom with its contrast cases from a diagnosis or a location of the fault.",
+  "inferredConcept": "A precise symptom report states when a problem occurs and when it does not, and each hypothesis about the cause must explain that contrast.",
+  "givenInformation": [
+    "The AI has all the code.",
+    "The first message says only that something is slow.",
+    "The route page needs eight seconds with more than 100 parcels and one second with 20.",
+    "Each other page needs one second with any number of parcels."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The sentences hold measured behavior only: slow against fast, by page and by number of parcels. They name no code location, no design limit and no reason, so they give the contrast that a cause must explain.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "The route page needs eight seconds with more than 100 parcels, and one second with 20.",
+    "Each other page needs one second with any number."
+  ],
+  "assumedKnowledge": [
+    "An observation of run times is a symptom and not a cause.",
+    "A hypothesis about a fault must explain the good cases and the bad cases."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The new sentences hold only observed times.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Measured times of the running app are not visible in its code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The place of the problem means the slow page, which the new sentences name.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "Answer A says \"The place in the code where the route page loses its time\", which is a location inside the page and not the page."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The report narrows the search from the full app to the route page, so it locates the problem.",
+      "assumptions": [
+        "The name of a page counts as the place in its code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sentences name the page only. The slow code inside or below that page stays unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Eight seconds against one second, on one page only and with many parcels only, is a contrast that each candidate cause must explain.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It describes exactly what the sentences hold, and the code does not show these times.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The report gives the numbers 20 and 100, which look like the limits of the page.",
+      "assumptions": [
+        "The number 100 is a design limit."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The numbers are observed loads. A design limit, if one exists, is in the code already.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The report links the slow page to the number of parcels, so it seems to explain the slowness.",
+      "assumptions": [
+        "A correlation with the number of parcels is the reason."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sentences say that more parcels go with more time. They do not say why.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "The difference that a cause of the slow page must explain",
+      "developerSays": "The slow and fast cases that the root cause must explain"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The difference that a cause of the slow page must explain\" does not say between what the difference is. The player goes back to the setup to connect it to the slow and the fast cases.",
+      "recommendation": "Name the two sides, for example \"The slow and fast cases that the cause must explain\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,118 @@
+{
+  "questionKey": "1MEDJif8vpO/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Beginners send an assistant a screenshot of a wrong total and no other context. The assistant sees their code but not the exercise. Which single extra prompt collects what it needs to check the total?",
+  "inferredObjective": "The player knows that a report of a wrong result needs the input and the expected result beside the actual result.",
+  "inferredConcept": "A usable bug report holds the input, the expected output and the actual output.",
+  "givenInformation": [
+    "The assistant can read the code.",
+    "The assistant cannot read the text of the exercise.",
+    "The message holds a picture of a wrong total and the words \"Fix this\".",
+    "The picture shows only the total.",
+    "One question can be added above the message box."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The assistant has the code and the actual total. It lacks the entered numbers and the expected total, and answer A asks for exactly these two.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "but not the text of the exercise",
+    "The picture shows only the total."
+  ],
+  "assumedKnowledge": [
+    "A wrong result can be checked only against an input and an expected result."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The assistant has neither the input nor the expected total.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A beginner can take the expected total from the exercise or calculate it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what helps the assistant to find the faulty line fastest.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks for \"the facts to check such a total\", and the setup says that the assistant can read the code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With the inputs, the expected total and the code, the assistant can follow the calculation and see where it departs.",
+      "assumptions": [
+        "The inputs and the expected total are not in the message."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It supplies both facts that the code and the picture do not hold.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Earlier attempts stop the assistant from a repeat of a failed fix, and a second total is one more data point.",
+      "assumptions": [
+        "The beginner already tried a fix."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A second total without the inputs and the expected value still cannot be checked.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The error text is the first thing that a helper usually asks for.",
+      "assumptions": [
+        "The program shows an error message."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The symptom is a wrong number, and the program finished its calculation. No error text is involved.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The purpose of the suspected line tells the assistant a part of the intent, which it cannot see.",
+      "assumptions": [
+        "A beginner can name the correct line and its purpose."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The assistant can read the lines itself. A guess of a beginner gives neither the input nor the correct total.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "what total did you want?",
+      "developerSays": "what total did you expect?"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"what total did you want?\" is a stiff phrase for the expected result. \"Want\" can sound like a wish, and developers speak of the expected total.",
+      "recommendation": "Change \"did you want\" to \"did you expect\"."
+    }
+  ],
+  "verdict": "keep"
+}

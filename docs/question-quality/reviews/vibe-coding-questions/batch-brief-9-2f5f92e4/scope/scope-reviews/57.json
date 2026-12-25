@@ -1,0 +1,100 @@
+{
+  "questionKey": "6cnBU89D1NnC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI testing agent on a hand-written web app, with an evaluation on 120 websites.",
+      "inEvidence": "\"A 2025 agent-based tester on 120 human-built academic websites\".",
+      "standing": "match",
+      "explanation": "\"Hand-written\" keeps the case with the human-built sites and away from the 102 generated apps. The word \"academic\" is missing, but the question asks for a calculation \"at that precision\" and does not say that the app of the player has it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent files bug reports, and a person triages them.",
+      "inEvidence": "An agent tester's bug reports were judged true or false.",
+      "standing": "match",
+      "explanation": "Triage is the point at which a false report costs time. The 15 minutes for each report are a premise of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A precision of 15 percent.",
+      "inEvidence": "\"85 percent false positives\" among the bug reports.",
+      "standing": "match",
+      "explanation": "If 85 percent of the reports are false, 15 percent are real, which is the precision. One real bug then needs about 6.7 reports, or 100 minutes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Low precision makes each real bug costly to find.",
+      "inEvidence": "Delegation to a testing agent is \"not yet reliable\".",
+      "standing": "match",
+      "explanation": "Both count the false reports against the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names the 120 websites and the precision, and no year.",
+      "inEvidence": "One tester in 2025 on academic sites.",
+      "standing": "match",
+      "explanation": "The limits affect the value for another tool, and the question fixes the value with \"at that precision\". The method holds for any precision.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 100 minutes\" as a budget.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The approximate, conditional answer is not stronger than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and \"a 2025 agent-based tester on 120 human-built academic websites\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Triage time follows from the precision.",
+      "inEvidence": "A share of false reports.",
+      "severity": "none",
+      "explanation": "The relation is arithmetic and not an inferred cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A budget for one developer with 20 reports.",
+      "inEvidence": "A rate over 120 websites.",
+      "severity": "none",
+      "explanation": "The question asks for the average cost of a real bug and does not say that exactly three of the 20 reports are real.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "15 percent of reports are real.",
+      "inEvidence": "85 percent of reports are false.",
+      "severity": "none",
+      "explanation": "The share stays a share, and no report is called false with certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for a time.",
+      "inEvidence": "An evaluation of bug reports.",
+      "severity": "none",
+      "explanation": "The question does not explain why the agent reported a false bug.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The agent's bug reports\" in one evaluation, then \"at that precision\".",
+      "inEvidence": "One agent tester.",
+      "severity": "none",
+      "explanation": "The setup ties the number to the agent that was evaluated, and it does not extend it to all testing agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

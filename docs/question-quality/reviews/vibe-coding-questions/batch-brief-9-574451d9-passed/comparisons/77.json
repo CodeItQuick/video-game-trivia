@@ -1,0 +1,7 @@
+{
+  "questionKey": "8q4PWR1BtQeE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the event that proves a finished repair instead of an earlier sign. The written one stresses the feeling of clarity, and the reviewer stresses code that compiles and behaves wrongly. The text has an answer for each. The player decides when to stop a timer, so practical-application fits. The setup defines a repair but does not say which tool shows it, so the player must know what javac and JUnit check.",
+  "flags": []
+}

@@ -1,0 +1,42 @@
+{
+  "questionKey": "6mm4UqSj5tw1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A test calculates its expected value from the output of a function that has a bug. Does the test pass or fail, and with which values?",
+  "inferredObjective": "The player can follow a test whose expected value comes from faulty code, and can see that the bug stays hidden.",
+  "inferredConcept": "An expected value derived from the code under test hides the errors of that code",
+  "givenInformation": [
+    "The rate is $10 an hour",
+    "rentalPrice bills one extra hour",
+    "receiptTotal adds $5 to the price that it receives",
+    "The test expects price + 5, where price comes from rentalPrice(2)"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "rentalPrice(2) returns 30 because of the extra hour. receiptTotal(30) returns 35, and the expected value is 30 + 5 = 35, so the test passes.",
+  "confidence": 0.99,
+  "decisiveClues": ["bills one extra hour", "const price = rentalPrice(2);", "expect(total).toBe(price + 5);"],
+  "assumedKnowledge": ["toBe compares the received value with the expected value", "The variable price holds the faulty result, and both sides use it"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The extra hour costs the normal $10", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The test calls the real rentalPrice, because the code shows no mock", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two hours cost 20, and the fee makes 25, so both sides agree.", "assumptions": ["rentalPrice is correct"], "contradictsScenario": true, "standing": "wrong", "reason": "The function bills three hours, so the price is 30 and both sides are 35.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The bug affects the price, and the receipt can add the extra hour a second time.", "assumptions": ["receiptTotal bills an extra hour too"], "contradictsScenario": true, "standing": "wrong", "reason": "receiptTotal only adds the fee to the price that it receives, so the received value is 35.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The correct receipt is 25 and the code gives 35, so a test must find the bug.", "assumptions": ["The expected value is the correct price"], "contradictsScenario": true, "standing": "wrong", "reason": "The test does not contain 25. It calculates the expected value from the faulty price of 30.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One faulty price feeds both the received and the expected value.", "assumptions": ["The code runs as shown"], "contradictsScenario": false, "standing": "defensible", "reason": "Both sides evaluate to 35 from the given facts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

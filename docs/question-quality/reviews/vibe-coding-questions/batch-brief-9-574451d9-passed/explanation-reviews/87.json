@@ -1,0 +1,26 @@
+{
+  "explanationKey": "G5FwuDKmoMgS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A comparison is fair only if each candidate starts from the same state. Something that the first run leaves behind can help the second run.",
+    "situation": "You time an old and a new SQL query on the same database server. You run the old query first and it takes 8 seconds. The new query reads the same tables directly after it and takes 2 seconds. The server keeps table pages in memory.",
+    "action": "Do not credit the new query with the gain yet. Give both runs the same cache state, for example a restart before each one, and measure again.",
+    "difference": "The task is a speed measurement and not a comparison of code quality. The deciding fact is warm memory pages in a server, not edited files in a folder.",
+    "stopsWhere": "It gives the wrong advice when the second step must continue the work of the first, such as a review model that repairs a draft. A reset then removes the input that you want to test.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The free model starts with the files that the paid model changed\" states the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed loop, the > operator, the model variable and the scores of 7 and 9. \"Fix two more\" is the difference between those scores.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the loop \"never resets the working tree\", so the second model can pass seven tests with no work of its own.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects mixed logs reads that > \"writes a new file for each model, so the logs do not mix\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to give each model \"a fresh git worktree at the same commit\" before a comparison.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the CLI edits files in the current folder, and the script shows no reset. The explanation needs nothing more.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes that it gives are the behavior of the shell and the file system, not reasons for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the need for the same start state, and then says that the loop does not reset the working tree.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of an equal start state decides how to repeat a timing test of two queries, where the leftover is cached data.", "suggestedFix": "" }
+  ]
+}

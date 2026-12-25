@@ -1,0 +1,58 @@
+{
+  "questionKey": "JZRyTmSr6mxM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two repair requests to an AI look alike. The third added a new error message, the fourth only rephrases it. Which property makes the fourth one a repeat and does not apply to the third?",
+  "inferredObjective": "The player can tell a retry that gives the AI new evidence from a retry that only has new wording.",
+  "inferredConcept": "A new attempt is only different when it adds new information",
+  "givenInformation": [
+    "Two repairs failed before the third request",
+    "After the second repair, an error text named a file that was not known before",
+    "The third request contained that error text for the first time",
+    "The third repair failed with exactly the same error text",
+    "The fourth request has new words, the same error text and the same goal, and goes to the same AI"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The error text was new in the third request. The fourth request carries the same error text and the same goal, so it gives the AI nothing that it did not already receive. The other three properties are true of both requests.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "You put this text in your third request",
+    "It has new words, the same error text and the same goal."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The error text was not in the first two requests", "kind": "stated", "changesAnswer": true, "resolvedBy": "The error text appears after the second repair" },
+    { "text": "The fourth request does not contain another new fact", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup lists its contents: new words, the same error text and the same goal" }
+  ],
+  "otherReadings": [
+    { "reading": "A repeat is a request with the same goal as an earlier one", "answer": "A", "removedByText": true, "resolvedBy": "The words \"you ask again for a repair\" show that the third request had the same goal too, and the question says that the third was not a repeat" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The fourth request has the same goal, and a request for the same thing is a repeat in everyday speech.", "assumptions": ["The third request had another goal"], "contradictsScenario": true, "standing": "wrong", "reason": "The third request also asked again for a repair, so this property does not separate the two.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The fourth request follows the failed third repair, so it is another try at a failed thing.", "assumptions": ["The third request did not follow a failure"], "contradictsScenario": true, "standing": "wrong", "reason": "The third request followed two failed repairs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI already received the error text and the goal, so only the wording changed.", "assumptions": ["The setup gives the full contents of the fourth request"], "contradictsScenario": false, "standing": "defensible", "reason": "It is true of the fourth request and false of the third, which brought the error text for the first time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same AI that failed gets the task again, and another model can have a different idea.", "assumptions": ["The third request went to another AI"], "contradictsScenario": true, "standing": "wrong", "reason": "The AI had already failed twice when it got the third request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "an error text names mail-keys.txt", "developerSays": "an error message names mail-keys.txt" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"error text\" stands for the usual term \"error message\". The later \"this text\" is then slightly less direct.",
+      "recommendation": "Write \"error message\" in each place."
+    }
+  ],
+  "verdict": "keep"
+}

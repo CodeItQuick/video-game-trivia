@@ -1,0 +1,60 @@
+{
+  "questionKey": "rXZTKmoCuppT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "If 85 percent of the AI bug reports are false and each check takes 15 minutes, how much checking does one real bug cost on average?",
+  "inferredObjective": "The player can turn a false-positive rate into the triage cost of each true finding.",
+  "inferredConcept": "The cost of a true finding is the cost of one check divided by the precision of the tool.",
+  "givenInformation": [
+    "There are twelve bug reports.",
+    "One report takes 15 minutes to try.",
+    "One of the four reports tried so far was real.",
+    "In the 2025 test, 85 percent of the reports were false.",
+    "The question tells the player to use the share from the 2025 test."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "15 percent of the reports are real, so one real bug needs about 6.7 reports. At 15 minutes each, that is 100 minutes.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "You need 15 minutes to try one report.",
+    "85 percent of the bug reports of an AI tester were false",
+    "With the share from the 2025 test"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The share from the 2025 test applies to these reports.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A false report takes as long to check as a real one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Use the share from your own four trials, which is one real bug in four reports.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"With the share from the 2025 test\" name the share to use." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "15 minutes divided by 0.85 is a little less than 20 minutes.", "assumptions": ["85 percent of the reports are real."], "contradictsScenario": true, "standing": "wrong", "reason": "The 85 percent are the false reports, so the calculation uses the wrong share.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One real bug in four trials costs four checks of 15 minutes, and local data fits this page better.", "assumptions": ["The own sample replaces the share from the test."], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the share from the 2025 test, and that share gives a longer time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "100 reports take 1500 minutes and contain 15 real bugs, which is 100 minutes for each one.", "assumptions": ["Each report takes 15 minutes."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the stated time and the stated share.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All twelve reports at 15 minutes take 180 minutes.", "assumptions": ["The twelve reports contain only one real bug."], "contradictsScenario": false, "standing": "wrong", "reason": "This is the time for all the reports. At 15 percent, twelve reports contain almost two real bugs, so the time for each one is lower.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "A colleague wrote the sign-up page of a university course by hand.", "reason": "The author of the page and the way it was written play no part in the estimate." },
+    { "quote": "on 120 academic websites", "reason": "The number and the type of the websites do not enter the estimate." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A colleague wrote the sign-up page of a university course by hand.\" and \"on 120 academic websites\" do not affect the estimate. The question names the share to use, so the player drops both details at once.",
+      "recommendation": "Start with \"An AI tester sends you twelve bug reports about a course sign-up page.\" and delete \"on 120 academic websites\"."
+    }
+  ],
+  "verdict": "keep"
+}

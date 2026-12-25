@@ -1,0 +1,7 @@
+{
+  "questionKey": "gayIIet8gbgK",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the input that triggers a fault which a working input does not show. The reviewer's objective is narrower, because it names the regular expression, but the inferred concept is the same: a useful report carries the failing input. The player traces the pattern over four plausible addresses and chooses the one to give the AI, which fits practical-application. The rule for \\w is listed in the required knowledge and is applied, not defined.",
+  "flags": []
+}

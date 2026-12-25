@@ -1,0 +1,83 @@
+{
+  "questionKey": "wrRZSM7c5Gp8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Pay fails only on a phone held upright, and works in landscape and in desktop CI. Which bug explains all three results?",
+  "inferredObjective": "The player uses the one variable that differs, the width of the viewport, to select a cause and reject causes tied to the device or the network.",
+  "inferredConcept": "A valid cause must explain the working cases as well as the failing case.",
+  "givenInformation": [
+    "The checkout test passes in desktop Chrome",
+    "A tap on Pay does nothing in portrait mode",
+    "Pay works on the same phone in landscape mode"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Rotation changes the width of the screen and nothing about the device, browser or input. An overlay that appears only at narrow widths blocks the tap in portrait and is absent in landscape and on desktop.",
+  "confidence": 0.99,
+  "decisiveClues": ["On the same phone in landscape mode, Pay works.", "passes in desktop Chrome in CI"],
+  "assumedKnowledge": ["Layout rules can depend on screen width", "A transparent element on top of a button takes its taps"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The phone is the same in both orientations",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Portrait and landscape differ in viewport width, and desktop Chrome is wide",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "CI has a fast connection and phones do not, so a timeout appears only in production.",
+      "assumptions": ["The network differs between the two orientations"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Rotation of the phone does not change its network, and Pay works in landscape.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A desktop test clicks with a mouse, so a missing touch handler stays hidden in CI.",
+      "assumptions": ["Landscape taps are not touch input"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A tap is touch input in both orientations, so landscape would fail too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A responsive layout puts an invisible layer above the button below a certain width.",
+      "assumptions": ["The landscape width is above that breakpoint"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that depends on orientation, and it also explains why nothing happens on a tap.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Browser support differs between desktop and mobile, and desktop CI cannot show that.",
+      "assumptions": ["Support changes when the phone rotates"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same browser completes the payment in landscape, so it supports the API.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

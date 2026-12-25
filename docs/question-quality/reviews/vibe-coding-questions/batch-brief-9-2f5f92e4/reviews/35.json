@@ -1,0 +1,48 @@
+{
+  "questionKey": "fSenvOricD6S",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The loop checks that each image has some alt text other than \"image\". Which set of alt texts gets past it and is still useless to a blind visitor?",
+  "inferredObjective": "The player traces the assertions over each case and sees that a check for presence does not check that the text describes the photo.",
+  "inferredConcept": "An automated check for presence does not prove that the content is meaningful",
+  "givenInformation": [
+    "The gallery has 20 product photos",
+    "The loop visits each img element",
+    "The alt value must be truthy and must not equal 'image'"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The string \"photo\" is truthy and is not \"image\", so all assertions pass. It tells a screen reader user nothing about any product.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "expect(alt).toBeTruthy();",
+    "expect(alt).not.toBe('image');"
+  ],
+  "assumedKnowledge": [
+    "getAttribute returns null for an absent attribute",
+    "null and the empty string are falsy in JavaScript",
+    "Alt text must describe the image"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The test checks each img element in the page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An empty string and null fail toBeTruthy", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A single bad text at the end is easy to miss if the check stops early or looks at the first photo.", "assumptions": ["The loop does not reach the last photo"], "contradictsScenario": true, "standing": "wrong", "reason": "The loop covers all images, and the second assertion rejects \"image\".", "resolvedBy": "" },
+    { "answer": "B", "argument": "With no attribute there is no text to compare, so the check has nothing to reject.", "assumptions": ["A null value passes toBeTruthy"], "contradictsScenario": true, "standing": "wrong", "reason": "getAttribute gives null, and null is not truthy, so the test fails.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The attribute is present, and an empty alt is valid HTML for a decorative image.", "assumptions": ["toBeTruthy only checks that the attribute exists"], "contradictsScenario": true, "standing": "wrong", "reason": "The empty string is falsy, so the first assertion fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both assertions accept \"photo\", but twenty equal labels do not identify a product.", "assumptions": ["Product photos need a description"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only gallery that passes, and it clearly fails the user.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

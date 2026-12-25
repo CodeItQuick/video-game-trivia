@@ -1,0 +1,81 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798226555593",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T19:23:29.571Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "tags": [
+        "Whole-App Generation",
+        "Exact Standard"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the one check that covers the largest part of the app, so a broad check over all routes or pages beats a test of one workflow.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks which check \"finds the kind of failure that this benchmark counts\", so the kind of failure decides and not the coverage."
+        }
+      ],
+      "inferredObjective": "The player can match a type of automated check to the type of failure it detects, and knows that a broken user workflow needs an end-to-end test that performs the workflow.",
+      "inferredConcept": "A check only finds failures at the level that it exercises, so a failure of end-to-end behavior needs a test that runs the behavior from end to end.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Only 62 percent of their workflows worked.",
+        "the kind of failure that this benchmark counts"
+      ],
+      "assumedKnowledge": [
+        "Playwright drives a browser through the steps of a user.",
+        "A contract test checks the shape of requests and responses, not a complete user workflow.",
+        "A type check does not run the app.",
+        "A smoke test that loads pages does not perform the actions on them."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "Your pipeline releases it when the build passes, and you can add one check.",
+            "reason": "The question asks which check finds the counted kind of failure. The release rule and the limit of one check change neither the answer nor the reasons against the other answers."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 40,
+        "questionWords": 11,
+        "answerWords": 28,
+        "totalWords": 79,
+        "removableWords": 14
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

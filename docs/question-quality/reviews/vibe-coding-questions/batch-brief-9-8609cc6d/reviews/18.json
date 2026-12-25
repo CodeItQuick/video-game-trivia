@@ -1,0 +1,54 @@
+{
+  "questionKey": "+PTQwKpYgSQH",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A report calculates class averages, and some ratings are missing. From two small classes and their reported averages, work out what value the report uses for a missing rating.",
+  "inferredObjective": "The player can recalculate a small sample by hand and find the hidden rule for missing data in a report.",
+  "inferredConcept": "Recalculate a small known case to expose a silent default for missing values.",
+  "givenInformation": [
+    "Ratings go from 1 to 5",
+    "The average of all classes is 3.9",
+    "Ratings 5, 5 and none give 4.3",
+    "Ratings 1, 1 and none give 1.7"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "(5 + 5 + 3) / 3 is 4.33, and (1 + 1 + 3) / 3 is 1.67. Both match the report after rounding. The other rules give 5 and 1, 3.3 and 0.7, or 4.6 and 2.0.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "The bread class has the ratings 5, 5 and none, and the report shows 4.3.",
+    "The soup class has 1, 1 and none, and the report shows 1.7."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The report shows the mean of the ratings of a class, rounded to one decimal.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "To leave out missing values is the usual rule for an average.", "assumptions": ["The report uses the usual rule"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 5.0 for bread and 1.0 for soup, and the report shows 4.3 and 1.7.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Code often turns an empty cell into 0, and this lowers the bread average.", "assumptions": ["The empty cell becomes 0"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 3.3 for bread and 0.7 for soup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A value of 3 pulls the high class down and the low class up by the reported amounts.", "assumptions": ["The report divides by three"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives 4.3 and 1.7, exactly the two reported values.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To fill a gap with the overall mean is a known method, and it also pulls both classes to the middle.", "assumptions": ["The report fills the gap with 3.9"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 4.6 for bread and 2.0 for soup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The report shows no error", "reason": "The calculation does not use it. It only shows that the problem is silent." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'The report shows no error' does not help to find or reject an answer.",
+      "recommendation": "Write 'The average of 3.9 for all classes looks normal.'"
+    }
+  ],
+  "verdict": "keep"
+}

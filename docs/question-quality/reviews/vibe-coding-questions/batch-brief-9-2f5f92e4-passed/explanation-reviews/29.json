@@ -1,0 +1,26 @@
+{
+  "explanationKey": "P3vogamU9pUp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Look at the result after each step. The fault is in the step that first gives a wrong result, not in the last step where someone noticed it.",
+    "situation": "Shipping labels show 'JosÃ©' in place of 'José'. The printer team gets the ticket. Saved copies show a correct name in the web form and in the API request, but a broken name in the queue message and on the label.",
+    "action": "Move the ticket from the printer team to the owner of the code that writes the queue message, because that is the first broken copy.",
+    "difference": "The task is to assign an incident to the correct team, not to explain a wrong sum. The deciding fact is the first copy with broken text. There are no row counts and no join to understand.",
+    "stopsWhere": "It misleads when the first visible error comes from bad input that looked correct earlier, such as two customers with the same email in the source data. The step then only reveals the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'a left join gives an order more than one row when several customers match it', which is the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The counts 240 and 252 and the left join are in the log. The two customers with one email come after 'for example', so they are not presented as a logged fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the correct load, the larger join result and the repeated amount in the sum.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected extra customers reads that they 'do not appear, because `orders` is on the left side'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research, only the log and the behavior of SQL.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so this check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to ask the agent for a row count after each step from the start.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The table size and each count are displayed. The rule for unmatched rows is SQL knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause concerns the 12 extra rows in the scenario, and no study is reported.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with 'the first wrong result points to the step with the fault', and then confirms the load count of 240.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first wrong result also shows which team owns a broken name on a label.", "suggestedFix": "" }
+  ]
+}

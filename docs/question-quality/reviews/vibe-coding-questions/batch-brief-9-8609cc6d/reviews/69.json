@@ -1,0 +1,53 @@
+{
+  "questionKey": "BBOrvC1sB6ub",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three parts go live in weekly versions. Which split gives members a working lending service in every version and still keeps each version small?",
+  "inferredObjective": "The player can cut a feature into releases that are complete for the user and as small as that allows.",
+  "inferredConcept": "Release small slices, and keep parts together when one is unusable without the other.",
+  "givenInformation": [
+    "The button lends a tool, the page ends a loan, and the photos show tools.",
+    "The button and the photos share a page.",
+    "A tool stays blocked until its loan ends in the app.",
+    "Loans last one day.",
+    "Each version goes live after its check, and one week separates the versions."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Without the page that ends a loan, each borrowed tool stays blocked for a week. So the button and that page go together, and the independent photos follow in their own small version.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "nobody else can borrow it until the loan ends in the app",
+    "the next version follows one week later",
+    "lets members use each version, and leaves few possible causes when a check fails"
+  ],
+  "assumedKnowledge": [
+    "A smaller change leaves fewer suspects when a check fails."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "Without the new page, a member cannot end a loan.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The photos are not necessary to borrow a tool.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The smallest possible versions matter most, so each part gets its own version.", "answer": "D", "removedByText": true, "resolvedBy": "The question also demands that the plan \"lets members use each version\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The two parts share a page, so it is efficient to change that page one time.", "assumptions": ["A week without the end of a loan is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "In the first week a tool can be lent one time and is then blocked, so members cannot use the lending properly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first version covers the full loan, and the second one adds only the photos.", "assumptions": ["The photos are independent"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both conditions of the question.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Everything works together from the first day.", "assumptions": ["A larger search for a fault is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "A failed check then has three new parts as suspects, although the photos can wait.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One part in each version makes the cause of a failure obvious.", "assumptions": ["The button is useful alone"], "contradictsScenario": true, "standing": "wrong", "reason": "The first version has no way to end a loan, so it blocks tools for a week.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "few", "decidedBy": "The number of new parts in a version, among the plans whose versions members can all use.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

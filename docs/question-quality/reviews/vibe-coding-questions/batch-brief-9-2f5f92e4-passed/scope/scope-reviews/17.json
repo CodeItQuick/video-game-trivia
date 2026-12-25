@@ -1,0 +1,100 @@
+{
+  "questionKey": "q5JASuQQDjL2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One generated Node app, with its dependencies written down by an agent.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "A 'generated Node app' is a JavaScript artifact from a coding agent, so it is one case of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The commit starts on a new laptop after a full install, and fails in a Docker image that installs with '--omit=dev'.",
+      "inEvidence": "Generated apps were run out of the box in a clean environment, as a test of whether they run on another machine.",
+      "standing": "match",
+      "explanation": "The Docker image is another machine with a fresh install, and the app fails there for lack of a package. The '--omit=dev' flag is an added detail. The claim does not give the fact that this flag skips development dependencies, but that fact is npm behavior and not a finding that the question attributes to research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app does not run because a package that it needs is not installed.",
+      "inEvidence": "Whether the artifact ran, and whether the failure came from missing dependencies and configuration or from faulty code.",
+      "standing": "match",
+      "explanation": "'Cannot find the module dayjs' is a run failure from a missing dependency, which is the failure type that the claim counts. The claim does not count wrongly classified dependencies apart, and the question gives no rate for them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A wrong dependency declaration leads to an app that fails on the other machine.",
+      "inEvidence": "Half of the failures were missing dependencies and configuration rather than faulty code.",
+      "standing": "match",
+      "explanation": "Both go from the dependency setup to the failed run.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated, and no frequency is stated.",
+      "inEvidence": "One 2026 study, three agents, three languages, with Java at 44 percent.",
+      "standing": "match",
+      "explanation": "The year, the number of agents and the Java rate do not change how a player finds the cause in this Node app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for the one reason, and the answer states it as a fact.",
+      "inEvidence": "Moderate grade, one study, with a share of half of the failures.",
+      "standing": "match",
+      "explanation": "The certainty comes from the two install commands in the setup, which leave one possible answer. It does not come from the rate in the study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2026 study of 300 artifacts from three coding agents' measured that '68.3 percent of artifacts ran out of the box in a clean environment' and sorted the failures by cause. The text names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The development listing is the cause of the missing module in Docker.",
+      "inEvidence": "The study classifies half of the failures as missing dependencies and configuration.",
+      "severity": "none",
+      "explanation": "The cause follows from '--omit=dev' in the setup. The question does not turn a correlation of the study into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app has this fault.",
+      "inEvidence": "A rate across 300 artifacts.",
+      "severity": "none",
+      "explanation": "The setup supplies the symptoms of this app, so the group rate is not used to predict its state.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often generated apps fail.",
+      "inEvidence": "68.3 percent ran, and half of the failures were dependencies and configuration.",
+      "severity": "none",
+      "explanation": "The words contain no 'always' or 'usually' and imply no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question diagnoses one failure, 'Why does only the Docker image lack dayjs?'.",
+      "inEvidence": "Failure shares across many artifacts.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the difference between 'npm ci' and 'npm ci --omit=dev', and not on a difference that a corpus measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One Node app from an unnamed agent.",
+      "inEvidence": "Three agents and three languages, with JavaScript among them.",
+      "severity": "none",
+      "explanation": "The question stays with one app in a studied language and makes no statement about all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

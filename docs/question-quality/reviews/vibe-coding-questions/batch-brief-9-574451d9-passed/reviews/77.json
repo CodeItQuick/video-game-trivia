@@ -1,0 +1,65 @@
+{
+  "questionKey": "8q4PWR1BtQeE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You measure how long students need to repair broken Java homework. Which event shows that the program now does what the homework asks?",
+  "inferredObjective": "The player picks a measurable end point that matches the definition of a finished repair, and knows that code that compiles can still behave wrongly.",
+  "inferredConcept": "A measurement must end at the event that proves the defined goal, not at an earlier proxy.",
+  "givenInformation": [
+    "Students found GPT-4 explanations clearer but were faster in only one of six tasks.",
+    "The timer starts at the first compiler error.",
+    "A repaired program must do what the homework asks."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The repair is complete when the behavior is correct. JUnit runs the program and checks behavior, and javac checks only that the code compiles.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "a repaired program must do what the homework asks"
+  ],
+  "assumedKnowledge": [
+    "JUnit runs tests of the behavior.",
+    "javac reports only compile-time errors."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A repair counts only when the program does what the homework asks.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The homework has JUnit tests that cover its requirements.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say in the setup that each homework task has JUnit tests." }
+  ],
+  "otherReadings": [
+    { "reading": "The repair is the removal of the compiler error that started the timer.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"a repaired program must do what the homework asks\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Passing tests are the only event in the list that shows the required behavior.", "assumptions": ["The tests cover the homework."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the stated definition of a repaired program.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A different error shows that the student solved the first one, and the timer started at that one.", "assumptions": ["Each error counts as its own repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The program still does not compile, so it cannot do what the homework asks.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The timer starts at a compiler error, so the natural end is a clean compile.", "assumptions": ["Code that compiles is correct."], "contradictsScenario": true, "standing": "wrong", "reason": "A program that compiles can give wrong results, and the setup demands correct behavior.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The study compares explanations, and their clarity is what they are for.", "assumptions": ["Clarity stands for a repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup itself shows that clearer explanations did not give faster repairs, and a rating changes no code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "in only one of six tasks", "reason": "The count of tasks does not affect the choice of the end point." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer A needs JUnit tests that check the homework, and the setup never mentions tests. The answer stays the best one, because the other three events cannot show correct behavior.",
+      "recommendation": "Say \"broken Java homework that has JUnit tests\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The count in \"in only one of six tasks\" is a study detail that the player does not need for the end of the timer.",
+      "recommendation": "Write \"but rarely repaired code faster\"."
+    }
+  ],
+  "verdict": "keep"
+}

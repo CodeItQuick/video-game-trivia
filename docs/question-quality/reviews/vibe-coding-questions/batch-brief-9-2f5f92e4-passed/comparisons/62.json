@@ -1,0 +1,7 @@
+{
+  "questionKey": "ts2Fx9FfxCiD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements are about the saved data and sent messages that stay after a code rollback. The question goes forward from the redeploy to the places where wrong totals remain, so prediction fits. The player follows the stated flow through Postgres and the webhook, and no term or study result decides the answer.",
+  "flags": []
+}

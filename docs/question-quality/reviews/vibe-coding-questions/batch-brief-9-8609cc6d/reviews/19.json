@@ -1,0 +1,48 @@
+{
+  "questionKey": "dCJOTo7PoeMb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The cheaper price must start at ten mugs. With two test orders left, which quantities prove that the page switches at ten and not at a different number?",
+  "inferredObjective": "The player can choose the two test values that fix a threshold from both sides.",
+  "inferredConcept": "Boundary value testing: test the last value before the limit and the first value at the limit.",
+  "givenInformation": [
+    "Ten or more mugs cost 6 euros each, and fewer cost 8 euros each",
+    "The page changes the price at one number that you cannot see",
+    "Three mugs and forty mugs gave correct prices",
+    "Two more orders are possible"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Nine at 8 euros shows that the change is not too early, and ten at 6 euros shows that it is not too late. With one change point, the two together fix it at ten.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "Ten or more mugs cost 6 euros each, and fewer cost 8 euros each.",
+    "The page changes the price at one number of mugs, which you cannot see.",
+    "starts at exactly the right number"
+  ],
+  "assumedKnowledge": [
+    "A threshold is fixed only by a test on each side of it"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The page has only one change point.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Customers order whole mugs.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The two orders are on the two sides of ten, so they enclose the limit.", "assumptions": ["A change at eleven is not possible"], "contradictsScenario": false, "standing": "wrong", "reason": "If the page changes at eleven, both orders are correct and the wrong price for ten stays hidden.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It tests the limit itself and a normal large order.", "assumptions": ["The change is not too early"], "contradictsScenario": false, "standing": "wrong", "reason": "If the page changes at any number from four to nine, both orders are still correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It tests the last expensive quantity and the first cheap one.", "assumptions": ["One change point"], "contradictsScenario": false, "standing": "defensible", "reason": "Both prices are correct only when the change is at ten.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests the limit and the value after it, where an error with 'more than' shows.", "assumptions": ["The page can only change too late"], "contradictsScenario": false, "standing": "wrong", "reason": "It does not find a change that is too early, for example at nine.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

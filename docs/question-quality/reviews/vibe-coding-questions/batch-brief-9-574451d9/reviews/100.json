@@ -1,0 +1,62 @@
+{
+  "questionKey": "fF+pgF2jFMAx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two equivalent Android screens have fixed-height buttons with scalable labels. For users with the largest font, choose the framework and the fix that probably work best.",
+  "inferredObjective": "The player can predict that scaled text outgrows a fixed-height button, lets the button grow, and uses general evidence to choose between two otherwise equal versions.",
+  "inferredConcept": "Containers must grow with user-scaled text; do not disable the scaling to protect the layout.",
+  "givenInformation": [
+    "Both versions have buttons 40dp high with 20sp labels.",
+    "Testers with default settings found no faults.",
+    "The users set the largest system font size.",
+    "A study found generated Compose screens more accessible than generated screens with other layouts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The sp labels grow with the system font and the fixed 40dp height clips them, so a minimum height is the fix. Both versions have the same fault, and the study is the only evidence that separates them, in favor of Compose.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "the buttons are 40dp high with 20sp labels",
+    "Your users set the largest system font size.",
+    "A study found generated Compose screens more accessible than generated screens with other layouts."
+  ],
+  "assumedKnowledge": [
+    "sp scales with the system font size, and dp does not.",
+    "A minimum height lets a button grow with its label."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The labels need more than 40dp at the largest font size, with the padding of the button.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The general advantage of Compose in the study applies to this screen.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The two versions are equal for font size after the fix, so the framework does not matter.", "answer": "C", "removedByText": true, "resolvedBy": "The study sentence and the words \"most likely\" give a reason for Compose, and nothing gives a reason for XML." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A label in dp never outgrows the button, so nothing is clipped, and Compose has the better record.", "assumptions": ["An intact layout matters more than large text"], "contradictsScenario": true, "standing": "wrong", "reason": "It ignores the font size that these users chose, so the label stays small for them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The button grows with the label, and the general evidence favors generated Compose screens.", "assumptions": ["The study is a fair guide when nothing else separates the versions"], "contradictsScenario": false, "standing": "defensible", "reason": "It repairs the clipping, keeps the large text, and uses the only fact that separates the versions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The minimum height repairs the known fault in XML as well as in Compose.", "assumptions": ["The study does not apply to this screen"], "contradictsScenario": false, "standing": "wrong", "reason": "The fix is right, but no fact favors XML, and the study favors Compose.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Fixed-size labels keep the older layout system stable for each font setting.", "assumptions": ["Users do not need the larger text"], "contradictsScenario": true, "standing": "wrong", "reason": "It removes the scaling that the users need and also takes the version with the weaker evidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The study result for the version, and the scaling rule of sp and dp for the change.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "best", "decidedBy": "Readable labels at the largest font size, then general accessibility.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Only the study separates answer B from answer C, and it speaks of screens that are \"more accessible\" in general. The question is about users with the largest font, so a skeptical player asks if the study covers font scaling at all. The answer stays B, because no fact favors XML.",
+      "recommendation": "Say that the study included large font sizes, if that is true, or that the two versions are otherwise equal."
+    }
+  ],
+  "verdict": "keep"
+}

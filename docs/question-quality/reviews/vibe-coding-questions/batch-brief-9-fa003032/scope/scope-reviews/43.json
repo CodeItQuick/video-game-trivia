@@ -1,0 +1,100 @@
+{
+  "questionKey": "2xz/hhVOjSU9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe-coded, data-intensive production code, with four generated changes to an invoices table as the example",
+      "inEvidence": "Vibe coding in 'production, data-intensive and safety-critical use'",
+      "standing": "match",
+      "explanation": "Generated SQL on an invoices table is a specific case of the data-intensive use that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Generated database changes that pass their tests wait for one more check",
+      "inEvidence": "Use of vibe coding where the evidence is weakest",
+      "standing": "match",
+      "explanation": "The scenario stays in the area with weak evidence. The passed tests are a detail that does not move it out of that area.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which of four changes has the highest cost of a fault",
+      "inEvidence": "Where evidence about vibe coding exists, by type of use",
+      "standing": "different",
+      "explanation": "The claim ranks types of use by the strength of evidence. It does not measure the cost of a fault, and all four changes are in the same type of use, so it does not separate the correct answer from the others. The answer needs a fact that the claim does not give: an update that overwrites the stored total destroys the old values, while a view, a new column and an index leave them in place.",
+      "suggestedFix": "Let the choices differ in the type of use, for example a prototype, a user-interface change and a production data change, and ask which one the review gives the least evidence for. Or add a claim about the cost of a destructive data change."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less evidence is a reason for more checks",
+      "inEvidence": "Evidence is strongest for prototypes and user-interface work, and weakest for production and data-intensive use",
+      "standing": "match",
+      "explanation": "The setup puts the least evidence at the same end as the claim. The extra check is a decision of the team, and the setup does not present it as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'found the least evidence', and the choice is 'judged by the cost of a fault'",
+      "inEvidence": "'Describes where evidence exists, not a measured failure rate'",
+      "standing": "match",
+      "explanation": "The setup speaks of evidence and does not say that such code fails more often, so it keeps the main limit of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plain report of what a literature review found",
+      "inEvidence": "Moderate grade, from a review of 47 sources and a mixed-methods study",
+      "standing": "match",
+      "explanation": "The setup attributes the finding to a review and adds no stronger word than the claim's 'weakest'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'So you have one of these generated database changes checked again'",
+      "inEvidence": "A description of where evidence exists",
+      "severity": "none",
+      "explanation": "The word 'So' gives the reason for a decision. It does not say that vibe coding causes faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One change out of four gets the extra check",
+      "inEvidence": "A finding about types of use",
+      "severity": "none",
+      "explanation": "The question does not say that the chosen change has a fault. It asks only where a fault costs the most.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often such changes fail",
+      "inEvidence": "'not a measured failure rate'",
+      "severity": "none",
+      "explanation": "The question ranks by cost and gives no frequency or certainty of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "All four changes pass their tests, and no failure is explained",
+      "inEvidence": "No benchmark or corpus difference",
+      "severity": "none",
+      "explanation": "There is no failed task in the scenario to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe-coded software for data-intensive production code",
+      "inEvidence": "Vibe coding for production and data-intensive use, across 47 sources",
+      "severity": "none",
+      "explanation": "The setup uses the same scope as the claim and does not extend a result about one tool or one group.",
+      "suggestedFix": ""
+    }
+  ]
+}

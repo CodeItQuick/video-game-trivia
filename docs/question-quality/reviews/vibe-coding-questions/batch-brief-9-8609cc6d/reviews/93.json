@@ -1,0 +1,50 @@
+{
+  "questionKey": "cUXHEk/Dt1AH",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A long chat keeps a stale fact, but it also holds the only record of failed fixes. How do you go on with the fix?",
+  "inferredObjective": "The player can restart a polluted chat and carry over only the context that the open task needs.",
+  "inferredConcept": "Context handoff: start clean, and transfer the current facts and the lessons of the open task.",
+  "givenInformation": [
+    "The chat has 200 messages and still uses a dropped page.",
+    "Two pastes of the current page list did not correct it.",
+    "Three repairs of the contact form failed, and only this chat describes them.",
+    "A new chat sees the code and the pasted text only."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A new chat removes the stale page name. The page list and the failed repairs are the two facts that the new chat needs and cannot get from its own view.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "You pasted the current page list into it two times, and the old name came back each time.",
+    "Three repairs failed, and only this chat describes them.",
+    "A new chat sees the code and what you paste."
+  ],
+  "assumedKnowledge": [
+    "Old messages stay in the context of a chat and continue to affect its output."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A third paste of the list fails like the first two.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup reports two failed pastes." },
+    { "text": "Knowledge of the failed repairs prevents a repeat of them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The only aim is to remove the old page name, so the list alone is enough.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks about the repair, and the setup says that only this chat describes the failed repairs." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It drops the stale history and keeps both facts that matter for the next attempt.", "assumptions": ["A short summary can hold the failed repairs."], "contradictsScenario": false, "standing": "defensible", "reason": "It solves the stale name and keeps the repair knowledge.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clean chat with the right page list no longer writes the old links, and it reads the code itself.", "assumptions": ["The code shows which repairs failed."], "contradictsScenario": true, "standing": "wrong", "reason": "Only the old chat describes the failed repairs, so the new chat can try them again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Nothing is lost, and the correct list is the most recent text.", "assumptions": ["A list at the end overrides the old messages."], "contradictsScenario": true, "standing": "wrong", "reason": "The old messages bring the stale name with them, and a recent list already failed two times against them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The chat knows the full history of the repair, and a paste costs little.", "assumptions": ["The next paste has an effect that the first two did not have."], "contradictsScenario": true, "standing": "wrong", "reason": "The same action failed two times.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,56 @@
+{
+  "questionKey": "ciRh9HXxz7C3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent scored well on tasks that had exact standards, but my project only has a vague page of wishes. Which one-afternoon trial shows best how the agent will do on my project?",
+  "inferredObjective": "The player can see the condition that separates a benchmark from the real work, and can design a trial that tests that condition.",
+  "inferredConcept": "A trial predicts real performance only when it reproduces the conditions of the real work.",
+  "givenInformation": [
+    "The only input for the app is one page of wishes, and nobody will write exact rules.",
+    "The app has accounts, bookings and a calendar.",
+    "The agent solved 19 of 22 benchmark tasks, each with a precise official standard.",
+    "There is one afternoon for a trial."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The benchmark already shows that the agent works from a precise standard. The open point is how it works from a vague page, and only D uses that page.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "You must build from this page, because nobody will write exact rules.",
+    "each task came with a precise official standard"
+  ],
+  "assumedKnowledge": [
+    "A benchmark result does not carry over to work with a different kind of input."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The real work starts from the vague page and no exact rules will follow.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The benchmark tasks had precise standards.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An agent can produce a first version of a bookings feature in an afternoon.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The trial must check whether the seller's benchmark claim is true.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks about the agent \"for the boat rental app\", not about the claim." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Bookings depend on dates and prices, and twenty small cases give a larger sample than one feature.", "assumptions": ["Skill on short puzzles predicts skill on a feature with unclear rules."], "contradictsScenario": false, "standing": "wrong", "reason": "A short puzzle has a clear statement, so it does not test work from a page of wishes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The app needs a calendar, so this trial builds a real part of it and has an objective check.", "assumptions": ["The office works to an exact calendar standard."], "contradictsScenario": true, "standing": "wrong", "reason": "It supplies a precise standard, which the project does not have and which the benchmark already covered.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It tests at a realistic size and shows if the published score can be reproduced.", "assumptions": ["The doubt is about the honesty of the score."], "contradictsScenario": false, "standing": "wrong", "reason": "A repeat of a benchmark task adds little to 19 of 22, and it again has a precise standard.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It uses the real input and a real feature, so it shows how the agent fills the gaps in the page.", "assumptions": ["The page is the only input for the real work."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial with the condition that the benchmark did not test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How well the trial represents the work on the boat rental app from the page of wishes.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "2026", "reason": "The year of the benchmark plays no part in the choice." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "The year in \"a 2026 benchmark\" does not help to choose or to reject an answer.", "recommendation": "Write \"a benchmark\"." }
+  ],
+  "verdict": "keep"
+}

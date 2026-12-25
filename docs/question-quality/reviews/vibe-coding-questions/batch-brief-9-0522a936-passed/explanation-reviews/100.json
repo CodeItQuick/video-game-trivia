@@ -1,0 +1,26 @@
+{
+  "explanationKey": "fM3w17sVUu0x",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Use a general result to choose where to start, then use the real conditions of your own users to find what you must still repair.",
+    "situation": "A public benchmark ranks one speech-to-text service first. Your users are drivers who dictate in a loud truck cab, and the benchmark used quiet recordings. You must choose a service and prepare it for release this month.",
+    "action": "Start with the service that the benchmark ranks first. Then test it with recordings from truck cabs, and repair what fails there, for example with a noise filter.",
+    "difference": "The task is to select and prepare an audio service, and not to repair the size of a button. The deciding fact is the noise around the user, and not a font setting or a layout unit.",
+    "stopsWhere": "It gives the wrong advice when the general result comes from conditions that reverse the ranking for your users. Then the first choice is a bad start, and repairs do not make it the best option.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A minimum height lets the button grow with its label' and 'The study favors Compose' support the two halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20sp label, the 40dp button and the largest font setting are in the setup. The 702 issues belong to the study and not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the fixed button cuts off a label that grows, and why a minimum height prevents that. The study then decides between two versions with the same fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Compose with a dp label also stops the cut-off text. The explanation admits that it 'fits, but it ignores the setting that these users need'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'The study favors Compose over other layouts' matches the claim. The repair of the button comes from the behavior of the units, and the text does not give it as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that this is 'one 2026 paper' and that Compose screens have faults too. The names of the AI tools do not change the choice between the displayed answers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Run the main task with your users' settings' is a practical step, and it does not depend on which toolkit scored better.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the button height, the label size, the font setting and the study result. The behavior of sp and dp is knowledge of Android.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text does not say why Compose screens were more accessible in the study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea and points to the settings of the users. The second says that sp grows with the font size, which makes that setting decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two steps, a general result first and the conditions of the users second, also decide how to choose and prepare a speech service.", "suggestedFix": "" }
+  ]
+}

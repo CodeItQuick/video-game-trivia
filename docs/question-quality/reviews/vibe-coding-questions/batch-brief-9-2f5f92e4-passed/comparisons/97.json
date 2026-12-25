@@ -1,0 +1,7 @@
+{
+  "questionKey": "TarnAhlMkkXA",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate the accessibility faults that a tool finds from the one that needs a person. The question asks for the limit of a scan in a case, so conceptual understanding fits. The player needs to know that a tool can compute presence and contrast but not meaning, and no study result is necessary.",
+  "flags": []
+}

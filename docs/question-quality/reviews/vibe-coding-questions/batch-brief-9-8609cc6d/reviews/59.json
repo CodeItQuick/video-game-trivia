@@ -1,0 +1,61 @@
+{
+  "questionKey": "cZ9edxDj4STG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A typo in one line must go within ten minutes. Do you edit it yourself or ask the AI, and how much do you test again?",
+  "inferredObjective": "The player can choose the smallest change and match the amount of retesting to what the change can affect and to the time left.",
+  "inferredConcept": "The scope of a change decides the scope of the retest, so under time pressure prefer the change with the smallest blast radius.",
+  "givenInformation": [
+    "Ten minutes remain.",
+    "A test of all the buttons took an hour.",
+    "The button says \"Strat tour\" and must say \"Start tour\".",
+    "One line of the file holds only this text.",
+    "The AI writes the whole file again for each change."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A manual edit touches one line with only the label, so the morning's test of the other buttons stays valid and one quick check is enough. An AI edit rewrites the file and needs the hour-long test, for which there is no time.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "in ten minutes",
+    "which took an hour",
+    "One line of the file holds only this text.",
+    "it writes the whole file again"
+  ],
+  "assumedKnowledge": [
+    "A regenerated file can contain changes in places that nobody asked to change."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "You can edit the file directly and publish it in the time left.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A full test takes about an hour again.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A rewrite of the whole file can change other buttons.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request is tiny, the AI is quick, and one button test fits in ten minutes.", "assumptions": ["The rewritten file is the same except for this word."], "contradictsScenario": false, "standing": "wrong", "reason": "The AI writes the whole file again, so the other buttons can change and go live without a test. A manual edit avoids this risk at no extra cost.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The edit changes one label only, and its check takes a moment.", "assumptions": ["The file can be edited by hand."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the typo, fits the ten minutes and keeps the earlier test results valid.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each change can break something, so a full test after the edit is the careful choice.", "assumptions": ["There is time for a full test."], "contradictsScenario": true, "standing": "wrong", "reason": "The full test takes an hour and ten minutes are left. The changed line holds only the label, so the full test is also not necessary.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A rewritten file needs a full test, and this answer includes one.", "assumptions": ["There is time for a full test."], "contradictsScenario": true, "standing": "wrong", "reason": "The amount of testing fits the change, but it does not fit in the ten minutes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your request said \"Start tour\".", "reason": "The typo is plain, so the right word is known without this sentence." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your request said \"Start tour\".\" adds nothing to the choice, because \"Strat tour\" is an obvious typo. The player drops the sentence at once.",
+      "recommendation": "Delete the sentence, or write \"one button says \"Strat tour\" in place of \"Start tour\"\"."
+    }
+  ],
+  "verdict": "keep"
+}

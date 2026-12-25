@@ -1,0 +1,89 @@
+{
+  "questionKey": "TarnAhlMkkXA",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The axe scan is clean. Which of these four accessibility faults can still be on the page, because a tool of this kind does not detect it?",
+  "inferredObjective": "The player knows the limit of automated accessibility checks and which fault needs a human check.",
+  "inferredConcept": "An automated check verifies presence and measurable values, but not whether content has the right meaning.",
+  "givenInformation": [
+    "The page was scanned with axe, an automated checker.",
+    "The scan reports no violations."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The alt text exists, so the rule for image alternatives passes. The tool does not know that the picture is a sales chart. The other three faults are standard axe rules.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "an automated accessibility checker"
+  ],
+  "assumedKnowledge": [
+    "axe reports missing form labels, buttons with no accessible name, and low color contrast.",
+    "axe checks that alt text exists, not that it describes the image."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The default rules of axe are active, with the rules for labels, button names and contrast.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The attribute is present and filled, and only a person who sees the chart knows that the text is wrong.",
+      "assumptions": ["The tool does not interpret the content of the image."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A rule engine on the DOM cannot compare the meaning of a text with a picture.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A search box often has a placeholder or an icon beside it, so a tool can take it for labeled.",
+      "assumptions": ["The tool accepts something else as the label."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A form field without a label is a basic axe rule. If something else names the field, the fault of the answer is much weaker.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The icon looks clear on the screen, so the fault is easy to overlook.",
+      "assumptions": ["The tool judges the look and not the markup."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "axe computes the accessible name from the markup and reports a button without one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Contrast is a visual property, and axe cannot always determine it over images or gradients.",
+      "assumptions": ["The background is not a plain color."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer says gray on white, so the tool can calculate the 2:1 ratio and reports it as under 4.5:1.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which fault the rules of an automated checker cannot detect. This is known to people who use such tools.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

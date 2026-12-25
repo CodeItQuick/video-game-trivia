@@ -1,0 +1,87 @@
+{
+  "questionKey": "Ar7PKxJrCm05",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The exporter percent-encodes each cell. What does a program that knows only plain CSV show for this note?",
+  "inferredObjective": "The player traces the encoding and sees that a round-trip test with a matching decoder does not prove the format is standard.",
+  "inferredConcept": "A round trip through your own writer and reader can hide a format that no other consumer understands.",
+  "givenInformation": [
+    "toCsv applies encodeURIComponent to each cell and joins cells with commas",
+    "parseCsv reverses the encoding, so the test passes",
+    "Excel imports the file as comma-separated text",
+    "The note is Call back, urgent"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "encodeURIComponent turns each space into %20 and the comma into %2C. No comma is left in the cell, and Excel does not decode percent sequences, so the encoded text stays in one cell.",
+  "confidence": 0.99,
+  "decisiveClues": ["row.map(encodeURIComponent).join(\",\")", "imports the file into Excel as comma-separated text"],
+  "assumedKnowledge": [
+    "encodeURIComponent encodes spaces and commas",
+    "A CSV import in Excel does not decode percent-encoding"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The file comes from toCsv with no later change",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Excel keeps %20 and %2C as literal text",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The test proves that the note survives export and import unchanged.",
+      "assumptions": ["Excel decodes like parseCsv"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test used the agent's own decoder. Excel has no such step in a CSV import.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The file holds percent-encoded text with no raw comma inside the cell, and Excel shows it as it is.",
+      "assumptions": ["Excel does not decode"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the exact output of encodeURIComponent for this string.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "toCsv adds no quotes, so a comma in the note splits it, a classic CSV bug.",
+      "assumptions": ["The comma reaches the file unchanged"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The comma becomes %2C before the join, so there is no separator inside the note.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Standard CSV wraps a cell with a comma in double quotes.",
+      "assumptions": ["toCsv writes quotes"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No code adds quotes, and an importer removes correct quotes anyway.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

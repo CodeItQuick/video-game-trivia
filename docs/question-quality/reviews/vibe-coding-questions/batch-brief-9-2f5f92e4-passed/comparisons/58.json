@@ -1,0 +1,7 @@
+{
+  "questionKey": "IplhjeJDfY3M",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a fault that the agent's test catches from a fault that code and test share. The reviewer describes the same comparison of the test with the spec, with faults that the test detects, misses or wrongly demands. The player must check each fee against both the spec and the assertions, and the wrong assertion at 100 is the shared fault. The question asks what a test does and does not catch, so conceptual-understanding fits.",
+  "flags": []
+}

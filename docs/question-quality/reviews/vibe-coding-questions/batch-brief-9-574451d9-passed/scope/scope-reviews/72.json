@@ -1,0 +1,100 @@
+{
+  "questionKey": "yN0E3giekhQP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three coding agents that are candidates for a RoboKit codebase.",
+      "inEvidence": "Ten LLMs on DomainCodeBench, and coding agents, with Claude Code as the best, on KOCO-BENCH.",
+      "standing": "match",
+      "explanation": "Coding agents are among the systems that the claim scores.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work on a niche robotics framework.",
+      "inEvidence": "Specialized frameworks and 12 application domains.",
+      "standing": "match",
+      "explanation": "A niche framework is a case of a specialized framework. The claim does not list its domains, but its statement covers frameworks of this kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether an agent's code works with the framework itself.",
+      "inEvidence": "Success on domain-specific project tasks, apart from general coding rank.",
+      "standing": "match",
+      "explanation": "The correct answer moves the trial from a fake bus to the framework, so that it measures domain-specific success. The code shows that the fake accepts any call, so no outside research fact is needed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check on the framework tells more than a general benchmark.",
+      "inEvidence": "General rank 'does not carry over to specialized frameworks'.",
+      "standing": "match",
+      "explanation": "The claim rejects the choice of a general benchmark and supports a check in the domain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Compares four changes to one trial.",
+      "inEvidence": "Two benchmarks from 2024 to 2026 with a fixed set of models.",
+      "standing": "match",
+      "explanation": "The set of models does not change the advice to test the agents on the framework in use, and the question names no model as the winner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which change 'best shows' the capable agent.",
+      "inEvidence": "Moderate grade: general leaders 'did not consistently lead'.",
+      "standing": "match",
+      "explanation": "'Best' ranks the four options and does not say that one simulated test settles the choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Chooses a more telling check and predicts no effect.",
+      "inEvidence": "Scores that differ between general and specialized tasks.",
+      "severity": "none",
+      "explanation": "The question names no cause for the success or failure of an agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Asks how to find out which of three agents can work with RoboKit.",
+      "inEvidence": "Results across models and domains.",
+      "severity": "none",
+      "explanation": "The answer tests the individual agents and does not assign them an average result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Makes no statement about how often agents fail on niche frameworks.",
+      "inEvidence": "The best agent reached 34.2 percent on project tasks.",
+      "severity": "none",
+      "explanation": "No rate is turned into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "All three agents pass, and the question asks for a stronger test.",
+      "inEvidence": "Benchmark differences across tasks.",
+      "severity": "none",
+      "explanation": "There is no failure to explain, so the benchmark is not used as a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the need for a domain check to a robotics framework.",
+      "inEvidence": "Ten LLMs, several agents and 12 application domains.",
+      "severity": "none",
+      "explanation": "The finding already covers many models and domains, and the question adds one case.",
+      "suggestedFix": ""
+    }
+  ]
+}

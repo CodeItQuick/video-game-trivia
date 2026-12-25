@@ -1,0 +1,100 @@
+{
+  "questionKey": "eARlTraaXqIY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An Android screen that an AI tool generated in Jetpack Compose and in XML layouts.",
+      "inEvidence": "Generated native Android screens, in Jetpack Compose and in \"other layout methods\".",
+      "standing": "match",
+      "explanation": "The artifact is the same. The claim does not name XML, but the setup keeps the wider words \"other layouts\" for the study, and XML is an example of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Users set the largest system font size, and the player changes one size in the generated screen.",
+      "inEvidence": "Accessibility issues in generated screens of seven mobile UI types. The claim does not name the font setting or a later change.",
+      "standing": "match",
+      "explanation": "The font size and the change are details of the case. Both versions have the same sizes, so the finding on the toolkit stays the only evidence that separates them. The claim does not give the fact that a minimum height lets a button grow with its label, and that part of the answer needs Android knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The version with \"the fewest accessibility faults\".",
+      "inEvidence": "\"702 issues in four studies\", with Compose screens \"more accessible\".",
+      "standing": "match",
+      "explanation": "Both measure accessibility through faults or issues in the screen.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Compose is the better version.",
+      "inEvidence": "\"Jetpack Compose screens were more accessible than screens built with other layout methods\".",
+      "standing": "match",
+      "explanation": "The order of the two toolkits is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player makes one specific size change. The setup does not mention a prompt that asks for accessibility.",
+      "inEvidence": "Explicit requests for accessibility \"often added problems\".",
+      "standing": "match",
+      "explanation": "That limit is about general requests to the tool. The answer is a concrete change to a height, so a player does not learn to ask the tool for accessibility. The setup also shows that Compose still needs a repair, which agrees with \"carry accessibility faults too\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A study found\" and \"most likely leave the fewest\".",
+      "inEvidence": "A moderate grade, from one 2026 paper with four studies.",
+      "standing": "match",
+      "explanation": "The setup names a single study, and the question asks only for what is most likely.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot\" does not say if the researchers assigned the toolkits or scored fixed tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"A study found generated Compose screens more accessible than generated screens with other layouts.\"",
+      "inEvidence": "\"The layout toolkit matters\", with Compose screens more accessible.",
+      "severity": "none",
+      "explanation": "The setup reports the comparison as a finding. The player picks between two versions that exist, and the association is enough for that choice. The effect of the height change is not credited to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The Compose version of one screen is the better choice.",
+      "inEvidence": "A difference over many generated screens.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the group result from a promise about this one screen.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Which version and change \"most likely\" leave the fewest faults.",
+      "inEvidence": "Compose screens were more accessible across the studies.",
+      "severity": "none",
+      "explanation": "The question asks for the likely best option and does not say that Compose always wins.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Fixed 40dp buttons and 20sp labels meet the largest font size.",
+      "inEvidence": "Counts of issues across studies, with no reason for a single fault.",
+      "severity": "none",
+      "explanation": "The fault comes from the sizes in the setup, which are the same in both versions. The question does not blame the toolkit for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is used for a screen from an unnamed AI tool.",
+      "inEvidence": "Three tools: ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool, and the setup credits the result to \"a study\" and not to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

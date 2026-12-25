@@ -1,0 +1,51 @@
+{
+  "questionKey": "H/nbalkA8j7g",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The database has the new address, but the API response in the page has the old one. The response headers are given. Where does the old value come from?",
+  "inferredObjective": "The player can read the Age and Cache-Control headers and locate stale data in a shared HTTP cache.",
+  "inferredConcept": "Compare the age of a cached copy with the time of the change to find a stale layer",
+  "givenInformation": [
+    "The address changed ten minutes ago",
+    "A database client returns the new address",
+    "Each reload gets the old address",
+    "The response is public with max-age=86400",
+    "Age is 5400 seconds"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Age: 5400 means that a cache held the response for 90 minutes. The change is ten minutes old, so the copy is from before the change and stays valid for a day.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "You changed a store address ten minutes ago.",
+    "Cache-Control: public, max-age=86400",
+    "Age: 5400"
+  ],
+  "assumedKnowledge": [
+    "The Age header gives the seconds since the origin server generated or validated the response",
+    "A shared cache such as a CDN adds the Age header",
+    "public permits a shared cache to store the response"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The change is newer than the cached copy", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Age is counted in seconds and comes from a cache between the page and the origin", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A database client sees its own uncommitted change, while the API sees the old row until the commit.", "assumptions": ["The change was made in the same open client session"], "contradictsScenario": true, "standing": "wrong", "reason": "The response is 90 minutes old, so the API did not read the row for this reload at all. A commit does not change what the page gets.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The client can query the primary while the API reads a replica that has not received the write.", "assumptions": ["A replica exists and lags for ten minutes", "The API produced this response now"], "contradictsScenario": true, "standing": "wrong", "reason": "Age: 5400 shows a stored response and not a fresh read from any database.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A single-page app often keeps fetched data in state and shows it after the data changed on the server.", "assumptions": ["The state survives a reload"], "contradictsScenario": true, "standing": "wrong", "reason": "A reload clears component state, and the logged response itself contains the old address.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The headers allow a shared copy for one day, and the copy is 80 minutes older than the change.", "assumptions": ["The Age header is from a shared cache"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that explains the Age value and the old body of the response.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

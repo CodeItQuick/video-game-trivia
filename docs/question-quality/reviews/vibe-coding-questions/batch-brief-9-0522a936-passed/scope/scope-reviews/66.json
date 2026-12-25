@@ -1,0 +1,100 @@
+{
+  "questionKey": "SAEHk1USXCuh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Professionals, novices and non-developers who use an AI app builder.",
+      "inEvidence": "Non-developers, novices and professionals who do vibe coding.",
+      "standing": "match",
+      "explanation": "The three groups are the same, and the users of an AI app builder are a specific case of people who vibe code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team selects interview guests, and its query drops each user without a GitHub login.",
+      "inEvidence": "A survey and a review of first-hand accounts that compared motives by experience.",
+      "standing": "match",
+      "explanation": "The sign-up methods and the query are facts of the example. The finding that motives differ by group still applies, and it is the reason why a lost group means lost motives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reasons for which each group uses the tool.",
+      "inEvidence": "\"What draws people to vibe coding\", with accessibility, learning and work contexts.",
+      "standing": "match",
+      "explanation": "Reasons for use and what draws people are the same measure. For professionals the claim gives a context of use more than a motive, but the question names no motive for any group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Reasons differ between the groups, so a sample without one group misses its reasons.",
+      "inEvidence": "What draws people \"differs by experience\".",
+      "standing": "match",
+      "explanation": "Both tie the difference in reasons to the group. The rest is a result of the query, where a missing login does not pass the NOT LIKE filter.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not mention motives that the groups share.",
+      "inEvidence": "The grey literature review names speed and accessibility as the main motives over all accounts.",
+      "standing": "match",
+      "explanation": "Some motives can be common to all groups, but the answer says whose reasons are covered and not that the groups share none. The missing limit does not lead a player to a wrong use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Whose reasons are the interviews most likely to cover?\"",
+      "inEvidence": "A moderate grade, from a survey and first-hand accounts.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely coverage. The difference between the groups is a given fact about this product and agrees with the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The groups use the app builder \"for different reasons\".",
+      "inEvidence": "Motives differ by experience in a survey.",
+      "severity": "none",
+      "explanation": "The setup states a difference between groups. It does not say that experience produces the motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The groups of users of one product have different reasons.",
+      "inEvidence": "A difference between groups of survey respondents.",
+      "severity": "none",
+      "explanation": "The statement stays at the level of groups. It assigns no reason to a single user, and the question asks what is \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most professionals and novices\" use GitHub, and the interviews are \"most likely\" to cover their reasons.",
+      "inEvidence": "Motives differ by group. The claim says nothing on sign-up methods.",
+      "severity": "none",
+      "explanation": "The question uses words of likelihood. The sign-up pattern is a premise of the case and is not credited to research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The query leaves out users with no GitHub account.",
+      "inEvidence": "The claim holds no benchmark or corpus score.",
+      "severity": "none",
+      "explanation": "The gap in the sample follows from the SQL and not from a measured average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding on vibe coding is used for one AI app builder.",
+      "inEvidence": "The survey and the accounts cover people who vibe code, and the claim names no single tool.",
+      "severity": "none",
+      "explanation": "The step goes from the general practice to one tool for it, with the same three groups.",
+      "suggestedFix": ""
+    }
+  ]
+}

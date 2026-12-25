@@ -1,0 +1,98 @@
+{
+  "questionKey": "h007iW1B66i0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Agents get worse at spreadsheets with long chains of dependent calculations. Which of these four sheets has such a chain and so deserves the careful build?",
+  "inferredObjective": "The player can read formulas, see which cells depend on earlier results, and separate dependency depth from the number of formulas.",
+  "inferredConcept": "Dependency depth, not volume, makes a multi-step computation fragile",
+  "givenInformation": [
+    "Quality dropped when one-request spreadsheets chained more than a few calculations",
+    "Only one sheet can be built in small, checked steps",
+    "Orders and Prices repeat one independent formula per row",
+    "Each Loan formula after the first uses the previous result",
+    "Each Taxes formula uses its own input and one fixed cell"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "In Loan, C3 uses C2, C4 uses C3 and C5 uses C4. No other sheet feeds one result into the next formula.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "got worse once they chained more than a few calculations",
+    "C3 =C2+B4   C4 =C3*B5   C5 =C4-B6"
+  ],
+  "assumedKnowledge": [
+    "How cell references and filled-down formulas work",
+    "Chained calculations are calculations that use the result of an earlier one"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The test result about chains applies to these sheets.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "going by those tests"
+    },
+    {
+      "text": "To chain calculations means that one uses the result of another.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The usual meaning of the word"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The number of calculations in a sheet is what matters, so the largest sheet is at risk.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The word \"chained\", and \"filled down 900 rows\", which shows one repeated formula"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A lookup by column number into another range is easy to get wrong, and the mistake repeats in 90 rows.",
+      "assumptions": ["Lookup errors are the risk that the tests found"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tests tie the decline to chains, and each lookup depends only on its own row and the list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Four separate formulas share one rate cell, so one bad reference damages each of them.",
+      "assumptions": ["A shared input counts as a chain"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each formula reads B$9 and its own B cell. None reads another C cell, so the depth is one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With 900 results, this sheet has by far the most calculations and the widest damage.",
+      "assumptions": ["The count of rows equals the length of the chain"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is one product copied down, and no row uses the result of another row.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Its four formulas form one line of dependence, so an early mistake moves to the last cell.",
+      "assumptions": ["Four linked steps are at or near the point of decline"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only sheet with any chain, so it carries the risk that the tests describe.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

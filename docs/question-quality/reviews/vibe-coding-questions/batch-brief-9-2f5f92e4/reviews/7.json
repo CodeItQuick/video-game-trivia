@@ -1,0 +1,48 @@
+{
+  "questionKey": "5ybTDggvoYCG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The pricing prompt has an open point. Which open point blocks the expected totals for 8 and 25 seats?",
+  "inferredObjective": "The player can find the ambiguity in a requirement that changes the expected value of a planned test.",
+  "inferredConcept": "An acceptance test needs one reading of the requirement: settle the ambiguity that its inputs reach",
+  "givenInformation": [
+    "The function takes only a number of seats",
+    "A seat costs $20 a month",
+    "Above 10 seats there is 10% off",
+    "The tests use 8 seats and 25 seats"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "For 25 seats, a discount on all seats gives $450, and a discount on the 15 seats above 10 gives $470. The prompt permits both, so the expected total is open.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Above 10 seats, take 10% off.",
+    "with 8 seats and with 25 seats"
+  ],
+  "assumedKnowledge": [
+    "A volume discount can apply to all units or only to the units above the limit"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tests use only 8 and 25 seats", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The number of seats is the only input", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The invoice covers one month", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real subscriptions change in the middle of a month, and the prompt gives no rule for that.", "assumptions": ["The function knows when a seat was added"], "contradictsScenario": true, "standing": "wrong", "reason": "invoiceTotal(seats) receives no date, and neither test adds a seat mid-month.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The phrase about 10% off fits all 25 seats and also only the last 15, with different totals.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only open rule that changes one of the two totals.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A percentage discount on money often gives fractions of a cent, and the prompt has no rounding rule.", "assumptions": ["One of the totals has a fraction of a cent"], "contradictsScenario": true, "standing": "wrong", "reason": "Ten percent of any multiple of $20 is a whole number of dollars.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The boundary of a discount is the classic place for an error, and a good suite tests it.", "assumptions": ["A test calls the function with 10 seats"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests use 8 and 25. The word above also excludes 10 already.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

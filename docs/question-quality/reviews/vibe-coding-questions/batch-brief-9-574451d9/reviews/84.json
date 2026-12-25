@@ -1,0 +1,52 @@
+{
+  "questionKey": "Cnr1Rkgg3vSv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An endpoint sometimes returns the area of another user's plot, and a retry is correct. Which situation did the expert's checks not include?",
+  "inferredObjective": "The player finds the race on a variable that all requests share, and sees that checks done one at a time cannot show it.",
+  "inferredConcept": "Shared mutable state across an asynchronous wait causes errors only when operations overlap.",
+  "givenInformation": [
+    "The variable plot is declared outside the handler.",
+    "The handler awaits findPlot and then logRequest before it uses plot.",
+    "The surveyor confirmed many results.",
+    "Some production users get another user's area, and a retry is right."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "While one request awaits logRequest, a second request can assign plot. The first request then answers with the wrong plot. A retry with no overlap is right, which fits the symptom.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "let plot;",
+    "await logRequest(plot.id);",
+    "some users get the area of another user's plot",
+    "When they retry, the area is right."
+  ],
+  "assumedKnowledge": [
+    "A module-level variable is shared by all requests of a Node.js process.",
+    "Another request can run while a handler waits at an await."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Requests in production sometimes overlap.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The surveyor checked the results one after the other.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The shared variable is overwritten during the second await, so an overlap gives one user the plot of the other.", "assumptions": ["Two requests reach the same process at nearly the same time."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the wrong plot, the irregular occurrence and the correct retry.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An unusual shape is a typical hard case for an area formula, and a surveyor can overlook one.", "assumptions": ["areaOf fails for some shapes."], "contradictsScenario": true, "standing": "wrong", "reason": "A formula error returns for the same plot on a retry, and it does not give the area of another user's plot.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The variable plot is in memory, and a restart clears it.", "assumptions": ["The handler reads an old value of plot."], "contradictsScenario": true, "standing": "wrong", "reason": "Each request assigns plot before it reads it, so an empty variable after a restart has no effect.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two plots with one id let findPlot return the plot of another user.", "assumptions": ["Ids are not unique, and the lookup order varies."], "contradictsScenario": true, "standing": "wrong", "reason": "The code shows a race that explains everything, and nothing points to duplicate ids. A duplicate also normally gives the same wrong plot on a retry.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The case that produces another user's area once and the right area on a retry.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

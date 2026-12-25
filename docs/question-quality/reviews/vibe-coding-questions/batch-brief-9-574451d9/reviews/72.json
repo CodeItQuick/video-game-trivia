@@ -1,0 +1,59 @@
+{
+  "questionKey": "yN0E3giekhQP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three agents pass a test that uses a mock bus. Which change makes the trial show whether an agent's code works with the real RoboKit framework?",
+  "inferredObjective": "The player sees that a mock hides the framework, and replaces it with the framework's own simulated part.",
+  "inferredConcept": "A test gives evidence about an integration only when the real integrated component takes part in it.",
+  "givenInformation": [
+    "The codebase uses RoboKit, a niche robotics framework.",
+    "Three agents each wrote StopNode, and all pass the test.",
+    "The test gives StopNode a bus whose publish is a mock.",
+    "The test checks only that publish was called."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The mock accepts any topic and any message, so no RoboKit code runs. With the simulated motor behind publish, a wrong RoboKit command fails to stop the motor, and that separates the agents.",
+  "confidence": 0.92,
+  "decisiveClues": [
+    "const bus = { publish: vi.fn() };",
+    ".toHaveBeenCalled();",
+    "RoboKit, a niche robotics framework"
+  ],
+  "assumedKnowledge": [
+    "vi.fn() accepts every call and runs no framework code.",
+    "A model often knows a niche framework poorly, so its API use needs a check against the framework."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A mock does not reject a message that RoboKit rejects.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The changed test also checks that the simulated motor stops.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Let answer A name the check, for example \"Check that RoboKit's simulated motor stops\"." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The output of StopNode goes to a RoboKit part, so the message must have the form that RoboKit accepts, and the motor must react.", "assumptions": ["The test observes the simulated motor."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that runs RoboKit against the code of each agent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stricter assertion separates a clean node from one that floods the bus with messages.", "assumptions": ["The number of calls shows knowledge of RoboKit."], "contradictsScenario": false, "standing": "wrong", "reason": "The bus is still a mock, so one call with a wrong RoboKit message passes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Real robot data has noise and odd values that a single 0.2 does not have, and it comes from RoboKit.", "assumptions": ["The weak point of the agents is the input and not the command that they publish."], "contradictsScenario": false, "standing": "wrong", "reason": "The input is still a list of distances, and the mock still accepts any published command.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A benchmark has many tasks, so it ranks the agents with more evidence than one node.", "assumptions": ["General skill carries over to a niche framework."], "contradictsScenario": true, "standing": "wrong", "reason": "A general benchmark contains no RoboKit work, and the setup calls the framework niche.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the change tests the agent's code against RoboKit.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Connect publish to RoboKit's simulated motor\" does not say that the test then checks the motor. A suspicious reader notes that the connection alone asserts nothing new. The answer stays the best of the four.",
+      "recommendation": "Write \"Check that RoboKit's simulated motor stops\"."
+    }
+  ],
+  "verdict": "keep"
+}

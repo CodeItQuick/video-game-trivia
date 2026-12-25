@@ -1,0 +1,100 @@
+{
+  "questionKey": "+aiJW0eF+sdR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who have never programmed, against professional developers and computer science students.",
+      "inEvidence": "Non-developers, novices and professionals as three separate groups.",
+      "standing": "match",
+      "explanation": "The target users are the non-developers, and the eight developers are the professionals. The claim does not say where computer science students belong, but it keeps people who learn to program apart from non-developers, and that is all that the answer needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Interviews that inform the plan for a no-code mode.",
+      "inEvidence": "A survey on what draws people to vibe coding.",
+      "standing": "match",
+      "explanation": "User interviews before a product decision are a natural place to use a finding about why each group comes to such tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The groups \"had different reasons to use AI builders\", so one group does not stand for another.",
+      "inEvidence": "\"What draws people to vibe coding differs by experience\".",
+      "standing": "match",
+      "explanation": "The setup reports the measured outcome, which is the reasons for use. It does not add a measured difference in skill or in needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A different level of experience goes with different reasons.",
+      "inEvidence": "Accessibility for non-developers, learning for novices, work for professionals.",
+      "standing": "match",
+      "explanation": "The question keeps the three groups apart in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In a survey\", with no further detail.",
+      "inEvidence": "One 2026 survey and a review of 518 first-hand accounts, in which speed and accessibility are the main motives.",
+      "standing": "match",
+      "explanation": "The limits do not reverse the answer, because no interviewed person belongs to the target group. The advice to interview the target users stays inside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"None\" of the ten interviews represents the target users.",
+      "inEvidence": "Moderate grade, differences between groups.",
+      "standing": "match",
+      "explanation": "The firm \"none\" rests on the definition of the target users as people who have never programmed. The survey only gives the reason that the difference matters.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The groups \"had different reasons\".",
+      "inEvidence": "Motives differ by experience.",
+      "severity": "none",
+      "explanation": "The question reports a difference between groups and does not say that experience produces it. The word \"because\" in the answer gives the reason for a judgment.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ten named interviews are sorted by group.",
+      "inEvidence": "Differences between groups in a survey.",
+      "severity": "none",
+      "explanation": "The question does not predict the motive of one interviewed person. It only says which group the person belongs to.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Neither group \"stands for\" non-developers.",
+      "inEvidence": "The main motives differ.",
+      "severity": "none",
+      "explanation": "The question does not say that the groups never share a motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Judges an interview sample.",
+      "inEvidence": "A survey and a literature review.",
+      "severity": "none",
+      "explanation": "No system fails a task here.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Uses a survey on AI builders for one no-code mode.",
+      "inEvidence": "Vibe coding users at three levels of experience.",
+      "severity": "none",
+      "explanation": "The question warns against a transfer from professionals and students to non-developers, so it works against this overstatement.",
+      "suggestedFix": ""
+    }
+  ]
+}

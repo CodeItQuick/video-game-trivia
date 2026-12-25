@@ -1,0 +1,100 @@
+{
+  "questionKey": "SAEHk1USXCuh",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A query picks random interview guests and filters on the GitHub login. Which of the three user groups remain in the result?",
+  "inferredObjective": "The player can see that a WHERE condition on the right table of a LEFT JOIN removes the rows with no match, and can say which users the sample loses.",
+  "inferredConcept": "A filter on a nullable attribute silently excludes the people who lack it, and this biases the sample",
+  "givenInformation": [
+    "Three groups use the product for different reasons",
+    "Most professionals and novices sign up with GitHub",
+    "Non-developers sign up only by email",
+    "The query left joins github_accounts and filters on g.login NOT LIKE 'acme-%'",
+    "The result is a random set of 30 rows"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A user with no GitHub account has a NULL login. NULL NOT LIKE 'acme-%' is NULL, so WHERE drops the row. All non-developers disappear, and most professionals and novices stay.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "non-developers sign up only by email",
+    "LEFT JOIN github_accounts g",
+    "WHERE g.login NOT LIKE 'acme-%'"
+  ],
+  "assumedKnowledge": [
+    "A LEFT JOIN gives NULL in the right columns when no row matches",
+    "A comparison with NULL is not true, and WHERE keeps only true rows"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "A user who signs up by email has no row in github_accounts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The table name and \"sign up only by email\""
+    },
+    {
+      "text": "Both professionals and novices are numerous enough to appear among 30 random guests.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The number of users in each group. No answer offers one developer group alone, so B stays the best."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The filter removes colleagues, who are professionals, so the other two groups stay.",
+      "assumptions": ["All professionals have an acme- login"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only Acme logins go, and the non-developers have a NULL login that the filter drops.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Only users with a GitHub login pass the filter, and those are professionals and novices.",
+      "assumptions": ["A NULL login does not pass NOT LIKE"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the SQL rules for NULL and from the stated ways to sign up.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The LEFT JOIN keeps every user, and the random order gives each group a chance.",
+      "assumptions": ["NULL NOT LIKE 'acme-%' is true"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The condition is in WHERE and not in ON, so it cancels the effect of the LEFT JOIN for unmatched users.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A filter on GitHub logins seems to remove GitHub users, which leaves the email users.",
+      "assumptions": ["NOT LIKE removes every GitHub login"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The filter removes only logins that start with acme-, and the email users are the ones it loses.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The groups whose rows pass the query, given how each group signs up",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

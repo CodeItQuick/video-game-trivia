@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sy9m7xjzr5vg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A step is ready for the next step only when it stops bad input, because a bad value that passes shows up later as a fault of the wrong step.",
+    "situation": "An AI agent builds a mail campaign in two parts: load the recipients, then send the mail. The load part returns an empty list when the file path is wrong, and it writes no error. All tests use a correct path. You are about to ask for the send part.",
+    "action": "Wait with the send part. Run the load part with a wrong path and a damaged file, and make it fail loudly there. If not, the send part reports success for zero mails.",
+    "difference": "The task is to decide if a file loader is ready, not to trace a number conversion. The deciding fact is a swallowed file error, not the value that an empty string converts to.",
+    "stopsWhere": "It gives the wrong advice when a step must accept incomplete input on purpose, such as a draft form that saves blank fields. The check belongs to a later step there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states that \"`Number('')` returns 0 and not `NaN`, so a blank field passes the check\", which is the marked input.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed function and the inputs `1/2`, `2 cups` and `1,5`. \"0 flour\" is an example of the effect, and `parseFloat` is a contrast, so neither is treated as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the conversion to the guard: the result is 0, the guard looks only for `NaN`, and so the function returns an amount.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected 2 from `2 cups` learns that `Number` needs \"a complete numeric string\" and that `parseFloat` is the function that reads the 2.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is mentioned. The statements are about JavaScript and about test practice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so no limit is absent.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a step to do at work: \"test each step alone with blank and malformed input before you ask for the step that uses its result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two steps, the code and the inputs are given before the answer. The \"0 flour\" result is a consequence and not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no finding from a study that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the idea that a ready step \"stops bad input\". The second sentence gives the deciding conversion of a blank field to 0.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The readiness rule tells a person to test a recipient loader with a wrong path before the send step, although no number is parsed there.", "suggestedFix": "" }
+  ]
+}

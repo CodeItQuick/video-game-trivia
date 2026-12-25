@@ -1,0 +1,122 @@
+{
+  "questionKey": "dl5q5JZdP2nN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two converters disagree only above 10 kg, and the orders of today are above 10 kg. Which input and which reference show the version to trust?",
+  "inferredObjective": "The player picks a test input where the candidates differ and a trusted source for the expected result.",
+  "inferredConcept": "A useful test needs an input that separates the candidates and an independent, trusted expected value",
+  "givenInformation": [
+    "Both versions agree up to 10 kg and differ above it",
+    "A correct paper table lists 4, 8 and 14 kg",
+    "The orders of today are 15 kg and 18 kg"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "14 kg is in the range where the versions differ, and the table gives a correct amount for it. No other answer has both properties.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Both give the same amounts up to 10 kg, and different amounts above it.",
+    "A correct paper table from last month lists orders of 4, 8 and 14 kg."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The paper table is correct",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The result at 14 kg is good evidence for 15 kg and 18 kg",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best test uses the exact weight of an order of today",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The table is the only source that the setup calls correct, and it stops at 14 kg"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The versions give different amounts at 14 kg, and the table says which amount is right.",
+      "assumptions": [
+        "The table is reliable"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It joins a separating input with a trusted value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It tests a real order of today, and a second tool is an independent opinion.",
+      "assumptions": [
+        "The second AI tool calculates correctly"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The second tool has no proven accuracy, and the correct table is available.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It uses the trusted table for the comparison.",
+      "assumptions": [
+        "The versions differ at 8 kg"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both versions give the same amount at 8 kg, so the test cannot separate them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It tests a real order, and the tool knows its own two versions.",
+      "assumptions": [
+        "The tool can judge its own output reliably"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool produced both amounts, so its opinion is not independent evidence.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How well the test separates the two versions against a correct value",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "You cannot read code.",
+      "reason": "No answer proposes to read the code, so the sentence rejects nothing."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You cannot read code.\" has no effect on any answer, because all four answers are tests with an input.",
+      "recommendation": "Remove the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

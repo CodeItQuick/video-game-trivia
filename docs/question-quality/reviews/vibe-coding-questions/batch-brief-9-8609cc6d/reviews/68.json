@@ -1,0 +1,72 @@
+{
+  "questionKey": "v432rbLE/b+E",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A teacher knows only that one student has a better computer science grade and that such grades correlate with better results. Which decision does that weak evidence support?",
+  "inferredObjective": "The player can use a group-level correlation to set an order of work, and refuses to use it as proof about one product.",
+  "inferredConcept": "A statistical tendency can guide priorities, but it does not verify an individual case.",
+  "givenInformation": [
+    "Both students rate their own app eight out of ten.",
+    "Mara has the higher computer science grade.",
+    "A study found that higher achievement goes with better results in such work.",
+    "Nobody tested either app."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The order of tests needs only a guess about where the risk is higher, and a wrong guess costs little. The other three decisions need facts about the apps, and only a test gives them.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Nobody tested the two apps yet.",
+    "higher achievement in computer science went with better results",
+    "on the grades alone"
+  ],
+  "assumedKnowledge": [
+    "A correlation in a group does not determine the result of one member.",
+    "A risk estimate is a sound basis for the order of tests."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The study shows a tendency and has exceptions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both apps get a test in the end, so the order carries little risk.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The study makes the app of Mara the better one, so the teacher can judge quality from the grade.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"Nobody tested the two apps yet\" and \"the grades alone\" leave no evidence about the apps themselves." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app of the stronger student carries less risk, so it can skip the test.", "assumptions": ["A higher grade guarantees a safe app"], "contradictsScenario": false, "standing": "wrong", "reason": "A tendency across 100 students leaves room for a faulty app, and a release without a test exposes customers to it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The grades hint where faults are more probable, and that is enough to pick a starting point.", "assumptions": ["The decision is cheap to reverse"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only decision that stays harmless when the hint is wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stronger student can probably judge her own work better.", "assumptions": ["The grade measures the skill of self-assessment"], "contradictsScenario": false, "standing": "wrong", "reason": "The study speaks of results and not of ratings, and a rating can be checked only against a tested app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The study links higher grades to better results, so the app of Mara should work better.", "assumptions": ["The group result holds for this pair"], "contradictsScenario": false, "standing": "wrong", "reason": "The link gives a probability and no fact about these two untested apps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "better", "decidedBy": "How the app works for a customer, which only a test shows.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "They write equally well", "reason": "The question limits the decision to the grades, so the writing skill changes no step and rejects no answer." }
+  ],
+  "unclearPhrases": [
+    { "quote": "went with better results", "developerSays": "correlated with better results" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"They write equally well\" mentions a skill that neither the question nor an answer uses. The words \"on the grades alone\" let the player drop it at once.",
+      "recommendation": "Write \"Mara has the higher grade in computer science.\""
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"went with better results\" is a stiff replacement for the usual term, and the limit of a correlation is the point of the question.",
+      "recommendation": "Write \"correlated with better results\"."
+    }
+  ],
+  "verdict": "keep"
+}

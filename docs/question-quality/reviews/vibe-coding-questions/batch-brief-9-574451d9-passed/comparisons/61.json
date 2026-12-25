@@ -1,0 +1,7 @@
+{
+  "questionKey": "ipjdFOa/aT6u",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that code from the unchanged prompt follows the old rule while the edited code follows the new one, and the player finds where they differ. The question asks which username passes one and fails the other, which is a result of stated conditions, so prediction fits. The player must read the regular expression, and the written knowledge asks for that. The setup does not state the conflict between the two rules.",
+  "flags": []
+}

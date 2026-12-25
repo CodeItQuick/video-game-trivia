@@ -1,0 +1,48 @@
+{
+  "questionKey": "w4N0qBw9WSm+",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I cannot judge backend code, and I have no reviewer. For which of these agent-written features can I still tell on my own that the output is wrong?",
+  "inferredObjective": "The player can choose work to delegate to an agent by asking if an independent way to check the result exists.",
+  "inferredConcept": "Delegate work whose output you can check against an independent source of truth.",
+  "givenInformation": [
+    "The developer has no backend experience.",
+    "No reviewer is available this month.",
+    "The developer calculates the revenue of each day in a spreadsheet.",
+    "An agent will write the feature."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The spreadsheet gives the expected daily figure, so a wrong total from the job shows as a difference. The other features fail in ways that need backend knowledge to see.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "You still add up each day's revenue in a spreadsheet",
+    "no backend experience",
+    "nobody can review your work this month"
+  ],
+  "assumedKnowledge": [
+    "Weak password storage, duplicate payment retries and lost updates do not show in normal use."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The developer has a separate daily revenue figure.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The nightly sales total covers the same amounts as the daily revenue in the spreadsheet.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A frontend developer can call the endpoint with right and wrong passwords and see if the login works.", "assumptions": ["A working login proves that the hashes are safe."], "contradictsScenario": true, "standing": "wrong", "reason": "A login with a weak or unsalted hash behaves the same from outside, so the developer needs backend knowledge to see the fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The developer already has the right number for each day and can compare it with the output of the job.", "assumptions": ["The spreadsheet is correct."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives an independent check for this feature and for no other one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A failed payment that is later paid shows that the queue works, and the developer can see it in the payment records.", "assumptions": ["Success on one retry excludes duplicate charges."], "contradictsScenario": true, "standing": "wrong", "reason": "Double charges after a timeout appear only in rare cases, and a person with no backend experience does not know to look for them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stock count is a number, and the developer can count the stock and compare it.", "assumptions": ["The developer has a separate stock count."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives a check for revenue, not for stock, and lost updates occur only under simultaneous use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

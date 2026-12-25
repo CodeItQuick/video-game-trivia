@@ -1,0 +1,1039 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798224291157",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "FsFWdwv7845P",
+      "setup": "In your single-page app, the cart is empty after a user types the shop URL in a new tab. The AI has two suspects. The cart is either in a React context at the app root or in sessionStorage.",
+      "question": "Which test result in your report separates the two suspects?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The cart in a private window"
+        },
+        {
+          "label": "B",
+          "text": "The cart in a different browser"
+        },
+        {
+          "label": "C",
+          "text": "The cart after a route change"
+        },
+        {
+          "label": "D",
+          "text": "The cart after a full reload"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "qJiTAYYG3kGv",
+      "setup": "You ask an AI agent to \"list invoices by due date, 50 per page\". The table doesn't change, but some invoices appear on both pages:\n```sql\n-- page 1\nSELECT id, total FROM invoices\nORDER BY due_date\nLIMIT 50 OFFSET 0;\n-- page 2\nSELECT id, total FROM invoices\nORDER BY due_date\nLIMIT 50 OFFSET 50;\n```",
+      "question": "Which detail missing from your prompt explains the repeated invoices?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How to convert due dates between time zones"
+        },
+        {
+          "label": "B",
+          "text": "How to sort the dates, oldest or newest first"
+        },
+        {
+          "label": "C",
+          "text": "How to break a tie between two equal dates"
+        },
+        {
+          "label": "D",
+          "text": "How to number the first page of results"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "gayIIet8gbgK",
+      "setup": "Sign-up works with your address, ana.lima@shop.com. One of four users gets \"Invalid email\". The generated code checks each address like this:\n```javascript\nconst emailPattern = /^[\\w.]+@\\w+\\.\\w+$/;\nif (!emailPattern.test(email)) {\n  throw new Error(\"Invalid email\");\n}\n```",
+      "question": "Which user's address lets the AI reproduce the failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "kim.lee.7@shop24.io"
+        },
+        {
+          "label": "B",
+          "text": "Kim.Lee@Shop.com"
+        },
+        {
+          "label": "C",
+          "text": "kim_lee@shop.com"
+        },
+        {
+          "label": "D",
+          "text": "kim@lee-shop.com"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "rHSrQhcdhNw8",
+      "setup": "Your prompt says: \"If the request has no discount, use 10.\" Two AI agents read that differently:\n```javascript\n// agent 1\nconst first = body.discount || 10;\n// agent 2\nconst second = body.discount ?? 10;\n```",
+      "question": "Which request body gets a different discount from each agent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The string zero, `{ \"discount\": \"0\" }`"
+        },
+        {
+          "label": "B",
+          "text": "A missing field, `{}`"
+        },
+        {
+          "label": "C",
+          "text": "The number zero, `{ \"discount\": 0 }`"
+        },
+        {
+          "label": "D",
+          "text": "A null value, `{ \"discount\": null }`"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "1/lZ1Fe+FggC",
+      "setup": "Your Postgres table `orders` has 80 million rows and takes writes all day. Your lead corrects a migration from your AI agent, but she never explains the rule behind it:\n```diff\n-CREATE INDEX orders_user_idx\n+CREATE INDEX CONCURRENTLY orders_user_idx\n   ON orders (user_id);\n```",
+      "question": "Which later migration on `orders` breaks the same unwritten rule?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Changing `id` from `int` to `bigint`"
+        },
+        {
+          "label": "B",
+          "text": "Dropping the unused `fax` column"
+        },
+        {
+          "label": "C",
+          "text": "Adding a nullable `note` column"
+        },
+        {
+          "label": "D",
+          "text": "Renaming the index to `orders_by_user`"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "lpUW8KX61mHT",
+      "setup": "In a benchmark, code models solved fewer tasks with Chinese prompts than with English ones. Your Chinese prompt asks for a query that deletes a user but keeps the invoices. The invoices disappear too:\n```sql\n-- from the AI agent\nDELETE FROM users WHERE id = $1;\n\n-- your schema, which it never saw\nCREATE TABLE invoices (\n  id int PRIMARY KEY,\n  user_id int REFERENCES users (id)\n    ON DELETE CASCADE\n);\n```",
+      "question": "Which conclusion fits both the benchmark and this bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Language can matter, but a missing transaction explains this bug"
+        },
+        {
+          "label": "B",
+          "text": "Language doesn't matter, and the foreign key explains this bug"
+        },
+        {
+          "label": "C",
+          "text": "Language can matter, and it explains this bug"
+        },
+        {
+          "label": "D",
+          "text": "Language can matter, but the foreign key explains this bug"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "3rpzixYqaKA2",
+      "setup": "An AI agent builds your recipe scaler in two steps: parse each amount, then multiply it. You test the first step alone before you ask for the second:\n```javascript\nfunction parseAmount(text) {\n  const amount = Number(text);\n  if (Number.isNaN(amount)) {\n    throw new Error('Bad amount');\n  }\n  return amount;\n}\n```",
+      "question": "Which bad input does this step pass on as a valid amount?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A decimal comma, such as `1,5`"
+        },
+        {
+          "label": "B",
+          "text": "A fraction, such as `1/2`"
+        },
+        {
+          "label": "C",
+          "text": "An empty string from a blank field"
+        },
+        {
+          "label": "D",
+          "text": "A number with a unit, such as `2 cups`"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "i9GeQJB1cCpg",
+      "setup": "An agent built a React dashboard that lists twelve customers. This is all the code that handles them:\n```javascript\nconst [customers, setCustomers] =\n  useState(initialCustomers);\n\nfunction addCustomer(customer) {\n  setCustomers([...customers, customer]);\n  showToast('Customer saved');\n}\n```\nYou add Ana, see her in the list with the toast, and reload the page.",
+      "question": "What does the customer list show now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The twelve customers and Ana"
+        },
+        {
+          "label": "B",
+          "text": "Ana without the twelve customers"
+        },
+        {
+          "label": "C",
+          "text": "No customers until you add one"
+        },
+        {
+          "label": "D",
+          "text": "The twelve customers without Ana"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "WXSnIajSog3m",
+      "setup": "Two AI agents each wrote a function that returns the median of an odd number of scores:\n```javascript\nfunction medianA(scores) {\n  const sorted = [...scores].sort();\n  return sorted[(sorted.length - 1) / 2];\n}\nfunction medianB(scores) {\n  const middle = Math.floor(scores.length / 2);\n  return scores.toSorted()[middle];\n}\n```",
+      "question": "Which assertion exposes the bug in this code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Both functions return the same value for 1,000 random lists"
+        },
+        {
+          "label": "B",
+          "text": "Both functions return the same value for [9, 10, 11]"
+        },
+        {
+          "label": "C",
+          "text": "medianA returns 200 for [300, 100, 200]"
+        },
+        {
+          "label": "D",
+          "text": "medianA returns 10 for [9, 10, 11]"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "2HrcqEjL/AR9",
+      "setup": "Students in a programming course send bugs to your AI debugging assistant. It gets their code, but not the assignment. A typical message says \"Fix this\" and shows a screenshot of the total that the program printed.",
+      "question": "Which missing fact decides whether that total is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The line that the student suspects"
+        },
+        {
+          "label": "B",
+          "text": "The last fix that the student tried"
+        },
+        {
+          "label": "C",
+          "text": "The intended result for this input"
+        },
+        {
+          "label": "D",
+          "text": "The stack trace from the latest run"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "e8Gx6Nr0hmSf",
+      "setup": "An AI agent built ten of twelve screens on mock JSON that you wrote. Production will use a partner's API. So far, your team has only read its OpenAPI file. Launch is in four weeks.",
+      "question": "Which task this week tells you the most about the launch date?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Generate a typed client from the partner's OpenAPI file"
+        },
+        {
+          "label": "B",
+          "text": "Build the last two screens and time the work"
+        },
+        {
+          "label": "C",
+          "text": "Load one finished screen with data from the partner's sandbox"
+        },
+        {
+          "label": "D",
+          "text": "Run all screens against a mock server built from that file"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "dFAEAGUlkbRs",
+      "setup": "An AI agent generated a card game as a Node EventEmitter. The first player with 50 points wins, usually after about 30 turns. This test passes:\n```javascript\ntest(\"plays a whole game\", () => {\n  const game = newGame({ seed: 7 });\n  game.on(\"end\", (winner) => {\n    expect(winner).toBe(\"north\");\n  });\n  for (let i = 0; i < 200 && !game.over; i++) {\n    expect(game.legalMoves()).toContain(game.playTurn());\n  }\n});\n```",
+      "question": "Which fault most likely hides behind this green test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fifth turn plays a card outside legalMoves()"
+        },
+        {
+          "label": "B",
+          "text": "playTurn() throws an exception on the third turn"
+        },
+        {
+          "label": "C",
+          "text": "This seeded game reports south as the winner"
+        },
+        {
+          "label": "D",
+          "text": "No score ever ends the game"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "L4r8P9E3Cd8y",
+      "setup": "After many corrections to an AI-written sales report, you start over with a short prompt. The new query runs, but it leaves out every customer who never bought anything. Your short prompt had dropped four old corrections.",
+      "question": "Which dropped correction most likely explains the missing customers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"Show a NULL total as 0\""
+        },
+        {
+          "label": "B",
+          "text": "\"Count the order IDs, not the rows\""
+        },
+        {
+          "label": "C",
+          "text": "\"Group by the customer ID, not by the name\""
+        },
+        {
+          "label": "D",
+          "text": "\"Use a left join, not an inner join\""
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "dGALSeVeCfGV",
+      "setup": "Search needs a short timeout and a single attempt. So far, every AI fix for export has broken search. This time, the AI adds two lines:\n```diff\n const base = {\n   timeoutMs: 2000,\n   retry: { attempts: 1 },\n };\n const searchOptions = { ...base };\n const exportOptions = { ...base };\n+exportOptions.timeoutMs = 60000;\n+exportOptions.retry.attempts = 5;\n```",
+      "question": "Which settings does search have after this change?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A 2-second timeout and one attempt"
+        },
+        {
+          "label": "B",
+          "text": "A 60-second timeout and five attempts"
+        },
+        {
+          "label": "C",
+          "text": "A 2-second timeout and five attempts"
+        },
+        {
+          "label": "D",
+          "text": "A 60-second timeout and one attempt"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "h3n3wQYum00V",
+      "setup": "An email job fails with \"no such file or directory, open 'mail.json'\". The AI has this error and the whole repository, which has mail.json in its root. Its last two fixes ended in this error.",
+      "question": "What do you add so that the next prompt isn't a repeat?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The directory that the job starts in"
+        },
+        {
+          "label": "B",
+          "text": "The behavior you expect from the job"
+        },
+        {
+          "label": "C",
+          "text": "The source file that opens mail.json"
+        },
+        {
+          "label": "D",
+          "text": "The error output of the latest run"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "ZABSAHCtWqw9",
+      "setup": "Five AI rewrites of toCsvLine didn't fix this export. It still runs out of memory and logs nothing:\n```javascript\nconst orders = await db.query(\n  'SELECT * FROM orders');\nconsole.log(orders.length);\nconst lines = orders.map(toCsvLine);\nawait writeFile('orders.csv',\n  lines.join('\\n'));\n```\nA partner needs tonight's report, which only shows the number of orders per month.",
+      "question": "Which plan most likely gets the partner those numbers tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Group the orders array by month with reduce()"
+        },
+        {
+          "label": "B",
+          "text": "Prompt for a sixth rewrite of toCsvLine"
+        },
+        {
+          "label": "C",
+          "text": "Stream the CSV lines to the file"
+        },
+        {
+          "label": "D",
+          "text": "Group the orders table by month in SQL"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "/E224ABjjz1n",
+      "setup": "An AI agent built this release script, and it works on your team's repository. Five other teams with Node.js projects now want to use it.\n```bash\nset -e\nnpm ci\nnpm test\nversion=$(node -p \"require('./package.json').version\")\ngit tag \"v$version\"\ngit push origin \"v$version\"\n```",
+      "question": "Which difference in another team's repository would stop this script?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its default branch is develop, not main"
+        },
+        {
+          "label": "B",
+          "text": "It has yarn.lock as its only lockfile"
+        },
+        {
+          "label": "C",
+          "text": "Its source code is in lib, not in src"
+        },
+        {
+          "label": "D",
+          "text": "Its tests run with Jest, not with Vitest"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "6u+++vu3taFW",
+      "setup": "An AI agent wants to drop the column `orders.legacy_ref`. It searched the code of every team and found no use of that name. Four teams query the table:\n```sql\n-- billing\nSELECT sum(total) FROM orders;\n-- shipping\nSELECT count(*) FROM orders;\n-- support\nSELECT * FROM orders WHERE id = $1;\n-- search\nSELECT id, note FROM orders;\n```",
+      "question": "Which team do you ask before you approve the drop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The support team"
+        },
+        {
+          "label": "B",
+          "text": "The billing team"
+        },
+        {
+          "label": "C",
+          "text": "The shipping team"
+        },
+        {
+          "label": "D",
+          "text": "The search team"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "BbPa4gtfxLkz",
+      "setup": "An AI agent is speeding up your stock endpoint, which reads from the primary database. It can ship a fix without you, as long as the endpoint still returns the current stock. It proposes four fixes.",
+      "question": "Which fix does the agent need to discuss with you first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the queries to an async replica"
+        },
+        {
+          "label": "B",
+          "text": "Run the two independent queries in parallel"
+        },
+        {
+          "label": "C",
+          "text": "Index the column in the `WHERE` clause"
+        },
+        {
+          "label": "D",
+          "text": "Replace the nested loop with a `Map`"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "Kp5JMyueSJ46",
+      "setup": "Your generated order API passes its tests. A coding agent must add four independent requirements in two rounds, with a test run after each round. As requirements accumulate in generated backends, data-layer defects are the leading cause of failures.",
+      "question": "Which requirement gets its own round, so that the likeliest failure has one suspect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An ORM relation that loads order items"
+        },
+        {
+          "label": "B",
+          "text": "A data transfer object that validates order requests"
+        },
+        {
+          "label": "C",
+          "text": "A middleware that verifies the JWT signature"
+        },
+        {
+          "label": "D",
+          "text": "A response serializer that renames order fields"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "EjRH88rOdya/",
+      "setup": "One deploy adds a per-user filter, pagination and a new date parser. Some old orders then disappear from the admin page, which lists the orders of all users. You compare the stored orders with it:\n```log\nshown    id=118 user=7 05/03/2026\nshown    id=131 user=9 05/12/2026\nmissing  id=132 user=9 05/13/2026\nmissing  id=140 user=7 05/28/2026\nshown    id=141 user=7 06/02/2026\nmissing  id=155 user=9 06/19/2026\n```",
+      "question": "Why does the page lose orders 132, 140 and 155?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The filter hides orders that another user created"
+        },
+        {
+          "label": "B",
+          "text": "The parser reads the first number as the day"
+        },
+        {
+          "label": "C",
+          "text": "The parser converts each date to another time zone"
+        },
+        {
+          "label": "D",
+          "text": "The query returns only the first page of orders"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "wrRZSM7c5Gp8",
+      "setup": "Your checkout test passes in desktop Chrome in CI. In production, a tap on Pay does nothing on a phone in portrait mode. On the same phone in landscape mode, Pay works.",
+      "question": "Which bug fits both the green CI run and the phone reports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The payment request times out on a mobile network"
+        },
+        {
+          "label": "B",
+          "text": "Pay handles mouse events and ignores touch events"
+        },
+        {
+          "label": "C",
+          "text": "A transparent overlay covers Pay on narrow screens"
+        },
+        {
+          "label": "D",
+          "text": "The mobile browser does not support the payment API"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "Ar7PKxJrCm05",
+      "setup": "An AI agent wrote both functions below. Its own test exports the note \"Call back, urgent\", reads it with parseCsv() and passes.\n```javascript\nconst toCsv = (rows) => rows\n  .map((row) => row.map(encodeURIComponent).join(\",\"))\n  .join(\"\\n\");\nconst parseCsv = (text) => text\n  .split(\"\\n\")\n  .map((line) => line.split(\",\").map(decodeURIComponent));\n```\nA customer imports the file into Excel as comma-separated text.",
+      "question": "How does the note appear in Excel?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As Call back, urgent in one cell"
+        },
+        {
+          "label": "B",
+          "text": "As Call%20back%2C%20urgent in one cell"
+        },
+        {
+          "label": "C",
+          "text": "As Call back and urgent in two cells"
+        },
+        {
+          "label": "D",
+          "text": "As \"Call back, urgent\" in one quoted cell"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "fOBNo3FjAhK6",
+      "setup": "You deploy in ten minutes, and the one-hour test suite just passed. Now you notice that refunded orders show a misspelled label:\n```javascript\nconst LABELS = {\n  paid: 'Paid',\n  refnuded: 'Refnuded',\n};\ncell.textContent =\n  LABELS[order.status];\n```\nYour AI tool regenerates the whole file on every request.",
+      "question": "Which fix do you make before the deploy?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Prompt the tool to correct only the value"
+        },
+        {
+          "label": "B",
+          "text": "Correct only the key by hand"
+        },
+        {
+          "label": "C",
+          "text": "Correct only the value by hand"
+        },
+        {
+          "label": "D",
+          "text": "Correct the key and the value by hand"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "ipjdFOa/aT6u",
+      "setup": "An AI tool generated your signup from the prompt \"Usernames have 3 to 20 lowercase letters.\" Later you changed the rule by hand:\n```diff\n-const USERNAME = /^[a-z]{3,20}$/;\n+const USERNAME = /^[a-z][a-z0-9-]{2,19}$/;\n```\nNow a fresh session generates a user import from the same prompt, without repo access.",
+      "question": "Which username can sign up but most likely fails in the import?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "maria_lopez"
+        },
+        {
+          "label": "B",
+          "text": "marialopez"
+        },
+        {
+          "label": "C",
+          "text": "maria-lopez"
+        },
+        {
+          "label": "D",
+          "text": "9marialopez"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "YHKSpi0W35xh",
+      "setup": "Novices generated 30 sites with your team's AI site builder. You delete 15 demo sites. Each of the other 15 needs one customization by its owner. In a study of a similar builder, novices finished onboarding but completed only 33% of the later customization tasks. Your owners' changes resemble those tasks.",
+      "question": "If your owners do as well as those novices, how many customizations stay unfinished?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 5"
+        },
+        {
+          "label": "B",
+          "text": "About 1"
+        },
+        {
+          "label": "C",
+          "text": "About 10"
+        },
+        {
+          "label": "D",
+          "text": "About 20"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "SdeFwYLPEhhJ",
+      "setup": "An agent implemented an analyst's loan-scoring rules. The points for each housing type below are correct, and a loan with no housing type keeps the base score. The analyst can't read code, and she has time to score one loan by hand.\n```javascript\nlet score = 50;\nswitch (loan.housing) {\n  case 'owner': score += 20; break;\n  case 'renter': score += 5;\n  case 'family': score += 10;\n}\n```",
+      "question": "Which loan should she score to expose a bug in this code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A loan with the housing type owner"
+        },
+        {
+          "label": "B",
+          "text": "A loan with the housing type renter"
+        },
+        {
+          "label": "C",
+          "text": "A loan with no housing type"
+        },
+        {
+          "label": "D",
+          "text": "A loan with the housing type family"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "0AogvVhdglD5",
+      "setup": "Among students, programming knowledge predicts better results with AI tools. You ask four student interns to explain this generated function. Each one answers with confidence.\n```javascript\nasync function saveAll(orders) {\n  orders.forEach(async (order) => {\n    await db.save(order);\n  });\n  return 'saved';\n}\n```",
+      "question": "Whose explanation predicts the best results with an AI tool?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"The function can return while saves are still running.\""
+        },
+        {
+          "label": "B",
+          "text": "\"The await delays the return until every save finishes.\""
+        },
+        {
+          "label": "C",
+          "text": "\"A failed save rejects the promise that saveAll returns.\""
+        },
+        {
+          "label": "D",
+          "text": "\"The second save starts after the first one finishes.\""
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "yN0E3giekhQP",
+      "setup": "You need a coding agent for a codebase on RoboKit, a niche robotics framework. As a trial, three agents each write StopNode. All three pass this test:\n```javascript\ntest('stops near an obstacle', () => {\n  const bus = { publish: vi.fn() };\n  const node = new StopNode(bus);\n  node.onScan([0.2]);\n  expect(bus.publish)\n    .toHaveBeenCalled();\n});\n```",
+      "question": "Which change best shows which agent can work with RoboKit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Connect publish to RoboKit's simulated motor"
+        },
+        {
+          "label": "B",
+          "text": "Expect exactly one publish call for each scan"
+        },
+        {
+          "label": "C",
+          "text": "Feed onScan real distances from a RoboKit robot"
+        },
+        {
+          "label": "D",
+          "text": "Compare the agents on a general coding benchmark"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "3/8z6AOV+7E1",
+      "setup": "In a programming course, students edited AI-generated code by hand more often on harder tasks. Most of those edits were short last-mile repairs, often a single line. Suppose each function in the generated code has many callers.",
+      "question": "Which repair fits that pattern of manual edits best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Make the function that loads the scores async"
+        },
+        {
+          "label": "B",
+          "text": "Give the score parser a required second parameter"
+        },
+        {
+          "label": "C",
+          "text": "Make the average function return 0 for an empty list"
+        },
+        {
+          "label": "D",
+          "text": "Make the score parser return an object instead of an array"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "8q4PWR1BtQeE",
+      "setup": "In a study, students found GPT-4 explanations clearer than compiler messages, but repaired code faster in only one of six tasks. You repeat the comparison with broken Java homework. Your timer starts at the first compiler error, and a repaired program must do what the homework asks.",
+      "question": "When do you stop the timer for each repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "When JUnit reports no more failures"
+        },
+        {
+          "label": "B",
+          "text": "When javac reports a different error"
+        },
+        {
+          "label": "C",
+          "text": "When javac reports no more errors"
+        },
+        {
+          "label": "D",
+          "text": "When the student rates the error as clear"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "Q0wHDkBkseok",
+      "setup": "On Friday morning, you told an AI session to store money as integer cents. New sessions that afternoon and on Monday used floats. Each session built a separate service and used one type throughout.",
+      "question": "What most likely explains the money types in all of these sessions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model samples a number type again for each file"
+        },
+        {
+          "label": "B",
+          "text": "A weekend model update changed the default number type"
+        },
+        {
+          "label": "C",
+          "text": "The rule fell out of the model's context window"
+        },
+        {
+          "label": "D",
+          "text": "The rule exists only in the first session's chat"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "Cnr1Rkgg3vSv",
+      "setup": "A surveyor confirmed many results from this agent-written Express endpoint:\n```javascript\nlet plot;\napp.post('/area', async (req, res) => {\n  plot = await findPlot(req.body.id);\n  await logRequest(plot.id);\n  res.json({ area: areaOf(plot) });\n});\n```\nIn production, some users get the area of another user's plot. When they retry, the area is right.",
+      "question": "Which case did the surveyor's checks most likely miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two requests that overlap"
+        },
+        {
+          "label": "B",
+          "text": "A plot with an unusual shape"
+        },
+        {
+          "label": "C",
+          "text": "A request after a server restart"
+        },
+        {
+          "label": "D",
+          "text": "Two plots with the same id"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "wQ9+TOGwPvNx",
+      "setup": "An agent wrote this PostgreSQL job for late fees. The finance team will confirm the 2% rate and the payment terms, but nobody there reads SQL.\n```sql\nUPDATE invoices\nSET fee_cents =\n  total_cents * (2 / 100)\nWHERE paid_at IS NULL\n  AND due_date < CURRENT_DATE;\n```",
+      "question": "Which bug is left for you to catch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Invoices that are due today get a fee"
+        },
+        {
+          "label": "B",
+          "text": "Every overdue invoice gets a zero fee"
+        },
+        {
+          "label": "C",
+          "text": "A second run doubles each fee"
+        },
+        {
+          "label": "D",
+          "text": "Invoices with no due date get a fee"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "7HRbN/9JRuZ6",
+      "setup": "An agent built a room search from a screenshot. The screenshot shows a search for two beds on May 4 with rooms 11, 14 and 20. Your test runs that search and passes. After a restart with an empty cache, production logs this:\n```log\nGET /rooms?beds=1&date=05-04 11,14,20\nGET /rooms?beds=2&date=05-09 11,14,20\nGET /rooms?beds=3&date=05-11 11,14,20\n```",
+      "question": "Which fault explains both the passing test and this log?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The handler queries a stale copy of the database"
+        },
+        {
+          "label": "B",
+          "text": "The handler returns hard-coded room IDs"
+        },
+        {
+          "label": "C",
+          "text": "The cache key omits the query parameters"
+        },
+        {
+          "label": "D",
+          "text": "The handler filters by beds but ignores the date"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "nwVe7dck1A/5",
+      "setup": "You want to know if a free model can replace your paid one. The agent CLI edits files in the current folder. This script gives the paid model 7 of 10 tests and the free model 9:\n```bash\nfor model in paid free; do\n  agent run --model \"$model\" \\\n    --task ticket-481.md\n  npm test > \"$model.log\"\ndone\n```",
+      "question": "What most likely inflated the free model's score?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its tests ran before its edits were finished"
+        },
+        {
+          "label": "B",
+          "text": "Its log also counts the paid model's passes"
+        },
+        {
+          "label": "C",
+          "text": "It actually ran on the paid model"
+        },
+        {
+          "label": "D",
+          "text": "It started from the paid model's edits"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "VhpHCCz71zrJ",
+      "setup": "Your release needs four new apps. An agent generates each one in a single attempt. In a benchmark, its model built a fully correct app on 46 percent of first attempts. Assume the same rate here, and independent attempts.",
+      "question": "How likely is it that all four apps are correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 4 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 46 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 12 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 90 percent"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "2V6lgNyUuYQ8",
+      "setup": "An agent wrote this query for your average order value:\n```sql\nSELECT AVG(o.total)\nFROM orders o\nJOIN shipments s ON s.order_id = o.id;\n```\nThe most expensive orders have three shipments each. All other orders have one.",
+      "question": "How does the query result compare with the true average order value?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is equal, because an average skips duplicate rows"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because extra rows raise the divisor"
+        },
+        {
+          "label": "C",
+          "text": "It is equal, because each row has a real total"
+        },
+        {
+          "label": "D",
+          "text": "It is too high, because expensive orders weigh more"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "SuOQeGprRPlb",
+      "setup": "A generated chart plots the query below. The metrics collector writes one row per day to daily_requests. It was down for several weeks, and nobody knows when. The chart shows no dips.\n```sql\nSELECT c.month, AVG(r.requests)\nFROM calendar c  -- one row per day\nLEFT JOIN daily_requests r ON r.day = c.day\nGROUP BY c.month;\n```",
+      "question": "Which column do you add to find the affected months?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "COUNT(r.requests)"
+        },
+        {
+          "label": "B",
+          "text": "COUNT(c.day)"
+        },
+        {
+          "label": "C",
+          "text": "MIN(r.requests)"
+        },
+        {
+          "label": "D",
+          "text": "COUNT(*)"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "V8TNIp9jSMi0",
+      "setup": "Checkout requests reach your app through a load balancer. Last week you put a reverse proxy in Ireland in front of it. Since then, each order gets the Irish tax rate.\n```javascript\nconst header = req.headers[\"x-forwarded-for\"];\nconst addresses = header.split(\",\");\nconst ip = addresses.at(-1).trim();\nconst country = geoIp.lookup(ip).country;\nconst rate = taxRates[country];\n```\nYou log each variable for an order from Spain.",
+      "question": "Which variable is the first one with a wrong value?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "addresses, the list from the header"
+        },
+        {
+          "label": "B",
+          "text": "rate, the entry in the tax table"
+        },
+        {
+          "label": "C",
+          "text": "country, the result of the lookup"
+        },
+        {
+          "label": "D",
+          "text": "ip, the input of the lookup"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "bbMI2G6JII0f",
+      "setup": "Your AI agent commits each change together with its entry in progress.md. The integration tests run only in CI. You read the newest entry: \"Retry logic: done, all tests pass.\"",
+      "question": "What does this entry prove about the retry logic?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "CI passed the commit that contains the entry"
+        },
+        {
+          "label": "B",
+          "text": "The agent committed it before CI tested it"
+        },
+        {
+          "label": "C",
+          "text": "The agent repaired it after a failed CI run"
+        },
+        {
+          "label": "D",
+          "text": "CI passed the commit just before the entry"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "oLBpmPdoFn86",
+      "setup": "An AI assistant generated this tag for your clinic's contact page. It told a novice developer to replace the alt placeholder by hand.\n```html\n<img src=\"/img/route-map.png\" alt=\"\">\n```\nIn a study, novice developers skipped manual steps like this one.",
+      "question": "What will a screen reader most likely announce for this image after the release?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The file name of the image"
+        },
+        {
+          "label": "B",
+          "text": "A description of the route"
+        },
+        {
+          "label": "C",
+          "text": "Nothing about the image"
+        },
+        {
+          "label": "D",
+          "text": "Only the word \"image\""
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "FTnHPQ0GS7BY",
+      "setup": "An AI tool generated a mobile app with light gray text on white. Your testers read it easily in the office. Field technicians have the same phones and equally good eyesight, but work in direct sunlight.",
+      "question": "Which test best predicts whether the technicians can read it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An office tester reads it outside on a clear day"
+        },
+        {
+          "label": "B",
+          "text": "Ten more testers read it in the office"
+        },
+        {
+          "label": "C",
+          "text": "A technician reads it at an office desk"
+        },
+        {
+          "label": "D",
+          "text": "A tester reads it indoors at the minimum brightness"
+        }
+      ]
+    }
+  ]
+}

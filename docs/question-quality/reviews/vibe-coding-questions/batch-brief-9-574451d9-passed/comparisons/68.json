@@ -1,0 +1,7 @@
+{
+  "questionKey": "0AogvVhdglD5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use a correct explanation of code as the sign of programming knowledge that goes with better results. The reviewer puts more weight on forEach, which is the knowledge that the author expects. The question asks who gets the best results under a stated relation, so prediction fits. The setup gives the research result, so the player needs only to judge the four explanations of the code.",
+  "flags": []
+}

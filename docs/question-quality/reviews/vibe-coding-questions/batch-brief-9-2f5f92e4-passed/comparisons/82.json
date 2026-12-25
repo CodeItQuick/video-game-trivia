@@ -1,0 +1,7 @@
+{
+  "questionKey": "yfrQ9BwXZ8rl",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask why a keyboard user cannot use a control that works with a mouse, and both find the cause in a div outside the tab order. The player goes from the symptom and the markup to the first cause, so diagnosis fits. The word \"first\" separates the focus fault from the Enter key, and that needs knowledge of focus and not only a term.",
+  "flags": []
+}

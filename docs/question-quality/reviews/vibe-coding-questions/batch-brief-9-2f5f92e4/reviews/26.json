@@ -1,0 +1,42 @@
+{
+  "questionKey": "2kcZJKOmzqq8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Code reads the stock, subtracts, and writes it back. After a second worker starts, the stock is sometimes too high. What goes wrong?",
+  "inferredObjective": "The player can find a lost update in a read-modify-write sequence and can connect it to the direction of the error.",
+  "inferredConcept": "Lost update from a read-modify-write sequence that is not atomic",
+  "givenInformation": [
+    "The code reads the stock and then writes the reduced value in a separate call",
+    "The stock was always right with one worker",
+    "The number of sales did not change",
+    "With two workers, the stock is sometimes too high"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both workers can read the same stock. The later write then replaces the earlier one, so one sale is not subtracted and the stock is too high.",
+  "confidence": 0.96,
+  "decisiveClues": ["const { stock } = await getItem(id);", "await setStock(id, stock - quantity);", "With one worker, the stock was always right", "sometimes too high"],
+  "assumedKnowledge": ["Two workers can interleave between the read and the write", "A write of an absolute value discards a change made after the read"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The two workers run at the same time and sometimes process the same item", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The total number of sales is the same as before", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The gap between getItem and setStock lets both workers start from one old value, and only one subtraction survives.", "assumptions": ["Two sales of one item overlap"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the code, starts with the second worker, occurs only sometimes, and gives a stock that is too high.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A write that never arrives also leaves the stock too high.", "assumptions": ["The second worker creates enough load for timeouts"], "contradictsScenario": true, "standing": "wrong", "reason": "The number of sales and calls is the same, and nothing shows timeouts. The code has a visible race that explains the effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An error in the quantity would leave the stock too high for larger sales.", "assumptions": ["The quantity is wrong for some sales"], "contradictsScenario": true, "standing": "wrong", "reason": "The code subtracts the quantity, and the same code was always right with one worker.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Several workers and a queue often cause a job to run twice.", "assumptions": ["Jobs are delivered again"], "contradictsScenario": true, "standing": "wrong", "reason": "A second run subtracts the quantity again, so the stock becomes too low and not too high.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

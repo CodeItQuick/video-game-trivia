@@ -1,0 +1,46 @@
+{
+  "questionKey": "ZABSAHCtWqw9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An export dies from memory use before its first log line. The partner needs only monthly order counts tonight. Which approach delivers them?",
+  "inferredObjective": "The player locates the failure at the query that loads all rows, and lets the database do the aggregation instead.",
+  "inferredConcept": "Find the step that fails before you fix a later one, and aggregate where the data is stored.",
+  "givenInformation": [
+    "Five rewrites of toCsvLine did not help.",
+    "The export runs out of memory and logs nothing.",
+    "console.log comes directly after the query for all orders.",
+    "The report shows only the number of orders per month.",
+    "The partner needs it tonight."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The log line after the query never appears, so the process dies while it loads all orders. A GROUP BY in SQL returns one small row per month and never loads the orders.",
+  "confidence": 0.98,
+  "decisiveClues": ["It still runs out of memory and logs nothing", "console.log(orders.length);", "only shows the number of orders per month"],
+  "assumedKnowledge": ["SELECT * with an awaited query loads the full result into memory.", "GROUP BY with COUNT returns one row for each group."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The crash comes before the log line, so it comes during the query.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The partner needs the monthly counts and not the full CSV file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The database can count its rows by month without a large result in Node.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "reduce() gives exactly the monthly counts and skips the CSV strings that use much memory.", "assumptions": ["The orders array fits in memory."], "contradictsScenario": true, "standing": "wrong", "reason": "The process dies before the array exists, as the absent log line shows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A more precise prompt can produce a leaner function than the first five.", "assumptions": ["toCsvLine causes the memory problem."], "contradictsScenario": true, "standing": "wrong", "reason": "toCsvLine is never called before the crash.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Streaming is the standard cure for a large export, because the joined string is never built.", "assumptions": ["The memory runs out in map() or join()."], "contradictsScenario": true, "standing": "wrong", "reason": "It changes only the write step, and the crash comes earlier. It also gives order lines and no monthly counts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The database counts the orders and returns a few rows, so the export problem does not matter tonight.", "assumptions": ["The orders have a date column."], "contradictsScenario": false, "standing": "defensible", "reason": "It avoids the step that fails and gives exactly the numbers of the report.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which plan avoids the crash and gives the monthly counts tonight.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

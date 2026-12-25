@@ -1,0 +1,58 @@
+{
+  "questionKey": "YHKSpi0W35xh",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Fifteen kept sites each need one change by a novice owner. If novices complete 33% of such changes, how many of the 15 changes are not completed?",
+  "inferredObjective": "The player applies a known completion rate to the correct group of users and estimates how much work is left over.",
+  "inferredConcept": "Apply a base rate to the relevant population, and keep the success share apart from the failure share.",
+  "givenInformation": [
+    "Novices generated 30 sites, and 15 of them are deleted.",
+    "Each of the other 15 sites needs one customization by its owner.",
+    "Novices in a study completed 33% of similar customization tasks.",
+    "The owners' changes resemble those tasks, and the owners do as well as those novices."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "15 customizations remain. 33% of 15 is about 5 completed, so about 10 stay unfinished.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Each of the other 15 needs one customization by its owner.",
+    "completed only 33% of the later customization tasks",
+    "stay unfinished"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The completion rate of the study applies to these owners.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The deleted demo sites need no customization.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rate applies to all 30 generated sites.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"You delete 15 demo sites\" and \"Each of the other 15 needs one customization\" remove it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "33% of 15 is about 5, and that is the number that the study rate gives directly.", "assumptions": ["The question asks for the completed changes."], "contradictsScenario": true, "standing": "wrong", "reason": "5 is the completed count, and the question asks for the unfinished count.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The novices finished onboarding, so nearly all owners will also finish one small change.", "assumptions": ["Success in onboarding carries over to customization."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives 33% completion for customization, so far more than one change fails.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two thirds of 15 customizations fail at the stated rate, and that is about 10.", "assumptions": ["The owners perform at the study rate."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the 15 kept sites and the failure share of 67%.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Novices generated 30 sites, and two thirds of 30 is about 20.", "assumptions": ["All 30 sites need a customization."], "contradictsScenario": true, "standing": "wrong", "reason": "Half of the sites are deleted, and only 15 customizations exist.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "novices finished onboarding but", "reason": "The onboarding result enters no step of the estimate." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"novices finished onboarding but\" give a result that the estimate does not use. The player drops it at once.",
+      "recommendation": "Write \"novices completed only 33% of the later customization tasks\"."
+    }
+  ],
+  "verdict": "keep"
+}

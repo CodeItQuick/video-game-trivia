@@ -1,0 +1,7 @@
+{
+  "questionKey": "xjH0VXhIyQsE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements limit a release to the conditions that the check reproduced. The reviewer separates the covered variety of files from the uncovered concurrency, and the player needs exactly that to find the widest matching release. The question asks what the run supports, so evidence-interpretation also fits. The answers are release settings that a team chooses under stated limits, so the written practical-application fits too.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "fSenvOricD6S",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product photo gallery that an AI agent generated, and its screen reader users.",
+      "inEvidence": "300 UIs from three commercial models, and a 2025 evaluation of ChatGPT and Claude output.",
+      "standing": "match",
+      "explanation": "One generated gallery is a specific case of an LLM-generated UI, and both sides name screen reader users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated loop checks that each alt text is present and is not the word \"image\".",
+      "inEvidence": "Automated, syntactic checkers ran on the UIs and could not see semantic violations.",
+      "standing": "match",
+      "explanation": "The loop tests only the presence and one literal value of the string, so it is a syntactic check of the kind that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The alt text \"photo\" on every picture passes the test and fails the user.",
+      "inEvidence": "Semantic violations \"such as meaningless alt text\" that pass automated checks.",
+      "standing": "match",
+      "explanation": "The same word on 20 different product photos is a direct example of meaningless alt text.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A green check goes together with an interface that fails the user.",
+      "inEvidence": "An interface \"can pass automated accessibility checks and still fail screen reader users\".",
+      "standing": "match",
+      "explanation": "The question asks for the same combination of pass and fail in the same order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model, date or rate is named.",
+      "inEvidence": "Models of 2025 to 2026, 300 UIs.",
+      "standing": "match",
+      "explanation": "The answer depends on what this loop can see, and not on the model or its date, so the missing limits do not lead a player astray.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which of four galleries passes the test but fails users.",
+      "inEvidence": "Moderate grade, with the word \"can\".",
+      "standing": "match",
+      "explanation": "The question picks one possible case and does not say that generated galleries usually have this defect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and \"expert review found semantic structure barriers that persisted\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Meaningless alt text fails screen reader users.",
+      "inEvidence": "The claim lists meaningless alt text as a violation that fails these users.",
+      "severity": "none",
+      "explanation": "The question predicts no effect of a change, and it repeats the link that the claim itself makes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One gallery with its alt text fully described.",
+      "inEvidence": "Counts across 300 UIs.",
+      "severity": "none",
+      "explanation": "No count or rate from the corpus is applied to the gallery. The code and the alt text decide the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Which gallery passes and fails.",
+      "inEvidence": "Such interfaces \"can\" pass and still fail.",
+      "severity": "none",
+      "explanation": "The question gives no frequency for the defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The visible defect is in the answer itself.",
+      "inEvidence": "541 violations across the corpus.",
+      "severity": "none",
+      "explanation": "The question does not use the corpus total to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI agent\" generated the gallery.",
+      "inEvidence": "Three commercial models, plus ChatGPT and Claude.",
+      "severity": "none",
+      "explanation": "The lesson is about the blind spot of a syntactic check, and the question gives no trait to all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

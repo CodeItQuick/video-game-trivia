@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dXlES9R582SO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A green result covers only the steps that really ran. A behavior that no step exercised is still unknown.",
+    "situation": "A database migration has a dry run that parses the SQL and prints the plan. The dry run is green on staging, and a colleague wants to cancel the rehearsal on a copy of production. The migration adds a unique constraint, and the production table can hold duplicate rows.",
+    "action": "Keep the rehearsal. The dry run read no rows, so it says nothing about duplicates. Apply the migration to the copy first.",
+    "difference": "The task is to decide on a migration rehearsal, and not to name a bug in an app. The deciding fact is that no step read the production data, and no compiler or type check is involved.",
+    "stopsWhere": "The principle says what is not covered, but not whether the gap is worth the cost of another check. For a throwaway prototype it gives no decision.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"it never opens the app. So a lost draft stays invisible\" supports the saved draft that is gone after a restart.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It is about assembleDebug, Kotlin, Gradle and the displayed bugs. The two benchmarks are findings, and it does not present them as facts of this app.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It lists what the command does, resolve, compile and package, and says that the app never opens. A fault after a restart needs a running app.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the Kotlin compiler rejects \"a nullable value for a parameter that is not nullable\", so the build is not green in that case.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each number has its benchmark and year and agrees with the claim. The rule about a green check and the advice are not presented as results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the 101 Android apps, the 12 models and the OpenHarmony platform, so the player sees where each number applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"name the behavior that a check really ran before you skip another one\" is a rule that answers the teammate directly.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that CI runs only this command. What the command and the Kotlin compiler do is knowledge of the tools.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The low rates of correct apps and completed tasks stand without a reason.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence limits a green check to its steps. The second says which steps this build has and that it never opens the app.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To ask which steps ran decides whether a green SQL dry run can replace a rehearsal on real data.", "suggestedFix": "" }
+  ]
+}

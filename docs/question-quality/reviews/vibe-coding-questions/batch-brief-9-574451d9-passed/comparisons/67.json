@@ -1,0 +1,7 @@
+{
+  "questionKey": "SdeFwYLPEhhJ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick the one input that exposes the point where the code departs from the rules. The written one adds the short time of the expert, and the text shows it with \"time to score one loan by hand\". The player chooses an action under that limit, so practical-application fits. The key needs the fall-through of the renter case, which is in the expected knowledge.",
+  "flags": []
+}

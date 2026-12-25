@@ -1,0 +1,52 @@
+{
+  "questionKey": "JKxL2JTqlPIS",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Low-contrast text was readable indoors, but the users work in bright sun. Which single test best predicts if they can read it there?",
+  "inferredObjective": "The player can pick the test that reproduces the condition of use that differs from the earlier tests.",
+  "inferredConcept": "Test under the real conditions of use, and change the variable that the earlier tests did not cover.",
+  "givenInformation": [
+    "The text is light gray on white.",
+    "Testers read it without a problem in the office.",
+    "Rangers have the same phones and equally good eyes.",
+    "Rangers read the list on open grass in full sun.",
+    "There is time for one test, in a sunny lunch break."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Phones and eyes are equal, so sunlight is the only difference that matters. Only the lawn test includes it.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The rangers have the same phones and equally good eyes, but they read the list at noon, on open grass in full sun.",
+    "You have one sunny lunch break for one more test."
+  ],
+  "assumedKnowledge": [
+    "Bright light on a screen lowers the visible contrast of text."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A colleague's eyes and phone stand in for those of a ranger.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that phones and eyes are equal." },
+    { "text": "The lawn is in the sun during the test.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives a sunny lunch break." }
+  ],
+  "otherReadings": [
+    { "reading": "The most useful test is one with a real user, at any place.", "answer": "C", "removedByText": true, "resolvedBy": "The setup makes the people and the phones equal, and the question asks about reading at work." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A dark screen makes the text hard to read, so it imitates poor visibility without a trip outside.", "assumptions": ["A dim screen indoors has the same effect as sunlight."], "contradictsScenario": false, "standing": "wrong", "reason": "It is a rough imitation only. The real light is available at the same cost.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It puts the same type of phone and equally good eyes in the light of the workplace.", "assumptions": ["The colleague is equal to a ranger for this purpose."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that includes sunlight, the one variable without a test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A ranger is the real user and knows the content of the list.", "assumptions": ["The person matters more than the light."], "contradictsScenario": true, "standing": "wrong", "reason": "Her eyes and her phone are the same as those of the testers, so the office result repeats.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten more people make the result more reliable.", "assumptions": ["The small number of testers was the weak point."], "contradictsScenario": true, "standing": "wrong", "reason": "More readers in the same light give no information about the sun.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "How well the test shows whether rangers can read the list at work, in full sun.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

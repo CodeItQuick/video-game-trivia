@@ -1,0 +1,38 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot\" does not say if the researchers assigned the toolkits or scored fixed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "lpUW8KX61mHT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Code models that receive Chinese or English prompts, and one AI agent that receives a Chinese prompt.",
+      "inEvidence": "Nine code models, plus later commercial and open-source models, with Chinese and English instructions.",
+      "standing": "match",
+      "explanation": "The setup says 'code models' and 'Chinese prompts', which is the group and the language pair of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A benchmark with Chinese prompts, then one SQL request in Chinese where the agent never saw the schema.",
+      "inEvidence": "Function-level benchmarks where the instruction language changed.",
+      "standing": "match",
+      "explanation": "The benchmark sentence keeps the studied situation. The SQL case is a contrast, and the answer says that the language result does not account for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Models 'solved fewer tasks' with Chinese prompts.",
+      "inEvidence": "Chinese instructions cut pass@1 by at least 13 percent across nine code models.",
+      "standing": "match",
+      "explanation": "Fewer solved tasks is a plain wording of a lower pass@1.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Chinese prompts give fewer solved tasks than English prompts.",
+      "inEvidence": "A request in a language other than English costs accuracy.",
+      "standing": "match",
+      "explanation": "Both put the disadvantage on the Chinese prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Language 'can matter'. The setup does not say that the cost is small for current commercial models.",
+      "inEvidence": "GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage.",
+      "standing": "match",
+      "explanation": "'Can matter' leaves room for models where the cost is slight, so the missing limit does not send a player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The language effect is a possibility. The foreign key is the firm explanation, and the shown schema proves it.",
+      "inEvidence": "Moderate grade, with a result that differs between model groups.",
+      "standing": "match",
+      "explanation": "The firm part rests on ON DELETE CASCADE in the setup, and the research part has the hedge 'can'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Language can matter for the number of solved tasks.",
+      "inEvidence": "The benchmarks changed the instruction language, and the claim says that the change 'cut pass@1'.",
+      "severity": "none",
+      "explanation": "The claim itself uses causal words, and the question uses the weaker 'can matter'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The benchmark result does not account for this one bug.",
+      "inEvidence": "Rates across models and tasks.",
+      "severity": "none",
+      "explanation": "The answer refuses to move the rate to the single case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Language 'can' matter.",
+      "inEvidence": "A lower pass rate, with a size that depends on the model.",
+      "severity": "none",
+      "explanation": "'Can' does not say that a Chinese prompt always fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The foreign key, not the prompt language, explains the lost invoices.",
+      "inEvidence": "A difference measured across many benchmark tasks.",
+      "severity": "none",
+      "explanation": "The use of the benchmark as a diagnosis is a wrong answer here: 'it explains this bug'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'In a benchmark, code models solved fewer tasks', without a statement about all models.",
+      "inEvidence": "Nine code models, with a slight difference for commercial models.",
+      "severity": "none",
+      "explanation": "The setup reports one benchmark, and the answer says only that language can matter.",
+      "suggestedFix": ""
+    }
+  ]
+}

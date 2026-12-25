@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2ERxfNvnI2cO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test shows a bug only under the condition that triggers it. Find the condition that differs between the good and the bad case, and add it to the tests.",
+    "situation": "A report job passes all its tests, which use ten rows. In production it stops with an out-of-memory error for one customer with four million rows. The same build works for each small customer.",
+    "action": "Take the number of rows as the trigger, look for code that loads all rows at once, and add a test run with a large data set.",
+    "difference": "The task concerns a batch job and its memory, and not a page on a phone. The deciding fact is the amount of data, and not the width of a viewport.",
+    "stopsWhere": "It gives little help for a failure that occurs at random under the same conditions, such as a race between two threads. No stable condition separates the good runs from the bad ones.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An overlay that covers Pay on a narrow screen takes the tap, and the button never gets it\" supports the marked bug.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses portrait and landscape mode, the desktop run in CI and the four displayed causes.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It covers both halves of the question: the width changes on rotation, and the wide CI viewport never shows a bug of narrow screens.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Ignored touch events agree with the green desktop run, but the text says that they \"fail in landscape mode too\", which contradicts the report.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"list the conditions that your tests cover, and add a run with a phone viewport\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives desktop Chrome and the two phone modes. The wide desktop viewport and the narrow portrait viewport follow from general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No study is mentioned, so there is no finding that gets a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states that a test needs the condition that triggers the bug. The second gives what rotation leaves the same, which removes three of the causes.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for an untested trigger condition also finds the cause of a job that fails only with a large data set.", "suggestedFix": "" }
+  ]
+}

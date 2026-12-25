@@ -1,0 +1,43 @@
+{
+  "questionKey": "ik3U2ZHvnOSk",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Across 16 models, more self-testing went together with a higher acceptance pass rate. Which decision is justified by that pattern alone?",
+  "inferredObjective": "The player can use a correlation between models to select a model, and does not read it as a causal effect or as proof for one result.",
+  "inferredConcept": "A correlation across a group supports selection, not a causal claim or a verdict on one case",
+  "givenInformation": [
+    "The CSV export passes the agent's own tests, and the acceptance suite did not run on it",
+    "16 models each built the same 20 features",
+    "Models that ran more self-tests passed the acceptance suite more often"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The comparison is between models, so it supports a choice between models. It does not show that a change of one model's behavior raises its score, and it does not verify this export.",
+  "confidence": 0.93,
+  "decisiveClues": ["Models that ran more self-tests passed your acceptance suite more often", "16 models each built the same 20 features"],
+  "assumedKnowledge": ["A correlation does not show a cause", "A group trend does not verify one item"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The future features are similar to the 20 features of the comparison", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The amount of self-testing was observed and not set by the experimenter", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The number of self-tests was varied for each model, so the result shows an effect of self-testing", "answer": "C", "removedByText": true, "resolvedBy": "\"Models that ran more self-tests\" describes a difference between models" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If self-tests go with acceptance results, the overlapping tests look redundant.", "assumptions": ["Self-tests can replace the acceptance tests"], "contradictsScenario": false, "standing": "wrong", "reason": "The acceptance suite is the measure that gives the self-test count its meaning. The data does not compare results with and without the overlapping tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Self-testing predicts the acceptance rate between models, and a choice of model needs only a prediction.", "assumptions": ["New features are like the measured ones"], "contradictsScenario": false, "standing": "defensible", "reason": "The decision has the same unit as the data, and it needs no cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More self-tests let a model find and repair its own errors, so a prompt for more tests helps.", "assumptions": ["Self-testing causes the higher score"], "contradictsScenario": false, "standing": "wrong", "reason": "Stronger models possibly test more and also code better. No model was measured at two levels of self-testing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Self-testing goes with acceptance, and this export passed its self-tests.", "assumptions": ["Passed self-tests mean acceptance"], "contradictsScenario": false, "standing": "wrong", "reason": "The data relates the number of self-tests to a rate per model. It says nothing certain about one export, and the acceptance suite is available.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

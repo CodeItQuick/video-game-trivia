@@ -1,0 +1,100 @@
+{
+  "questionKey": "TarnAhlMkkXA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A dashboard page made by an AI tool.",
+      "inEvidence": "300 LLM-generated UIs from three commercial models.",
+      "standing": "match",
+      "explanation": "A generated dashboard is one generated interface of the kind that was analyzed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker reports no violations on the finished page.",
+      "inEvidence": "An interface 'can pass automated accessibility checks' and still hold violations.",
+      "standing": "match",
+      "explanation": "The clean scan is the studied situation. The claim does not name axe, but the setup presents it as an automated checker.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Alt text that is present but describes the wrong thing.",
+      "inEvidence": "'semantic violations, such as meaningless alt text, that syntactic checkers cannot see'",
+      "standing": "match",
+      "explanation": "Alt text about a logo on a sales chart is a fault of meaning, which is the class of violation that was counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The scan misses the fault of meaning.",
+      "inEvidence": "Syntactic checkers cannot see semantic violations.",
+      "standing": "match",
+      "explanation": "Both place the blind spot of the tool on meaning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A current AI tool and one type of fault.",
+      "inEvidence": "Models of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The date limit concerns how often models make such faults. The question asks only what a scan can miss, so the limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely to miss'",
+      "inEvidence": "Moderate grade, with the wording 'cannot see'.",
+      "standing": "match",
+      "explanation": "The question is softer than the claim itself.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an evaluation of model output by 'expert review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Names a fault that a scan misses.",
+      "inEvidence": "Violations found in pages that syntactic checkers cannot see.",
+      "severity": "none",
+      "explanation": "The question states a limit of a tool and no cause for the fault in the page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One dashboard, with a possible fault.",
+      "inEvidence": "541 violations over 300 UIs.",
+      "severity": "none",
+      "explanation": "The question does not say that this dashboard has wrong alt text. It compares four possible faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Asks for the fault 'most likely' to be missed.",
+      "inEvidence": "Semantic violations are outside the reach of syntactic checkers.",
+      "severity": "none",
+      "explanation": "The phrase asks for the best supported option and does not promise a miss each time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page passed its scan, and nothing has failed yet.",
+      "inEvidence": "Counts across a set of interfaces.",
+      "severity": "none",
+      "explanation": "The corpus count is not used to explain a failure of this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One checker, axe, on one generated page.",
+      "inEvidence": "Syntactic checkers as a class, and three commercial models.",
+      "severity": "none",
+      "explanation": "The question goes from the class to one member, which is the opposite of a stretch from one tool to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

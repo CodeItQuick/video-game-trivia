@@ -1,0 +1,54 @@
+{
+  "questionKey": "0V+WekyTZa4y",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The list sorts by the wrong part of the name and also respects case. For each fault, was the request unclear, or did the tool ignore a clear request?",
+  "inferredObjective": "The player can separate a fault from an ambiguous request from a fault where the code breaks an explicit request.",
+  "inferredConcept": "Tell a gap in the specification from a defect in the implementation",
+  "givenInformation": [
+    "The prompt asks for a sort by name that ignores case",
+    "The code sorts by u.full_name with no case conversion",
+    "Full names start with the first name, and some are lowercase",
+    "The user wanted last-name order"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The prompt says only \"by name\", so a sort on the full name follows it, and the missing word \"last\" is a gap in the prompt. The prompt does say \"ignoring case\", and the code compares the raw strings, so that fault is in the code.",
+  "confidence": 0.97,
+  "decisiveClues": ["Sort the users by name, ignoring case.", "users.sort(key=lambda u: u.full_name)", "You wanted last-name order"],
+  "assumedKnowledge": ["Python compares strings with case, so uppercase letters sort before lowercase letters"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The prompt did not say which part of the name to use", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A Python sort on raw strings respects case", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Cause means the place in the program where the fault sits, so both faults are in the code", "answer": "C", "removedByText": true, "resolvedBy": "The setup shows the exact prompt and the wish that it leaves out, and the answers contrast prompt and code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code follows \"by name\" but ignores \"ignoring case\", so each fault has a different source.", "assumptions": ["The full name is a fair reading of name"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what the prompt says and what it leaves out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A better prompt with the exact key and lower() prevents both faults.", "assumptions": ["The prompt did not ask for a sort without case"], "contradictsScenario": true, "standing": "wrong", "reason": "The prompt states \"ignoring case\", so the case fault does not come from it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The one line of code has both faults, and a good tool sorts people by last name or asks.", "assumptions": ["Last-name order is the clear meaning of the prompt"], "contradictsScenario": true, "standing": "wrong", "reason": "Nothing in the prompt mentions the last name, so the code did not break a request there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The code chose the key, and the prompt did not say how to ignore case.", "assumptions": ["The prompt named the last name but was vague on case"], "contradictsScenario": true, "standing": "wrong", "reason": "It is the reverse of the given prompt.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the code the case bug", "developerSays": "and the code caused the case bug" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Answers A and D leave out the second verb: \"the code the case bug\" and \"the prompt the case bug\". The two nouns side by side are stiff on the first read.",
+      "recommendation": "Repeat the verb, for example \"The prompt caused the wrong sort key, and the code caused the case bug\"."
+    }
+  ],
+  "verdict": "keep"
+}

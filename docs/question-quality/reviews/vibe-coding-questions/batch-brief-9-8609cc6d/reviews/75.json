@@ -1,0 +1,52 @@
+{
+  "questionKey": "xta7JE5ZeGuZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A three-step report ends 600 euros too high, although the row counts look right and the final sum is arithmetically correct. Which step has a fault that agrees with all the checks?",
+  "inferredObjective": "The player can use intermediate results of a pipeline to clear steps and locate the faulty one, and knows that an equal count does not prove equal records.",
+  "inferredConcept": "A matching count does not prove that the right records were selected.",
+  "givenInformation": [
+    "The paper of the cashier has 300 paid orders and 9,000 euros.",
+    "Step 1 gives 300 orders.",
+    "Step 2 gives 300 rows with no repeated order number.",
+    "The sum of these rows by hand is 9,600, equal to the report total."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The hand sum clears step 3, and the 300 unique rows clear step 2. So the wrong amounts enter in step 1, which can pick 300 orders that are not the right 300.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "After step 2, there are 300 rows, and no order number appears two times.",
+    "You add up the amounts in these rows by hand, and you also get 9,600."
+  ],
+  "assumedKnowledge": [
+    "Two sets of equal size can hold different records."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The orders on paper are the paid orders of May.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Write \"300 paid orders of May\" in the sentence about the cashier." },
+    { "text": "Step 1 also leaves out as many correct orders as it wrongly picks, because the count stays 300.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The paper of the cashier is correct.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Answer C means that step 1 only adds extra orders, so its count must be above 300.", "answer": "A", "removedByText": true, "resolvedBy": "The hand sum of 9,600 rules out A, and C does not say that the wrong orders come on top of the right ones." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The total is too high while the count is right, which is typical of a sum that counts some amounts twice.", "assumptions": ["The rows before step 3 add up to 9,000."], "contradictsScenario": true, "standing": "wrong", "reason": "The rows already add up to 9,600 by hand, so step 3 adds correctly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A join with customers often repeats rows and raises a total.", "assumptions": ["Some order numbers occur more than once after step 2."], "contradictsScenario": true, "standing": "wrong", "reason": "There are 300 rows, and no order number is repeated.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some wrong orders with higher amounts replaced right ones, so the count holds and the sum rises.", "assumptions": ["Step 1 leaves out as many right orders as it adds wrong ones."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that keeps 300 unique rows and gives a true sum of 9,600.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A join can drop orders with no customer, which is a common report fault.", "assumptions": ["Fewer rows leave step 2 than enter it."], "contradictsScenario": true, "standing": "wrong", "reason": "300 orders enter step 2 and 300 rows leave it, and a loss does not raise the total.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "minor", "explanation": "\"The cashier has 300 paid orders and 9,000 euros on paper\" does not say that the paper is for May. The comparison with the report needs the same month, although the best answer stays the same.", "recommendation": "Write \"For May, the cashier has 300 paid orders and 9,000 euros on paper\"." }
+  ],
+  "verdict": "keep"
+}

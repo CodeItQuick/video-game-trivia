@@ -1,0 +1,26 @@
+{
+  "explanationKey": "14dmHNOn0RKu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If the way you select people removes a whole group, the result says nothing about that group, so look at who is left before you use the sample.",
+    "situation": "A support lead wants to know why customers cancel. The plan is to show a survey inside the product to users who log in this month. Customers who cancelled lost their login on the day of the cancellation. The lead has their email addresses.",
+    "action": "Do not use the in-product survey for this question, because no cancelled customer can see it. Contact the cancelled customers by email, and count how many of them are in the list first.",
+    "difference": "The task is the choice of a survey channel, not the reading of a SQL query. The deciding fact is that cancelled customers cannot log in, and no join, NULL or filter condition has a role.",
+    "stopsWhere": "The principle finds a group that is fully absent. It gives no advice when each group is present but the people who answer differ from those who do not, because a count for each group then looks correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that non-developers \"disappear\" and that most professionals and novices \"stay\", which is the marked answer. The sentence \"The query drops only your Acme colleagues and the few who have no GitHub account\" continues the sentence about professionals and novices, so it does not bring non-developers back.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The left join, the NOT LIKE condition, the email sign-up and the Acme colleagues are all in the setup. The survey is a supporting finding, and no answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the full mechanism: no GitHub account gives NULL, \"NULL NOT LIKE 'acme-%' is not true\", and WHERE drops the user. It then applies this to each of the three groups.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects all three groups probably trusts the LEFT JOIN to keep everyone. The explanation agrees that the join keeps the user, then shows that \"the WHERE clause then drops that user\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked by \"In a 2026 survey of 162 vibe coders\" and matches the claim for each group. The advice starts apart from it with \"Next time\". The number 162 is not in the evidence text, which refers to another claim for the survey, but it describes the sample and does not enlarge the finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the size and the population of the survey. The answer comes from the query, so no other limit in the boundary changes how a player uses it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a concrete step: \"count the users of each group in the query result before you send invitations\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that most professionals and novices sign up with GitHub, that non-developers use only email, and that the reasons differ. The behavior of NULL is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports what drew each group and does not say why the groups differ. The only causes are about how SQL treats NULL.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A group that never enters your sample cannot tell you what it needs\". The second sentence gives the fact of the query on which the answer turns, that a user with no GitHub account has NULL in the GitHub columns. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a group that never enters the sample decides the channel of a cancellation survey, with no SQL in the problem.", "suggestedFix": "" }
+  ]
+}

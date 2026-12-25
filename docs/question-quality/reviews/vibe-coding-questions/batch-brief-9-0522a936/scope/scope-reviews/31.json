@@ -1,0 +1,100 @@
+{
+  "questionKey": "h007iW1B66i0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Spreadsheets that an AI agent generates, such as a loan calculation.",
+      "inEvidence": "Agents that build a spreadsheet model from a request: 18 agents on finance tasks, GPT models and ChatGPT.",
+      "standing": "match",
+      "explanation": "A loan sheet from an agent is one case of the finance and modeling spreadsheets that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent builds each sheet, and one sheet feeds each result into the next formula four times. The other three use formulas that do not depend on each other.",
+      "inEvidence": "The result degrades \"once the model chains more than a few calculations\" in a model built from a request.",
+      "standing": "match",
+      "explanation": "Loan is the only sheet with a chain, from C2 to C5. The claim does not give the number that \"more than a few\" means, so four steps sit near the limit. The question only needs the sheet that fits the condition best, and the others have no chain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The spreadsheets \"got worse\".",
+      "inEvidence": "The result \"degrades\" and falls short of professional modeling standards.",
+      "standing": "match",
+      "explanation": "Both speak of the quality of the finished spreadsheet, and the question names no narrower measure such as formula errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A longer chain of calculations goes with a worse result, while many rows alone do not mark a sheet as the risk.",
+      "inEvidence": "Quality goes down when the model chains more calculations.",
+      "standing": "match",
+      "explanation": "The direction is the same. The claim names chains and not row counts, so it supports none of the sheets with 900 or 90 filled rows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player has time to build one sheet in small, checked steps and gives that time to the chained one.",
+      "inEvidence": "The tests cover whole models built from a request. The claim does not report a test of a build in steps.",
+      "standing": "match",
+      "explanation": "The stepwise build is a premise of the setup, and the question does not say that the tests proved its benefit. The answer only uses the finding to locate the weakest one-request result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In tests\" the spreadsheets got worse, and the player chooses \"going by those tests\".",
+      "inEvidence": "A moderate grade, from one benchmark and two smaller evaluations.",
+      "standing": "match",
+      "explanation": "The question ties the choice to the tests and does not promise that the Loan sheet will be wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with GPT models on \"small problem statements and the Wall task\" and ChatGPT on \"spreadsheet modeling assessments\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Spreadsheets \"got worse once they chained more than a few calculations\".",
+      "inEvidence": "The result \"degrades once the model chains more than a few calculations\".",
+      "severity": "none",
+      "explanation": "The setup repeats the finding in the past tense as a test result, with almost the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The Loan sheet is the one to build with care.",
+      "inEvidence": "A pattern over many spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a priority \"going by those tests\". It does not state that this one sheet will fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agent spreadsheets \"got worse\" with longer chains.",
+      "inEvidence": "Quality degrades with longer chains.",
+      "severity": "none",
+      "explanation": "The words give a tendency toward lower quality, and not a fault in each chained spreadsheet.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No spreadsheet failed yet. The player plans the work before the agent starts.",
+      "inEvidence": "Scores over fixed spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The question asks where to spend time and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finding on agents in tests is used for one unnamed AI agent.",
+      "inEvidence": "18 agents in one benchmark, plus GPT models and ChatGPT in two other works.",
+      "severity": "none",
+      "explanation": "The evidence covers many agents, so an unnamed agent is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

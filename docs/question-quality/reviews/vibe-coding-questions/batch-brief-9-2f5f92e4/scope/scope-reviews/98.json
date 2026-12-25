@@ -1,0 +1,100 @@
+{
+  "questionKey": "jeQeV2HmEtqS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A novice developer who uses an AI assistant.",
+      "inEvidence": "20 novice developers and 16 developers, with GitHub Copilot.",
+      "standing": "match",
+      "explanation": "The developer in the setup belongs to the group of the 2025 controlled study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant leaves placeholder alt text and tells the developer to replace it.",
+      "inEvidence": "Manual steps that the assistant suggests, 'such as replacing placeholder alt text'.",
+      "standing": "match",
+      "explanation": "The setup uses the claim's own example. The lint rule is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the tag does after the skip: it passes the lint rule, ships, and a screen reader announces the placeholder.",
+      "inEvidence": "Whether developers ask for accessible code, and whether they do the suggested manual steps.",
+      "standing": "different",
+      "explanation": "The finding measured the skipped step, and the question makes that step a given. The answer needs a fact that the claim does not give, which is that screen readers announce the alt text of an image.",
+      "suggestedFix": "Ask for the studied behavior: 'What will the alt attribute most likely contain when this developer opens the pull request?', with the answer 'The placeholder text, unchanged'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Novices skip the step, so the placeholder stays.",
+      "inEvidence": "Developers 'skip the manual steps it suggests'.",
+      "standing": "match",
+      "explanation": "The behavior goes the same way in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'In a study, novices skipped manual steps like this one.'",
+      "inEvidence": "Small studies of 16 and 20 developers by one research group.",
+      "standing": "match",
+      "explanation": "The setup keeps the result with novices in one study. The small sample does not change an answer that starts from 'If this developer skips the step too'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The skip is conditional, 'If this developer skips the step too'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question does not say that the developer will skip the step, so the finding is not made stronger.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A skipped replacement leaves the placeholder in the tag.",
+      "inEvidence": "Developers skip such steps.",
+      "severity": "none",
+      "explanation": "The question does not turn an association from the studies into a cause. The effect on the tag is a technical fact outside the claim, which the outcome check covers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer, with the skip as an assumption.",
+      "inEvidence": "Behavior seen in small groups.",
+      "severity": "none",
+      "explanation": "The word 'If' prevents a prediction for this person from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'novices skipped manual steps like this one'",
+      "inEvidence": "Developers without accessibility training 'skip the manual steps'.",
+      "severity": "none",
+      "explanation": "The setup reports the study in the past tense and does not say that each novice always skips.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player follows one tag forward to its result.",
+      "inEvidence": "Studies of developer behavior, not system scores.",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference is used to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI assistant' and a novice developer.",
+      "inEvidence": "GitHub Copilot and novice developers.",
+      "severity": "none",
+      "explanation": "The group is the same. The assistant is unnamed, but the question draws no rule about all assistants from it.",
+      "suggestedFix": ""
+    }
+  ]
+}

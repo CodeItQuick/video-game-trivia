@@ -1,0 +1,51 @@
+{
+  "questionKey": "trKN8c5gEhBX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The browser computes the new stock from the value it loaded and sends the total. Which order of loads and saves in two tabs makes the stored total wrong?",
+  "inferredObjective": "The player can design a test that reveals a lost update between two clients.",
+  "inferredConcept": "Lost update: two read-modify-write cycles overlap and the later write erases the earlier one",
+  "givenInformation": [
+    "The form loads the stock count",
+    "The browser subtracts one",
+    "The save sends the new total",
+    "The test uses tabs A and B"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both tabs load the same count, for example 10, and both save 9. Two sales reduce the stock by one only.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "loads the stock count, subtracts one in the browser, and sends the new total on save"
+  ],
+  "assumedKnowledge": [
+    "A write that is based on an old read overwrites a write that happened in between"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The save sends an absolute total and not a change of minus one", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Only a save records a sale", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The server stores the total that it receives, with no version check", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A wrong count is an old number on the screen of a tab, not a wrong stored number", "answer": "A", "removedByText": true, "resolvedBy": "The setup describes the total that the save sends, so the stored count is the subject" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tab B still holds the count from before the save of A, so its save erases the first sale.", "assumptions": ["The server accepts the total of B"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sequence where a save uses a count that another save already replaced.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It performs two full sales in two tabs, which looks like a complete test of the feature.", "assumptions": ["Two sales alone reveal the error"], "contradictsScenario": true, "standing": "wrong", "reason": "B loads after A saved, so B subtracts from the current count and the result is correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both tabs are open together and B saves a count that it loaded early.", "assumptions": ["The early count of B is out of date"], "contradictsScenario": true, "standing": "wrong", "reason": "A never saves, so the count that B loaded is still current when B saves.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both tabs load first and A saves while B holds an old count.", "assumptions": ["B writes its old count"], "contradictsScenario": true, "standing": "wrong", "reason": "B reloads and never saves, so the old count is never sent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Whether a save sends a total that is based on an outdated load, which follows from the described save", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

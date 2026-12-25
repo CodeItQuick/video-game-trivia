@@ -1,0 +1,7 @@
+{
+  "questionKey": "FsFWdwv7845P",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose an observation for which two suspected causes predict different results. The reviewer names the case, React memory against sessionStorage, and the written objective states the same skill in general words. The text tests it, because only the full reload gives a different cart for each suspect. The player selects a test to report, which fits practical-application.",
+  "flags": []
+}

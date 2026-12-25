@@ -1,0 +1,104 @@
+{
+  "questionKey": "PfruopkX1vOn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The page shows an old address after each reload, but a label from the database has the new one. What does that say about where the change went and what the page reads?",
+  "inferredObjective": "The player separates a failed write from a stale read by a comparison of the page with the database.",
+  "inferredConcept": "A stale read, such as a cache or a second copy, is different from a failed write",
+  "givenInformation": [
+    "The page shows the new address after the edit",
+    "The first reload shows the old address",
+    "An hour later a label from the app database has the new address",
+    "A second reload still shows the old address"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The label proves that the database holds the new address. The page still shows the old one after that, so the page does not read the current value of the database.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "the office prints a label from the app database. It has the new address.",
+    "She reloads again, and the page still shows the old one."
+  ],
+  "assumedKnowledge": [
+    "A page can read from a cache or a copy and not from the database"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The label shows the content of the app database",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody else changed the address in the database",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The save was slow and finished between the first reload and the label",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The second reload comes after the label and still shows the old address"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The database has the new value and the page repeatedly shows the old one, so the page has a different source, such as a cache.",
+      "assumptions": [
+        "The label comes from the database"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the label and both reloads.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A value that disappears on reload usually lived only in the browser.",
+      "assumptions": [
+        "The page reads the stored value on reload"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The label from the database has the new address, so the app stored it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A page that loads old data can send it back and overwrite the new value.",
+      "assumptions": [
+        "A reload writes to the database"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The label came after the first reload and still had the new address, so that reload overwrote nothing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A delayed write explains an old value at the first reload and a new value on the label.",
+      "assumptions": [
+        "The page reads the database"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A late write does not explain the old address at the second reload, after the label.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

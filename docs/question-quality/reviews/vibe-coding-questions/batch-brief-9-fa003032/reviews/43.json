@@ -1,0 +1,134 @@
+{
+  "questionKey": "2xz/hhVOjSU9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four generated SQL changes to an invoices table pass their tests, and one gets a second review. Which one does the most damage if it is wrong?",
+  "inferredObjective": "The player can read SQL changes and find the one that destroys existing data, so that a mistake is hard to undo.",
+  "inferredConcept": "Spend review effort where a mistake is irreversible: a change that overwrites source data costs more than an additive change that can be dropped.",
+  "givenInformation": [
+    "One of four generated database changes gets another check.",
+    "All four pass their tests.",
+    "The first change creates a view of invoices past the due date.",
+    "The second change overwrites total in every row with subtotal + tax.",
+    "The third change adds a column and fills it from total.",
+    "The fourth change creates an index on due_date.",
+    "The criterion is the cost of a fault."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The UPDATE has no WHERE clause and replaces the stored total of every invoice. If the formula misses a discount or meets a NULL, the old amounts are gone. The other three add an object that can be dropped or computed again.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "UPDATE invoices SET total = subtotal + tax;",
+    "judged by the cost of a fault"
+  ],
+  "assumedKnowledge": [
+    "An UPDATE without WHERE changes every row and keeps no old value.",
+    "A view and an index hold no source data and can be dropped.",
+    "A new derived column leaves its source column intact."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The extra check goes to the change whose fault costs the most.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "judged by the cost of a fault"
+    },
+    {
+      "text": "An overwritten column is harder to recover than a dropped view, index or derived column, also when a backup exists.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The check goes to the change that is most likely to contain a mistake, such as the conversion with ROUND into an INT column.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words \"judged by the cost of a fault\" set cost, not probability, as the criterion."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It also updates every row, it handles money, and rounding or the INT range can produce wrong cents that other code then uses.",
+      "assumptions": ["Other code already charges customers from total_cents before anyone sees the fault."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The column is new and total stays intact, so the team can compute the cents again.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The build of an index can block writes on a large production table.",
+      "assumptions": ["The table is large and busy, and the build takes a lock."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The effect is temporary, the index can be dropped, and no invoice value changes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The view has no filter for paid invoices, so it can list paid invoices as overdue and trigger wrong reminders.",
+      "assumptions": ["A process sends reminders straight from the view."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong view is corrected with a new definition, and the stored invoices are not touched.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It replaces the stored amount of every invoice in place, so a wrong formula destroys financial records.",
+      "assumptions": ["The old totals are not kept in another column."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that overwrites existing data, so its fault is the hardest to reverse.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "judged by the cost of a fault",
+      "decidedBy": "The damage of a mistake and the work to undo it, which the SQL shows.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "A literature review found the least evidence on vibe-coded software for data-intensive production code.",
+      "reason": "It gives a motive for the check, but the SQL and the criterion decide which change gets it."
+    }
+  ],
+  "unclearPhrases": [
+    {
+      "quote": "Which change gets the extra check, judged by the cost of a fault?",
+      "developerSays": "Which change do you review again, if you go by the damage a bug would do?"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A literature review found the least evidence on vibe-coded software for data-intensive production code.\" does not help to choose between the four changes. The player drops it at once.",
+      "recommendation": "Delete the sentence and start with \"You have one of these generated database changes checked again.\""
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The clause \"judged by the cost of a fault\" is stiff and hangs at the end, although it holds the criterion.",
+      "recommendation": "Ask \"Which change do you review again, if you go by the damage a bug would do?\""
+    }
+  ],
+  "verdict": "keep"
+}

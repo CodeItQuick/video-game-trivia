@@ -1,0 +1,2380 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "4UhnWRYO+zZT",
+      "setup": "An agent generated this booking handler. The database allows one row per slot.\n```javascript\nasync function book(slot) {\n  await fetch('/api/bookings', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ slot }),\n  });\n  showToast('Booked!');\n}\n```\nYou book slots 9, 9 and 10. Three toasts appear, but only two rows.",
+      "question": "Why did the repeated booking show a toast but add no row?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The toast appeared before the server sent its response"
+        },
+        {
+          "label": "B",
+          "text": "The browser answered the second POST request from its cache"
+        },
+        {
+          "label": "C",
+          "text": "The API returned an error status that the code ignored"
+        },
+        {
+          "label": "D",
+          "text": "The fetch call threw an error that no catch block handled"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why one confirmed write is missing when the writes before and after it arrived.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "fetch resolves for an HTTP error status and rejects only when the request itself fails",
+          "await pauses the function, and a rejected promise stops it",
+          "a database refuses a row that breaks a unique constraint",
+          "a browser does not answer a repeated POST from its cache"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that fetch resolves on an HTTP error status, so code that does not check the response reports a false success.",
+        "inferredConcept": "A completed request is not a successful request: check the result before you report success",
+        "selectedReason": "The unique rule rejects the second row for slot 9, so the API answers with an error status. fetch resolves for such a status, and the code never reads response.ok, so the toast still appears.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The database allows one row per slot.",
+          "await fetch('/api/bookings', {",
+          "Three toasts appear, but only two rows."
+        ],
+        "assumedKnowledge": [
+          "fetch rejects only when no response arrives, and resolves for 4xx and 5xx statuses",
+          "A rejected await stops the function before the next statement"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "trKN8c5gEhBX",
+      "setup": "An agent generated an inventory app. The sale form loads the stock count, subtracts one in the browser, and sends the new total on save. You test it in browser tabs A and B.",
+      "question": "Which sequence is most likely to expose a wrong stock count?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Load A, load B, save A, save B"
+        },
+        {
+          "label": "B",
+          "text": "Load A, save A, load B, save B"
+        },
+        {
+          "label": "C",
+          "text": "Load A, load B, reload A, save B"
+        },
+        {
+          "label": "D",
+          "text": "Load A, load B, save A, reload B"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test sequence that shows if two open pages can change one stored count without a lost update.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a lost update: two clients read one value, and the later write replaces the earlier one",
+          "a loaded page keeps its old value until it loads again"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a test that reveals a lost update between two clients.",
+        "inferredConcept": "Lost update: two read-modify-write cycles overlap and the later write erases the earlier one",
+        "selectedReason": "Both tabs load the same count, for example 10, and both save 9. Two sales reduce the stock by one only.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "loads the stock count, subtracts one in the browser, and sends the new total on save"
+        ],
+        "assumedKnowledge": [
+          "A write that is based on an old read overwrites a write that happened in between"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "H/nbalkA8j7g",
+      "setup": "You changed a store address ten minutes ago. A query in your database client returns the new address, but each page reload gets the old one:\n```log\nGET /api/stores/7\n\nHTTP/1.1 200 OK\nCache-Control: public, max-age=86400\nAge: 5400\n\n{\"address\":\"12 Oak Street\"}\n```",
+      "question": "Why does the page still show the old address?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The save is in a transaction that has not committed yet"
+        },
+        {
+          "label": "B",
+          "text": "The API reads from a database replica that lags behind"
+        },
+        {
+          "label": "C",
+          "text": "The page still holds the old address in its component state"
+        },
+        {
+          "label": "D",
+          "text": "A shared cache returns a response from before the save"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a page that does not get the stored data, although the save worked.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "the Age header gives the seconds that a response spent in a shared cache",
+          "other database sessions do not see an uncommitted change",
+          "a page reload clears the component state"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read the Age and Cache-Control headers and locate stale data in a shared HTTP cache.",
+        "inferredConcept": "Compare the age of a cached copy with the time of the change to find a stale layer",
+        "selectedReason": "Age: 5400 means that a cache held the response for 90 minutes. The change is ten minutes old, so the copy is from before the change and stays valid for a day.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "You changed a store address ten minutes ago.",
+          "Cache-Control: public, max-age=86400",
+          "Age: 5400"
+        ],
+        "assumedKnowledge": [
+          "The Age header gives the seconds since the origin server generated or validated the response",
+          "A shared cache such as a CDN adds the Age header",
+          "public permits a shared cache to store the response"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "/BQTUAvmawFn",
+      "setup": "An AI tool wrote two candidate queries for the net value of each order:\n```sql\n-- Query A\nSELECT o.id, o.total - r.amount\nFROM orders o\nJOIN refunds r ON r.order_id = o.id;\n-- Query B\nSELECT o.id,\n  o.total - COALESCE(r.amount, 0)\nFROM orders o\nLEFT JOIN refunds r\n  ON r.order_id = o.id;\n```\nAn order has at most one refund. A finance export lists the correct net values.",
+      "question": "Which test best shows which query is correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An order with a partial refund, compared with the export"
+        },
+        {
+          "label": "B",
+          "text": "An order with no refund, reviewed by the AI tool"
+        },
+        {
+          "label": "C",
+          "text": "An order with a full refund, compared with the export"
+        },
+        {
+          "label": "D",
+          "text": "An order with no refund, compared with the export"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a known case that separates two candidate queries.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an inner join drops a row with no match, and a left join keeps it",
+          "COALESCE replaces NULL with the given value",
+          "an AI tool can confirm its own mistake"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the input where two queries differ and check it against a trusted source.",
+        "inferredConcept": "A discriminating test uses an input where the candidates disagree and an independent expected result",
+        "selectedReason": "The queries differ only for an order with no refund: A drops the order and B returns its full total. The export gives the correct value to compare with.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "JOIN refunds r ON r.order_id = o.id;",
+          "LEFT JOIN refunds r",
+          "A finance export lists the correct net values."
+        ],
+        "assumedKnowledge": [
+          "An inner join drops a row with no match",
+          "A left join keeps it with NULL, and COALESCE turns the NULL into 0"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "hGubibXEGw+s",
+      "setup": "A generated Express app gets its second tenant. Every row now has a `tenant_id`, and you add this middleware:\n```javascript\napp.use((req, res, next) => {\n  const { tenantId } = req.user;\n  req.db = scopeTo(db, tenantId);\n  next();\n});\n```\n`scopeTo` filters each query by tenant. All routes now use `req.db`, and nothing else changed.",
+      "question": "What can still mix the rows of both tenants?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two requests that arrive at the same moment"
+        },
+        {
+          "label": "B",
+          "text": "A cron script that queries open invoices"
+        },
+        {
+          "label": "C",
+          "text": "An export route that streams a CSV file"
+        },
+        {
+          "label": "D",
+          "text": "A copied link that the other tenant opens"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the code paths that a request-level tenant filter covers from the path that it does not reach.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "Express middleware runs only for HTTP requests",
+          "a cron script runs outside the request cycle of the web server",
+          "each request has its own req object",
+          "req.user is the user who sends the request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a code path that bypasses protection in request middleware.",
+        "inferredConcept": "A control protects only the entry points that pass through it",
+        "selectedReason": "A cron script runs with no HTTP request, so the middleware never runs for it. It still queries with the unfiltered handle and gets the invoices of both tenants.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "app.use((req, res, next) => {",
+          "All routes now use `req.db`, and nothing else changed."
+        ],
+        "assumedKnowledge": [
+          "Express middleware runs only for HTTP requests",
+          "A cron script runs outside the request cycle",
+          "Each request has its own req object"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "rfCE2NVk/yFk",
+      "setup": "Your calendar shows the correct local time for every event, but lists some under the previous day. At UTC+4, this affects only events from 20:00 to midnight UTC. At UTC+2, the range starts at 22:00 UTC.",
+      "question": "Which bug in the code explains both ranges?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It ignores daylight saving time in the UTC offset"
+        },
+        {
+          "label": "B",
+          "text": "It hardcodes an evening hour as the cutoff"
+        },
+        {
+          "label": "C",
+          "text": "It subtracts the UTC offset instead of adding it"
+        },
+        {
+          "label": "D",
+          "text": "It groups timestamps by their UTC date"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a wrong day from the point where the fault starts for two groups of users.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "local time at UTC+4 is the UTC time plus four hours",
+          "the local date and the UTC date of one timestamp can differ",
+          "daylight saving time usually moves the clock by one hour"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can derive a date-grouping error from the hours that it affects in two time zones.",
+        "inferredConcept": "A calendar day depends on the time zone, so group by the local date and not by the UTC date",
+        "selectedReason": "At UTC+4 the local day begins at 20:00 UTC, and at UTC+2 it begins at 22:00 UTC. From that hour to midnight UTC, the UTC date is one day behind the local date, which is the described error.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "shows the correct local time for every event",
+          "this affects only events from 20:00 to midnight UTC",
+          "At UTC+2, the range starts at 22:00 UTC."
+        ],
+        "assumedKnowledge": [
+          "Local time is UTC plus the offset, so the local date changes before the UTC date in zones east of UTC"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "zkxuWv8TZMtY",
+      "setup": "You prompt an AI tool twice with \"Show the average review score for each product.\" You get two queries:\n```sql\n-- First answer\nSELECT product_id, AVG(score)\nFROM reviews\nGROUP BY product_id;\n\n-- Second answer\nSELECT product_id,\n  AVG(COALESCE(score, 0))\nFROM reviews\nGROUP BY product_id;\n```\nOn the same data, some averages differ.",
+      "question": "Which gap in your prompt explains the different averages?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How to count a review without a score"
+        },
+        {
+          "label": "B",
+          "text": "How to count a review with a score of zero"
+        },
+        {
+          "label": "C",
+          "text": "What to show for a product without reviews"
+        },
+        {
+          "label": "D",
+          "text": "How to round an average of whole numbers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a difference between two generated queries as a rule that the prompt leaves out.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "AVG skips NULL values in SQL",
+          "COALESCE(score, 0) returns 0 when the score is NULL, and otherwise returns the score",
+          "GROUP BY returns a group only for values that have a row"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace different query results to the handling of NULL and to the missing rule in the prompt.",
+        "inferredConcept": "Missing values need an explicit rule: leave them out of an aggregate or count them as zero",
+        "selectedReason": "AVG skips NULL, but the second query counts a NULL as 0. The averages differ only for products that have a review with no score, and the prompt gives no rule for such a review.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "SELECT product_id, AVG(score)",
+          "AVG(COALESCE(score, 0))"
+        ],
+        "assumedKnowledge": [
+          "AVG ignores NULL values",
+          "COALESCE(score, 0) returns 0 when score is NULL"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "/qKVsKPzi4Bi",
+      "setup": "A generated contact form lost every message for a week. This was its handler:\n```javascript\napp.post('/contact', async (req, res) => {\n  try {\n    await mailer.sendMail(toMail(req.body));\n  } catch (error) {\n    console.error(error);\n  }\n  res.json({ ok: true });\n});\n```\nThe agent replaced the expired SMTP password and rewrote the handler.",
+      "question": "Which test fails if the new handler still hides a lost message?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Stub sendMail to reject, and expect a logged error"
+        },
+        {
+          "label": "B",
+          "text": "Stub sendMail to resolve, and expect a success response"
+        },
+        {
+          "label": "C",
+          "text": "Stub sendMail to reject, and expect an error response"
+        },
+        {
+          "label": "D",
+          "text": "Use the new password, and expect a delivered message"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test that makes a hidden failure happen again after a repair.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a catch block that does not rethrow or return lets the code after it run",
+          "a stub can make a dependency succeed or fail on purpose",
+          "a mail server accepts a send again when the password is correct"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a regression test that forces the failure and checks the response that the caller sees.",
+        "inferredConcept": "A regression test must trigger the failure and assert the behavior that was wrong",
+        "selectedReason": "A handler that swallows the rejection returns ok, so an expected error response makes the test fail. The other tests pass with the swallowed error.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "console.error(error);",
+          "res.json({ ok: true });",
+          "still hides a lost message"
+        ],
+        "assumedKnowledge": [
+          "A rejected promise under await goes to the catch block",
+          "A stub forces the failure without a real mail server"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "q5JASuQQDjL2",
+      "setup": "You clone a generated Node app on a new laptop, run \"npm ci\", and it starts. In Docker, the same commit uses \"npm ci --omit=dev\". The install succeeds, but the app cannot find the module dayjs.",
+      "question": "Why does only the Docker image lack dayjs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The Node version in the image is too old for dayjs"
+        },
+        {
+          "label": "B",
+          "text": "Both package.json and the lockfile leave out dayjs"
+        },
+        {
+          "label": "C",
+          "text": "The lockfile pins a dayjs version that npm has removed"
+        },
+        {
+          "label": "D",
+          "text": "The agent listed dayjs as a development dependency"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a missing package from what differs between two installs of the same commit.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "npm ci installs what the lockfile lists, and --omit=dev skips the devDependencies",
+          "npm stops with an error when it cannot download a pinned version",
+          "a package that does not support the Node version is still installed or stops the install"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a missing module in a production install to a runtime package in devDependencies.",
+        "inferredConcept": "A package that runtime code imports must be a production dependency",
+        "selectedReason": "The flag is the relevant difference. It skips devDependencies, so a dayjs entry there is installed on the laptop and left out of the image.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "npm ci --omit=dev",
+          "on a new laptop",
+          "The install succeeds"
+        ],
+        "assumedKnowledge": [
+          "--omit=dev skips the packages in devDependencies",
+          "npm ci installs exactly what the lockfile lists"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "APaOWpbjIwI8",
+      "setup": "A generated pandas function averages CPU samples, and some samples are missing. You call it with two small lists:\n```python\n>>> print(average_cpu([10, None, 40]))\n20.0\n>>> print(average_cpu([40, None, 10]))\n30.0\n```",
+      "question": "How does the function handle a missing sample?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It replaces the gap with fillna(0)"
+        },
+        {
+          "label": "B",
+          "text": "It fills the gap with ffill()"
+        },
+        {
+          "label": "C",
+          "text": "It fills the gap with bfill()"
+        },
+        {
+          "label": "D",
+          "text": "It removes the gap with dropna()"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose how a generated function treats a missing value from two inputs that you can work out by hand.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "ffill() repeats the previous value, and bfill() copies the next value",
+          "fillna(0) puts a zero in the gap, and dropna() removes the gap",
+          "how to calculate an average"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can infer the treatment of missing data from small probe inputs and knows what four pandas methods do.",
+        "inferredConcept": "Probe hidden behavior with small inputs that give a different output for each candidate",
+        "selectedReason": "ffill copies the previous value: 10, 10, 40 averages 20, and 40, 40, 10 averages 30. Both outputs match, and no other method gives them.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "average_cpu([10, None, 40])",
+          "20.0",
+          "average_cpu([40, None, 10])",
+          "30.0"
+        ],
+        "assumedKnowledge": [
+          "ffill copies the last known value forward and bfill copies the next value back",
+          "dropna removes missing values and fillna(0) puts zero in their place"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "mtmKsXp+nHN/",
+      "setup": "A generated HTTP client must retry every 5xx response and no 4xx response. The client retries each status code at or above one cutoff, which you cannot see. Your tests with 404 and 503 pass.",
+      "question": "Which two stubbed status codes prove that the cutoff is right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "499 and 501"
+        },
+        {
+          "label": "B",
+          "text": "500 and 501"
+        },
+        {
+          "label": "C",
+          "text": "400 and 500"
+        },
+        {
+          "label": "D",
+          "text": "499 and 500"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the two inputs that prove where a rule starts.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the 4xx codes are 400 to 499, and the 5xx codes are 500 to 599",
+          "a stub can return any status code",
+          "a comparison can be off by one or more in both directions"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose the two adjacent boundary values that fix a threshold exactly.",
+        "inferredConcept": "Boundary value analysis",
+        "selectedReason": "No retry at 499 puts the cutoff above 499. A retry at 500 puts it at 500 or lower. Only 500 is left.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "must retry every 5xx response and no 4xx response",
+          "retries each status code at or above one cutoff"
+        ],
+        "assumedKnowledge": [
+          "Status codes are integers, and 4xx means 400 to 499 and 5xx means 500 to 599",
+          "A threshold is fixed by the values directly on each side of it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "FqzLQSsvEhXp",
+      "setup": "You add response times to your bug report for the AI. Both endpoints use the same server and database, and the times are stable across runs:\n```log\nGET /routes?parcels=20   0.2s\nGET /routes?parcels=100  8.1s\nGET /orders?limit=20     0.2s\nGET /orders?limit=100    0.2s\n```",
+      "question": "Which cause do these times let the AI rule out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An N+1 query, because /routes handles 20 parcels quickly"
+        },
+        {
+          "label": "B",
+          "text": "An overloaded server, because /orders stays fast"
+        },
+        {
+          "label": "C",
+          "text": "A slow algorithm, because 100 parcels is a small input"
+        },
+        {
+          "label": "D",
+          "text": "A slow query, because /orders uses the same database"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the slow and the fast cases of a report as a limit on the possible causes.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "an N+1 query runs one extra query for each row, so its cost grows with the rows",
+          "an overloaded server slows down all of its endpoints",
+          "one slow query does not make each other query on the database slow",
+          "the time of some algorithms grows much faster than the input"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use a control measurement to exclude a shared cause, and can see which causes the data leaves open.",
+        "inferredConcept": "A healthy component on shared infrastructure excludes a fault that would affect everything on it",
+        "selectedReason": "An overloaded server slows all endpoints on it. /orders stays at 0.2s, and the times are stable, so general overload does not explain the 8.1s.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "Both endpoints use the same server and database",
+          "the times are stable across runs",
+          "GET /orders?limit=100    0.2s"
+        ],
+        "assumedKnowledge": [
+          "Overload affects all requests on a server",
+          "N+1 queries and superlinear algorithms are quick at small sizes and slow at larger ones",
+          "One slow query does not need the whole database to be slow"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "YoOyzvj0uJEN",
+      "setup": "A report request returns a 504 after 30 seconds. The AI raised the timeout in the browser client, app server and database to 120 seconds. All three settings are live, but the 504 still arrives after exactly 30 seconds.",
+      "question": "Which cause fits a cutoff that none of the fixes moved?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app server crashes while it builds the report"
+        },
+        {
+          "label": "B",
+          "text": "The database query needs more than 120 seconds"
+        },
+        {
+          "label": "C",
+          "text": "A proxy in front of the app times out"
+        },
+        {
+          "label": "D",
+          "text": "The browser client aborts the request too early"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault from the one symptom that did not change through several fixes.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a proxy or gateway sends a 504 when the server behind it does not answer in time",
+          "a client that aborts a request does not receive a status code",
+          "a proxy has its own timeout setting"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can conclude from an unchanged cutoff and the 504 status that another component in the request path sets the limit.",
+        "inferredConcept": "If a change to each known limit has no effect, the active limit is in a layer that nobody changed",
+        "selectedReason": "A 504 comes from a gateway or proxy that waited too long for its upstream. The fixed 30 seconds is a configured limit, and no fix touched a proxy.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "504",
+          "in the browser client, app server and database to 120 seconds",
+          "All three settings are live",
+          "exactly 30 seconds"
+        ],
+        "assumedKnowledge": [
+          "A 504 is a Gateway Timeout that a proxy or load balancer returns",
+          "A proxy has its own upstream timeout"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 25,
+      "questionKey": "1FFjX3zTth1R",
+      "setup": "A generated Java service must run for a week with a 1 GB heap. You soak-test it under constant load:\n```log\nhour=10 heap_after_full_gc=310MB errors=0\nhour=30 heap_after_full_gc=530MB errors=0\nhour=50 heap_after_full_gc=750MB errors=0\n```",
+      "question": "What does this log suggest about the full week?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stays up, because 50 hours show no errors"
+        },
+        {
+          "label": "B",
+          "text": "It stays up, because garbage collection frees memory near the limit"
+        },
+        {
+          "label": "C",
+          "text": "It runs out of memory, because 1 GB never fit this load"
+        },
+        {
+          "label": "D",
+          "text": "It runs out of memory, because live objects keep accumulating"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret what a 50-hour soak test supports about a service that must run for a week.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "memory that remains after a full garbage collection is still referenced",
+          "a Java service fails when its live objects fill the heap"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize a memory leak from the heap that remains after full collections, and can project it to the required run time.",
+        "inferredConcept": "Steady growth of retained memory under constant load is a leak that ends in exhaustion",
+        "selectedReason": "Memory that remains after a full GC is reachable. It grows by 220 MB per 20 hours, so it reaches 1 GB near hour 75, long before hour 168.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "constant load",
+          "heap_after_full_gc=310MB",
+          "heap_after_full_gc=530MB",
+          "heap_after_full_gc=750MB",
+          "1 GB heap"
+        ],
+        "assumedKnowledge": [
+          "A full GC removes unreachable objects, so the remaining heap is approximately the live objects",
+          "Live objects that grow under constant load indicate a leak"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 26,
+      "questionKey": "2kcZJKOmzqq8",
+      "setup": "A worker runs this code for each sale:\n```javascript\nconst { stock } = await getItem(id);\nawait setStock(id, stock - quantity);\n```\nWith one worker, the stock was always right. You add a second worker for the same number of sales, and the stock is sometimes too high.",
+      "question": "Which fault makes the stock too high?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One worker overwrites the other's update"
+        },
+        {
+          "label": "B",
+          "text": "Some `setStock` calls time out under the extra load"
+        },
+        {
+          "label": "C",
+          "text": "The code miscounts sales with several items"
+        },
+        {
+          "label": "D",
+          "text": "A retry runs the code twice for one sale"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a lost update that appears only when two workers change the same value.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "two workers can interleave between a read and a write",
+          "a write replaces the value that was saved before it",
+          "a retry can run the same code again"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a lost update in a read-modify-write sequence and can connect it to the direction of the error.",
+        "inferredConcept": "Lost update from a read-modify-write sequence that is not atomic",
+        "selectedReason": "Both workers can read the same stock. The later write then replaces the earlier one, so one sale is not subtracted and the stock is too high.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "const { stock } = await getItem(id);",
+          "await setStock(id, stock - quantity);",
+          "With one worker, the stock was always right",
+          "sometimes too high"
+        ],
+        "assumedKnowledge": [
+          "Two workers can interleave between the read and the write",
+          "A write of an absolute value discards a change made after the read"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 28,
+      "questionKey": "CIBPbFf25dvi",
+      "setup": "A generated admin page fetches the whole `audit_log` table and filters it by account in the browser. The table grows by a million rows a year. Support needs entries from any year and from seconds ago.",
+      "question": "Which change keeps the page fast and still serves support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cache the full table in Redis and refresh it nightly"
+        },
+        {
+          "label": "B",
+          "text": "Fetch the last 30 days and archive older rows offline"
+        },
+        {
+          "label": "C",
+          "text": "Compress the response and virtualize the list"
+        },
+        {
+          "label": "D",
+          "text": "Filter by account in an indexed query and paginate"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a change that keeps a page fast while its table grows for years.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an index lets the database find matching rows without a scan of the table",
+          "pagination limits the rows in each response",
+          "compression and list virtualization do not reduce the number of rows that the browser receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can move a filter to the database with an index and pages, and can reject optimizations that break data age or freshness needs.",
+        "inferredConcept": "Fetch only the needed rows at the source, so that the cost does not grow with the table",
+        "selectedReason": "The database returns one page of rows for one account through an index, so the table size matters little. The query reads live data from all years.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "fetches the whole `audit_log` table and filters it by account in the browser",
+          "grows by a million rows a year",
+          "from any year and from seconds ago"
+        ],
+        "assumedKnowledge": [
+          "An index makes a filter fast on a large table",
+          "Pagination limits the size of each response",
+          "Compression and list virtualization do not remove the full table read"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "LO24SAu+gLiY",
+      "setup": "An AI agent wrote a report that sums all order amounts. The total is higher than in the `orders` table, which has 240 rows. You add a log line after each step:\n```log\nload orders: 240 rows\nload customers: 80 rows\norders LEFT JOIN customers\n  ON email: 252 rows\nsum amounts: done\n```",
+      "question": "Which fault do these row counts point to?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The join matches some orders to several customers"
+        },
+        {
+          "label": "B",
+          "text": "The sum includes orders that have no customer"
+        },
+        {
+          "label": "C",
+          "text": "The join adds customers who have no orders"
+        },
+        {
+          "label": "D",
+          "text": "The load step reads some orders twice"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which step of a report is wrong from the results between the steps.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a left join keeps each row of the left table, and repeats it for each match in the right table",
+          "a left join does not add unmatched rows of the right table"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use row counts after each step to find a join that duplicates rows and so inflates a sum.",
+        "inferredConcept": "Join fan-out: a join key that is not unique on the other side multiplies rows",
+        "selectedReason": "A left join returns each order one time if it has zero or one match. More than 240 rows means that some orders match two or more customers with the same email, and their amounts are added again.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "load orders: 240 rows",
+          "orders LEFT JOIN customers",
+          "ON email: 252 rows",
+          "The total is higher"
+        ],
+        "assumedKnowledge": [
+          "A LEFT JOIN keeps each left row and repeats it for each match",
+          "Unmatched right rows do not appear in a LEFT JOIN"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 30,
+      "questionKey": "6mm4UqSj5tw1",
+      "setup": "Rentals cost $10 an hour, but `rentalPrice` has a bug and bills one extra hour. `receiptTotal` adds a $5 fee to the price that it receives. An AI agent wrote this test:\n```typescript\ntest(\"receipt for 2 hours\", () => {\n  const price = rentalPrice(2);\n  const total = receiptTotal(price);\n  expect(total).toBe(price + 5);\n});\n```",
+      "question": "What happens when you run this receipt test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It passes, with 25 on both sides"
+        },
+        {
+          "label": "B",
+          "text": "It fails, with 35 expected and 45 received"
+        },
+        {
+          "label": "C",
+          "text": "It fails, with 25 expected and 35 received"
+        },
+        {
+          "label": "D",
+          "text": "It passes, with 35 on both sides"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the result of a test that takes its expected value from an unchecked earlier part.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "an assertion compares the received value with the expected value",
+          "a variable keeps the value that the function returned, also when that value is wrong"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can follow a test whose expected value comes from faulty code, and can see that the bug stays hidden.",
+        "inferredConcept": "An expected value derived from the code under test hides the errors of that code",
+        "selectedReason": "rentalPrice(2) returns 30 because of the extra hour. receiptTotal(30) returns 35, and the expected value is 30 + 5 = 35, so the test passes.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "bills one extra hour",
+          "const price = rentalPrice(2);",
+          "expect(total).toBe(price + 5);"
+        ],
+        "assumedKnowledge": [
+          "toBe compares the received value with the expected value",
+          "The variable price holds the faulty result, and both sides use it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 32,
+      "questionKey": "310SsRAntZdM",
+      "setup": "An agent packaged your Python CLI as a wheel for new users. The CLI loads every module and template at startup. Your dev image and your teammate's laptop already have all dependencies.",
+      "question": "Which single install best shows whether the CLI starts for a new user?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The wheel, in your dev image"
+        },
+        {
+          "label": "B",
+          "text": "An editable install, in a plain Python image"
+        },
+        {
+          "label": "C",
+          "text": "The wheel, in your teammate's global Python"
+        },
+        {
+          "label": "D",
+          "text": "The wheel, in a plain Python image"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the last check that uses both the exact artifact and the clean environment of the user.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a wheel can lack a data file or a declared dependency that the project needs",
+          "an editable install loads the files from the repository",
+          "packages that an environment already has can hide a dependency that nobody declared"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player tests the shipped artifact in an environment without leftover dependencies, and knows that an editable install does not test the package contents.",
+        "inferredConcept": "Test the real release artifact in a clean environment",
+        "selectedReason": "The wheel in a plain image shows both faults: a dependency that the metadata does not declare, and a module or template that is absent from the wheel.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The CLI loads every module and template at startup.",
+          "Your dev image and your teammate's laptop already have all dependencies."
+        ],
+        "assumedKnowledge": [
+          "An editable install reads the source tree, so files that the wheel lacks are still found",
+          "Installed dependencies hide a missing declaration in the package metadata"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 33,
+      "questionKey": "Zl2yuskAu3qy",
+      "setup": "An agent wrote this Compose file. On your laptop, db is always running.\n```yaml\nservices:\n  app:\n    build: .\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    env_file: db.env\n```\nOn a new machine, \"docker compose up\" ends with the app unable to connect to Postgres. The same command works on the second try.",
+      "question": "Which fault did your laptop hide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compose starts app before db, because app comes first"
+        },
+        {
+          "label": "B",
+          "text": "Compose starts app while the Postgres image still downloads"
+        },
+        {
+          "label": "C",
+          "text": "The app starts before Postgres accepts connections"
+        },
+        {
+          "label": "D",
+          "text": "The app uses a hostname that only your laptop resolves"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a start that fails on a new machine because a service was already running on the old one.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "the short form of depends_on sets the start order and does not wait until the service is ready",
+          "a database needs some time after its start before it accepts connections",
+          "Compose pulls the images before it starts the containers"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the short form of depends_on waits for the container to start, and not for the database to be ready.",
+        "inferredConcept": "A started process is not yet a ready service",
+        "selectedReason": "The short depends_on only orders the container starts. Postgres needs time to initialize an empty data directory, so the app connects too early. On the second try the database is already initialized or running.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "On your laptop, db is always running.",
+          "The same command works on the second try."
+        ],
+        "assumedKnowledge": [
+          "The short form of depends_on waits for the start of a container and not for its health",
+          "Compose pulls the images before it starts the containers",
+          "Postgres initializes its data directory on the first start"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "u3YD66fE2opY",
+      "setup": "Your generated shop reads its key with process.env.PAY_KEY || 'mock', where 'mock' selects a fake gateway that approves every card. Your key is in .env, which git ignores. A client deploys a fresh clone, and the README never mentions the key.",
+      "question": "What happens at the client's first checkout?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app confirms the order, and you get the money"
+        },
+        {
+          "label": "B",
+          "text": "The payment provider rejects the card as unauthorized"
+        },
+        {
+          "label": "C",
+          "text": "The app confirms the order, and nobody gets paid"
+        },
+        {
+          "label": "D",
+          "text": "The app crashes because the payment key is undefined"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what an app does for a client when a setting is missing and the code has a fallback.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a clone does not contain a file that git ignores",
+          "an environment variable that nobody set is undefined, and || then gives the value on its right",
+          "a fake gateway moves no money"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player traces a missing environment variable through a fallback value and sees that the shop fails silently.",
+        "inferredConcept": "A silent default for missing configuration hides a failure that must stop the program",
+        "selectedReason": "The clone has no .env, so the expression gives 'mock'. The fake gateway approves the card with no charge, and the shop confirms an unpaid order.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "process.env.PAY_KEY || 'mock'",
+          "a fake gateway that approves every card",
+          "Your key is in .env, which git ignores."
+        ],
+        "assumedKnowledge": [
+          "A file that git ignores is absent from a clone",
+          "The || operator gives the right side when the left side is undefined"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 35,
+      "questionKey": "fSenvOricD6S",
+      "setup": "An AI agent generated a gallery of 20 product photos. Your accessibility test runs this loop:\n```javascript\nconst images = document.querySelectorAll('img');\nfor (const img of images) {\n  const alt = img.getAttribute('alt');\n  expect(alt).toBeTruthy();\n  expect(alt).not.toBe('image');\n}\n```",
+      "question": "Which gallery passes this test but still fails screen reader users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only the last photo has the alt text \"image\""
+        },
+        {
+          "label": "B",
+          "text": "One photo has no alt attribute"
+        },
+        {
+          "label": "C",
+          "text": "One photo has an empty alt attribute"
+        },
+        {
+          "label": "D",
+          "text": "Every photo has the alt text \"photo\""
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what an automated alt text check proves from what it leaves open.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "getAttribute returns null for a missing attribute",
+          "null and an empty string are falsy, so toBeTruthy fails",
+          "querySelectorAll returns each matching element",
+          "a screen reader reads the alt text aloud, so the text must describe the photo"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player traces the assertions over each case and sees that a check for presence does not check that the text describes the photo.",
+        "inferredConcept": "An automated check for presence does not prove that the content is meaningful",
+        "selectedReason": "The string \"photo\" is truthy and is not \"image\", so all assertions pass. It tells a screen reader user nothing about any product.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "expect(alt).toBeTruthy();",
+          "expect(alt).not.toBe('image');"
+        ],
+        "assumedKnowledge": [
+          "getAttribute returns null for an absent attribute",
+          "null and the empty string are falsy in JavaScript",
+          "Alt text must describe the image"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "agIjMs0Dx0PA",
+      "setup": "A generated booking page has one Playwright test:\n```typescript\ntest('booking page', async ({ page }) => {\n  await page.goto('/booking');\n  await expect(page).toHaveScreenshot();\n});\n```\nThe baseline screenshot is correct. The calendar, the prices and the Book button all fit in the viewport.",
+      "question": "Which bug can reach production while this test stays green?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The stylesheet returns a 404 error"
+        },
+        {
+          "label": "B",
+          "text": "The price request returns an empty list"
+        },
+        {
+          "label": "C",
+          "text": "The prices appear in the wrong currency"
+        },
+        {
+          "label": "D",
+          "text": "The Book button loses its click handler"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the bugs that a screenshot test catches from the bugs that it misses.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "toHaveScreenshot compares the rendered page with a baseline image",
+          "a missing click handler does not change how a button looks",
+          "a page without its stylesheet looks different"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a screenshot test finds visual changes and does not find lost behavior.",
+        "inferredConcept": "A test can only detect faults that change what it observes",
+        "selectedReason": "A button without its click handler looks the same, and the test never clicks it. The other three bugs change visible pixels.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "await expect(page).toHaveScreenshot();",
+          "The calendar, the prices and the Book button all fit in the viewport."
+        ],
+        "assumedKnowledge": [
+          "toHaveScreenshot compares the rendered pixels with the stored baseline",
+          "A click handler has no visible effect before a click"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "aUodPtwC4tRI",
+      "setup": "All 78 tests of an AI-built clinical app pass. Each one runs `expect(dose(patient)).toBe(expected)`. Before the release, a pharmacist finds that `expected` is medically wrong in 17 of them.",
+      "question": "What explains why those 17 tests passed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app calculates correct doses, unlike the test data"
+        },
+        {
+          "label": "B",
+          "text": "The assertion accepts any number that `dose` returns"
+        },
+        {
+          "label": "C",
+          "text": "The app calculates the same wrong doses as the test data"
+        },
+        {
+          "label": "D",
+          "text": "The faulty branches of `dose` never run in these tests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why wrong output stayed hidden behind passing tests before a release.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "toBe passes only when the returned number is identical to the expected number"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reasons that a green equality test proves only that code and expected value agree, so a wrong expected value means a wrong calculated dose.",
+        "inferredConcept": "A test is only as correct as its oracle. Code and test can share the same error and agree.",
+        "selectedReason": "toBe passes only when both values are the same. The expected dose is wrong and the test passes, so dose returns the same wrong number.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "expect(dose(patient)).toBe(expected)",
+          "`expected` is medically wrong in 17 of them"
+        ],
+        "assumedKnowledge": [
+          "toBe is a strict equality check in Jest and Vitest"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "wVBHbyCwR4fU",
+      "setup": "An AI agent wrote an API and a JavaScript chart, and each passes its own tests. When you connect them, an event from 4 March 2026 appears on 21 January 1970. The API response contains `\"createdAt\": 1772582400`.",
+      "question": "What went wrong between the API and the chart?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two parts use different time units"
+        },
+        {
+          "label": "B",
+          "text": "The two parts use different time zones"
+        },
+        {
+          "label": "C",
+          "text": "The chart replaces an invalid time with zero"
+        },
+        {
+          "label": "D",
+          "text": "The API returns the wrong creation time"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that appears only when two parts exchange their data.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a Unix timestamp counts from 1 January 1970",
+          "a current timestamp has ten digits in seconds and 13 digits in milliseconds",
+          "a JavaScript Date counts milliseconds",
+          "time zones differ by hours"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes a Unix timestamp in seconds that JavaScript reads as milliseconds.",
+        "inferredConcept": "Two components that are each correct can fail together when the unit of a shared value is not part of the contract.",
+        "selectedReason": "1772582400 seconds after the epoch is 4 March 2026 UTC. JavaScript reads the number as milliseconds, which is about 20.5 days after the epoch, so 21 January 1970.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "appears on 21 January 1970",
+          "\"createdAt\": 1772582400",
+          "a JavaScript chart"
+        ],
+        "assumedKnowledge": [
+          "A JavaScript Date takes milliseconds since the epoch",
+          "A present-day Unix timestamp with ten digits is in seconds",
+          "The epoch is 1 January 1970"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "aEB1yJ+JNW7k",
+      "setup": "You give an agent notes from two teams. Mobile wrote: \"The app retries a request after a timeout.\" Backend wrote: \"Each POST to /orders creates an order.\" The agent builds both as described, and some customers get duplicate orders.",
+      "question": "Which missing decision in the notes caused the duplicates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How the backend handles a retry of a completed request"
+        },
+        {
+          "label": "B",
+          "text": "How the app displays an order after a successful retry"
+        },
+        {
+          "label": "C",
+          "text": "How many times the app retries a request"
+        },
+        {
+          "label": "D",
+          "text": "How long the app waits before a timeout"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that comes from two correct facts whose interaction nobody worked out.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a request that times out on the client can still succeed on the server",
+          "a POST is not idempotent unless the server makes it so"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds the missing idempotency rule between a client that retries and a server that creates a record for each request.",
+        "inferredConcept": "A client that retries needs an idempotent operation on the server. The gap is at the boundary of two specifications that are each correct.",
+        "selectedReason": "A timeout does not show that the backend failed. If the first POST created the order and the answer came too late, the retry creates a second one. The notes do not say how the backend recognizes such a retry.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "The app retries a request after a timeout.",
+          "Each POST to /orders creates an order."
+        ],
+        "assumedKnowledge": [
+          "A request that times out on the client can still complete on the server",
+          "Idempotent handling of a repeated request prevents a second record"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "F7Q5Zm5nfqSs",
+      "setup": "CI for your generated Android app in Kotlin runs only \"./gradlew assembleDebug\". The last five builds are green, so a teammate wants to skip the device test.",
+      "question": "Which bug can reach users while every build is green?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A library version that Gradle cannot find in any repository"
+        },
+        {
+          "label": "B",
+          "text": "A call that uses the old name of a renamed method"
+        },
+        {
+          "label": "C",
+          "text": "A saved draft that is gone after a restart"
+        },
+        {
+          "label": "D",
+          "text": "A nullable value passed to a parameter that is not nullable"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the faults that a build finds from the faults that appear only when the app runs.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the difference between a compile error and a runtime bug",
+          "assembleDebug resolves libraries, compiles and packages the app, and runs no tests",
+          "the Kotlin compiler checks method names and null safety"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate the faults that a compile step finds from the faults that only show when the app runs.",
+        "inferredConcept": "A successful build proves that the code compiles, not that it behaves correctly",
+        "selectedReason": "assembleDebug resolves dependencies, compiles and packages. An unresolved library, an unresolved method name and a null type mismatch each stop it. A draft that is not persisted compiles without an error and fails only at run time.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "runs only \"./gradlew assembleDebug\"",
+          "in Kotlin"
+        ],
+        "assumedKnowledge": [
+          "assembleDebug compiles and packages the app and runs no tests",
+          "Gradle fails the build when it cannot resolve a dependency",
+          "The Kotlin compiler rejects unresolved names and nullable values for non-null parameters"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "QnLbDcoN+7iN",
+      "setup": "An agent generated your production service, which now needs a new feature. In a trial, the agent completed nine of ten features in a hand-written codebase, but only six in its own. A colleague concludes that regenerating the service is safer.",
+      "question": "Which comparison do you need before you accept this conclusion?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Extending or regenerating, scored on the new tests"
+        },
+        {
+          "label": "B",
+          "text": "Extending or regenerating, scored on the full test suite"
+        },
+        {
+          "label": "C",
+          "text": "Regenerating with two agents, scored on the new tests"
+        },
+        {
+          "label": "D",
+          "text": "Extending both codebases, scored on the full test suite"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the comparison that a trial made from the comparison that a rewrite decision needs.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a rewrite can lose behavior that the old code had",
+          "tests of a new feature do not find a regression in the old features"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that the evidence does not test the claimed alternative, and can choose the right comparison and the right measure.",
+        "inferredConcept": "A decision between two options needs a comparison of those options on the outcome that matters",
+        "selectedReason": "The trial never measured regeneration, so the two options must be compared directly. Safer for a production service includes the existing behavior, so the full suite must score them and not only the tests of the new feature.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "A colleague concludes that regenerating the service is safer",
+          "production service"
+        ],
+        "assumedKnowledge": [
+          "A regenerated service can break behavior that worked before",
+          "Tests of a new feature do not find regressions"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "6cnBU89D1NnC",
+      "setup": "An AI testing agent filed 20 bug reports on your hand-written web app. Triaging one report takes you 15 minutes. In an evaluation on 120 websites, the agent's bug reports had a precision of 15 percent.",
+      "question": "At that precision, how much triage time do you budget for each real bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30 minutes"
+        },
+        {
+          "label": "B",
+          "text": "About 100 minutes"
+        },
+        {
+          "label": "C",
+          "text": "About 20 minutes"
+        },
+        {
+          "label": "D",
+          "text": "About 300 minutes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the triage time that the reports of an AI tester cost for each real bug.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "precision is the share of the reports that are real bugs",
+          "a false positive also costs triage time"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows what precision means and can turn it into the review cost of one true finding.",
+        "inferredConcept": "Low precision multiplies the review cost of each true positive",
+        "selectedReason": "At 15 percent precision, 3 of the 20 reports are real. The triage of all 20 takes 300 minutes, so each real bug costs 100 minutes.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Triaging one report takes you 15 minutes",
+          "a precision of 15 percent",
+          "for each real bug"
+        ],
+        "assumedKnowledge": [
+          "Precision is the share of the reports that are real bugs"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "IplhjeJDfY3M",
+      "setup": "Your spec says that orders of 100 euros or more ship free, and all others pay 5 euros. An agent wrote the function and this test:\n```typescript\ntest('shipping fee', () => {\n  expect(shippingFee(99)).toBe(5);\n  expect(shippingFee(100)).toBe(5);\n  expect(shippingFee(101)).toBe(0);\n});\n```\nYou refactor the function and keep the test.",
+      "question": "Which violation of the spec makes this test fail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Charging 5 euros for an order of 101.50"
+        },
+        {
+          "label": "B",
+          "text": "Charging 5 euros for an order of 101"
+        },
+        {
+          "label": "C",
+          "text": "Charging 5 euros for an order of 100"
+        },
+        {
+          "label": "D",
+          "text": "Charging nothing for an order of 100"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that tests by the author of the code catch from a fault that they share.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "how to read an assertion in a unit test",
+          "a unit test covers only the inputs that it asserts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare a test with a spec and say which faults the test detects, misses or wrongly demands.",
+        "inferredConcept": "A test detects only the faults that contradict its own assertions, also when an assertion is wrong",
+        "selectedReason": "The spec wants 0 for 101, and the test asserts 0 for 101. A fee of 5 breaks both. The fault at 100 agrees with the wrong assertion, and 101.50 is not tested.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "orders of 100 euros or more ship free",
+          "expect(shippingFee(101)).toBe(0);",
+          "expect(shippingFee(100)).toBe(5);"
+        ],
+        "assumedKnowledge": [
+          "A test checks only the inputs in its assertions"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "0V+WekyTZa4y",
+      "setup": "Your prompt said: \"Sort the users by name, ignoring case.\" The AI tool wrote:\n```python\nusers.sort(key=lambda u: u.full_name)\n```\nFull names start with the first name, and some are lowercase. You wanted last-name order.",
+      "question": "What caused the two sorting faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt caused the wrong sort key, the code the case bug"
+        },
+        {
+          "label": "B",
+          "text": "The prompt caused the wrong sort key and the case bug"
+        },
+        {
+          "label": "C",
+          "text": "The code caused the wrong sort key and the case bug"
+        },
+        {
+          "label": "D",
+          "text": "The code caused the wrong sort key, the prompt the case bug"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which wrong results come from the prompt and which ones come from the code.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "Python sorts strings by code point, so uppercase letters come before lowercase ones",
+          "the key argument of sort selects the value to compare"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate a fault from an ambiguous request from a fault where the code breaks an explicit request.",
+        "inferredConcept": "Tell a gap in the specification from a defect in the implementation",
+        "selectedReason": "The prompt says only \"by name\", so a sort on the full name follows it, and the missing word \"last\" is a gap in the prompt. The prompt does say \"ignoring case\", and the code compares the raw strings, so that fault is in the code.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Sort the users by name, ignoring case.",
+          "users.sort(key=lambda u: u.full_name)",
+          "You wanted last-name order"
+        ],
+        "assumedKnowledge": [
+          "Python compares strings with case, so uppercase letters sort before lowercase letters"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 62,
+      "questionKey": "ts2Fx9FfxCiD",
+      "setup": "A release calculates wrong invoice totals. It saves each total in Postgres, where the invoice page reads it, and sends it once by webhook to the customer's accounting system. You redeploy the previous version.",
+      "question": "Where do the wrong totals remain right after this rollback?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only on the pages, because the old code resends webhooks"
+        },
+        {
+          "label": "B",
+          "text": "Nowhere, because the old code recalculates them"
+        },
+        {
+          "label": "C",
+          "text": "Only in the customers' systems, because the pages reload"
+        },
+        {
+          "label": "D",
+          "text": "On the pages and in the customers' systems"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which effects of a faulty release remain after a rollback of the code.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a redeploy of an older version does not change saved rows",
+          "a webhook call that was delivered cannot be recalled"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an application rollback does not repair stored data or data already sent to other systems.",
+        "inferredConcept": "A code rollback restores behavior, not the persistent data and external side effects that the bad code produced.",
+        "selectedReason": "The redeploy changes only code. The saved rows stay wrong and the page reads them, and the customers' systems already received the wrong values with no second send.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "It saves each total in Postgres, where the invoice page reads it",
+          "sends it once by webhook"
+        ],
+        "assumedKnowledge": [
+          "A redeploy of application code does not change database rows."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 63,
+      "questionKey": "aLTPbZDXUykz",
+      "setup": "You took over an app from a developer who left. You fix a bug and deploy the repository from your own hosting account. A day later, users still report the bug. You compare their URL with your deployment:\n```bash\n$ curl -sI https://app.example.com\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.0\n$ curl -sI https://my-app.example.net\nHTTP/2 200\ncache-control: no-store\nx-app-version: 1.4.1\n```",
+      "question": "Why do users still get version 1.4.0?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your build picked up an outdated commit"
+        },
+        {
+          "label": "B",
+          "text": "A CDN edge near them still serves a cached response"
+        },
+        {
+          "label": "C",
+          "text": "Their browsers still run a cached bundle"
+        },
+        {
+          "label": "D",
+          "text": "Their domain still routes to the old deployment"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a fix by a new maintainer does not reach the users.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "one repository can have several live deployments, and a domain routes to one of them",
+          "no-store tells browsers and CDNs not to keep a response",
+          "curl sends a new request and has no browser cache"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use response headers from two URLs to find that the production domain points to another deployment.",
+        "inferredConcept": "A deployment reaches users only when the public address routes to it, so compare what each address serves before you blame caches or the build.",
+        "selectedReason": "The new deployment serves 1.4.1 at its own address, and the users' domain serves 1.4.0 to curl with no-store. So the domain still points to the deployment of the former developer.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "deploy the repository from your own hosting account",
+          "x-app-version: 1.4.0",
+          "x-app-version: 1.4.1",
+          "cache-control: no-store"
+        ],
+        "assumedKnowledge": [
+          "no-store tells caches not to keep the response.",
+          "curl does not use a browser cache.",
+          "A custom domain must be pointed at a new deployment."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "sP21yaWuCT1l",
+      "setup": "An agent benchmarks and edits a service's code until it meets this spec:\n```yaml\nwrite_p95_ms: 50\nwrite_ack: both_regions\n```\nThe service owner accepts any version that meets the spec. Servers stay in their present regions.",
+      "question": "Which finding does the agent need to take to the owner?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A network round trip between the regions takes 80 ms"
+        },
+        {
+          "label": "B",
+          "text": "Two versions meet the spec with different storage engines"
+        },
+        {
+          "label": "C",
+          "text": "The current version has a write p95 of 120 ms"
+        },
+        {
+          "label": "D",
+          "text": "A version that meets the spec could be 10 ms faster"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a gap to a written goal, which the agent can close, from a conflict inside the goal, which its owner must settle.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a write that waits for an acknowledgment from another region takes at least one network round trip",
+          "p95 is the latency that 95% of the requests stay within"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a physical limit makes two requirements incompatible, and that only the owner can relax one of them.",
+        "inferredConcept": "Escalate when the requirements conflict with each other, not when the work is unfinished or when several solutions are acceptable.",
+        "selectedReason": "A write that waits for both regions needs at least one round trip between them, so it takes 80 ms or more. No code change reaches 50 ms while the regions stay fixed, so the owner must change the spec.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "write_p95_ms: 50",
+          "write_ack: both_regions",
+          "Servers stay in their present regions.",
+          "The service owner accepts any version that meets the spec."
+        ],
+        "assumedKnowledge": [
+          "A synchronous write to two regions waits for at least one network round trip between them."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "wldOuE/+9uEn",
+      "setup": "An agent wrote this migration, an INSERT that sets region on new orders, and a CSV export of customers.\n```sql\nALTER TABLE orders ADD COLUMN region text;\nUPDATE orders SET region = 'EU';\nALTER TABLE orders\n  ALTER COLUMN region SET NOT NULL;\n```\nYou deploy once a day. Each deploy stops the app, migrates the database and starts the new code.",
+      "question": "Which plan keeps orders working and leaves the fewest suspects after a failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The migration, then the INSERT, then the export"
+        },
+        {
+          "label": "B",
+          "text": "The migration with the INSERT, then the export"
+        },
+        {
+          "label": "C",
+          "text": "The migration, the INSERT and the export together"
+        },
+        {
+          "label": "D",
+          "text": "The INSERT, then the migration, then the export"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose deploys that are small and that still work without the next deploy.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an INSERT that omits a NOT NULL column with no default fails",
+          "an INSERT that names a missing column fails",
+          "a new fault can come from each change in the deploy"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find which changes depend on each other and must ship together, and separate the independent change.",
+        "inferredConcept": "Make each release as small as possible, but keep changes together when either one alone breaks the system.",
+        "selectedReason": "With only the migration live, the old INSERT gives no region and violates NOT NULL for a day. With only the new INSERT live, the column does not exist. So these two ship together, and the independent export ships later to keep each deploy small.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "ALTER COLUMN region SET NOT NULL;",
+          "an INSERT that sets region on new orders",
+          "Each deploy stops the app, migrates the database and starts the new code.",
+          "You deploy once a day."
+        ],
+        "assumedKnowledge": [
+          "An INSERT that omits a NOT NULL column without a default fails.",
+          "An INSERT that names a column that does not exist fails.",
+          "Smaller deploys leave fewer possible causes of a failure."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "Rw7gTHl5gAQs",
+      "setup": "Release 7 added a CSV import, which ran once yesterday. Today the customer list shows duplicates. You roll the app back to release 6, and the duplicates remain. Both releases use the same database.",
+      "question": "Which test shows whether the import or an older bug in the list caused the duplicates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Release 5 on the current production database"
+        },
+        {
+          "label": "B",
+          "text": "Release 6 on a pre-import database backup"
+        },
+        {
+          "label": "C",
+          "text": "Release 7 with the import feature disabled"
+        },
+        {
+          "label": "D",
+          "text": "Release 6 in a fresh container and browser"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test that separates a bug in the old code from bad rows that the new release wrote.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a rollback of the app does not undo its writes to the database",
+          "a list query can create duplicates from correct rows, for example with a join"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a test that changes only the suspected data and holds the code constant.",
+        "inferredConcept": "To separate two possible causes, change one of them, hold the other constant, and pick a test whose result differs for each cause.",
+        "selectedReason": "Release 6 shows duplicates on the current data. If they disappear with the data from before the import, the import caused them. If they remain, the list code of release 6 has the bug.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "which ran once yesterday",
+          "You roll the app back to release 6, and the duplicates remain",
+          "Both releases use the same database."
+        ],
+        "assumedKnowledge": [
+          "A code rollback leaves imported rows in the database.",
+          "A controlled test changes one factor at a time."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 73,
+      "questionKey": "0frwozabJAZN",
+      "setup": "An agent reports that your nightly backup works. Your app saves new orders every day. On June 12, you inspect the backup:\n```bash\n$ ls -l backup.db\n-rw-r--r-- 1 app app 41943040 Jun 12 02:00 backup.db\n$ sqlite3 backup.db \"PRAGMA integrity_check\"\nok\n$ sqlite3 backup.db \"SELECT MAX(created_at) FROM orders\"\n2026-03-04\n```",
+      "question": "Which fault in the backup job fits this output?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It copies a database that the app no longer uses"
+        },
+        {
+          "label": "B",
+          "text": "It cuts off the file before the newest rows"
+        },
+        {
+          "label": "C",
+          "text": "It stopped running in March"
+        },
+        {
+          "label": "D",
+          "text": "It writes the new backups to a different directory"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a backup fault from the backup itself when the agent reports success.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "ls -l shows the time of the last change to a file",
+          "an SQLite integrity check reports a truncated database file",
+          "a backup job reads from a configured source"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a file timestamp, an integrity check and a query together to find the cause of stale backup data.",
+        "inferredConcept": "A job that runs successfully can still process the wrong source, so check the freshness of the content",
+        "selectedReason": "The job wrote a sound file last night, so it runs and the file is complete. Old rows in a new and intact file point to an old source database.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "Your app saves new orders every day",
+          "Jun 12 02:00 backup.db",
+          "ok",
+          "2026-03-04"
+        ],
+        "assumedKnowledge": [
+          "The time in ls -l is the last modification time",
+          "PRAGMA integrity_check reports errors on a truncated SQLite file"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "ab9RoJdWVKwd",
+      "setup": "An agent wrote your proration function, which has five branches. The billing lead knows the rules and has one hour for you. Calculating one invoice by hand takes six minutes. Nearly all production invoices take the first branch.",
+      "question": "What do you give the billing lead, to learn whether the function follows the rules?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fifty recent results of the function, to scan for errors"
+        },
+        {
+          "label": "B",
+          "text": "Ten random production invoices, to calculate by hand"
+        },
+        {
+          "label": "C",
+          "text": "Ten invoices across the five branches, to calculate by hand"
+        },
+        {
+          "label": "D",
+          "text": "The agent's walkthrough of the five branches, to approve"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the material that turns one hour of an expert into independent evidence about a function.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a test case exercises only the branches that it reaches",
+          "an explanation of code by an agent can differ from what the code does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can spend scarce expert time on independent expected results that cover each branch.",
+        "inferredConcept": "Independent expected values with coverage of every case verify logic better than a review of its output",
+        "selectedReason": "Ten calculations fit in the hour. A spread across the branches checks all five, and a hand calculation does not depend on the result of the function.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "which has five branches",
+          "Nearly all production invoices take the first branch",
+          "has one hour for you"
+        ],
+        "assumedKnowledge": [
+          "A test finds a fault only in a branch that it runs",
+          "A person who sees a plausible result tends to accept it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "2pAep71nTiXy",
+      "setup": "A generated report filters the paid orders of May, joins the customers, and sums the amounts. It shows 9,600 euros. Your payment provider lists 300 paid orders for May, worth 9,000 euros. You query the joined rows: 300 rows, 300 distinct order IDs, 9,600 euros.",
+      "question": "Which single fault in the report explains these numbers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The join drops orders without a customer"
+        },
+        {
+          "label": "B",
+          "text": "The join duplicates some orders"
+        },
+        {
+          "label": "C",
+          "text": "The final sum counts some orders twice"
+        },
+        {
+          "label": "D",
+          "text": "The filter selects some wrong orders"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which step of a report first goes wrong when the row count of that step looks right.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a join can duplicate rows or drop rows without a match",
+          "two sets of the same size can hold different rows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use row counts, distinct counts and sums at an intermediate step to locate a fault in a query.",
+        "inferredConcept": "Reconcile the intermediate results of a pipeline with a trusted source to locate the faulty step",
+        "selectedReason": "The joined rows already total 9,600 euros, so the sum is right. No ID repeats and no row is missing from the count, so the join is right. The set of orders itself must be wrong.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "300 rows, 300 distinct order IDs, 9,600 euros",
+          "300 paid orders for May, worth 9,000 euros"
+        ],
+        "assumedKnowledge": [
+          "A join that duplicates orders gives more rows than distinct order IDs",
+          "A filter can swap orders, for example at a month boundary, and keep the same count"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "oGas85UzMx9h",
+      "setup": "You wrote a deploy runbook, and you test it yourself on a fresh VM with only the operating system. You run each command in order, exactly as written, and they all succeed.",
+      "question": "Which fault can still stop a colleague who follows this runbook?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It mentions the staging database without a host"
+        },
+        {
+          "label": "B",
+          "text": "It runs npm ci but never installs Node"
+        },
+        {
+          "label": "C",
+          "text": "It loads the .env file before the step that creates it"
+        },
+        {
+          "label": "D",
+          "text": "It pulls an image tag that was never published"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the faults in a runbook that its author can find from the ones that only another reader meets.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "npm ci needs Node, and a bare operating system does not have the project's tools or files",
+          "loading a missing file or pulling a tag that does not exist fails"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a test by the author finds broken commands but not knowledge that only the author has.",
+        "inferredConcept": "An author does not notice missing knowledge in a document, so a person without that knowledge must test it",
+        "selectedReason": "A missing Node, a missing .env file and a missing image each break a command on the fresh VM. A missing host in the text breaks no command, and the author already knows the host.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "you test it yourself",
+          "a fresh VM with only the operating system",
+          "in order, exactly as written, and they all succeed"
+        ],
+        "assumedKnowledge": [
+          "npm ci fails when Node is not installed",
+          "A pull of an image tag that does not exist fails",
+          "A shell command that loads a missing file fails"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "gAe+QuCLYj7x",
+      "setup": "Two groups of learners built the same app with an AI tool. Only group B had to explain the code. Both groups' apps passed the same tests equally well. Without the tool, 77% of group A and 39% of group B then failed to change their own working app.",
+      "question": "Why did the test results not predict this gap?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They missed edge cases in group A's code"
+        },
+        {
+          "label": "B",
+          "text": "They came before group A's code began to regress"
+        },
+        {
+          "label": "C",
+          "text": "They never measured who can modify the code"
+        },
+        {
+          "label": "D",
+          "text": "They averaged away the weaker learners in group A"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret equal test results as evidence about the code and not about the ability of its authors to change it.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a test suite checks the behavior of the code at the time of the run"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that passing tests show the behavior of the code and not the understanding of its author.",
+        "inferredConcept": "A measure predicts only what it observes, and tests observe the product and not the skill of the person",
+        "selectedReason": "The tests ran against the apps. The gap is in what the learners can do without the tool, and no test looked at that.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Both groups' apps passed the same tests equally well",
+          "failed to change their own working app"
+        ],
+        "assumedKnowledge": [
+          "Automated tests check the behavior of the code and not the understanding of its author"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "dL5R2PLpW4PS",
+      "setup": "An AI platform hosts your app, and its price rises to $90 a month on Friday. You can export the code and data, but the app has never run elsewhere. Migration takes a week, and downtime costs $300 a day.",
+      "question": "When is it cheapest to cancel the platform?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Once the migration starts, to freeze all writes"
+        },
+        {
+          "label": "B",
+          "text": "Once the new host serves production traffic"
+        },
+        {
+          "label": "C",
+          "text": "Before Friday, once you export code and data"
+        },
+        {
+          "label": "D",
+          "text": "Once the exported code builds on the new host"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose when to leave a platform by comparing its fee with the cost of downtime.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a build shows that the code compiles, and not that the app serves requests",
+          "a cancelled hosting account no longer serves the app",
+          "writes made during a migration can be synced at cutover"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can order a hosting cutover so that the old host stays up until the new one carries the live traffic, and can see that a small subscription fee is less than the cost of an outage.",
+        "inferredConcept": "Keep the old system running until its replacement is proven under real use, because overlap costs less than an outage.",
+        "selectedReason": "One day of downtime costs more than three months of the platform. Any cancellation before the new host serves users causes downtime, so the overlap is the cheap choice.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "its price rises to $90 a month",
+          "the app has never run elsewhere",
+          "Migration takes a week, and downtime costs $300 a day"
+        ],
+        "assumedKnowledge": [
+          "Cancelling a hosting platform takes the app offline.",
+          "A successful build does not prove that an app runs correctly in production."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "yfrQ9BwXZ8rl",
+      "setup": "An AI tool generated this booking form. Every tester picked a date with a mouse, but a customer who uses only a keyboard cannot.\n```html\n<input name=\"fullName\">\n<div class=\"date-picker\"\n     onclick=\"openCalendar()\">\n  Pick a date\n</div>\n<input name=\"email\" type=\"email\">\n```",
+      "question": "Which fault in the date picker stops the keyboard user first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It hides its focus outline"
+        },
+        {
+          "label": "B",
+          "text": "It cannot receive focus"
+        },
+        {
+          "label": "C",
+          "text": "It ignores the Enter key"
+        },
+        {
+          "label": "D",
+          "text": "It has no ARIA label"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a keyboard user cannot use a control that each tester used with a mouse.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a div without a tabindex is not in the tab order",
+          "a key press goes to the element that has the focus",
+          "an ARIA label does not make an element focusable"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read generated markup and see that a clickable div is not in the tab order, so a keyboard user never reaches it.",
+        "inferredConcept": "A custom control needs the keyboard behavior that a native control has, and reachability by focus comes before activation.",
+        "selectedReason": "A div without tabindex is not focusable. The Tab key goes from the name field to the email field, so the user never gets to the point where Enter or an outline matters.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "<div class=\"date-picker\"",
+          "onclick=\"openCalendar()\"",
+          "first"
+        ],
+        "assumedKnowledge": [
+          "A div is not in the tab order without a tabindex attribute.",
+          "A keyboard user must focus a control before a key press can activate it."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "w4N0qBw9WSm+",
+      "setup": "You're a frontend developer with no backend experience, and nobody can review your work this month. You still add up each day's revenue in a spreadsheet. An agent will write your first backend feature.",
+      "question": "Which feature lets you recognize a wrong result without help?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A login endpoint that stores password hashes"
+        },
+        {
+          "label": "B",
+          "text": "A nightly job that calculates sales totals"
+        },
+        {
+          "label": "C",
+          "text": "A retry queue for failed card payments"
+        },
+        {
+          "label": "D",
+          "text": "A stock counter that many users update at once"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a first agent-written feature from the results that the developer can judge without help.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a login works in the same way with a weak password hash",
+          "a retry can repeat a payment that succeeded",
+          "concurrent updates can lose a change that a single user never sees"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose work to delegate to an agent by asking if an independent way to check the result exists.",
+        "inferredConcept": "Delegate work whose output you can check against an independent source of truth.",
+        "selectedReason": "The spreadsheet gives the expected daily figure, so a wrong total from the job shows as a difference. The other features fail in ways that need backend knowledge to see.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "You still add up each day's revenue in a spreadsheet",
+          "no backend experience",
+          "nobody can review your work this month"
+        ],
+        "assumedKnowledge": [
+          "Weak password storage, duplicate payment retries and lost updates do not show in normal use."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "MBc8KaeV5hya",
+      "setup": "You ask an agent for all accounts that haven't accepted the new terms. It writes:\n```sql\nWITH candidates AS (\n  SELECT id FROM accounts\n  WHERE created_at < '2026-01-01'\n)\nSELECT c.id FROM candidates c\nLEFT JOIN acceptances a\n  ON a.account_id = c.id\nWHERE a.account_id IS NULL;\n```\nYou inspect the rows that each step keeps and drops. All of them match the SQL.",
+      "question": "Which fault does your inspection miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Older accounts without an acceptance are left out"
+        },
+        {
+          "label": "B",
+          "text": "Accounts that accepted the terms are included"
+        },
+        {
+          "label": "C",
+          "text": "Accounts with two acceptances appear twice"
+        },
+        {
+          "label": "D",
+          "text": "Accounts created in 2026 are left out"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that a check of rows against the query steps finds from a fault that it misses.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a LEFT JOIN with IS NULL keeps only the rows without a match",
+          "code can match its own logic and still miss the request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare a generated query with the original request and find a filter that nobody asked for.",
+        "inferredConcept": "Verification against the implementation does not find a difference between the implementation and the requirement.",
+        "selectedReason": "The request says all accounts, but the CTE drops those created from 2026 on. The drop agrees with the SQL, so an inspection against the SQL accepts it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "all accounts that haven't accepted the new terms",
+          "WHERE created_at < '2026-01-01'",
+          "All of them match the SQL"
+        ],
+        "assumedKnowledge": [
+          "A LEFT JOIN with IS NULL on the right key keeps only the rows with no match."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "0rI7tHpy5S4E",
+      "setup": "You debug a flaky test in a long AI session. The model keeps calling an API endpoint that you removed, despite two corrections. Its three fixes for the test failed, and you discarded them uncommitted.",
+      "question": "How do you continue debugging the flaky test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Start a new session, and let it read the repo"
+        },
+        {
+          "label": "B",
+          "text": "Start a new session, and summarize the failed fixes"
+        },
+        {
+          "label": "C",
+          "text": "Start a new session, and paste the old transcript"
+        },
+        {
+          "label": "D",
+          "text": "Stay in this session, and correct the endpoint again"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose what to carry from a long session into a new one.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "earlier messages of a session influence the later output of the model",
+          "changes that were never committed do not appear in the git history",
+          "a new session does not see the chat of an older session"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can decide when to drop a polluted context, and which knowledge to carry over because the repo does not hold it.",
+        "inferredConcept": "Reset a polluted context, and hand over only the useful facts that exist nowhere else.",
+        "selectedReason": "Two ignored corrections show that the old context misleads the model, so a new session is right. The failed fixes are not in the repo, so a short summary must carry them over.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "despite two corrections",
+          "Its three fixes for the test failed, and you discarded them uncommitted."
+        ],
+        "assumedKnowledge": [
+          "Stale content in a long context keeps influencing a model.",
+          "A new session knows only the repo and what the prompt gives it."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "8pIiJZJOQAUK",
+      "setup": "Your coding agent follows AGENTS.md: \"The API runs on one instance. Keep per-client rate-limit counters in process memory. Log to stdout.\" You now run three instances behind a round-robin load balancer.",
+      "question": "Which update to AGENTS.md keeps the agent's new code correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Delete the instance count, and keep the other two rules"
+        },
+        {
+          "label": "B",
+          "text": "Write \"three instances\", and replace the logging rule"
+        },
+        {
+          "label": "C",
+          "text": "Write \"three instances\", and keep the other two rules"
+        },
+        {
+          "label": "D",
+          "text": "Write \"three instances\", and replace the counter rule"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose which rules of a project file to correct after one fact changed.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "instances do not share process memory",
+          "a round-robin load balancer spreads the requests of one client over the instances",
+          "each instance can log to its own stdout"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find which written rules depend on a changed deployment fact, and update those rules with the fact.",
+        "inferredConcept": "When an architectural assumption changes, each rule that rests on it must change too.",
+        "selectedReason": "Round robin spreads the requests of one client over three processes, so each in-memory counter sees only a part of them. The limit needs a shared store. Logs to stdout work with any number of instances.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Keep per-client rate-limit counters in process memory",
+          "three instances behind a round-robin load balancer"
+        ],
+        "assumedKnowledge": [
+          "Process memory is not shared between instances.",
+          "Round robin sends requests of one client to different instances.",
+          "Logs to stdout are collected per instance by the platform."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "qy/F4V5sqcXQ",
+      "setup": "Your team's coding agent reads AGENTS.md once, at session start. You push a new date format in that file. Your teammate has session A open, starts session B, pulls your commit, and then starts session C.",
+      "question": "Which of your teammate's sessions have the new date format?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All of the sessions"
+        },
+        {
+          "label": "B",
+          "text": "None of the sessions"
+        },
+        {
+          "label": "C",
+          "text": "Only the newest session"
+        },
+        {
+          "label": "D",
+          "text": "Both of the new sessions"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which sessions receive a rule that somebody adds to a shared project file.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a push updates the remote, and not the working copy of a teammate",
+          "git pull updates the files in the local working copy"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can work out which running agent sessions hold a changed instruction file.",
+        "inferredConcept": "A process that loads configuration at start keeps the version that was on the local disk at that moment.",
+        "selectedReason": "Only the start of session C comes after the pull. A and B read the old local file and do not read it again.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "reads AGENTS.md once, at session start",
+          "starts session B, pulls your commit, and then starts session C"
+        ],
+        "assumedKnowledge": [
+          "A push does not change a teammate's local files until that person pulls."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 97,
+      "questionKey": "TarnAhlMkkXA",
+      "setup": "You asked an AI tool for an accessible dashboard. You scan the finished page with axe, an automated accessibility checker, and it reports no violations.",
+      "question": "Which fault is the scan most likely to miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The sales chart's alt text describes a logo"
+        },
+        {
+          "label": "B",
+          "text": "The search input has no label"
+        },
+        {
+          "label": "C",
+          "text": "The delete icon button has no accessible name"
+        },
+        {
+          "label": "D",
+          "text": "The gray body text has 2:1 contrast on white"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the accessibility faults that an automated checker detects from the ones that need a person.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "an automated checker finds missing labels, empty names and low contrast ratios",
+          "an automated checker cannot judge the meaning of alt text"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows the limit of automated accessibility checks and which fault needs a human check.",
+        "inferredConcept": "An automated check verifies presence and measurable values, but not whether content has the right meaning.",
+        "selectedReason": "The alt text exists, so the rule for image alternatives passes. The tool does not know that the picture is a sales chart. The other three faults are standard axe rules.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "an automated accessibility checker"
+        ],
+        "assumedKnowledge": [
+          "axe reports missing form labels, buttons with no accessible name, and low color contrast.",
+          "axe checks that alt text exists, not that it describes the image."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

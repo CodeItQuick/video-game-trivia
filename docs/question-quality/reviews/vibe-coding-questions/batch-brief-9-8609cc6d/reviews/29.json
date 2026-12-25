@@ -1,0 +1,111 @@
+{
+  "questionKey": "n6+EzQmFkCw7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A generated report gives 800 kg per village, but the correct average is 900 kg for eight villages. The intermediate output has the correct total and nine village rows. Which step is wrong, and how?",
+  "inferredObjective": "The player uses intermediate results to find the step where a calculation goes wrong.",
+  "inferredConcept": "Inspect the intermediate values of a pipeline to find the first step whose output is wrong.",
+  "givenInformation": [
+    "The report reads 240 deliveries, adds them for each village and divides the total by the number of villages.",
+    "The report shows an average of 800 kg.",
+    "The calculation by hand gives 900 kg for eight villages.",
+    "The total of 7,200 kg is correct.",
+    "The village table has nine rows."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The total is correct, and 7,200 divided by nine rows is 800. Eight villages in nine rows means that one village has two rows, for example because of two spellings.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "your eight villages",
+    "The total is 7,200 kg, as on your paper, and the village table has nine rows."
+  ],
+  "assumedKnowledge": [
+    "A group step makes two rows when the same thing has two different keys."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The report divides by the number of rows in the village table.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The food bank has eight villages, so the ninth row is not a real village.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Missing deliveries lower the total and therefore the average.",
+      "assumptions": [
+        "The total of the report is too low."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The total is the same as on paper, so no delivery is missing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong divisor gives a low average from a correct total.",
+      "assumptions": [
+        "The divisor is 240."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "7,200 divided by 240 is 30, and the report shows 800.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A split village keeps the total and raises the number of rows from eight to nine, which gives 800.",
+      "assumptions": [
+        "The divisor is the number of rows."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the correct total, the nine rows and the result of 800.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Swapped deliveries are a grouping error that leaves the total correct.",
+      "assumptions": [
+        "The average depends on the split between villages."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A swap changes neither the total nor the number of rows, so the average stays 900.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "show the steps between",
+      "developerSays": "show the intermediate results"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"show the steps between\" sounds unfinished, because the text does not say between what. The usual term is intermediate results.",
+      "recommendation": "Write \"You ask the tool to show the intermediate results.\""
+    }
+  ],
+  "verdict": "keep"
+}

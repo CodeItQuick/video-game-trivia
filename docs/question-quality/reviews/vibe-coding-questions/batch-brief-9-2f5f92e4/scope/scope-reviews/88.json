@@ -1,0 +1,100 @@
+{
+  "questionKey": "VhpHCCz71zrJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An agent on a model that a benchmark scored at 46 percent.",
+      "inEvidence": "Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks.",
+      "standing": "match",
+      "explanation": "The words 'its model' tie the figure to the one model that was scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Whole new apps, one attempt each, no time for fixes.",
+      "inEvidence": "Whole applications from a specification, correct 'first time'.",
+      "standing": "match",
+      "explanation": "The single attempt without repair is the situation that the 46 percent describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The chance that all four apps are fully correct.",
+      "inEvidence": "The share of tasks with a fully correct app.",
+      "standing": "match",
+      "explanation": "The measure is 'fully correct' in both. Four independent successes at 0.46 give about 0.045, which only multiplies the measured rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Several one-shot apps together are much less likely to be all correct than one.",
+      "inEvidence": "Whole-app generation 'remains unreliable'.",
+      "standing": "match",
+      "explanation": "The low joint chance agrees with the unreliability that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'Assume the same rate here, and independent attempts.'",
+      "inEvidence": "Rates from benchmarks of 2026 with named models.",
+      "standing": "match",
+      "explanation": "The move from the benchmark to the release is an open assumption, so a player sees that the rate can differ in real work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 4 percent' as a likelihood under two assumptions.",
+      "inEvidence": "Strong grade, four independent benchmarks.",
+      "standing": "match",
+      "explanation": "An approximate probability under given assumptions claims less than the grade allows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A calculation from a rate.",
+      "inEvidence": "Benchmark success rates.",
+      "severity": "none",
+      "explanation": "The question names no cause for success or failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A benchmark rate is used for one release.",
+      "inEvidence": "A rate across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The setup asks the player to assume the rate, and the answer is a probability and not a result for this release.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'How likely is it that all four apps are correct?'",
+      "inEvidence": "46 percent of tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a chance and gets one, so nothing likely becomes certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Looks ahead at four apps that are not built yet.",
+      "inEvidence": "Scores across tasks.",
+      "severity": "none",
+      "explanation": "There is no failed app whose fault the benchmark must explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate belongs to the agent's own model.",
+      "inEvidence": "The rate belongs to Claude Opus 4.6.",
+      "severity": "none",
+      "explanation": "The figure is not given as a property of all models, and its use outside the benchmark is an assumption in the text.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "questionKey": "MgcbCuE2Bxjo",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You have two versions of an Android app and can take one. Choose the version that the study favors, and the test that shows what users with the largest font see.",
+  "inferredObjective": "The player can use general evidence to choose a candidate, and then test that candidate under the real settings of the users.",
+  "inferredConcept": "General evidence selects the option, and a test under real conditions of use verifies it.",
+  "givenInformation": [
+    "The app exists in Compose and in XML layouts.",
+    "Tests at the default font size found no faults in either version.",
+    "The users set the largest font size.",
+    "The study found generated Compose screens more accessible than generated screens with other layouts.",
+    "Only one version can be tested and shipped."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The study favors Compose. Only a run at the largest size shows clipped or overlapping text, because the layout is calculated again at that size.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Your users set the largest font size.",
+    "generated Compose screens more accessible than generated screens with other layouts",
+    "fits both the study and your users"
+  ],
+  "assumedKnowledge": [
+    "A larger system font makes the layout reflow, and an enlarged screenshot does not show this."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The result of the study is the reason to prefer Compose.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Faults with large text appear only when the app runs at that font size.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The test uses the real font size of the users, and XML had no faults in the first test.",
+      "assumptions": ["The choice of the version is free."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for a fit with the study, and the study favors Compose.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Ten more testers find faults that the first group missed in the preferred version.",
+      "assumptions": ["Faults at the default size are the ones that matter."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The users do not use the default size, so more testers there do not cover their case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It takes the version with the better evidence and tests it as the users see it.",
+      "assumptions": ["One tester is enough to see layout faults at that size."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan that meets both conditions of the question.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Enlarged screenshots show large text in Compose and cost almost nothing.",
+      "assumptions": ["A scaled picture looks like the app at the largest font size."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A scaled picture keeps the layout of the default size, so clipped and overlapping text stays hidden.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "fits both the study and your users",
+      "developerSays": "follows the study's result and covers how your users run the app"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"fits both the study and your users\" is stiff. A plan does not fit a study, and the reader must work out that it means the version that the study favors and the font size of the users.",
+      "recommendation": "Write \"Which test plan follows the study's result and covers how your users run the app?\""
+    }
+  ],
+  "verdict": "keep"
+}

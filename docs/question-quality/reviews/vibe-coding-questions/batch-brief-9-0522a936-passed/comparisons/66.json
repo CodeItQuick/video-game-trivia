@@ -1,0 +1,7 @@
+{
+  "questionKey": "SAEHk1USXCuh",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read a selection query and work out which user groups remain in the interview sample. The reviewer states it more narrowly, with the WHERE condition on the right table of a LEFT JOIN, and the author's required knowledge names the same NULL behavior. The text tests this: the player must see that email-only users have no GitHub login and that the filter drops them. The player works forward from the query to its result, so the prediction type fits. The setup gives the sign-up facts and says that the reasons differ, so no study result is necessary.",
+  "flags": []
+}

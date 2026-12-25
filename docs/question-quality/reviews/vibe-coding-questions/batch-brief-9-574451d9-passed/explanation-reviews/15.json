@@ -1,0 +1,26 @@
+{
+  "explanationKey": "j60F1/SdUNxC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "What a screen shows is not proof that the work behind it occurred, so check the result at a place that does not depend on that screen.",
+    "situation": "An agent adds an \"Invite teammate\" button to an admin page. A click shows a green check mark and the text \"Invitation sent\". The click handler contains no request to the mail service. A colleague wants to close the ticket from a screenshot.",
+    "action": "Keep the ticket open. Invite an address that you own and look for the mail in that inbox, because the check mark shows only that the interface code ran.",
+    "difference": "The task is to accept or reject a finished feature, not to predict a list. The deciding fact is an outside effect that never occurs, and a reload of the page does not show it.",
+    "stopsWhere": "It gives the wrong advice for data that must live only on the screen, such as an open menu or an unsent filter. The loss of that state on a reload is not a fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that on a reload \"the twelve customers return and Ana is gone\", which is the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "initialCustomers, Ana, the twelve customers and the toast are all in the setup. The benchmark is background research and is not treated as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that state \"lives in the memory of the open page\" and that the component starts again with initialCustomers.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the message learns that the toast \"is only the next line of code\" and that nothing sent Ana to a server or to browser storage.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding has its source, \"a benchmark and a comparison of six app builders from 2026\", and keeps the weaker verb \"tended to\". The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year 2026, the benchmark and the six app builders, which are the limits in the boundary that affect how far a player trusts the trend.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a short acceptance test: \"add one record of your own and reload before you count a feature as built\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That nothing stored Ana follows from the setup, which says \"This is all the code that handles them\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why agents generate the frontend only. The sentence that visual effects hid the missing storage is in the claim itself.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A screen can show a result that no storage ever received\" and then the deciding fact about React state. The 2026 research comes after the answer is explained.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a screen and its effect decides the check for an invitation mail, where a reload is of no use.", "suggestedFix": "" }
+  ]
+}

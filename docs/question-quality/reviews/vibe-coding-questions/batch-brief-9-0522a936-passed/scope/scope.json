@@ -1,0 +1,47 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "setup": "An AI tool generated your Android screen in both Jetpack Compose and XML layouts. In each version, the buttons are 40dp high with 20sp labels. Testers with default settings found no faults. Your users set the largest system font size. A study found generated Compose screens more accessible than generated screens with other layouts.",
+      "question": "Which version and change most likely leave the fewest accessibility faults?",
+      "correctAnswer": "Compose, with 40dp as the minimum height",
+      "wrongAnswers": [
+        "Compose, with the label size in dp",
+        "XML, with 40dp as the minimum height",
+        "XML, with the label size in dp"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-103",
+          "claim": "Generated native Android screens carry accessibility faults too, and the layout toolkit matters: across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods",
+          "grade": "moderate",
+          "boundary": "One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot. The same paper found that explicit requests for accessibility often added problems, which agrees with `-78`"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "setup": "Professionals, novices and non-developers use your AI app builder for different reasons. Most professionals and novices sign up with GitHub, and non-developers sign up only by email. You pick interview guests with this query, which should skip your Acme colleagues:\n```sql\nSELECT u.id, u.email\nFROM users u\nLEFT JOIN github_accounts g\n  ON g.user_id = u.id\nWHERE g.login NOT LIKE 'acme-%'\nORDER BY random()\nLIMIT 30;\n```",
+      "question": "Whose reasons are the interviews most likely to cover?",
+      "correctAnswer": "Those of professionals and novices",
+      "wrongAnswers": [
+        "Those of professionals, novices and non-developers",
+        "Those of novices and non-developers",
+        "Those of non-developers only"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    }
+  ]
+}

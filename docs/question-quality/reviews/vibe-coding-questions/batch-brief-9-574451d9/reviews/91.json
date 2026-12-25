@@ -1,0 +1,52 @@
+{
+  "questionKey": "SuOQeGprRPlb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Some days have no metrics row, and the monthly average hides that. Which aggregate shows the months with missing days?",
+  "inferredObjective": "The player can expose missing data behind an average with a count of the values that really exist after a left join.",
+  "inferredConcept": "Aggregates ignore NULL, so an average hides gaps; report the number of non-null observations beside it.",
+  "givenInformation": [
+    "The calendar has one row for each day.",
+    "The collector writes one row for each day, and none while it is down.",
+    "The left join keeps the days with no metrics row.",
+    "The outage lasted several weeks at an unknown time.",
+    "The monthly averages show no dip."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "COUNT(r.requests) skips the NULLs of the left join, so an affected month shows fewer than its number of days.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "LEFT JOIN daily_requests r ON r.day = c.day",
+    "FROM calendar c  -- one row per day",
+    "The metrics collector writes one row per day to daily_requests."
+  ],
+  "assumedKnowledge": [
+    "A left join fills unmatched right-side columns with NULL.",
+    "COUNT(column), AVG and MIN ignore NULL, and COUNT(*) counts every row."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The collector wrote no row, and not a zero, while it was down.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The player compares the count with the number of days in the month.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The outage stored zeros, so the lowest value of a month reveals it.", "answer": "C", "removedByText": true, "resolvedBy": "The collector itself writes the rows and was down, and \"The chart shows no dips.\" excludes weeks of zeros." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It counts the days with a measurement, so a month with lost days shows for example 12 and not 31.", "assumptions": ["Missing days are NULL after the join"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed column whose value falls with each missing day.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A count of days for each month sounds like the direct check for missing days.", "assumptions": ["Missing metrics remove calendar rows"], "contradictsScenario": true, "standing": "wrong", "reason": "The calendar is the left table, so every day stays and the count is always the full month.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An outage usually appears as an extreme low value, and MIN finds that.", "assumptions": ["Missing days count as zero"], "contradictsScenario": true, "standing": "wrong", "reason": "MIN ignores NULL and returns the lowest measured day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A row count is the usual first check for lost data.", "assumptions": ["The join drops unmatched days"], "contradictsScenario": true, "standing": "wrong", "reason": "The left join keeps unmatched days, so COUNT(*) is again the length of the month.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

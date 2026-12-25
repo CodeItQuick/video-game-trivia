@@ -1,0 +1,7 @@
+{
+  "questionKey": "i9GeQJB1cCpg",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both ask the player to predict the list after a reload when the data lives only in page memory. The reviewer also notes the false success message, which is a part of the same case. The setup gives the start state, the code and the reload, and the question asks for the result, so prediction fits. The words \"This is all the code that handles them\" supply a necessary fact and do not state the result.",
+  "flags": []
+}

@@ -1,0 +1,64 @@
+{
+  "questionKey": "NC2Y8PZI62lf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A job permanently deletes inactive accounts, and nothing can restore them. The present tests contain inactive accounts. Which untested case matters most?",
+  "inferredObjective": "The player ranks untested cases by the damage that cannot be undone, and checks that a destructive job spares the records it must keep.",
+  "inferredConcept": "Spend scarce test effort on the irreversible failure first",
+  "givenInformation": [
+    "The job hard-deletes inactive accounts",
+    "The database has no backup",
+    "The job is idempotent and can be rerun after a crash",
+    "All ten tests use a few inactive accounts",
+    "Production has 50,000 inactive accounts"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "No present test shows that the job spares an active account. If the filter is wrong, the job destroys live customer data with no way back. A crash on a large batch or on a null email only needs a rerun or a fix.",
+  "confidence": 0.9,
+  "decisiveClues": [
+    "the database has no backup",
+    "so you can rerun it after a crash",
+    "All ten tests use a few inactive accounts."
+  ],
+  "assumedKnowledge": [
+    "A hard delete removes the row permanently",
+    "A test of a destructive filter needs a record that must survive",
+    "Overlapping runs of an idempotent delete target the same rows"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A wrong deletion cannot be undone", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed large run can be repeated without damage", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The present tests have no active account", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The next test must close the visible gap in scale between the tests and production", "answer": "B", "removedByText": true, "resolvedBy": "The words \"so you can rerun it after a crash\" make a failure at scale recoverable, and \"the database has no backup\" makes a wrong delete permanent" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code often fails on null values, and real data has them.", "assumptions": ["The job reads the email"], "contradictsScenario": false, "standing": "wrong", "reason": "The account is inactive and must go anyway. The likely result is a crash, and the job can be rerun after a fix.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tests use a few accounts and production has 50,000, so a timeout or a long lock is likely.", "assumptions": ["A failure at scale does lasting harm"], "contradictsScenario": true, "standing": "wrong", "reason": "The job can be rerun after a crash, so this failure is recoverable. A deleted active account is not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A slow run can overlap the next one, and concurrency bugs escape ordinary tests.", "assumptions": ["Overlapping runs damage data"], "contradictsScenario": true, "standing": "wrong", "reason": "Both runs of a nightly idempotent delete target the same rows, which must go anyway.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten passing tests also pass for a job that deletes every account.", "assumptions": ["No test has an active account"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the only listed failure that destroys data that must stay, and there is no backup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "All ten tests use a few inactive accounts.", "developerSays": "All ten tests use only a few accounts, all inactive." }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"All ten tests use a few inactive accounts\" carries the key gap, but it does not say outright that the test data has no active account. A suspicious reader can think that some tests also have one.",
+      "recommendation": "Write \"All ten tests use only a few accounts, all inactive.\""
+    }
+  ],
+  "verdict": "keep"
+}

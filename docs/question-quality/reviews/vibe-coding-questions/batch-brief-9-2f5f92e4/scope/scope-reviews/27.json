@@ -1,0 +1,97 @@
+{
+  "questionKey": "Af4NThf8ju9V",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that builds a product with an AI agent and has a launch date.",
+      "inEvidence": "22 product team members in interviews, and 85 surveyed users.",
+      "standing": "match",
+      "explanation": "A team with a launch in four weeks is an example of the product teams that were interviewed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Most screens exist on mock data, and nobody has called the real API.",
+      "inEvidence": "Early front-end prototypes that must then integrate with \"backends, APIs and deployment pipelines\".",
+      "standing": "match",
+      "explanation": "Ten screens on mock JSON are a front-end prototype, and the partner's API is one of the named integrations.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which task gives the most information about the launch date.",
+      "inEvidence": "Which work is the main bottleneck after the minimum viable product.",
+      "standing": "match",
+      "explanation": "The main bottleneck decides when the work ends, so a first test of it informs the date most. The question needs no other measured result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The untested integration holds the risk for the launch, and not the remaining screens.",
+      "inEvidence": "Integration is the bottleneck, while prototypes of the front end are the common use.",
+      "standing": "match",
+      "explanation": "Both put the difficulty in the integration and not in the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI agent and a partner API with a sandbox.",
+      "inEvidence": "Tools of 2025, with models not named.",
+      "standing": "match",
+      "explanation": "The advice rests on an API that nobody has called yet. A newer tool does not remove that unknown from the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four tasks \"tells you the most\".",
+      "inEvidence": "\"The main bottleneck\", with a moderate grade from interviews and a survey.",
+      "standing": "match",
+      "explanation": "\"The most\" ranks four tasks, as \"main\" ranks the bottlenecks. The question does not promise that the launch slips.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A sandbox connection tells the team something about the date.",
+      "inEvidence": "Teams reported integration as the main bottleneck.",
+      "severity": "none",
+      "explanation": "The question is about information, and it does not say that the task makes the launch earlier or that integration causes a delay.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team chooses what to learn first.",
+      "inEvidence": "A common bottleneck across the interviewed people.",
+      "severity": "none",
+      "explanation": "The task tests whether the common bottleneck applies to this team. It does not assume the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks for the task with the most information.",
+      "inEvidence": "Integration was the main bottleneck, not the only one.",
+      "severity": "none",
+      "explanation": "A choice of the best first task leaves other risks open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing has failed in the scenario.",
+      "inEvidence": "Interviews and a survey, without a benchmark.",
+      "severity": "none",
+      "explanation": "There is no failure to explain and no measured difference across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A product team with one agent and one partner API.",
+      "inEvidence": "Product teams with several tools of 2025.",
+      "severity": "none",
+      "explanation": "The case stays with product teams, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

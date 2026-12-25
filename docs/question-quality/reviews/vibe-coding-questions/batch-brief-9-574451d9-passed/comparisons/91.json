@@ -1,0 +1,7 @@
+{
+  "questionKey": "SuOQeGprRPlb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the count that shows where a chart rests on missing data, and the reviewer describes a count of the existing values that exposes missing data behind an average. These are the same task and concept. The player chooses a column to add for a stated goal, so practical application fits. The treatment of NULL decides the answer, and the author lists it as necessary knowledge.",
+  "flags": []
+}

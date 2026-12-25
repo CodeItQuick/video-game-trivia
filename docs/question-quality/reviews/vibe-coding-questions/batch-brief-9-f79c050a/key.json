@@ -1,0 +1,65 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798226555593",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Exact Standard"
+      ],
+      "intent": {
+        "learningObjective": "Choose the release check that measures the same outcome as a benchmark of whole apps.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a Playwright test drives the app through a series of user steps in a browser",
+          "a smoke test of a page, a type check and a contract test do not finish a user task"
+        ],
+        "essentialContext": [
+          "Decisive clue: the benchmark counts the workflows that work, and not files, pages or routes",
+          "the model built a whole app, as in the benchmark",
+          "the pipeline has only a build, and one more check is possible"
+        ],
+        "misconceptionTested": "a green check of the parts shows that the whole app works",
+        "evidenceClaimIds": [
+          "vibe_coding-13"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Code that is correct for the type checker does what the user needs.",
+            "whyPlausible": "It covers the whole code, and it finds wrong fields between typed parts of the app.",
+            "whyIncorrect": "It never runs the app, so it cannot show that a user finishes a task.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A page that loads without an error works.",
+            "whyPlausible": "It runs the real app in a browser, it reaches all pages, and it is cheap to write.",
+            "whyIncorrect": "It takes no step after the load, so a dead button or a lost reservation stays hidden.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An app works when each of its API routes works.",
+            "whyPlausible": "Generated pages and routes often disagree, and a contract test fixes the format between them.",
+            "whyIncorrect": "It checks single routes, and not a series of steps from the page to the stored result.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

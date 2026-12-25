@@ -1,0 +1,92 @@
+{
+  "questionKey": "i9GeQJB1cCpg",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The dashboard adds a customer to React state only and shows a success message. What does the list contain after a page reload?",
+  "inferredObjective": "The player can see from the code that nothing is saved, although the interface says so, and can predict the state after a reload.",
+  "inferredConcept": "A success message in the interface is not proof of persistence. In-memory state returns to its initial value when the page loads again.",
+  "givenInformation": [
+    "The dashboard lists twelve customers.",
+    "The state starts from initialCustomers.",
+    "addCustomer changes only the state and shows a toast.",
+    "No other code handles the customers.",
+    "The user adds Ana and reloads the page."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The reload destroys the React state, and useState starts again from initialCustomers, which holds the twelve customers. No code stored Ana, so she is gone.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "This is all the code that handles them",
+    "useState(initialCustomers);",
+    "reload the page"
+  ],
+  "assumedKnowledge": [
+    "React state lives in page memory and does not survive a reload.",
+    "useState uses its argument as the initial value on each new load."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "No other code sends or stores the new customer.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "initialCustomers holds the twelve listed customers on each load.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The toast says that the customer is saved, and Ana was in the list.",
+      "assumptions": ["Some code stores the customer."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup shows all the code, and it has no request and no storage call. The toast is only text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The twelve customers are sample data, and the page keeps only the real entry.",
+      "assumptions": ["Ana is stored, and the initial list is not loaded again."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code does the opposite. The initial list loads each time, and Ana is not stored.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A reload clears React state, so the list looks empty.",
+      "assumptions": ["The state starts empty."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The state starts from initialCustomers and not from an empty array.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The state goes back to its initial value, and the change was only in memory.",
+      "assumptions": ["initialCustomers is the same on each load."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the useState call and from the absence of any code that saves.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

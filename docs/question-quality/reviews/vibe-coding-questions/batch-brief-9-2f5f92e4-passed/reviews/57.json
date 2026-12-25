@@ -1,0 +1,55 @@
+{
+  "questionKey": "6cnBU89D1NnC",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "If only 15 percent of the reports are real and each takes 15 minutes to triage, how many minutes of triage does one real bug cost?",
+  "inferredObjective": "The player knows what precision means and can turn it into the review cost of one true finding.",
+  "inferredConcept": "Low precision multiplies the review cost of each true positive",
+  "givenInformation": [
+    "20 bug reports",
+    "15 minutes to triage each report",
+    "A precision of 15 percent"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "At 15 percent precision, 3 of the 20 reports are real. The triage of all 20 takes 300 minutes, so each real bug costs 100 minutes.",
+  "confidence": 0.98,
+  "decisiveClues": ["Triaging one report takes you 15 minutes", "a precision of 15 percent", "for each real bug"],
+  "assumedKnowledge": ["Precision is the share of the reports that are real bugs"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The precision of the evaluation applies to these reports", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Precision is true positives divided by all reports", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A false report takes the same triage time as a real one", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The total triage time of the 20 reports", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"for each real bug\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some reports are false, so double the time of one report as a margin.", "assumptions": ["About half of the reports are real"], "contradictsScenario": true, "standing": "wrong", "reason": "It fits a precision of 50 percent and not of 15 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "15 minutes divided by 0.15 is 100 minutes.", "assumptions": ["The precision holds for this app"], "contradictsScenario": false, "standing": "defensible", "reason": "It spreads the time of all reports over the three real bugs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "300 minutes of triage divided by 15 gives 20 minutes.", "assumptions": ["15 percent means 15 real bugs"], "contradictsScenario": true, "standing": "wrong", "reason": "15 percent of 20 reports is three bugs and not 15.", "resolvedBy": "" },
+    { "answer": "D", "argument": "You must triage all 20 reports, and that takes 300 minutes.", "assumptions": ["The question asks for the total, or only one report is real"], "contradictsScenario": true, "standing": "wrong", "reason": "The total covers about three real bugs, and the question asks for one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "hand-written", "reason": "The question fixes the precision, so the origin of the app has no effect." },
+    { "quote": "on 120 websites", "reason": "The size of the evaluation enters no step of the answer." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"hand-written\" and \"on 120 websites\" are not used, because the question says \"At that precision\". The 120 is one more number among those that the player needs.",
+      "recommendation": "Delete both details."
+    }
+  ],
+  "verdict": "keep"
+}

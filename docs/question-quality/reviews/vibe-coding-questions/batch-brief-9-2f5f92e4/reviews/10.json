@@ -1,0 +1,48 @@
+{
+  "questionKey": "fKlfxb2192do",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four uploads differ in user, file type and size. Which explanation of the two failures agrees with all four log lines?",
+  "inferredObjective": "The player can compare log lines, separate the factors and report the cause that fits all of them.",
+  "inferredConcept": "Find the factor that all failures share and no success has",
+  "givenInformation": [
+    "User 1 uploads a 3MB JPG and a 30MB JPG with status 201",
+    "User 17 uploads a 30MB TIFF with status 500",
+    "User 1 uploads a 3MB TIFF with status 500"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both failures are TIFF files and both successes are JPG files. The user and the size do not follow the failures: user 1 fails with a small TIFF, and a 30MB JPG succeeds.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "user=1  large.jpg  30MB 201",
+    "user=1  small.tiff  3MB 500"
+  ],
+  "assumedKnowledge": [
+    "201 means that the upload succeeded and 500 means that the server failed"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Both failed uploads have the same cause", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The server processes an uploaded image with an image library", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The report covers only the first failure, the upload of user 17", "answer": "D", "removedByText": true, "resolvedBy": "The question says the failed uploads, in the plural, and the log shows a failure of user 1 too" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Every TIFF fails and every JPG succeeds, at both sizes.", "assumptions": ["The server decodes the uploaded image"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with all four lines.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A limit on the request body is a common reason why a 30MB upload fails and a 3MB upload works.", "assumptions": ["The failed files are the large ones"], "contradictsScenario": true, "standing": "wrong", "reason": "The 30MB JPG succeeds and the 3MB TIFF fails. A proxy limit normally gives 413 too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A 30MB image needs much memory when it is decoded, and a crash there gives status 500.", "assumptions": ["Only large files fail"], "contradictsScenario": true, "standing": "wrong", "reason": "The 3MB TIFF fails and the 30MB JPG succeeds.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first report says that the upload fails for user 17 and works for you.", "assumptions": ["Only user 17 has failures"], "contradictsScenario": true, "standing": "wrong", "reason": "User 1 also gets a 500, for small.tiff.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

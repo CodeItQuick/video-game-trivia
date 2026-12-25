@@ -1,0 +1,47 @@
+{
+  "questionKey": "Hgj3vJeyZLIg",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A label has a typo ten minutes before a deploy, and the full suite takes an hour. What is the safe way to correct it in that time?",
+  "inferredObjective": "The player can choose the change with the smallest effect and a check that fits both the risk and the time.",
+  "inferredConcept": "Under time pressure, make the smallest change and match the verification to what it can break",
+  "givenInformation": [
+    "The deploy is in ten minutes",
+    "The end-to-end suite takes one hour and passed on this commit",
+    "The typo is in one string of the button text",
+    "The AI tool regenerates the whole file on every request"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A manual edit changes one string and keeps the tested code. A look at the button covers that change in the time that is left. A prompt rewrites the whole file, and the suite cannot finish.",
+  "confidence": 0.97,
+  "decisiveClues": ["You deploy in ten minutes", "one-hour end-to-end suite", "regenerates the whole file on every request"],
+  "assumedKnowledge": [
+    "Regenerated code can change in places that nobody asked for",
+    "An instruction in a prompt does not guarantee an unchanged file"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The time of the deploy is fixed", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The visible text has no effect on the behavior of the button", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The deploy can wait until the suite is green again", "answer": "C", "removedByText": true, "resolvedBy": "\"You deploy in ten minutes\" and \"before the deploy\" fix the time" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The file is generated, so the fix belongs in the tool, and the request is small.", "assumptions": ["The tool changes only the string"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool rewrites the whole file, so the passed suite no longer covers it, and a check of one button does not either.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The added instruction limits the change to the typo.", "assumptions": ["The tool obeys the instruction exactly"], "contradictsScenario": false, "standing": "wrong", "reason": "The file is still generated again, and the instruction is no guarantee. A one-word manual edit has no such risk.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each change of a tested commit needs the full suite again.", "assumptions": ["One hour is available"], "contradictsScenario": true, "standing": "wrong", "reason": "The suite needs an hour, and the deploy is in ten minutes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One string changes, the id and the handler stay, and a quick look proves the fix.", "assumptions": ["The edit touches only the string"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the time and keeps the evidence of the suite for all other code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

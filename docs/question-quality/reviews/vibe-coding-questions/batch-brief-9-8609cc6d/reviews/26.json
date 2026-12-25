@@ -1,0 +1,120 @@
+{
+  "questionKey": "mQUk6cYtO3I7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A till app reads, reduces and saves a stock count. It is correct with one till, but with two tills the count ends three bottles too high although all sales are recorded correctly. Which fault causes that?",
+  "inferredObjective": "The player recognizes a lost update when two clients do an unprotected read, change and write on one value.",
+  "inferredConcept": "Concurrent read-modify-write without a lock or an atomic update loses changes.",
+  "givenInformation": [
+    "Each sale reads the count, subtracts the bottles and saves the new count.",
+    "One till with 60 sales gave a correct count.",
+    "Two tills shared 60 similar sales at the same calm pace.",
+    "The sales list holds all 60 sales with the correct bottles.",
+    "The shelf has 41 bottles, and the app counts 44."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The only change is a second till. When both tills read the same count, the later save overwrites the earlier one, so the bottles of one sale are not subtracted and the count is too high.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "the app reads the stock count, takes off the bottles and saves the new count",
+    "two tills shared 60 similar sales at the same calm pace",
+    "The sales list holds each of the 60 sales with the correct bottles."
+  ],
+  "assumedKnowledge": [
+    "Two clients can interleave a read and a write, and then the last write wins."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Both tills change the same stored count.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No sale is missing from the list or recorded with a wrong quantity.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nothing protects the read and the save against another till.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The app ignores the quantity of a sale, which also leaves the count too high.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "On Friday, 60 similar sales gave a count that \"matched the shelf\", so the quantity is handled correctly."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One bottle too few subtracted in three sales gives exactly three extra bottles.",
+      "assumptions": [
+        "Friday had no sale of two bottles."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The Friday sales were similar and the count was correct. The fault appears only with the second till.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two tills create more load, and an overloaded app can drop work.",
+      "assumptions": [
+        "Saturday had more load than Friday."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The number of sales and the calm pace were the same on both days.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Two sales read the same number, each saves its own result, and the second save removes the first subtraction.",
+      "assumptions": [
+        "Both tills share one count."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the start with two tills, the direction of the error and the complete sales list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Unsent sales of a second device leave the central count too high, and they start with the second till.",
+      "assumptions": [
+        "Some sales are missing from the central list."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sales list holds each of the 60 sales, so all of them arrived.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best explains",
+      "decidedBy": "The fault must fit the correct Friday, the complete sales list, the calm pace and the count that is too high.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

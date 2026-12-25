@@ -1,0 +1,42 @@
+{
+  "questionKey": "q5JASuQQDjL2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The same commit runs after a full npm ci on a clean laptop, but fails in Docker with dayjs missing after npm ci --omit=dev. What explains the difference?",
+  "inferredObjective": "The player can trace a missing module in a production install to a runtime package in devDependencies.",
+  "inferredConcept": "A package that runtime code imports must be a production dependency",
+  "givenInformation": [
+    "A new laptop with npm ci runs the app",
+    "Docker uses the same commit with npm ci --omit=dev",
+    "The Docker install succeeds",
+    "The app in Docker cannot find dayjs"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The flag is the relevant difference. It skips devDependencies, so a dayjs entry there is installed on the laptop and left out of the image.",
+  "confidence": 0.98,
+  "decisiveClues": ["npm ci --omit=dev", "on a new laptop", "The install succeeds"],
+  "assumedKnowledge": ["--omit=dev skips the packages in devDependencies", "npm ci installs exactly what the lockfile lists"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "npm ci with no flag installs development dependencies on the laptop", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The laptop has no leftover copy of dayjs", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the laptop is new and that you cloned the app" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The Node version in an image often differs from the one on a laptop.", "assumptions": ["An old Node version makes the module impossible to find"], "contradictsScenario": true, "standing": "wrong", "reason": "A version conflict gives an engine warning or a syntax error. It does not remove a package after a successful install.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated code often imports a package that nobody declared.", "assumptions": ["The laptop got dayjs from another place"], "contradictsScenario": true, "standing": "wrong", "reason": "npm ci on a new laptop then also lacks dayjs, but the app starts there.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A removed version breaks an install that has no cached copy.", "assumptions": ["Docker fails to download the package"], "contradictsScenario": true, "standing": "wrong", "reason": "The install then stops with an error, but the setup says that it succeeds.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The Docker command drops development dependencies, and dayjs is one of them.", "assumptions": ["The runtime code imports dayjs"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the working laptop, the successful install and the missing module.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

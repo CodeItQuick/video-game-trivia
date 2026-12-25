@@ -1,0 +1,26 @@
+{
+  "explanationKey": "cvEV0vSgOzCF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When the same version works in one environment and fails in another, the cause is in what differs between the two, so compare those differences first and rehearse with the production setup.",
+    "situation": "One container image sends email correctly in staging. In production the same image starts, but each email fails with a timeout. Staging and production use the same mail provider and the same credentials. Only production runs in a subnet with an outbound firewall rule.",
+    "action": "Do not search the mail code. Check the firewall rule, because it is the difference between the two environments, and add the same rule to staging.",
+    "difference": "The task is a network fault at runtime and not a package install. The deciding fact is a firewall rule and not a dependency list or an install flag.",
+    "stopsWhere": "A fault that depends on time or chance, such as a race condition, can appear in one of two identical environments. A comparison of the setups then finds nothing that explains it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'Only the image omits the packages under devDependencies' and 'dayjs belongs under dependencies' both support the answer that dayjs was listed as a development dependency.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the image, the new laptop, the lockfile case, the Node version and the removed version, which are all displayed. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the image skips devDependencies, and the app imports dayjs at runtime, so the package is absent only there.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer is that both files leave out dayjs. 'If both files left out dayjs, the new laptop would not have it either' refutes it with the working laptop.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers are introduced with 'In a 2026 study of 300 generated programs' and agree with the claim: 68.3 percent ran, and half of the failures were dependencies and configuration. The advice starts apart with 'Next time' and is not attributed to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single study and the 300 programs. The Java rate and the number of agents do not change what a player does with a Node install.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Before you ship an app, start it from the same install command that production uses' is a step that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two commands, the successful installs and the missing module are in the setup. That the app imports dayjs at runtime follows from 'the app cannot find the module dayjs'. The rest is npm knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It repeats the failure type that the claim reports, 'missing dependencies and configuration', and does not say why agents make this mistake.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea, 'look at what differs between the two installs', and the second gives the deciding fact, 'Only the image omits the packages under devDependencies'.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule to look at the difference between a working and a failing environment decides the firewall case, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

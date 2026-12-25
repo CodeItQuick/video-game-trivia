@@ -1,0 +1,7 @@
+{
+  "questionKey": "2kcZJKOmzqq8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements name a lost update between two workers and ask the player to find it. The question goes from a stock that is too high back to the fault, so diagnosis fits. The answers describe the mechanism in plain words, so no term decides the result. The player must use the code, the second worker and the direction of the error.",
+  "flags": []
+}

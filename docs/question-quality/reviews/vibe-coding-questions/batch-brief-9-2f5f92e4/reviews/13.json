@@ -1,0 +1,42 @@
+{
+  "questionKey": "MCnVEFr/zTG9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A benchmark shows an effect of prompt language, but your bug appears in both languages. Which statement respects the benchmark and also explains and fixes your bug?",
+  "inferredObjective": "The player can accept a general finding and still see that a controlled comparison points to a missing requirement in this case.",
+  "inferredConcept": "A general effect does not explain a case in which the varied factor made no difference",
+  "givenInformation": [
+    "Models solved fewer benchmark tasks with Chinese prompts",
+    "The prompt asks to delete the user and all related rows",
+    "The code deletes invoices that the law requires you to keep",
+    "An accurate English translation gives the same bug"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The benchmark shows that language can matter. The translation did not change the bug, and neither prompt says to keep invoices, so the missing retention rule is the cause to fix.",
+  "confidence": 0.96,
+  "decisiveClues": ["solved fewer tasks with Chinese prompts", "Delete the user and all related rows.", "An accurate English translation gives the same bug."],
+  "assumedKnowledge": ["A model follows the stated request and does not know an unstated legal requirement"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The prompt does not mention that invoices must stay", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup quotes the prompt" },
+    { "text": "The model follows a retention rule when the prompt gives one", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It keeps the benchmark result and adds the requirement that both prompts lack.", "assumptions": ["The missing requirement causes the deletion"], "contradictsScenario": false, "standing": "defensible", "reason": "Both prompts literally order the deletion of all related rows, and invoices are related rows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The benchmark favors English, so a switch to English is the evidence-based step.", "assumptions": ["English changes the result here"], "contradictsScenario": true, "standing": "wrong", "reason": "The accurate English prompt gave the same bug.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Your own test showed no effect of language, and the rule is the right fix.", "assumptions": ["One pair of prompts outweighs the benchmark"], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark found a difference between the languages, so never is false.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stronger model possibly recalls that invoices have legal retention periods.", "assumptions": ["The model overrides an explicit order to delete all related rows"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact is about model strength, and the prompt still orders the deletion of invoices.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

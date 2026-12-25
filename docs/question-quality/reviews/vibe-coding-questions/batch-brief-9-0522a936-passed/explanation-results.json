@@ -1,0 +1,74 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "explanationKey": "7mj/BFutpB/V",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Spend scarce checking time on the fault that nobody can reverse, before the faults that are more likely but easy to repair.",
+        "situation": "You have 20 minutes to review a release. It sends a price notice to a customer list by email, and it also changes the layout of an internal dashboard. The dashboard change is large and probably has a fault. You can roll it back in a minute.",
+        "action": "Use the 20 minutes on the recipient list and the text of the email, because nobody can recall a sent email. Let the dashboard wait.",
+        "difference": "The task is to divide review time, and not to pick a test case for a filter. The deciding fact is that a sent message cannot come back, and not that deleted rows have no backup.",
+        "stopsWhere": "It gives weak advice when the permanent fault is almost impossible and the repairable fault occurs each day at a high cost. The principle ranks by permanence and does not say how to weigh a large difference in probability.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "explanationKey": "BV9OaTlU13aR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A passed check is evidence only for the conditions in which it ran, so a release must keep the conditions that can change the result.",
+        "situation": "A team tested a new PDF report generator on a staging server with 16 GB of memory, on the largest real reports, and each one finished. Operations plans to run it in production in containers with a limit of 1 GB. A container size of 16 GB is also available, and cost is not a concern.",
+        "action": "Release in the 16 GB container, or repeat the test under the 1 GB limit first. The passed test does not support the 1 GB release.",
+        "difference": "The task is the selection of a container size for a report generator, not the width of a rollout for an import. The deciding fact is a memory limit, not calls that overlap in time.",
+        "stopsWhere": "The principle does not say which differences matter. Production always differs from a check in some way, such as the date or the host name, and a strict reading blocks every release. A person needs knowledge of the system to see which difference can change the result.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "explanationKey": "14dmHNOn0RKu",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "If the way you select people removes a whole group, the result says nothing about that group, so look at who is left before you use the sample.",
+        "situation": "A support lead wants to know why customers cancel. The plan is to show a survey inside the product to users who log in this month. Customers who cancelled lost their login on the day of the cancellation. The lead has their email addresses.",
+        "action": "Do not use the in-product survey for this question, because no cancelled customer can see it. Contact the cancelled customers by email, and count how many of them are in the list first.",
+        "difference": "The task is the choice of a survey channel, not the reading of a SQL query. The deciding fact is that cancelled customers cannot log in, and no join, NULL or filter condition has a role.",
+        "stopsWhere": "The principle finds a group that is fully absent. It gives no advice when each group is present but the people who answer differ from those who do not, because a count for each group then looks correct.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "explanationKey": "fM3w17sVUu0x",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Use a general result to choose where to start, then use the real conditions of your own users to find what you must still repair.",
+        "situation": "A public benchmark ranks one speech-to-text service first. Your users are drivers who dictate in a loud truck cab, and the benchmark used quiet recordings. You must choose a service and prepare it for release this month.",
+        "action": "Start with the service that the benchmark ranks first. Then test it with recordings from truck cabs, and repair what fails there, for example with a noise filter.",
+        "difference": "The task is to select and prepare an audio service, and not to repair the size of a button. The deciding fact is the noise around the user, and not a font setting or a layout unit.",
+        "stopsWhere": "It gives the wrong advice when the general result comes from conditions that reverse the ranking for your users. Then the first choice is a bad start, and repairs do not make it the best option.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

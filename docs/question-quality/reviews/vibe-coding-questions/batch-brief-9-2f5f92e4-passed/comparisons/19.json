@@ -1,0 +1,7 @@
+{
+  "questionKey": "mtmKsXp+nHN/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the two inputs that fix the start of a rule. The reviewer calls them adjacent boundary values, and the text tests that with 499 and 500. The player chooses test inputs, so practical-application fits. The rule and the single cutoff are in the setup, and each wrong pair leaves another cutoff possible.",
+  "flags": []
+}

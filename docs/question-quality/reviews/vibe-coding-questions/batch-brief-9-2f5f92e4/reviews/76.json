@@ -1,0 +1,52 @@
+{
+  "questionKey": "Svpsv6mSdR9R",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A teammate says that students edited by hand because most generated code was wrong. Which extra observation speaks against that cause?",
+  "inferredObjective": "The player can tell evidence that conflicts with a causal explanation from evidence that is neutral or supports it.",
+  "inferredConcept": "Test a causal claim against an observation that it does not predict",
+  "givenInformation": [
+    "Students with an AI model edited by hand more often on harder tasks",
+    "The teammate says that they took over because most generated code was wrong"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If most of the code was wrong, the manual work must be large and spread over the task. Short fixes at the end mean that the students kept most of the generated code.",
+  "confidence": 0.9,
+  "decisiveClues": [
+    "They took over because most of the generated code was wrong.",
+    "short fixes just before submission"
+  ],
+  "assumedKnowledge": [
+    "Code that is mostly wrong needs large rewrites and not short fixes"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Short fixes show that most of the generated code stayed in the submission", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small late edits are final polish. They do not fit students who had to replace mostly wrong code.", "assumptions": ["The size of the edits reflects how much code was wrong"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only finding that the explanation of the teammate does not predict.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More time suggests that the difficulty of the task, and not bad code, caused the manual work.", "assumptions": ["The time was not spent on repairs"], "contradictsScenario": false, "standing": "wrong", "reason": "Repairs of wrong code also take longer, so the finding fits the explanation too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the code was wrong, students would ask the model again, so fewer prompts look inconsistent.", "assumptions": ["Students answer wrong code with more prompts"], "contradictsScenario": false, "standing": "wrong", "reason": "Students who give up on wrong code and take over also send fewer prompts, so it agrees with the teammate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Failed tests add a measured fact about the generated code on harder tasks.", "assumptions": ["The question asks for relevant evidence of any direction"], "contradictsScenario": true, "standing": "wrong", "reason": "More failures support the explanation and do not contradict it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Short fixes\" can still be repairs of wrong code. The finding speaks against \"most of the generated code was wrong\" only through the unstated step that the students kept the rest of the code.",
+      "recommendation": "Say that the edits left most of the generated code unchanged, for example \"Most manual edits changed a few lines just before submission\"."
+    }
+  ],
+  "verdict": "keep"
+}

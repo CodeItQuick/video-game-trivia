@@ -1,0 +1,7 @@
+{
+  "questionKey": "oLBpmPdoFn86",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives end at the same result: the image with the unreplaced empty alt disappears for a screen reader user. The author puts more weight on the skipped manual step, and the reviewer puts more on the empty attribute, but the player must join the two to answer. The question asks what happens after the release, so prediction fits. The setup gives the result of the study, and the player applies the behavior of an empty alt, which is more than the meaning of a term.",
+  "flags": []
+}

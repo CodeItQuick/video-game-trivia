@@ -1,0 +1,26 @@
+{
+  "explanationKey": "lt7/94GgV08f",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Agreement between two implementations does not show that they are correct, because they can share a fault. Compare with an answer that you got independently.",
+    "situation": "A finance team replaces an old tax report with a new service. Both give the same totals for each invoice of last year, and the team wants to approve the change. The new service reads its tax rates from the same table as the old report, and one rate in that table was not updated after a change in the law.",
+    "action": "Do not approve from the match alone. Calculate the tax of a few invoices by hand from the published rates, with one invoice for the changed rate, and compare the service with those values.",
+    "difference": "The task is to approve a system replacement, not to select an assertion for a function. The deciding fact is a shared outdated data source, not the default sort of a language.",
+    "stopsWhere": "It gives little help when nobody can work out the answer independently, such as for a large simulation. A comparison of separate implementations is then one of the few checks available.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that both functions return 11 for [9, 10, 11] while the median is 10, \"so that assertion fails\". That failure exposes the bug.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The lists [9, 10, 11] and [300, 100, 200], the random lists and the sort with no comparator are displayed. The value 11 is the output of the displayed code.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It traces the fault: numbers sort \"as strings\", the list becomes [10, 11, 9], and the middle value is wrong.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted 1,000 random lists learns that the comparison passes \"for each random list, because both sort in the same wrong way\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes no reference to a study, so advice cannot read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty and there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"solve a few small inputs by hand, and include numbers with different lengths\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both sort calls are visible in the setup. The string order is knowledge of JavaScript, and the median comes from simple arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it names belongs to the code and not to a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that two implementations \"can agree and share one bug\". Sentence two gives the deciding fact about a sort without a comparator.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for an independent answer decides the approval of a tax service that matches an old report, where the shared fault is in the data.", "suggestedFix": "" }
+  ]
+}

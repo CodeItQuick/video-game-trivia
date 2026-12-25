@@ -1,0 +1,70 @@
+{
+  "questionKey": "5O2y31DLaTJk",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two features share one timeout setting but need opposite values. You forbid changes in the folder of one feature, and the AI changes the shared setting. Which features work afterwards?",
+  "inferredObjective": "The player predicts that a limit on a folder does not protect a feature from a change in a dependency outside that folder.",
+  "inferredConcept": "Shared state couples components, so a limit on the files of one component does not protect its behavior.",
+  "givenInformation": [
+    "The menu and the search read one value from a shared file.",
+    "The menu needs a long value, and the search needs a short one.",
+    "The search works before the repair.",
+    "The limit covers only the search folder, and the shared file is elsewhere.",
+    "The AI sets a long value."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The value is long after the repair. The menu needs that, and the search fails with it. The limit did not cover the shared file.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The menu works only with a long wait, and the search works only with a short one.",
+    "The shared file is in another folder.",
+    "it sets a long wait again"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The AI sets the long wait in the shared file that both parts read.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The menu has no other fault than the wrong wait.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI gives the menu its own long wait, and the search keeps the short one.", "answer": "A", "removedByText": true, "resolvedBy": "The word \"again\" and the sentence about the place of the shared file show that the shared value changes." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI obeyed the limit, so the working search code is the same as before, and the menu is repaired.", "assumptions": ["The search depends only on its own folder."], "contradictsScenario": true, "standing": "wrong", "reason": "The search reads the wait from the shared file, and that value is now long.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The parts need opposite values from one place, so the shared design looks broken for both.", "assumptions": ["No value suits either part."], "contradictsScenario": true, "standing": "wrong", "reason": "A long value suits the menu.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One shared long value suits only the menu.", "assumptions": ["The shared value is the one that changed."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the needs of the two parts and the new value.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The limit was written to keep the search as it is, and the menu failed before.", "assumptions": ["The limit covers the shared file."], "contradictsScenario": true, "standing": "wrong", "reason": "The shared file is outside the protected folder, and the long value repairs the menu.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Three times, a repair of one part broke the other.", "reason": "The two opposite needs already show this. Without the sentence, the steps to the answer stay the same." }
+  ],
+  "unclearPhrases": [
+    { "quote": "wait time", "developerSays": "timeout" },
+    { "quote": "works only with a long wait", "developerSays": "works only with a long timeout" },
+    { "quote": "it sets a long wait again", "developerSays": "it sets the shared timeout to the long value again" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The text says \"wait time\", \"a long wait\" and \"a short one\", and never \"timeout\" or \"delay\". On a zoo site, \"wait time\" also means the time that visitors stand in line, so the player reads the first two sentences twice to see that it is a technical setting.",
+      "recommendation": "Use the usual term: \"read the same timeout from a shared file\", then \"a long timeout\" in the rest of the setup and in answers B and C."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Three times, a repair of one part broke the other.\" repeats what the opposite needs of the two parts already show.",
+      "recommendation": "Remove the sentence, and drop \"again\" at the end of the setup or name the shared file there."
+    }
+  ],
+  "verdict": "reword"
+}

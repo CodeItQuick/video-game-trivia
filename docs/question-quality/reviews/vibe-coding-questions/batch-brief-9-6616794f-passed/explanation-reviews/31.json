@@ -1,0 +1,81 @@
+{
+  "explanationKey": "/f0psmAGpc/1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Risk travels along dependencies. What matters is how many steps read the result of an earlier step, not how many steps there are, so trace what reads what before you decide where to spend care.",
+    "situation": "A nightly pipeline has 40 jobs. You find that one job, currency conversion, wrote wrong values last night. The job table shows that 36 jobs read only raw source files. Three jobs form a line: margin reads the conversion output, forecast reads margin, and the board report reads forecast. You must decide which jobs to run again before the morning.",
+    "action": "Trace the inputs of each job. Repair the conversion job, then run margin, forecast and the board report again in that order. Leave the 36 jobs that read only raw files.",
+    "difference": "The task is to limit the damage of a known error after the fact, not to choose which piece of work an agent builds in steps. The deciding fact is which jobs are downstream of one bad output, not which of four candidates has the longest chain.",
+    "stopsWhere": "It gives the wrong advice when independent items share one repeated defect. If the same wrong formula is filled down 900 rows, no row reads another, but all 900 are wrong. The depth of the dependencies does not show that risk.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"In Loan, each formula reads the result of the formula before it\" supports Loan, and the other three spreadsheets are each described as not chained. The finding keeps its direction: \"worse results with more chained calculations\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "Loan, Taxes, \"the fixed rate in B9\", \"the 900 products and the 90 lookups\" all match the displayed log and answers. It names answers by content and not by letter or position. The benchmark is a supporting finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: each Loan formula reads the one before, so \"a mistake in the first cell moves through three more calculations\". That shows why Loan is the chain that the tests warn about.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked Orders for its volume reads that \"the number of formulas\" does not make a chain and that the 900 products \"do not read each other\". A player who picked Taxes also learns that each formula reads its own amount and B9.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are attributed to \"a 2026 benchmark\" and \"related studies\", and they claim no more than the evidence. \"Nobody tested small steps there, so the split is our advice\" marks the recommendation as the view of the author.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the 18 agents, the finance spreadsheets, and the fact that small steps were not tested. The missing detail, that the related studies used GPT models on small problems, does not change which spreadsheet a player splits.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Next time, trace the references before you choose what to split\" is an action that a player can do at work, and it does not depend on a score from a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The cell references, the row counts, the limit of one stepwise build and the test result are all in the setup. The explanation only reads those references. That column B of Taxes holds amounts is a plain reading of the log and not a new reason.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The explanation does not say why the agents did worse. The sentence about a mistake that moves through later cells describes how dependent formulas work, and it is not offered as the cause of the benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "Sentence one gives the idea, \"The depth of the dependencies makes a chain, and not the number of formulas\". Sentence two gives the deciding fact, that each Loan formula reads the previous result. The study comes later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The kind is new-situation. The idea that errors follow dependencies and not volume decides which pipeline jobs to run again after a bad output, which is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

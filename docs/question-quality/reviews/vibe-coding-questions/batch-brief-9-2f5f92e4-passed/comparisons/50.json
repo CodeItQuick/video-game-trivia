@@ -1,0 +1,7 @@
+{
+  "questionKey": "aEB1yJ+JNW7k",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find the gap between two correct notes, a client that retries and a server that creates an order for each POST. The reviewer uses the word idempotency, and the author speaks of an interaction that nobody worked out, but the task is one. The answers are possible causes of the duplicate orders, so diagnosis fits. The player must know that a timed-out request can still succeed, and the text does not state this.",
+  "flags": []
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "yIqMg+GrWc0v",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The export is broken and a report is due tonight. How do you give the board a comparison of the districts without exposing recipients and without a gamble on the export?",
+  "inferredObjective": "The player goes back to the real need and meets it with data that is already correct, instead of one more try at a broken feature.",
+  "inferredConcept": "Meet the deadline with the smallest sufficient workaround, and share only the data that the reader needs",
+  "givenInformation": [
+    "The app shows correct totals for the four districts",
+    "The list holds 900 deliveries with names and addresses",
+    "The export still fails after five repairs, with no known cause",
+    "The board compares districts tonight",
+    "The board must not see who gets food"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Four known-correct totals are all that a district comparison needs. To type them takes minutes, exposes no recipient and does not depend on the export.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "you know that these totals are correct",
+    "the board compares the districts in a report",
+    "The board must not see who gets food."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The district totals are enough for the comparison of the board", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the board compares the districts" },
+    { "text": "The export file contains the names and addresses of the list", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The numbers are on the screen and correct, and the repair can wait until there is no deadline.", "assumptions": ["Totals per district are what the report compares"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets the deadline and the privacy rule, and it uses only figures that are known to be correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Screenshots avoid the broken export and copy the data with no typing errors.", "assumptions": ["The board is allowed to see the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The pages show names and addresses, which the board must not see.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A working export is needed anyway, and one more request costs little.", "assumptions": ["The sixth repair works", "The file has no personal data"], "contradictsScenario": true, "standing": "wrong", "reason": "Five repairs gave no cause, so success tonight is a gamble, and the exported list holds the recipients.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Own sums from the raw data give the board only totals and also check the app.", "assumptions": ["There is time to copy 900 rows without an error"], "contradictsScenario": false, "standing": "wrong", "reason": "It recreates by hand four totals that are already known to be correct, and it adds copy errors and another copy of the personal data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "least risk", "decidedBy": "The risk of a missed deadline, wrong totals or exposed recipients. Answer A is lowest on each one.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

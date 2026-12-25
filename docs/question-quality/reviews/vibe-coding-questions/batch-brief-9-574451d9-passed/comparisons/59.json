@@ -1,0 +1,7 @@
+{
+  "questionKey": "fOBNo3FjAhK6",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the repair that changes the least tested behavior before a deploy. The written one names only the choice between a manual edit and a prompt. The blind one also names the choice between the key and the value, which two wrong answers test. That is a wider statement of the same idea, and the written knowledge covers the lookup. The player chooses a fix under a limit of time, so practical-application fits.",
+  "flags": []
+}

@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to tell a dependent chain of calculations from many independent formulas. The text tests this: the player must trace the references in the log to see that only Loan reads earlier results, while the 900 and 90 filled rows and the four Taxes formulas do not. The reviewer adds that checking effort goes to the risky task, which is the frame of the case and not another concept. The type conceptual-understanding fits, because the player shows where the idea of a chain applies and where it stops. The choice under a time limit also resembles practical-application, but the written type is one of the two that fit. The setup gives the test result, so no study knowledge is necessary, and it does not say which spreadsheet has a chain.",
+      "flags": []
+    }
+  ]
+}

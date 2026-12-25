@@ -1,0 +1,41 @@
+{
+  "questionKey": "APaOWpbjIwI8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "From two outputs of an averaging function, find out which pandas method it uses for a missing value.",
+  "inferredObjective": "The player can infer the treatment of missing data from small probe inputs and knows what four pandas methods do.",
+  "inferredConcept": "Probe hidden behavior with small inputs that give a different output for each candidate",
+  "givenInformation": [
+    "[10, None, 40] gives 20.0",
+    "[40, None, 10] gives 30.0",
+    "The function averages the samples with pandas"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "ffill copies the previous value: 10, 10, 40 averages 20, and 40, 40, 10 averages 30. Both outputs match, and no other method gives them.",
+  "confidence": 0.99,
+  "decisiveClues": ["average_cpu([10, None, 40])", "20.0", "average_cpu([40, None, 10])", "30.0"],
+  "assumedKnowledge": ["ffill copies the last known value forward and bfill copies the next value back", "dropna removes missing values and fillna(0) puts zero in their place"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The function takes a plain mean after it handles the gap", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the function averages the samples" },
+    { "text": "pandas treats None in a numeric list as a missing value", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Zero is a common default, and it pulls the average down as in the first call.", "assumptions": ["The sum with zero gives the printed averages"], "contradictsScenario": true, "standing": "wrong", "reason": "Both calls then print about 16.7, because the order does not matter.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The result follows the value before the gap in both calls.", "assumptions": ["The mean covers three values"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives exactly 20.0 and 30.0.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The result depends on the order, which fits a fill from a neighbor.", "assumptions": ["The next value fills the gap"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives 30.0 for the first call and 20.0 for the second, the reverse of the output.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The pandas mean skips missing values by default, so this is the usual behavior.", "assumptions": ["The mean covers two values"], "contradictsScenario": true, "standing": "wrong", "reason": "Both calls then print 25.0.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

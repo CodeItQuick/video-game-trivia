@@ -1,0 +1,45 @@
+{
+  "questionKey": "kL/XZTVrJSIp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Agents did worse on spreadsheets with long chains of dependent calculations. Which of these four fill-down formulas makes such a chain, and so deserves the careful build?",
+  "inferredObjective": "The player reads relative and absolute references and sees which fill-down makes each row depend on the row before it.",
+  "inferredConcept": "The depth of a dependency chain is different from the number of independent calculations.",
+  "givenInformation": [
+    "Agents generated spreadsheets from one request in the tests.",
+    "Quality fell once more than a few calculations were chained.",
+    "Only one spreadsheet can be built in small, checked steps.",
+    "Each answer gives a formula, its first cell and its number of rows."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Filled down, `=D2*C3` becomes `=D3*C4` in D4, so each row uses the result of the row above. That is a chain of 40 calculations. In the other three, no row uses the result of another filled row.",
+  "confidence": 0.95,
+  "decisiveClues": ["got worse once they chained more than a few calculations", "`=D2*C3` in `D3`, filled down 40 rows"],
+  "assumedKnowledge": ["A relative reference moves with the fill.", "The `$` in `D$2` keeps the row fixed."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tests connect worse results to chained calculations.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A chain means that one calculation uses the result of another.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A relative row reference shifts by one for each row of a fill-down.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The spreadsheet with the most calculations carries the most risk.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says \"chained\", and the 900 products do not use each other's results." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A lookup has more arguments than a product and reads a second table, so an agent has more to get wrong.", "assumptions": ["Formula complexity is the risk."], "contradictsScenario": true, "standing": "wrong", "reason": "Each lookup stands alone, and the tests name chains as the problem.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Every row refers to column D, the same column as the formula, so the rows look dependent on each other.", "assumptions": ["The reference moves with each row."], "contradictsScenario": false, "standing": "wrong", "reason": "`D$2` stays on row 2, so all 90 rows read one fixed cell and no chain exists.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With 900 rows, it has by far the most calculations.", "assumptions": ["Volume counts as a chain."], "contradictsScenario": true, "standing": "wrong", "reason": "The rows are independent products of B and C.", "resolvedBy": "" },
+    { "answer": "D", "argument": "D42 depends on D41, which depends on D40, and so on to the first row. One error spreads through all later rows.", "assumptions": ["The formula has relative references, as shown."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only formula that uses the previous result, for 40 steps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

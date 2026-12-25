@@ -1,0 +1,43 @@
+{
+  "questionKey": "0SuBmhYl2Dy3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The lead says there are no migration rules, but her edit to an index migration shows that she follows one. Which question brings out the general rule behind the edit?",
+  "inferredObjective": "The player can turn a reviewer's concrete correction into a general instruction by a question about its reason.",
+  "inferredConcept": "Ask for the reason behind a concrete decision to make tacit knowledge explicit",
+  "givenInformation": [
+    "The lead believes that the team has no migration rules",
+    "She changed CREATE INDEX to CREATE INDEX CONCURRENTLY",
+    "The rule must help with every kind of migration"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The reason for the edit is that a plain index build blocks writes to the table. That reason, do not block a live table, carries over to migrations that create no index.",
+  "confidence": 0.94,
+  "decisiveClues": ["Your tech lead says the team has no rules for Postgres migrations", "helps with every kind of migration"],
+  "assumedKnowledge": ["CONCURRENTLY applies to index operations and avoids a lock that blocks writes", "People often cannot state a rule that they apply, but can explain one decision"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The lead made the edit for a reason that she can explain", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The lead does not recognize that she has a rule", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that she claims the team has no rules" }
+  ],
+  "otherReadings": [
+    { "reading": "The aim is a rule for index migrations only, so confirm the keyword", "answer": "D", "removedByText": true, "resolvedBy": "The words that helps with every kind of migration" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It starts from a real decision and asks for its purpose, which is the part that applies to other migrations.", "assumptions": ["She can explain the edit"], "contradictsScenario": false, "standing": "defensible", "reason": "The avoided problem, a blocked table, exists for many schema changes and gives a general rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second worked example shows more of how she thinks.", "assumptions": ["The next migration shows the same principle"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives another solution for one case and leaves the reason unspoken, so the rule must still be inferred.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It asks directly for what you want to write down.", "assumptions": ["She can list the rules"], "contradictsScenario": true, "standing": "wrong", "reason": "She already said that there are no rules, so the same request gives the same reply.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It turns her edit into a clear instruction that the agent can follow.", "assumptions": ["A rule about index creation is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The keyword works for index operations only, and the setup wants a rule for every kind of migration.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

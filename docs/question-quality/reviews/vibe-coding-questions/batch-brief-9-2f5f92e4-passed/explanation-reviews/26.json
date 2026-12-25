@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XjmWvv+nsYoT",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If code reads a state and acts on it in a separate step, another process can change the state in between. The two steps must be one atomic operation.",
+    "situation": "A signup form checks that a username is free and then inserts the account. During a launch, many people sign up at the same moment. You must decide whether the check is enough to keep usernames unique.",
+    "action": "Do not rely on the check. Put a unique constraint on the column, so that the database checks and inserts in one step, and handle the rejected insert.",
+    "difference": "The task is to design a uniqueness guarantee before launch, not to diagnose a wrong count. The deciding fact is a check before an insert. No saved value is overwritten.",
+    "stopsWhere": "It gives no useful advice when the step between read and write is long or needs a person, such as a payment on another site. A single atomic update cannot span that, so a reservation is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The example in which both workers save 49 'and one sale disappears' is one worker overwriting the update of the other.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the read, the separate write and the displayed causes. The stock of 50 comes after 'Suppose', so it is clearly an example.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the sequence step by step, from two equal reads to a stock that is one too high.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Timeouts would also leave the stock too high, and the text removes their stated cause: 'The number of sales did not change, so no extra load explains timeouts.'", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that 'No study is behind this answer, because the code decides it.'", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a search to do when a worker is added, and a repair: move the change into one atomic update.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal number of sales, the correct result with one worker and the code are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the displayed code and not to a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence names the separate read and write and why this loses updates. The second puts both workers of the scenario in that gap.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a read and a write also decides how to protect unique usernames.", "suggestedFix": "" }
+  ]
+}

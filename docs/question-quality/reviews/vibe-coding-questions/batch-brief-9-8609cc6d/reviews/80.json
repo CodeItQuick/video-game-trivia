@@ -1,0 +1,51 @@
+{
+  "questionKey": "7L170ijCM9Za",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Both groups had apps that passed the same tests, but one group was much worse at a change without the AI. Why did the test results give no sign of this?",
+  "inferredObjective": "The player can tell apart what a software test measures and what its author understands or can maintain.",
+  "inferredConcept": "A measurement of a product does not measure the skill of the person who made it.",
+  "givenInformation": [
+    "Group A let the tool write freely, and group B had to explain the code.",
+    "The apps of both groups passed the same tests equally well on Monday.",
+    "On Tuesday each learner changed a price without the tool, in an app that still worked.",
+    "About three quarters of group A failed, and about four in ten of group B."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Monday measured the behavior of the apps, and Tuesday measured the ability of the learners to change them. The first says nothing about the second.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "the apps of both groups passed the same tests equally well",
+    "each learner had to change a price in their own app, which still worked"
+  ],
+  "assumedKnowledge": [
+    "Automated tests check the behavior of software and not the understanding of its author."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tests of Monday ran against the apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The failure on Tuesday was a failure to make the change, not a fault of the app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The gap appeared one day later, so later tests would possibly have caught it.", "assumptions": ["The apps of group A broke between Monday and Tuesday."], "contradictsScenario": true, "standing": "wrong", "reason": "The apps still worked on Tuesday, and the learners failed, not the apps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tests looked at the product, while the gap is in the skill of the people.", "assumptions": ["A change without the tool needs an understanding of the code."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains equal results on Monday and unequal results on Tuesday with no extra fact.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Averages of a group can hide weak members.", "assumptions": ["Some apps of group A did badly on Monday."], "contradictsScenario": true, "standing": "wrong", "reason": "The gap on Tuesday is also a comparison of whole groups, so grouping does not hide it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Weak tests let hidden faults pass, and freely generated code can have more of them.", "assumptions": ["Faults in the apps caused the failures on Tuesday."], "contradictsScenario": true, "standing": "wrong", "reason": "The apps still worked, and stricter app tests would still not measure what the learners can change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the tool was closed", "developerSays": "the learners could not use the AI tool" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"the tool was closed\" is a stiff way to say that the learners had to work without the AI tool.", "recommendation": "Write \"On Tuesday, without the AI tool, each learner had to change a price in their own app, which still worked\"." }
+  ],
+  "verdict": "keep"
+}

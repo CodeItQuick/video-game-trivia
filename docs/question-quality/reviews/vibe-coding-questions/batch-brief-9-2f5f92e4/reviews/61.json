@@ -1,0 +1,43 @@
+{
+  "questionKey": "0lp47SE5/Ap/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I changed the upload limit in the code from 5 MB to 10 MB but reused the old prompt in a new session that cannot see the code. Why does the new endpoint still have the 5 MB limit?",
+  "inferredObjective": "The player knows that a manual code change does not update the prompt, so code generated again from that prompt has the old requirement.",
+  "inferredConcept": "When code is generated from a specification, a change made only in the output is lost to later generations from the specification.",
+  "givenInformation": [
+    "The prompt says to reject files over 5 MB.",
+    "The constant was changed by hand from 5 to 10.",
+    "A fresh session generates the bulk endpoint from the same prompt.",
+    "The session has no repo access."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The new session sees only the prompt, and the prompt still says 5 MB. The change to 10 exists only in the repository, which the session cannot read.",
+  "confidence": 0.97,
+  "decisiveClues": ["Later you raised the limit by hand", "a fresh session generates a bulk endpoint from the same prompt, without repo access"],
+  "assumedKnowledge": ["A fresh session of an AI tool works only from the context that it receives."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The prompt still holds the 5 MB limit.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The session cannot read the changed constant.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model does not learn from one user session to the next by default.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generation tools can overwrite manual edits when they regenerate a file.", "assumptions": ["The tool writes to the file that holds the constant."], "contradictsScenario": true, "standing": "wrong", "reason": "The session has no repo access and creates another endpoint, so it cannot revert the edit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first session used 5 MB, and some tools have a memory across sessions.", "assumptions": ["Session content carries over to the model."], "contradictsScenario": true, "standing": "wrong", "reason": "The session is fresh, and the prompt itself supplies the 5 MB limit, so no learning is necessary.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A changed constant has no effect in production before a deploy.", "assumptions": ["The bulk endpoint uses the shared constant."], "contradictsScenario": true, "standing": "wrong", "reason": "The bulk endpoint was generated without the repository, so its limit does not come from the old constant.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The prompt is the only input of the new session, and nobody changed it.", "assumptions": ["The same prompt was reused unchanged."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup states that the prompt is the same and that the repo is not visible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

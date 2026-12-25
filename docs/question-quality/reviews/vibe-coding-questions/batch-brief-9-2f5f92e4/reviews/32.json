@@ -1,0 +1,50 @@
+{
+  "questionKey": "310SsRAntZdM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You want to know if a packaged CLI starts on a new user's machine. Which one install, by artifact and by environment, gives the most trustworthy evidence?",
+  "inferredObjective": "The player tests the shipped artifact in an environment without leftover dependencies, and knows that an editable install does not test the package contents.",
+  "inferredConcept": "Test the real release artifact in a clean environment",
+  "givenInformation": [
+    "The CLI is packaged as a wheel for new users",
+    "Startup loads every module and template",
+    "The dev image and the teammate's laptop already have all dependencies"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The wheel in a plain image shows both faults: a dependency that the metadata does not declare, and a module or template that is absent from the wheel.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The CLI loads every module and template at startup.",
+    "Your dev image and your teammate's laptop already have all dependencies."
+  ],
+  "assumedKnowledge": [
+    "An editable install reads the source tree, so files that the wheel lacks are still found",
+    "Installed dependencies hide a missing declaration in the package metadata"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "New users install the wheel", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A plain Python image has no third-party dependencies of the CLI", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An editable install points at the source files", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It installs the real wheel, so a template that is absent from the package shows at startup.", "assumptions": ["All dependencies are declared"], "contradictsScenario": true, "standing": "wrong", "reason": "The dev image already has every dependency, so an undeclared one stays hidden.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The plain image shows an undeclared dependency at once.", "assumptions": ["The wheel contains the same files as the source tree"], "contradictsScenario": false, "standing": "wrong", "reason": "The editable install uses the checkout, so a template or module that the wheel lacks is still found. New users get the wheel.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second person's machine is closer to a user than your own image.", "assumptions": ["The teammate's Python resembles that of a new user"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that this laptop already has all dependencies.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is the same artifact and nearly the same starting state that a new user has.", "assumptions": ["The image has none of the dependencies"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone shows faults in the package contents and in the declared dependencies.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How closely the install matches what a new user gets", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

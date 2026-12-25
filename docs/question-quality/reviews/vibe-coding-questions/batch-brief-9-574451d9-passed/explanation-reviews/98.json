@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mEs/bziyNADt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Software does not know that a value is a placeholder. It uses the value with its normal meaning until a person replaces it.",
+    "situation": "A generated product import sets the price of each new item to 0 with a note to enter the real price later. The shop publishes imported items automatically at midnight. Forty items still have the price 0 this evening.",
+    "action": "Expect the shop to sell those items for nothing. Stop the publication of each item with the price 0 until a person enters the price.",
+    "difference": "The task is to stop a wrong sale before a release, not to predict the speech of a screen reader. The deciding fact is the automatic publication of a price, and accessibility has no part in it.",
+    "stopsWhere": "It gives the wrong warning when the tool rejects the placeholder, such as a build that fails on an unset secret. The value then never takes effect.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An empty alt attribute marks an image as decoration, and a screen reader skips it\" supports the answer that nothing is announced.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the empty alt, the map, the clinic patient and the manual step of the setup. The details of the 2025 experiment identify the study that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the meaning of the empty attribute to a screen reader, and says why the placeholder is probably still there after the release.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The file name is a real behavior that many developers know. The text limits it to the case \"when the alt attribute is missing, but here it is present\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the result that novices skipped suggested steps, which is in `evidence`. The screen reader behavior is subject knowledge, and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 20 novice developers and GitHub Copilot. These are the limits that change how far a player can apply the finding.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a review step: \"search the diff for empty alt attributes on images that carry information\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The empty alt, the route map, the novice and the skipped steps are all in the setup. The blind patient shows the effect and is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that novices skipped the steps, and it does not say why they did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a placeholder takes effect as a real value. Sentence two takes the deciding fact of the tag, its empty alt, and says what it does. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a placeholder acts as a real value decides what to do with imported items that have the price 0.", "suggestedFix": "" }
+  ]
+}

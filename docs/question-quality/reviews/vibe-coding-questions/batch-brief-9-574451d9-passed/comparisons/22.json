@@ -1,0 +1,7 @@
+{
+  "questionKey": "2HrcqEjL/AR9",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that a report needs the intended result, because the actual output alone does not show a fault. The question asks for the fact that decides whether the total is wrong, so the player must separate the intended result from three other missing facts. This asks what the idea of a wrong output depends on, which fits conceptual understanding. The absent assignment is a clue, but the player must still conclude what it leaves out.",
+  "flags": []
+}

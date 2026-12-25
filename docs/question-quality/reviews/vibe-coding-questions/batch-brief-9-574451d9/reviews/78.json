@@ -1,0 +1,51 @@
+{
+  "questionKey": "Q0wHDkBkseok",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One AI session got a rule about money as cents, and later new sessions used floats. Which cause fits every session?",
+  "inferredObjective": "The player knows that a new AI session does not see the chat of an earlier one, and uses the times and the consistency of each session to reject other causes.",
+  "inferredConcept": "An instruction works only where it is stored, so a rule that must last needs a place that each new session reads.",
+  "givenInformation": [
+    "The rule was given to one session on Friday morning.",
+    "New sessions on Friday afternoon and on Monday used floats.",
+    "Each session built a separate service.",
+    "Each session used one type throughout."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A new session starts with an empty context, so the rule from the first chat never reached the later ones. This explains Friday afternoon, Monday and the single type in each session.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "you told an AI session",
+    "New sessions that afternoon and on Monday used floats.",
+    "used one type throughout"
+  ],
+  "assumedKnowledge": [
+    "A new session does not carry over the conversation of an earlier session.",
+    "A context window belongs to one session."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A new session does not see the chat of an earlier session.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The first session followed the rule and used cents.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Model output varies between runs, so a new choice of the type can give floats.", "assumptions": ["The type varies from file to file."], "contradictsScenario": true, "standing": "wrong", "reason": "Each session used one type throughout, and a new choice for each file gives mixed types in a session.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A provider can change a model without notice, and the Monday sessions used floats.", "assumptions": ["All float sessions came after the weekend."], "contradictsScenario": true, "standing": "wrong", "reason": "The sessions on Friday afternoon already used floats.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Long chats lose early instructions, and that is a known reason for a forgotten rule.", "assumptions": ["The later sessions had the rule in their context at some time."], "contradictsScenario": true, "standing": "wrong", "reason": "The later sessions were new, so the rule was never in their context and cannot fall out of it. The first session also did not change its type.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The rule was only spoken in one chat, so the first session used cents and each new session used its own default.", "assumptions": ["Nobody stored the rule in a file that each session reads."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits every time and every session in the setup.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits the times and the single type of every session.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

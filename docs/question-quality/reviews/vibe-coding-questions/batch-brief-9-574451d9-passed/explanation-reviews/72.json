@@ -1,0 +1,26 @@
+{
+  "explanationKey": "hAYe0ptFTOek",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trial proves an ability only when the real thing takes part and can reject wrong work.",
+    "situation": "A nightly backup job is green for a month. Its only check is that a file with today's date exists. You must decide if the team can delete the old backup system.",
+    "action": "Restore a backup into a real database and query it before you delete the old system, because the present check accepts a corrupt file.",
+    "difference": "The task is to accept an operations job, not to select an agent. The deciding fact is a check for the existence of a file, not a stub in a unit test.",
+    "stopsWhere": "It gives no advice when the real system cannot judge the quality in question, such as the readability of the code. A framework accepts ugly code that works.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With the simulated motor behind publish, a wrong message fails or does not stop the motor\" supports the marked change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "vi.fn(), publish, the simulated motor, the count of calls, the distances and the benchmark are all on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the stub accepts any arguments, so only a part of RoboKit behind publish can expose a wrong message.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Real sensor data looks realistic, but the text says that real distances \"as input, still sends the output to the stub\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark sentence reports only that the top general models did not consistently lead. The rule about the trial stands apart as reasoning about the test.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one benchmark, ten models, the years and the 12 domains. No other limit changes the choice of the trial.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"let the real framework or its simulator judge the result\" is usable in the next comparison.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The invented message format is a possible failure (\"can invent\"), not a new fact about the three agents. The niche framework and the simulated motor are displayed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the general models failed to lead. \"A general benchmark does not contain your framework\" is a point about the option, not a cause of the finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that the framework must be able to reject wrong code. Sentence two gives the deciding fact, the stub that accepts all arguments.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for a judge that can reject wrong work also decides how to accept a backup job.", "suggestedFix": "" }
+  ]
+}

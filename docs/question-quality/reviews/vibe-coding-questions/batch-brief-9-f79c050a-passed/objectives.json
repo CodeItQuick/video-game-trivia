@@ -1,0 +1,56 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "bC4miwymBGiv",
+      "setup": "In a benchmark, a model built whole web apps from a specification. Only 62 percent of their workflows worked. The same model wrote your booking app. Your pipeline releases it when the build passes, and you can add one check.",
+      "question": "Which check finds the kind of failure that this benchmark counts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A contract test of the API routes"
+        },
+        {
+          "label": "B",
+          "text": "A Playwright test that moves a reservation"
+        },
+        {
+          "label": "C",
+          "text": "A strict type check of the code"
+        },
+        {
+          "label": "D",
+          "text": "A smoke test that loads the pages"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the release check that measures the same outcome as a benchmark of whole apps.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a Playwright test drives the app through a series of user steps in a browser",
+          "a smoke test of a page, a type check and a contract test do not finish a user task"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a type of automated check to the type of failure it detects, and knows that a broken user workflow needs an end-to-end test that performs the workflow.",
+        "inferredConcept": "A check only finds failures at the level that it exercises, so a failure of end-to-end behavior needs a test that runs the behavior from end to end.",
+        "selectedReason": "The benchmark counts workflows that do not work. A Playwright test that moves a reservation performs one complete workflow of the booking app in a browser, so it fails when that workflow is broken. The other checks stop at the API shape, the types or the page load.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Only 62 percent of their workflows worked.",
+          "the kind of failure that this benchmark counts"
+        ],
+        "assumedKnowledge": [
+          "Playwright drives a browser through the steps of a user.",
+          "A contract test checks the shape of requests and responses, not a complete user workflow.",
+          "A type check does not run the app.",
+          "A smoke test that loads pages does not perform the actions on them."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

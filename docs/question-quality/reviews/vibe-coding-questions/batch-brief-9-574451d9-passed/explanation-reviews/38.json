@@ -1,0 +1,26 @@
+{
+  "explanationKey": "AtRseO2xORpT",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check that runs only after an event says nothing when the event does not occur, so also check that the event occurred.",
+    "situation": "A nightly backup job sends an email to the team only when a backup fails its verification step. The team has received no email for three weeks and reports that the backups are healthy. The scheduler was moved to a new server three weeks ago.",
+    "action": "Do not read the silence as success. Verify that the job ran, and add an alert for a night with no completed backup.",
+    "difference": "The task is to interpret the silence of a production alert, and not to read a unit test. The deciding fact is a scheduler that perhaps no longer starts the job, and not an ending rule in a game.",
+    "stopsWhere": "It gives no advice when the callback runs but its assertion is too weak or expects the wrong value. The event then fires, and the fault still stays hidden.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the game never emits \\\"end\\\", the listener stays silent\" and \"the test passes\" describe the result of a game that no score ends.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The listener, the 200 turns, legalMoves(), playTurn() and the winner are all in the displayed test. The benchmark is given as a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows the code: no event, a silent listener, a loop that stops after 200 turns, and a pass with no check of the winner.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player can think that an error in the listener gets lost. The text says that a wrong winner fails there \"because an EventEmitter calls its listeners synchronously\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark sentences stay with the claim: games ran more often than they met the specification, and rules and endings were among the hardest parts. The advice to assert the event is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 benchmark with 3,330 generated games and 14 models. The answer follows from the code, so the other benchmarks change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Also assert that the event fired\" is a concrete addition to a test with callbacks.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The EventEmitter, the turn limit and the assertions are in the setup. The synchronous call of listeners is knowledge of Node.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why models have difficulty with ending conditions. The only \"because\" is about how an EventEmitter works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about an assertion in a callback, and the second applies it to the \"end\" event of this game.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a check that never ran also decides how to read a silent failure alert on a backup job.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "FTnHPQ0GS7BY",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Low-contrast text is readable in the office, but the users stand in sunlight with the same phones and eyesight. Which test tells you if they can read it?",
+  "inferredObjective": "The player can find the one condition that differs between testers and users, and puts that condition in the test.",
+  "inferredConcept": "A test predicts real use only when it reproduces the condition that differs between the test and the real use.",
+  "givenInformation": [
+    "The text is light gray on white.",
+    "Office testers read it easily.",
+    "Technicians have the same phones and equally good eyesight.",
+    "Technicians work in direct sunlight."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Phones and eyesight are equal, so only the light differs. A test outside on a clear day reproduces the light, and the person does not matter.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "the same phones and equally good eyesight",
+    "work in direct sunlight"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Sunlight is the only relevant difference between the groups.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A clear day outside gives direct sunlight on the screen.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It uses the same phone in the light in which the technicians work.", "assumptions": ["The tester is a fair stand-in for a technician"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup makes the eyesight and the phones equal, so the light is the only factor to reproduce.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A larger sample gives a more reliable result than a few testers.", "assumptions": ["The first result was an accident of a small group"], "contradictsScenario": true, "standing": "wrong", "reason": "More people in the same light repeat the same blind spot.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Usability tests must use real users and not colleagues.", "assumptions": ["The person and not the light causes the difference"], "contradictsScenario": true, "standing": "wrong", "reason": "The technicians see as well as the testers, and the desk removes the sunlight.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A dim screen is hard to read, so it is a cheap stand-in for bad conditions.", "assumptions": ["Low brightness has the same effect as glare"], "contradictsScenario": false, "standing": "wrong", "reason": "Sunlight adds reflected light that washes out the contrast. A dim screen indoors does not do that, so a direct test in sunlight predicts better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How closely the test matches the conditions of the technicians.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

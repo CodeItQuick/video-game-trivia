@@ -1,0 +1,100 @@
+{
+  "questionKey": "aUodPtwC4tRI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-built clinical app with 78 tests.",
+      "inEvidence": "\"A clinician-built app passed all 78 automated cases\", in a claim about AI-built tools.",
+      "standing": "match",
+      "explanation": "The scenario closely follows the reported case. The dose calculation is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All tests pass, then a pharmacist finds 17 wrong expected values.",
+      "inEvidence": "All 78 cases passed, \"yet independent review corrected 17 expected results\".",
+      "standing": "match",
+      "explanation": "The order of events and both numbers agree, and the pharmacist stands for the independent reviewer. The scenario finds the errors before release, which does not change why the tests passed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app returns the same wrong doses that the tests expect.",
+      "inEvidence": "\"Plausible but incomplete or incorrect outputs, not crashes\".",
+      "standing": "match",
+      "explanation": "A wrong dose that a green test accepts is an incorrect output with no crash. The equality in `toBe(expected)` closes the step from a wrong expected value to a wrong output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Wrong expectations and equal wrong output together give a pass.",
+      "inEvidence": "The cases passed while their expected results needed correction.",
+      "standing": "match",
+      "explanation": "Both say that the pass coexisted with wrong expected results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Tells one case and gives no general rate.",
+      "inEvidence": "Two single-case reports, models not named.",
+      "standing": "match",
+      "explanation": "A single case is presented as a single case, so the small base does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A definite explanation for 17 passed tests.",
+      "inEvidence": "Moderate grade from case reports.",
+      "standing": "match",
+      "explanation": "The assertion in the setup makes the explanation certain for this case, and the question does not claim that defects of this kind are the most consequential everywhere.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The tests passed because output and expected value share the error.",
+      "inEvidence": "A case report of passed cases with corrected expected results.",
+      "severity": "none",
+      "explanation": "The explanation is the meaning of an equality assertion and not a cause inferred from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app and its 17 tests.",
+      "inEvidence": "One app and its 17 corrected results.",
+      "severity": "none",
+      "explanation": "The evidence is itself a single case, so no group result is moved to an individual.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Gives no frequency of such errors.",
+      "inEvidence": "Gives no frequency.",
+      "severity": "none",
+      "explanation": "The question does not say that green suites usually or always hide wrong values.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains the passes with the assertion and the reviewer's finding.",
+      "inEvidence": "No benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "All the facts for the explanation are in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One clinical app.",
+      "inEvidence": "One clinical app and one research catalog.",
+      "severity": "none",
+      "explanation": "The scenario stays in the domain of the reported case.",
+      "suggestedFix": ""
+    }
+  ]
+}

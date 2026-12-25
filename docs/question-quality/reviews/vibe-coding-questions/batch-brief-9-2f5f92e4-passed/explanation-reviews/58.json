@@ -1,0 +1,26 @@
+{
+  "explanationKey": "zjWygN2kZGsj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check finds only a difference from its own expected value. When one author makes the work and the check, a misunderstanding goes into both, so the expected value must come from the original requirement.",
+    "situation": "A contractor builds a job that deletes inactive accounts and also sets the alert for it. The policy says 24 months of inactivity. The contractor read 12 months, and the alert fires only when an account younger than 12 months is deleted. The alert was silent for a week.",
+    "action": "Do not read the silence as compliance. Set the alert limit from the policy text, and compare the deleted accounts with 24 months.",
+    "difference": "The task is to judge a silent production alert, and not to match an assertion with a fault. The deciding fact is a limit in an alert that the contractor chose, and no unit test or boundary amount is involved.",
+    "stopsWhere": "When the requirement itself is wrong or silent on a case, a value from it repeats the error or does not exist. Then the owner of the requirement must decide.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The spec and the test agree that an order of 101 ships free, so a fee of 5 there breaks both\" is the marked answer with its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the displayed amounts 100, 101 and 101.50, to the spec and to the test of the agent.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that a fee of 5 for 101 meets both conditions of the question: it violates the spec, and it contradicts an assertion.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "No charge at 100 also makes the test fail. The text says that the test \"accepts the wrong fee and rejects free shipping\" there, so no charge is correct by the spec.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. The sentence about tests from the author of the code is a general argument, and it does not claim a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"take the expected values at each boundary from the spec, and not from the agent that wrote the code\" is a direct action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The misreading is visible in the setup: the spec gives free shipping at 100, and the agent's assertion expects 5.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause needs support from a claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that the expected value in a test can be wrong. Sentence two gives the deciding fact, that spec and test agree at 101.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a misunderstanding in both the work and its check decides how to read an alert from the same contractor.", "suggestedFix": "" }
+  ]
+}

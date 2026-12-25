@@ -1,0 +1,100 @@
+{
+  "questionKey": "i9GeQJB1cCpg",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A React dashboard that an agent built.",
+      "inEvidence": "Websites that agents and app builder platforms generated.",
+      "standing": "match",
+      "explanation": "A customer dashboard is one website from an agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All customer code is browser state, with no request to a server and no store.",
+      "inEvidence": "Agents 'tend to generate the frontend only'.",
+      "standing": "match",
+      "explanation": "'This is all the code that handles them' makes the case a frontend-only result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The added customer is lost at reload although the toast said 'Customer saved'.",
+      "inEvidence": "Visual effects 'mask missing data processing and storage'.",
+      "standing": "match",
+      "explanation": "The toast is the visible effect, and the lost record shows the absent storage.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The interface looks complete while the data layer is absent.",
+      "inEvidence": "The frontend is present, and processing and storage are missing.",
+      "standing": "match",
+      "explanation": "Both have the good part in the interface and the gap behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One shown program, with no statement about other agents.",
+      "inEvidence": "Models and platforms of 2026.",
+      "standing": "match",
+      "explanation": "The date of the models does not change what the shown code does at reload.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The list certainly shows the twelve initial customers.",
+      "inEvidence": "Moderate grade for a tendency of agents.",
+      "standing": "match",
+      "explanation": "The firm answer comes from useState(initialCustomers) in the setup, not from the tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reload resets state because nothing stored it, as the code shows.",
+      "inEvidence": "Agents often leave out storage.",
+      "severity": "none",
+      "explanation": "The only causal step is the behavior of the shown code. No research association becomes a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This dashboard has no storage.",
+      "inEvidence": "A tendency across generated websites.",
+      "severity": "none",
+      "explanation": "The setup gives the absence as a fact of the case, and does not derive it from the tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement on how often agents do this.",
+      "inEvidence": "'Tend to'.",
+      "severity": "none",
+      "explanation": "The question does not say that agents always omit a backend.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player reads the code to predict the list.",
+      "inEvidence": "Test results across many sites.",
+      "severity": "none",
+      "explanation": "The benchmark is not offered as the reason that Ana disappears.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One agent and one dashboard.",
+      "inEvidence": "A benchmark and six platforms.",
+      "severity": "none",
+      "explanation": "The answer is about this list only and makes no statement on all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

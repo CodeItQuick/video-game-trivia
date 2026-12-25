@@ -1,0 +1,60 @@
+{
+  "questionKey": "PMV1WoSslc3W",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A keyboard user presses Tab once in the name field and lands in the email field, although the calendar is between them. What defect of the calendar stops her?",
+  "inferredObjective": "The player can diagnose from the path of the focus that a custom control is missing from the tab order.",
+  "inferredConcept": "Keyboard accessibility: an interactive control must be focusable and in the tab order",
+  "givenInformation": [
+    "The calendar is between the name field and the email field",
+    "Testers with a mouse picked a day before they typed an email address",
+    "Tab moves the customer to the next control",
+    "After one Tab from the name field, her letters appear in the email field"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "One Tab went from the name straight to the email. The focus never stopped at the calendar, so the calendar is not in the tab order.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "She types her name, presses Tab one time and types again.",
+    "Her letters appear in the email field."
+  ],
+  "assumedKnowledge": [
+    "Typed letters go to the control that has the focus",
+    "A control made from plain elements can work with a mouse and still be outside the tab order"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The email field got the letters because it had the focus after one Tab", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The calendar accepts a day while the email field is empty", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Many homemade date pickers have a click handler and no key handler, and testers with a mouse do not notice.", "assumptions": ["She reaches the calendar and presses Enter there"], "contradictsScenario": true, "standing": "wrong", "reason": "She never reached the calendar. The focus was in the email field after one Tab.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pages often remove the focus outline, and then a keyboard user does not know where she is.", "assumptions": ["The calendar holds the focus after the Tab"], "contradictsScenario": true, "standing": "wrong", "reason": "With the focus on the calendar, her letters do not arrive in the email field.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A disabled control is skipped by Tab, which matches the jump to the email field.", "assumptions": ["The calendar is disabled while the email is empty"], "contradictsScenario": true, "standing": "wrong", "reason": "The testers picked a day before they typed an email address, so no such lock exists.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The focus skips the calendar, and a mouse still works on it.", "assumptions": ["Focus decides where the letters go"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the success of the mouse users and the jump of the focus.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The agreement of each cause with the mouse test and with the place of the letters", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "On your ferry page", "developerSays": "On the booking form of your ferry site" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"On your ferry page\" does not say that this is a booking form. The reader learns it only from the fields and the days.",
+      "recommendation": "Write \"On the booking form of your ferry\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uCrN0y7waV9r",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A review correction is one example of a rule. Find what the edit prevents, because that reason covers cases that the edit does not mention.",
+    "situation": "A reviewer changes a generated log line from the full user object to the user id, with no comment. The user object contains an email address and a phone number. The agent now writes an error handler that sends the full request body to an external error tracker, and the body of the sign-up form has the same fields.",
+    "action": "Read the edit as \"do not send personal data to logs or outside tools\". Remove the personal fields from the error report, and write that reason in the agent's instructions.",
+    "difference": "The task is to protect personal data in an error handler, not to compare schema changes. The deciding fact is which fields leave the system, not how long a table lock lasts.",
+    "stopsWhere": "It misleads when the edit is only a personal preference or has several possible reasons. A guess can then become a false rule, and the correct step is to ask the reviewer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the change to `bigint` \"rewrites all 80 million rows and locks the table until it ends\", which breaks the rule against long write blocks.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The index statement, `CONCURRENTLY`, the 80 million rows and the `int` to `bigint` change are displayed. \"The other three migrations\" refers to the other answers with no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the rule from the edit, \"do not block writes for a long time\", and then shows by the table rewrite that the type change breaks it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a column drop to touch each row learns that it changes only the catalog, needs \"a short lock\" and rewrites no rows.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation presents Postgres behavior and advice, with no reported study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry. The setup itself limits the case to Postgres and a large table.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"work out what the edit prevents, and put that reason in the agent's instructions\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The table size, the constant writes and the unexplained correction are in the setup. That nobody wrote the rule down follows from \"unwritten rule\" in the question.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Its causes are lock and rewrite mechanics of Postgres, not reasons for a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with a correction as \"one example of a rule\", and the next sentence gives the decisive fact that a plain `CREATE INDEX` blocks writes until it is complete.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To look for the reason behind an edit decides what to do with a request body in an error handler, which has no database lock.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "aLTPbZDXUykz",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "I deployed a fix from my own hosting account, but the address that users open still returns the old version while my deployment returns the new one. What explains that?",
+  "inferredObjective": "The player can use response headers from two URLs to find that the production domain points to another deployment.",
+  "inferredConcept": "A deployment reaches users only when the public address routes to it, so compare what each address serves before you blame caches or the build.",
+  "givenInformation": [
+    "The previous developer left, and the deploy came from a different hosting account.",
+    "The user URL returns 1.4.0 with no-store.",
+    "The new deployment URL returns 1.4.1 with no-store.",
+    "A day passed since the deploy."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The new deployment serves 1.4.1 at its own address, and the users' domain serves 1.4.0 to curl with no-store. So the domain still points to the deployment of the former developer.",
+  "confidence": 0.97,
+  "decisiveClues": ["deploy the repository from your own hosting account", "x-app-version: 1.4.0", "x-app-version: 1.4.1", "cache-control: no-store"],
+  "assumedKnowledge": ["no-store tells caches not to keep the response.", "curl does not use a browser cache.", "A custom domain must be pointed at a new deployment."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The version header reports the version of the app that answers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Caches obey no-store.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The former developer hosted the app in another account.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An old version after a deploy is often the result of a build from the wrong commit.", "assumptions": ["The new build contains 1.4.0."], "contradictsScenario": true, "standing": "wrong", "reason": "The new deployment reports 1.4.1.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A CDN can serve old content for a long time after a deploy.", "assumptions": ["The CDN stored the response despite its header."], "contradictsScenario": true, "standing": "wrong", "reason": "The response has no-store and no sign of a cache hit, and an account change without a domain change explains the result fully.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Users with an old bundle in the browser keep the bug until they reload.", "assumptions": ["Only browsers show the old version."], "contradictsScenario": true, "standing": "wrong", "reason": "curl has no browser cache and also gets 1.4.0 from the users' URL.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two addresses serve two versions, and nobody moved the domain to the new account.", "assumptions": ["The domain was not repointed."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the separate account, the two versions and the no-store headers, and no other answer does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

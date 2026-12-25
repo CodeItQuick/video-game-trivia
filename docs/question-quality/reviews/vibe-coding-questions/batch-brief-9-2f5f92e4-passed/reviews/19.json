@@ -1,0 +1,50 @@
+{
+  "questionKey": "mtmKsXp+nHN/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A client retries all status codes from a hidden threshold upward. Which two test codes leave 500 as the only possible threshold?",
+  "inferredObjective": "The player can choose the two adjacent boundary values that fix a threshold exactly.",
+  "inferredConcept": "Boundary value analysis",
+  "givenInformation": [
+    "Every 5xx response must be retried and no 4xx response",
+    "The client retries each code at or above one hidden cutoff",
+    "Tests with 404 and 503 pass"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "No retry at 499 puts the cutoff above 499. A retry at 500 puts it at 500 or lower. Only 500 is left.",
+  "confidence": 0.99,
+  "decisiveClues": ["must retry every 5xx response and no 4xx response", "retries each status code at or above one cutoff"],
+  "assumedKnowledge": ["Status codes are integers, and 4xx means 400 to 499 and 5xx means 500 to 599", "A threshold is fixed by the values directly on each side of it"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The retry decision uses one threshold with no exceptions", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the client retries each status code at or above one cutoff" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It tests one code on each side, close to the limit.", "assumptions": ["A cutoff of 501 is impossible"], "contradictsScenario": true, "standing": "wrong", "reason": "A cutoff of 501 passes both tests and still misses 500.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It checks that retries start at the first 5xx code.", "assumptions": ["The cutoff is not too low"], "contradictsScenario": true, "standing": "wrong", "reason": "A cutoff of 450 passes both tests and retries 4xx codes from 450.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses the first code of each class, which looks like the boundary of both.", "assumptions": ["All 4xx codes behave as 400 does"], "contradictsScenario": true, "standing": "wrong", "reason": "A cutoff of 450 passes both tests, so the upper 4xx codes stay untested.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It uses the last code that must not retry and the first that must.", "assumptions": ["Codes are integers"], "contradictsScenario": false, "standing": "defensible", "reason": "Only a cutoff of 500 gives the expected result for both codes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your tests with 404 and 503 pass.", "reason": "The pair 499 and 500 fixes the cutoff without this fact, and each other pair fails for the same reason without it." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Your tests with 404 and 503 pass.\" gives the reason for new tests, but it changes neither the answer nor the reason against any wrong answer.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

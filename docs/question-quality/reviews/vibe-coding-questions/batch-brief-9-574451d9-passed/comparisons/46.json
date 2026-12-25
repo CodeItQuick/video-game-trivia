@@ -1,0 +1,7 @@
+{
+  "questionKey": "/E224ABjjz1n",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the assumption about a repository that makes a shared script fail elsewhere. The written one states it as a prediction, and the reviewer states it as reading the script for its hidden assumption. The player checks each difference against the lines of the script, and must know what npm ci needs. That is the behavior of a command, and not only the meaning of a term. The question asks for the condition that stops the script, so prediction fits.",
+  "flags": []
+}

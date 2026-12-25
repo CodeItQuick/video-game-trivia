@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sVfnFsYW3jlo",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The untried part of a plan holds the most uncertainty about the date, so try a small piece of the real thing before you promise.",
+    "situation": "A company sells its web app to a hospital for the first time. The features are ready, and the contract starts in six weeks. The hospital must approve each supplier in a security review. The team has read the checklist but has never sent anything to the reviewers. This week it can polish the features or send one small component for review.",
+    "action": "Send the small component for review this week, because the response time and the demands of the reviewers are the untried part of the schedule.",
+    "difference": "The task is to plan an approval by people, and not to connect software. The deciding fact is an untested review process, and not an API that can differ from its description.",
+    "stopsWhere": "It misleads when the untried part is small or easy to replace and a known part is late. The known work then sets the date, although it holds less uncertainty.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A sandbox runs the partner's own test system, so one screen can expose surprises\" supports the screen with sandbox data, and the finding on integration points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The OpenAPI file, the sandbox, the typed client, the mock server and the ten finished screens are all displayed. The interviews and the survey are given as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the real API can differ from the file, and that the sandbox can show this in \"the authentication, the data and the errors\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The mock server is the strongest wrong answer, because it exercises all screens. The text says that a client and a mock server from the file \"only repeat what the file says\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two sentences on the research report only the bottleneck, which is in the claim. The advice starts separately with \"Next time\". The text does not name AI-built products as the subject of the research, but the scenario is one, so the finding is not stretched to a different use.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives both groups with their sizes and years: 22 product team members in 2025 and 85 users in 2026.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"connect one thin slice to the real system before you promise a date\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the mock JSON, the unread real API and the ten finished screens. What a sandbox is and how a file can differ from an API are knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The bottleneck is reported as a result, and no sentence says why the teams met it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the uncertainty of \"the part that nobody has tried yet\", and then names the OpenAPI file and its possible difference from the real API.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the untried part also decides which work comes first when an approval by a customer is the unknown.", "suggestedFix": "" }
+  ]
+}

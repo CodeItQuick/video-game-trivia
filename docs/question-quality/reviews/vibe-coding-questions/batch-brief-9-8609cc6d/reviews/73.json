@@ -1,0 +1,56 @@
+{
+  "questionKey": "O9bKZSKiLJ8o",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The backup log reports a complete copy last night, and a copy with that date exists, but its data ends in March. What is wrong with the backup job?",
+  "inferredObjective": "The player can find a fault that agrees with a success log and with stale data in the output.",
+  "inferredConcept": "A job can succeed at every step and still process the wrong input, so check the content of the output and not only the status.",
+  "givenInformation": [
+    "The log of last night reports 40 of 40 MB copied.",
+    "The backup folder holds a copy with the date of last night.",
+    "Visits are added each day, and it is June.",
+    "The newest visit in the copy is from March."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The job ran last night and copied its source completely, so the source itself must end in March. That fits a file that the clinic no longer uses.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Visits file: 40 of 40 MB copied.",
+    "you open the copy with the date of last night",
+    "The newest visit in the copy is from March."
+  ],
+  "assumedKnowledge": [
+    "A copy job reports success for the file that its path names, also when the application now writes to another file."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The job ran last night and wrote the copy that was opened.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 40 MB total in the log is the full size of the source file.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The clinic still records visits after March.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A complete copy of an abandoned file gives a clean log, a fresh date and old visits.", "assumptions": ["The app moved to a different file in March."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the full copy, the date of last night and the end of the data in March.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The newest visit is from March, which is what an old backup looks like.", "assumptions": ["No job ran after March."], "contradictsScenario": true, "standing": "wrong", "reason": "There is a log and a copy from last night, so the job still runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "New visits are at the end of a file, so a copy that is cut off loses exactly those.", "assumptions": ["The copy is incomplete."], "contradictsScenario": true, "standing": "wrong", "reason": "The log says that 40 of 40 MB were copied, so nothing was cut off.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the fresh copies go elsewhere, the backup folder holds only stale files.", "assumptions": ["The backup folder has no copy from last night."], "contradictsScenario": true, "standing": "wrong", "reason": "The copy with the date of last night is in the backup folder.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes.", "reason": "The diagnosis uses only the log line and the copy. The replies of the AI add no evidence." }
+  ],
+  "unclearPhrases": [
+    { "quote": "a file that the clinic left in March", "developerSays": "a file that the clinic stopped using in March" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "answer A", "category": "comprehension", "severity": "minor", "explanation": "\"left in March\" can briefly read as \"put there in March\". Both senses give the same answer, but the usual words are quicker.", "recommendation": "Write \"The job copies a file that the clinic stopped using in March\"." },
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "\"You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes.\" gives no evidence for the diagnosis.", "recommendation": "Remove the two sentences, or keep one short clause that says that the AI calls the backup fine." }
+  ],
+  "verdict": "keep"
+}

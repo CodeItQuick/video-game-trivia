@@ -1,0 +1,118 @@
+{
+  "questionKey": "VWczWtIFyq4Q",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A label print on a 60 mm roll is cut off at 50 mm. Changes of all four margins move the label but not the cut. What causes a cut at a fixed position?",
+  "inferredObjective": "The player uses the constant part of a symptom to rule out the layer that was changed, and finds a limit in another layer.",
+  "inferredConcept": "When changes in one layer never move a limit, the limit comes from another layer.",
+  "givenInformation": [
+    "The roll is 60 mm wide.",
+    "The right side of each tag is missing.",
+    "Four repairs changed the four margins.",
+    "Each repair moved the tag.",
+    "The print still stops 50 mm from the left edge."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A paper width of 50 mm in a setting cuts all output at 50 mm, wherever the margins put the tag. That explains both the fixed cut and the 10 mm of unused roll.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "60 mm wide",
+    "Each repair moved the tag, but the print still stops 50 mm from the left edge."
+  ],
+  "assumedKnowledge": [
+    "The paper size in the print settings limits the printable area, independent of the margins of the content."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The cut stays at 50 mm while the tag moves.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Output outside the configured paper width is cut.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The tag is cut because it does not fit on the paper.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup gives a roll of 60 mm and a cut at 50 mm, so the cut is not at the edge of the roll."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A tag that is wider than the roll loses its right side, which is the visible symptom.",
+      "assumptions": [
+        "The cut is at the edge of the roll."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Such a print stops at the roll edge of 60 mm. It does not leave 10 mm empty.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A page width of 50 mm in the app, the driver or the printer cuts everything beyond it, and no margin changes that.",
+      "assumptions": [
+        "The setting is 50 mm wide."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that gives a fixed limit below the width of the roll.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "AI tools do sometimes undo earlier changes, and then an old symptom comes back.",
+      "assumptions": [
+        "One of the margin changes solved the cut before it was removed."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each repair took effect because the tag moved, and none of them moved the cut. A removed repair does not explain the fixed position.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A large right margin leaves an empty strip on the right side, and 10 mm are empty.",
+      "assumptions": [
+        "The change of the right margin was too small."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One repair changed the right margin, and the cut stayed at exactly 50 mm. A margin limit moves with the margin.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "prints tags for wine bottles",
+      "developerSays": "prints labels for wine bottles"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"prints tags for wine bottles\" uses \"tags\" for the thing that everybody calls a label. A developer can think of a markup tag for a moment.",
+      "recommendation": "Replace \"tag\" with \"label\" in the setup and in the answers."
+    }
+  ],
+  "verdict": "keep"
+}

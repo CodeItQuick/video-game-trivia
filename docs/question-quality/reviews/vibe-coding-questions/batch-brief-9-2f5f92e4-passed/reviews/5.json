@@ -1,0 +1,53 @@
+{
+  "questionKey": "/BQTUAvmawFn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two queries compute order total minus refund, one with an inner join and one with a left join. Which test case and which check tell you the correct one?",
+  "inferredObjective": "The player can find the input where two queries differ and check it against a trusted source.",
+  "inferredConcept": "A discriminating test uses an input where the candidates disagree and an independent expected result",
+  "givenInformation": [
+    "Query A uses an inner join on refunds",
+    "Query B uses a left join and replaces a missing refund with 0",
+    "An order has at most one refund",
+    "The result must cover each order",
+    "The finance export has the correct net values"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The queries differ only for an order with no refund: A drops the order and B returns its full total. The export gives the correct value to compare with.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "JOIN refunds r ON r.order_id = o.id;",
+    "LEFT JOIN refunds r",
+    "A finance export lists the correct net values."
+  ],
+  "assumedKnowledge": [
+    "An inner join drops a row with no match",
+    "A left join keeps it with NULL, and COALESCE turns the NULL into 0"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The export is correct", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Some orders have no refund", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two join types differ only for orders with no match", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A partial refund exercises the subtraction with two nonzero numbers, and the export is a reliable check.", "assumptions": ["The queries differ in the subtraction"], "contradictsScenario": true, "standing": "wrong", "reason": "Both queries find the refund row and return the same value.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses the case where the results differ, and the tool can explain the difference.", "assumptions": ["The opinion of the tool is as reliable as the export"], "contradictsScenario": false, "standing": "wrong", "reason": "The tool wrote both candidates, so its review is not an independent expected value. The export is.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A full refund is a boundary where the net value is zero.", "assumptions": ["A zero result separates the queries"], "contradictsScenario": true, "standing": "wrong", "reason": "The refund row exists, so both queries return zero.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One query omits the order, the other returns its total, and the export shows which is right.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It joins the only input that separates the queries with the only trusted result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the test shows which query is correct: different outputs and a trusted expected value", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

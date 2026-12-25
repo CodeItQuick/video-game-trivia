@@ -1,0 +1,67 @@
+{
+  "questionKey": "GGBtQhS4895R",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An assistant put placeholder alt text on six pictures and asked the developers to replace it. If they skip that step, what does a screen reader say?",
+  "inferredObjective": "The player knows that placeholder alt text stays in the page and is read aloud when nobody replaces it.",
+  "inferredConcept": "A placeholder that nobody replaces ships as real content, and it can hide from a visual check.",
+  "givenInformation": [
+    "Each picture has a hidden text that a screen reader says aloud.",
+    "The assistant filled in the same placeholder six times and told the developers to replace it.",
+    "The page is online and looks finished.",
+    "Novice developers in the study skipped manual steps like this one."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Developers who skip the manual step leave the placeholder in the page, so the screen reader says it at each picture.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The assistant filled in \"Describe this picture here\" six times",
+    "novice developers skipped manual steps like this one"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "These developers skip the replacement.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The question tells the player to assume the behavior of the study." },
+    { "text": "A screen reader says the placeholder as it says any other text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that a screen reader says the hidden text aloud." }
+  ],
+  "otherReadings": [
+    { "reading": "A skipped step means that the pictures have no text at all.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the assistant filled in a sentence six times." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The assistant told the developers what to do, and the step is small.", "assumptions": ["The developers do the step."], "contradictsScenario": true, "standing": "wrong", "reason": "The question assumes the behavior of the study, in which such steps were skipped.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some screen readers say the file name of a picture that has no alternative text.", "assumptions": ["The pictures have no text attribute."], "contradictsScenario": true, "standing": "wrong", "reason": "The placeholder fills the text, so there is no fallback to the file name.", "resolvedBy": "" },
+    { "answer": "C", "argument": "No developer wrote a description, so there is nothing to say.", "assumptions": ["The field is empty."], "contradictsScenario": true, "standing": "wrong", "reason": "The assistant already put a sentence in the field.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The placeholder is ordinary text for a screen reader, and nobody removed it.", "assumptions": ["The step was skipped."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the skipped step and the filled text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "without accessibility training", "reason": "The behavior of the developers comes from the study and the condition in the question." },
+    { "quote": "An hour later, the page is online and looks finished.", "reason": "The answer follows from the skipped step. The state of the page adds color only." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Each picture has a hidden text, which a screen reader says aloud to blind visitors.", "developerSays": "Each picture has alt text, which a screen reader reads aloud to blind visitors." }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase \"a hidden text\" stands in place of the usual term \"alt text\", which the text never gives. A developer must translate it, and \"hidden text\" also has another meaning in web work: text that CSS hides from view.",
+      "recommendation": "Write \"Each picture has alt text, which a screen reader reads aloud to blind visitors.\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"without accessibility training\" and \"An hour later, the page is online and looks finished.\" do not affect any step to the answer.",
+      "recommendation": "Remove the first phrase, and shorten the sentence to \"The page is now online.\""
+    }
+  ],
+  "verdict": "reword"
+}

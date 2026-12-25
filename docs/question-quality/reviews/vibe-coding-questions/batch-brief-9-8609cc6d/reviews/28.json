@@ -1,0 +1,113 @@
+{
+  "questionKey": "joQKriTtQ6om",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page loads the complete maintenance log of 400 lifts before it filters. The log grows for ten years. Which redesign stays fast and still gives fresh entries to the technician and any old year to the inspector?",
+  "inferredObjective": "The player moves the filter to the server and limits each response, and checks the design against freshness and history needs.",
+  "inferredConcept": "Filter and paginate at the source, so that the size of a response does not grow with the size of the data.",
+  "givenInformation": [
+    "The page sends the whole log of 400 lifts to the phone before the technician types a lift number.",
+    "It is fast with one week of entries.",
+    "Each entry stays available for ten years.",
+    "A technician needs an entry that is one hour old.",
+    "An inspector at the lift can ask for any year of that lift."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The transfer holds only one lift and only a small part at a time, so ten years of data do not slow it. New entries and all old years of that lift stay available.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The page sends the whole log to the phone, and the technician then types a lift number.",
+    "a technician needs the entry that a colleague wrote an hour ago",
+    "can ask for any year of that lift"
+  ],
+  "assumedKnowledge": [
+    "The time to load a page grows with the data that it transfers.",
+    "A server can filter the data and send it in pages."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The log grows through the ten years, and the transfer of the whole log becomes slow.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The small parts can be reached for the newest entry and for any year.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The answer can say that the newest part comes first. The other answers fail in each case, so the choice stays the same."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Compression makes text logs much smaller, and the technician sees the newest entries at once.",
+      "assumptions": [
+        "The compressed log of ten years is still small."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The transfer still holds all lifts and grows each year. Compression only delays the problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The server filters by lift and sends pages, so the first view is small in each year.",
+      "assumptions": [
+        "The server can search by lift number."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that is fast, current and complete for that lift.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The last month covers the technician and has a stable size.",
+      "assumptions": [
+        "The inspector can wait for a file from the office."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The inspector stands at the lift and can ask for any year, which the page then does not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A local copy makes the search fast and also works without a network.",
+      "assumptions": [
+        "Entries of the present day are not necessary."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A copy from the night does not hold the entry that a colleague wrote an hour ago.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "send that lift in small parts",
+      "developerSays": "load the log of that lift page by page"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"send that lift in small parts\" says that the lift is sent, but it means the log entries of the lift. The phrase also describes pagination in a stiff way.",
+      "recommendation": "Write \"and load the log of that lift page by page\"."
+    }
+  ],
+  "verdict": "keep"
+}

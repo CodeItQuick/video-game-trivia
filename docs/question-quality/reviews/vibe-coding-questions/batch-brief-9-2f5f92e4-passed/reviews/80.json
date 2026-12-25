@@ -1,0 +1,46 @@
+{
+  "questionKey": "gAe+QuCLYj7x",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Both groups had apps that passed the tests equally, but far more people of group A could not change their app alone. Why did the tests give no sign of that?",
+  "inferredObjective": "The player knows that passing tests show the behavior of the code and not the understanding of its author.",
+  "inferredConcept": "A measure predicts only what it observes, and tests observe the product and not the skill of the person",
+  "givenInformation": [
+    "Both groups built the same app with an AI tool",
+    "Only group B had to explain the code",
+    "The apps of both groups passed the same tests equally well",
+    "Without the tool, 77% of group A and 39% of group B failed to change their own working app"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The tests ran against the apps. The gap is in what the learners can do without the tool, and no test looked at that.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Both groups' apps passed the same tests equally well",
+    "failed to change their own working app"
+  ],
+  "assumedKnowledge": [
+    "Automated tests check the behavior of the code and not the understanding of its author"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tests are functional tests of the app and not an exam for the learners", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tests often miss edge cases, so the code of group A was possibly worse and harder to change.", "assumptions": ["Hidden defects caused the failed changes"], "contradictsScenario": false, "standing": "wrong", "reason": "The apps worked, and more edge cases still tell nothing about the ability of a learner to change the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A test result is a snapshot, and code can break after it.", "assumptions": ["The code of group A got worse after the tests"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the learners failed to change a working app, so a regression is not the cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tests measure the app, and the later task measures the person.", "assumptions": ["The ability to change code is separate from the correctness of the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains how equal test results and a large gap in skill exist together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A group average can hide weak members, and the results are given for each group.", "assumptions": ["The weaker learners had apps with worse test results"], "contradictsScenario": false, "standing": "wrong", "reason": "With 77% failures in group A, the problem is not a few hidden learners, and results for each app still show only the behavior of the app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,57 @@
+{
+  "questionKey": "7V4ZZONT74oB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "GPT-4 explanations made one of six repairs faster. If each repair now takes ten minutes, what is the upper limit of the time saved?",
+  "inferredObjective": "The player can turn a study result into an upper limit for a benefit, and does not count a better feeling as saved time.",
+  "inferredConcept": "Perceived clarity is not a measured gain, and the gain is limited to the part that improves",
+  "givenInformation": [
+    "The study had six broken programs",
+    "The explanations felt clearer but sped up only one repair",
+    "The class repairs the same six programs in ten minutes each",
+    "The class matches the study"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only one repair gets faster, and it takes ten minutes now. It cannot save more than those ten minutes.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "sped up only one repair",
+    "in ten minutes each",
+    "at most"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The same single repair gets faster in the class, and no other", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Clearer explanations plausibly help a little with every program.", "assumptions": ["All six repairs get faster"], "contradictsScenario": true, "standing": "wrong", "reason": "The study found a faster result for one repair only.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One repair of ten minutes is the only place where time can go down.", "assumptions": ["The class matches the study"], "contradictsScenario": false, "standing": "defensible", "reason": "The limit follows from one faster repair and ten minutes for each repair.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Half of the total of sixty minutes looks like a realistic gain from an AI model.", "assumptions": ["Every repair takes half the time"], "contradictsScenario": true, "standing": "wrong", "reason": "Five of the six repairs did not get faster.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A reader who swaps the two groups of repairs counts five faster ones.", "assumptions": ["Five repairs get faster"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that one repair got faster, and the other five did not.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "at most", "decidedBy": "The present time of the one repair that gets faster", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [
+    { "kind": "leaked-key", "explanation": "The setup says \"sped up only one repair\", and answer B says \"by speeding up one repair\". The other answers say every repair or five repairs, so the player matches the words and needs no limit or calculation.", "resolvedBy": "Remove the \"by\" clause from all four answers, so that the player must derive the number." }
+  ],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answer B repeats the setup: \"sped up only one repair\" becomes \"by speeding up one repair\". Each other answer names a number of repairs that the setup denies, so a match of words finds the key.",
+      "recommendation": "Give only the times in the answers: 20 minutes, 10 minutes, 30 minutes and 50 minutes."
+    }
+  ],
+  "verdict": "reword"
+}

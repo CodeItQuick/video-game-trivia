@@ -1,0 +1,101 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 20,
+      "questionKey": "OUsFNjYeJt1r",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 31,
+      "questionKey": "h007iW1B66i0",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with GPT models on \"small problem statements and the Wall task\" and ChatGPT on \"spreadsheet modeling assessments\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "2xz/hhVOjSU9",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "\"AI-built software\" in general, with four generated database changes as the case.",
+          "inEvidence": "\"The evidence for vibe coding\", from a review of 47 sources and a study of users.",
+          "standing": "wider",
+          "explanation": "The setup credits the review with a finding on all \"AI-built software\". The claim speaks only of vibe coding, and it does not say that the review covered other ways to build with AI.",
+          "suggestedFix": "Replace \"AI-built software\" with \"vibe-coded software\" in the first sentence."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The review's finding is stated for \"AI-built software\".",
+          "inEvidence": "The review and the study are about vibe coding.",
+          "severity": "minor",
+          "explanation": "The label is larger than the one in the claim. A player who learns the exact finding still gives the extra check to the same change, and the answer does not depend on the label.",
+          "suggestedFix": "Replace \"AI-built software\" with \"vibe-coded software\" in the first sentence."
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot\" does not say if the researchers assigned the toolkits or scored fixed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

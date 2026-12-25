@@ -1,0 +1,65 @@
+{
+  "questionKey": "5PY1ZDHYSOuG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A benchmark found that models with more self-testing also built more working apps. For which of four decisions is that finding useful evidence?",
+  "inferredObjective": "The player can limit a correlation between models to a decision between models, and does not use it as proof about one output.",
+  "inferredConcept": "A correlation across a population guides a choice between its members. It does not verify a single result.",
+  "givenInformation": [
+    "An AI wrote an invoice export, tested it many times and reports that all tests pass.",
+    "The user has not opened the export file.",
+    "A benchmark compared 16 models that built whole web apps.",
+    "The benchmark scored each app from the outside.",
+    "Models that tested their own work more tended to build more working apps."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The result compares models, so it can guide which model to try first. It says nothing about this file, its rows or a necessary number of tests.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "A benchmark let 16 AI models build whole web apps",
+    "Models that tested their own work more also tended to build more apps that worked."
+  ],
+  "assumedKnowledge": [
+    "A tendency between groups does not prove that one item is correct, and it does not give a causal dose."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tendency from whole web apps is a reasonable first hint for the user's own work.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The benchmark compared models, and not runs with more or fewer tests of one model.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The benchmark found a difference between models, and a first trial needs only a tendency.", "assumptions": ["The user can see how much a model tests its work."], "contradictsScenario": false, "standing": "defensible", "reason": "The unit of the decision is the unit of the study, and \"try first\" claims no more than the tendency supports.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With little time, evidence about testing can help to direct the manual check.", "assumptions": ["The benchmark says where faults occur."], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark scored whole apps and gives no information about the rows of an invoice file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This AI tested the export many times, and more testing went together with more working apps.", "assumptions": ["A tendency between models proves that one output is correct."], "contradictsScenario": false, "standing": "wrong", "reason": "A tendency has exceptions, and tests that the AI wrote can share its error, so one unopened export stays unproved.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More testing went together with better apps, so a request for more tests looks useful.", "assumptions": ["The result is causal and gives a number of tests."], "contradictsScenario": false, "standing": "wrong", "reason": "The result compares how models behave. It gives no number of tests that repairs one export.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "scored each app from the outside", "developerSays": "scored each app with its own independent tests" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"scored each app from the outside\" is vague. It can mean black-box tests or a score by other people. Both meanings leave the answer the same.",
+      "recommendation": "Write \"and scored each app with its own independent tests\"."
+    },
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"if one tests its own work more\" repeats the words \"Models that tested their own work more\" of the setup, and no other answer comes as close. The player must still see that the study compares models, so it is a hint and not a full leak.",
+      "recommendation": "Shorten answer A to \"Which of two models to try first, if one runs more tests\"."
+    }
+  ],
+  "verdict": "keep"
+}

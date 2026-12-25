@@ -1,0 +1,100 @@
+{
+  "questionKey": "dFAEAGUlkbRs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A card game that an AI agent generated.",
+      "inEvidence": "Generated game projects from 14 LLMs, 97 games across 11 genres, and generated board games.",
+      "standing": "match",
+      "explanation": "A generated card game is an example of the generated games in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game runs, each move is legal, and the test is green, but the specified win at 50 points is not proved.",
+      "inEvidence": "Projects that execute more often than they meet the specification.",
+      "standing": "match",
+      "explanation": "A game that plays 200 turns without an end is a project that runs and does not follow its specification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The hidden fault is an absent end of the game.",
+      "inEvidence": "'Game rules and ending conditions are the hardest parts' of the specification.",
+      "standing": "match",
+      "explanation": "The correct answer is a failed ending condition, which the claim names directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Execution succeeds while the specification fails.",
+      "inEvidence": "'Whether the project executes runs well ahead of whether it meets the specification'.",
+      "standing": "match",
+      "explanation": "The gap has the same side in both: it runs, but it is not the requested game.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small rule-based game with a test loop.",
+      "inEvidence": "Benchmarks of 2025 and 2026, with 55.6 percent of board games free of errors for one model.",
+      "standing": "match",
+      "explanation": "The question does not say that all generated games lack an end, so the share of correct games does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which fault most likely hides'.",
+      "inEvidence": "Moderate grade, 'often not the game that was asked for'.",
+      "standing": "match",
+      "explanation": "'Most likely' fits 'often', and the test code excludes the other three faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause for the absent end is given.",
+      "inEvidence": "Scores for execution and for specification.",
+      "severity": "none",
+      "explanation": "The question asks which fault the test can hide, not what makes agents produce it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely fault in this one game.",
+      "inEvidence": "Ending conditions are among the hardest parts across many projects.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely fault, and the evidence makes that fault likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely hides'.",
+      "inEvidence": "'Often'.",
+      "severity": "none",
+      "explanation": "The words keep the result a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault that fits a test whose end handler can stay silent.",
+      "inEvidence": "Weak scores for rules and endings across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The choice comes from the loop limit and the callback in the test, and it is asked as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A generated card game from an unnamed agent.",
+      "inEvidence": "Many models and 11 genres.",
+      "severity": "none",
+      "explanation": "The evidence spans several models and genres, so an unnamed agent is not a stretch from one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

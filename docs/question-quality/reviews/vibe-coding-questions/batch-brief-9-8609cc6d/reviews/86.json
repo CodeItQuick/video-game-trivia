@@ -1,0 +1,50 @@
+{
+  "questionKey": "hu3aX47EzmZM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page made from a screenshot gave the right rooms for the exact values in the screenshot, and the same rooms for all other values. What fault explains both observations?",
+  "inferredObjective": "The player can recognize hardcoded sample data, and can see that a test with the sample input does not reveal it.",
+  "inferredConcept": "Hardcoded output passes a test that repeats the example input",
+  "givenInformation": [
+    "The picture shows two beds, 4 May and three rooms",
+    "The trial used the same two values and showed the correct three rooms",
+    "Some guests changed only the beds, and others changed only the date",
+    "Each guest saw the same three rooms"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Neither input changes the result, so the page does not use the filters. The three rooms come from the picture, and the trial asked for the values of the picture.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "The picture shows the filter \"two beds\", the date 4 May and three rooms.",
+    "Some changed only the beds, and some changed only the date.",
+    "Each guest saw the same three rooms."
+  ],
+  "assumedKnowledge": [
+    "An AI tool that gets only a picture can copy its sample content into the page as fixed data"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A change of either filter has no effect on the rooms", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The correct rooms for the entries of the guests are different ones", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fixed rooms are correct for one request only, and the trial made that request.", "assumptions": ["The rooms were copied from the picture"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the passed trial and the lack of effect of both filters.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The trial used one date, so it does not show a date filter that does nothing.", "assumptions": ["The guests who changed the beds saw other rooms"], "contradictsScenario": true, "standing": "wrong", "reason": "Guests who changed only the beds also saw the same three rooms.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A difference between test data and production data is a frequent cause of a passed trial.", "assumptions": ["The real rooms give the same three for every search"], "contradictsScenario": true, "standing": "wrong", "reason": "A page that searches real rooms gives different results for different beds and dates. It does not repeat the three rooms of the trial.", "resolvedBy": "" },
+    { "answer": "D", "argument": "State that visitors share does not show in a trial with one person.", "assumptions": ["Every earlier choice was two beds and 4 May"], "contradictsScenario": true, "standing": "wrong", "reason": "The guests made different choices, so a kept choice gives results that change from guest to guest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with the passed trial and with the results of both groups of guests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

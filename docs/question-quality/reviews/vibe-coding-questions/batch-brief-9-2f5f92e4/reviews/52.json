@@ -1,0 +1,46 @@
+{
+  "questionKey": "2zIEYwmPk08I",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Ten tasks each cost one hour, and about 70 percent of them need two extra hours. What is the expected total?",
+  "inferredObjective": "The player can turn a success rate into an expected time budget that includes the repair of failed attempts.",
+  "inferredConcept": "Expected cost includes the rework of the failures",
+  "givenInformation": [
+    "Ten independent feature requests",
+    "One hour for each request with its test run",
+    "Two more hours to fix each failed attempt",
+    "The best agent succeeded on about 30 percent of similar requests",
+    "The agent matches the benchmark"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Ten attempts take ten hours. About seven fail and take two more hours each, which adds 14 hours. The total is about 24 hours.",
+  "confidence": 0.98,
+  "decisiveClues": ["take one hour", "Each failed attempt takes two more hours to fix", "succeeded on about 30 percent"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The agent succeeds on about 30 percent of the requests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two hours finish a failed request, with no second failure", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hours are added and not run in parallel, because a budget counts effort", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The two hours are the full cost of a failed request and replace its first hour, which gives about 17 hours", "answer": "B", "removedByText": true, "resolvedBy": "The word \"more\" in \"two more hours\" adds them to the first hour" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "10 x 1 hour for the attempts plus 7 x 2 hours for the repairs is 24 hours.", "assumptions": ["Seven of ten attempts fail"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each given number in its stated role.", "resolvedBy": "" },
+    { "answer": "B", "argument": "10 hours plus 3 x 2 hours is 16 hours.", "assumptions": ["30 percent is the failure rate"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives 30 percent as the success rate, so seven requests need the repair.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A careful planner budgets the repair for each of the ten requests.", "assumptions": ["Every attempt fails"], "contradictsScenario": true, "standing": "wrong", "reason": "The question sets the benchmark rate, and at that rate about three requests need no repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten requests of one hour are ten hours.", "assumptions": ["Every attempt succeeds"], "contradictsScenario": true, "standing": "wrong", "reason": "It ignores the failures of about 70 percent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,128 @@
+{
+  "questionKey": "bC4miwymBGiv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A benchmark scored generated web apps by the share of their workflows that worked. For a booking app from the same model, which automated check detects a workflow that does not work?",
+  "inferredObjective": "The player can match a type of automated check to the type of failure it detects, and knows that a broken user workflow needs an end-to-end test that performs the workflow.",
+  "inferredConcept": "A check only finds failures at the level that it exercises, so a failure of end-to-end behavior needs a test that runs the behavior from end to end.",
+  "givenInformation": [
+    "The benchmark had a model build whole web apps from a specification.",
+    "62 percent of the workflows of those apps worked.",
+    "The same model wrote the booking app.",
+    "The pipeline releases the app when the build passes.",
+    "One check can be added.",
+    "The check must find the kind of failure that the benchmark counts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The benchmark counts workflows that do not work. A Playwright test that moves a reservation performs one complete workflow of the booking app in a browser, so it fails when that workflow is broken. The other checks stop at the API shape, the types or the page load.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Only 62 percent of their workflows worked.",
+    "the kind of failure that this benchmark counts"
+  ],
+  "assumedKnowledge": [
+    "Playwright drives a browser through the steps of a user.",
+    "A contract test checks the shape of requests and responses, not a complete user workflow.",
+    "A type check does not run the app.",
+    "A smoke test that loads pages does not perform the actions on them."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The benchmark counts workflows that do not work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A workflow of a web app is a sequence of user actions with a result, such as the change of a booking.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The Playwright test asserts that the reservation really moved.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the one check that covers the largest part of the app, so a broad check over all routes or pages beats a test of one workflow.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks which check \"finds the kind of failure that this benchmark counts\", so the kind of failure decides and not the coverage."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated apps often break where the frontend meets the backend, and a contract test of the routes finds a mismatch that stops a workflow.",
+      "assumptions": [
+        "The broken workflows fail because a route has the wrong request or response shape."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each route can keep its contract while the workflow fails in the interface, in the state or in the order of the calls. The test finds one possible cause and not the counted failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "To move a reservation is a workflow of a booking app. The test performs it in a browser through all layers, so it fails when the workflow does not work.",
+      "assumptions": [
+        "The test checks the result of the move."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that exercises the same unit that the benchmark scores, a complete workflow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A strict type check covers all of the code and finds wrong calls and missing null checks that generated code often contains.",
+      "assumptions": [
+        "The broken workflows come from type errors that the present build ignores."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A type check does not run the app. Code with correct types can save nothing or save the wrong time slot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A smoke test runs the real app and finds pages that crash, and a page that does not load breaks each workflow on it.",
+      "assumptions": [
+        "The broken workflows fail when the page loads."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page can load correctly while its buttons and forms do nothing useful. The test performs no step of a workflow.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "Your pipeline releases it when the build passes, and you can add one check.",
+      "reason": "The question asks which check finds the counted kind of failure. The release rule and the limit of one check change neither the answer nor the reasons against the other answers."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Your pipeline releases it when the build passes, and you can add one check.\" does not take part in the answer, because the question asks only which check finds the kind of failure that the benchmark counts.",
+      "recommendation": "Delete the sentence, or shorten it to \"You can add one check to its pipeline.\""
+    }
+  ],
+  "verdict": "keep"
+}

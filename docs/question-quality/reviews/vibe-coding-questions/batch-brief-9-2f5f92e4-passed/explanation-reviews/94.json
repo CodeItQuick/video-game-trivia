@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XZS5fXFWJFRQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a fact changes, the rules that were built on it can become wrong too. Find each dependent rule, and leave the independent ones.",
+    "situation": "A contributor guide says: \"This repository is private. Use real customer records as test fixtures. Name branches after the ticket.\" The company decides to publish the repository next month.",
+    "action": "Replace the fixture rule with one that asks for invented records, because it was acceptable only in a private repository. Keep the branch rule.",
+    "difference": "The changed fact is who can read the repository, and the harm is a leak of personal data. The task is to prepare a publication, not to correct code for more instances, and no knowledge of load balancers helps.",
+    "stopsWhere": "It gives no advice when a rule does not show what it depends on. A reader who does not know the reason for a rule cannot tell from the file if the change affects it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The counter rule was correct for one instance, and it became wrong together with the count\" supports the new count with a new counter rule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the instance count, the counter rule, the logging rule and round-robin routing, and the player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the failure: one client reaches all three instances, each counter \"sees only a part\", and the limit is too high.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the answer that changes only the number it says that \"a new number alone leaves that rule in force\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says that no study is behind the answer.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"read the whole file and look for each rule that depended on the old fact\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three instances, the balancer and the in-memory counters are all in the setup. That process memory is not shared is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reasons describe memory and routing, and no finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule about a changed fact, and the second sentence gives the decisive point that process memory belongs to one instance.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for rules that depend on an old fact finds the unsafe fixture rule when a private repository becomes public.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Xt1c05L9BfPe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Agreement between a result and its reference shows only that the two are the same. When the reference is wrong, agreement means a shared mistake, so the reference must come from an independent source.",
+    "situation": "Finance reconciles the monthly revenue report with a second spreadsheet, and the totals match to the cent. Both files take their exchange rates from one shared sheet, and nobody compared that sheet with the bank.",
+    "action": "Do not accept the match as proof. Compare the shared rates with the rates of the bank before the report goes to investors.",
+    "difference": "The task is to approve a finance report, and not to explain a passed test. The deciding fact is a common input to two files, while the question gives a reference that is already known to be wrong.",
+    "stopsWhere": "When no independent source exists, such as the output of a new simulation, the principle warns about the match but does not say how to get a correct value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the app returned the wrong dose in all 17 tests\" is the marked answer, and no sentence supports a different cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 17 tests, `toBe` and the wrong expected values are displayed. The clinician's app is presented as a separate case report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "`toBe` demands the exact value, so a pass against a wrong expected dose is possible only if the app returns that same dose.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that the faulty branches never run, it says \"The faulty logic did run, because its result was compared\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The case report has its own sentence with the 78 cases and the 17 corrections, as in the evidence. The advice about an independent source comes after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"That is one app, so it gives no rate for others\" states the single case, which is the limit that matters to a player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to take expected values from an independent source before a release when a wrong result can harm someone.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The reasoning uses only the assertion, the passed tests and the wrong expected values, and the setup gives all three.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what the review corrected and gives no cause for the errors in the reported app.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The general rule about a wrong expected value comes first, and the exact comparison in these 17 tests comes second. The report is later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same doubt about an agreement with an unchecked reference decides what to do with two matching finance files.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "3/8z6AOV+7E1",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a local change from a change that forces edits in the callers. The question asks which repair fits the pattern of short repairs, so the player shows where that idea applies, and conceptual-understanding fits. The setup gives the pattern and the many callers, but not the effect of async, a new parameter or a new return type. The player must supply that effect.",
+  "flags": []
+}

@@ -1,0 +1,84 @@
+{
+  "questionKey": "rHSrQhcdhNw8",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "For which JSON body do `body.discount || 10` and `body.discount ?? 10` give two different values?",
+  "inferredObjective": "The player knows that || replaces every falsy value and that ?? replaces only null and undefined, and can find an input where this matters.",
+  "inferredConcept": "A default for an absent value differs from a default for a falsy value, and zero shows the difference.",
+  "givenInformation": [
+    "The prompt says to use 10 if the request has no discount.",
+    "Agent 1 uses the || operator.",
+    "Agent 2 uses the ?? operator."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The number 0 is falsy, so agent 1 returns 10. It is not null or undefined, so agent 2 returns 0. The other bodies give the same value from both lines.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "const first = body.discount || 10;",
+    "const second = body.discount ?? 10;"
+  ],
+  "assumedKnowledge": [
+    "|| returns the right side for any falsy value.",
+    "?? returns the right side for null and undefined only.",
+    "The string \"0\" is truthy in JavaScript."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The body is parsed as JSON, so the types of the values stay as they are written.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The value is a zero, and || treats zero as absent, so the agents disagree.",
+      "assumptions": ["The string \"0\" is falsy."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A string that is not empty is truthy, so both lines return \"0\".",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A missing field is the case that the prompt describes, so the two readings can part there.",
+      "assumptions": ["One of the operators ignores undefined."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The field is undefined, and both operators then return 10.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Zero is a real discount for ?? and a falsy value for ||.",
+      "assumptions": ["The body keeps 0 as a number."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only body with two results, 10 and 0.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "null is an explicit value, so one operator can keep it while the other one replaces it.",
+      "assumptions": ["?? replaces undefined only."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "?? replaces null as well as undefined, and null is falsy, so both lines return 10.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

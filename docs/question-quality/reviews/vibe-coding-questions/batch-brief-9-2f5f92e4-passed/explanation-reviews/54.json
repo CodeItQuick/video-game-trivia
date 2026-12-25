@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KSvwXsY8kBkK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Evidence supports a plan only when the plan was one of the tested options and the measure includes what the plan can damage.",
+    "situation": "A support team measured that senior agents close tickets faster than junior agents. A manager now wants to replace the junior agents with a chatbot, and quotes the closing times. Customers can also reopen tickets.",
+    "action": "Reject the closing times as support for the chatbot. Run the chatbot against the present junior team on similar tickets, and count reopened tickets as well as speed.",
+    "difference": "The task is a staffing decision, and not a rewrite of a service. The deciding facts are an untested chatbot and the rate of reopened tickets, and no codebase or test suite is involved.",
+    "stopsWhere": "When a trial of the real options costs more than a wrong choice, or the choice is easy to reverse, the principle asks for too much evidence.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It asks to \"name the two real options first, and run the old and the new tests on both\", which is extending or regenerating on the full suite.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed trial, the regenerated service and the comparisons in the answers by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each half: \"nobody regenerated a service\" for the options, and \"regenerated code can lose behavior that production relies on\" for the full suite.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer has the correct options with the wrong score. The text says that the new tests \"cover only the feature, so they miss such a regression\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. The trial is a part of the scenario, and the text says what that trial did not test.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence entry exists, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name the real options before a trial and to run old and new tests on both.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup shows that the trial added features to two codebases and that the service is in production. The missing regeneration follows from that description.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the agent completed fewer features in its own codebase, and there is no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the rule for a trial that supports a plan. Sentence two is the deciding fact that the trial compared starting points and regenerated nothing.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two demands, the plan in the trial and a measure of the damage, decide the chatbot proposal.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 37,
+      "questionKey": "NC2Y8PZI62lf",
+      "sameConcept": true,
+      "reason": "The written objective asks for the untested path with the most costly fault. The reviewer names the untested case with permanent damage and ranks it above repairable cases, which is the same decision in more detail. The player picks one test under a time limit, so practical-application fits. The player must connect the missing backup and the inactive test data, and the setup does not state that conclusion.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "xjH0VXhIyQsE",
+      "sameConcept": true,
+      "reason": "Both statements limit a release to the conditions that the check reproduced. The reviewer separates the covered variety of files from the uncovered concurrency, and the player needs exactly that to find the widest matching release. The question asks what the run supports, so evidence-interpretation also fits. The answers are release settings that a team chooses under stated limits, so the written practical-application fits too.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "SAEHk1USXCuh",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read a selection query and work out which user groups remain in the interview sample. The reviewer states it more narrowly, with the WHERE condition on the right table of a LEFT JOIN, and the author's required knowledge names the same NULL behavior. The text tests this: the player must see that email-only users have no GitHub login and that the filter drops them. The player works forward from the query to its result, so the prediction type fits. The setup gives the sign-up facts and says that the reasons differ, so no study result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 100,
+      "questionKey": "eARlTraaXqIY",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a version and a repair that serve users with a large font. The reviewer describes the repair more exactly, as a container that grows while the text stays scalable. The setup gives the study result, so the player needs no memory of the paper, and the repair still needs knowledge of sp, dp and minimum height. The player chooses an action for stated users, so practical-application fits.",
+      "flags": []
+    }
+  ]
+}

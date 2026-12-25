@@ -140,5 +140,6 @@ A gate script exits 2 for a survey, or for a file that it cannot read.
   deleted, because a ledger reference is a position (QUIZ-226).
 - A skill works on one bank file for each run. `converting-a-bank-to-categories` is
   the exception: it gives all tier files of one bank their tags in one run.
-- Only a `strong` or a `moderate` claim keys an answer. It supports the key or limits it, and the setup
-  still lets a player reason to that key.
+- Only a `strong` or a `moderate` claim keys an answer, and it supports the key. A claim that only limits the
+  principle never keys an answer, because a limit does not prove that an answer is correct. The user decided it on
+  2026-12-25. The setup still lets a player reason to that key.

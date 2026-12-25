@@ -1,0 +1,87 @@
+{
+  "questionKey": "gayIIet8gbgK",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which of the four addresses does this regular expression reject, so that it works as the failing example for a bug report?",
+  "inferredObjective": "The player can run a short regular expression in the mind against realistic inputs and find the one that it wrongly rejects.",
+  "inferredConcept": "A useful bug report carries the specific input that triggers the failure, and an input that passes does not reproduce it.",
+  "givenInformation": [
+    "The address ana.lima@shop.com passes.",
+    "One of four users gets the error \"Invalid email\".",
+    "The pattern allows word characters and dots before the @, and word characters, one dot and word characters after it."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "\\w matches letters, digits and the underscore, but not the hyphen. The domain part lee-shop has a hyphen, so the pattern rejects the address. The other three addresses match.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "const emailPattern = /^[\\w.]+@\\w+\\.\\w+$/;"
+  ],
+  "assumedKnowledge": [
+    "\\w means uppercase and lowercase ASCII letters, digits and the underscore, and it excludes the hyphen."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The shown pattern is the check that raises the error.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\\w does not match a hyphen in a JavaScript regular expression.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It has two dots, a digit before the @ and a digit in the domain, which a narrow pattern can reject.",
+      "assumptions": ["\\w excludes digits, or only one dot is allowed."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The class [\\w.]+ accepts any number of dots, and \\w includes digits, so the address matches.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The pattern has no i flag, so uppercase letters look like a risk.",
+      "assumptions": ["\\w matches lowercase letters only."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "\\w includes A to Z, so the missing i flag has no effect and the address matches.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The underscore is a special character that the pattern does not name.",
+      "assumptions": ["\\w excludes the underscore."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The underscore is part of \\w, so the address matches.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The domain has a hyphen, and the domain part of the pattern accepts only \\w before the dot.",
+      "assumptions": ["\\w excludes the hyphen."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only address that the pattern rejects, and it is a valid address.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

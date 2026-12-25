@@ -1,0 +1,7 @@
+{
+  "questionKey": "L4r8P9E3Cd8y",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to go from missing rows to the join that drops them. The written one adds that the cause is a lost correction, which is the frame of the same task: \"Which dropped correction most likely explains the missing customers?\" The player goes from a symptom to a cause, so diagnosis fits. The player needs to know how joins, NULL totals, counts and groups affect rows, and the written knowledge lists these.",
+  "flags": []
+}

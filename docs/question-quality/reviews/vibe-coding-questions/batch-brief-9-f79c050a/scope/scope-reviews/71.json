@@ -1,0 +1,100 @@
+{
+  "questionKey": "bC4miwymBGiv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One model that built whole web apps in a benchmark, and a booking app that the same model wrote.",
+      "inEvidence": "Frontier models that build a whole working application from a specification. Vibe Code Bench scored 16 frontier models, and the best reached 61.8 percent of held-out workflows.",
+      "standing": "match",
+      "explanation": "The setup speaks of \"a model\" in \"a benchmark\", which is one of the scored models. The booking app is one example of an application that such a model builds. The claim says \"application\" and does not say \"web\", but the answer does not depend on a result that is special to web apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model built whole apps from a specification. It then wrote the booking app of the player, which the pipeline releases when the build passes.",
+      "inEvidence": "\"Building a whole working application from a specification\", scored on workflows that were held out.",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation, \"whole web apps from a specification\". The booking app and the release pipeline are scenario details. The pipeline is not a finding that the question attributes to the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The benchmark counts workflows that do not work, and a test that moves a reservation finds that kind of failure.",
+      "inEvidence": "The measure is the share of \"held-out workflows\" that the application reached.",
+      "standing": "match",
+      "explanation": "The question asks for \"the kind of failure that this benchmark counts\", and the measured unit is the workflow. To move a reservation is a workflow of a booking app. The wrong answers check types, page loads and API routes, and the claim measures none of these. The claim does not say how the benchmark ran the workflows, but the answer needs only the unit that it counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many workflows of apps that a model builds do not work, so a check of a workflow fits this failure.",
+      "inEvidence": "Whole-application builds remain \"unreliable\", with 61.8 percent of held-out workflows reached by the best model.",
+      "standing": "match",
+      "explanation": "Both say that a considerable share of the workflows fails. The question does not reverse the result, and it does not claim that the check raises the share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Only 62 percent of their workflows worked\" for a model in a benchmark.",
+      "inEvidence": "61.8 percent is the result of the best of 16 frontier models in one 2026 benchmark. The other benchmarks used other measures.",
+      "standing": "match",
+      "explanation": "The setup ties the number to one benchmark and one model. It does not say that this was the best model, but that omission makes the problem look no larger than it was. It does not change which check fits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number is stated as a benchmark result, and the check \"finds the kind of failure\" that was counted.",
+      "inEvidence": "The grade is strong, and four independent 2026 benchmarks support the claim.",
+      "standing": "match",
+      "explanation": "62 percent is a fair rounding of 61.8 percent. The question matches a check to a kind of failure. It does not promise that the booking app has such a failure or that one test finds all of them.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A test of a workflow finds the kind of failure that the benchmark counts.",
+      "inEvidence": "The benchmarks scored how many workflows or projects worked. They did not study the effect of a check in a pipeline.",
+      "severity": "none",
+      "explanation": "The question asks which check fits a kind of failure. It gives no cause for the failures, and it does not predict that the check lowers their number.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The same model wrote the booking app of the player.",
+      "inEvidence": "61.8 percent is a rate across the held-out workflows of a benchmark.",
+      "severity": "none",
+      "explanation": "The setup does not say that 62 percent of the booking app works or that the app is broken. It asks only for \"the kind of failure\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Only 62 percent of their workflows worked\".",
+      "inEvidence": "The best of 16 models reached 61.8 percent of held-out workflows.",
+      "severity": "none",
+      "explanation": "The result stays a share. The question does not turn it into a failure that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player adds one check before release. No failure of the booking app is described.",
+      "inEvidence": "The benchmark measured the share of workflows that worked across many tasks.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain, so the benchmark result does not serve as the reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of one model in one benchmark guides the check for an app that \"the same model\" wrote.",
+      "inEvidence": "The claim covers 16 frontier models in Vibe Code Bench, and three more benchmarks point the same way.",
+      "severity": "none",
+      "explanation": "The words \"the same model\" keep the case with the model that was scored. The question makes no statement about all models or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

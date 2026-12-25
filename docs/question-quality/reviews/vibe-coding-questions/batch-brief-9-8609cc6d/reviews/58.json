@@ -1,0 +1,52 @@
+{
+  "questionKey": "FtNs5gBiKtOi",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The tests encode a misunderstood pay rule. Which payment is wrong by the real rule and also different from what the tests expect?",
+  "inferredObjective": "The player can work out which faults a test suite still catches when its expected values come from the same misunderstanding as the code.",
+  "inferredConcept": "Tests check code against the author's belief: they catch departures from that belief, and they protect the errors inside it.",
+  "givenInformation": [
+    "The real rule is double pay on each public holiday and single pay on all other days.",
+    "The AI believed that a holiday on a weekend gets single pay.",
+    "The code and the thirty tests both come from that belief.",
+    "The tests cover holidays and normal days from Monday to Sunday.",
+    "The code is rewritten, and the tests stay the same."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "For a holiday on Monday, the real rule and the tests both demand double pay. Single pay is therefore wrong, and a test fails.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "double for work on each public holiday",
+    "single pay when the holiday falls on a weekend",
+    "the tests stay the same",
+    "which wrong payment makes one of the thirty tests fail"
+  ],
+  "assumedKnowledge": [
+    "A test fails when the result differs from its expected value, also when that expected value is wrong."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The expected values of the tests follow the wrong idea of the AI.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "At least one test covers a holiday on a Monday.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which payment makes a test fail, with no regard to whether the payment is right by the real rule?", "answer": "A", "removedByText": true, "resolvedBy": "The word \"wrong\" in \"which wrong payment\", together with the rule of double pay on each public holiday." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tests expect single pay on a Sunday holiday, so double pay makes one fail.", "assumptions": ["The payment is wrong in the eyes of the care home."], "contradictsScenario": true, "standing": "wrong", "reason": "A test does fail, but double pay on a Sunday holiday is the correct payment, and the question asks for a wrong one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Single pay on a Sunday holiday breaks the rule of the care home, so a good test catches it.", "assumptions": ["The tests expect the real rule."], "contradictsScenario": true, "standing": "wrong", "reason": "The tests came from the wrong idea and expect exactly this payment, so they pass.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A test can fail when the holiday pay changes in the rewrite.", "assumptions": ["The tests expect single pay on a Monday holiday."], "contradictsScenario": true, "standing": "wrong", "reason": "Double pay on a Monday holiday is right by the rule and by the tests, so nothing fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Outside the weekend, the belief of the AI agrees with the real rule, so the tests catch this error.", "assumptions": ["A test covers a holiday on a Monday."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only payment that breaks both the real rule and the expected value of a test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
