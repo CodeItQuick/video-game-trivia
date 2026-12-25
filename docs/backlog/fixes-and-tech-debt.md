@@ -2790,7 +2790,11 @@ The cost: a player loses an old mistake from the list at each reword.
 ---
 
 ### QUIZ-1336 · A long setup hides the question on the screen
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. A setup of any length is normal text, aligned to the left, before the question, and the question is always the most
+visible text. The class `question-setup` in `frontend/src/style.css` holds the rule for the quiz, the practice page, the review screen, the boss
+fight and the feedback form of the last question. A question with no setup is aligned to the left too. The `interface-review` skill approved the
+change. The four screens were looked at with invented data at 1100 and 375 pixels, and not in the full app.
 **Discovered by:** the played sitting of QUIZ-1333 on 2026-12-25. The new Vibe Coding questions have a mean setup of 68 words. `GamePlay.vue`
 shows the setup in large, bold, centered text, and the question itself in small gray text. The rule comes from the time of
 one-sentence setups. A player reads six centered headline lines, and can miss the sentence that asks something. `PracticePage.vue`,
@@ -3160,5 +3164,5 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-1251 | A test of the game draws a question that cites another area | E2 Tech Debt | P3 | No |
 | QUIZ-1252 | A repeated answer counts again, and an answer that is no number is wrong | E2 Tech Debt | P2 | No |
 | QUIZ-1253 | A mistake from before the history disappears when its question is reworded | E2 Tech Debt | P3 | No |
-| QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | No |
+| QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | Yes |
 | QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | No |
