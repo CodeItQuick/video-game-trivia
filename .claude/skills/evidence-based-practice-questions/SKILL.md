@@ -14,8 +14,13 @@ actually known to predict delivery performance go untested.
 
 This skill closes that gap by building, one area at a time, a **graded ledger of
 practice claims**: what the literature supports, what it contests, and what is
-widely believed with no support at all. Those grades then drive question
-authoring: findings key the answers, folklore supplies the distractors.
+widely believed with no support at all. The grades then set what a question may
+claim: only a graded finding stands behind a key, and folklore supplies distractors.
+
+**The ledger does not choose what a question asks.** `designing-learning-objectives` does. It
+starts from the role and the gaps in practice, and chooses claims last. A finding
+is not a learning goal because it is in the ledger. It can also be background or
+an unscored prediction.
 
 **The ledger is the artifact, not prose.** That is what lets repeated runs
 accumulate. A run reads the previous ledger, advances the area one rung, and
@@ -59,7 +64,8 @@ to a reviewed question. This skill is step 1.
 - **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
 - **Output:** a graded ledger that `validate-ledger.mjs` passes, and a list of flagged questions.
 - **Next:** at L2 or better, `converting-a-bank-to-categories` for a bank with free
-  tags, or `keying-a-bank-to-its-ledger` to link the questions to the claims. Below L2,
+  tags. For a bank with categories, `designing-learning-objectives` chooses the objectives, and then
+  `keying-a-bank-to-its-ledger` links the questions to the claims. Below L2,
   another run of this skill for the next level.
 
 **When two rules conflict, `docs/question-quality/precedence.md` decides.** The
@@ -338,15 +344,17 @@ claims than the ledger holds**. Not because the area is under-researched, but
 because a bank grows either by finding claims or by asking the same claim more
 ways, and only the first is honest.
 
-**It is aimed, never a second landscape pass.** Three things aim it:
+**It is aimed, never a second landscape pass.** Four things aim it, in this order:
 
-1. `claim-budget.mjs` in `keying-a-bank-to-its-ledger`, which reports claims and
+1. An objective in `docs/learning-objectives/<area>.json` with no `supports` link. A
+   decision of the role comes before a count of claims.
+2. `claim-budget.mjs` in `keying-a-bank-to-its-ledger`, which reports claims and
    questions per category. The category with the fewest claims per question is
    where the next queries go.
-2. The ledger's own `## Open gaps`, which names what the bank tests with no claim
+3. The ledger's own `## Open gaps`, which names what the bank tests with no claim
    behind it. Those are the cheapest claims to find, because a question is
    already waiting for them.
-3. `## Claim ceilings` and the warnings from this validator: a claim carrying
+4. `## Claim ceilings` and the warnings from this validator: a claim carrying
    more questions than its facets support is a claim whose questions want
    re-keying to something that does not exist yet.
 
@@ -441,6 +449,12 @@ questions, nothing else.
 
 ### 6. Author questions (only when asked)
 
+**Select the objective first, then the claim.** Take an objective and a situation from
+`docs/learning-objectives/<area>.json`. If the area has no catalogue, run
+`designing-learning-objectives` first. Then read the claims that the objective links. The facts of
+the question and relevant knowledge must decide the key. A result that only a reader
+of the study knows cannot decide it.
+
 One tier file per invocation, prompting between files. Replacing existing
 tool-recall questions is in scope: in a tier file of 10, an evidence-based
 question overwrites a tool-recall question at its index. A depth epic appends
@@ -452,8 +466,8 @@ Two constraints bind every question written here, stem and answers alike:
   allowed only when all four answers use one (`sharpening-quiz-questions`, Hard
   Constraint 1). `grep -n "—\|–" <file>` must come back empty.
 - **Gloss the technical terms the candidate needs in order to answer**, inline
-  and in the fewest words that carry it. This quiz measures the distance between
-  a belief and the evidence, not whether the candidate shares your vocabulary.
+  and in the fewest words that carry it. This quiz measures a decision, not whether
+  the candidate shares your vocabulary.
   Gloss in the stem, never in `c` (it lengthens the correct answer and marks it),
   and never gloss the term the question is actually testing.
 

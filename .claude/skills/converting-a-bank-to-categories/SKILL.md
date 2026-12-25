@@ -70,7 +70,8 @@ to a reviewed question. This skill is step 2.
 - **Owns:** the categories of a bank, its topic picker, and the size of each authoring round.
 - **Input:** a bank with free tags, and its ledger.
 - **Output:** `<area>-categories.ts`, two tags a question, and the guards of the bank.
-- **Next:** `keying-a-bank-to-its-ledger` for the evidence of each new question, then
+- **Next:** `designing-learning-objectives` for the objectives of each category, then
+  `keying-a-bank-to-its-ledger` for the evidence of each new question, then
   `sharpening-quiz-questions` for its words. `bank-grid.mjs` is the check.
 
 **When two rules conflict, `docs/question-quality/precedence.md` decides.** The
@@ -256,12 +257,17 @@ Slice by round and never by tier or by category. A per-tier slice leaves the
 balance guard red until the last ticket lands. A per-category slice writes a
 whole category onto its handful of claims in one sitting.
 
+**Choose the objectives of the round before its claims.** For each cell, take objectives and
+situations from `docs/learning-objectives/<area>.json`, by the role and the gaps in practice.
+`designing-learning-objectives` writes that file. A claim with a free slot is not a reason for a question.
+If a cell has too few objectives, add an objective or a smaller round, not another costume for a claim.
+
 **Every round runs four scripts, in this order.** QUIZ-265 landed them on
 2026-09-13 after E21 rebuilt all four in a scratchpad five times.
 
 ```bash
 S=.claude/skills/converting-a-bank-to-categories/scripts
-node $S/claim-usage.mjs docs/research/practice/<area>.md domain/src/<area>-questions   # aim: which claims have a free slot, per line
+node $S/claim-usage.mjs docs/research/practice/<area>.md domain/src/<area>-questions   # check: do the claims of the chosen objectives have a free slot
 node $S/append-questions.mjs domain/src/<area>-questions docs/research/practice/<area>.md round.json --apply   # refuses a stem any bank already uses
 node $S/level-answers.mjs domain/src/<area>-questions/<tier>.ts fixes.json --from <first index of this round> --apply
 npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 0 changed, 0 removed, or stop
