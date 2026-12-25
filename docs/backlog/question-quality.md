@@ -4484,6 +4484,22 @@ one. One file of 100 questions tests the new rules for less, and the other three
   of each pair without knowing which version is new
 - The ticket recommends to expand, revise or stop
 
+### QUIZ-1362 · Rewrite the junior file of Vibe Coding
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1345, QUIZ-1347
+**Covers:** 13.10, 15.2 to 15.5, 15.7
+**Discovered by:** the user on 2026-12-25, after the pilot. The pilot made `mid.ts` shorter and more technical, and the other three files
+keep the old style. The user asked for the junior file now, before developers judge the pilot (QUIZ-1348). QUIZ-1349 still decides on
+`senior.ts`, `staff.ts` and the other banks.
+
+**Value alone:** a player of the first tier gets 100 shorter questions about the work of a developer.
+
+**Acceptance Criteria:**
+- `domain/src/vibe-coding-questions/junior.ts` meets the criteria of QUIZ-1347, in its own pull request
+- Reviewers put most of the questions at Beginner or Intermediate. The pilot put 57 of 100 above its tier
+- Each lesson of the area keeps five questions with a claim behind the key, and each of these claims has the role `supports`
+- A report compares the old and the new questions, and gives the cost for each question
+
 ### QUIZ-1348 · Let developers judge the rewritten questions
 **Type:** Spike | **Priority:** P1
 **Depends on:** QUIZ-1347
@@ -4724,3 +4740,4 @@ to correct.
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1362 | Rewrite the junior file of Vibe Coding | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
