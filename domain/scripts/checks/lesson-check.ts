@@ -178,7 +178,10 @@ export function lessonProblems(
 
 type ClaimsById = ReturnType<typeof claimsById>;
 
-function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
+/**
+The claims of a lesson that no question uses, or whose grade a lesson cannot teach. claims-without-question.ts uses it too.
+*/
+export function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
     const { id } = lesson;
     const problems: string[] = [];
     for (const claimId of lesson.claimIds) {
@@ -573,6 +576,15 @@ function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<strin
         return problems;
     });
     return areaProblems;
+}
+
+/**
+The number of questions whose key uses a claim of the lesson, in the area of the lesson. QUIZ-1337.
+*/
+export function keyedQuestionCount(lesson: Lesson, citations: Citations): number {
+    const questions = Object.values(citations);
+    const keyed = questions.filter(ofQuestion => ofQuestion.some(c => c.role === 'key' && c.area === lesson.area && lesson.claimIds.includes(c.claimId)));
+    return keyed.length;
 }
 
 /**
