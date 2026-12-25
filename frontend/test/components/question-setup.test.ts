@@ -33,7 +33,7 @@ describe('QuestionSetup', () => {
 
   it('shows a table with a header for each column and each row', () => {
     const wrapper = mountSetup('Two plans:\n| Plan | Cost |\n| --- | --- |\n| A | <b>$5</b> |\n| B | $6 |');
-    const rows = wrapper.findAll('table tr').map(row => [...row.element.children].map(cell => [cell.tagName, cell.getAttribute('scope') ?? '', cell.textContent]));
+    const rows = wrapper.findAll('table tr').map(row => [...row.element.children].map(cell => [cell.tagName, (cell as HTMLTableCellElement).scope, cell.textContent]));
     expect(rows).toEqual([
       [['TH', 'col', 'Plan'], ['TH', 'col', 'Cost']],
       [['TH', 'row', 'A'], ['TD', '', '<b>$5</b>']],
