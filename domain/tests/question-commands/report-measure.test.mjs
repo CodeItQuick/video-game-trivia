@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { added, changesBetween, dimensionsOf, measureOf, readingOf } from '../../scripts/question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf } from '../../scripts/question-report/measure.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const typed = { setup: 'You wait.', question: 'Which one?', a: 'one', b: 'two', c: 'the third one', e: 'four', explanation: 'It is third.', intent: { assessmentType: 'diagnosis' } };
@@ -21,6 +21,7 @@ describe('measureOf', () => {
             rules: { 'QQ008 Warning': 2 },
             words: { setup: 2, question: 5, answers: 10, explanation: 3, codeAndTables: 0 },
             long: { setup: 0, total: 0, answer: 0, withReason: 0 },
+            depth: { stated: 0, withException: 0, needsSoftwareKnowledge: 0, recall: 0 },
             plain: { letters: 28, words: 7, sentences: 3 },
             guesses: { longest: { choices: 2, correct: 1 } },
         });
@@ -52,6 +53,40 @@ describe('readingOf', () => {
 
     it('gives nothing for a baseline from before the counts existed', () => {
         expect(readingOf({ questions: 2, words: { setup: 2, question: 5, answers: 10 } })).toEqual([]);
+    });
+});
+
+const asks = (needsSoftwareKnowledge, reasoning, depthException) => ({ ...plain, intent: { needsSoftwareKnowledge, reasoning, depthException } });
+const measured = questions => measureOf({ questions: placed('area-questions/rookie.ts', questions), issues: [], rows: [], guesses: [] });
+
+describe('depthSharesOf', () => {
+    it('gives the shares of the questions that state their depth, and counts the others apart', () => {
+        const questions = [
+            asks(true, 'apply'), asks(true, 'analyze'), asks(true, 'recall'), asks(false, 'evaluate'),
+            asks(false, 'recall', 'The objective is introductory.'),
+            plain, typed, asks(true), asks(undefined, 'apply'),
+        ];
+
+        const values = depthSharesOf(measured(questions)).map(one => [one.name, one.target, one.value]);
+
+        expect(values).toEqual([
+            ['% that needs software knowledge', '70 or more', 75],
+            ['% that applies, analyzes or evaluates', '60 or more', 75],
+            ['% that asks only for recall', '20 or less', 25],
+            ['questions in these shares', '', 4],
+            ['questions with a written exception', '', 1],
+            ['questions that do not state their depth', '', 4],
+        ]);
+    });
+
+    it('gives no share when no question states its depth', () => {
+        const values = depthSharesOf(measured([plain, typed])).map(one => one.value);
+
+        expect(values).toEqual([undefined, undefined, undefined, 0, 0, 2]);
+    });
+
+    it('gives nothing for a baseline from before the counts existed', () => {
+        expect(depthSharesOf({ questions: 2 })).toEqual([]);
     });
 });
 

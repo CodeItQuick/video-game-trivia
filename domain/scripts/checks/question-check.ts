@@ -1,7 +1,7 @@
 import { Question } from '../../src/question.js';
 import { textKey } from '../../src/question-key.js';
-import { ASSESSMENT_TYPES } from '../../src/question-intent.js';
-import type { DistractorIntent } from '../../src/question-intent.js';
+import { ASSESSMENT_TYPES, DIFFICULTY_OF_TIER, REASONING_KINDS, tierOf } from '../../src/question-intent.js';
+import type { DistractorIntent, QuestionIntent } from '../../src/question-intent.js';
 import { wordsOf } from '../read-bank.mjs';
 import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
 
@@ -61,7 +61,22 @@ the claims of the ledger of the area, with the grade of each one.
 */
 export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, string>): string[] {
     const problems = placed(files).flatMap(one => [...problemsOfIntent(one), ...evidenceProblems(one, claims)]);
-    return problems;
+    const ofLevels = files.flatMap(file => recallProblems(file));
+    return [...problems, ...ofLevels];
+}
+
+/**
+Rule QQ037, part 1. A question that asks only for recall is not Advanced or Expert. QUIZ-1340.
+No exception accepts it: the question belongs to a lower tier.
+*/
+function recallProblems(one: BankFile): string[] {
+    const recalls = placed([one]).filter(({ raw }) => raw.intent?.reasoning === 'recall');
+    const tier = tierOf(one.file);
+    if (tier === 'junior' || tier === 'mid') {return [];}
+    const reason = tier
+        ? `the question asks only for recall, and the ${tier} tier is ${DIFFICULTY_OF_TIER[tier]}`
+        : 'the question asks only for recall, and TIER_FILES of domain/src/question-intent.ts gives its file no tier';
+    return recalls.map(({ where }) => `QQ037 ${where}: ${reason}`);
 }
 
 // Many folklore claims cite the source that refutes them, so a source does not make a claim evidence.
@@ -105,11 +120,22 @@ function problemsOfIntent({ where, raw }: Placed): string[] {
         [!ASSESSMENT_TYPES.includes(intent.assessmentType), `the assessmentType '${intent.assessmentType}' is not one of ${ASSESSMENT_TYPES.join(', ')}`],
         [isBlank(intent.intendedAudience), 'the intent has no intendedAudience'],
         [lists.some(entry => isBlank(entry)), 'the intent has an empty entry in a list'],
+        ...depthChecks(intent),
     ];
     const problems = checks.filter(([failed]) => failed).map(([, text]) => `${where}: ${text}`);
     const distractors = intent.distractors ?? [];
     const ofDistractors = distractors.flatMap(one => problemsOfDistractor(one, distractors));
     return [...problems, ...ofDistractors.map(text => `${where}: ${text}`)];
+}
+
+function depthChecks({ needsSoftwareKnowledge, reasoning, depthException, requiredKnowledge }: QuestionIntent): [boolean, string][] {
+    const isShallow = needsSoftwareKnowledge === false || reasoning === 'recall';
+    return [
+        [reasoning !== undefined && !REASONING_KINDS.includes(reasoning), `the reasoning '${reasoning}' is not one of ${REASONING_KINDS.join(', ')}`],
+        [needsSoftwareKnowledge === true && requiredKnowledge.length === 0, 'the question needs software knowledge, and requiredKnowledge does not name it'],
+        [depthException !== undefined && isBlank(depthException), 'the depthException gives no reason'],
+        [depthException !== undefined && !isShallow, 'the intent has a depthException, and the question needs none'],
+    ];
 }
 
 const WRONG_ANSWERS = ['a', 'b', 'e'] as const;
@@ -195,6 +221,25 @@ export function changedWithoutRationale(current: BankFile, base: RawQuestion[]):
         const old = base[index];
         const stale = old && !slotsInBase.has(wordsOf(raw)) ? slotsWithOldRationale(raw, old) : [];
         if (stale.length > 0) {problems.push(`QQ028 ${where}: the wrong answer ${stale.join(', ')} changed and its rationale did not. Write the rationale again, or pin the old key in an id if the edit is cosmetic`);}
+    }
+    return problems;
+}
+
+const DEPTH_FIELDS = ['needsSoftwareKnowledge', 'reasoning'] as const;
+const depthFieldsOf = (raw: RawQuestion): string[] => DEPTH_FIELDS.filter(name => raw.intent?.[name] !== undefined);
+
+/**
+Rule QQ037, part 2. A new or changed question says if it needs software knowledge, and which
+reasoning it needs. A question with the same words keeps each of the two that it had in the base. QUIZ-1340.
+*/
+export function changedWithoutDepth(current: BankFile, base: RawQuestion[]): string[] {
+    const fieldsInBase = new Map(base.map(raw => [wordsOf(raw), depthFieldsOf(raw)]));
+    const problems: string[] = [];
+    for (const { where, raw } of placed([current])) {
+        const needed = fieldsInBase.get(wordsOf(raw)) ?? DEPTH_FIELDS;
+        const present = depthFieldsOf(raw);
+        const missing = needed.filter(name => !present.includes(name));
+        if (missing.length > 0) {problems.push(`QQ037 ${where}: the intent does not state ${missing.join(' and ')}`);}
     }
     return problems;
 }

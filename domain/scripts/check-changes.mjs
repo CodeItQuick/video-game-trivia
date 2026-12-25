@@ -9,8 +9,8 @@
 // and a Warning only prints. A question that did not change is not checked. It exits 2 when it
 // cannot compare.
 //
-// Rules QQ027, QQ028 and QQ031 ask for an objective, the rationales and an approved explanation. They
-// only print here, and `npm run questions:check -- --changed` fails on them.
+// Rules QQ027, QQ028, QQ031 and QQ037 ask for an objective, the rationales, an approved explanation and
+// the technical depth. They only print here, and `npm run questions:check -- --changed` fails on them.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';

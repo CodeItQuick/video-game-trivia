@@ -26,6 +26,7 @@ export const REPAIRS = {
     QQ034: 'Add the question to docs/learning-objectives/mappings/<area>.json with its present version',
     QQ035: 'Run `npm run questions:review:blind -- <bank file> --changed --again`, and finish the review with reviewing-question-clarity',
     QQ036: 'Read the findings of the review, then revise or replace the question and review it again. Ask the user if the review needs a person',
+    QQ037: 'State needsSoftwareKnowledge and reasoning in the intent, as docs/question-quality/difficulty.md says. Ask a recall question only in the junior or mid tier',
 };
 
 const LINE = /^(?:(QQ\d+) )?(?:Error {2})?(\S.*?\.ts) #(\d+)(?: [a-z]+)?: (.+)$/gm;
