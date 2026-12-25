@@ -35,9 +35,9 @@ export function batchesOf(items, size) {
 /** The text of a brief between its two lines. */
 export const bodyOf = brief => brief.replaceAll('\r\n', '\n').split(/\n---(?:\n|$)/)[1].trim();
 
-/** The setups that hold a block, as the player sees their lines, because JSON writes a line break as `\n`. QUIZ-1344. */
-function blockSetups(questions) {
-    const setups = questions.filter(one => one.setup?.includes('```')).map(({ position, setup }) => `The setup of position ${position}, with its line breaks:\n\n${setup}\n`);
+/** The setups that hold a block, a table or a list, as the author wrote their lines, because JSON writes a line break as `\n`. QUIZ-1344. */
+function setupsWithLines(questions) {
+    const setups = questions.filter(one => one.setup?.includes('\n')).map(({ position, setup }) => `The setup of position ${position}, with its line breaks:\n\n${setup}\n`);
     return setups.map(text => `\n${text}`).join('');
 }
 
@@ -51,7 +51,7 @@ export function promptOf(kind, body, questions, folder) {
         .replace(/<assessment-types\.md[^>]*>/, () => slashed(TYPES))
         .replace('<COMPARISONS FOLDER>', () => output);
     if (/<(?:OUTPUT FILE|THE QUESTION|ONE QUESTION|COMPARISONS|objectives|assessment-types)/.test(filled)) throw new Error(`${kind}: the brief has a placeholder that this script does not fill`);
-    return `${filled}\n\n## Questions\n\n\`\`\`json\n${JSON.stringify(questions, null, 1)}\n\`\`\`\n${blockSetups(questions)}`;
+    return `${filled}\n\n## Questions\n\n\`\`\`json\n${JSON.stringify(questions, null, 1)}\n\`\`\`\n${setupsWithLines(questions)}`;
 }
 
 const INTRODUCTION = (count, kinds) => `You do ${kinds.length === 1 ? 'one review' : `${kinds.length} reviews`} of each of ${count} quiz questions. The

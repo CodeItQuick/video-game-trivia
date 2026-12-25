@@ -103,6 +103,15 @@ it('QQ015 ends a sentence at a block of code on its own lines', () => {
     expect(issues).toEqual([]);
 });
 
+// QUIZ-1345.
+it('QQ015 reads each step of a list as a sentence, without its number', () => {
+    const step = Array.from({ length: 25 }, () => 'word').join(' ');
+
+    const issues = issuesOf(sentences, { ...base, setup: `This happens:\n1. ${step}\n2. ${step}\nThe site stops.` });
+
+    expect(issues).toEqual([]);
+});
+
 it('QQ015 does not end a sentence at code inside it', () => {
     const lead = Array.from({ length: 15 }, () => 'word').join(' ');
 

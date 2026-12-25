@@ -4,7 +4,7 @@
 // do not count as words, clauses or acronyms.
 import { countsOf, sentencesOf } from '../../../../.claude/skills/sharpening-quiz-questions/scripts/stem-stats.mjs';
 import {
-    answerReasons, exceptionFor, formatOf, loadBudgets, setupReasons, STRUCTURED, totalReasons, wordCount,
+    answerReasons, exceptionFor, formatOf, loadBudgets, setupReasons, STEP, STRUCTURED, totalReasons, wordCount,
 } from '../../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { DISPLAYED } from '../../read-bank.mjs';
 
@@ -32,6 +32,8 @@ function proseOf(text) {
     let prose = text;
     // A block on its own lines ends the sentence before it. A word such as `retry` is inside a sentence.
     for (const pattern of NOT_PROSE) {prose = prose.replaceAll(pattern, match => match.includes('\n') ? ' . ' : ' ');}
+    // Each step of a list is a sentence, with a period or without one.
+    prose = prose.replaceAll(STEP, ' . $1 . ');
     return prose.replaceAll(/\s([.,;:?!)])/g, '$1').replace(/^[\s.]+(?=\s)/, '').trim();
 }
 
