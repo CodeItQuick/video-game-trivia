@@ -15,5 +15,14 @@
       "objectiveId": "vibe_coding.remember-who-won",
       "scenarioId": "vibe_coding.remember-who-won.no-such-situation"
     }
+  ],
+  "lessons": [
+    {
+      "lessonId": "silent-failures",
+      "exampleClaimId": "vibe_coding-19",
+      "objectiveId": "vibe_coding.remember-who-won",
+      "scenarioId": "vibe_coding.remember-who-won.the-study",
+      "questionKey": "not-a-question"
+    }
   ]
 }

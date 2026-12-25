@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readBankFile } from '../../../../domain/scripts/read-bank.mjs';
 import { textKey } from '../../../../domain/src/question-key.ts';
-import { catalogueProblems, coverageLines, mappingProblems } from './validate-objectives.mjs';
+import { catalogueProblems, coverageLines, lessonProblems, mappingProblems } from './validate-objectives.mjs';
 
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -163,6 +163,45 @@ test('a mapping to the situation of another objective is a problem', () => {
     ]);
 });
 
+const LESSONS = [{ id: 'quiet-faults', findings: [{ claimId: 'demo-01', aside: { heading: 'A Worked Example', text: 'One test passes.' } }, { claimId: 'demo-02' }] }];
+const LESSON_LINK = { lessonId: 'quiet-faults', exampleClaimId: 'demo-01', objectiveId: 'demo.check-it', scenarioId: 'demo.check-it.second', questionKey: 'key-1' };
+const lessonProblemsWith = changes => lessonProblems({ ...mappingWith({}), lessons: [{ ...LESSON_LINK, ...changes }] }, catalogueWith({}), LESSONS);
+
+test('a lesson example and a question in two situations of one objective have no problem', () => {
+    assert.deepEqual(lessonProblemsWith({}), []);
+});
+
+test('a mapping with no lessons list has no problem', () => {
+    assert.deepEqual(lessonProblems(mappingWith({}), catalogueWith({}), LESSONS), []);
+});
+
+test('a lessons value that is not a list is a problem', () => {
+    assert.deepEqual(lessonProblems({ ...mappingWith({}), lessons: {} }, catalogueWith({}), LESSONS), ['lessons is not a list']);
+});
+
+for (const [name, changes, problem] of [
+    ['the situation of its question', { scenarioId: 'demo.check-it.first' }, 'the lesson and the question key-1 use the same situation demo.check-it.first'],
+    ['an unknown lesson', { lessonId: 'no-lesson' }, 'the area has no lesson no-lesson'],
+    ['a finding with no example', { exampleClaimId: 'demo-02' }, 'quiet-faults has no example in the aside of a finding on demo-02'],
+    ['a claim that no finding has', { exampleClaimId: 'demo-09' }, 'quiet-faults has no example in the aside of a finding on demo-09'],
+    ['a question that is not mapped', { questionKey: 'key-2' }, 'the mapping has no question key-2'],
+    ['an unknown situation', { scenarioId: 'demo.check-it.third' }, 'demo.check-it has no situation demo.check-it.third'],
+    ['no question', { questionKey: '' }, 'questionKey is missing or empty'],
+]) {
+    test(`a lesson link to ${name} is a problem`, () => {
+        assert.deepEqual(lessonProblemsWith(changes), [`lesson 1: ${problem}`]);
+    });
+}
+
+test('a lesson link to an objective that its question does not have is a problem', () => {
+    const other = { ...OBJECTIVE, id: 'demo.other', situations: [{ id: 'demo.other.first' }] };
+    const mapping = { ...mappingWith({}), lessons: [{ ...LESSON_LINK, objectiveId: 'demo.other', scenarioId: 'demo.other.first' }] };
+
+    assert.deepEqual(lessonProblems(mapping, { area: 'demo', objectives: [OBJECTIVE, other] }, LESSONS), [
+        'lesson 1: the question key-1 has the objective demo.check-it',
+    ]);
+});
+
 test('the command passes the catalogue of the repository and the valid example', () => {
     const { status, stdout } = run(join(ROOT, 'docs/learning-objectives/vibe_coding.json'), VALID);
 
@@ -196,8 +235,10 @@ test('the command names each defect of the invalid example and of its mapping', 
         'mappings/vibe_coding.json: question 2: version is missing or empty',
         'mappings/vibe_coding.json: question 2: vibe_coding.remember-who-won has no situation vibe_coding.remember-who-won.no-such-situation',
         'mappings/vibe_coding.json: question 2: the bank has no file expert.ts',
+        'mappings/vibe_coding.json: lesson 1: silent-failures has no example in the aside of a finding on vibe_coding-19',
+        'mappings/vibe_coding.json: lesson 1: the question not-a-question has the objective vibe_coding.no-such-objective',
         '',
-        '1 catalogue(s) checked, 20 problem(s)',
+        '1 catalogue(s) checked, 22 problem(s)',
         '',
     ]);
 });
