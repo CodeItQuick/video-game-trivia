@@ -11,10 +11,10 @@ When two rules of these skills ask for opposite edits,
 ```mermaid
 flowchart TD
     A[Step 1: Research a claim] -->|bank with free tags| B[Step 2: Group the bank into categories]
-    A -->|bank with categories| C[Step 3: Link a question to its evidence]
-    B --> C
-    C --> P[Step 3b: Plan the objectives]
-    P --> D[Step 4: Write the words of the question]
+    A -->|bank with categories| P[Step 2b: Plan the objectives]
+    B --> P
+    P --> C[Step 3: Link a question to its evidence]
+    C --> D[Step 4: Write the words of the question]
     D --> E[Step 5: Run the checks]
     E --> F[Step 6: Review the question blind]
     F -->|reword or replace| D
@@ -23,7 +23,7 @@ flowchart TD
 ```
 
 Text form: research a claim, group the bank into categories if it has free tags,
-link a question to its evidence, plan the objectives, write the words, run the checks, review the
+plan the objectives, link a question to its evidence, write the words, run the checks, review the
 question blind. A review that asks for new words or a new question sends the
 question back to step 4. An escalated question goes to the user.
 
@@ -34,7 +34,7 @@ apply. Of step 5, only the Build row applies, together with `validate-bank.mjs` 
 instruction to apply a verdict, step 4 changes the words of the item with the
 language rules only, and those checks run again.
 
-**A new question starts from an objective, and not from a study.** Step 3b picks the decision that a
+**A new question starts from an objective, and not from a study.** Step 2b picks the decision that a
 developer makes, the misconception and two situations. Only then does an author choose the claims that
 support or limit it. The author of step 4 drafts from the objective, the constraints and the
 misconception, and reads the details of the study last. The `Questions` reference of step 3 names a
@@ -47,11 +47,11 @@ reasoning from the setup is enough to answer.
 
 | Step | Skill | Owns | Input | Output | Check | Next |
 |---|---|---|---|---|---|---|
-| 1 | `evidence-based-practice-questions` | The technical research claims | An area, and its ledger if one exists | A graded ledger in `docs/research/practice/<area>.md` | `validate-ledger.mjs` | Step 2 for a bank with free tags, or step 3 |
+| 1 | `evidence-based-practice-questions` | The technical research claims | An area, and its ledger if one exists | A graded ledger in `docs/research/practice/<area>.md` | `validate-ledger.mjs` | Step 2 for a bank with free tags, or step 2b |
 | 1 | `research-backed-questions` | The work-style items | One work-style factor | A cited note in `docs/research/work-style/<factor>.md`, and a verdict for each item | `validate-bank.mjs` | Step 4 for the words only, on an instruction to apply. Then the end |
-| 2 | `converting-a-bank-to-categories` | The categories of a bank, and its topic picker | A bank with free tags, and its ledger | `<area>-categories.ts`, two tags a question, and the size of each authoring round | `bank-grid.mjs` | Step 3 |
-| 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 3b for a new question, or step 4 |
-| 3b | `designing-learning-objectives` | The decisions that a bank practices | The role, the gaps in practice, the categories and the ledger | [The catalogue](../learning-objectives/README.md) `docs/learning-objectives/<area>.json` | The validator of that skill | Step 4 |
+| 2 | `converting-a-bank-to-categories` | The categories of a bank, and its topic picker | A bank with free tags, and its ledger | `<area>-categories.ts`, two tags a question, and the size of each authoring round | `bank-grid.mjs` | Step 2b |
+| 2b | `designing-learning-objectives` | The decisions that a bank practices | The role, the gaps in practice, the categories and the ledger | [The catalogue](../learning-objectives/README.md) `docs/learning-objectives/<area>.json` | The validator of that skill | Step 3 |
+| 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 4 |
 | 4 | `sharpening-quiz-questions` | The words of a question and its answers | One bank file, the objective and the situation of each new question, and the claims behind it | The revised `RawQuestion` text of that file | The scripts of step 5 | Step 5 |
 | 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
 | 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review, a score and a verdict: keep, reword, replace or escalate | `verdict-reviews.mjs` | The revision loop for a reword or a replace, the user for an escalate, or the end for a keep |
