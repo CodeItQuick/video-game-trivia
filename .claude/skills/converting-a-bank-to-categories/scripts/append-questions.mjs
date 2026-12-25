@@ -18,18 +18,23 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const STEM = /question:\s*'((?:[^'\\]|\\.)*)'/g;
 const unescape = s => s.replace(/\\'/g, "'").replace(/\\"/g, '"');
 // JSON escapes a backslash and a line break as a JavaScript string does. Only the quotes differ.
 const quoted = s => `'${JSON.stringify(s).slice(1, -1).replaceAll('\\"', '"').replaceAll("'", "\\'")}'`;
 
-function allStems(questionsRoot) {
+/** The stems as generate-citations.mjs finds them: only in single quotes. */
+export const stemsOf = src => [...src.matchAll(STEM)].map(m => unescape(m[1]));
+
+/** Each stem of each bank with its file, apart from the file `except`, such as agile-questions/coach.ts. */
+export function allStems(questionsRoot, except) {
     const owners = new Map();
     for (const dir of readdirSync(questionsRoot).filter(d => d.endsWith('-questions'))) {
         for (const file of readdirSync(join(questionsRoot, dir)).filter(f => f.endsWith('.ts'))) {
-            const src = readFileSync(join(questionsRoot, dir, file), 'utf8');
-            for (const m of src.matchAll(STEM)) owners.set(unescape(m[1]), `${dir}/${file}`);
+            if (`${dir}/${file}` === except) continue;
+            for (const stem of stemsOf(readFileSync(join(questionsRoot, dir, file), 'utf8'))) owners.set(stem, `${dir}/${file}`);
         }
     }
     return owners;
@@ -47,7 +52,7 @@ function render(value, indent) {
     return [open, ...entries.map(entry => `${inner}${entry},`), `${indent}${close}`].join('\n');
 }
 
-const renderQuestion = question => `    ${render(question, '    ')},`;
+export const renderQuestion = question => `    ${render(question, '    ')},`;
 
 function addReference(ledgerText, claimId, ref) {
     const nl = ledgerText.includes('\r\n') ? '\r\n' : '\n';
@@ -124,4 +129,4 @@ function main(argv) {
     if (!apply) console.log('Dry run. Pass --apply to write.');
 }
 
-main(process.argv.slice(2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));

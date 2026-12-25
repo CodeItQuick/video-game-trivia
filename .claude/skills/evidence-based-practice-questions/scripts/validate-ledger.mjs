@@ -32,7 +32,7 @@ const EMPTY_CELL = /^(—|-|)$/;
  * claim stating one measured proportion is one question. A claim that genuinely
  * holds more facets says so in `## Claim ceilings` rather than being ignored.
  */
-const DEFAULT_CLAIM_CEILING = 5;
+export const DEFAULT_CLAIM_CEILING = 5;
 
 /**
  * Splits the document into `## Heading` sections, lower-cased. A `###`
