@@ -1,0 +1,56 @@
+{
+  "questionKey": "Hi41tXcqV8Dg-2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app keeps orders on a local disk that the host erases at each restart. Which change keeps the orders safe?",
+  "inferredObjective": "The player can recognize that data on a temporary disk is lost and move it to durable storage.",
+  "inferredConcept": "Persistent state must live outside a compute instance whose local storage is temporary.",
+  "givenInformation": [
+    "The app saves each order in a file next to its code.",
+    "The host deletes all files of the app at each restart.",
+    "The host then installs only the code again.",
+    "The app passes its tests."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each other option keeps the orders in the files of the app, and the host deletes those at a restart. A database on a different server is not affected.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "The hosting service deletes all files of the app at each restart and installs the code again."
+  ],
+  "assumedKnowledge": [
+    "A database file on the local disk is an ordinary file and is lost with the others."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The restart deletes each file in the folder of the app, also a backup or a database file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The orders must survive a restart.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second copy protects against one damaged file.", "assumptions": ["Only one file is lost at a time."], "contradictsScenario": true, "standing": "wrong", "reason": "The restart deletes both files, because both are files of the app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Regular backups are the standard protection against data loss, and at most one hour is lost.", "assumptions": ["The backup folder survives a restart."], "contradictsScenario": true, "standing": "wrong", "reason": "The backup folder is in the app, so the restart deletes it together with the originals.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The orders leave the disk that the host erases, so a restart does not touch them.", "assumptions": ["The other server keeps its data."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that stores the orders outside the files of the app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A database such as SQLite gives transactions and safe writes with a small change.", "assumptions": ["The database file survives a restart."], "contradictsScenario": true, "standing": "wrong", "reason": "The database file is next to the code, so the restart deletes it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "and the app passes its 45 tests", "reason": "The storage decision does not depend on the tests or on their number." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause 'and the app passes its 45 tests' does not help to select an answer or to reject one. The player drops it at once.",
+      "recommendation": "Remove the clause, or at least the number 45."
+    }
+  ],
+  "verdict": "keep"
+}

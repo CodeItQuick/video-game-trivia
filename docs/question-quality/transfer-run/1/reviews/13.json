@@ -1,111 +1,53 @@
 {
   "questionKey": "N6Iyq4kcn5ON-2",
-  "promptVersion": "reviewer-brief-8",
-  "paraphrase": "Analysts leave a review tool to run scripts again, because they want the row counts after each filter and join. Which one new panel gives them what they look for?",
-  "inferredObjective": "The player can select a tool feature from the observed behavior of its users, and not from a general idea of helpful review aids.",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Analysts leave a review tool to rerun scripts because they want row counts after each filter and join. Which single new panel gives them that in the tool?",
+  "inferredObjective": "The player can choose the evidence that a review interface must show from the way that its users verify the work.",
+  "inferredConcept": "A review tool must show the intermediate evidence that its users otherwise collect by hand",
   "givenInformation": [
     "The tool shows the request, the script and the final numbers",
-    "The analysts are experienced and read the scripts easily",
-    "They often run the script again outside the tool",
-    "They want to see how many rows each filter and join keeps",
+    "The analysts read the scripts easily",
+    "They rerun the script to see how many rows each filter and join keeps",
     "Only one panel can be added"
   ],
-  "explanationOnly": [
-    "An AI model writes the scripts"
-  ],
-  "selectedAnswer": "D",
-  "selectedReason": "The table after each filter or join shows how many rows remain. That is the information for which the analysts leave the tool.",
-  "confidence": 0.97,
-  "inferredConcept": "Find what users leave a tool to get, and put that information in the tool.",
+  "selectedAnswer": "B",
+  "selectedReason": "The tables between the steps show the rows after each filter and join, which is what the analysts rerun the script to see.",
+  "confidence": 0.98,
+  "decisiveClues": ["they want to see how many rows each filter and join keeps", "The analysts read such scripts easily"],
+  "assumedKnowledge": ["Each filter or join in an analysis script produces an intermediate table, and its row count shows lost or duplicated rows"],
   "solutionMethod": "stated-facts",
-  "decisiveClues": [
-    "they want to see how many rows each filter and join keeps",
-    "The analysts read such scripts easily"
-  ],
-  "assumedKnowledge": [
-    "Each filter or join in an analysis script produces an intermediate table"
-  ],
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
   "assumptions": [
-    {
-      "text": "The analysts leave the tool to see the effect of each filter and join on the rows",
-      "kind": "stated",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    },
-    {
-      "text": "An intermediate table lets a person see its number of rows",
-      "kind": "prior-knowledge",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    }
+    { "text": "The panel with intermediate tables shows or makes clear their number of rows", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
   ],
-  "otherReadings": [
-    {
-      "reading": "The analysts need help to understand what each step does",
-      "answer": "B",
-      "removedByText": true,
-      "resolvedBy": "The words \"The analysts read such scripts easily\" remove it."
-    }
-  ],
+  "otherReadings": [],
   "answerDefenses": [
-    {
-      "answer": "A",
-      "argument": "Tests of the functions give evidence of correct code, so the analysts need fewer runs of their own.",
-      "assumptions": [
-        "The tests report the row counts on the real data"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "Unit tests use prepared inputs and give pass or fail. They do not show how many real rows a join keeps.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "B",
-      "argument": "An explanation of each filter and join makes the intent clear and speeds up the check.",
-      "assumptions": [
-        "The analysts have difficulty with the code"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "They already read the scripts easily, and an explanation of the code contains no row counts.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "C",
-      "argument": "An independent script can expose an error when the two results differ.",
-      "assumptions": [
-        "The analysts want a second opinion on the final numbers"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "A second script gives more code to check and still hides what each step does to the rows.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "D",
-      "argument": "The data between the steps shows directly where rows disappear or multiply.",
-      "assumptions": [
-        "The panel shows the table or its size after each step"
-      ],
-      "contradictsScenario": false,
-      "standing": "defensible",
-      "reason": "It is the only panel that contains the information that the analysts now get from a new run.",
-      "resolvedBy": ""
-    }
+    { "answer": "A", "argument": "An independent second solution lets the analysts compare results and find errors.", "assumptions": ["The analysts check by comparison of two solutions"], "contradictsScenario": true, "standing": "wrong", "reason": "A second script still does not show how many rows a step keeps, so the analysts would run two scripts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It puts the data after each filter and join in view without a rerun.", "assumptions": ["The tables show their row counts"], "contradictsScenario": false, "standing": "defensible", "reason": "It directly replaces the stated reason to leave the tool.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Unit tests are the standard evidence that code is correct.", "assumptions": ["The analysts doubt the functions and not the data"], "contradictsScenario": true, "standing": "wrong", "reason": "A test with sample input passes even when a join drops rows of the real data.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explanation of each step shows the intent of each filter and join.", "assumptions": ["The analysts have difficulty with the code"], "contradictsScenario": true, "standing": "wrong", "reason": "They read the scripts easily, and an explanation describes the step but not its effect on the data.", "resolvedBy": "" }
   ],
-  "strongestCompetitor": "B",
+  "strongestCompetitor": "D",
   "comparisons": [
-    {
-      "word": "most likely",
-      "decidedBy": "The stated reason for which the analysts leave the tool",
-      "isStated": true,
-      "changesAnswer": false,
-      "resolvedBy": ""
-    }
+    { "word": "most likely", "decidedBy": "The reason that the analysts leave the tool, which is the row count after each filter and join", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
   ],
-  "secondReadWords": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "fits the checks that these analysts most likely do outside the tool", "developerSays": "saves these analysts from rerunning the script" }
+  ],
+  "readingEffort": "low",
   "answerShownByForm": "",
   "giveaways": [],
-  "findings": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says \"the checks that these analysts most likely do outside the tool\", but the setup already states what they do there. The words \"most likely\" suggest that the player must guess the checks.",
+      "recommendation": "Ask it directly: \"Which panel best replaces the check that these analysts do outside the tool?\""
+    }
+  ],
   "verdict": "keep"
 }

@@ -1,95 +1,46 @@
 {
   "questionKey": "CazDfiTiGhIm",
-  "promptVersion": "reviewer-brief-8",
-  "paraphrase": "A service gains memory during two days of constant load. A colleague blames only a small, limited cache. Which observation does not agree with that explanation?",
-  "inferredObjective": "The player can predict the memory curve of a bounded cache and use it to see that something else also grows.",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Memory of a service grows under constant load. Which observation shows that a small bounded cache cannot explain all of the growth?",
+  "inferredObjective": "The player can tell a memory leak from the warm-up of a bounded cache by the shape of the memory curve.",
+  "inferredConcept": "A bounded resource reaches a plateau under steady load, so growth that does not slow down needs another cause.",
   "givenInformation": [
-    "The service passes its functional tests",
-    "The traffic is constant for two days",
-    "The memory use grows",
-    "The cache is in memory and has a small size limit",
-    "The colleague says that the cache is the only cause"
-  ],
-  "explanationOnly": [
-    "That an AI model generated the service"
+    "The traffic is constant for two days.",
+    "The memory use grows.",
+    "The cache is in memory and has a small size limit.",
+    "The colleague says that the cache is the only cause."
   ],
   "selectedAnswer": "A",
-  "selectedReason": "A small cache reaches its limit early under constant traffic, and then its memory stays level. Growth at the same speed on day two needs a different cause, such as a leak.",
+  "selectedReason": "A small cache is full early under constant traffic, and then its memory stays flat. Growth at the same rate on day two must come from something else.",
   "confidence": 0.97,
-  "inferredConcept": "A bounded resource levels off, so growth that does not slow down points to an unbounded cause.",
-  "solutionMethod": "stated-facts",
   "decisiveClues": [
     "The cache has a small size limit",
-    "constant traffic for two days",
-    "The growth is only the cache that fills"
+    "constant traffic for two days"
   ],
   "assumedKnowledge": [
-    "A cache at its limit removes old entries and does not grow more"
+    "A cache with a size limit stops its growth when it is full.",
+    "A restart clears all process memory, so it clears a cache and a leak alike."
   ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
   "assumptions": [
-    {
-      "text": "The cache has a limit that is small",
-      "kind": "stated",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    },
-    {
-      "text": "Two days of traffic are far more than a small cache needs to fill",
-      "kind": "prior-knowledge",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    }
+    { "text": "The cache has a small size limit.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Two days of constant traffic fill a small cache long before the second day ends.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
   ],
   "otherReadings": [],
   "answerDefenses": [
-    {
-      "answer": "A",
-      "argument": "The cache explanation predicts a curve that becomes flat. An equal slope on both days contradicts that prediction.",
-      "assumptions": [
-        "The small cache is full before day two"
-      ],
-      "contradictsScenario": false,
-      "standing": "defensible",
-      "reason": "It is the only observation that a filling cache with a small limit does not produce.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "B",
-      "argument": "A restart that frees the memory shows that the process collected something it did not release, which is typical of a leak.",
-      "assumptions": [
-        "The cache content survives a restart"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "The cache is in the memory of the service, so a restart empties it too. The observation agrees with both causes.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "C",
-      "argument": "The functional tests also used the cache, so a higher level later suggests an additional user of memory.",
-      "assumptions": [
-        "The functional tests already filled the cache"
-      ],
-      "contradictsScenario": false,
-      "standing": "edge-case",
-      "reason": "Functional tests usually send few requests, so a cache that fills later also gives a higher level. The text does not suggest that the tests filled it.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "D",
-      "argument": "With the same load, a healthy service needs the same memory, so growth looks like a leak.",
-      "assumptions": [
-        "A cache does not grow under constant traffic"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "A cache also fills while the traffic is constant, until it reaches its limit. The observation does not separate the two causes.",
-      "resolvedBy": ""
-    }
+    { "answer": "A", "argument": "Linear growth over two days does not fit a store with a small limit, which levels off.", "assumptions": ["The cache fills in much less than a day."], "contradictsScenario": false, "standing": "defensible", "reason": "The limit is small and the traffic is constant, so the cache part of the growth ends early.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The functional tests already used the cache, so more memory afterwards looks like a leak.", "assumptions": ["The functional tests filled the cache."], "contradictsScenario": false, "standing": "wrong", "reason": "Functional tests send few requests, so a cache that fills later also gives a higher level.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Constant load normally needs constant memory, so growth under constant load points to a leak.", "assumptions": ["The cache was full before the growth started."], "contradictsScenario": false, "standing": "wrong", "reason": "A cache that is not yet full also grows under constant traffic, so this fits the claim of the colleague.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Memory that a restart releases is a known sign of a leak.", "assumptions": ["The cache survives a restart."], "contradictsScenario": true, "standing": "wrong", "reason": "The cache is in the memory of the service, so a restart clears it too. The observation does not separate the two causes.", "resolvedBy": "" }
   ],
-  "strongestCompetitor": "D",
+  "strongestCompetitor": "C",
   "comparisons": [],
-  "secondReadWords": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
   "answerShownByForm": "",
   "giveaways": [],
   "findings": [],

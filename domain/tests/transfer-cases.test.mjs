@@ -151,13 +151,13 @@ describe('the transfer cases', () => {
         expect(open).toHaveLength(4);
     });
 
-    it('expects eight cases to pass and five to be blocked', () => {
+    it('expects eight cases to pass and six to be blocked', () => {
         expect(cases.filter(one => one.expected === 'pass').map(one => one.case)).toEqual([
-            'ticket-demo', 'recipe-decomposition', 'student-forecast', 'incidental-numbers',
-            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison', 'panel-repair',
+            'ticket-demo', 'recipe-decomposition', 'student-forecast',
+            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison', 'panel-repair', 'incidental-numbers-repair',
         ]);
         expect(cases.filter(one => one.expected === 'block').map(one => one.case)).toEqual([
-            'cache-without-limit', 'screenshot-ranking', 'style-giveaway', 'panel-ambiguity', 'numbers-without-deciding-fact',
+            'cache-without-limit', 'screenshot-ranking', 'incidental-numbers', 'style-giveaway', 'panel-ambiguity', 'numbers-without-deciding-fact',
         ]);
     });
 
@@ -168,7 +168,7 @@ describe('the transfer cases', () => {
 
         expect(variants.map(one => [one.case, one.set, setOf[one.variantOf]])).toEqual([
             ['cache-without-limit', 1, 2], ['style-giveaway', 2, 1], ['screenshot-ranking-repair', 2, 1],
-            ['panel-repair', 1, 2],
+            ['panel-repair', 1, 2], ['incidental-numbers-repair', 2, 1],
         ]);
     });
 });
@@ -226,13 +226,13 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
         expect(status).toBe(1);
         expect(stdout).toContain('Reviewer: reviewer-brief-7\nFalse passes: 1 of 1 reviewed cases that a reviewer must block\n  screenshot-ranking: keep');
         expect(stdout).toContain('False rejections: 0 of 1 reviewed cases');
-        expect(stdout).toContain('Missing reviews: 11 of 13');
+        expect(stdout).toContain('Missing reviews: 12 of 14');
     });
 
     it('passes the stored run of the present brief, and names its known miss', () => {
         const { status, stdout } = run('--stored');
 
-        expect(stdout).toContain('Reviewer: reviewer-brief-9\nFalse passes: 0 of 5');
+        expect(stdout).toContain('Reviewer: reviewer-brief-9\nFalse passes: 0 of 6');
         expect(stdout).toContain('Known misses, which a person accepted: 1\n  panel-ambiguity');
         expect(status).toBe(0);
     });

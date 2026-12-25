@@ -1,7 +1,7 @@
 {
   "bank": "fixtures",
   "file": "transfer-questions.ts",
-  "seed": "transfer-cases-g",
+  "seed": "transfer-cases-1",
   "questions": [
     {
       "position": 7,
@@ -11,15 +11,15 @@
       "answers": [
         {
           "label": "A",
-          "text": "The seat is always wrong"
-        },
-        {
-          "label": "B",
           "text": "The fee is always wrong"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "The date is always wrong"
+        },
+        {
+          "label": "C",
+          "text": "The seat is always wrong"
         },
         {
           "label": "D",
@@ -39,15 +39,15 @@
         },
         {
           "label": "B",
-          "text": "The memory returns to its first level after a restart"
-        },
-        {
-          "label": "C",
           "text": "The memory is higher than after the functional tests"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "The memory grows while the traffic stays the same"
+        },
+        {
+          "label": "D",
+          "text": "The memory returns to its first level after a restart"
         }
       ]
     },
@@ -59,7 +59,7 @@
       "answers": [
         {
           "label": "A",
-          "text": "The AI writes each instruction, and you score each page"
+          "text": "You write the first instruction, and the AI writes the others"
         },
         {
           "label": "B",
@@ -67,7 +67,7 @@
         },
         {
           "label": "C",
-          "text": "You write the first instruction, and the AI writes the others"
+          "text": "The AI writes each instruction, and you score each page"
         },
         {
           "label": "D",
@@ -83,19 +83,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "A second script for the request from another model"
+          "text": "The results of unit tests for the script functions"
         },
         {
           "label": "B",
-          "text": "A written explanation of each step in the script"
+          "text": "A second script for the request from another model"
         },
         {
           "label": "C",
-          "text": "The tables that the script makes between its steps"
+          "text": "A written explanation of each step in the script"
         },
         {
           "label": "D",
-          "text": "The results of unit tests for the script functions"
+          "text": "The tables that the script makes between its steps"
         }
       ]
     },
@@ -135,15 +135,39 @@
         },
         {
           "label": "B",
-          "text": "Tool B, by a large margin"
+          "text": "Tool A, by a small margin"
         },
         {
           "label": "C",
-          "text": "Tool B, by a small margin"
+          "text": "Tool B, by a large margin"
         },
         {
           "label": "D",
-          "text": "Tool A, by a small margin"
+          "text": "Tool B, by a small margin"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "Hi41tXcqV8Dg-2",
+      "setup": "An AI model built your web app, and the app passes its 45 tests. It saves each customer order in a file next to its code. The hosting service deletes all files of the app at each restart and installs the code again.",
+      "question": "What do you change before customers use the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Save each order in two files next to the code"
+        },
+        {
+          "label": "B",
+          "text": "Copy the order files each hour to a backup folder in the app"
+        },
+        {
+          "label": "C",
+          "text": "Save the orders in a database on a different server"
+        },
+        {
+          "label": "D",
+          "text": "Save the orders in a database file next to the code"
         }
       ]
     }

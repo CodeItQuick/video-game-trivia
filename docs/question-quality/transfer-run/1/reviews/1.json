@@ -1,100 +1,41 @@
 {
   "questionKey": "CU1z/e2sJRxU",
-  "promptVersion": "reviewer-brief-8",
-  "paraphrase": "One person walks through one purchase in a ticket shop. Which of four faults will probably stay hidden in that walk?",
-  "inferredObjective": "The player can tell a fault that shows in the output of a single run from a fault that shows only after many runs or under load.",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One person walks once through search, seat selection, payment and confirmation. Which of four bugs would probably stay hidden in that walk?",
+  "inferredObjective": "The player can tell which faults a single-user happy-path demo shows and which need load or time to appear.",
+  "inferredConcept": "A resource leak stays invisible in a short single-user run and appears only under repeated use",
   "givenInformation": [
-    "A coding agent built the complete shop",
-    "The demo takes ten minutes and has one user",
-    "The user searches by date, selects a seat, pays and reads the confirmation page"
+    "The demo lasts ten minutes",
+    "One person does one flow: search by date, select a seat, pay, read the confirmation page",
+    "The app was not launched yet"
   ],
-  "explanationOnly": [
-    "A coding agent built the shop"
-  ],
-  "selectedAnswer": "C",
-  "selectedReason": "One open connection after one order changes nothing on a screen. The pool runs out only after many orders. The other three faults put a wrong value on a page that the demo shows.",
+  "selectedAnswer": "B",
+  "selectedReason": "One order leaks one connection, which is far below the limit of a connection pool or database, so every page still works. The other three faults put a wrong value on a page that the person looks at.",
   "confidence": 0.97,
-  "inferredConcept": "A single successful pass shows wrong outputs, but it hides resource leaks that need volume or time to have an effect.",
+  "decisiveClues": ["ten-minute demo", "one person searches for events on a date, selects a seat, pays and reads the confirmation page"],
+  "assumedKnowledge": ["An open database connection causes errors only when many of them use up the available connections"],
   "solutionMethod": "relevant-knowledge",
-  "decisiveClues": [
-    "ten-minute demo",
-    "one person searches for events on a date, selects a seat, pays and reads the confirmation page"
-  ],
-  "assumedKnowledge": [
-    "An unclosed database connection causes a visible failure only when many of them collect"
-  ],
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
   "assumptions": [
-    {
-      "text": "One leaked connection does not exhaust the connection limit of the database",
-      "kind": "prior-knowledge",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    },
-    {
-      "text": "The demo user sees the results page, the price and the seat on the confirmation",
-      "kind": "stated",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    }
+    { "text": "The connection limit is larger than the few orders of one demo", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The person sees the search results, the price and the seat number on the pages", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
   ],
   "otherReadings": [],
   "answerDefenses": [
-    {
-      "answer": "A",
-      "argument": "A person who pays quickly can overlook a small extra fee in the total.",
-      "assumptions": [
-        "The fee is small and nobody reads the total"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "The wrong amount is on the screen during the payment step, so the demo can show it. The open connection never appears on a screen.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "B",
-      "argument": "The user can forget which seat was selected and accept the number on the page.",
-      "assumptions": [
-        "Nobody compares the seat on the page with the selected seat"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "The user selects a seat and then reads the confirmation page, so the mismatch is in view.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "C",
-      "argument": "The order succeeds and every page is correct. Only repeated orders use up the connections.",
-      "assumptions": [
-        "The database permits more than a few connections"
-      ],
-      "contradictsScenario": false,
-      "standing": "defensible",
-      "reason": "It is the only fault with no visible effect in one short pass.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "D",
-      "argument": "If the shop has few events, a list without the date filter can look correct.",
-      "assumptions": [
-        "All test events are on the searched date"
-      ],
-      "contradictsScenario": false,
-      "standing": "edge-case",
-      "reason": "It stays hidden only with unusual test data. In a normal shop, events on other dates appear in the results.",
-      "resolvedBy": ""
-    }
+    { "answer": "A", "argument": "If all sample events are on the same date, the wrong filter goes unnoticed.", "assumptions": ["The sample data has events on one date only"], "contradictsScenario": false, "standing": "wrong", "reason": "The demo searches by date, so events on other dates appear in the results with normal data.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A single leaked connection changes nothing on any page. The failure comes after many orders.", "assumptions": ["The pool holds more than a few connections"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault with no visible effect in one pass through the flow.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A presenter who does not add up the total can overlook a double fee.", "assumptions": ["Nobody compares the total with the ticket price"], "contradictsScenario": false, "standing": "wrong", "reason": "The wrong amount occurs in the first payment and is on the screen, so the demo exposes it far more readily than a leak.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A presenter can skim the confirmation page and miss the seat number.", "assumptions": ["The presenter does not remember the selected seat"], "contradictsScenario": true, "standing": "wrong", "reason": "The person selects a seat and then reads the confirmation page, so the mismatch is in view.", "resolvedBy": "" }
   ],
-  "strongestCompetitor": "A",
+  "strongestCompetitor": "C",
   "comparisons": [
-    {
-      "word": "least likely",
-      "decidedBy": "Whether the fault has a visible effect in the described steps",
-      "isStated": true,
-      "changesAnswer": false,
-      "resolvedBy": ""
-    }
+    { "word": "least likely", "decidedBy": "Whether the fault has a visible effect in one short pass by one person", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
   ],
-  "secondReadWords": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
   "answerShownByForm": "",
   "giveaways": [],
   "findings": [],
