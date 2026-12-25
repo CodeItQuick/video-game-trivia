@@ -231,13 +231,13 @@ The first run of the rules was on 2026-12-25, after the commit with the expected
 So the rules name 6 of the 20 known defects, and all 6 come from the word count. QQ016 also flags the 4 good long examples, and the
 written reason accepts each one. The word count cannot tell a story from necessary evidence.
 
-Three flags on good questions stay open:
+Two rules flag good examples:
 
-- QQ007 flags the semicolon of the key in 2 good examples of the tuning half: `dev-questions/mid-level-developer.ts#23` and `#96`. The flag is on the punctuation, and not on a term.
+- QQ007 flags the semicolon of the key in 2 examples of the tuning half: `dev-questions/mid-level-developer.ts#23` and `#96`. The flags are correct. In all banks, 52 keys have a semicolon and no wrong answer has one, so the semicolon shows the key. The user kept the rule on 2026-12-25. The two examples stay `good`, their `reason` names this tell, and QUIZ-1353 rewords the 52 keys.
 - QQ012 asks for a review of 1 long example, because its setup does not name the benchmark.
 
-No rule flags a term of the 4 `term` examples. In the second half, QQ010 flags one correct technical name in a defective example as an
-unknown acronym.
+No rule flags a term of the 4 `term` examples. In the second half, QQ010 flagged one correct technical name as an unknown acronym.
+QUIZ-1352 corrected that rule, so the flag is gone.
 
 ### What `reviewer-brief-8` misses in the effort group
 
