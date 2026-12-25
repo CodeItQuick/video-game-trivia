@@ -102,6 +102,13 @@ describe('transferReport on first attempts and repeats', () => {
         expect(sameQuestionRepeats.exclusions).toEqual({ 'not-a-repeat': 1 });
     });
 
+    it('takes the time of a repeat from the last of the earlier answers', () => {
+        const { sameQuestionRepeats } = measuresOf(right(NOON, DEMO), right(ONE_MINUTE_LATER, DEMO), right(ONE_DAY_LATER, DEMO));
+
+        // One minute after the first answer, and then one day less one minute after the second.
+        expect(sameQuestionRepeats.elapsed).toEqual({ shortestMs: 60_000, medianMs: 60_000, longestMs: 86_340_000, sample: 2 });
+    });
+
     it('counts no first attempt on a question from before the history', () => {
         const earlier = wrong(NOON, { ...DEMO, source: 'earlier', chosenAnswer: absent, answerOrder: undefined, questionText: '' });
         const { firstAttempts } = measuresOf(earlier, right(ONE_MINUTE_LATER, DEMO));
@@ -203,6 +210,11 @@ describe('transferReport on the mapping', () => {
         const { objectives } = transferReport(MAPPING, { answers: [wrong(NOON, DEMO), right(NOON, RECIPE)] });
         const samples = objectives.map(({ objectiveId, firstAttempts }) => [objectiveId, firstAttempts.accuracy.value]);
         expect(samples).toEqual([['verify', 0], ['split', 1]]);
+    });
+
+    it('refuses a question with two objectives', () => {
+        const mapping = [MAPPING[0], { ...MAPPING[1], objectiveId: 'split' }];
+        expect(() => transferReport(mapping, { answers: [] })).toThrow('two objectives or two scenarios to the question 2+TGoCEsx7fr');
     });
 
     it('refuses a question with two scenarios', () => {
