@@ -9,12 +9,15 @@ const { questionKey } = createRequire(import.meta.url)('../../server/src/domain/
 
 // A failure of the schema of an `id` or an `intent` has no number, so it gets this name.
 const SCHEMA = 'question-schema';
+// A problem of a catalogue or of a mapping names a file and no question, so it has a name too. E105, finding H2.
+const OBJECTIVES = 'objective-schema';
 
 /**
 What to do for each rule that can fail `questions:check`. docs/question-quality/commands.md names the owner of each one.
 */
 export const REPAIRS = {
     [SCHEMA]: 'Correct the id or the intent, as references/intent-and-identity.md of sharpening-quiz-questions says',
+    [OBJECTIVES]: 'Correct the entry that the message names, as docs/learning-objectives/README.md says',
     QQ001: 'Write a different wrong answer',
     QQ002: 'Change the numbers so that no two answers overlap',
     QQ003: 'Put the smaller number of the range first',
@@ -41,7 +44,16 @@ function fileOf(name) {
 }
 
 /**
-One finding for each failure that names a question.
+One finding for each problem of a catalogue or a mapping. A problem that names no such file, such as an absent ledger, keeps its whole text.
+*/
+function objectiveFindings({ check, output, errors = '' }) {
+    const named = `${output}\n${errors}`.matchAll(/^(?:cannot read )?(docs\/learning-objectives\/\S+\.json): (.+)$/gm).toArray();
+    const problems = named.length > 0 ? named.map(([, file, message]) => ({ file, message })) : [{ file: 'docs/learning-objectives', message: errors.trim() }];
+    return problems.map(({ file, message }) => ({ rule: OBJECTIVES, question: file, check, message, repair: REPAIRS[OBJECTIVES] }));
+}
+
+/**
+One finding for each failure that names a question, and for each problem of the objectives.
 */
 export function findingsOf(results) {
     const banks = new Map();
@@ -51,12 +63,14 @@ export function findingsOf(results) {
         const raw = banks.get(file)[index - 1];
         return raw && questionKey(asQuestion(raw));
     };
-    return results.filter(one => one.exitCode === 1).flatMap(({ check, output, errors = '' }) =>
+    const failed = results.filter(one => one.exitCode === 1);
+    const ofQuestions = failed.flatMap(({ check, output, errors = '' }) =>
         `${output}\n${errors}`.matchAll(LINE).filter(one => isBlocking(one)).map(([, rule = SCHEMA, name, index, message]) => {
             const file = fileOf(name);
             const question = `${path.basename(path.dirname(file))}/${path.basename(file)} #${index}`;
             return { rule, questionKey: keyAt(file, Number(index)), question, check, message: message.trim(), repair: REPAIRS[rule] ?? 'Correct what the message names' };
         }).toArray());
+    return [...ofQuestions, ...failed.filter(one => one.check === 'objectives').flatMap(one => objectiveFindings(one))];
 }
 
 /**
