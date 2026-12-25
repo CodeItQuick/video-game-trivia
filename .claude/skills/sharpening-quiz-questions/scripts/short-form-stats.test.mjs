@@ -166,7 +166,7 @@ test('the command passes each worked example of the skill, with no flag', () => 
     const run = spawnSync(process.execPath, [SCRIPT, EXAMPLES], { encoding: 'utf8' });
 
     assert.equal(run.status, 0);
-    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 1 with a warning only, 0 with a recorded exception');
+    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 0 with a warning only, 0 with a recorded exception');
 });
 
 test('the command exits 0 on a warning', () => {
