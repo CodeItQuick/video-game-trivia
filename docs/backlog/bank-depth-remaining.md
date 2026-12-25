@@ -1542,15 +1542,19 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ---
 
-### QUIZ-1144 · Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing
-**Type:** Research | **Priority:** P3
-**Depends on:** the Consensus search quota, which ran out on 2026-12-21 and resets on 2026-12-25
+### QUIZ-1144 · Fill four short Concurrency slots from gaps in practice
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-1333
 
 **Discovered by:** QUIZ-1090 on 2026-12-21. Round 5 ran out of claims with an unasked fact in Locks & Deadlock and in Async & Message Passing, two questions short in each, so four questions went to Races & Atomicity, Memory Model & Lock-Free and Performance & Scaling. The categories end at 68, 65, 68, 65, 66 and 68. A deepening pass aimed at those two lines can add the claims that even the split. Revisit when the Consensus quota resets.
 
+**Changed 2026-12-25:** E105 wins over this story. It asked for fresh claims first, and one question for each. One finding can
+now support questions in different situations, so a short category needs an objective and not always a new claim.
+
 **Acceptance Criteria:**
-- At least four new keyable claims across Locks & Deadlock and Async & Message Passing, graded in `docs/research/practice/concurrency.md`
-- Four questions keyed to them, so no category holds fewer than 66 questions
+- The objectives that Locks & Deadlock and Async & Message Passing lack are listed, as QUIZ-1324 plans a bank
+- Research runs only for an objective that no graded claim supports, and a new claim is graded in `docs/research/practice/concurrency.md`
+- Four questions on those objectives, each in a situation that the bank does not have, so no category holds fewer than 66 questions
 - The final key read of the new questions finds no wrong key
 
 ---
@@ -1805,15 +1809,19 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ---
 
-### QUIZ-1145 · Research fresh Frontend claims and fill the last four slots
-**Type:** Research | **Priority:** P3
-**Depends on:** the Consensus search quota, which ran out on 2026-12-21 and resets on 2026-12-25
+### QUIZ-1145 · Fill the last four Frontend slots from gaps in practice
+**Type:** Content | **Priority:** P3
+**Depends on:** QUIZ-1333
 
 **Discovered by:** QUIZ-1103 on 2026-12-21. Round 5 ran out of facts that no question asks in Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling, and a bounded fill from Accessibility and Load & Field Performance stopped at 396. senior-frontend and principal-frontend hold 98 each, two short of 100. The four thin categories end at 63, 62, 60 and 61 against 75 for the other two. Many late rewrites fell back to asking what limits a study, which is the sign that the ledger is spent. A deepening pass aimed at the four thin lines can add the claims that fill the slots and even the split. Revisit when the Consensus quota resets.
 
+**Changed 2026-12-25:** E105 wins over this story. It asked for fresh claims first, and one question for each. One finding can
+now support questions in different situations, so a thin category needs an objective and not always a new claim.
+
 **Acceptance Criteria:**
-- New keyable claims in at least two of the four thin categories, graded in `docs/research/practice/frontend.md`
-- Four questions keyed to them, so senior-frontend and principal-frontend hold 100 each
+- The objectives that the four thin categories lack are listed, as QUIZ-1324 plans a bank
+- Research runs only for an objective that no graded claim supports, and a new claim is graded in `docs/research/practice/frontend.md`
+- Four questions on those objectives, each in a situation that the bank does not have, so senior-frontend and principal-frontend hold 100 each
 - The key read of the new questions finds no wrong key and no near-copy in any tier
 
 ---
@@ -1902,7 +1910,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | Yes|
-| QUIZ-1144 | Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing | E75 Concurrency Bank Depth | P3 | No |
+| QUIZ-1144 | Fill four short Concurrency slots from gaps in practice | E75 Concurrency Bank Depth | P3 | No |
 | QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | Yes|
@@ -1916,4 +1924,4 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1145 | Research fresh Frontend claims and fill the last four slots | E76 Frontend Bank Depth | P3 | No |
+| QUIZ-1145 | Fill the last four Frontend slots from gaps in practice | E76 Frontend Bank Depth | P3 | No |

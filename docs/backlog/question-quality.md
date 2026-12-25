@@ -491,11 +491,14 @@ and the number of good questions that it flags.
 
 ### QUIZ-1201 · Measure the semantic review against the set
 **Type:** Feature | **Priority:** P1
-**Depends on:** QUIZ-1199, QUIZ-1222
+**Depends on:** QUIZ-1199, QUIZ-1222, QUIZ-1325, QUIZ-1328
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
 
 A reviewer agent does not give the same answer twice. One run says little about a
 change to its prompt.
+
+**Changed 2026-12-25:** E105 wins over this story. The run on the whole set waits for the reviewer brief of QUIZ-1325, because a
+result for the old brief measures rules that E105 replaces. The ten questions of `reviewer-brief-7` stay as a baseline.
 
 **Value alone:** a change to the review prompt is kept or dropped on a measured
 result.
@@ -506,7 +509,10 @@ result.
 - The run repeats, and the report gives the spread across the runs
 - The report gives precision and recall for each defect category, apart from the
   deterministic results
-- The report records the prompt version
+- The report records the prompt version and the version of the rubric
+- An expected finding that contradicts E105 changes before the run, with its reason. An answer that follows from the
+  stated facts is not a defect, and a key that needs a hidden study result is one
+- False passes and false rejections are counted apart
 - A known good question that gets a reword or replace verdict is reported
 - The report separates more defects found from more warnings printed
 
@@ -520,11 +526,14 @@ run. The result is in `docs/question-quality/regression-set.md`.
 
 ### QUIZ-1202 · Measure reported confusion before and after
 **Type:** Spike | **Priority:** P2
-**Depends on:** QUIZ-1243, QUIZ-1250
+**Depends on:** QUIZ-1243, QUIZ-1250, QUIZ-1333
 **Discovered by:** the user's specification on 2026-12-21, section E101.4.
 
 The goal of all 15 epics is a number from players. A reviewer score is not that
 number.
+
+**Changed 2026-12-25:** E105 wins over this story. The revised questions are those of the pilot in QUIZ-1333, and leakage means
+a key that the form of the answers shows. A clue in the setup is not leakage.
 
 **Value alone:** the 20% goal has an answer of yes, no or not enough data.
 
@@ -539,7 +548,7 @@ number.
 - The result gives the sample size and the uncertainty
 - A relative drop of 20% in reported confusion passes, for example from 25% to 20%
 - A result with too few answers is reported as inconclusive
-- No factual regression is confirmed, and answer leakage does not rise
+- No factual regression is confirmed, and form-only leakage does not rise
 
 ### QUIZ-1283 · Rare inputs still get a wrong result from the question tools
 **Type:** Bug | **Priority:** P3
@@ -558,6 +567,9 @@ holds the list with the other findings.
 - The last paragraph of `reviewer-brief.md` asks for `resolvedBy` where `review-schema.mjs` does not,
   and permits an empty one where the schema rejects it. A correction needs a new version of the brief
   and a new measurement.
+
+**Changed 2026-12-25:** QUIZ-1325 writes the next version of `reviewer-brief.md`. Correct the `resolvedBy` case in that
+version, so that the fixtures run one time and not two.
 
 **Value alone:** a tool gives no false problem and no false pass on an input that the next author writes.
 
@@ -1074,6 +1086,9 @@ separate questions yet, and QUIZ-1264 holds that. An agent wrote the ten intents
 the user confirmed them on 2026-12-22.
 **Depends on:** QUIZ-1207, QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E91.3.
+
+**Changed 2026-12-25:** E105 replaces one rule of this story. An answer that a reader finds by reasoning from the stated facts is not a
+defect. QUIZ-1325 changes the no-knowledge flag so that it separates a sound deduction from a giveaway.
 
 **Value alone:** a question that tests vocabulary by accident is found before a
 player meets it.
@@ -2034,6 +2049,9 @@ found a factual defect. No question went to the user. Review: `docs/notes/2026-1
 **Depends on:** QUIZ-1223
 **Discovered by:** the user's specification on 2026-12-21, section E95.4.
 
+**Changed 2026-12-25:** E105 replaces one rule of this story. QUIZ-1325 removes the automatic `cleared` status of
+`evidence-unknown-to-reviewer` for a scored question whose key needs a hidden study result.
+
 **Value alone:** a single odd review does not decide the fate of a question.
 
 **Acceptance Criteria:**
@@ -2595,6 +2613,9 @@ The six types are practical application, diagnosis and troubleshooting,
 conceptual understanding, prediction, evidence interpretation, and research
 calibration.
 
+**Changed 2026-12-25:** E105 replaces one rule of this story. A `research-calibration` question that asks for a result which the
+setup does not give cannot be scored. QUIZ-1326 changes the type guide and its examples.
+
 **Value alone:** an author who wants a diagnosis question has three good examples
 and a list of the ways it fails.
 
@@ -2633,6 +2654,8 @@ nothing but the order of the target.
 The existing questions have no type. The report counts them as unclassified until
 E103 gives them one.
 
+**Changed 2026-12-25:** E105 replaces one number of this story. QUIZ-1238 removes the 5% target for scored research calibration.
+
 **Value alone:** an author knows which type a bank lacks before they write the
 next round.
 
@@ -2662,6 +2685,9 @@ numbers of the setup. A rule and a ninth check against that came after the run, 
 E97.4. The fixtures "Replit debugging" and "LiveBench" of QUIZ-1198 show both
 defects.
 
+**Changed 2026-12-25:** E105 replaces two rules of this story. Reasoning from the facts of the setup can reach the key with no
+other knowledge, and a scored question cannot ask for a hidden measured result. QUIZ-1326 changes the rules file.
+
 **Value alone:** a scenario is in a question because the answer depends on it.
 
 **Acceptance Criteria:**
@@ -2683,7 +2709,7 @@ defects.
 
 ### QUIZ-1238 · Draw a mix of types in a role test
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1160, QUIZ-1236
+**Depends on:** QUIZ-1160, QUIZ-1236, QUIZ-1324, QUIZ-1325
 **Discovered by:** the user's specification on 2026-12-21, section E97.5.
 
 `role-track-questioner.ts` draws by branch and by tier. It does not know the type
@@ -2692,14 +2718,21 @@ of a question, so one sitting can hold four calibration questions.
 Start this ticket when the report of QUIZ-1236 shows that half of the questions
 of one track carry a type. Before that, the rule has too little to draw from.
 
+**Changed 2026-12-25:** E105 wins over this story. A key that needs a hidden study result cannot score a player, so a role test
+holds no such calibration question. Two questions can use one finding when their objectives or situations differ.
+
 **Value alone:** a role test of ten questions feels like work, and not like a
 research quiz.
 
 **Acceptance Criteria:**
-- A role test of ten questions holds one calibration question at most
+- A role test of ten questions holds no scored question whose key needs a study result that the setup does not give
+- An ungraded prediction is not one of the ten questions
+- `question-types/targets.json` gives scored `research-calibration` questions no share
 - It holds five or more practical or diagnosis questions, where the banks have
   them
-- A sitting avoids two questions on one claim, and a run of one template
+- A sitting avoids two questions with one objective and one scenario, and a run of one template. It can hold two
+  questions on one claim
+- A question with no objective mapping falls back to the claim for this rule
 - The branch coverage of the role test does not change
 - A bank with too few typed questions falls back to the draw of today, and the
   rule is documented
@@ -3010,6 +3043,9 @@ bank.
 **The measure.** One bank has a higher score and no more leakage than its
 baseline, and the cost of the next bank is known.
 
+**Changed 2026-12-25:** E105 wins over this epic. The open bank tickets, QUIZ-1294 to QUIZ-1321, wait for QUIZ-1333 and start
+only if it recommends to expand. Their counts of defects come from the old rules, so count again before a bank starts.
+
 ### QUIZ-1248 · Measure every bank, and change none
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Shipped:** 2026-12-24. `docs/question-quality/bank-baseline.json` holds the counts of each
@@ -3189,170 +3225,190 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 
 ### QUIZ-1294 · Fix the llm-fundamentals bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 160 questions with a defect: `junior.ts` 38, `senior.ts` 42, `staff.ts` 42, `mid.ts` 38. At the cost of the pilot,
 that is about 784 agents and 72 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1295 · Fix the context-retrieval bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 171 questions with a defect: `junior.ts` 37, `mid.ts` 45, `staff.ts` 45, `senior.ts` 44. At the cost of the pilot,
 that is about 838 agents and 77 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1296 · Fix the llm-apis bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 136 questions with a defect: `junior.ts` 36, `mid.ts` 36, `staff.ts` 35, `senior.ts` 29. At the cost of the pilot,
 that is about 666 agents and 61 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1297 · Fix the prompting bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 93 questions with a defect: `junior.ts` 29, `mid.ts` 27, `staff.ts` 19, `senior.ts` 18. At the cost of the pilot,
 that is about 456 agents and 42 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1298 · Fix the llm-evaluation bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 100 questions with a defect: `junior.ts` 25, `staff.ts` 29, `mid.ts` 26, `senior.ts` 20. At the cost of the pilot,
 that is about 490 agents and 45 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1299 · Fix the ai-governance bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 94 questions with a defect: `junior.ts` 21, `staff.ts` 27, `mid.ts` 23, `senior.ts` 23. At the cost of the pilot,
 that is about 461 agents and 42 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1300 · Fix the ai-code-review bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 58 questions with a defect: `junior.ts` 17, `staff.ts` 17, `senior.ts` 13, `mid.ts` 11. At the cost of the pilot,
 that is about 284 agents and 26 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1301 · Fix the ai-workflow bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 37 questions with a defect: `junior.ts` 13, `staff.ts` 10, `senior.ts` 9, `mid.ts` 5. At the cost of the pilot,
 that is about 181 agents and 17 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1302 · Fix the agentic-coding bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 54 questions with a defect: `junior.ts` 12, `mid.ts` 15, `senior.ts` 14, `staff.ts` 13. At the cost of the pilot,
 that is about 265 agents and 24 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1303 · Fix the ai-security bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 62 questions with a defect: `junior.ts` 10, `senior.ts` 19, `staff.ts` 17, `mid.ts` 16. At the cost of the pilot,
 that is about 304 agents and 28 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
@@ -3367,6 +3423,9 @@ did not change. The key claims changed for these 11 questions only. `docs/questi
 **Depends on:** QUIZ-1250
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
+
+**Changed 2026-12-25:** E105 replaces the method of this story. The bank started from its claims, and its author brief asks that most
+senior and staff questions need the finding. QUIZ-1326 rewrites the brief, and QUIZ-1333 repairs the confirmed problems.
 
 **Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
 
@@ -3458,289 +3517,323 @@ players must show it.
 
 ### QUIZ-1305 · Fix the agent-specs bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 43 questions with a defect: `junior.ts` 8, `senior.ts` 13, `staff.ts` 13, `mid.ts` 9. At the cost of the pilot,
 that is about 211 agents and 19 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1306 · Fix the dev bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 191 questions with a defect: `mid-level-developer.ts` 91, `staff-developer.ts` 43, `senior-developer.ts` 41, `junior-developer.ts` 16. At the cost of the pilot,
 that is about 936 agents and 86 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1307 · Fix the databases bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 157 questions with a defect: `principal-data-engineer.ts` 56, `database-engineer.ts` 44, `backend-engineer.ts` 35, `application-developer.ts` 22. At the cost of the pilot,
 that is about 769 agents and 71 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1308 · Fix the observability bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 167 questions with a defect: `principal-sre.ts` 45, `service-owner.ts` 42, `sre.ts` 42, `on-call-developer.ts` 38. At the cost of the pilot,
 that is about 818 agents and 75 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1309 · Fix the concurrency bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 121 questions with a defect: `concurrent-developer.ts` 33, `principal-systems-engineer.ts` 32, `concurrent-novice.ts` 31, `systems-engineer.ts` 25. At the cost of the pilot,
 that is about 593 agents and 54 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1310 · Fix the devops bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 82 questions with a defect: `staff.ts` 32, `sre.ts` 24, `platform.ts` 16, `rookie.ts` 10. At the cost of the pilot,
 that is about 402 agents and 37 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1311 · Fix the system-design bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 97 questions with a defect: `principal.ts` 32, `distinguished.ts` 23, `architect.ts` 21, `staff.ts` 21. At the cost of the pilot,
 that is about 475 agents and 44 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1312 · Fix the frontend bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 80 questions with a defect: `principal-frontend.ts` 25, `senior-frontend.ts` 23, `frontend-developer.ts` 16, `ui-developer.ts` 16. At the cost of the pilot,
 that is about 392 agents and 36 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1313 · Fix the security bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 90 questions with a defect: `ciso.ts` 25, `security-analyst.ts` 24, `security-engineer.ts` 23, `penetration-tester.ts` 18. At the cost of the pilot,
 that is about 441 agents and 41 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1314 · Fix the systems-integration bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 82 questions with a defect: `mid.ts` 22, `staff.ts` 22, `junior.ts` 19, `senior.ts` 19. At the cost of the pilot,
 that is about 402 agents and 37 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1315 · Fix the agile bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 64 questions with a defect: `agile-coach.ts` 20, `scrum-master.ts` 19, `enterprise-coach.ts` 14, `team-member.ts` 11. At the cost of the pilot,
 that is about 314 agents and 29 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1316 · Fix the solution-scoping bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 52 questions with a defect: `staff.ts` 19, `senior.ts` 12, `mid.ts` 11, `junior.ts` 10. At the cost of the pilot,
 that is about 255 agents and 23 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1317 · Fix the code-quality bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 65 questions with a defect: `clean-coder.ts` 18, `principal-engineer.ts` 17, `code-reviewer.ts` 15, `software-craftsperson.ts` 15. At the cost of the pilot,
 that is about 319 agents and 29 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1318 · Fix the pilot-delivery bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 53 questions with a defect: `staff.ts` 18, `junior.ts` 13, `mid.ts` 13, `senior.ts` 9. At the cost of the pilot,
 that is about 260 agents and 24 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1319 · Fix the customer-discovery bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 47 questions with a defect: `senior.ts` 15, `staff.ts` 13, `junior.ts` 11, `mid.ts` 8. At the cost of the pilot,
 that is about 230 agents and 21 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1320 · Fix the software-testing bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 48 questions with a defect: `junior-tester.ts` 15, `mid-tester.ts` 13, `staff-tester.ts` 12, `senior-tester.ts` 8. At the cost of the pilot,
 that is about 235 agents and 22 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1321 · Fix the api-design bank
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-1250
+**Depends on:** QUIZ-1250, QUIZ-1333
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
-**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and useful on the next problem.
 
 **Size:** 45 questions with a defect: `principal-api-architect.ts` 14, `api-designer.ts` 11, `api-consumer.ts` 10, `api-developer.ts` 10. At the cost of the pilot,
 that is about 221 agents and 20 million tokens. One run takes one file.
 
 **Acceptance Criteria:**
-- Each file goes through `docs/question-quality/remediation.md`
+- The work starts only if QUIZ-1333 recommends to expand
+- Each file goes through `docs/question-quality/remediation.md`, as QUIZ-1333 leaves it
+- Each changed question starts from an objective, and not from the claim of the old question. A strong question stays
 - Each question with a defect passes its reviews, or the original stays and the user gets the question
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
@@ -3780,11 +3873,174 @@ single reviews passed it.
 Question 48 of `domain/src/vibe-coding-questions/mid.ts` starts with "A school". The study of `vibe_coding-04`
 had only tertiary students, so a player can apply its result to children.
 
+**Changed 2026-12-25:** E105 replaces the result of this story. QUIZ-1333 replaces the statistics exercise of question 48 with a
+practical task.
+
 **Value alone:** a player learns the result for the group that the study measured.
 
 **Acceptance Criteria:**
 - The setup names a university in place of a school
 - The question passes the evidence review two times, and its blind review and explanation review again
+
+---
+
+## E105 — Teach Transferable Concepts in Developer Quizzes
+
+Let players solve practical problems and use what they learn in a different situation.
+
+On 2026-12-25 a Vibe Coding run scored 9/10. The missed question asked who
+should direct a screenshot recreation without showing which partner was better
+at directing it. The ticket shop demo let the player infer a hidden failure.
+The current review can clear the first and penalize the second.
+
+**The measure.** On the fixed pilot, the reviewer accepts the sound deductions
+and blocks unsupported rankings. Each revised question has a verified practical
+takeaway and a fresh application. Report both kinds of review error, leakage,
+cost and any learner outcomes that are actually available.
+
+**Parallel work.** Stories 1–7 can start together. Story 8 needs only 1.
+Stories 9 and 10 run together once 1–6 land. Use separate worktrees and one
+owner for each shared command registration in story 9. Use separate test files
+and keep the pilot bank edits in story 10. Integrate backlog status and summary
+rows together at merge. There is no dependency on the remaining E103 banks.
+
+**Shared contract.** Join existing question keys to objectiveId and scenarioId
+in authoring data. Retain intent and assessmentType. A scored item can rely on
+stated facts and relevant prerequisites. An unseen experimental outcome cannot
+decide it. Blind inputs exclude mappings, keys and evidence. Use the existing
+review, analytics and fixture infrastructure.
+
+**What E105 replaces.** Added 2026-12-25. When an older story or document disagrees with E105, E105 wins. Each changed story
+has a **Changed 2026-12-25** note. The documents that still hold an old rule have these owners:
+
+| Old rule | Where it is | Owner |
+|---|---|---|
+| An answer that needs no knowledge is a defect | `objective-brief.md`, `compare-objectives.mjs` | QUIZ-1325 |
+| A key that only the study supports is cleared | `SKILL.md` and `compare-reviews.mjs` of `reviewing-question-clarity` | QUIZ-1325 |
+| A scored question can ask for a hidden measured result | `assessment-types.md`, `scenario-and-calibration-rules.md` | QUIZ-1326 |
+| Most senior and staff questions need the finding | `docs/question-quality/author-brief.md` | QUIZ-1326 |
+| A new question starts from the claim of the old one | `docs/question-quality/remediation.md` | QUIZ-1333 |
+| Research calibration is 5% of a role test | `domain/scripts/question-types/targets.json` | QUIZ-1238 |
+
+### QUIZ-1324 · Plan a bank around decisions a developer makes
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the Vibe Coding review on 2026-12-25. Choosing ten claims first turns a ranking from a paper into a learning goal.
+
+**Value alone:** An author can plan a tier and explain which skills it covers without drafting questions.
+
+**Acceptance Criteria:**
+- Update evidence-based-practice-questions, keying-a-bank-to-its-ledger and converting-a-bank-to-categories. Select objectives by role and gaps in practice before selecting claims. Keep the ledger, evidence grades, boundaries, references and category rules.
+- Ship designing-learning-objectives with a working docs/learning-objectives/vibe_coding.json covering all five categories. Each objective names a stable id, category, observable action, principle, prerequisites, misconception, limits, takeaway, two different situations and evidence links.
+- Show one objective supported by multiple findings and one finding used across situations. Label observed results, inferences and unknown mechanisms separately. A finding may be background or an unscored prediction.
+- Validate duplicate IDs, broken references, missing fields and unsupported evidence roles with passing and failing examples. Keep the catalogue outside the runtime schema.
+
+### QUIZ-1325 · Let a clear reasoning puzzle pass blind review
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the Vibe Coding review on 2026-12-25. The current no-knowledge flag groups valid deductions with superficial giveaways.
+
+**Value alone:** A reviewer can tell a sound deduction from guessing by answer length.
+
+**Acceptance Criteria:**
+- Change reviewer-brief.md, objective-brief.md and their schemas, comparisons and verdict tests together. Preserve the blind input. Record solution method, decisive clues, assumed knowledge and the concept inferred.
+- Pass reasoning from the facts, relevant knowledge and elimination on substance. Flag style, implausible alternatives and leaked keys. Keep the E99 form-only test.
+- Block a scored answer that needs a hidden study result even if it influences a workplace decision. Remove automatic clearance for evidence-unknown-to-reviewer in this case. Keep a supplied-data interpretation valid.
+- Test the verdict on a fair easy question, a style giveaway, an underdetermined ranking and a sound alternative answer. Version the rubric so an old approval cannot silently clear changed work. Historical reviews remain readable.
+
+### QUIZ-1326 · Write an approachable puzzle with a decisive clue
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the Vibe Coding review on 2026-12-25. The student forecast asks a developer to interpret correlations. The ticket demo gives the player something to investigate.
+
+**Value alone:** An author can produce a fair question from a principle and check it before review.
+
+**Acceptance Criteria:**
+- Update sharpening-quiz-questions, its examples, workflow.md and precedence.md. Keep truth, a single defensible answer and sufficient facts first. Preserve useful clues over brevity, symmetry or guess resistance.
+- Draft from the objective, constraints and misconception before reading incidental study details. Record the decisive clue and what each wrong choice misunderstands. Keep assessmentType distinct from presentation.
+- Show a prediction, a diagnosis and a release decision. Include a paired example where changing one fact changes the correct answer. Demonstrate increasing difficulty through trade-offs and interacting constraints.
+- Prefer conversational wording. Treat stylistic preferences as advice when they obscure meaning. Test that a natural sentence passes and a removed necessary fact still fails. Run the skill consistency checks.
+- Update `assessment-types.md`, `scenario-and-calibration-rules.md` and `docs/question-quality/author-brief.md`. Remove the rules that make a key depend on a hidden study result or on knowledge that reasoning from the setup does not need.
+
+### QUIZ-1327 · Make the explanation useful on the next problem
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the Vibe Coding review on 2026-12-25. A study winner alone gives the learner little help on the next project.
+
+**Value alone:** A player can understand why a tempting answer fails and when to apply the principle again.
+
+**Acceptance Criteria:**
+- Extend explanation-brief.md and the explanation checks with tests isolated from the blind reviewer. Start with the decisive fact and principle, address the closest alternative and give a practical takeaway.
+- Have the reviewer propose a materially different application and explain where the principle stops working. A paraphrase or a paper ranking alone fails.
+- Keep the existing evidence scope and inference checks. Reject a new premise first disclosed in the explanation or a causal story unsupported by the paper. Demonstrate a passing and failing explanation for the same stem.
+
+### QUIZ-1328 · Protect good puzzles with paired regression cases
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the Vibe Coding review on 2026-12-25. The Vibe Coding run exposed questions that sound clear even when essential evidence is missing.
+
+**Value alone:** A maintainer can compare any reviewer against a fixed set of expected outcomes.
+
+**Acceptance Criteria:**
+- Extend the E101 suite in a separate fixture group. Freeze the ten observed cases by content and stable identifier where available. Record the actual wording or mark a reconstruction. Never infer a key from the order of play.
+- Include positive controls for the ticket demo and recipe decomposition. Check cache saturation explicitly. Pair the screenshot ranking with a repair that supplies a decisive clue. Include the correlation task, panel ambiguity, irrelevant numbers and a style giveaway.
+- Record expected outcomes and reasons before running the candidate reviewer. Report false passes and false rejections separately. Keep the answer and rationale out of blind input. Expose one repeatable comparison command.
+
+### QUIZ-1329 · Measure coverage and missed opportunities in an existing bank
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the Vibe Coding review on 2026-12-25. Counting ledger claims cannot tell an author whether the same exercise appears ten times.
+
+**Value alone:** An author can identify gaps, repeated scenarios and possible study recall without editing a bank.
+
+**Acceptance Criteria:**
+- Extend the E102 reporting path in a separate reporting module. Read existing intents and optional objective mappings. Report unknown mappings explicitly and work on an unchanged legacy bank.
+- Show counts by objective, category, tier, assessment type and scenario pattern. Flag repeated templates and incidental figures for inspection. Never fail a question solely for containing a number.
+- Keep deterministic warnings separate from semantic review findings. Save a reproducible Vibe Coding baseline with stable identifiers, denominators and missing data. Test a legitimate numeric example and an unmapped question.
+
+### QUIZ-1330 · Measure learning on a different example
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the Vibe Coding review on 2026-12-25. A better score on a repeated question may reflect memory of the answer.
+
+**Value alone:** A maintainer can compare a repeat with a first attempt on a different problem using a local report.
+
+**Acceptance Criteria:**
+- Reuse E100 answer and feedback data where available. Accept a local mapping of question key, version, objective and scenario. Demonstrate the report on synthetic histories independently of production traffic.
+- Report first attempts, subsequent success on a different scenario after a miss, repeat accuracy and delayed performance separately. Include counts, elapsed interval and exclusions. Exclude cosmetic duplicates and incompatible revisions.
+- Show available confusion reports, active time and distractor distribution. Identify unavailable measures such as abandonment or voluntary replay explicitly. Missing observations are unknown. Add no new personal identifiers or external tracking.
+
+### QUIZ-1331 · Practise a lesson concept in a fresh quiz scenario
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1324
+**Discovered by:** the Vibe Coding review on 2026-12-25. A lesson and its quiz can repeat the same experiment without exercising the skill twice.
+
+**Value alone:** A learner encounters a surprising result safely and then solves a different practical problem.
+
+**Acceptance Criteria:**
+- Use writing-a-lesson and the catalogue to connect one Vibe Coding lesson, a worked example and a different scored application through stable IDs. Keep mappings outside the bank files and verify references.
+- Use an existing ungraded prediction or reveal for a counterintuitive finding. The prediction cannot cost points or progress. Show the study limits and make the practical takeaway explicit.
+- Verify the lesson and quiz route, including the existing progress and replay behaviour. Document how to reuse this pattern without adding a new game or a second mastery store.
+
+### QUIZ-1332 · Enforce the new review rules on changed questions
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1324, QUIZ-1325, QUIZ-1326, QUIZ-1327, QUIZ-1328, QUIZ-1329
+**Discovered by:** the Vibe Coding review on 2026-12-25. A local authoring improvement is lost if the shared checks still accept a study-dependent key.
+
+**Value alone:** One command tells a contributor which changed questions need revision and why.
+
+**Acceptance Criteria:**
+- Integrate the catalogue, lint, blind verdict, explanation and regression results into the existing questions:check path and CI. Use the existing command family. Give failures a stable rule ID, question key and suggested repair.
+- Require valid intent and objective mapping for new or materially rewritten pilot items. Reuse current review artefacts only when the text, objective, evidence and rubric version match. Avoid mass invalidation of untouched banks.
+- Run independent checks concurrently where safe. Reuse QUIZ-1322 batching without giving blind reviewers the key. Test empty changes, stale reviews, missing evidence, a passing reasoning item and a blocked recall item.
+- Report suite outcomes and runtime against the baseline. Do not require live research calls in CI or silently waive a failed review.
+
+### QUIZ-1333 · Pilot the new approach on the Vibe Coding quiz
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1324, QUIZ-1325, QUIZ-1326, QUIZ-1327, QUIZ-1328, QUIZ-1329
+**Discovered by:** the Vibe Coding review on 2026-12-25. The 9/10 run missed the screenshot ranking for a defensible reason. A wholesale rewrite would hide whether the new rules help.
+
+**Value alone:** Players get a reviewed quiz and the next bank has a measured rollout decision.
+
+**Acceptance Criteria:**
+- Locate the ten sampled questions by text and key, including the student forecast associated with QUIZ-1323. Record discrepancies. Preserve strong items and repair only confirmed problems. Use existing identity, history, evidence and remediation rules.
+- Keep the concept of human direction distinct from an experimental ranking. Supply a decisive observation or move the result to an ungraded reveal. Replace the statistics exercise with a practical task unless statistics is the stated objective.
+- Run the old and new cases blind against the same criteria. Show every changed key, verdict, alternative, transfer example and evidence boundary. Require zero unresolved blockers and no increase in form-only leakage on the fixed set.
+- Exercise a ten-question sitting and review screen. Record cost, elapsed time and unresolved learner evidence. Recommend expand, revise or stop. Leave the other banks untouched. Run final integrated checks after merging the parallel branches.
+- Rewrite `docs/question-quality/remediation.md` for the next bank, so that it starts from objectives. QUIZ-1294 to QUIZ-1321 follow it.
 
 ## Summary Table
 
@@ -3910,3 +4166,13 @@ had only tertiary students, so a player can apply its result to children.
 | QUIZ-1321 | Fix the api-design bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1322 | Review many questions in one agent | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1323 | Name the students of the study in question 48 of Vibe Coding | E103 Existing Question Bank Remediation | P2 | Yes |
+| QUIZ-1324 | Plan a bank around decisions a developer makes | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1325 | Let a clear reasoning puzzle pass blind review | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1326 | Write an approachable puzzle with a decisive clue | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1327 | Make the explanation useful on the next problem | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1328 | Protect good puzzles with paired regression cases | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1329 | Measure coverage and missed opportunities in an existing bank | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
+| QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
+| QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
+| QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |

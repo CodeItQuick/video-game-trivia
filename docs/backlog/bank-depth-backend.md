@@ -3378,9 +3378,12 @@ writes seventy-two more.
 **Fix:** lengthen or shorten the wrong answers so the keyed answer is not the
 outlier. Never shorten the keyed answer at the cost of its accuracy.
 
+**Changed 2026-12-25:** E105 wins over this story. A fact that decides the answer stays, also when it makes an answer longer.
+
 **Acceptance Criteria:**
-- `answer-length-stats.mjs` flags zero questions in all four tier files
-- Every authoring round from QUIZ-218 re-runs it and holds the count at zero
+- Each question that `answer-length-stats.mjs` flags in the four tier files is corrected, or the ticket names the
+  necessary fact that makes its key longer
+- Every authoring round from QUIZ-218 re-runs it and treats each flag in the same way
 
 ---
 
