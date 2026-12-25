@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-7';
+export const PROMPT_VERSION = 'reviewer-brief-8';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [
@@ -19,7 +19,12 @@ export const CATEGORIES = [
 ];
 export const SEVERITIES = ['blocker', 'major', 'minor'];
 export const VERDICTS = ['keep', 'reword', 'replace', 'escalate'];
-export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing'];
+// `study-result` is a measured result that the text does not give. A scored answer cannot need it. QUIZ-1325.
+export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing', 'study-result'];
+// How the reviewer found the answer. The first three are sound, also when they need no knowledge.
+export const SOLUTION_METHODS = ['stated-facts', 'relevant-knowledge', 'elimination', 'study-result', 'giveaway', 'guess'];
+// The giveaways that the form does not show. `answerShownByForm` holds that one.
+export const GIVEAWAY_KINDS = ['implausible-alternatives', 'leaked-key'];
 // How an answer stands under the given facts. `edge-case` is correct only in
 // circumstances that the scenario does not suggest.
 export const STANDINGS = ['defensible', 'edge-case', 'wrong'];
@@ -51,6 +56,7 @@ const answerDefense = {
     },
 };
 const comparison = { type: 'object', properties: { word: text, decidedBy: text, isStated: flag, changesAnswer: flag, resolvedBy: maybeText } };
+const giveaway = { type: 'object', properties: { kind: { type: 'string', enum: GIVEAWAY_KINDS }, explanation: text, resolvedBy: text } };
 const finding = {
     type: 'object',
     properties: {
@@ -75,7 +81,10 @@ export const REVIEW_SCHEMA = {
         selectedAnswer: label,
         selectedReason: text,
         confidence: { type: 'number', minimum: 0, maximum: 1 },
-        answerableWithoutKnowledge: flag,
+        inferredConcept: text,
+        solutionMethod: { type: 'string', enum: SOLUTION_METHODS },
+        decisiveClues: texts,
+        assumedKnowledge: texts,
         assumptions: { type: 'array', items: assumption },
         otherReadings: { type: 'array', items: otherReading },
         answerDefenses: { type: 'array', items: answerDefense },
@@ -83,6 +92,7 @@ export const REVIEW_SCHEMA = {
         comparisons: { type: 'array', items: comparison },
         secondReadWords: texts,
         answerShownByForm: { type: 'string', enum: ['', ...LABELS] },
+        giveaways: { type: 'array', items: giveaway },
         findings: { type: 'array', items: finding },
         verdict: { type: 'string', enum: VERDICTS },
     },
@@ -110,16 +120,30 @@ export function schemaProblems(schema, value, at) {
 /** The labels that a review defends as fully correct under the stated conditions. */
 export const defensibleAnswers = review => review.answerDefenses.filter(one => one.standing === 'defensible').map(one => one.answer);
 
+const isUnstated = assumption => ['missing', 'study-result'].includes(assumption.kind);
+
+/** The finding that states a giveaway of the form. A minor one does not. */
+const formFinding = review => review.findings.find(one => one.category === 'guess-resistance' && one.severity !== 'minor');
+
+/** The ways to find the selected answer with no reasoning. QUIZ-1325. The form can also point to another answer, and that gives nothing away. */
+export function giveawaysOf(review) {
+    const isShownByForm = review.answerShownByForm === review.selectedAnswer;
+    return [
+        ...(isShownByForm ? [{ text: `style: the form of the answers shows ${review.selectedAnswer}`, resolvedBy: formFinding(review)?.recommendation ?? '' }] : []),
+        ...review.giveaways.map(one => ({ text: `${one.kind}: ${one.explanation}`, resolvedBy: one.resolvedBy })),
+    ];
+}
+
 /**
- * The reasons that a review fails its question. QUIZ-1211 and QUIZ-1223. A missing
- * assumption or an undecided comparison fails it only when it changes the answer.
+ * The reasons that a review fails its question. QUIZ-1211, QUIZ-1223 and QUIZ-1325. A hidden
+ * study result, a missing assumption or an undecided comparison fails it only when it changes the answer.
  * Zero defensible answers fail it, and so does each one after the selected answer.
- * An edge case does not.
+ * An edge case does not. A giveaway fails it, and a sound deduction does not.
  */
 export function contextFailures(review) {
     const missing = review.assumptions
-        .filter(one => one.kind === 'missing' && one.changesAnswer)
-        .map(one => ({ reason: 'assumption-missing', text: one.text, resolvedBy: one.resolvedBy }));
+        .filter(one => isUnstated(one) && one.changesAnswer)
+        .map(one => ({ reason: one.kind === 'missing' ? 'assumption-missing' : 'study-result-hidden', text: one.text, resolvedBy: one.resolvedBy }));
     const undecided = review.comparisons
         .filter(one => !one.isStated && one.changesAnswer)
         .map(one => ({ reason: 'comparison-undecided', text: `${one.word}: ${one.decidedBy}`, resolvedBy: one.resolvedBy }));
@@ -130,7 +154,22 @@ export function contextFailures(review) {
     const answers = review.answerDefenses
         .filter(failsAsAnswer)
         .map(one => ({ reason, text: `${one.answer}: ${one.reason}`, resolvedBy: one.resolvedBy }));
-    return [...missing, ...undecided, ...answers];
+    const giveaways = giveawaysOf(review).map(one => ({ reason: 'answer-given-away', ...one }));
+    return [...missing, ...undecided, ...answers, ...giveaways];
+}
+
+/** The problems of a solution method that the other fields do not support. QUIZ-1325. */
+function methodProblems(review) {
+    const failures = contextFailures(review);
+    const has = (...reasons) => failures.some(one => reasons.includes(one.reason));
+    const needs = {
+        'stated-facts': [review.decisiveClues.length > 0, 'no decisive clue'],
+        'study-result': [has('study-result-hidden'), 'no study-result assumption that changes the answer'],
+        giveaway: [has('answer-given-away'), 'no giveaway of the selected answer'],
+        guess: [has('study-result-hidden', 'assumption-missing', 'comparison-undecided', 'second-answer', 'no-answer'), 'nothing that leaves the answer open'],
+    };
+    const [isSupported, lack] = needs[review.solutionMethod] ?? [true];
+    return isSupported ? [] : [`review.solutionMethod is ${review.solutionMethod}, and the review names ${lack}`];
 }
 
 /** The problems of the defense of each answer. QUIZ-1223. */
@@ -158,7 +197,10 @@ export function reviewProblems(review, blindQuestion) {
     if (review.questionKey !== blindQuestion.questionKey) {
         problems.push(`review.questionKey is '${review.questionKey}', and the question has '${blindQuestion.questionKey}'`);
     }
-    problems.push(...defenseProblems(review));
+    problems.push(...defenseProblems(review), ...methodProblems(review));
+    if (review.answerShownByForm === review.selectedAnswer && !formFinding(review)) {
+        problems.push('review says that the form shows the selected answer, and it has no major guess-resistance finding');
+    }
     const compared = review.comparisons.map(one => one.word.toLowerCase());
     const skipped = (blindQuestion.question.match(COMPARING) ?? []).filter(word => !compared.some(one => one.includes(word.toLowerCase())));
     problems.push(...skipped.map(word => `review.comparisons has no entry for '${word}', and the question says it`));
@@ -166,10 +208,10 @@ export function reviewProblems(review, blindQuestion) {
     const serious = review.findings.find(one => one.severity !== 'minor');
     if (review.verdict === 'keep' && serious) problems.push(`review.verdict is keep, and a finding is a ${serious.severity}`);
     const failures = contextFailures(review);
-    if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails for context: ${failures[0].text}`);
+    if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails the question: ${failures[0].text}`);
     const openReading = review.otherReadings.find(one => !one.removedByText);
     if (review.verdict === 'keep' && openReading) problems.push(`review.verdict is keep, and the text does not remove another reading: ${openReading.reading}`);
-    const unresolved = [...failures, ...review.assumptions.filter(one => one.kind === 'missing' && !one.changesAnswer)]
+    const unresolved = [...failures, ...review.assumptions.filter(one => isUnstated(one) && !one.changesAnswer)]
         .filter(one => one.resolvedBy.trim() === '');
     problems.push(...unresolved.map(one => `review names no information that resolves '${one.text}'`));
     return problems;

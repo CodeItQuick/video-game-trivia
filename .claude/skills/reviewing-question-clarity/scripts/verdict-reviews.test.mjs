@@ -45,6 +45,11 @@ for (const [name, others, kind, expected] of [
     ['two blind reviews that defend no answer', { second: blocked(['no-answer']) }, 'no-defensible-answer', 'reword'],
     ['an investigation that finds a wrong key', { second: blocked([], investigation('factual-defect')) }, 'key-is-wrong', 'replace'],
     ['two blind reviews with a missing fact', { second: blocked(['assumption-missing']) }, 'context-missing', 'reword'],
+    ['two blind reviews that need a hidden study result', { second: blocked(['study-result-hidden']) }, 'hidden-study-result', 'reword'],
+    ['an investigation that finds a key that only the study shows', { second: blocked([], investigation('evidence-unknown-to-reviewer')) }, 'hidden-study-result', 'reword'],
+    ['an objective review that finds a hidden study result', { objective: { flags: [{ kind: 'research-trivia', explanation: 'No.', suggestedFix: 'Yes.' }] } }, 'hidden-study-result', 'reword'],
+    ['two blind reviews that see a giveaway', { second: blocked(['answer-given-away']) }, 'answer-given-away', 'reword'],
+    ['an investigation that finds a giveaway', { second: blocked([], investigation('answer-given-away')) }, 'answer-given-away', 'reword'],
     ['evidence with the other direction', { scope: scope({ flags: [flag('direction', 'different')] }) }, 'evidence-contradicts-key', 'replace'],
     ['a population that is wider than the evidence', { scope: scope({ flags: [flag('population', 'wider')] }) }, 'research-misstated', 'reword'],
     ['a material overstatement', { scope: scope({ overstated: [{ kind: 'cause', explanation: 'No.', suggestedFix: 'Yes.' }] }) }, 'research-misstated', 'reword'],
@@ -62,8 +67,8 @@ for (const [name, others, kind, expected] of [
     });
 }
 
-test('the ten critical defects of the ticket are the ones that the script knows', () => {
-    assert.equal(Object.keys(CRITICAL).length, 10);
+test('the twelve critical defects are the ones that the script knows', () => {
+    assert.equal(Object.keys(CRITICAL).length, 12);
 });
 
 test('a critical defect does not make a low score better', () => {
@@ -150,6 +155,43 @@ test('the command reads both blind reviews, and refuses a comparison that is old
     assert.deepEqual([written.verdict, written.critical[0].kind], ['reword', 'two-defensible-answers']);
     assert.equal(stale.status, 1);
     assert.match(stale.stderr, /second-results\.json: does not agree with the reviews/);
+});
+
+const FINDING = { part: 'answers', category: 'guess-resistance', severity: 'major', explanation: 'D is twice as long.', recommendation: 'Shorten D.' };
+const RANKING = { text: 'The study ranks one partner above the other.', kind: 'study-result', changesAnswer: true, resolvedBy: 'Give the scores.' };
+const DATA = { text: 'The setup gives the scores of both partners.', kind: 'stated', changesAnswer: true, resolvedBy: '' };
+
+/** The verdict that the scripts give to a question that each blind reviewer reads in this way. */
+function verdictOfReviews(fields) {
+    for (const name of ['reviews', 'second-reviews', 'scope']) mkdirSync(join(folder, name), { recursive: true });
+    for (const name of ['reviews', 'second-reviews']) writeFileSync(join(folder, name, '3.json'), JSON.stringify({ ...VALID, ...fields }));
+    writeFileSync(join(folder, 'scope', 'scope-results.json'), JSON.stringify({ results: [{ questionKey: VALID.questionKey, ...scope() }] }));
+    for (const script of [REVEAL, COMPARE, SCRIPT]) spawnSync(process.execPath, [script, folder]);
+    const [written] = JSON.parse(readFileSync(join(folder, 'verdicts.json'), 'utf8')).verdicts;
+    return [written.verdict, written.score, [...new Set(kindsOf(written))]];
+}
+
+for (const [name, fields, expected] of [
+    ['a fair easy question that needs no knowledge', { solutionMethod: 'stated-facts', assumedKnowledge: [], confidence: 1 }, ['keep', 100, []]],
+    ['a question that gives the data and asks what it supports', { solutionMethod: 'stated-facts', assumptions: [DATA] }, ['keep', 100, []]],
+    ['a style giveaway', { solutionMethod: 'giveaway', answerShownByForm: 'D', findings: [FINDING], verdict: 'reword' }, ['reword', 97, ['answer-given-away']]],
+    ['an underdetermined ranking', { solutionMethod: 'study-result', assumptions: [RANKING], findings: [{ ...FINDING, category: 'sufficient-information' }], verdict: 'reword' }, ['reword', 91, ['hidden-study-result']]],
+    ['a sound alternative answer', { answerDefenses: defending(defense('B', 'defensible', { resolvedBy: 'The clock.' })), findings: [{ ...FINDING, category: 'one-defensible-answer' }], verdict: 'reword' }, ['reword', 88, ['two-defensible-answers']]],
+]) {
+    test(`the scripts give ${expected[0]} to ${name}`, () => {
+        assert.deepEqual(verdictOfReviews(fields), expected);
+    });
+}
+
+test('the command refuses the reviews of an older brief, and leaves their verdicts as they are', () => {
+    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify({ ...VALID, promptVersion: 'reviewer-brief-7' }));
+    writeFileSync(join(folder, 'results.json'), '{}');
+    writeFileSync(join(folder, 'verdicts.json'), 'the verdicts of rubric-1');
+    const { status, stderr } = spawnSync(process.execPath, [SCRIPT, folder], { encoding: 'utf8' });
+
+    assert.equal(status, 1);
+    assert.match(stderr, /review\.promptVersion is 'reviewer-brief-7', not one of 'reviewer-brief-8'/);
+    assert.equal(readFileSync(join(folder, 'verdicts.json'), 'utf8'), 'the verdicts of rubric-1');
 });
 
 test('the command refuses a scope folder that holds no result', () => {

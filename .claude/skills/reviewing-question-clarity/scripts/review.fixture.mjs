@@ -13,7 +13,7 @@ export const defense = (answer, standing = 'wrong', fields = {}) => ({
 /** A review with no defect that picks D. */
 export const VALID = {
     questionKey: 'Ejt4I3JOPmor',
-    promptVersion: 'reviewer-brief-7',
+    promptVersion: 'reviewer-brief-8',
     paraphrase: 'A test fails only when it runs after one other test. Why?',
     inferredObjective: 'Diagnose state that one test leaves for the next test.',
     givenInformation: ['The test passes alone', 'It fails after test_create_user'],
@@ -21,7 +21,10 @@ export const VALID = {
     selectedAnswer: 'D',
     selectedReason: 'Only leftover data explains a failure that depends on the order.',
     confidence: 0.9,
-    answerableWithoutKnowledge: false,
+    inferredConcept: 'Shared state couples tests.',
+    solutionMethod: 'relevant-knowledge',
+    decisiveClues: ['It fails after test_create_user'],
+    assumedKnowledge: ['A test can leave data behind.'],
     assumptions: [],
     otherReadings: [],
     answerDefenses: [defense('A'), defense('B', 'edge-case'), defense('C'), defense('D', 'defensible')],
@@ -29,6 +32,7 @@ export const VALID = {
     comparisons: [],
     secondReadWords: [],
     answerShownByForm: '',
+    giveaways: [],
     findings: [],
     verdict: 'keep',
 };

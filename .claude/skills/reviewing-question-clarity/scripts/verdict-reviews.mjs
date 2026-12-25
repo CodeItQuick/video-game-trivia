@@ -28,6 +28,8 @@ export const CRITICAL = {
     'no-defensible-answer': 'reword',
     'key-is-wrong': 'replace',
     'context-missing': 'reword',
+    'hidden-study-result': 'reword',
+    'answer-given-away': 'reword',
     'evidence-contradicts-key': 'replace',
     'research-misstated': 'reword',
     'numeric-ranges-overlap': 'reword',
@@ -40,8 +42,16 @@ const OF_FAILURE = {
     'no-answer': 'no-defensible-answer',
     'assumption-missing': 'context-missing',
     'comparison-undecided': 'context-missing',
+    'study-result-hidden': 'hidden-study-result',
+    'answer-given-away': 'answer-given-away',
 };
-const OF_CAUSE = { 'two-defensible-answers': 'two-defensible-answers', 'factual-defect': 'key-is-wrong', 'fact-missing': 'context-missing' };
+const OF_CAUSE = {
+    'two-defensible-answers': 'two-defensible-answers',
+    'factual-defect': 'key-is-wrong',
+    'fact-missing': 'context-missing',
+    'evidence-unknown-to-reviewer': 'hidden-study-result',
+    'answer-given-away': 'answer-given-away',
+};
 
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const readResults = file => (existsSync(file) ? readJson(file).results : []);
@@ -68,7 +78,9 @@ function explanationDefects({ failures }) {
 }
 
 function objectiveDefects({ flags }) {
-    return flags.filter(one => one.kind === 'different-concept').map(one => ({ kind: 'different-objective', reason: `${one.explanation} Fix: ${one.suggestedFix}` }));
+    // The agent of this review judges `research-trivia` from the text itself, so it confirms the defect.
+    const kinds = { 'different-concept': 'different-objective', 'research-trivia': 'hidden-study-result' };
+    return flags.filter(one => kinds[one.kind]).map(one => ({ kind: kinds[one.kind], reason: `${one.explanation} Fix: ${one.suggestedFix}` }));
 }
 
 /** The answers of a blind question whose numeric ranges overlap, by rule QQ002. */

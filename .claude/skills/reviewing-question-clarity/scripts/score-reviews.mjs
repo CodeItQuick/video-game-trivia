@@ -26,9 +26,11 @@ const EVIDENCE = 'Evidence alignment';
 const ONE_ANSWER = 'Exactly one defensible answer';
 const DIMENSION_OF_FAILURE = {
     'assumption-missing': 'Sufficient context',
+    'study-result-hidden': 'Sufficient context',
     'comparison-undecided': 'Sufficient context',
     'second-answer': ONE_ANSWER,
     'no-answer': ONE_ANSWER,
+    'answer-given-away': 'Resistance to guesses',
 };
 
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));

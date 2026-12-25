@@ -103,17 +103,17 @@ test('reviewers that agree do not clear a factual defect that the first or the s
 });
 
 test('the cause of an investigation decides the status', () => {
-    const causes = ['fact-missing', 'two-defensible-answers', 'factual-defect', 'evidence-unknown-to-reviewer', 'odd-review', 'open'];
+    const causes = ['fact-missing', 'two-defensible-answers', 'factual-defect', 'evidence-unknown-to-reviewer', 'answer-given-away', 'odd-review', 'open'];
 
     const statuses = causes.map(cause => compareReviews(OTHER, ROW, { ...INVESTIGATION, cause }).status);
 
-    assert.deepEqual(statuses, ['blocked', 'blocked', 'blocked', 'cleared', 'cleared', 'for-the-user']);
+    assert.deepEqual(statuses, ['blocked', 'blocked', 'blocked', 'blocked', 'blocked', 'cleared', 'for-the-user']);
 });
 
 test('an investigation that blocks a question names the fix', () => {
-    const problems = ['fact-missing', 'open'].map(cause => investigationProblems({ ...INVESTIGATION, cause }, ROW));
+    const problems = ['fact-missing', 'evidence-unknown-to-reviewer', 'open'].map(cause => investigationProblems({ ...INVESTIGATION, cause }, ROW));
 
-    assert.deepEqual(problems, [['investigation blocks the question, and names no fix'], []]);
+    assert.deepEqual(problems, [['investigation blocks the question, and names no fix'], ['investigation blocks the question, and names no fix'], []]);
 });
 
 test('an investigation does not clear a question with two objectives', () => {
@@ -128,7 +128,7 @@ test('an investigation of a different question or with an unknown cause is a pro
     assert.deepEqual(problems, [
         "investigation.questionKey is 'other', and the question has 'Ejt4I3JOPmor'",
         "investigation.cause is 'bad luck', not one of 'fact-missing', 'two-defensible-answers', 'factual-defect', " +
-        "'evidence-unknown-to-reviewer', 'odd-review', 'open'",
+        "'evidence-unknown-to-reviewer', 'answer-given-away', 'odd-review', 'open'",
     ]);
 });
 

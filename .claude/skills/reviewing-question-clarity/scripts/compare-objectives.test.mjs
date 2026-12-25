@@ -57,11 +57,15 @@ const PAIR = {
     },
     blindReview: {
         inferredObjective: 'Find state that one test leaves for the next.',
+        inferredConcept: 'Shared state couples tests.',
         selectedReason: 'Only leftover data depends on the order.',
-        answerableWithoutKnowledge: false,
+        solutionMethod: 'relevant-knowledge',
+        decisiveClues: ['It fails after test_create_user'],
+        assumedKnowledge: ['A test can leave data behind.'],
+        giveaways: [],
     },
 };
-const SAME = { questionKey: 'first', promptVersion: 'objective-brief-2', sameConcept: true, reason: 'Both name shared state.', flags: [] };
+const SAME = { questionKey: 'first', promptVersion: 'objective-brief-3', sameConcept: true, reason: 'Both name shared state.', flags: [] };
 const flagOf = kind => ({ kind, explanation: 'The answers define a term.', suggestedFix: 'Ask for the next step.' });
 
 const PARENT = mkdtempSync(join(tmpdir(), 'objective-folders-'));
@@ -140,18 +144,38 @@ test('one concept with a different-concept flag is a problem', () => {
     ]);
 });
 
-test('a comparison that drops the no-knowledge result of the blind reviewer is a problem', () => {
-    const pair = { ...PAIR, blindReview: { ...PAIR.blindReview, answerableWithoutKnowledge: true } };
+test('a comparison that drops the giveaway of the blind reviewer is a problem', () => {
+    const pair = { ...PAIR, blindReview: { ...PAIR.blindReview, giveaways: ['leaked-key: The setup says it.'] } };
 
     assert.deepEqual(comparisonProblems(SAME, pair), [
-        'comparison has no no-knowledge flag, and the blind reviewer needed no knowledge',
+        'comparison has no giveaway flag, and the blind reviewer saw a giveaway',
     ]);
 });
 
-test('a comparison that keeps the no-knowledge result of the blind reviewer has no problem', () => {
-    const pair = { ...PAIR, blindReview: { ...PAIR.blindReview, answerableWithoutKnowledge: true } };
+test('a comparison that keeps the giveaway of the blind reviewer has no problem', () => {
+    const pair = { ...PAIR, blindReview: { ...PAIR.blindReview, giveaways: ['leaked-key: The setup says it.'] } };
 
-    assert.deepEqual(comparisonProblems({ ...SAME, flags: [flagOf('no-knowledge')] }, pair), []);
+    assert.deepEqual(comparisonProblems({ ...SAME, flags: [flagOf('giveaway')] }, pair), []);
+});
+
+test('a sound deduction that needs no knowledge needs no flag', () => {
+    const pair = { ...PAIR, blindReview: { ...PAIR.blindReview, solutionMethod: 'stated-facts', assumedKnowledge: [] } };
+
+    assert.deepEqual(comparisonProblems(SAME, pair), []);
+});
+
+test('a pair names the giveaway of the blind review', () => {
+    const leaked = { kind: 'leaked-key', explanation: 'The setup says it.', resolvedBy: 'Delete it.' };
+
+    const { questions } = objectivePairs(BLIND, KEY, { ...REVIEWS, 3: { ...REVIEW, giveaways: [leaked] } });
+
+    assert.deepEqual(questions[0].blindReview.giveaways, ['leaked-key: The setup says it.']);
+});
+
+test('a comparison of an older brief is a problem', () => {
+    const comparison = { ...SAME, promptVersion: 'objective-brief-2' };
+
+    assert.deepEqual(comparisonProblems(comparison, PAIR), ["comparison.promptVersion is 'objective-brief-2', not one of 'objective-brief-3'"]);
 });
 
 test('a flag with no suggested fix is a problem', () => {
@@ -175,7 +199,7 @@ test('a wrong assessment type on one concept has no problem', () => {
 });
 
 test('vocabulary, reading and research trivia have the rule QQ030, and the other flags have no rule', () => {
-    const flags = ['vocabulary', 'reading', 'research-trivia', 'no-knowledge', 'different-concept', 'different-type'].map(flagOf);
+    const flags = ['vocabulary', 'reading', 'research-trivia', 'giveaway', 'different-concept', 'different-type'].map(flagOf);
 
     const [row] = objectiveResults([PAIR], { 3: { ...SAME, sameConcept: false, flags } });
 
@@ -237,7 +261,7 @@ test('the count of reveal-reviews.mjs does not read objective-results.json', () 
     const { status, stdout } = spawnSync(process.execPath, [REVEAL, '--count', root], { encoding: 'utf8' });
 
     assert.equal(status, 0);
-    assert.match(stdout, /^\nreviewer-brief-7: 2 reviewed question\(s\)/);
+    assert.match(stdout, /^\nreviewer-brief-8: 2 reviewed question\(s\)/);
 });
 
 test('the check fails when a comparison is missing', () => {

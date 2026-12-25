@@ -29,7 +29,6 @@ const REVIEWS = {
         assumptions: [{ text: 'The API is new.', kind: 'missing', changesAnswer: true, resolvedBy: 'The training cutoff.' }],
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
         inferredObjective: 'Read a coverage report.',
-        answerableWithoutKnowledge: true,
         findings: [finding('sufficient-information', 'major'), finding('comprehension'), finding('comprehension')],
     },
 };
@@ -55,7 +54,10 @@ test('a review that picks the correct label agrees with the key', () => {
         missingFacts: [],
         otherReadings: [],
         inferredObjective: 'Diagnose shared state.',
-        answerableWithoutKnowledge: false,
+        inferredConcept: 'Shared state couples tests.',
+        solutionMethod: 'relevant-knowledge',
+        decisiveClues: ['It fails after test_create_user'],
+        assumedKnowledge: ['A test can leave data behind.'],
         categories: [],
         seriousCategories: [],
     });
@@ -85,7 +87,10 @@ test('a review that picks a wrong label names its slot, and each category one ti
         missingFacts: [{ text: 'The API is new.', resolvedBy: 'The training cutoff.' }],
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
         inferredObjective: 'Read a coverage report.',
-        answerableWithoutKnowledge: true,
+        inferredConcept: 'Shared state couples tests.',
+        solutionMethod: 'relevant-knowledge',
+        decisiveClues: ['It fails after test_create_user'],
+        assumedKnowledge: ['A test can leave data behind.'],
         categories: ['comprehension', 'sufficient-information'],
         seriousCategories: ['sufficient-information'],
     });
