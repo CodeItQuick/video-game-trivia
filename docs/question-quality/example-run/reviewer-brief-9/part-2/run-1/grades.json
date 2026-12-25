@@ -1,0 +1,18 @@
+[
+  { "position": 1, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 0 }] },
+  { "position": 2, "matches": [{ "finding": 1, "defect": 1 }] },
+  { "position": 3, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }] },
+  { "position": 4, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 5, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 0 }] },
+  { "position": 6, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }] },
+  { "position": 7, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 8, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 1 }, { "finding": 3, "defect": 0 }] },
+  { "position": 9, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 10, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 11, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 12, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 13, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 14, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 0 }] },
+  { "position": 15, "matches": [{ "finding": 1, "defect": 0 }] },
+  { "position": 16, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 1 }] }
+]

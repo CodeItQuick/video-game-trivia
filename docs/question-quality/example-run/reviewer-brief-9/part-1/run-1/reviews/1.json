@@ -1,0 +1,68 @@
+{
+  "questionKey": "7g7hL1uGFRDN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A local user can make a driver's interrupt handler spin on a spinlock that the interrupted code on the same CPU holds. What security impact does that deadlock have?",
+  "inferredObjective": "The player can classify the security impact of a kernel deadlock that an unprivileged user can trigger.",
+  "inferredConcept": "A hang that an untrusted user can trigger is a loss of availability, and availability is a security property.",
+  "givenInformation": [
+    "The interrupt handler can wait for a spinlock that the interrupted code on the same processor holds",
+    "Any local user can trigger this",
+    "Bugs of this type are kernel deadlocks",
+    "Two of the 76 deadlocks that a tool found were registered as public vulnerabilities"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The handler spins forever, because the lock holder cannot run again until the handler returns. The processor hangs, and any local user can cause it, so the impact is denial of service.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "an interrupt handler can wait for a spinlock that the interrupted code on the same processor holds",
+    "Any local user can trigger this"
+  ],
+  "assumedKnowledge": [
+    "A spinlock waits in a busy loop, and interrupted code does not resume before the handler returns",
+    "Loss of availability that a user can trigger is called denial of service"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A user without special rights can cause the deadlock.", "kind": "stated", "changesAnswer": true, "resolvedBy": "Any local user can trigger this" },
+    { "text": "The handler never gives the processor back to the code that holds the lock.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Concurrency errors around shared data often corrupt memory, and here two code paths touch the same lock.", "assumptions": ["Both code paths enter the critical section at the same time"], "contradictsScenario": true, "standing": "wrong", "reason": "The handler waits for the lock, so the lock still excludes it from the data. The failure is a wait without end, not a race.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The processor spins in the handler and the holder cannot release the lock. A local user can cause this at will.", "assumptions": ["The handler does not give up the wait"], "contradictsScenario": false, "standing": "defensible", "reason": "A hang that a user triggers is a loss of availability, which is the definition of denial of service.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The user reaches a bug in kernel code, and many kernel bugs lead to root rights.", "assumptions": ["The deadlock gives the user control over what the kernel executes"], "contradictsScenario": true, "standing": "wrong", "reason": "The user only triggers driver code that already exists. A stuck processor executes nothing that the user supplies.", "resolvedBy": "" },
+    { "answer": "D", "argument": "No secret leaks and no data changes, so this looks like a reliability bug and not a security bug.", "assumptions": ["Only confidentiality counts as security"], "contradictsScenario": true, "standing": "wrong", "reason": "Availability is a security property too, and an untrusted local user controls the trigger.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "A tool found 76 unknown kernel deadlocks of this type.", "reason": "The impact follows from the lock and the local user. The number of similar bugs elsewhere does not change it." },
+    { "quote": "Developers fixed 46, and two got an ID as public vulnerabilities.", "reason": "The counts say nothing about the type of impact, and answer D is wrong without them." }
+  ],
+  "unclearPhrases": [
+    { "quote": "two got an ID as public vulnerabilities", "developerSays": "two were assigned CVEs" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities.\" is a study result beside the facts of the driver. The player must weigh if two public vulnerabilities out of 76 speak for or against a security impact, and then drop the counts.",
+      "recommendation": "Delete both sentences. The lock, the local user and the request of the security team are enough."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"two got an ID as public vulnerabilities\" describes a CVE and never uses the term, so a developer must translate it.",
+      "recommendation": "If the sentence stays, write \"two were assigned CVEs\"."
+    }
+  ],
+  "verdict": "reword"
+}

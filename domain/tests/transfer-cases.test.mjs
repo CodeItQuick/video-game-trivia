@@ -5,7 +5,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { readBankFile } from '../scripts/read-bank.mjs';
-import { compareCases, comparisonText, expectedProblems, reviewProblems } from '../scripts/transfer-cases/compare.mjs';
+import { compareCases, comparisonText, exitCodeOf, expectedProblems, reviewProblems } from '../scripts/transfer-cases/compare.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../scripts/compare-transfer-cases.mjs');
 const FIXTURES = path.join(import.meta.dirname, '../../docs/question-quality/fixtures');
@@ -51,6 +51,14 @@ describe('the comparison of reviews with the expected outcomes', () => {
         expect(comparisonText(rows)).toContain('Known misses, which a person accepted: 1\n  hidden: keep, chose the key');
     });
 
+    it('calls a kept known miss with a wrong answer a false pass', () => {
+        const cases = [{ ...CASES[1], knownMiss: 'The user kept the block.' }];
+
+        const [row] = compareCases(cases, KEY, { hidden: review('keep', 'D') });
+
+        expect(row.result).toBe('false pass');
+    });
+
     it('marks a block whose serious findings do not name the expected defect', () => {
         const reviews = { hidden: review('reword', 'B', finding('brevity'), finding('sufficient-information', 'minor')) };
 
@@ -76,6 +84,19 @@ describe('the comparison of reviews with the expected outcomes', () => {
     });
 });
 
+describe('the exit code of a comparison', () => {
+    it.each([
+        ['a correct case and a known miss', ['correct', 'known miss'], ['brief-2'], 'brief-2', 0],
+        ['reviews of any brief, when no version is asked', ['correct'], ['brief-1'], undefined, 0],
+        ['a false pass', ['correct', 'false pass'], ['brief-2'], 'brief-2', 1],
+        ['a false rejection', ['correct', 'false rejection'], ['brief-2'], 'brief-2', 1],
+        ['a missing review', ['correct', 'missing'], ['brief-2'], 'brief-2', 1],
+        ['one review of an older brief', ['correct'], ['brief-2', 'brief-1'], 'brief-2', 1],
+    ])('for %s', (_, results, versions, version, code) => {
+        expect(exitCodeOf(results.map(result => ({ result })), versions, version)).toBe(code);
+    });
+});
+
 describe('the check of a review', () => {
     it('accepts a review with fields and a version that it does not know', () => {
         const later = { ...review('keep', 'A'), questionKey: 'key', promptVersion: 'reviewer-brief-99', decisiveClues: ['one'] };
@@ -88,6 +109,8 @@ describe('the check of a review', () => {
         ['an unknown answer', review('keep', 'E'), "the selectedAnswer is 'E', not one of A, B, C, D"],
         ['a finding with no category', review('reword', 'A', { severity: 'major' }), 'the findings are not a list in which each one has a category and a severity'],
         ['a review of another question', { ...review('keep', 'A'), questionKey: 'other' }, "it is a review of the question 'other', not of 'key'"],
+        ['a keep with a blocker', review('keep', 'A', finding('brevity', 'blocker')), 'the verdict is keep, and a finding is a blocker or a major'],
+        ['a keep with a major finding', review('keep', 'A', finding('brevity', 'major')), 'the verdict is keep, and a finding is a blocker or a major'],
         ['no object', 'keep', 'it is not an object'],
     ])('refuses %s', (_, given, problem) => {
         expect(reviewProblems(given, 'key')).toEqual([problem]);
@@ -128,13 +151,13 @@ describe('the transfer cases', () => {
         expect(open).toHaveLength(4);
     });
 
-    it('expects eight cases to pass and five to be blocked', () => {
+    it('expects eight cases to pass and six to be blocked', () => {
         expect(cases.filter(one => one.expected === 'pass').map(one => one.case)).toEqual([
-            'ticket-demo', 'recipe-decomposition', 'student-forecast', 'incidental-numbers',
-            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison', 'panel-repair',
+            'ticket-demo', 'recipe-decomposition', 'student-forecast',
+            'cache-saturation', 'screenshot-ranking-repair', 'student-comparison', 'panel-repair', 'incidental-numbers-repair',
         ]);
         expect(cases.filter(one => one.expected === 'block').map(one => one.case)).toEqual([
-            'cache-without-limit', 'screenshot-ranking', 'style-giveaway', 'panel-ambiguity', 'numbers-without-deciding-fact',
+            'cache-without-limit', 'screenshot-ranking', 'incidental-numbers', 'style-giveaway', 'panel-ambiguity', 'numbers-without-deciding-fact',
         ]);
     });
 
@@ -145,7 +168,7 @@ describe('the transfer cases', () => {
 
         expect(variants.map(one => [one.case, one.set, setOf[one.variantOf]])).toEqual([
             ['cache-without-limit', 1, 2], ['style-giveaway', 2, 1], ['screenshot-ranking-repair', 2, 1],
-            ['panel-repair', 1, 2],
+            ['panel-repair', 1, 2], ['incidental-numbers-repair', 2, 1],
         ]);
     });
 });
@@ -203,13 +226,13 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
         expect(status).toBe(1);
         expect(stdout).toContain('Reviewer: reviewer-brief-7\nFalse passes: 1 of 1 reviewed cases that a reviewer must block\n  screenshot-ranking: keep');
         expect(stdout).toContain('False rejections: 0 of 1 reviewed cases');
-        expect(stdout).toContain('Missing reviews: 11 of 13');
+        expect(stdout).toContain('Missing reviews: 12 of 14');
     });
 
     it('passes the stored run of the present brief, and names its known miss', () => {
         const { status, stdout } = run('--stored');
 
-        expect(stdout).toContain('Reviewer: reviewer-brief-8\nFalse passes: 0 of 5');
+        expect(stdout).toContain('Reviewer: reviewer-brief-9\nFalse passes: 0 of 6');
         expect(stdout).toContain('Known misses, which a person accepted: 1\n  panel-ambiguity');
         expect(status).toBe(0);
     });

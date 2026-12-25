@@ -104,9 +104,9 @@ test('a text of spaces only is a problem', () => {
 });
 
 test('a list that is a string is a problem', () => {
-    const review = { ...VALID, secondReadWords: 'the training cutoff' };
+    const review = { ...VALID, decisiveClues: 'the training cutoff' };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), ['review.secondReadWords is string, not array']);
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review.decisiveClues is string, not array']);
 });
 
 test('a finding with no recommendation and an unknown category is two problems', () => {
@@ -451,15 +451,49 @@ test('the brief shows each field of the schema, and states the rule for resolved
     const example = JSON.parse(brief.split('```json\n').at(-1).split('\n```')[0]);
 
     assert.deepEqual(Object.keys(example), Object.keys(REVIEW_SCHEMA.properties));
-    assert.equal(example.promptVersion, 'reviewer-brief-8');
+    assert.equal(example.promptVersion, 'reviewer-brief-9');
     assert.match(brief, /- each other reading, also when the text removes it\./);
     assert.match(brief, /- a comparing word with `isStated` `false` and `changesAnswer` `true`\./);
 });
 
 test('a review of an older brief does not pass as a present review', () => {
-    const review = { ...VALID, promptVersion: 'reviewer-brief-7' };
+    const review = { ...VALID, promptVersion: 'reviewer-brief-8' };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), ["review.promptVersion is 'reviewer-brief-7', not one of 'reviewer-brief-8'"]);
+    assert.deepEqual(reviewProblems(review, QUESTION), ["review.promptVersion is 'reviewer-brief-8', not one of 'reviewer-brief-9'"]);
+});
+
+const LONG = { ...QUESTION, setup: "Your test passes alone. A tool called `runner` found 76 failures.", answers: [{ label: 'A', text: 'The laptop of the builder' }] };
+
+test('a quote that the question has is valid, also with other marks and no last period', () => {
+    const review = { ...VALID, removableSentences: [{ quote: 'A tool called runner found 76 failures', reason: 'No answer uses it.' }], unclearPhrases: [{ quote: 'the laptop of the builder', developerSays: "the developer's laptop" }] };
+
+    assert.deepEqual(reviewProblems(review, LONG), []);
+});
+
+test('a quote that the question does not have is a problem', () => {
+    const review = { ...VALID, removableSentences: [{ quote: 'A tool found 80 failures.', reason: 'No answer uses it.' }], unclearPhrases: [{ quote: 'draw by lot', developerSays: 'randomly sample' }] };
+
+    assert.deepEqual(reviewProblems(review, LONG), [
+        "review.removableSentences quotes 'A tool found 80 failures.', and the question does not say it",
+        "review.unclearPhrases quotes 'draw by lot', and the question does not say it",
+    ]);
+});
+
+test('a keep verdict on a question whose answer no developer finds is a problem', () => {
+    assert.deepEqual(reviewProblems({ ...VALID, developerFindsAnswer: false }, QUESTION), ['review.verdict is keep, and a developer does not find the answer']);
+});
+
+test('an easy question, a high reading effort and an answer that an outsider finds can be kept', () => {
+    const review = { ...VALID, difficulty: 'Beginner', readingEffort: 'high', outsiderFindsAnswer: true };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), []);
+});
+
+test('an unknown difficulty and an unknown reading effort are problems', () => {
+    assert.deepEqual(reviewProblems({ ...VALID, difficulty: 'senior', readingEffort: 'long' }, QUESTION), [
+        "review.difficulty is 'senior', not one of 'Beginner', 'Intermediate', 'Advanced', 'Expert'",
+        "review.readingEffort is 'long', not one of 'low', 'medium', 'high'",
+    ]);
 });
 
 test('a review that is null is a problem', () => {

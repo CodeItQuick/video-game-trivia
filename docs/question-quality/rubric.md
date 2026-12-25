@@ -1,8 +1,9 @@
 # The scoring rubric
 
-Version: `rubric-2`. A reviewed question gets a score from 0 to 100 on this page.
+Version: `rubric-3`. A reviewed question gets a score from 0 to 100 on this page.
 QUIZ-1232 wrote version 1 on 2026-12-23. Version 2, of QUIZ-1325, takes no points for a sound
-deduction, and it blocks a hidden study result and a giveaway. [rubric.json](rubric.json) holds the version, the
+deduction, and it blocks a hidden study result and a giveaway. Version 3, of QUIZ-1342, counts a sentence to remove and an
+unnatural phrase as a defect of clarity. The points stay the same. [rubric.json](rubric.json) holds the version, the
 points and the part of the points that a defect keeps. If you change one of them, or
 a definition below, give both files a new version.
 
@@ -28,12 +29,14 @@ The score lists the reason of each finding.
   for them.
 - Reasoning from the stated facts, relevant knowledge and elimination on substance take no
   points. An easy question can have 100 points.
+- The difficulty, the reading effort and a difference from the tier take no points. They are judgments
+  that the author reads. Only a finding of the reviewer takes points.
 - A question with no evidence scope review gets no points for "Evidence alignment",
   and the score says so. Its highest score is 85.
 
 ```
 R=.claude/skills/reviewing-question-clarity/scripts
-node $R/score-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+node $R/score-reviews.mjs docs/question-quality/reviews/<area>-questions/<batch>
 node $R/score-reviews.mjs --compare <folder before> <folder after>
 ```
 
@@ -58,8 +61,12 @@ A score compares two questions. It does not decide a conflict between two rules.
 |---|---|
 | 90 to 100 | `keep` |
 | 80 to 89 | `keep`, with small improvements |
-| 70 to 79 | `reword` |
+| 70 to 79, or a `blocker` or `major` finding on question clarity | `reword` |
 | Below 70 | `replace`: a large revision or a new question |
+
+A question with one `major` finding on its words or on extra text keeps 88 points, and it is still hard to
+read. So such a finding gives `reword`, also at 88 points. The user decided this on 2026-12-25 (QUIZ-1342).
+A verdict from before that date stays valid while the question stays the same.
 
 A question with 92 points and two correct answers is not a good question. So a confirmed
 critical defect overrides the score. The verdict is then `reword` or `replace`, also at 100
@@ -76,8 +83,8 @@ points.
 | Evidence that contradicts the key: `replace` | The evidence scope review: the direction is different |
 | A material misstatement of the research | The evidence scope review: another aspect does not match, or a material overstatement |
 | Numeric ranges that overlap | Rule QQ002 |
-| An explanation that contradicts the key | The explanation review |
-| A premise that the question does not disclose | The explanation review: the explanation adds it |
+| An explanation that contradicts the key, or that belongs to other words | The explanation review |
+| A premise that the question does not disclose | The explanation review: the explanation adds it, or it invents a cause |
 | An objective that is not the written one | The comparison of the objectives |
 
 A result that decides something at work is still a hidden result when the question does not give
@@ -93,15 +100,16 @@ or an investigation has no verdict until it is there.
 
 ## Question clarity: 20 points
 
-A player understands the setup, the question and each answer on the first read, and
-no sentence is there without a use.
+A player understands the setup, the question and each answer on the first read. Each sentence
+changes the reasoning, and each phrase is one that a developer says. An established technical term is not a
+defect, and a long text is not one when each fact is necessary.
 
 - **Poor:** "What happens to stability across rephrased questions?" Nothing says what
   is stable, so the player reads it twice.
 - **Acceptable:** "Your prompt budget is fixed. What do you cut first?" The player
   understands it, but "budget" can be a number of tokens or a cost.
-- **Excellent:** "You ask a model the same question in five wordings. How often do its
-  answers agree?"
+- **Excellent:** "You ask a model the same question in five wordings, and it gives three
+  different answers. What does this show about one answer of the model?"
 
 ## Sufficient context: 15 points
 

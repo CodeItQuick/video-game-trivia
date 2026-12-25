@@ -1,0 +1,58 @@
+{
+  "questionKey": "8Yx+yCx5Dpo0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three missing months get estimated values, and then a centered three-month average runs over the series. Which averaged points include at least one estimated value?",
+  "inferredObjective": "The player can trace how estimated input values spread through a smoothing step into neighboring outputs.",
+  "inferredConcept": "A windowed transformation spreads each uncertain input to every output whose window covers it.",
+  "givenInformation": [
+    "The code fills each month with no count with a guess",
+    "After that, each point is the average of the month before, the month itself and the month after",
+    "The counts of May, June and July are missing",
+    "All other months have real counts"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The window of April includes May, and the window of August includes July. The windows of March and September include real counts only, so the affected points are April to August.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "the code puts a guess into each month with no count",
+    "the month before, the month itself and the month after",
+    "The door counter was broken in May, June and July"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The average runs on the filled values, after the guesses are in place.", "kind": "stated", "changesAnswer": true, "resolvedBy": "First, the code puts a guess into each month with no count. Then each point" },
+    { "text": "A broken counter gives no count for the month.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which months had their own count replaced by a guess, before the average.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for \"points of the archive chart\", and \"each point of the chart becomes the average of three months\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only these three months have no real count, so only they were guessed.", "assumptions": ["A point shows only the value of its own month"], "contradictsScenario": true, "standing": "wrong", "reason": "Each point also uses both neighbors, so April and August take in a guess.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The window reaches one month in each direction, so the gap grows by one month at each end.", "assumptions": ["The average uses the filled values"], "contradictsScenario": false, "standing": "defensible", "reason": "A check of each window from March to September confirms exactly these five points.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Smoothing mixes the values, so a guess can influence the whole curve.", "assumptions": ["The smoothing uses the whole year for each point"], "contradictsScenario": true, "standing": "wrong", "reason": "The window has three months only, so February, for example, uses only real counts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An average often looks back, so the guess of July still reaches August.", "assumptions": ["The window contains only the present month and earlier ones"], "contradictsScenario": true, "standing": "wrong", "reason": "The window also contains the month after, so April includes the guess of May.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The page does not mention a guess.", "reason": "The affected points follow from the two steps and the broken months only." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The page does not mention a guess.\" shows why the matter is important, but no step to the answer uses it.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

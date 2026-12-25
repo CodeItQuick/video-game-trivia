@@ -31,6 +31,18 @@ function playedSession(questionerType) {
     return session;
 }
 
+/**
+A sitting on one bank, as `/api/` starts it, with no question asked yet.
+*/
+function sessionOfAPlannedMix() {
+    const questioner = QuestionerFactory.create('developer');
+    questioner.drawPlannedMix();
+    const store = new SessionStore({ logger: silent });
+    const session = store.create('id', 'developer', questioner);
+    session.game.add('Evan');
+    return session;
+}
+
 describe('session codec', () => {
     it('restores the player, the score and the recorded attempts', () => {
         const session = playedSession('developer');
@@ -89,6 +101,32 @@ describe('session codec', () => {
         const restoredNext = restored.game.askQuestion()[1][0];
         const originalNext = session.game.askQuestion()[1][0];
         expect(restoredNext).toBe(originalNext);
+    });
+
+    // QUIZ-1350. With the draw at 0 a sitting asks the junior questions of the mix first.
+    it('keeps the part of the difficulty mix that is left', () => {
+        const session = sessionOfAPlannedMix();
+        session.game.askQuestion();
+        session.game.askQuestion();
+
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
+
+        restored.game.askQuestion();
+        const category = restored.game.getCurrentCategory();
+        expect(category).toBe('medium');
+    });
+
+    it('continues a sitting that was stored before the mix existed', () => {
+        const session = sessionOfAPlannedMix();
+        delete session.game.questioner.slotsLeft;
+
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
+
+        restored.game.askQuestion();
+        const category = restored.game.getCurrentCategory();
+        expect(category).toBe('easy');
     });
 });
 

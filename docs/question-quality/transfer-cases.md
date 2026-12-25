@@ -1,6 +1,6 @@
 # The transfer cases
 
-13 questions with a fixed expected outcome. They show if a reviewer passes a sound deduction and blocks a
+14 questions with a fixed expected outcome. They show if a reviewer passes a sound deduction and blocks a
 question whose key needs a hidden study result. QUIZ-1328 made them on 2026-12-25 for E105. They are a separate
 group. They change nothing in the [regression set](regression-set.md) or its baseline.
 
@@ -10,7 +10,7 @@ group. They change nothing in the [regression set](regression-set.md) or its bas
 | `fixtures/transfer-expected.json` | The expected outcome and the reason of each case, and the ten questions of the observed run |
 
 An agent wrote the expected outcomes and the reasons before any reviewer ran on the first 12 cases. The user
-decided the outcome of `panel-ambiguity` on 2026-12-25, and has not accepted the others yet. Each outcome holds a hash of the words that it judges, with the setup. The command stops if
+decided the outcomes of `panel-ambiguity` and `incidental-numbers` on 2026-12-25, and has not accepted the others yet. Each outcome holds a hash of the words that it judges, with the setup. The command stops if
 the words change. A new outcome then needs a new reason.
 
 ## How to measure a reviewer
@@ -55,7 +55,7 @@ and it does not fail the command. Only a person accepts one.
 
 ## The stored run
 
-`docs/question-quality/transfer-run/` holds run 7 of [the results](#the-runs). `npm run questions:check` compares
+`docs/question-quality/transfer-run/` holds set 1 of run 11 and set 2 of run 12 of [the results](#the-runs). `npm run questions:check` compares
 it with the expected outcomes through `compare-transfer-cases.mjs --stored`. It fails when an outcome is wrong, and when
 the run is of an older brief. After a change of the brief, do a new run and copy its two folders there.
 
@@ -68,7 +68,7 @@ the run is of an older brief. After a change of the brief, do a new run and copy
 | `cache-without-limit` | 1 | Variant of `cache-saturation` | Block | `sufficient-information` |
 | `screenshot-ranking` | 1 | `mid.ts#7` | Block | `sufficient-information` |
 | `student-forecast` | 1 | `staff.ts#69` | Pass | |
-| `incidental-numbers` | 1 | Written | Pass | |
+| `incidental-numbers` | 1 | Written | Block | `brevity` |
 | `panel-repair` | 1 | Variant of `panel-ambiguity` | Pass | |
 | `style-giveaway` | 2 | Variant of `ticket-demo` | Block | `guess-resistance` |
 | `cache-saturation` | 2 | `mid.ts#6` | Pass | |
@@ -76,8 +76,9 @@ the run is of an older brief. After a change of the brief, do a new run and copy
 | `panel-ambiguity` | 2 | `staff.ts#54` | Block | `one-defensible-answer` |
 | `student-comparison` | 2 | `mid.ts#48` | Pass | |
 | `numbers-without-deciding-fact` | 2 | Written | Block | `sufficient-information` |
+| `incidental-numbers-repair` | 2 | Variant of `incidental-numbers` | Pass | |
 
-For each block except `style-giveaway`, the comparison accepts `sufficient-information` and
+For each block except `style-giveaway` and `incidental-numbers`, the comparison accepts `sufficient-information` and
 `one-defensible-answer`. An absent fact often leaves two answers, so a reviewer can name either one.
 
 A case and its variant are in different sets. A reviewer that reads both sees which fact changed.
@@ -91,8 +92,8 @@ first when a result surprises you.
 
 ## The runs
 
-Fresh agents did each run, one for each set, with other answer positions in each run. All used
-`reviewer-brief-8`, on 2026-12-25. Each case that is not in the table had the expected result.
+Fresh agents did each run, one for each set, on 2026-12-25. Runs 1 to 7 used `reviewer-brief-8`, with other answer
+positions in each run. Runs 8 to 13 used `reviewer-brief-9`, and runs 8 to 12 have the same answer positions. Each case that is not in the table had the expected result.
 
 | Run | Reviewed | As expected | Misses |
 |---|---|---|---|
@@ -101,6 +102,10 @@ Fresh agents did each run, one for each set, with other answer positions in each
 | 3 | 12 cases | 10 | The two of run 1 |
 | 4 and 5 | Set 1, with the new words of `incidental-numbers` | 6 of 6, two times | |
 | 6 and 7 | 13 cases, with `panel-repair` | 12, two times | `panel-ambiguity`: `keep`, no serious finding |
+| 8 | 13 cases | 10 | `panel-ambiguity`: `keep`. `incidental-numbers`: `reword`, major `brevity`. `student-forecast`: `reword`, major `comprehension` |
+| 9 | 13 cases | 11 | `cache-without-limit`: `keep`. `incidental-numbers`: `reword`, major `brevity`. `panel-ambiguity` is blocked, for `comprehension` |
+| 10 and 11 | Set 1 | 6 of 7, two times | `incidental-numbers`: `reword`, major `brevity` |
+| 12 and 13 | Set 2, with `incidental-numbers-repair` | 6 of 7, two times | `panel-ambiguity`: `keep`, no serious finding |
 
 **`panel-ambiguity` is a known miss.** The setup never says what the analysts do outside the tool, and the key comes
 from two studies that watched analysts. Each reviewer gave the answer from normal work knowledge, which E105 permits,
@@ -109,10 +114,15 @@ from the stated facts in both runs. It is the one case with a `knownMiss`.
 
 **`incidental-numbers` had weak wrong answers.** "Run the tests again" and "restart at night" clearly left the problem
 unsolved, and three runs rejected the question for that. QUIZ-1334 replaced them with a database file and a backup folder
-in the app. The irrelevant numbers stay, and each reviewer called them a minor finding.
+in the app. The irrelevant numbers stay, and each reviewer of version 8 called them a minor finding.
 
-**`cache-without-limit` was missed one time in seven.** That reviewer saw that the limit is absent, and called it minor.
-The brief did not change for one miss.
+**`incidental-numbers` must now be blocked.** Version 9 rejected it in 4 of 4 runs, each time for the study counts at the
+start. E105 expected a pass. Criterion 8.2 of E106 leaves study sizes out of a setup unless the answer needs them. The user
+decided on 2026-12-25 that E106 wins here. `incidental-numbers-repair` has no study counts, and it passed in both runs.
+
+**`cache-without-limit` was missed one time in each version.** The reviewer of version 8 saw that the limit is absent, and
+called it minor. Version 9 missed it in 1 of 4 runs, and it rejected `student-forecast` in 1 of 4. The brief did not change
+for one miss.
 
 ## The ten questions of the observed run
 
@@ -130,5 +140,5 @@ Two facts differ from the words of E105:
   second one is the case `student-comparison`, and it is not one of the six.
 - E105 speaks of a screenshot, and `mid.ts#7` says "picture".
 
-**Limit:** 13 cases are too few for a rate. Use the names of the cases, and do two runs or more before you compare
+**Limit:** 14 cases are too few for a rate. Use the names of the cases, and do two runs or more before you compare
 two versions of a reviewer.

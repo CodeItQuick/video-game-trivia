@@ -563,6 +563,25 @@ const transferQuestions = [
             "Checking Unread Code",
             "Intermediate Tables"
         ]
+    },
+    {
+        "case": "incidental-numbers-repair",
+        "set": 2,
+        "origin": "variant",
+        "variantOf": "incidental-numbers",
+        "id": "Hi41tXcqV8Dg-2",
+        "questionKey": "Hi41tXcqV8Dg-2",
+        "version": "Hi41tXcqV8Dg",
+        "setup": "An AI model built your web app, and the app passes its 45 tests. It saves each customer order in a file next to its code. The hosting service deletes all files of the app at each restart and installs the code again.",
+        "question": "What do you change before customers use the app?",
+        "a": "Save the orders in a database file next to the code",
+        "b": "Copy the order files each hour to a backup folder in the app",
+        "c": "Save the orders in a database on a different server",
+        "e": "Save each order in two files next to the code",
+        "mmr": 100,
+        "tags": [
+            "Prototype to Production"
+        ]
     }
 ];
 

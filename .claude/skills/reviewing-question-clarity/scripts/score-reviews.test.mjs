@@ -14,7 +14,7 @@ const COMPARE = fileURLToPath(new URL('./compare-reviews.mjs', import.meta.url))
 const RUBRIC = JSON.parse(readFileSync(new URL('../../../../docs/question-quality/rubric.json', import.meta.url), 'utf8'));
 const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [] };
 const PASSES = { questionKey: 'one', passes: true, flags: [], overstated: [], notes: [] };
-const finding = (category, severity, explanation = 'It is wrong.') => ({ part: 'setup', category, severity, explanation, recommendation: '' });
+const finding = (category, severity, explanation = 'It is wrong.') => ({ part: 'setup', category, severity, explanation, recommendation: 'Name it.' });
 const score = (review = {}, { row = {}, scope = PASSES } = {}) => scoreOf({ row: { ...ROW, ...row }, review: { ...VALID, ...review }, correct: 'D', scope }, RUBRIC);
 const lost = ({ dimensions }) => dimensions.filter(one => one.points < one.of).map(one => [one.name, one.points, one.reasons]);
 
@@ -22,7 +22,7 @@ test('a question with no finding gets 100, with the version of the rubric', () =
     const result = score();
 
     assert.equal(result.score, 100);
-    assert.equal(result.rubricVersion, 'rubric-2');
+    assert.equal(result.rubricVersion, 'rubric-3');
     assert.deepEqual(lost(result), []);
 });
 
@@ -31,8 +31,8 @@ test('each lost point has the reason of its finding', () => {
 
     assert.equal(result.score, 90);
     assert.deepEqual(lost(result), [
-        ['Question clarity', 16, ['minor: setup: A term is hard.']],
-        ['Distractor quality', 4, ['major: setup: Nobody picks two of them.']],
+        ['Question clarity', 16, ['minor: setup: A term is hard. Fix: Name it.']],
+        ['Distractor quality', 4, ['major: setup: Nobody picks two of them. Fix: Name it.']],
     ]);
 });
 
@@ -40,7 +40,7 @@ test('the worst finding of a dimension takes its points one time, and each reaso
     const result = score({ findings: [finding('comprehension', 'minor', 'First.'), finding('brevity', 'major', 'Second.')] });
 
     assert.equal(result.score, 88);
-    assert.deepEqual(lost(result), [['Question clarity', 8, ['minor: setup: First.', 'major: setup: Second.']]]);
+    assert.deepEqual(lost(result), [['Question clarity', 8, ['minor: setup: First. Fix: Name it.', 'major: setup: Second. Fix: Name it.']]]);
 });
 
 test('an answer that is not the key takes each point for one defensible answer', () => {
@@ -106,7 +106,7 @@ test('the rubric fails when a category of a review has no dimension', () => {
     assert.deepEqual(rubricProblems({ ...RUBRIC, dimensions }), ["the category 'brevity' is not in exactly one dimension"]);
 });
 
-const recordOf = (scores, fields = {}) => ({ rubricVersion: 'rubric-2', promptVersion: 'reviewer-brief-8', scores, ...fields });
+const recordOf = (scores, fields = {}) => ({ rubricVersion: 'rubric-3', promptVersion: 'reviewer-brief-9', scores, ...fields });
 
 test('a comparison leaves out a dimension that one side did not measure', () => {
     const then = scoreOf({ row: ROW, review: { ...VALID, findings: [finding('comprehension', 'major')] }, correct: 'D', scope: undefined }, RUBRIC);
@@ -119,7 +119,7 @@ test('a comparison leaves out a dimension that one side did not measure', () => 
 test('a comparison of two rubric versions is refused', () => {
     const { problems, changes } = compareScores(recordOf([score()], { rubricVersion: 'rubric-0' }), recordOf([score()]));
 
-    assert.deepEqual(problems, ['the rubricVersion differs: rubric-0 and rubric-2. Score both again with one version.']);
+    assert.deepEqual(problems, ['the rubricVersion differs: rubric-0 and rubric-3. Score both again with one version.']);
     assert.equal(changes, undefined);
 });
 

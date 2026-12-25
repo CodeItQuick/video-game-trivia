@@ -17,6 +17,7 @@ describe('gateFindings', () => {
         ['an approval of an older rubric', { ...approved, rubricVersion: 'rubric-1' }, ['QQ035']],
         ['a review that waits', { ...approved, status: 'pending', why: 'a reason' }, ['QQ035']],
         ['a recall question that needs a revision', { ...approved, status: 'revision', why: 'a reason' }, ['QQ036']],
+        ['a rejection by an older brief', { ...approved, status: 'revision', why: 'a reason', promptVersion: 'brief-1' }, ['QQ035']],
         ['a question for a person', { ...approved, status: 'person', why: 'a reason' }, ['QQ036']],
     ])('gives the rules of %s', (_, status, rules) => {
         expect(rulesOf(status)).toEqual(rules);

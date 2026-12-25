@@ -1,0 +1,74 @@
+{
+  "questionKey": "MaL/VYNAfyng",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Eight mock screens went fast, and four like them remain. Two integrations and the deployment are untested. The customer needs dates tomorrow, takes one per part, and charges for lateness. What do you commit to?",
+  "inferredObjective": "The player can commit to a date only for work with a known pace, and can hold back the date for untested work until a trial.",
+  "inferredConcept": "An estimate is valid only for work that resembles the work it was measured on, so uncertain work needs a spike before a commitment.",
+  "givenInformation": [
+    "Eight screens took one day each, with invented data",
+    "Four similar screens remain",
+    "Two external links and the release remain, and nobody has tried them",
+    "The shop starts to plan with the dates tomorrow",
+    "The shop accepts a separate date for each part",
+    "Each late part costs you money"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The four screens have a measured pace, so a date for them is safe and gives the shop something to plan with tomorrow. The untested parts have no basis for a date, and a late part costs money.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Four similar screens are left",
+    "Nobody has tried these three",
+    "Tomorrow, the shop starts to plan with your dates",
+    "It accepts a separate date for each part, and you pay for each late part"
+  ],
+  "assumedKnowledge": [
+    "The pace of mock screens does not predict the pace of integrations and deployment"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The shop can use a partial set of dates tomorrow.", "kind": "stated", "changesAnswer": true, "resolvedBy": "It accepts a separate date for each part" },
+    { "text": "The remaining screens take about as long as the first eight.", "kind": "stated", "changesAnswer": true, "resolvedBy": "Four similar screens are left" },
+    { "text": "Integrations and a first deployment have a much wider range of effort than one more screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The shop needs one complete date, and it can wait for the result of a trial.", "answer": "A", "removedByText": true, "resolvedBy": "Tomorrow, the shop starts to plan with your dates. It accepts a separate date for each part" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One date after a trial is the most reliable commitment, because no part of it is a guess.", "assumptions": ["The shop can wait for its first date"], "contradictsScenario": true, "standing": "wrong", "reason": "The shop plans tomorrow and would have no date at all, although the screens can have one now.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It gives a safe date where evidence exists and delays the rest until evidence exists.", "assumptions": ["Separate dates are acceptable"], "contradictsScenario": false, "standing": "defensible", "reason": "It serves the planning of tomorrow and avoids a payment for a guessed date. The text allows separate dates.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Eight screens in eight days is a real measured pace, and it gives the shop one simple date.", "assumptions": ["Links and a release take as long as a screen"], "contradictsScenario": true, "standing": "wrong", "reason": "The pace comes from screens with invented data, and nobody has tried the other three parts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Twice the time is a common buffer for unknown work, and the shop gets its date tomorrow.", "assumptions": ["A factor of two covers the untested parts"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing supports the factor, and each late part costs money. Separate dates avoid that risk at no cost.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In interviews, product teams named such links and releases as the main obstacle after a first version.", "reason": "\"Nobody has tried these three\" already shows that these parts have no reliable date." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Links to the parts supplier and to the bank", "developerSays": "Integrations with the parts supplier and the bank" },
+    { "quote": "the release on the servers of the shop", "developerSays": "the deployment to the shop's servers" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Links to the parts supplier and to the bank\" stands in place of \"integrations\", a term that the text never gives. A developer first thinks of hyperlinks, which are trivial work, and must read the part again to see the risk.",
+      "recommendation": "Write \"The integrations with the parts supplier and the bank, and the deployment to the shop's servers, are also left\". Use \"integrations\" in answer A too."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"In interviews, product teams named such links and releases as the main obstacle after a first version.\" is a study result about the decision itself. The player weighs it beside \"Nobody has tried these three\", which already decides the point.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "reword"
+}

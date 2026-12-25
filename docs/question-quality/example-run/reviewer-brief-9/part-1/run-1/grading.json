@@ -1,0 +1,326 @@
+[
+  {
+    "position": 1,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The 76 deadlocks, the 46 fixes and the two public vulnerabilities change no step of the reasoning. The interrupt handler, the spinlock and the local user are enough for the answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "major",
+        "explanation": "\"A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities.\" is a study result beside the facts of the driver. The player must weigh if two public vulnerabilities out of 76 speak for or against a security impact, and then drop the counts."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"two got an ID as public vulnerabilities\" describes a CVE and never uses the term, so a developer must translate it."
+      }
+    ]
+  },
+  {
+    "position": 2,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 160 words. The sentence about the interviews with product teams, and the detail \"one each day, with invented data\", change no step of the reasoning. The player reads a story about a repair shop to reach one idea: do not promise a date for work that nobody tried."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Links to the parts supplier and to the bank\" stands in place of \"integrations\", a term that the text never gives. A developer first thinks of hyperlinks, which are trivial work, and must read the part again to see the risk."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "major",
+        "explanation": "\"In interviews, product teams named such links and releases as the main obstacle after a first version.\" is a study result about the decision itself. The player weighs it beside \"Nobody has tried these three\", which already decides the point."
+      }
+    ]
+  },
+  {
+    "position": 3,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Let the newest intern decide the entire roadmap for the year\" and \"Create rigid multi-year plans and never deviate from them\" are absurd or extreme. Nobody at work chooses them, so the player removes them with no knowledge."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Answer D, \"Let the newest intern decide the entire roadmap for the year\", is a joke. Answer A, \"Create rigid multi-year plans and never deviate from them\", is a plan that nobody defends in these words. Only answer B can attract a player."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "The form shows answer C. The other three carry extreme words: \"rigid\" and \"never\", \"no further\", and \"newest intern\" with \"entire\". Only C is moderate and has positive words such as \"business outcomes\" and \"flexibility\"."
+      }
+    ]
+  },
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "\"After an incident\" and \"Never at all\" are both defensible, because many teams never add the constraint. The text gives no fact that decides between the two."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "one-defensible-answer",
+        "severity": "blocker",
+        "explanation": "\"When do such missing constraints usually get added?\" has no answer that the facts support. \"After an incident\" and \"Never at all\" both describe real teams, and the setup reports no incident and no later change."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "blocker",
+        "explanation": "\"usually\" asks for a frequency across teams. The text gives no data, and a developer knows only the cases of the own teams."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "major",
+        "explanation": "The player learns when other teams act, and no decision about this schema depends on it. The useful topic, a rule in code against a rule in the database, is only in the setup."
+      }
+    ]
+  },
+  {
+    "position": 5,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"The laptop of the builder\", \"the laptop of the colleague\" and \"brought color-kit along\" are not the words of a developer. A developer says \"the developer's laptop\" and \"a transitive dependency\". The reader must translate the text back."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"The app starts on the laptop of the builder.\" does not help with the question about the install. The player drops it at once."
+      }
+    ]
+  },
+  {
+    "position": 6,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The text describes a three-month average in 80 words of prose. The player rebuilds the calculation and counts months. The answer needs careful reading and no software knowledge, and the question is in the staff file."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"The page does not mention a guess.\" shows why the matter is important, but no step to the answer uses it."
+      }
+    ]
+  },
+  {
+    "position": 7,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 148 words. The wool trade, the count of 30 cards and the purchase of tomorrow only decorate one idea: correct the output of a step before the next step uses it. The same decision fits in half the words."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"What do you request next\" does not say who receives the request. The setup says \"You build an app\" and names no AI tool, so the player infers it from the word \"prompts\"."
+      }
+    ]
+  },
+  {
+    "position": 8,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer C",
+        "category": "distractor-quality",
+        "severity": "minor",
+        "explanation": "\"They pause the collector\" does not explain the effect even if it is true, because a paused garbage collector does not slow a compare-and-swap. Answers B and D still explain a delay."
+      }
+    ]
+  },
+  {
+    "position": 9,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "The question asks for a difference. Answers A and D describe both strategies, but answers B and C describe only pessimistic locking, so they do not state a difference."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"Such benchmarks show little memorization.\" repeats what follows from \"only text published after the training cutoff of the model\". The answer does not need it."
+      }
+    ]
+  },
+  {
+    "position": 11,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"A saga compensates to undo\" is a clipped phrase with no object, so it does not say what the saga undoes."
+      }
+    ]
+  },
+  {
+    "position": 12,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The 2024 audit, the name of ChatGPT and the 4 percent change no step of the reasoning. The two scores and the wrong labels are enough to choose the questions to check."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "major",
+        "explanation": "The sentence \"A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent.\" puts a study result beside the scores 83 and 81. The player compares 4 percent with the lead of 2 points before finding out that the answer does not use it."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer A",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"for these members both names give one order\" is stiff. \"both names\" and \"one order\" need a second look before the meaning is clear."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"The club says that this page is right.\" and \"The club says that this page is wrong.\" say the same as the question, which names the right order and the wrong order again."
+      }
+    ]
+  },
+  {
+    "position": 14,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"She draws 200 of the code chats by lot\" is not the way a developer talks. A developer says \"she randomly samples 200 chats\". The reader stops at the phrase, and it occurs in the setup and in an answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The text never gives the usual term \"random sample\". It uses \"by lot\" two times in the setup, and the answers continue with \"the lot picks the chats\" and \"a larger draw\". A developer must translate each one to see that the question is about sampling."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"The organizer wants the next feature of the tool to suit everybody.\" is only a motive, and the prediction does not need it."
+      }
+    ]
+  },
+  {
+    "position": 15,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer D",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"moved from the dependencies to the dev dependencies\" does not say whose dependencies. In the app it contradicts the setup. In `chart-kit` it is a real cause of this failure, because dev dependencies of a package are not installed for its users. A player who knows this reads the answer twice and can defend it."
+      }
+    ]
+  },
+  {
+    "position": 16,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "Four requests, two error texts and a colleague hide one simple fact: the fourth request adds no new information. The player must read the order of events twice. The effort goes into the story and not into a technical decision."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The player must put four requests, three failed repairs and one error in order from prose, and go back to see which request first had the error. Stiff phrases add to this: \"error text\" comes back three times, and \"Two repairs by the AI fail.\" stands for two failed fixes. An outsider also finds the answer, so the reading is most of the difficulty."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"a repeat\" has no definition, and the everyday meaning, the same goal again, first points to answer D. The clause \"when the third request was not one\" corrects this only at the end."
+      }
+    ]
+  }
+]

@@ -88,7 +88,7 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
     // thirteen branch questioners through this function, and those must keep
     // the climb: `RoleTrackQuestioner` drives them through `resumeAt`, which a
-    // random draw ignores. QUIZ-153 turns the random draw on in `app.js`, where
+    // random draw ignores. QUIZ-153 turns the planned mix on in `app.js`, where
     // the two formats actually part.
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }

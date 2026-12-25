@@ -1,0 +1,54 @@
+{
+  "questionKey": "i0YxAFAh2816",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Under heavy contention on one atomic variable, why does a CAS that fails still cost time for the threads whose CAS succeeds?",
+  "inferredObjective": "The player can explain that failed CAS attempts still cause cache coherence traffic between cores.",
+  "inferredConcept": "Lock-free contention still competes for a shared hardware resource, so wasted attempts cost everyone time.",
+  "givenInformation": [
+    "Many threads retry compare-and-swap on the same AtomicReference",
+    "Most attempts fail"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each attempt, also a failed one, requests the cache line of the variable from other cores. That traffic delays the attempts that can succeed.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "retry compare-and-swap on one hot AtomicReference"
+  ],
+  "assumedKnowledge": [
+    "A CAS needs exclusive access to the cache line on common processors, also when the comparison fails",
+    "Cores exchange cache lines over a shared interconnect",
+    "Compare-and-swap is lock-free"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The threads run on several cores that share a coherent memory system.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed CAS still causes coherence traffic.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The cache line moves between the cores for each attempt, and the failed attempts add traffic without progress.", "assumptions": ["The threads run on different cores"], "contradictsScenario": false, "standing": "defensible", "reason": "This is the known hardware cost of CAS contention, and it applies to failed attempts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "On x86, the instruction has a lock prefix, and the core keeps the cache line for the short time of the operation.", "assumptions": ["The word lock means the hardware hold on a cache line"], "contradictsScenario": false, "standing": "wrong", "reason": "To a Java developer, a lock is a monitor or a Lock object. A CAS takes none, and a thread that failed holds nothing while it retries.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Retry loops can create new objects for each attempt, so the garbage collector is involved.", "assumptions": ["The attempts stop the collector"], "contradictsScenario": false, "standing": "wrong", "reason": "A CAS does not pause the collector, and a paused collector does not slow another CAS.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Atomic operations have memory ordering effects, and people speak of a flush for those.", "assumptions": ["The flush reaches storage"], "contradictsScenario": true, "standing": "wrong", "reason": "An AtomicReference is in memory, and its ordering effects never write to a disk.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"They pause the collector\" does not explain the effect even if it is true, because a paused garbage collector does not slow a compare-and-swap. Answers B and D still explain a delay.",
+      "recommendation": "Change answer C to an effect that delays threads, such as \"They trigger garbage collection\"."
+    }
+  ],
+  "verdict": "keep"
+}

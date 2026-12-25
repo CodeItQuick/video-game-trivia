@@ -1,0 +1,48 @@
+{
+  "questionKey": "wZg7u+Mb0S/r",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Prompt caching works on an identical start of the prompt, but the prompt begins with a value that changes. What makes the cache pay off reliably?",
+  "inferredObjective": "The player can order the parts of a prompt so that the cached prefix stays the same between requests.",
+  "inferredConcept": "Prefix caching needs stable content first and variable content last",
+  "givenInformation": ["The cache reuses work for an identical prompt prefix", "The system prompt starts with the current timestamp"],
+  "selectedAnswer": "C",
+  "selectedReason": "The timestamp changes the first tokens of each request, so no prefix matches. With the timestamp at the end, the long stable part becomes a common prefix.",
+  "confidence": 0.98,
+  "decisiveClues": ["reuses work for an identical prompt prefix", "Your system prompt starts with the current timestamp."],
+  "assumedKnowledge": ["One changed token early in the prompt invalidates the cache for all that follows"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The cache matches only an identical prefix.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The timestamp differs between requests.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The stable part is long enough for the provider to cache it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Load on several models avoids rate limits, so the traffic is steadier.", "assumptions": ["The models share one cache"], "contradictsScenario": true, "standing": "wrong", "reason": "Each model has its own cache, so the spread lowers the hits.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A shorter prompt costs less on every request, with no dependence on cache hits.", "assumptions": ["The instructions can shrink with no loss of quality"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives up the caching that the team turned on, and the cached price of a stable prompt is the saving in question.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The stable text becomes the prefix, so each request can hit the cache.", "assumptions": ["The rest of the system prompt is stable"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one thing in the setup that breaks the identical prefix.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More cached content means more tokens at the low price.", "assumptions": ["The whole context repeats between requests"], "contradictsScenario": true, "standing": "wrong", "reason": "The timestamp still changes the start, so nothing after it matches. Tool results also vary and cause cache writes with no later reads.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more consistent", "decidedBy": "How regularly requests hit the cache, compared with the present prompt", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"so that it is never cached\" states a goal opposite to the caching of the setup, so the answer partly rejects itself.",
+      "recommendation": "Delete \"so that it is never cached\" and write \"Shorten the system prompt but keep the timestamp first\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -10,9 +10,10 @@
 // A blind reviewer must not see a key. So `blind` never shares a prompt with another kind.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { tierOf } from '../../../../server/src/domain/dist/question-intent.js';
 
 const REFERENCES = fileURLToPath(new URL('../references/', import.meta.url));
 const TYPES = fileURLToPath(new URL('../../sharpening-quiz-questions/references/assessment-types.md', import.meta.url));
@@ -69,6 +70,14 @@ export function batchPrompt(parts, folder) {
     return `${INTRODUCTION(count, kinds)}\n${texts.join('\n')}`;
 }
 
+/** Stops when the path in a blind prompt shows the tier, because the reviewer judges the difficulty without it. QUIZ-1342. */
+function refuseTierInPath(folder) {
+    const { bank, file } = JSON.parse(readFileSync(join(folder, KINDS.blind.input), 'utf8'));
+    const name = basename(file ?? '', '.ts');
+    const isShown = tierOf(`${bank}/${file}`) && slashed(folder).split('/').some(part => `-${part}-`.includes(`-${name}-`));
+    if (isShown) throw new Error(`${folder}: the path shows '${name}', the tier of the questions, to the blind reviewer. Copy the folder to a path with a neutral name, and copy the reviews back`);
+}
+
 function openQuestions(folder, kind) {
     const input = join(folder, KINDS[kind].input);
     if (!existsSync(input)) throw new Error(`${input}: does not exist. Prepare the ${kind} review first`);
@@ -89,6 +98,7 @@ function main() {
 
     const open = Object.fromEntries(kinds.map(kind => [kind, openQuestions(folder, kind)]));
     const positions = [...new Set(Object.values(open).flat().map(one => one.position))].sort((a, b) => a - b);
+    if (kinds.includes('blind') && positions.length > 0) refuseTierInPath(folder);
     mkdirSync(values.out, { recursive: true });
     kinds.forEach(kind => mkdirSync(join(folder, KINDS[kind].output), { recursive: true }));
     batchesOf(positions, size).forEach((batch, index) => {

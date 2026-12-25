@@ -1,0 +1,69 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "What is 61 percent of 20 prompts, rounded?",
+  "inferredObjective": "The player can calculate a percentage of a small number.",
+  "inferredConcept": "Apply a reported proportion to a count",
+  "givenInformation": ["61 percent of the prompts in the study were debugging requests", "Monday has 20 prompts", "Monday follows the share of the study", "The note holds a rounding rule and no open faults"],
+  "selectedAnswer": "C",
+  "selectedReason": "0.61 times 20 is 12.2, so about 12 prompts.",
+  "confidence": 0.98,
+  "decisiveClues": ["61 percent of their prompts were debugging requests", "how many of your 20 prompts"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "Monday follows the share of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Prompts about faults are the same as debugging requests.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player looks for the prompts that are not debugging requests, because of the words about the omitted part.", "answer": "D", "removedByText": true, "resolvedBy": "\"about faults\" names the debugging part, and the note \"lists no open faults\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Debugging takes most of the work in an AI app builder, so a high number looks right.", "assumptions": ["The share is about 80 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "16 of 20 is 80 percent, and the text gives 61 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A small project has few faults.", "assumptions": ["The share is about 20 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "4 of 20 is 20 percent, and the text gives 61 percent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "61 percent of 20 is 12.2.", "assumptions": ["Monday follows the study"], "contradictsScenario": false, "standing": "defensible", "reason": "The calculation from the stated numbers gives it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "39 percent of 20 is about 8.", "assumptions": ["The question asks for the other prompts"], "contradictsScenario": true, "standing": "wrong", "reason": "It is the number of prompts that are not about faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You study programming and build an app on Replit, an AI app builder.", "reason": "The calculation does not use it." },
+    { "quote": "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule.", "reason": "The rounding rule has no part in the answer." },
+    { "quote": "It lists no open faults.", "reason": "The number of prompts does not depend on the note." },
+    { "quote": "19 students built apps on Replit", "reason": "The count of students does not enter the calculation." }
+  ],
+  "unclearPhrases": [
+    { "quote": "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule.", "developerSays": "A new chat forgot your rounding rule, so you wrote it in a handoff note for Monday's session." },
+    { "quote": "how many of your 20 prompts are about faults, the part that your note omits", "developerSays": "how many of your 20 prompts are debugging requests" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"how many of your 20 prompts\" asks only for 61 percent of 20. No knowledge of software work is tested, and no decision depends on the number.",
+      "recommendation": "Ask for the decision that the setup prepares: what the student must add to the note before the next chat."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"about faults, the part that your note omits\" joins the note to the study share. The setup calls the same thing \"debugging requests\", so the player reads the sentence twice to find which part to count.",
+      "recommendation": "Write \"debugging requests\" and delete \"the part that your note omits\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The story of the rounding rule and the note, from \"A new chat once\" to \"no open faults\", looks like the subject of the decision, but the answer never uses it. The player must weigh it before dropping it.",
+      "recommendation": "Delete the two sentences about the note, or make the question about the note."
+    }
+  ],
+  "verdict": "replace"
+}

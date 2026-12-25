@@ -1,0 +1,45 @@
+{
+  "questionKey": "+BbhYL2px2M1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "What is the name for a deployment that first exposes a small share of traffic to the new version and checks its errors?",
+  "inferredObjective": "The player can tell a canary release from the other gradual or parallel deployment strategies.",
+  "inferredConcept": "Progressive delivery: limit the exposure of a change and decide on live signals",
+  "givenInformation": ["The deployment goes to a small slice of traffic", "The team watches the error rate", "The rollout continues after the check"],
+  "selectedAnswer": "A",
+  "selectedReason": "A small share of real traffic plus a health check before the wider rollout is the definition of a canary release.",
+  "confidence": 0.98,
+  "decisiveClues": ["a small slice of traffic", "watch the error rate before continuing"],
+  "assumedKnowledge": ["The definitions of canary, rolling, blue-green and dark launch"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The slice is real user traffic that receives the new version.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A canary release is defined by a traffic share and a check before the wider rollout.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The small slice acts as the early warning, and the error rate decides if the rollout goes on.", "assumptions": ["Real users get the new version"], "contradictsScenario": false, "standing": "defensible", "reason": "Both parts of the setup are the defining parts of a canary release.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A rolling update also starts with a small part and pauses on failed health checks.", "assumptions": ["The slice is a batch of instances"], "contradictsScenario": false, "standing": "wrong", "reason": "A rolling update replaces instances batch by batch. A chosen traffic share with an observation step has the more exact name canary.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Blue-green also runs two versions and lets a team check the new one before all users get it.", "assumptions": ["The switch happens in parts"], "contradictsScenario": true, "standing": "wrong", "reason": "Blue-green moves the traffic from one full environment to the other in one switch, not a small slice.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A dark launch also tests new code in production under real load before the full release.", "assumptions": ["The users do not see the change"], "contradictsScenario": false, "standing": "wrong", "reason": "A dark launch hides the feature from users. The setup describes a limited traffic share and no hidden feature.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Blue-green deployment\" has no article, and the other three answers start with \"A\".",
+      "recommendation": "Write \"A blue-green deployment\"."
+    }
+  ],
+  "verdict": "keep"
+}

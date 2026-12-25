@@ -29,10 +29,12 @@ function objectiveProblem({ catalogue, mapping = [] }, { questionKey, version })
 }
 
 function reviewProblem({ status, why, promptVersion, rubricVersion }, present) {
-    if (ASKS.has(status)) {return { rule: 'QQ036', message: `${ASKS.get(status)}. ${why}` };}
     if (status === 'pending') {return { rule: 'QQ035', message: `no finished review approves the present question: ${why}` };}
-    if (promptVersion === present.promptVersion && rubricVersion === present.rubricVersion) {return;}
-    return { rule: 'QQ035', message: `${promptVersion} and ${rubricVersion ?? 'an unknown rubric'} approved it, and a changed question needs ${present.promptVersion} and ${present.rubricVersion}` };
+    // The version comes before the result, because a rejection by an old brief is no reason to rewrite. E105, finding H4.
+    if (promptVersion === present.promptVersion && rubricVersion === present.rubricVersion) {
+        return ASKS.has(status) ? { rule: 'QQ036', message: `${ASKS.get(status)}. ${why}` } : undefined;
+    }
+    return { rule: 'QQ035', message: `${promptVersion} and ${rubricVersion ?? 'an unknown rubric'} ${ASKS.has(status) ? 'rejected' : 'approved'} it, and a changed question needs ${present.promptVersion} and ${present.rubricVersion}` };
 }
 
 /**

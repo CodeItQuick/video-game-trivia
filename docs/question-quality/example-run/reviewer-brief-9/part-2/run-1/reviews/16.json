@@ -1,0 +1,51 @@
+{
+  "questionKey": "zCYdGm1OS4+9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "In one named experiment with coding agents, did a standard plan raise, lower or not change the share of solved issues?",
+  "inferredObjective": "The player remembers the result of one study about plans for coding agents.",
+  "inferredConcept": "The effect of an explicit plan on the success of a coding agent",
+  "givenInformation": ["The study is from 2026", "It has 21,120 SWE-agent runs", "The agents got a standard plan or no plan"],
+  "selectedAnswer": "D",
+  "selectedReason": "A plan usually helps an agent to do the steps of reproduction, fix and check, so an improvement is the most natural guess. The text gives no result.",
+  "confidence": 0.7,
+  "decisiveClues": [],
+  "assumedKnowledge": ["The result of this study"],
+  "solutionMethod": "study-result",
+  "developerFindsAnswer": false,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The runs with the standard plan resolved more issues than the runs with no plan.", "kind": "study-result", "changesAnswer": true, "resolvedBy": "The resolution rates of the two groups in the setup." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rigid plan can stop an agent from adapting to the issue.", "assumptions": ["No run with the plan resolved an issue"], "contradictsScenario": false, "standing": "wrong", "reason": "A plan in the prompt does not make every resolution impossible, and people who work with agents know this.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Extra instructions can distract an agent or push it into steps that do not fit the issue.", "assumptions": ["The study measured a lower resolution rate"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the measurement shows a drop, and the setup does not suggest one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A strong model already follows the usual steps, so a standard plan adds nothing.", "assumptions": ["The study measured no difference"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the two rates are equal, and the setup gives no rates.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A plan keeps the agent on the path from reproduction to validation.", "assumptions": ["The study measured a higher resolution rate"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the most plausible direction, but no given fact makes it better than no change or a drop.", "resolvedBy": "The resolution rates of the two groups in the setup." }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"How did the standard plan change issue resolution?\" asks for a measured result. The setup names only the size and the two groups, so a developer who did not read the study can only guess between a gain, a loss and no change.",
+      "recommendation": "Give the resolution rates in the setup and ask what a team can conclude from them."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question tests the memory of one result. It does not ask for a decision about when or how to give an agent a plan.",
+      "recommendation": "Ask for a decision about a plan in a concrete agent task."
+    }
+  ],
+  "verdict": "replace"
+}

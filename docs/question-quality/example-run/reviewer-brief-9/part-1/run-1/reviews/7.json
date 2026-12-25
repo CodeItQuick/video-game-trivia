@@ -1,0 +1,59 @@
+{
+  "questionKey": "E6OKO8YdEZCP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The photo reader sometimes confuses 1 and 7, and prompt changes have not helped. The user has the original cards and needs a correct list by tomorrow. What do you have built next?",
+  "inferredObjective": "The player can place a human check directly after an unreliable step, before later steps use its output.",
+  "inferredConcept": "When an automated step stays unreliable, a person with the source verifies its output before the errors spread.",
+  "givenInformation": [
+    "The first part misreads a 1 as a 7 on three of 30 cards",
+    "Two better prompts did not change that",
+    "The later parts multiply the amounts and print the list",
+    "The dyer has the original cards beside her",
+    "She buys the dye tomorrow"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The dyer has the true amounts in front of her and can repair a wrong 7 before the multiplication. This works by tomorrow and does not depend on a better reader.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "two better prompts did not change that",
+    "The dyer has her cards beside her",
+    "she buys the dye tomorrow"
+  ],
+  "assumedKnowledge": [
+    "An error in the first step of a pipeline passes through all later steps"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "The dyer can compare the read amounts with the real ones.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The dyer has her cards beside her" },
+    { "text": "One more prompt is unlikely to give full accuracy by tomorrow.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Examples of the two digits target the exact confusion, and the earlier prompts possibly had no examples.", "assumptions": ["Examples remove every misread"], "contradictsScenario": false, "standing": "wrong", "reason": "Two better prompts changed nothing, and a third gives no guarantee for the list of tomorrow. A check against the cards does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A 7 in place of a 1 makes an amount too large, so a warning on large amounts catches it, and the app is complete.", "assumptions": ["Each misread amount looks large on the list"], "contradictsScenario": false, "standing": "wrong", "reason": "A 7 can be a small amount, and a 1 in the last digit changes little. The warning also corrects nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repairs the wrong amounts at their source, with the cards as the reference, before they are multiplied.", "assumptions": ["The dyer checks the amounts with care"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that corrects the known error with means that exist today.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong multiplication also ruins the list, and typed amounts isolate that part from the reader.", "assumptions": ["The multiplication is the main risk"], "contradictsScenario": true, "standing": "wrong", "reason": "The known error is in the first part, and a correct multiplication of a wrong 7 still gives a wrong list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "What do you request next", "developerSays": "What do you ask the AI coding tool to build next" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What do you request next\" does not say who receives the request. The setup says \"You build an app\" and names no AI tool, so the player infers it from the word \"prompts\".",
+      "recommendation": "Start the setup with \"With an AI coding tool, you build an app for a wool dyer in three parts.\""
+    }
+  ],
+  "verdict": "keep"
+}

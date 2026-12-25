@@ -75,7 +75,8 @@ warnings of a ledger that passes, and it exits 2 for a target that no ledger nam
 `questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
 the review. `--batch <number>` is the largest number of questions of a run, and 10 is the default. The
 reviews that an earlier run started count in that number. The command names their folder and their
-position there. It also names each reviewed question that still needs another review.
+position there. The name of a folder does not hold the name of the bank file, because the reviewer sees the path and must not
+see the tier. The command also names each reviewed question that still needs another review.
 
 The command gives no review to these questions:
 

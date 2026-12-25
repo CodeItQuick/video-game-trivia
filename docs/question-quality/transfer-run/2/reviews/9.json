@@ -1,101 +1,46 @@
 {
   "questionKey": "mgpsw6Eghx6G-2",
-  "promptVersion": "reviewer-brief-8",
-  "paraphrase": "Each round needs an instruction and a score, and you can do only one of them. From the trial results, who must do which job so that the page ends closest to the picture?",
-  "inferredObjective": "The player can use trial evidence to give the scarce human time to the job where the human makes a difference, and hand over the job where the AI does equally well.",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A person and an AI share two jobs in each round, instruction and score. A trial shows who does each job well. Who must do which job for the best page?",
+  "inferredObjective": "The player can assign work between a person and an AI from evidence about each job.",
+  "inferredConcept": "Keep the person on the job where the person adds quality, and delegate the job where the AI performs equally well.",
   "givenInformation": [
-    "There are ten rounds, each with one instruction and one score",
-    "The person has time for one job in each round",
-    "The score only decides if the new page replaces the old one",
-    "Pages got closer to the picture with the instructions of the person",
-    "Pages moved away from the picture with the instructions of the AI",
-    "The person and the AI gave almost the same scores",
-    "Both have the picture"
+    "Each round has an instruction job and a score job.",
+    "The person has time for one job in each round.",
+    "Instructions from the person moved the page closer to the picture, and instructions from the AI moved it away.",
+    "Both gave almost the same scores.",
+    "The score only decides if the new page replaces the old one."
   ],
-  "explanationOnly": [],
   "selectedAnswer": "D",
-  "selectedReason": "The instructions of the person improve the page and those of the AI make it worse, while the scores are almost equal. The person gains most from the instruction job and loses almost nothing when the AI scores.",
+  "selectedReason": "Only the instructions differ in quality, and the person writes the better ones. The scores are almost equal, so the AI can score with no loss.",
   "confidence": 0.98,
-  "inferredConcept": "Delegate the task where the delegate performs as well as you, and keep the task where your own work changes the outcome.",
-  "solutionMethod": "stated-facts",
   "decisiveClues": [
-    "The pages got closer to the picture with your instructions, and moved away from it with instructions from the AI",
-    "The AI and you gave each page almost the same score",
-    "You have time for one job in each round"
+    "The pages got closer to the picture with your instructions, and moved away from it with instructions from the AI.",
+    "The AI and you gave each page almost the same score."
   ],
   "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
   "assumptions": [
-    {
-      "text": "The trial used the same work, so its results apply to the ten rounds",
-      "kind": "stated",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    },
-    {
-      "text": "The AI can do its job in each round without time from the person",
-      "kind": "prior-knowledge",
-      "changesAnswer": false,
-      "resolvedBy": ""
-    }
+    { "text": "The person can do only one of the two jobs in each round.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The trial predicts the ten rounds, because it is the same work.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
   ],
   "otherReadings": [],
   "answerDefenses": [
-    {
-      "answer": "A",
-      "argument": "The person is the final judge of quality. A human score rejects each bad page, so the AI can produce the many attempts.",
-      "assumptions": [
-        "Some AI instructions improve the page, and human scores select better than AI scores"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "AI instructions moved the pages away from the picture, and the human scores added almost nothing over the AI scores. A rejection keeps the old page but does not improve it.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "B",
-      "argument": "An exchange gives fresh ideas and keeps the person in contact with both jobs.",
-      "assumptions": [
-        "A mix of instruction writers gives better pages than the person alone"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "Half of the rounds then use AI instructions, which made the pages worse in the trial.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "C",
-      "argument": "The first instruction sets the direction, and the AI then only has to continue it. That saves human time.",
-      "assumptions": [
-        "The AI keeps the direction of the first instruction"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "Nine of the ten instructions come from the writer that moved pages away from the picture. The person has time for an instruction in each round.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "D",
-      "argument": "Each round gets the instruction type that worked, and the scores stay almost the same as human scores.",
-      "assumptions": [
-        "The trial results continue in the ten rounds"
-      ],
-      "contradictsScenario": false,
-      "standing": "defensible",
-      "reason": "It is the only division that uses instructions from the person in each round, and the equal scores show that the AI can score.",
-      "resolvedBy": ""
-    }
+    { "answer": "A", "argument": "A good first instruction sets the direction, and the AI then only refines it.", "assumptions": ["Later instructions matter less than the first one."], "contradictsScenario": true, "standing": "wrong", "reason": "Instructions from the AI moved the page away from the picture, and this plan uses them in nine rounds.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An exchange gives two views on the page and stops one party from repeating its errors.", "assumptions": ["The instructions from the AI help in some rounds."], "contradictsScenario": true, "standing": "wrong", "reason": "Half of the rounds use instructions that moved the page away in the trial.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The person keeps the final judgment, and the score rejects a bad page.", "assumptions": ["A human score catches more than an AI score."], "contradictsScenario": true, "standing": "wrong", "reason": "The scores are almost the same, and the score can only refuse a page. It does not make the page better.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each job goes to the party that does it best or equally well.", "assumptions": ["The trial results hold for this work."], "contradictsScenario": false, "standing": "defensible", "reason": "The trial shows an advantage of the person for instructions and no difference for scores.", "resolvedBy": "" }
   ],
-  "strongestCompetitor": "A",
+  "strongestCompetitor": "C",
   "comparisons": [
-    {
-      "word": "closest",
-      "decidedBy": "How near the final page is to the shared picture",
-      "isStated": true,
-      "changesAnswer": false,
-      "resolvedBy": ""
-    }
+    { "word": "closest", "decidedBy": "The match of the page to the picture after the rounds, with the trial as evidence", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
   ],
-  "secondReadWords": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
   "answerShownByForm": "",
   "giveaways": [],
   "findings": [],

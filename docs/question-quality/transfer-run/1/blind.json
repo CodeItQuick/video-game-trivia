@@ -1,7 +1,7 @@
 {
   "bank": "fixtures",
   "file": "transfer-questions.ts",
-  "seed": "transfer-cases-g",
+  "seed": "transfer-cases-1",
   "questions": [
     {
       "position": 1,
@@ -11,19 +11,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "The payment function adds the booking fee twice"
+          "text": "The search function ignores the date in the request"
         },
         {
           "label": "B",
-          "text": "The confirmation function reads the wrong seat number"
-        },
-        {
-          "label": "C",
           "text": "The order function leaves its database connection open"
         },
         {
+          "label": "C",
+          "text": "The payment function adds the booking fee twice"
+        },
+        {
           "label": "D",
-          "text": "The search function ignores the date in the request"
+          "text": "The confirmation function reads the wrong seat number"
         }
       ]
     },
@@ -35,19 +35,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "Divide the work on a recipe app into small ordered parts"
+          "text": "Show three earlier ChatGPT chats that gave a useful result"
         },
         {
           "label": "B",
-          "text": "Write a complete description of a recipe app and its users"
-        },
-        {
-          "label": "C",
           "text": "Name five tasks that ChatGPT does well and five that it does badly"
         },
         {
+          "label": "C",
+          "text": "Divide the work on a recipe app into small ordered parts"
+        },
+        {
           "label": "D",
-          "text": "Show three earlier ChatGPT chats that gave a useful result"
+          "text": "Write a complete description of a recipe app and its users"
         }
       ]
     },
@@ -59,19 +59,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "The memory returns to its first level after a restart"
-        },
-        {
-          "label": "B",
           "text": "The memory is higher than after the functional tests"
         },
         {
-          "label": "C",
+          "label": "B",
           "text": "The memory grows as fast on day two as on day one"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "The memory grows while the traffic stays the same"
+        },
+        {
+          "label": "D",
+          "text": "The memory returns to its first level after a restart"
         }
       ]
     },
@@ -83,19 +83,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "The AI writes each instruction, and you score each page"
+          "text": "You write the first instruction, and the AI writes the others"
         },
         {
           "label": "B",
-          "text": "You write each instruction, and the AI scores each page"
+          "text": "The AI writes each instruction, and you score each page"
         },
         {
           "label": "C",
-          "text": "You and the AI exchange the two jobs after each round"
+          "text": "You write each instruction, and the AI scores each page"
         },
         {
           "label": "D",
-          "text": "You write the first instruction, and the AI writes the others"
+          "text": "You and the AI exchange the two jobs after each round"
         }
       ]
     },
@@ -107,7 +107,7 @@
       "answers": [
         {
           "label": "A",
-          "text": "Use both scores, with more weight on computer science"
+          "text": "Use both scores, with equal weight on each of the two"
         },
         {
           "label": "B",
@@ -115,11 +115,11 @@
         },
         {
           "label": "C",
-          "text": "Use both scores, with equal weight on each of the two"
+          "text": "Use neither score, because both correlations are too weak"
         },
         {
           "label": "D",
-          "text": "Use neither score, because both correlations are too weak"
+          "text": "Use both scores, with more weight on computer science"
         }
       ]
     },
@@ -135,15 +135,15 @@
         },
         {
           "label": "B",
-          "text": "Save the orders in a database on a different server"
-        },
-        {
-          "label": "C",
           "text": "Save each order in two files next to the code"
         },
         {
-          "label": "D",
+          "label": "C",
           "text": "Save the orders in a database file next to the code"
+        },
+        {
+          "label": "D",
+          "text": "Save the orders in a database on a different server"
         }
       ]
     },
@@ -155,19 +155,19 @@
       "answers": [
         {
           "label": "A",
-          "text": "The results of unit tests for the script functions"
-        },
-        {
-          "label": "B",
-          "text": "A written explanation of each step in the script"
-        },
-        {
-          "label": "C",
           "text": "A second script for the request from another model"
         },
         {
-          "label": "D",
+          "label": "B",
           "text": "The tables that the script makes between its steps"
+        },
+        {
+          "label": "C",
+          "text": "The results of unit tests for the script functions"
+        },
+        {
+          "label": "D",
+          "text": "A written explanation of each step in the script"
         }
       ]
     }

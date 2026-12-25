@@ -62,6 +62,8 @@ key, when the question fails, or when the first review escalates it or states a 
 defect. A conflict between the two reviews gets an investigation. Its result is a
 blocked question, a cleared question, or a question for the user. Then another agent
 compares the objective that the reviewer inferred with the `intent` of the question.
+The reviewer judges the reading effort and the difficulty apart, and it never sees the tier. A script compares the
+difficulty with the tier after the review.
 The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
 key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
 question until that review approves its present words and evidence claims. Rules QQ034, QQ035 and QQ036 of
@@ -109,8 +111,9 @@ repository root. `S` is
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
 
-**No check of this table sees a necessary fact that is missing from a setup.** Friction and Short form fail a
-question that lost its whole setup. A setup that lost one fact passes, because the sentences that stay are correct. The
+**No check of this table sees a necessary fact that is missing from a setup.** Friction fails a question of more than
+10 words with no setup, and Short form does so for 8 words or fewer in the short form. Without their setup, 69 of the 400 Vibe
+Coding questions still pass Friction. A setup that lost one fact passes too, because the sentences that stay are correct. The
 author removes the decisive clue as a test (`drafting-a-puzzle.md` of step 4), and the blind review of step 6 looks for the gap.
 
 The rules command takes a file, a folder, one question such as `rookie.ts#3`, or

@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "effort-tuning-questions.ts",
+  "seed": "quiz-1341",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "7g7hL1uGFRDN",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Locks & Deadlock",
+        "Interrupt Deadlocks"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "MaL/VYNAfyng",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Delivery Dates"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "kzUwMkyypAqz",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Organization Strategy & Planning",
+        "Communications & Stakeholder Management"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "EL3UxlZHW26p",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Schema Design & Constraints",
+        "Foreign Keys"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "TJGFSfozPbKB",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Borrowed Package"
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "8Yx+yCx5Dpo0",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Smoothed Values"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "E6OKO8YdEZCP",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Correct First Step"
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "i0YxAFAh2816",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Memory Model & Lock-Free",
+        "CAS Interconnect Traffic"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "5jpzF5Dlv0J9",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Database & Data Persistence",
+        "Concurrency & Async Programming"
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "KWmQl8zCMEBO",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "ncPfC5FiTCD0",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Distributed Systems & Microservices",
+        "Architecture & Design Patterns"
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "rh0zuPHmocvc",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "yI1bkhNzUZL1",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Right by Chance"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "ohj+2gKMyJ3E",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "is8K+vd1N/HX",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Dependencies",
+        "Transitive Dependency"
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "JZRyTmSr6mxM",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "New Facts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "questionKey": "ohj+2gKMyJ3E",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A random sample of chats underrepresents women because women write fewer chats. What happens to their share when the random sample is ten times larger?",
+  "inferredObjective": "The player knows that a larger random sample comes closer to the source it is drawn from and does not repair a skew in that source.",
+  "inferredConcept": "Sample size reduces random error but not sampling bias",
+  "givenInformation": [
+    "Half of the people at the hackathon are women.",
+    "Women start far fewer code chats than men.",
+    "Each of 200 randomly drawn chats gives one vote.",
+    "Only a small share of those votes comes from women.",
+    "The new proposal draws 2,000 chats in the same way."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The draw is from chats and not from people. A larger draw follows the share of women among the chats more closely, and that share is small.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "They start far fewer code chats with the AI tool than the men do.",
+    "Draw 2,000 of the code chats by lot."
+  ],
+  "assumedKnowledge": [
+    "A random sample tends toward the proportions of the set it is drawn from.",
+    "More data does not remove a bias of the source."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The new draw uses the same set of code chats.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "At least 2,000 code chats exist.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The source stays the same, so its low share of chats from women shows up again.", "assumptions": ["Each chat has the same chance to be drawn."], "contradictsScenario": false, "standing": "defensible", "reason": "A random draw reproduces the proportions of the chats, and women start far fewer of them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each added chat is more likely to come from a man, so the men gain more votes.", "assumptions": ["A gain in votes for men also lowers the share of women without a limit."], "contradictsScenario": false, "standing": "wrong", "reason": "The count of votes from men grows, but the share settles at the share of the source and does not go to zero.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Larger samples are more accurate, and half of the people are women.", "assumptions": ["The small share in the first draw was bad luck."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives a systematic cause for the small share. The larger sample gets closer to the chats and not to the people.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Chance picks the chats, so the result varies.", "assumptions": ["Random selection gives large swings at any size."], "contradictsScenario": false, "standing": "wrong", "reason": "Variation gets smaller when the sample grows, so a wide swing at 2,000 chats is unlikely.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The organizer wants the next feature of the tool to suit everybody.", "reason": "It gives a motive. The prediction of the share does not use it." }
+  ],
+  "unclearPhrases": [
+    { "quote": "She draws 200 of the code chats by lot", "developerSays": "She takes a random sample of 200 code chats" },
+    { "quote": "Draw 2,000 of the code chats by lot.", "developerSays": "Take a random sample of 2,000 code chats." },
+    { "quote": "because the lot picks the chats", "developerSays": "because the sample is random" },
+    { "quote": "because a larger draw evens out bad luck", "developerSays": "because a larger sample reduces random error" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The text never gives the usual term \"random sample\". It uses \"by lot\" two times in the setup, and the answers continue with \"the lot picks the chats\" and \"a larger draw\". A developer must translate each one to see that the question is about sampling.",
+      "recommendation": "Write \"takes a random sample of 200 code chats\" and \"Take a random sample of 2,000 code chats\" in the setup. Use \"sample\" and \"random\" in answers C and D."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The organizer wants the next feature of the tool to suit everybody.\" is only a motive, and the prediction does not need it.",
+      "recommendation": "Delete the sentence and name the organizer in the next one."
+    }
+  ],
+  "verdict": "reword"
+}

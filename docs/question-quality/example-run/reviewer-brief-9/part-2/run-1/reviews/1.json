@@ -1,0 +1,70 @@
+{
+  "questionKey": "o54Zw+3JRi7/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An AI assistant fills the alt text of each image with a placeholder and leaves a reminder to replace it. Developers tend to skip such reminders. Which control prevents the placeholder from reaching production?",
+  "inferredObjective": "The player can choose an automated gate that detects the exact defect, instead of a reminder or a check that the defect passes.",
+  "inferredConcept": "An automated gate that blocks the known bad state is more reliable than a manual reminder, and a presence check does not check content.",
+  "givenInformation": [
+    "The assistant gives each picture the placeholder text 'Describe this picture'.",
+    "A note asks the developer to replace the text.",
+    "Novice developers in the study skipped manual steps like this one.",
+    "The checker reports only pictures that have no hidden text.",
+    "The release script can search the files and stop a release."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The placeholder is a fixed string, so a search finds it, and the stop needs no action from a developer who skips manual steps. The checker accepts the placeholder because it is text.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "novice developers skipped manual steps like this one",
+    "Your checker reports each picture without hidden text",
+    "Your release script can search the files and stop a release"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The developers skip manual steps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checker passes a picture that has the placeholder, because the placeholder is hidden text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The placeholder is the same string for each picture, so a text search finds it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The script finds the fixed string in the files and blocks the release, whatever the developer does.", "assumptions": ["The placeholder is a constant string in the released files."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only rule that detects the placeholder itself and does not depend on a manual step.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reminder that returns with each answer is harder to miss than one note.", "assumptions": ["The developers act on a repeated note."], "contradictsScenario": true, "standing": "wrong", "reason": "The replacement stays a manual step, and these developers skip such steps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A clean accessibility report before each release is a normal automated gate.", "assumptions": ["The checker reports a placeholder as a defect."], "contradictsScenario": true, "standing": "wrong", "reason": "The checker reports only pictures without hidden text, and each picture has the placeholder.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A checklist before a release makes the open work visible at the correct moment.", "assumptions": ["The developers read the list and do the steps."], "contradictsScenario": true, "standing": "wrong", "reason": "A list to read is one more manual step, and nothing stops the release.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "without accessibility training", "reason": "The word 'New' already links the developers to the novices of the study, and no answer depends on the training." },
+    { "quote": "2025", "reason": "The year of the study changes no step to the answer." }
+  ],
+  "unclearPhrases": [
+    { "quote": "the hidden text \"Describe this picture\", which blind visitors hear", "developerSays": "the placeholder alt text \"Describe this picture\"" },
+    { "quote": "the example text", "developerSays": "the placeholder" },
+    { "quote": "each picture without hidden text", "developerSays": "each image with no alt text" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The text says 'hidden text' for alt text and never gives the usual term. The question then calls the same thing 'the example text'. A developer must translate both, and 'hidden text' also suggests text that CSS hides.",
+      "recommendation": "Write 'alt text' in the setup, with the short gloss for screen readers if necessary, and write 'placeholder' for the string in the setup and in the question."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words 'without accessibility training' and the year '2025' do not help the player to choose or to reject an answer.",
+      "recommendation": "Delete both details."
+    }
+  ],
+  "verdict": "reword"
+}

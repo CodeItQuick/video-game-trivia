@@ -41,6 +41,28 @@ test('a blind prompt holds each question and no placeholder', () => {
     assert.doesNotMatch(text, /<THE QUESTION|<OUTPUT FILE/);
 });
 
+/** A copy of a review folder below a folder with this name, with one question of a senior file. */
+function folderNamed(name) {
+    const folder = join(reviewFolder(), name);
+    mkdirSync(folder);
+    writeFileSync(join(folder, 'blind.json'), JSON.stringify({ bank: 'demo-questions', file: 'senior.ts', questions: [{ position: 1, questionKey: 'one' }] }));
+    return folder;
+}
+
+test('a blind prompt is refused when the path shows the tier', () => {
+    const result = run(folderNamed('senior-90-draft'), '--kinds', 'blind');
+
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /the path shows 'senior', the tier of the questions/);
+});
+
+test('a blind prompt with a neutral path does not name the file or the tier', () => {
+    const folder = folderNamed('batch-1');
+
+    assert.equal(run(folder, '--kinds', 'blind').status, 0);
+    assert.doesNotMatch(prompt(folder, 'blind-1.md'), /senior|demo-questions/);
+});
+
 test('one prompt holds the three reviews that show the key', () => {
     const folder = reviewFolder();
     assert.equal(run(folder, '--kinds', 'scope,explanation,objective').status, 0);

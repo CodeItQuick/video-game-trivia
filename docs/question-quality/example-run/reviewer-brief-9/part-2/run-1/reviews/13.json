@@ -1,0 +1,50 @@
+{
+  "questionKey": "fbSGpjDxLCJf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A faulty billing app ran from Monday to Wednesday noon. After the rollback and the correction, which wrong bills are beyond repair?",
+  "inferredObjective": "The player can separate the effects of a faulty release that a rollback can repair from the effects that already left the system.",
+  "inferredConcept": "Irreversible external side effects limit what a rollback can repair",
+  "givenInformation": ["The faulty app starts on Monday morning", "Each bill has a wrong amount", "Each bill appears on a web page at once and goes into a letter", "The letters of the day go to the post at six", "The rollback happens on Wednesday at noon", "The old app corrects every bill that the company can still change"],
+  "selectedAnswer": "D",
+  "selectedReason": "The company controls its web pages, so all of them are corrected. The letters of Monday and Tuesday are in the post. The letters of Wednesday wait until six, so the company can still change them.",
+  "confidence": 0.96,
+  "decisiveClues": ["a driver takes the letters of the day to the post at six", "On Wednesday at noon", "It corrects every bill that the company can still change."],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The letters of Wednesday are still at the company at noon.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company can change its own web pages at any time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company cannot change a letter after it is in the post.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Six is six in the morning, so the letters of Wednesday are already gone at noon.", "answer": "C", "removedByText": true, "resolvedBy": "\"the letters of the day\" exist only after the work of that day, so six is in the evening." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The old app corrects the bills after the rollback.", "assumptions": ["The company can change every bill"], "contradictsScenario": true, "standing": "wrong", "reason": "The correction covers only bills that the company can still change, and posted letters are not among them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The bills of the first two days were published on both channels before anybody saw the fault.", "assumptions": ["A published web page cannot change"], "contradictsScenario": true, "standing": "wrong", "reason": "The company can still change its web pages, so the old app corrects them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The faulty app also wrote bills on Wednesday morning, and they went into letters.", "assumptions": ["The letters of Wednesday left before noon"], "contradictsScenario": true, "standing": "wrong", "reason": "The driver leaves at six, so at noon the letters of Wednesday are still at the company.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only the letters of two complete days left the control of the company.", "assumptions": ["Web pages and waiting letters can change"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the pickup time, the time of the rollback and the correction rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "It writes 100 bills a day", "reason": "No answer uses the count of the bills." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"It writes 100 bills a day\" gives a count that no step to the answer uses.",
+      "recommendation": "Write \"Each bill that it writes has a wrong amount\"."
+    }
+  ],
+  "verdict": "keep"
+}

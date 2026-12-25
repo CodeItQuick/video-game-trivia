@@ -1,0 +1,49 @@
+{
+  "questionKey": "nSaUKIVptgj5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A keyboard-only guest can pick a date but then cannot get out of the date picker to the Send button. What is the cause?",
+  "inferredObjective": "The player can diagnose a keyboard trap from the behavior of the focus and see why tests with a mouse missed it.",
+  "inferredConcept": "Keyboard trap: each component that takes the focus must also release it without a mouse",
+  "givenInformation": ["The testers used only a mouse and clicked beside the calendar before they sent the booking", "The guest uses only the keyboard", "The date field shows the day that she picked", "After that, Tab cycles through the days of July", "With the calendar closed, Tab reaches the Send button", "The testers clicked only the day of arrival"],
+  "selectedAnswer": "C",
+  "selectedReason": "The focus stays in the open calendar and the Send button is reachable only when the calendar is closed. The testers closed it with a click beside it, which this guest cannot do.",
+  "confidence": 0.96,
+  "decisiveClues": ["clicked beside the calendar", "Tab takes her from day to day, and after 31 July back to 1 July", "she leaves the calendar closed, and Tab takes her to the Send button"],
+  "assumedKnowledge": ["An open popup can hold the keyboard focus until something closes it"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The click beside the calendar closed it for the testers.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No other key, such as Escape, closes the calendar.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A sentence that says that Escape does nothing. The other answers stay wrong without it." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She never reaches the Send button after she picks a date, so the button looks unreachable with Tab.", "assumptions": ["The Send button is not in the tab order"], "contradictsScenario": true, "standing": "wrong", "reason": "On the other visit Tab takes her to the Send button.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A calendar that stays open after a choice looks like a choice that did not register.", "assumptions": ["The date was not saved"], "contradictsScenario": true, "standing": "wrong", "reason": "The date field shows 4 July, so the page accepted the day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The calendar holds the focus, and the only close action that the text shows is a mouse click beside it.", "assumptions": ["The keyboard has no way to close it"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the loop from 31 July to 1 July, the success of the testers and the visit with a closed calendar.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A campsite booking usually needs a departure day, and a range picker stays open until it has both days.", "assumptions": ["The page needs two dates"], "contradictsScenario": true, "standing": "wrong", "reason": "The testers clicked only the day of arrival and sent the booking.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause agrees with the test, the loop of the focus and the second visit", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "clicked beside the calendar", "developerSays": "clicked outside the calendar" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"clicked beside the calendar\" is a stiff phrase for the usual gesture that closes a popup, and this gesture is a key clue.",
+      "recommendation": "Write \"clicked outside the calendar\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "yrk1oDc+GPGX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Old orders vanished after an upgrade and stay hidden after a rollback on the same storage. Which fault of the new version accounts for both?",
+  "inferredObjective": "The player concludes from a failed rollback that the new version changed the stored data, and finds which changed field the old version depends on.",
+  "inferredConcept": "A code rollback does not undo a change to persistent data",
+  "givenInformation": ["Version 4 showed every order", "Version 5 added a login, a color theme and a new date format", "The old orders do not appear in version 5", "Version 4 on the same storage does not show them now", "Version 4 reads only the customer, the price and the date", "Version 4 skips an order if it cannot read one of the three"],
+  "selectedAnswer": "C",
+  "selectedReason": "Version 4 worked before on this storage, so the stored orders changed. The date is a field that version 4 needs, and version 5 changed the date format, so damaged dates make version 4 skip the orders.",
+  "confidence": 0.93,
+  "decisiveClues": ["You start version 4 again with the same storage, and it does not show the old orders either.", "Version 4 reads only the customer, the price and the date of each order.", "It skips an order if it cannot read one of these three."],
+  "assumedKnowledge": ["A new version can rewrite stored data, and a rollback of the code does not restore it"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The storage is the same for both versions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The owner in answer B is a new login field and not the customer that version 4 reads.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the field in answer B as the login account." },
+    { "text": "Version 5 also cannot show an order with a damaged date.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The owner of an order is its customer, so an order without an owner lacks a field that version 4 needs.", "answer": "B", "removedByText": false, "resolvedBy": "Write \"without a login account\" in answer B." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The login is new, and a filter by person hides orders that belong to nobody.", "assumptions": ["The filter also acts in version 4"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 4 has no login, so a filter in version 5 does not explain the empty list in version 4.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The orders were rewritten, and the login of version 5 finds no owner for them.", "assumptions": ["The owner is the customer field"], "contradictsScenario": false, "standing": "edge-case", "reason": "If the owner is a new login field, version 4 does not read it and shows the orders. The answer works only if the owner is the customer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Version 5 converted the dates and damaged them in storage, so both versions fail to read the orders.", "assumptions": ["Version 5 wrote to the old orders"], "contradictsScenario": false, "standing": "defensible", "reason": "It changes the storage and hits a field that version 4 must read, so it covers both observations.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Version 5 has a new date format, so it fails on dates in the old format.", "assumptions": ["The stored orders are unchanged"], "contradictsScenario": true, "standing": "wrong", "reason": "With unchanged storage, version 4 reads its own dates and shows the orders.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "without an owner", "developerSays": "without a user account" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"an owner\" has two likely meanings: the login account that version 5 added, or the customer of the order. The setup says that version 4 needs \"the customer\", so the second meaning makes answer B explain both versions too.",
+      "recommendation": "Replace \"without an owner\" with \"without a login account\"."
+    }
+  ],
+  "verdict": "reword"
+}

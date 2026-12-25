@@ -1,0 +1,67 @@
+{
+  "questionKey": "94gcCXlomySO",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A first fix for a concurrency bug is approved in review. What side effect can it have?",
+  "inferredObjective": "The player knows that a reviewed concurrency fix can introduce another concurrency defect.",
+  "inferredConcept": "A change to synchronization can cause a new defect, and a code review does not prove its absence.",
+  "givenInformation": [
+    "The team fixes a concurrency bug in an open-source project.",
+    "The first fix passes review."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A changed lock or a changed order can create a deadlock or a new race. The other answers have no link to a concurrency fix.",
+  "confidence": 0.98,
+  "decisiveClues": ["concurrency fix"],
+  "assumedKnowledge": ["A concurrency fix can introduce a deadlock, a race or an atomicity violation."],
+  "solutionMethod": "giveaway",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "A synchronization change can break other interleavings, and a reviewer can miss that.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fix that removes code can shorten the compilation a little.", "assumptions": ["The fix deletes much code."], "contradictsScenario": false, "standing": "wrong", "reason": "Synchronization acts at run time and has no usual effect on the build time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "When the bug disappears, its error messages disappear from the log.", "assumptions": ["The bug wrote many log lines."], "contradictsScenario": false, "standing": "edge-case", "reason": "The text mentions no log, and this effect belongs to any fix.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A fix for a race in memory cleanup can also stop a leak.", "assumptions": ["The bug caused a leak."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the text suggests a leak.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Added locks can deadlock, and a narrow fix can leave or open another race.", "assumptions": ["The review does not test each interleaving."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known risk of this kind of fix in general, with no special circumstance.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "in an open-source project", "reason": "The risk of the fix is the same in each project." }
+  ],
+  "unclearPhrases": [
+    { "quote": "What else can such a first concurrency fix bring?", "developerSays": "What can this fix introduce?" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [
+    { "kind": "implausible-alternatives", "explanation": "Build time, log length and memory use do not belong to the subject of a concurrency fix. Only answer D repeats the subject, so an outsider drops the other three.", "resolvedBy": "Use wrong answers about the fix itself, such as a false belief about what the review proves or about the effect of an added lock." }
+  ],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Faster build times', 'Shorter log output' and 'Lower memory use' are random benefits with no link to a concurrency fix. No wrong answer attracts a player, and D is the only one that repeats the word 'concurrency', so the set shows the answer.",
+      "recommendation": "Replace the three with plausible beliefs about a reviewed concurrency fix, for example that the review proves the absence of races."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words 'What else can such a first concurrency fix bring?' are stiff, and 'else' has no first item to refer to.",
+      "recommendation": "Write 'What risk remains after this fix?' or 'What can this fix introduce?'."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The detail 'in an open-source project' does not affect the answer.",
+      "recommendation": "Delete the detail."
+    }
+  ],
+  "verdict": "reword"
+}

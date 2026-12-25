@@ -1,0 +1,1110 @@
+{
+  "bank": "fixtures",
+  "file": "effort-held-out-questions.ts",
+  "seed": "quiz-1341",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T15:38:17.404Z",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 1,
+      "questionKey": "o54Zw+3JRi7/",
+      "tags": [
+        "Prototype to Production",
+        "Skipped Step"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can choose an automated gate that detects the exact defect, instead of a reminder or a check that the defect passes.",
+      "inferredConcept": "An automated gate that blocks the known bad state is more reliable than a manual reminder, and a presence check does not check content.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "novice developers skipped manual steps like this one",
+        "Your checker reports each picture without hidden text",
+        "Your release script can search the files and stop a release"
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "without accessibility training",
+            "reason": "The word 'New' already links the developers to the novices of the study, and no answer depends on the training."
+          },
+          {
+            "quote": "2025",
+            "reason": "The year of the study changes no step to the answer."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "the hidden text \"Describe this picture\", which blind visitors hear",
+            "developerSays": "the placeholder alt text \"Describe this picture\""
+          },
+          {
+            "quote": "the example text",
+            "developerSays": "the placeholder"
+          },
+          {
+            "quote": "each picture without hidden text",
+            "developerSays": "each image with no alt text"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 70,
+        "questionWords": 16,
+        "answerWords": 41,
+        "totalWords": 127,
+        "removableWords": 4
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 2,
+      "questionKey": "8NGSoilyJBGx",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Test"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The page of Mia differs from the page in the test, so a layout fault appears only for her.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The sentence 'It uses the screen size and the entries of Mia' removes it."
+        }
+      ],
+      "inferredObjective": "The player knows that a screenshot comparison proves the appearance of a page and not the behavior of its controls.",
+      "inferredConcept": "A test gives evidence only about the property that it observes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "takes a picture of the page and compares it with the design, which shows a delete button beside each entry",
+        "It uses the screen size and the entries of Mia",
+        "The test passes today"
+      ],
+      "assumedKnowledge": [
+        "A button can be drawn correctly and still have no click handler."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "takes a picture of the page",
+            "developerSays": "takes a screenshot of the page"
+          },
+          {
+            "quote": "A press on the delete button starts no code",
+            "developerSays": "The delete button has no click handler"
+          },
+          {
+            "quote": "fits the words of Mia and also the passed test",
+            "developerSays": "explains both Mia's report and the passing test"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 55,
+        "questionWords": 12,
+        "answerWords": 38,
+        "totalWords": 105,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 3,
+      "questionKey": "ITtx5m+xzuxF",
+      "tags": [
+        "Builders & Skills",
+        "Silent Users"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which group is underrepresented, because women use AI less for coding.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words 'no say' and 'Your team first read only the coding chats' remove it: a woman with a coding chat has a say."
+        }
+      ],
+      "inferredObjective": "The player sees that more data from a group does not help when that data is about another subject than the decision.",
+      "inferredConcept": "Coverage of people is not coverage of the topic: a sample must contain evidence about the question that you decide.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Your team first read only the coding chats from your tool",
+        "No chat mixes the two subjects",
+        "about the coding feature"
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "At a large hackathon, women used AI less than men for coding.",
+            "reason": "The answer follows from which chats the team reads. The usage at another event changes nothing."
+          },
+          {
+            "quote": "For brainstorming, the gap was small or reversed.",
+            "reason": "The setup already says that many women speak in the brainstorming chats of this tool."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "still have no say about the coding feature in these chats",
+            "developerSays": "still give no input on coding in these chats"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 77,
+        "questionWords": 16,
+        "answerWords": 43,
+        "totalWords": 136,
+        "removableWords": 20
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "brevity"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 4,
+      "questionKey": "9guqanjOtTNO",
+      "tags": [
+        "Prototype to Production",
+        "Wider Use"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the largest general weakness of the check.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words 'less about the other five clinics than about hers' ask for a difference between the clinics."
+        }
+      ],
+      "inferredObjective": "The player can tell that acceptance criteria from one site prove fitness for that site only.",
+      "inferredConcept": "A validation result generalizes only as far as the source of its requirements and its data.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "She wrote eight requirements from the daily work of her clinic",
+        "say less about the other five clinics than about hers"
+      ],
+      "assumedKnowledge": [
+        "Work processes and stock differ from site to site."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "makes her check say less about the other five clinics than about hers",
+            "developerSays": "makes her test results weaker evidence for the other five clinics than for her own"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 72,
+        "questionWords": 15,
+        "answerWords": 33,
+        "totalWords": 120,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 5,
+      "questionKey": "94gcCXlomySO",
+      "tags": [
+        "Locks & Deadlock",
+        "Fixes That Add Bugs"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "implausible-alternatives: Build time, log length and memory use do not belong to the subject of a concurrency fix. Only answer D repeats the subject, so an outsider drops the other three.",
+          "resolvedBy": "Use wrong answers about the fix itself, such as a false belief about what the review proves or about the effect of an added lock."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a reviewed concurrency fix can introduce another concurrency defect.",
+      "inferredConcept": "A change to synchronization can cause a new defect, and a code review does not prove its absence.",
+      "solutionMethod": "giveaway",
+      "decisiveClues": [
+        "concurrency fix"
+      ],
+      "assumedKnowledge": [
+        "A concurrency fix can introduce a deadlock, a race or an atomicity violation."
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "in an open-source project",
+            "reason": "The risk of the fix is the same in each project."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "What else can such a first concurrency fix bring?",
+            "developerSays": "What can this fix introduce?"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 16,
+        "questionWords": 9,
+        "answerWords": 12,
+        "totalWords": 37,
+        "removableWords": 4
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 6,
+      "questionKey": "Nmo8c4nG8fUv",
+      "tags": [
+        "Memory Model & Lock-Free",
+        "Memory Reclamation"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The reader stalls inside a read-side critical section, not between two reads.",
+          "resolvedBy": "Say that the thread stalls in the middle of a lookup."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Other threads continue to remove nodes during the stall.",
+          "resolvedBy": "Say that writers continue to remove nodes."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The reader stalls inside a read-side critical section, not between two reads.",
+          "resolvedBy": "Say that the thread stalls in the middle of a lookup."
+        },
+        {
+          "text": "Other threads continue to remove nodes during the stall.",
+          "resolvedBy": "Say that writers continue to remove nodes."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The thread stalls outside a read, or nobody removes nodes in that time.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "State that the reader stalls during a lookup while writers continue to remove nodes."
+        }
+      ],
+      "inferredObjective": "The player knows that one stalled reader stops the epoch from advancing, so retired nodes collect.",
+      "inferredConcept": "Deferred reclamation that waits for all participants has no memory bound when one participant stalls.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "epoch-based reclamation",
+        "One reader thread stalls for minutes"
+      ],
+      "assumedKnowledge": [
+        "Epoch-based reclamation frees a node only after all active readers leave the older epoch."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "It frees early",
+            "developerSays": "Nodes are freed too early"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 17,
+        "questionWords": 8,
+        "answerWords": 12,
+        "totalWords": 37,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "consistent-style",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 7,
+      "questionKey": "zilGg6iruqBq",
+      "tags": [
+        "Builders & Skills",
+        "Roles in a Team"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The request must only replace the wrong numbers with a fresh count of today.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The sentences 'It copies its numbers from the old system' and 'Ten of the 30 products are not on the shelf today' remove it."
+        }
+      ],
+      "inferredObjective": "The player can see that a data mismatch comes from an unknown unit in the source system, and can ask the person who knows that system.",
+      "inferredConcept": "Before you correct imported data, get the meaning and the unit of each source field from the person who knows the source.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Karl knows the old stock system",
+        "It copies its numbers from the old system",
+        "For bread it shows 4, and Ines counts 40 loaves",
+        "For milk it shows 5, and she counts 60 bottles",
+        "Ten of the 30 products are not on the shelf today"
+      ],
+      "assumedKnowledge": [
+        "A stock system can count packs or crates instead of single items."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "what each old number counts",
+            "developerSays": "which unit each number in the old system uses"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 92,
+        "questionWords": 16,
+        "answerWords": 42,
+        "totalWords": 150,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 8,
+      "questionKey": "hgbzPRVa6zWb",
+      "tags": [
+        "Gaps & Clarification",
+        "Document Quality"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "leaked-key: The setup says that the benchmark scored the questions 'and on the requirements document they produced'. The question removes the first item, so the player only finds the second one again in 'Final document'.",
+          "resolvedBy": "Remove the scored items from the setup and give a case in which good questions lead to a poor document."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "You select an LLM for daily work, and the question asks for one more selection criterion, such as its cost.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "State the goal of the check, for example that the requirements must be complete enough to build from."
+        }
+      ],
+      "inferredObjective": "The player repeats the second item that the benchmark scored. The probable aim is to check the result and not only the questions that lead to it.",
+      "inferredConcept": "Evaluate the final output of a process and not only an intermediate step.",
+      "solutionMethod": "giveaway",
+      "decisiveClues": [
+        "and on the requirements document they produced"
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "2026",
+            "reason": "The year changes nothing in the answer."
+          },
+          {
+            "quote": "six",
+            "reason": "The number of models changes nothing in the answer."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 17,
+        "questionWords": 8,
+        "answerWords": 8,
+        "totalWords": 33,
+        "removableWords": 2
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 9,
+      "questionKey": "jpvLd2llA7RX",
+      "tags": [
+        "Contracts, Limits & Evolution",
+        "Idempotency"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "answer-given-away",
+          "text": "style: the form of the answers shows D",
+          "resolvedBy": "Give the wrong answers the form of a named mechanism too, such as \"Exponential backoff\" and \"Connection pooling\"."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a retried non-idempotent write needs a key that lets the server recognize the repeat.",
+      "inferredConcept": "Idempotency: a repeated request must have the same effect as one request",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "retries a POST that creates an order"
+      ],
+      "assumedKnowledge": [
+        "A POST is not idempotent by default",
+        "An idempotency key lets the server detect a repeated request"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 13,
+        "questionWords": 9,
+        "answerWords": 8,
+        "totalWords": 30,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 10,
+      "questionKey": "yrk1oDc+GPGX",
+      "tags": [
+        "Whole-App Generation",
+        "Changed Data"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The owner in answer B is a new login field and not the customer that version 4 reads.",
+          "resolvedBy": "Name the field in answer B as the login account."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The owner in answer B is a new login field and not the customer that version 4 reads.",
+          "resolvedBy": "Name the field in answer B as the login account."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The owner of an order is its customer, so an order without an owner lacks a field that version 4 needs.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Write \"without a login account\" in answer B."
+        }
+      ],
+      "inferredObjective": "The player concludes from a failed rollback that the new version changed the stored data, and finds which changed field the old version depends on.",
+      "inferredConcept": "A code rollback does not undo a change to persistent data",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "You start version 4 again with the same storage, and it does not show the old orders either.",
+        "Version 4 reads only the customer, the price and the date of each order.",
+        "It skips an order if it cannot read one of these three."
+      ],
+      "assumedKnowledge": [
+        "A new version can rewrite stored data, and a rollback of the code does not restore it"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "without an owner",
+            "developerSays": "without a user account"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 76,
+        "questionWords": 15,
+        "answerWords": 37,
+        "totalWords": 128,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 11,
+      "questionKey": "wZg7u+Mb0S/r",
+      "tags": [
+        "Caching & Reuse",
+        "Cost"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can order the parts of a prompt so that the cached prefix stays the same between requests.",
+      "inferredConcept": "Prefix caching needs stable content first and variable content last",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "reuses work for an identical prompt prefix",
+        "Your system prompt starts with the current timestamp."
+      ],
+      "assumedKnowledge": [
+        "One changed token early in the prompt invalidates the cache for all that follows"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 22,
+        "questionWords": 6,
+        "answerWords": 38,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 12,
+      "questionKey": "+BbhYL2px2M1",
+      "tags": [
+        "Release & Change Control",
+        "Progressive Delivery"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell a canary release from the other gradual or parallel deployment strategies.",
+      "inferredConcept": "Progressive delivery: limit the exposure of a change and decide on live signals",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "a small slice of traffic",
+        "watch the error rate before continuing"
+      ],
+      "assumedKnowledge": [
+        "The definitions of canary, rolling, blue-green and dark launch"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 15,
+        "questionWords": 5,
+        "answerWords": 11,
+        "totalWords": 31,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 13,
+      "questionKey": "fbSGpjDxLCJf",
+      "tags": [
+        "Prototype to Production",
+        "Way Back"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Six is six in the morning, so the letters of Wednesday are already gone at noon.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "\"the letters of the day\" exist only after the work of that day, so six is in the evening."
+        }
+      ],
+      "inferredObjective": "The player can separate the effects of a faulty release that a rollback can repair from the effects that already left the system.",
+      "inferredConcept": "Irreversible external side effects limit what a rollback can repair",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "a driver takes the letters of the day to the post at six",
+        "On Wednesday at noon",
+        "It corrects every bill that the company can still change."
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "It writes 100 bills a day",
+            "reason": "No answer uses the count of the bills."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 85,
+        "questionWords": 10,
+        "answerWords": 44,
+        "totalWords": 139,
+        "removableWords": 6
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 14,
+      "questionKey": "D1q9zgevodO6",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The player looks for the prompts that are not debugging requests, because of the words about the omitted part.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "\"about faults\" names the debugging part, and the note \"lists no open faults\"."
+        }
+      ],
+      "inferredObjective": "The player can calculate a percentage of a small number.",
+      "inferredConcept": "Apply a reported proportion to a count",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "61 percent of their prompts were debugging requests",
+        "how many of your 20 prompts"
+      ],
+      "assumedKnowledge": [],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "You study programming and build an app on Replit, an AI app builder.",
+            "reason": "The calculation does not use it."
+          },
+          {
+            "quote": "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule.",
+            "reason": "The rounding rule has no part in the answer."
+          },
+          {
+            "quote": "It lists no open faults.",
+            "reason": "The number of prompts does not depend on the note."
+          },
+          {
+            "quote": "19 students built apps on Replit",
+            "reason": "The count of students does not enter the calculation."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule.",
+            "developerSays": "A new chat forgot your rounding rule, so you wrote it in a handoff note for Monday's session."
+          },
+          {
+            "quote": "how many of your 20 prompts are about faults, the part that your note omits",
+            "developerSays": "how many of your 20 prompts are debugging requests"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 56,
+        "questionWords": 20,
+        "answerWords": 12,
+        "totalWords": 88,
+        "removableWords": 43
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 15,
+      "questionKey": "nSaUKIVptgj5",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Trap"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "No other key, such as Escape, closes the calendar.",
+          "resolvedBy": "A sentence that says that Escape does nothing. The other answers stay wrong without it."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can diagnose a keyboard trap from the behavior of the focus and see why tests with a mouse missed it.",
+      "inferredConcept": "Keyboard trap: each component that takes the focus must also release it without a mouse",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "clicked beside the calendar",
+        "Tab takes her from day to day, and after 31 July back to 1 July",
+        "she leaves the calendar closed, and Tab takes her to the Send button"
+      ],
+      "assumedKnowledge": [
+        "An open popup can hold the keyboard focus until something closes it"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "clicked beside the calendar",
+            "developerSays": "clicked outside the calendar"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 90,
+        "questionWords": 13,
+        "answerWords": 43,
+        "totalWords": 146,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "effort-held-out-questions.ts",
+      "position": 16,
+      "questionKey": "zCYdGm1OS4+9",
+      "tags": [
+        "Plans & Decomposition",
+        "Standard Plan"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "C",
+      "confidence": 0.7,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "study-result-hidden",
+          "text": "The runs with the standard plan resolved more issues than the runs with no plan.",
+          "resolvedBy": "The resolution rates of the two groups in the setup."
+        },
+        {
+          "reason": "no-answer",
+          "text": "D: It is the most plausible direction, but no given fact makes it better than no change or a drop.",
+          "resolvedBy": "The resolution rates of the two groups in the setup."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The runs with the standard plan resolved more issues than the runs with no plan.",
+          "resolvedBy": "The resolution rates of the two groups in the setup."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player remembers the result of one study about plans for coding agents.",
+      "inferredConcept": "The effect of an explicit plan on the success of a coding agent",
+      "solutionMethod": "study-result",
+      "decisiveClues": [],
+      "assumedKnowledge": [
+        "The result of this study"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": false,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 15,
+        "questionWords": 8,
+        "answerWords": 9,
+        "totalWords": 32,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

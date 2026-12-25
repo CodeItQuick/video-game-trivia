@@ -62,7 +62,7 @@ function evidenceDefects(scope) {
 function defectsOf({ row, review, correct, scope }, dimensions) {
     const dimensionOf = category => dimensions.find(one => one.categories.includes(category)).name;
     return [
-        ...review.findings.map(one => ({ dimension: dimensionOf(one.category), severity: one.severity, reason: `${one.part}: ${one.explanation}` })),
+        ...review.findings.map(one => ({ dimension: dimensionOf(one.category), severity: one.severity, reason: `${one.part}: ${one.explanation} Fix: ${one.recommendation}` })),
         ...contextFailures(review).map(one => ({ dimension: DIMENSION_OF_FAILURE[one.reason], severity: 'major', reason: `${one.reason}: ${one.text}` })),
         ...(row.agreesWithKey ? [] : [{ dimension: ONE_ANSWER, severity: 'blocker', reason: `The blind reviewer chose ${row.selectedAnswer}, and the key is ${correct}.` }]),
         ...evidenceDefects(scope).map(one => ({ dimension: EVIDENCE, ...one })),

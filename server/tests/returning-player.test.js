@@ -276,7 +276,7 @@ function labelFor(questionerType, tier) {
 }
 
 describe('a player who reached a tier', () => {
-    // QUIZ-153. A branch sitting samples the whole bank, so the first question
+    // QUIZ-153. A branch sitting draws a mix of tiers, so the first question
     // comes from whichever tier the draw picked rather than always from easy.
     const EVERY_TIER = ['easy', 'medium', 'hard', 'extreme'];
     const EVERY_LABEL = EVERY_TIER
@@ -291,11 +291,24 @@ describe('a player who reached a tier', () => {
         expect(EVERY_LABEL).toContain(first.categories[0]);
     });
 
-    it('meets more than one tier inside a single branch sitting', async () => {
+    // QUIZ-1350. The mix has the same counts for each random draw. Each question
+    // of this sitting is read back from a session that the app stored.
+    it('meets two junior, five mid and three senior questions in a branch sitting', async () => {
         const sitting = await sitFor(state.player, 'api-design', 10);
 
-        const distinctCategories = new Set(sitting.categories);
-        expect(distinctCategories.size).toBeGreaterThan(1);
+        const sortedCategories = sitting.categories.toSorted(byCodeUnit);
+        expect(sortedCategories).toEqual([
+            'The category is APIs & HTTP (API Consumer)',
+            'The category is APIs & HTTP (API Consumer)',
+            'The category is APIs & HTTP (API Designer)',
+            'The category is APIs & HTTP (API Designer)',
+            'The category is APIs & HTTP (API Designer)',
+            'The category is APIs & HTTP (API Developer)',
+            'The category is APIs & HTTP (API Developer)',
+            'The category is APIs & HTTP (API Developer)',
+            'The category is APIs & HTTP (API Developer)',
+            'The category is APIs & HTTP (API Developer)',
+        ]);
     });
 
     it('has the tier they reached remembered', async () => {
@@ -307,7 +320,7 @@ describe('a player who reached a tier', () => {
     });
 
     // QUIZ-153. Resuming belongs to the role test, which still climbs. A branch
-    // draws at random and so has nowhere to resume to; honouring a stored tier
+    // draws a planned mix and so has nowhere to resume to; honouring a stored tier
     // would say the sitting starts somewhere it does not. The tier is still
     // recorded, which the case above covers, and QUIZ-154 tracks the role test
     // being unable to read its own back.

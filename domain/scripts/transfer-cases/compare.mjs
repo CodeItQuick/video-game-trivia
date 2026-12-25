@@ -4,7 +4,7 @@
 // reviewer brief fits.
 import { CATEGORIES, LABELS, VERDICTS } from '../../../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs';
 
-const isSerious = finding => finding.severity !== 'minor';
+const isSerious = finding => finding?.severity !== 'minor';
 
 /**
 The problems of the expected outcomes. `wordsHash` gives the hash of the words of a question, so an
@@ -24,7 +24,7 @@ export function expectedProblems(questions, cases, wordsHash) {
 }
 
 /**
-The problems of the three parts of a review that the comparison reads.
+The problems of a review in the parts that the comparison reads.
 */
 export function reviewProblems(review, questionKey) {
     if (typeof review !== 'object' || review === null) {return ['it is not an object'];}
@@ -33,6 +33,8 @@ export function reviewProblems(review, questionKey) {
         ...(VERDICTS.includes(verdict) ? [] : [`the verdict is '${verdict}', not one of ${VERDICTS.join(', ')}`]),
         ...(LABELS.includes(selectedAnswer) ? [] : [`the selectedAnswer is '${selectedAnswer}', not one of ${LABELS.join(', ')}`]),
         ...(Array.isArray(findings) && findings.every(one => one?.category && one.severity) ? [] : ['the findings are not a list in which each one has a category and a severity']),
+        // The brief forbids it, so such a review is defective and not a pass. E105, finding B1.
+        ...(verdict === 'keep' && Array.isArray(findings) && findings.some(one => isSerious(one)) ? ['the verdict is keep, and a finding is a blocker or a major'] : []),
         ...(review.questionKey === undefined || review.questionKey === questionKey ? [] : [`it is a review of the question '${review.questionKey}', not of '${questionKey}'`]),
     ];
 }
@@ -48,8 +50,9 @@ function resultOf({ expected, categories, knownMiss }, correct, review) {
     const defects = [...new Set(review.findings.filter(one => isSerious(one)).map(one => one.category))];
     const row = { verdict: review.verdict, choseKey: isKey, defects };
     if (expected === 'pass') {return { ...row, result: isKept && isKey ? 'correct' : 'false rejection' };}
-    // A person accepted this miss with a reason, so it stays in the report and does not fail the comparison.
-    if (isKept && knownMiss) {return { ...row, result: 'known miss' };}
+    // A person accepted this miss with a reason, so it stays in the report and does not fail the comparison. The
+    // person accepted a reviewer that finds the key, and not one that chose a wrong answer. E105, finding B2.
+    if (isKept && isKey && knownMiss) {return { ...row, result: 'known miss' };}
     return { ...row, result: isKept ? 'false pass' : 'correct', isOtherDefect: !isKept && defects.every(one => !categories.includes(one)) };
 }
 
@@ -58,6 +61,14 @@ One row for each case. `correct` and `reviews` hold the label of the key and the
 */
 export function compareCases(cases, correct, reviews) {
     return cases.map(one => ({ case: one.case, expected: one.expected, categories: one.categories ?? [], ...resultOf(one, correct[one.case], reviews[one.case]) }));
+}
+
+/**
+The exit code of a comparison: 0 when each case is correct or a known miss. With `version`, each review must be of that brief.
+*/
+export function exitCodeOf(rows, versions, version) {
+    const isPresent = version === undefined || versions.every(one => one === version);
+    return isPresent && rows.every(one => ['correct', 'known miss'].includes(one.result)) ? 0 : 1;
 }
 
 function lineOf({ case: name, verdict, choseKey, defects }) {

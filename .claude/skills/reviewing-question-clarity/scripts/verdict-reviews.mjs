@@ -5,7 +5,9 @@
 // The score decides, by the bands of docs/question-quality/rubric.json. A confirmed critical
 // defect overrides it, because a question with 92 points and two correct answers is not a good
 // question. One blind review does not confirm such a defect: two reviews, an investigation, a
-// review that sees the evidence, or a rule does.
+// review that sees the evidence, or a rule does. A serious finding on the words or on extra text also
+// overrides the score: such a question keeps 88 points, and it is still hard to read. The user decided
+// this on 2026-12-25 (QUIZ-1342).
 //
 // It writes verdicts.json to each folder. It exits 1 when a question has no verdict yet, because
 // a review is missing. No count of words and no silent rule gives a verdict.
@@ -73,7 +75,12 @@ function scopeDefects({ flags, overstated = [] }) {
 }
 
 function explanationDefects({ failures }) {
-    const kinds = { 'agrees-with-key': 'explanation-contradicts-key', 'adds-no-premise': 'premise-not-disclosed' };
+    // The four checks that block an explanation in explanation-reviews.mjs. An invented cause is a premise that only the
+    // explanation gives. E105, finding F2.
+    const kinds = {
+        'agrees-with-key': 'explanation-contradicts-key', 'agrees-with-text': 'explanation-contradicts-key',
+        'adds-no-premise': 'premise-not-disclosed', 'adds-no-cause': 'premise-not-disclosed',
+    };
     return failures.filter(one => kinds[one.check]).map(one => ({ kind: kinds[one.check], reason: `${one.reason} Fix: ${one.suggestedFix}` }));
 }
 
@@ -94,7 +101,7 @@ export async function overlapDefects({ setup, question, answers }, { slots }) {
  * The verdict of one question, or `missing`: the review that must come first. `second`, `scope`,
  * `objective` and `explanation` are the rows of the later reviews, where they exist.
  */
-export function verdictOf({ row, score, second, scope, objective, explanation, overlaps = [] }, { bands }) {
+export function verdictOf({ row, score, second, scope, objective, explanation, overlaps = [] }, { bands, dimensions, kept }) {
     const { position, questionKey } = row;
     const reasons = secondReviewReasons(row);
     if (reasons.length > 0 && !second) return { position, questionKey, missing: `a second blind review, because ${reasons.join(', ')}` };
@@ -109,20 +116,26 @@ export function verdictOf({ row, score, second, scope, objective, explanation, o
     ];
     const isOpen = second?.status === 'for-the-user';
     const byScore = score.score >= bands.keepWithImprovements ? 'keep' : score.score >= bands.reword ? 'reword' : 'replace';
-    const asked = [byScore, ...critical.map(one => CRITICAL[one.kind])];
+    // The points and not the findings of the row, because a cleared conflict already removed the rejected claims.
+    const { name: clarity } = dimensions.find(one => one.categories.includes('comprehension'));
+    const isHardToRead = score.dimensions.some(one => one.name === clarity && one.points < one.of * kept.minor);
+    const asked = [byScore, ...(isHardToRead ? ['reword'] : []), ...critical.map(one => CRITICAL[one.kind])];
     const worst = ['replace', 'reword', 'keep'].find(one => asked.includes(one));
     const verdict = isOpen ? 'escalate' : worst;
 
     const lost = score.dimensions.filter(one => one.points < one.of).flatMap(one => one.reasons.map(reason => `${one.name}: ${reason}`));
+    // The author reads the improvements, and a difference from the intent takes no points. QUIZ-1342.
+    const againstIntent = row.intentFindings.map(one => `Against the intent, ${one.about}: ${one.explanation} Fix: ${one.recommendation}`);
     const why = [
         `The score is ${score.score} of 100, and that gives ${byScore}${byScore === 'keep' && score.score < bands.keep ? ' with small improvements' : ''}.`,
         ...(critical.length > 0 ? [`${byScore === worst ? 'It also has a critical defect' : 'A critical defect overrides the score'}: ${[...new Set(critical.map(one => one.kind))].join(', ')}.`] : []),
+        ...(isHardToRead && byScore === 'keep' ? [`A serious finding on "${clarity}" overrides the score.`] : []),
         ...(isOpen ? [`The user decides, because the investigation did not: ${second.investigation.explanation}`] : []),
         ...(second?.status === 'cleared' ? [`An investigation cleared the conflict, so the rejected claims take no points: ${second.investigation.explanation}`] : []),
         ...(row.verdict === verdict ? [] : [`The blind reviewer said ${row.verdict}.`]),
     ];
     const notReviewed = Object.entries({ evidence: scope, objective, explanation }).filter(([, one]) => !one).map(([name]) => name);
-    return { position, questionKey, score: score.score, verdict, why: why.join(' '), critical, improvements: lost, notReviewed };
+    return { position, questionKey, score: score.score, verdict, why: why.join(' '), critical, improvements: [...lost, ...againstIntent], notReviewed };
 }
 
 /** The verdicts of a review folder, or the problems. */

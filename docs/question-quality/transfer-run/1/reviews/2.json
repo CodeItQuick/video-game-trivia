@@ -1,101 +1,41 @@
 {
   "questionKey": "lBgUOdvJycQs",
-  "promptVersion": "reviewer-brief-8",
-  "paraphrase": "A teacher wants a short test that finds students who can describe an app but cannot choose the next request. Which task measures that weakness?",
-  "inferredObjective": "The player can match a screening task to the skill that separated failure from success, and not to a skill that the failing students already had.",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A teacher must spot the students who can describe an app but cannot plan the next request. Which short task reveals that weakness?",
+  "inferredObjective": "The player can match an assessment task to the exact skill that separated success from failure.",
+  "inferredConcept": "A screening task must exercise the skill that is missing, here the decomposition of work into ordered steps",
   "givenInformation": [
-    "The students are from outside computer science and build a small web app with ChatGPT",
-    "The teacher can coach only half of them",
-    "Earlier failing students described their app clearly",
-    "Those students did not know what to request next",
-    "The teacher wants one short entry task"
+    "The students have no computer science background and build a small web app with ChatGPT",
+    "The teacher can coach half of them",
+    "Earlier failing students described the app clearly",
+    "Earlier failing students did not know what to request next",
+    "The entry task must be short"
   ],
-  "explanationOnly": [
-    "The students are from outside computer science"
-  ],
-  "selectedAnswer": "A",
-  "selectedReason": "To know what to request next is to split the work into steps and order them. Only this task makes the student do that.",
-  "confidence": 0.94,
-  "inferredConcept": "A screening task must exercise the exact skill whose absence caused the failure.",
+  "selectedAnswer": "C",
+  "selectedReason": "To know what to request next is to split the work into steps and order them. Only C makes the student do this.",
+  "confidence": 0.95,
+  "decisiveClues": ["they did not know what to request next", "described their app clearly"],
+  "assumedKnowledge": ["Work with a chat model on an app goes through a sequence of small requests, so the next request comes from a breakdown of the work"],
   "solutionMethod": "stated-facts",
-  "decisiveClues": [
-    "described their app clearly",
-    "they did not know what to request next"
-  ],
-  "assumedKnowledge": [
-    "The next request to an AI tool comes from a division of the work into ordered steps"
-  ],
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
   "assumptions": [
-    {
-      "text": "The failing students lacked the skill to choose the next request",
-      "kind": "stated",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    },
-    {
-      "text": "A student who can order the parts of an app also knows what to request next",
-      "kind": "prior-knowledge",
-      "changesAnswer": true,
-      "resolvedBy": ""
-    }
+    { "text": "The new students fail for the same reason as the earlier students", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The skill to order parts of an app predicts the skill to choose the next request", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
   ],
-  "otherReadings": [
-    {
-      "reading": "The task must measure how well a student specifies an app, because clear requirements help an AI tool",
-      "answer": "B",
-      "removedByText": true,
-      "resolvedBy": "The words \"described their app clearly\" say that the failing students already had this skill."
-    }
-  ],
+  "otherReadings": [],
   "answerDefenses": [
-    {
-      "answer": "A",
-      "argument": "A student who cannot produce the ordered parts shows the same gap that stopped the earlier students.",
-      "assumptions": [
-        "Ordered parts correspond to successive requests"
-      ],
-      "contradictsScenario": false,
-      "standing": "defensible",
-      "reason": "It is the only task whose result differs between students with and without the described weakness.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "B",
-      "argument": "A good description is the base of each prompt, so a weak one predicts trouble.",
-      "assumptions": [
-        "The failing students describe apps badly"
-      ],
-      "contradictsScenario": true,
-      "standing": "wrong",
-      "reason": "The earlier failing students described their app clearly, so they pass this task and stay hidden.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "C",
-      "argument": "A student who knows the limits of the tool chooses more suitable requests.",
-      "assumptions": [
-        "Ignorance of the tool limits caused the failures"
-      ],
-      "contradictsScenario": false,
-      "standing": "wrong",
-      "reason": "General knowledge of the tool does not show if a student can find the next step of an app.",
-      "resolvedBy": ""
-    },
-    {
-      "answer": "D",
-      "argument": "Real chats show real behavior, and a chat with several turns can show how a student continues.",
-      "assumptions": [
-        "The chats have many turns and concern a task with several steps"
-      ],
-      "contradictsScenario": false,
-      "standing": "edge-case",
-      "reason": "The student selects successes on any subject, and one simple request is enough for a useful result. Only special chats show the skill.",
-      "resolvedBy": ""
-    }
+    { "answer": "A", "argument": "Real chats show how a student leads a conversation with the tool, including the follow-up requests.", "assumptions": ["Every student has earlier chats about work with several steps"], "contradictsScenario": false, "standing": "wrong", "reason": "The student selects successes on any subject, so a single lucky request qualifies and the planning gap stays hidden.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A student who knows the limits of the tool asks for the right things.", "assumptions": ["Failure comes from wrong expectations of the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "The reported cause is not knowing the next request, and a list of strengths and weaknesses does not test it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who cannot split and order the parts will also not know what to ask for next.", "assumptions": ["Ordered parts correspond to successive requests"], "contradictsScenario": false, "standing": "defensible", "reason": "It tests the exact weakness of the students who failed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A complete specification is the usual start of a project and shows clear thought.", "assumptions": ["Weak descriptions cause the failures"], "contradictsScenario": true, "standing": "wrong", "reason": "The failing students already described their app clearly, so they would pass this task unnoticed.", "resolvedBy": "" }
   ],
   "strongestCompetitor": "D",
   "comparisons": [],
-  "secondReadWords": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
   "answerShownByForm": "",
   "giveaways": [],
   "findings": [],
