@@ -12,7 +12,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readBankFile } from '../../../../domain/scripts/read-bank.mjs';
+import { asQuestion, readBankFile } from '../../../../domain/scripts/read-bank.mjs';
 import { questionKey } from '../../../../domain/src/question-key.ts';
 import { KEYABLE, parseBanks, parseLedger } from '../../evidence-based-practice-questions/scripts/validate-ledger.mjs';
 
@@ -175,8 +175,9 @@ function lessonReferenceProblems(entry, mapping, objectives, lessons) {
 
     const objective = objectives.find(one => one.id === entry.objectiveId);
     if (!objective) problems.push(`the catalogue has no objective ${entry.objectiveId}`);
-    else if (!objectsOf(objective.situations).some(one => one.id === entry.scenarioId)) {
-        problems.push(`${objective.id} has no situation ${entry.scenarioId}`);
+    else {
+        if (!objectsOf(objective.situations).some(one => one.id === entry.scenarioId)) problems.push(`${objective.id} has no situation ${entry.scenarioId}`);
+        if (finding?.aside && !objectsOf(objective.evidence).some(one => one.claimId === entry.exampleClaimId)) problems.push(`${entry.exampleClaimId} is not evidence of ${objective.id}`);
     }
 
     const question = objectsOf(mapping.questions).find(one => one.questionKey === entry.questionKey);
@@ -208,11 +209,6 @@ function readJson(file) {
 
 const shown = file => relative(ROOT, file).replaceAll('\\', '/');
 
-function keyOf(raw) {
-    const answers = [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''];
-    return questionKey({ id: () => raw.id, message: () => raw.question, answer: slot => answers[slot] });
-}
-
 async function readArea(area) {
     const file = join(LEDGERS, `${area}.md`);
     if (!existsSync(file)) throw new Error(`the area ${area} has no ledger ${shown(file)}`);
@@ -243,7 +239,7 @@ async function checkFile(file) {
 
     const mappingFile = join(dirname(file), 'mappings', basename(file));
     if (!existsSync(mappingFile)) return problems;
-    const bankKeys = Object.fromEntries(context.banks.map(bank => [basename(bank), readBankFile(bank).questions.map(raw => keyOf(raw))]));
+    const bankKeys = Object.fromEntries(context.banks.map(bank => [basename(bank), readBankFile(bank).questions.map(raw => questionKey(asQuestion(raw)))]));
     const mapping = readJson(mappingFile);
     const inMapping = [
         ...mappingProblems(mapping, catalogue, { area: context.area, bankKeys }),
@@ -257,10 +253,19 @@ async function main(args) {
         ? args.map(file => resolve(file))
         : readdirSync(CATALOGUES).filter(name => name.endsWith('.json')).map(name => join(CATALOGUES, name));
     const problems = [];
-    for (const file of files) problems.push(...await checkFile(file));
+    let unreadable = 0;
+    for (const file of files) {
+        // A file that nobody can read is one problem, and it does not hide the problems of the others.
+        try {
+            problems.push(...await checkFile(file));
+        } catch (error) {
+            console.error(error.message);
+            unreadable += 1;
+        }
+    }
     for (const problem of problems) console.log(problem);
-    console.log(`\n${files.length} catalogue(s) checked, ${problems.length} problem(s)`);
-    return problems.length > 0 ? 1 : 0;
+    console.log(`\n${files.length} catalogue(s) checked, ${problems.length + unreadable} problem(s)`);
+    return problems.length + unreadable > 0 ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

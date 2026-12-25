@@ -141,7 +141,7 @@ Both are in `docs/learning-objectives/vibe_coding.json`.
   `supports` links: `vibe_coding-44`, `-37` and `-12`. They come from different studies and give one decision.
 - **One finding in several objectives.** `vibe_coding-19` is about silent faults. It is background for a
   check with a known answer, it supports the gap that a passed check leaves, and it supports a release
-  decision as an inference. The six situations are all different.
+  decision as an inference. Their situations all differ.
 
 `vibe_coding.give-direction-to-the-one-with-the-facts` shows the three bases together. The result of
 `vibe_coding-29` is an unscored prediction, and its missing cause is a separate link.
