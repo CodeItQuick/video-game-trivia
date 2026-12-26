@@ -4587,6 +4587,305 @@ to correct.
 - The meaning, the position and the objective of each question stay the same, and each changed question passes the checks of `workflow.md`
 - The two copies in `effort-tuning-questions.ts` keep their text, because they are fixed examples
 
+## E107 — Improve Developer Authenticity, Question Variety and Technical Reasoning
+
+Treat one question and one whole quiz as two separate units of quality.
+
+Filed on 2026-12-26 from acceptance criteria that the user gave, and that another LLM wrote.
+[The criteria page](../question-quality/e107-acceptance-criteria.md) holds all 259 of them, word for word, with a number for each one.
+**Covers** in a story names the numbers that it must meet. When a story and that page disagree, the page wins, except for the table
+"Where the repository wins" below.
+
+**The problem.** Each review reads one question alone. Nobody reads the ten questions that a player gets, so nothing finds a quiz that asks
+for the same thinking ten times. No question records its form, so no report can count the variety. The wording is also not solved: the pilot of
+E106 has "What is the widest release that the shadow run supports?" with the verdict `keep`, and the user names it as unnatural.
+
+**The measure.** 95% of 1,000 simulated quizzes on a bank meet the targets of section 12, when the bank can meet them. The authenticity review
+finds the known bad questions of QUIZ-1372, and it keeps the good ones.
+
+**What exists already.** These parts need a change and not a new tool:
+
+| Section | What the repository has |
+|---|---|
+| 1 | The blind review: a fresh agent answers with no key, defends each answer, and names unnatural phrases (`reviewer-brief-9`) |
+| 3 | The catalogue of objectives, its mapping, and the comparison of the objective |
+| 7 | The findings `assumption-missing`, `comparison-undecided` and `second-answer` |
+| 8, 9 | A reason for each wrong answer (QQ028), and fifteen guess strategies (`questions:guessability`) |
+| 13 | A planned mix of difficulty (QUIZ-1350), repeated mistakes, drafted topics, and the filter of questions that a player saw |
+| 16 | The two regression groups of E101 and QUIZ-1341 |
+| 17 | Blocking and advisory findings (QUIZ-1346), a limit of three drafts (QUIZ-1234), and a baseline for each bank |
+
+**Where the repository wins.** The criteria page uses other names or rules for some parts. These stay:
+
+| The page says | The repository has | Reason |
+|---|---|---|
+| `difficulty` in the metadata | The tier file gives the level (`difficulty.md`) | A second field can disagree with the file (QUIZ-1340) |
+| `requiresDeveloperKnowledge` | `intent.needsSoftwareKnowledge` | The same fact with another name |
+| `review` results in the metadata | `verdicts.json` in the review folder | A copy stays "pass" after an edit of the words |
+| `reasoningActivity` | A new field beside `intent.reasoning` | `reasoning` holds the depth, from recall to evaluate, and not the activity |
+| `questionFormat` | A new field beside `format` | `format` names the word budget of a question |
+| Eight guiding principles for the rubric | `precedence.md` | One list decides a conflict. QUIZ-1363 puts authenticity and variety into it |
+| `research-backed-questions` gets the research rules | `evidence-based-practice-questions` and `designing-learning-objectives` | The first skill checks the work-style survey only, as E106 says |
+
+**One decision for the user, in QUIZ-1376.** Section 17 makes unnatural wording a Warning. On 2026-12-25 the user decided that one serious finding
+on the words gives `reword`, which blocks (QUIZ-1342). That decision stays until the user changes it.
+
+**Order.** QUIZ-1363, QUIZ-1364, QUIZ-1368, QUIZ-1369, QUIZ-1371 and QUIZ-1372 need nothing and can run in parallel. No story before QUIZ-1377 changes
+the words of a bank question. QUIZ-1349 of E106 rewrites the senior and staff files, so it waits for the authoring stories of this epic, or
+those 200 questions get two rewrites.
+
+### QUIZ-1363 · Record the format and the reasoning activity of each question
+**Type:** Feature | **Priority:** P1
+**Covers:** 3.1 to 3.3, 4.1, 4.2, 4.10, 5.1, 5.2, 6.14 to 6.27, 13.1, 15.1 to 15.6, 19.5 to 19.7
+**Discovered by:** the user on 2026-12-26. `intent.assessmentType` has six values, and none says if a player reads a diff, a log or a prompt.
+
+**Value alone:** a maintainer sees how many questions of a bank find a bug, choose a test or read a log.
+
+**Acceptance Criteria:**
+- `question-intent.ts` has one list for the formats of section 4, one for the reasoning activities and one for the evidence types of section 6
+- `intent` has `questionFormat`, `reasoningActivity`, `evidenceTypes` and `competency`. The check asks for them on a new or changed question, and an old
+  question with none still builds
+- The lesson, the topic and the track of a question come from the ledger, the tags and `role-track.ts`. No question repeats them
+- One page explains each value with an example. It says that another name, trade or variable is not another format
+- `precedence.md` holds authenticity and variety, and says where each one stands. The question skills link to that page and hold no second list
+- The 400 Vibe Coding questions have the new fields, and `questions:report` counts them. No word, key or approval of a question changes
+- A test shows that no new field reaches the browser
+
+### QUIZ-1364 · Find a sentence that no developer says
+**Type:** Feature | **Priority:** P1
+**Covers:** 2.1 to 2.13
+**Discovered by:** the user on 2026-12-26. Players say that the phrasing is odd, and three of the seven discouraged sentences in section 2 are from questions
+that passed each review of E106.
+
+**Value alone:** an author gets the unnatural sentences of a draft, with a better one for each.
+
+**Acceptance Criteria:**
+- `language-rules.md` and the author brief hold the seven transformations of section 2, and the rules on colleagues, on "an agent wrote" and on "you"
+- One editorial pass in a fresh agent judges only the language. It gets no key, and it does not judge if the answer is correct
+- The pass names long possessives, detours, simplified terms, and a question sentence that hides its decision. Each finding has a new sentence
+- The pass can ask for more words when they make the question clearer. Length and reading grade stay advice
+- On the wording examples of QUIZ-1341 and the seven sentences of section 2, the pass finds more than `reviewer-brief-9`. The ticket records both counts,
+  and the good questions that it rejects
+
+### QUIZ-1365 · Let an experienced developer judge if a question is real
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1363, QUIZ-1372
+**Covers:** 1.1 to 1.15, 19.3
+**Discovered by:** the user on 2026-12-26. The blind reviewer finds an answer that is wrong or given away. It does not say if the problem happens at work.
+
+**Value alone:** a maintainer gets the questions that a developer calls artificial, with the reason.
+
+**Acceptance Criteria:**
+- A fresh agent reads the question and the four answers as an experienced developer. It gets no key, no tier and no intent
+- It answers and gives its reasoning first. Then it judges the eight dimensions of the authenticity rubric, each with a reason
+- It names each artificial constraint, each part of the story to remove, and each point where more experience makes the answer less clear
+- Each failed dimension has a specific improvement. A revised question gets a new review from another agent
+- The result is JSON with a schema and a version, beside the other reviews of the question
+- The review runs alone on a bank file. It does not repeat a judgment that the blind review makes
+- The ticket records what it finds on QUIZ-1372, what it rejects there without reason, and the tokens for each question
+
+### QUIZ-1366 · Check that a question belongs to its lesson and its track
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1363
+**Covers:** 3.4 to 3.17
+**Discovered by:** the user on 2026-12-26. A question about JavaScript can carry "an agent wrote this" and still teach nothing about work with AI.
+
+**Value alone:** a maintainer sees which questions of a track test something else.
+
+**Acceptance Criteria:**
+- The objective review says if the answer uses the intended competency, or mostly other knowledge
+- One settings file holds the questions for each track. A track with no entry gets the general ones
+- For the AI-Assisted Developer track, the review says what changes when the AI is removed from the question. A decorative AI gets a Warning
+- A question that reads generated code passes when its objective says so
+- `questions:report` gives the share of questions about AI-assisted development for each branch of that track, against 70%. It also gives the share where
+  the generated code is correct
+- The review names a question that the lesson and its stated knowledge do not prepare
+
+### QUIZ-1367 · Choose the form of a question from its objective
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1363
+**Covers:** 4.3 to 4.9, 5.3 to 5.10, 19.1
+**Discovered by:** the user on 2026-12-26. The author brief asks for a setup, a question and four answers each time, so the questions look the same.
+
+**Value alone:** the next ten questions of an author have five forms or more, and not one.
+
+**Acceptance Criteria:**
+- The author writes the thinking that the objective needs, compares two or three formats that fit, and records the choice
+- A question can start with code, a log, a configuration or a request, and it needs no story. Each rule that asks for one is gone
+- The brief asks for correct implementations, for insufficient evidence, for wrong assumptions and for competing solutions, and not only for defects
+- `examples/` has one good question for each format, over the four tiers. Each one passes the checks
+- The author gets the formats and the activities that a bank has too few of, from the report of QUIZ-1363
+- Two fresh agents write ten questions each, one with the old brief and one with the new one. The ticket records the formats, the activities and the
+  verdicts of both sets
+
+### QUIZ-1368 · Name each assumption and each missing technical condition
+**Type:** Feature | **Priority:** P1
+**Covers:** 6.1 to 6.13, 7.1 to 7.12
+**Discovered by:** the user on 2026-12-26. The reverse proxy question of `mid.ts` lacks a part of the configuration that decides the answer, and its verdict is `keep`.
+
+**Value alone:** an experienced developer cannot say "it depends" about a question that passed.
+
+**Acceptance Criteria:**
+- The author brief says which conditions a question gives when they change the answer: the version, the engine, the time zone, the load, the deployment and the
+  boundaries of the system. It asks for the real error message
+- The reviewer lists each assumption, and says if it is common knowledge or a fact of this scenario
+- The reviewer tries to make a counterexample to its answer, and names the condition that makes each other answer correct
+- "It depends" is a finding. A missing condition that changes the answer blocks
+- A question for the best, safest, fastest or cheapest choice states what decides
+- A script runs each JavaScript, TypeScript and SQL example that can run alone. A question whose example cannot run says why
+- On the reverse proxy question, the new review names the missing condition
+
+### QUIZ-1369 · Replace one weak wrong answer, and measure more shortcuts
+**Type:** Feature | **Priority:** P2
+**Covers:** 8.1 to 8.14, 9.1 to 9.11, 19.2
+**Discovered by:** the user on 2026-12-26. A weak wrong answer now sends the whole question back to its author.
+
+**Value alone:** an author repairs one wrong answer and keeps the rest of a good question.
+
+**Acceptance Criteria:**
+- `distractor-rules.md` names the preferred sources of section 8, also too much trust and too much distrust of AI output
+- In the senior and staff tiers, one or more wrong answers solve a part of the problem and break a stated constraint
+- The reviewer names each wrong answer that a player removes with no knowledge of the concept
+- A prompt rewrites only the named answer. The setup, the question, the key and the other answers keep their words, and the question gets its checks again
+- `guess-keys.mjs` has strategies for the most technical detail, for the rejection of the AI output, and for the exact qualification. It still has the ones for
+  care and for more tests
+- `guess-keys.mjs` also measures each strategy on simulated quizzes when QUIZ-1373 exists
+- A rule does not teach authors to put "always" and "never" only in wrong answers. The report counts these words for the keys and for the wrong answers
+
+### QUIZ-1370 · Make a hard question hard through its reasoning
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1363, QUIZ-1367
+**Covers:** 10.2 to 10.11
+**Discovered by:** the user on 2026-12-26. In the senior and staff files, a study, a percentage or a sum often makes the question hard.
+
+**Value alone:** the next author of a senior or staff question has a procedure for it, before QUIZ-1349 rewrites 200 of them.
+
+**Acceptance Criteria:**
+- `difficulty.md` and the author brief say how each level gets harder: more knowledge together, constraints that interact, and competing solutions
+- A hard question needs two or more related pieces of knowledge, and `requiredKnowledge` names them. A very hard one has constraints that interact, or a
+  failure that a normal check misses
+- Arithmetic, study numbers and history do not raise a level. The reviewer names each one that does not serve the objective
+- A longer code example can pass the limit of 12 lines with a written reason
+- Two fresh agents write five senior and five staff questions each, one with the old brief and one with the new one. Blind reviewers compare the depth and the
+  effort of each pair
+
+### QUIZ-1371 · Turn a finding into an engineering problem
+**Type:** Feature | **Priority:** P2
+**Covers:** 11.1 to 11.11
+**Discovered by:** the user on 2026-12-26. The camper rental question of `staff.ts` asks how a benchmark result applies to a rental company.
+
+**Value alone:** an author has a procedure from a claim to a problem at work, with no study in the setup.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions` and `designing-learning-objectives` show three findings and the engineering problem of each one
+- The evidence scope review flags a benchmark that is used as a limit for a new task, and a number that is moved to other people or other work
+- It says if a sentence is an observation of a study or a behavior that the software guarantees
+- A question that asks for the reading of a result has the type `evidence-interpretation` or `research-calibration`. The review flags one that has another type
+- A rewritten question keeps its claims, or the author writes why a claim no longer fits
+
+### QUIZ-1372 · Keep the good and the bad reference questions as fixed tests
+**Type:** Feature | **Priority:** P1
+**Covers:** 16.1 to 16.10
+**Discovered by:** the user on 2026-12-26. The table of section 16 names ten real questions with a judgment for each one.
+
+**Value alone:** a maintainer can test any reviewer against the judgments of the user.
+
+**Acceptance Criteria:**
+- The ten questions of section 16 are in a fixture group, with the words that they had on 2026-12-26. The user confirms which question each short name means
+- Each one has its judgment and the reason. Good and bad examples cover each format, each reasoning activity and each tier that the banks have
+- The group has questions that are short and trivial, correct and unnatural, and long with a good reason. It also has quizzes of ten good questions that repeat
+  each other
+- Half of the group is for measurement only, as `docs/question-quality/regression-set.md` says
+- The generator sees only good examples of the tuning half, and the brief forbids a copy of their scenario
+- The present reviewer runs one time on the group. The ticket records what it misses
+
+### QUIZ-1373 · Simulate 1,000 quizzes of a branch
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1363
+**Covers:** 12.1, 13.9, 13.11, 14.1 to 14.11, 14.13
+**Discovered by:** the user on 2026-12-26. The quiz draws with `Math.random`, so nobody can make the same quiz again.
+
+**Value alone:** a maintainer knows how often a player gets a repetitive quiz today, before anyone changes the draw.
+
+**Acceptance Criteria:**
+- `TieredQuestioner` takes its random source as a parameter. A player gets the same behavior as before, and a seed gives the same quiz each time
+- One command draws 1,000 quizzes or more of a branch with that class. It holds no copy of the draw
+- It reports how often each target of section 12 is met, how often each question is drawn, the questions that are never drawn, and the pairs that repeat
+- It reports the reading length of the quizzes, and each link between difficulty, format and length
+- It prints the seeds of the worst quizzes and of three typical ones, and a seed prints the whole quiz
+- It names the formats and the competencies that a bank has too few of
+- It uses no model. The result of the present Vibe Coding bank is saved as the baseline
+
+### QUIZ-1374 · Review a whole quiz as a player gets it
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1372, QUIZ-1373
+**Covers:** 12.2 to 12.16, 19.4
+**Discovered by:** the user on 2026-12-26. Ten good questions can still make a boring quiz.
+
+**Value alone:** a maintainer gets the reasons why a real quiz is monotonous, and which question to replace.
+
+**Acceptance Criteria:**
+- A fresh agent gets the ten questions of one seed, in their order, and answers them as a player
+- It names repeated forms, reasoning, objectives, trades, first words and answer strategies. It names two questions that ask the same thing, and one that gives the
+  answer of another
+- It says if the quiz is predictable, and where two similar questions follow each other
+- Each finding names the questions and one action: replace, revise or reorder. A finding on the quiz changes no verdict of a question
+- The result is JSON with a schema. The pairs with the same meaning are stored, so that QUIZ-1375 can read them
+- On the repetitive quizzes of QUIZ-1372, it finds the repetition, and it accepts the varied ones
+
+### QUIZ-1375 · Draw a varied quiz
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1373, QUIZ-1374
+**Covers:** 12.17 to 12.20, 13.2 to 13.8, 13.10, 13.12, 13.13, 14.12
+**Discovered by:** the user on 2026-12-26. The draw looks at the tier, and not at the format, the reasoning or the length.
+
+**Value alone:** a player gets ten questions that ask for different kinds of thinking.
+
+**Acceptance Criteria:**
+- One setting holds the targets of section 12, for each length of a quiz. A narrow topic can have fewer competencies
+- The draw uses the format, the activity, the competency and the reading effort. It never puts two questions with the same meaning in one quiz
+- The mix of two junior, five mid and three senior questions stays. A repeated mistake, a drafted topic and a due review still come first
+- A bank that cannot meet a target gives a full quiz, and the simulation reports the cause. No target puts in a question that a review rejected
+- The draw calls no model, and the browser gets no field of the `intent`
+- 95% of 1,000 simulated quizzes on the Vibe Coding bank meet the targets, or the ticket names what the bank lacks. The other branches have their number too
+- The role test keeps its climb
+
+### QUIZ-1376 · Put the new findings in one report and in the pull request
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1364, QUIZ-1365, QUIZ-1368, QUIZ-1374
+**Covers:** 17.1 to 17.11, 19.8 to 19.10
+**Discovered by:** the user on 2026-12-26. The new reviews give findings that no gate and no report knows.
+
+**Value alone:** one command says what blocks a question, and what is only advice.
+
+**Acceptance Criteria:**
+- Each finding of section 17 is blocking or advisory in one table. The user decides if unnatural wording blocks, and the ticket records the decision
+- `questions:check -- --changed` runs each new check that needs no model, and it reads the stored reviews. The pull request fails on a blocking finding
+- `questions:report` has the format, the authenticity and the quiz results, as text and as JSON. It keeps measured numbers and judgments apart, and it compares
+  them with the baseline
+- A failed part gets a new draft alone: the setup, the question, one answer or the explanation. After three drafts, the question goes to the user
+- `workflow.md` names each review with the one thing that it decides. Two reviews do not judge the same thing
+- Each review can run alone on an old bank, and `commands.md` says how
+
+### QUIZ-1377 · Take the Vibe Coding bank through the new reviews
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1348, QUIZ-1349, QUIZ-1364, QUIZ-1365, QUIZ-1366, QUIZ-1367, QUIZ-1368, QUIZ-1369, QUIZ-1370, QUIZ-1371, QUIZ-1375, QUIZ-1376
+**Covers:** 10.1, 10.12, 18.1 to 18.12, 20.1 to 20.12
+**Discovered by:** the user on 2026-12-26. The criteria ask for one complete bank before the other branches.
+
+**Value alone:** players get one branch where each question and each quiz passed the new reviews.
+
+**Acceptance Criteria:**
+- A baseline of the 400 questions and of 1,000 quizzes is saved before the first change
+- Each question has an authenticity review. The senior and staff files come first, and a question that passes keeps its words
+- A changed question follows ADR 0006 for its identity. A test shows that the answers, the progress and the mistakes of a player are still there
+- No blocking finding is open, and each question has an objective, a format and a reasoning activity
+- Fresh reviewers read ten quizzes from before and ten from after, and do not know which is which
+- The new questions are played in the app, on a phone and on a desktop
+- The developers of QUIZ-1348 say apart if a question was hard to understand or hard to solve. Their confusion goes into the fixtures of QUIZ-1372
+- A report compares authenticity, variety, reasoning, words and cost. The mean words do not go above 81
+- The ticket says what another bank needs, with the cost for each question
+
 ---
 
 ## Summary Table
@@ -4746,3 +5045,18 @@ to correct.
 | QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1362 | Rewrite the junior file of Vibe Coding | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
+| QUIZ-1363 | Record the format and the reasoning activity of each question | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1364 | Find a sentence that no developer says | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1365 | Let an experienced developer judge if a question is real | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1366 | Check that a question belongs to its lesson and its track | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
+| QUIZ-1367 | Choose the form of a question from its objective | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1368 | Name each assumption and each missing technical condition | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1369 | Replace one weak wrong answer, and measure more shortcuts | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
+| QUIZ-1370 | Make a hard question hard through its reasoning | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1371 | Turn a finding into an engineering problem | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
+| QUIZ-1372 | Keep the good and the bad reference questions as fixed tests | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1373 | Simulate 1,000 quizzes of a branch | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1374 | Review a whole quiz as a player gets it | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1375 | Draw a varied quiz | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1376 | Put the new findings in one report and in the pull request | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
+| QUIZ-1377 | Take the Vibe Coding bank through the new reviews | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
