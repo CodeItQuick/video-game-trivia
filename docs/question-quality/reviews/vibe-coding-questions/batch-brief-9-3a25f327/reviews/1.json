@@ -1,0 +1,122 @@
+{
+  "questionKey": "YbydUCSQImkv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A prompt asks an AI chat for a function that adds the prices of a cart. The chat does not see the real API data. Which property of that data must the prompt mention, because the generated function otherwise gives a wrong total?",
+  "inferredObjective": "The player can compare a prompt with the real data and find the detail that breaks the generated code when the prompt leaves it out.",
+  "inferredConcept": "Give the model the facts about your context that it cannot see and that differ from its likely default assumption.",
+  "givenInformation": [
+    "The prompt asks for cartTotal(items), says that each item has a name and a price, and asks for the sum of the prices.",
+    "The chat cannot see the data.",
+    "The API returns each price as a quoted JSON value, such as \"12.50\".",
+    "The sample cart has three items, and the Pen item occurs two times.",
+    "Each sample price has two decimals."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The prompt does not give the type of price, so the chat probably assumes a number and writes sum + item.price. With string prices, JavaScript concatenates: 0 + \"12.50\" + \"5.00\" + \"5.00\" gives \"012.505.005.00\". The function must convert each price first. The other facts do not change the total of a normal sum.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "\"price\": \"12.50\"",
+    "The chat cannot see your data.",
+    "Return the sum of the prices."
+  ],
+  "assumedKnowledge": [
+    "A quoted value in JSON is a string.",
+    "The + operator in JavaScript concatenates when one operand is a string.",
+    "A usual sum loop starts at 0 and handles an empty array and repeated items."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The checkout passes the items of the API to cartTotal without a conversion of the prices.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The + operator concatenates strings in JavaScript.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Without a stated type, the chat probably treats a price as a number.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The chat cannot find the type of the prices itself.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The right total is about the display format, so the function must return 22.50 and not 22.5.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The prompt says \"Return the sum of the prices\", and the string prices in the sample give a wrong sum before any format matters."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The sample shows quoted prices and the prompt does not say so. A usual sum with + then joins text, and the checkout shows a wrong total for each cart.",
+      "assumptions": [
+        "The generated code adds the prices with + and no conversion."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fact that breaks the usual sum for the cart that the setup shows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A reduce call with no initial value throws an error on an empty array, so the chat must know that a cart can be empty.",
+      "assumptions": [
+        "The chat writes reduce with no initial value.",
+        "The checkout shows a total for an empty cart."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A usual sum starts at 0 and returns 0 for an empty cart. The setup shows a cart with items, and its total is wrong for a different cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Money needs two decimals. The fact tells the chat to round floating-point errors and to show 22.50.",
+      "assumptions": [
+        "The prices are already numbers.",
+        "The function also formats the total."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The prices in the sample are strings. A round or a format step does not repair a sum that joined the strings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The Pen occurs two times in the sample. If the chat removes duplicates or groups by name, the total is too low.",
+      "assumptions": [
+        "The chat removes duplicates although the prompt does not ask for it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The prompt asks for the sum of the prices of the items, and a usual loop adds each entry, repeated or not.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

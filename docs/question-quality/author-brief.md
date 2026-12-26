@@ -25,9 +25,7 @@ developer of this tier has. Prefer questions that let the player do one of these
 
 Read these files first, and no other file of the repository:
 
-- `<ROOT>/.claude/skills/sharpening-quiz-questions/references/`: `drafting-a-puzzle.md` first, then `language-rules.md`,
-  `context-checklist.md`, `assessment-types.md`, `distractor-rules.md`, `structure-rules.md`, `scenario-and-calibration-rules.md`
-- `<ROOT>/.claude/skills/sharpening-quiz-questions/examples/`: `short-pairs.ts` for the length and the tone, and `decisive-clue.ts` for the clue
+- `<ROOT>/.claude/skills/sharpening-quiz-questions/SKILL.md`. If this brief disagrees with it, follow the skill.
 - `<ROOT>/domain/src/vibe-coding-questions/junior.ts`, one question with an `intent`, and only for the layout of the file
 
 ## The order of the work
@@ -42,8 +40,8 @@ about the study.
    another clue decide. Another trade is not another situation.
 3. Write the decisive clue: the fact that makes the key better than each other answer.
 4. **Ask if code, a log, a configuration or a table says the scenario in fewer words than prose.** If it does, use it: 12 lines at most,
-   only the lines that the answer needs, real names, valid syntax, and messages that the tool really prints. `structure-rules.md`, rule 8,
-   has the form of a block. Rule 9 has the form of a table, for a comparison of values, and of an ordered list, for an order of events.
+   only the lines that the answer needs, real names, valid syntax, and messages that the tool really prints. `SKILL.md`
+   has the form of a block, of a table for a comparison of values, and of an ordered list for an order of events.
 5. Write the setup, the question and the four answers. For each wrong answer, write what that player misunderstands. Then
    delete each sentence, name, date and number that changes no reasoning.
 6. Read the ledger rows. Give each row to the one question that it supports best, and use it one time at most. Aim at a row for half of your
@@ -73,7 +71,7 @@ Others compare the key, the explanation and the objective with the ledger row.
    setup, or `intent.requiredKnowledge` names it. A study result is never such knowledge: if the key needs it, the setup gives it, and the
    question asks what follows. If the question is about the reading of a result, `learningObjective` says so.
 2. **Exactly one defensible answer.** An expert who does not know the study looks for the condition under which a wrong answer is right. Write that
-   condition in the facts file, with the words of the setup that exclude it. If no words do, add them or change the answer. Typical gaps:
+   condition in the facts file, with the words of the setup that exclude it. If no words do, change the answer. Typical gaps:
    who built the part, how a result was scored, what the tester already knows, "What do you do first?" with no aim, two causes that fit
    one observation, and a word with two meanings.
 3. **Three wrong answers that a developer proposes.** Each one is a common misconception, an implementation mistake or a design choice that is weaker

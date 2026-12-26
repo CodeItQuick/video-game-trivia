@@ -1,6 +1,0 @@
-{
-    "severity": { "QQ038": "Warning" },
-    "category": { "QQ038": "comprehension" },
-    "settings": { "maxLines": 12 },
-    "accepted": []
-}

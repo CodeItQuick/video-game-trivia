@@ -3,9 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.REASONING_KINDS = exports.DIFFICULTY_OF_TIER = exports.ASSESSMENT_TYPES = void 0;
 exports.tierOf = tierOf;
 /**
-The six assessment types of a question. QUIZ-1235 teaches them. Add a seventh
-here, in `assessment-types.md` of the authoring skill and in its examples:
-`validate-question-skills.mjs` compares the three.
+The six assessment types of a question. Add a seventh here and in `assessment-types.md`
+of the skill `reviewing-question-clarity`: no script compares the two.
 */
 exports.ASSESSMENT_TYPES = [
     'practical-application',

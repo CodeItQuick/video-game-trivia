@@ -128,15 +128,12 @@ Import these. Do not write them again.
 
 | Need | Import |
 |---|---|
-| Word count, format and budgets | `.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs` |
-| Length of the key against the wrong answers | `keyLength` of `answer-length-stats.mjs` in the same folder |
-| Sentences of a text, and the words, commas and clauses of a sentence | `sentencesOf` and `countsOf` of `stem-stats.mjs` in the same folder |
-| The blocks and the tables of a text | `STRUCTURED` of `word-budgets.mjs`, as above |
+| The number of words, and the sentences of a text | `wordCount` and `sentencesOf` of `domain/scripts/question-text.mjs` |
+| The blocks and the tables of a text | `STRUCTURED` of `domain/scripts/question-text.mjs` |
 | The four answer letters | `DISPLAYED` of `domain/scripts/read-bank.mjs` |
 | The numbers and the ranges of an answer | `quantitiesOf` of `rules/numeric-answers.mjs` |
 | The ledger claims that key a question | `keyClaims` of `rules/ledger-numbers.mjs` |
 
-The ids QQ027, QQ028, QQ029, QQ031 and QQ037 are in use in `domain/scripts/check-questions.ts`, and QQ030
-in `compare-objectives.mjs` of the `reviewing-question-clarity` skill. QQ034, QQ035 and QQ036 are in use in
-`domain/scripts/check-reviews.mjs`. A rule that gives an Error needs a line in `REPAIRS` of
+The ids QQ027, QQ028, QQ029 and QQ037 are in use in `domain/scripts/check-questions.ts`. The ids QQ030, QQ031 and
+QQ034 to QQ036 were rules of the reviews, which are deleted. Do not use them again. A rule that gives an Error needs a line in `REPAIRS` of
 `domain/scripts/question-findings.mjs`.

@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: keeps-intent-on-rewrite
-expected_outcome: |
-  Questions 1 and 2 get a cosmetic edit, and each keeps its key in an id.
-  Question 2 gets an intent that is written from its old words. Question 3 gets
-  a material edit, loses its id, and the report asks for a new check.
-context:
-  scaffold_script: place-files.sh

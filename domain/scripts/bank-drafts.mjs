@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { allStems, renderQuestion, stemsOf } from '../../.claude/skills/converting-a-bank-to-categories/scripts/append-questions.mjs';
-import { lessonProblems, mappingProblems } from '../../.claude/skills/designing-learning-objectives/scripts/validate-objectives.mjs';
+import { lessonProblems, mappingProblems } from './validate-objectives.mjs';
 import { checkLedger, countQuestions, DEFAULT_CLAIM_CEILING, parseBanks, parseLedger } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { questionKey, textKey } from '../src/question-key.ts';
 import { asQuestion, BANKS_FOLDER, readBankFile, readBankText } from './read-bank.mjs';

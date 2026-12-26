@@ -296,8 +296,8 @@ rules:
   object, `{ heading, text }`, not a string: the type check fails a string.
 - **A worked example goes in an aside.** Work one small case through to its
   takeaway, as `silent-failures` does (QUIZ-1331). To join it to a scored
-  question on a different situation, use "Join a lesson to a fresh question"
-  in `designing-learning-objectives`.
+  question on a different situation, read "The link to a lesson"
+  in `docs/learning-objectives/README.md`.
 - **The table is the recap.** Put `show` after the findings, with its rows in
   the finding order. Give the table `claimIds`, one for each row, so that each
   row carries its badge.

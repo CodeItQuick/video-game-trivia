@@ -16,7 +16,7 @@ const OBJECTIVES = 'objective-schema';
 What to do for each rule that can fail `questions:check`. docs/question-quality/commands.md names the owner of each one.
 */
 export const REPAIRS = {
-    [SCHEMA]: 'Correct the id or the intent, as references/intent-and-identity.md of sharpening-quiz-questions says',
+    [SCHEMA]: 'Correct the id or the intent, as domain/src/question-intent.ts says',
     [OBJECTIVES]: 'Correct the entry that the message names, as docs/learning-objectives/README.md says',
     QQ001: 'Write a different wrong answer',
     QQ002: 'Change the numbers so that no two answers overlap',
@@ -25,10 +25,6 @@ export const REPAIRS = {
     QQ027: 'Write the learningObjective of the intent',
     QQ028: 'Write the rationale of each wrong answer in the intent',
     QQ029: 'Name a strong or moderate claim of the ledger of the area',
-    QQ031: 'Write or correct the explanation, and run the explanation review of reviewing-question-clarity',
-    QQ034: 'Add the question to docs/learning-objectives/mappings/<area>.json with its present version',
-    QQ035: 'Run `npm run questions:review:blind -- <bank file> --changed --again`, and finish the review with reviewing-question-clarity',
-    QQ036: 'Read the findings of the review, then revise or replace the question and review it again. Ask the user if the review needs a person',
     QQ037: 'State needsSoftwareKnowledge and reasoning in the intent, as docs/question-quality/difficulty.md says. Ask a recall question only in the junior or mid tier',
 };
 

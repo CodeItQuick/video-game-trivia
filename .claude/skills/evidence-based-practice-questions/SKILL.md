@@ -23,8 +23,8 @@ practice claims**: what the literature supports, what it contests, and what is
 widely believed with no support at all. The grades then set what a question may
 claim: only a graded finding stands behind a key, and folklore supplies distractors.
 
-**The ledger does not choose what a question asks.** `designing-learning-objectives` does. It
-starts from the role and the gaps in practice, and chooses claims last. A finding
+**A claim is not a question.** `designing-learning-objectives` turns a claim into something that
+a developer does at work, and the question tests that. A finding
 is not a learning goal because it is in the ledger. It can also be background or
 an unscored prediction.
 
@@ -70,7 +70,7 @@ to a reviewed question. This skill is step 1.
 - **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
 - **Output:** a graded ledger that `validate-ledger.mjs` passes, and a list of flagged questions.
 - **Next:** at L2 or better, `converting-a-bank-to-categories` for a bank with free
-  tags. For a bank with categories, `designing-learning-objectives` chooses the objectives, and then
+  tags. For a bank with categories, `designing-learning-objectives` turns claims into objectives, and then
   `keying-a-bank-to-its-ledger` links the questions to the claims. Below L2,
   another run of this skill for the next level.
 
@@ -456,8 +456,8 @@ questions, nothing else.
 ### 6. Author questions (only when asked)
 
 **Select the objective first, then the claim.** Take an objective and a situation from
-`docs/learning-objectives/<area>.json`. If the area has no catalogue, run
-`designing-learning-objectives` first. Then read the claims that the objective links. The facts of
+`docs/learning-objectives/<area>.json`. If no objective fits, run
+`designing-learning-objectives` on a claim first. Then read the claims that the objective links. The facts of
 the question and relevant knowledge must decide the key. A result that only a reader
 of the study knows cannot decide it.
 
@@ -469,8 +469,7 @@ instead (`converting-a-bank-to-categories`, step 7).
 Two constraints bind every question written here, stem and answers alike:
 
 - **No em dashes and no en dashes.** Use a comma or two sentences. A colon is
-  allowed only when all four answers use one (`sharpening-quiz-questions`, Hard
-  Constraint 1). `grep -n "—\|–" <file>` must come back empty.
+  allowed only when all four answers use one (`sharpening-quiz-questions`). `grep -n "—\|–" <file>` must come back empty.
 - **Turn the finding into an engineering situation, in the words of a developer.** The study
   name, the year, the sample size and the benchmark stay out of the setup, unless the answer
   needs them. Do not ask the player to remember a statistic, and do not widen the finding.

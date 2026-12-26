@@ -11,7 +11,6 @@
 //     npm run check-questions -- --since main
 // Rule QQ037 asks if it needs software knowledge, and which reasoning it needs. Without `--since` it
 // fails a question of the senior or staff tier that asks only for recall.
-// Rule QQ031 asks for an explanation too, with a review of the present brief that approved the present words and claims.
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
 // checks nothing. An author copies a key into an `id` before a cosmetic edit.
@@ -21,10 +20,8 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { changedWithoutDepth, changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
-import { EXPLANATION_PROMPT_VERSION } from '../../.claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs';
 import { mergeBase, movedQuestions, questionsAt } from './bank-history.mjs';
 import { setupProblems } from './checks/setup-check.js';
-import { explanationProblems, explanationStatuses } from './checks/explanation-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
 import { BANKS_FOLDER } from './read-bank.mjs';
 
@@ -77,7 +74,6 @@ if (sinceAt !== -1) {
     }
 }
 const problems: string[] = [];
-const statuses = explanationStatuses(path.join(ROOT, 'docs/question-quality/reviews'), EXPLANATION_PROMPT_VERSION);
 const movedTo = since ? movedQuestions(ROOT, since) : undefined;
 let questionCount = 0;
 
@@ -94,7 +90,7 @@ for (const folder of folders) {
         const base = questionsAt(ROOT, since, path.join(SRC, one.file), one.questions);
         // A question that moved to another file of its bank did not change.
         const known = [...base, ...moved];
-        problems.push(...changedWithoutObjective(one, known), ...changedWithoutRationale(one, base, moved), ...changedWithoutDepth(one, known), ...explanationProblems(one, known, statuses));
+        problems.push(...changedWithoutObjective(one, known), ...changedWithoutRationale(one, base, moved), ...changedWithoutDepth(one, known));
     }
 }
 

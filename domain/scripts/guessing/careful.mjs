@@ -5,22 +5,13 @@
 // choices. A stored choice belongs to the texts of the four answers, so after an edit of an answer the
 // question is not measured.
 import { hash } from 'node:crypto';
-import { batchesOf } from '../../../.claude/skills/reviewing-question-clarity/scripts/batch-prompts.mjs';
-import { LABELS, schemaProblems } from '../../../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs';
 import { wordsOf } from '../read-bank.mjs';
 import { blinded, drawn } from './harness.mjs';
 
 const NONE = 'none';
-const REPLY_SCHEMA = {
-    type: 'object',
-    properties: {
-        choices: {
-            type: 'array',
-            items: { type: 'object', properties: { item: { type: 'number' }, choice: { type: 'string', enum: [...LABELS, NONE] } } },
-        },
-    },
-};
-
+const LABELS = ['A', 'B', 'C', 'D'];
+const CHOICES = [...LABELS, NONE];
+const CHOICES_TEXT = CHOICES.map(label => `'${label}'`).join(', ');
 /**
 The name of four answers in the store. The order of the answers does not change it.
 */
@@ -47,7 +38,7 @@ export function itemBatches(questions, { seed, count, size }) {
         .toSorted((one, two) => rank.get(one) - rank.get(two))
         .slice(0, count)
         .map((question, at) => ({ item: at + 1, answers: blinded(question, seed).answers.map((text, position) => ({ label: LABELS[position], text })) }));
-    return batchesOf(items, size);
+    return Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
 }
 
 export const promptOf = (items, replyFile) => `# The most careful answer
@@ -79,8 +70,9 @@ ${JSON.stringify(items, undefined, 1)}
 The problems of the reply to one batch: a wrong form, or an item that does not have exactly one choice.
 */
 export function replyProblems(reply, items) {
-    const problems = schemaProblems(REPLY_SCHEMA, reply, 'reply');
-    if (problems.length > 0) {return problems;}
+    if (!Array.isArray(reply?.choices)) {return ['reply.choices is not a list'];}
+    const unknown = reply.choices.entries().filter(([, one]) => !CHOICES.includes(one?.choice)).toArray();
+    if (unknown.length > 0) {return unknown.map(([at, one]) => `reply.choices[${at}].choice is '${one?.choice}', not one of ${CHOICES_TEXT}`);}
     const given = reply.choices.map(one => one.item);
     const wanted = items.map(one => one.item);
     return [

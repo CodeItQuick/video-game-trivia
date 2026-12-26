@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "setup": "You are about to send this prompt to an AI chat: \"Write a JavaScript function cartTotal(items). Each item has a name and a price. Return the sum of the prices.\"\nThe chat cannot see your data. Your checkout API returns carts like this:\n```json\n[\n  { \"name\": \"Mug\", \"price\": \"12.50\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" }\n]\n```",
+      "question": "Which fact does the prompt need so that your checkout shows the right total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A price is a string"
+        },
+        {
+          "label": "B",
+          "text": "A cart can be empty"
+        },
+        {
+          "label": "C",
+          "text": "A price has two decimals"
+        },
+        {
+          "label": "D",
+          "text": "A cart can repeat an item"
+        }
+      ],
+      "written": {
+        "learningObjective": "Find the missing detail in a prompt that lets the LLM build a version with a wrong result for the user.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "in JavaScript, + joins a string to the value before it, and adds only when both values are numbers"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can compare a prompt with the real data and find the detail that breaks the generated code when the prompt leaves it out.",
+        "inferredConcept": "Give the model the facts about your context that it cannot see and that differ from its likely default assumption.",
+        "selectedReason": "The prompt does not give the type of price, so the chat probably assumes a number and writes sum + item.price. With string prices, JavaScript concatenates: 0 + \"12.50\" + \"5.00\" + \"5.00\" gives \"012.505.005.00\". The function must convert each price first. The other facts do not change the total of a normal sum.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "\"price\": \"12.50\"",
+          "The chat cannot see your data.",
+          "Return the sum of the prices."
+        ],
+        "assumedKnowledge": [
+          "A quoted value in JSON is a string.",
+          "The + operator in JavaScript concatenates when one operand is a string.",
+          "A usual sum loop starts at 0 and handles an empty array and repeated items."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

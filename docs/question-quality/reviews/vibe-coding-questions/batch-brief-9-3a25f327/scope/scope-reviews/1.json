@@ -1,0 +1,100 @@
+{
+  "questionKey": "YbydUCSQImkv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"You\" are a person with a checkout API who sends a prompt for a small function to an AI chat. The setup does not say that the person is a beginner.",
+      "inEvidence": "\"120 beginning coders\" and \"more than 900 CS1 students\". The boundary says \"Programming students, not non-programmers\".",
+      "standing": "wider",
+      "explanation": "The words \"Your checkout API\" suggest a person who works on a real shop, and the evidence covers only programming students. The question does not say how often such a person omits a detail, so the gap is small.",
+      "suggestedFix": "Make the writer of the prompt a beginner, for example \"You are new to programming, and you build a practice shop.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person describes a small function in words, and the prompt omits a fact about the input that the chat cannot see.",
+      "inEvidence": "Beginners wrote and edited prompts \"for problems at their own skill level\", and the most common failure was \"leaving out key details\".",
+      "standing": "match",
+      "explanation": "A sum of prices is a small problem that a beginner could write, and the prompt says only \"a name and a price\". The type of the price is one specific example of a key detail that is left out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The function that comes back must give the right total for the real carts.",
+      "inEvidence": "The studies looked at \"working prompts\" and at the failures of prompts.",
+      "standing": "match",
+      "explanation": "A right total is the same kind of result as a working prompt. The claim does not give the fact that JavaScript joins strings with the plus operator. That fact selects this detail over the other three, and it is a detail of the scenario, not a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A missing key detail puts the result at risk, so the prompt needs the detail.",
+      "inEvidence": "\"the most common failure of more than 900 CS1 students was leaving out key details\"",
+      "standing": "match",
+      "explanation": "Both go the same way: the omission of a key detail goes with a prompt that fails.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no model and no study, and speaks of \"an AI chat\".",
+      "inEvidence": "\"a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\"",
+      "standing": "match",
+      "explanation": "The question makes no statement about the quality of a model or about a failure rate. The age and the size of the models do not change which fact is absent from the prompt, because the setup says \"The chat cannot see your data\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The prompt \"needs\" one fact for the right total.",
+      "inEvidence": "Grade \"moderate\". The omission of key details was \"the most common failure\", not the only one.",
+      "standing": "match",
+      "explanation": "The question asks which of four facts the prompt needs. It does not say that each prompt without the fact fails, or that the fact alone guarantees a right total.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prompt needs the type of the price so that the checkout shows the right total.",
+      "inEvidence": "The claim itself names the omission of key details as a failure of the prompts.",
+      "severity": "none",
+      "explanation": "The question applies the named failure to one prompt. It does not turn a correlation between two measures into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One prompt lacks one fact, and the setup shows both the prompt and the data.",
+      "inEvidence": "Results for groups of 120 and more than 900 students.",
+      "severity": "none",
+      "explanation": "The question does not predict from the group result that this person omits a detail. The reader sees the omission in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which fact does the prompt need\"",
+      "inEvidence": "\"the most common failure\"",
+      "severity": "none",
+      "explanation": "The question gives no frequency, and it does not say that an omission always gives a wrong total.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The prompt is not yet sent (\"You are about to send this prompt\"), so no system failed.",
+      "inEvidence": "The claim compares no systems across tasks.",
+      "severity": "none",
+      "explanation": "The question explains no failure of one system from a benchmark or a corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Any person with a checkout API who uses any AI chat.",
+      "inEvidence": "\"Programming students\", with \"a code model of 2023\" and \"GPT-4o mini\".",
+      "severity": "minor",
+      "explanation": "The setup moves a finding about students to a person who can be a professional. A player who learns the exact finding does the same thing: the player puts the key detail of the data in the prompt.",
+      "suggestedFix": "Make the writer of the prompt a beginner, for example \"You are new to programming, and you build a practice shop.\""
+    }
+  ]
+}

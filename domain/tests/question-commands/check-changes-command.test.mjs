@@ -90,17 +90,6 @@ describe('node domain/scripts/check-changes.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(0);
     });
 
-    it('checks a changed question skill, and exits 1 on its problem', () => {
-        repository.write('.claude/skills/reviewing-question-clarity/SKILL.md', 'no frontmatter\n');
-        repository.commit();
-        repository.write('.claude/skills/reviewing-question-clarity/SKILL.md', 'still no frontmatter\n');
-
-        const { status, stdout } = check();
-
-        expect(stdout).toContain('The changed question skills: reviewing-question-clarity');
-        expect(status).toBe(1);
-    });
-
     it('runs the tests and the measure of the rules when a rule changed', () => {
         repository.write('domain/scripts/question-rules/rules/qq001.mjs', '');
         repository.commit();

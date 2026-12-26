@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Repository } from './repository.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-coverage.mjs');
-const REAL_BANK = path.join(import.meta.dirname, '../../src/vibe-coding-questions');
 const BASELINE = path.join(import.meta.dirname, '../../../docs/question-quality/vibe-coding-coverage-baseline.json');
 const BANK = 'vibe-coding-questions';
 const FILE = `${BANK}/mid.ts`;
@@ -73,12 +72,12 @@ describe('node domain/scripts/question-coverage.mjs', { timeout: 60_000 }, () =>
         expect(JSON.parse(json).banks[BANK]).not.toHaveProperty('unusedScenarios');
     });
 
-    it('prints the warnings apart from the review findings, and says that no review exists', () => {
+    it('prints the lists and the warnings', () => {
         const { status, stdout } = run('empty');
 
         expect(status).toBe(0);
         expect(stdout).toContain('Unmapped: 2 (mid.ts#1, mid.ts#2)');
-        expect(stdout).toMatch(/\nWARNINGS, [^]+\nIncidental figures: 0\n\nREVIEW FINDINGS: none, because no question has a finished review\n$/);
+        expect(stdout).toMatch(/\nWARNINGS, [^]+\nIncidental figures: 0\n$/);
     });
 
     it('exits 0 when a question has a flag', () => {
@@ -105,13 +104,6 @@ describe('node domain/scripts/question-coverage.mjs', { timeout: 60_000 }, () =>
 
         expect(bank.questions).toBe(400);
         expect(Object.keys(bank.places)).toHaveLength(400);
-        expect(bank).not.toHaveProperty('review');
-    });
-
-    it('reads the reviews of the real bank', () => {
-        const { stdout } = repository.run(COMMAND, REAL_BANK, '--json');
-
-        expect(JSON.parse(stdout).banks[BANK].review.reviewed).toBeGreaterThan(0);
     });
 
     it.each([

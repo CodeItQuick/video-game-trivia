@@ -9,20 +9,19 @@
 // `--objectives` names the folder of the catalogues and the mappings, and docs/learning-objectives is
 // the default. Both files of an area can be absent. docs/question-quality/coverage.md explains the output.
 //
-// The warnings come from the words of the bank. The review findings come from review-questions.mjs, and a
-// saved file does not hold them, because they change with each review.
+// The warnings come from the words of the bank.
 //
-// It exits 0 for each warning and each finding. It exits 1 when `--check` finds that the file differs
+// It exits 0 for each warning. It exits 1 when `--check` finds that the file differs
 // from a new run, and 2 when it cannot run.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { coverageOf, reviewOf } from './question-coverage/coverage.mjs';
+import { coverageOf } from './question-coverage/coverage.mjs';
 import { readObjectives } from './question-coverage/objectives.mjs';
 import { asQuestion, bankFolders, readBanks } from './read-bank.mjs';
-import { jsonOf, REPOSITORY } from './run-script.mjs';
+import { REPOSITORY } from './run-script.mjs';
 import { table } from './table.mjs';
 
 const require = createRequire(import.meta.url);
@@ -72,12 +71,6 @@ const countText = (keys, places) => keys.length > 0 ? `${keys.length} (${placesT
 
 const WARNINGS = { repeatedTemplates: 'Repeated templates', repeatedScenarios: 'Repeated scenarios', incidentalFigures: 'Incidental figures' };
 
-function reviewText(review) {
-    if (review.reviewed === 0) {return 'REVIEW FINDINGS: none, because no question has a finished review';}
-    const heading = `REVIEW FINDINGS, from the reviews of ${review.reviewed} of ${review.questions} questions: ${review.findings.length}. Pending: ${review.pending}`;
-    return [heading, ...review.findings.map(one => `  ${one.question}  ${one.status}: ${one.why}`)].join('\n');
-}
-
 function bankText([bank, result]) {
     const { places } = result;
     const lists = [
@@ -98,7 +91,6 @@ function bankText([bank, result]) {
                 ...result.warnings[name].map(one => `  ${one.message}: ${placesText(one.questions, places)}`),
             ]),
         ].join('\n'),
-        reviewText(result.review),
     ].join('\n\n');
 }
 
@@ -110,7 +102,7 @@ function differences(saved, banks) {
     });
 }
 
-async function main() {
+function main() {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
         options: {
@@ -138,15 +130,12 @@ async function main() {
         return changed.length === 0 ? 0 : 1;
     }
 
-    const reviews = await jsonOf('review-questions.mjs', ...targets, '--status');
-    const rows = Map.groupBy(reviews.questions, one => one.bank);
-    const result = Object.fromEntries(Object.entries(banks).map(([bank, one]) => [bank, { ...one, review: reviewOf(rows.get(bank)) }]));
-    console.log(values.json ? JSON.stringify({ banks: result }, undefined, 2) : Object.entries(result).map(one => bankText(one)).join(BETWEEN_BANKS));
+    console.log(values.json ? JSON.stringify({ banks }, undefined, 2) : Object.entries(banks).map(one => bankText(one)).join(BETWEEN_BANKS));
     return 0;
 }
 
 try {
-    process.exitCode = await main();
+    process.exitCode = main();
 } catch (error) {
     console.error(error.message);
     process.exitCode = 2;

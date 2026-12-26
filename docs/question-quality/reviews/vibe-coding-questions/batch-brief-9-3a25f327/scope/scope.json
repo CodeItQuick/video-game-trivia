@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "setup": "You are about to send this prompt to an AI chat: \"Write a JavaScript function cartTotal(items). Each item has a name and a price. Return the sum of the prices.\"\nThe chat cannot see your data. Your checkout API returns carts like this:\n```json\n[\n  { \"name\": \"Mug\", \"price\": \"12.50\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" }\n]\n```",
+      "question": "Which fact does the prompt need so that your checkout shows the right total?",
+      "correctAnswer": "A price is a string",
+      "wrongAnswers": [
+        "A cart can be empty",
+        "A cart can repeat an item",
+        "A price has two decimals"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    }
+  ]
+}

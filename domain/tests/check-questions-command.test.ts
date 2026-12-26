@@ -17,8 +17,6 @@ const intent = {
     reasoning: 'apply',
 };
 
-const approvalBy = (promptVersion: string) => JSON.stringify({ results: [{ explanationKey: 'xXzf2KSlhuRL', promptVersion, status: 'approved' }] });
-
 // Each run starts git and ts-node, which take seconds on a busy computer.
 describe('npm run check-questions', { timeout: 60_000 }, () => {
     let repository: CheckQuestionsRepository;
@@ -81,7 +79,6 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         repository.commit();
         repository.git('switch', '--quiet', '--create', 'topic');
         repository.writeBank([which, { ...other, intent, explanation: 'Because x is true.' }]);
-        repository.write('docs/question-quality/reviews/area/explanation-results.json', approvalBy('explanation-brief-2'));
         repository.commit();
         repository.git('switch', '--quiet', 'main');
         repository.writeBank([{ ...which, question: 'Which one of these?' }]);
@@ -94,18 +91,6 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(0);
     });
 
-    it('exits 1 with --since for a new question whose explanation only an older brief approved', () => {
-        repository.writeBank([which]);
-        repository.commit();
-        repository.writeBank([which, { ...other, intent, explanation: 'Because x is true.' }]);
-        repository.write('docs/question-quality/reviews/area/explanation-results.json', approvalBy('explanation-brief-1'));
-
-        const run = repository.check('--since', 'main');
-
-        expect(run.errors).toBe('QQ031 area-questions/rookie.ts #2: an older brief approved the explanation, and a new or changed question needs the present brief. Run the explanation review of reviewing-question-clarity\n');
-        expect(run.exitCode).toBe(1);
-    });
-
     it('exits 1 with --since for a question that the branch added with no intent', () => {
         repository.writeBank([which]);
         repository.commit();
@@ -115,9 +100,8 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
 
         expect(run.errors).toContain('QQ027 area-questions/rookie.ts #2: a new or changed question has no learning objective');
         expect(run.errors).toContain('QQ028 area-questions/rookie.ts #2: no rationale for the wrong answer a, b, e.');
-        expect(run.errors).toContain('QQ031 area-questions/rookie.ts #2: a new or changed question has no explanation');
         expect(run.errors).toContain('QQ037 area-questions/rookie.ts #2: the intent does not state needsSoftwareKnowledge and reasoning');
-        expect(run.output).toBe('2 questions in 1 banks checked, 4 problem(s)\n');
+        expect(run.output).toBe('2 questions in 1 banks checked, 3 problem(s)\n');
         expect(run.exitCode).toBe(1);
     });
 

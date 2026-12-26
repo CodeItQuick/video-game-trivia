@@ -257,9 +257,9 @@ Slice by round and never by tier or by category. A per-tier slice leaves the
 balance guard red until the last ticket lands. A per-category slice writes a
 whole category onto its handful of claims in one sitting.
 
-**Choose the objectives of the round before its claims.** For each cell, take objectives and
+**Choose the objectives of the round before its questions.** For each cell, take objectives and
 situations from `docs/learning-objectives/<area>.json`, by the role and the gaps in practice.
-`designing-learning-objectives` writes that file. A claim with a free slot is not a reason for a question.
+`designing-learning-objectives` turns a claim into a new objective. A claim with a free slot is not a reason for a question.
 If a cell has too few objectives, add an objective or a smaller round, not another costume for a claim.
 
 **Every round runs four scripts, in this order.** QUIZ-265 landed them on
@@ -275,7 +275,7 @@ npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 
 
 `round.json` is an array of `{ file, claim?, question }` and the append writes
 the `<file>#<index>:key` reference into the ledger itself, so the reference
-and the question cannot disagree. Run `answer-length-stats.mjs` on each tier
+and the question cannot disagree. Run `node domain/scripts/question-rules.mjs --rule QQ008` on each tier
 file between the append and the levelling: E21 saw 17 to 35 flags a round on
 the first draft, all keys of three words against two-word distractors. The
 levelling script cannot touch `c` and refuses an index below `--from`, which
@@ -321,14 +321,9 @@ its picker came on at round 1 and not at round 5.
   `server/public/assets/*` and `2127a75` does not. QUIZ-191 exists because that
   bundle drifts from its source unwatched.
 
-The four below came out of E18 and E19. QUIZ-225 paid the first three, which
+The three below came out of E18 and E19. QUIZ-225 paid the first three, which
 `NOW.md` carried for a sitting before they reached here.
 
-- **Checking answer form with the wrong script.** Use
-  `sharpening-quiz-questions/scripts/answer-length-stats.mjs` on a prose bank, not
-  `short-form-stats.mjs`. QUIZ-209 found the observability answers guessable from
-  their length *after* the short-form script reported clean, because that script
-  measures a shape those answers do not have.
 - **Letting two questions share a stem.** `generate-citations.mjs` resolves a
   ledger reference to a stem and keys the generated file by stem text, so a
   duplicate stem makes a citation ambiguous. A `setup` does not disambiguate it,

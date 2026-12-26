@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798280519261",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-26T10:22:30.120Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "tags": [
+        "Builders & Skills",
+        "Missing Details"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The right total is about the display format, so the function must return 22.50 and not 22.5.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The prompt says \"Return the sum of the prices\", and the string prices in the sample give a wrong sum before any format matters."
+        }
+      ],
+      "inferredObjective": "The player can compare a prompt with the real data and find the detail that breaks the generated code when the prompt leaves it out.",
+      "inferredConcept": "Give the model the facts about your context that it cannot see and that differ from its likely default assumption.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "\"price\": \"12.50\"",
+        "The chat cannot see your data.",
+        "Return the sum of the prices."
+      ],
+      "assumedKnowledge": [
+        "A quoted value in JSON is a string.",
+        "The + operator in JavaScript concatenates when one operand is a string.",
+        "A usual sum loop starts at 0 and handles an empty array and repeated items."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "explanationKey": "Rd610l8srrZc",
+      "setup": "You are about to send this prompt to an AI chat: \"Write a JavaScript function cartTotal(items). Each item has a name and a price. Return the sum of the prices.\"\nThe chat cannot see your data. Your checkout API returns carts like this:\n```json\n[\n  { \"name\": \"Mug\", \"price\": \"12.50\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" }\n]\n```",
+      "question": "Which fact does the prompt need so that your checkout shows the right total?",
+      "correctAnswer": "A price is a string",
+      "wrongAnswers": {
+        "a": "A cart can be empty",
+        "b": "A cart can repeat an item",
+        "e": "A price has two decimals"
+      },
+      "explanation": "An AI fills a gap in your prompt with the usual case, so tell it where your data is different. A price is usually a number, and the prompt does not say that yours is not. The quotes around \"12.50\" show a string. In JavaScript, + joins a string to what comes before it, so a normal loop from 0 returns \"012.505.005.00\" and not 22.5. The other three facts are true, but they do not break that loop. An empty cart gives 0. A second pen is one more row, so the loop adds it. Two decimals change how you show a number, and not how you add it. Next time, paste one real record into the prompt.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    }
+  ]
+}

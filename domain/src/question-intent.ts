@@ -1,7 +1,6 @@
 /**
-The six assessment types of a question. QUIZ-1235 teaches them. Add a seventh
-here, in `assessment-types.md` of the authoring skill and in its examples:
-`validate-question-skills.mjs` compares the three.
+The six assessment types of a question. Add a seventh here and in `assessment-types.md`
+of the skill `reviewing-question-clarity`: no script compares the two.
 */
 export const ASSESSMENT_TYPES: readonly string[] = [
     'practical-application',
