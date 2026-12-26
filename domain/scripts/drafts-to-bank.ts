@@ -18,6 +18,7 @@ import { allLessons } from '../src/lessons/index.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { areaOfBank, plannedFiles, readDrafts, type Draft, type Plan } from './bank-drafts.mjs';
 import { changedWithoutDepth, changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { setupProblems } from './checks/setup-check.js';
 import { questionsOf } from './load-bank.js';
 
 const USAGE = 'usage: npm run drafts-to-bank -- <bank file> <draft file> ... [--apply]';
@@ -40,9 +41,9 @@ function shapeProblems({ position, raw }: Draft): string[] {
 }
 
 /**
-The problems of the ids and the intents that a draft has or causes. An old problem of another question is not one.
+The problems of the ids, the intents and the setups that a draft has or causes. An old problem of another question is not one.
 */
-function intentProblemsOf(bankFile: string, drafts: Draft[], { questions, next, claims }: Plan): string[] {
+function questionProblemsOf(bankFile: string, drafts: Draft[], { questions, next, claims }: Plan): string[] {
     const folder = path.dirname(bankFile);
     const bankWith = (list: RawQuestion[]): BankFile[] => readdirSync(folder).filter(name => name.endsWith('.ts')).map(name => ({
         file: `${path.basename(folder)}/${name}`,
@@ -50,7 +51,7 @@ function intentProblemsOf(bankFile: string, drafts: Draft[], { questions, next, 
     }));
     const place = `${path.basename(folder)}/${path.basename(bankFile)}`;
     const current = { file: place, questions: next };
-    const problemsOf = (list: RawQuestion[]) => [...idProblems(bankWith(list)), ...intentProblems([{ file: place, questions: list }], claims ?? new Map<string, string>())];
+    const problemsOf = (list: RawQuestion[]) => [...idProblems(bankWith(list)), ...intentProblems([{ file: place, questions: list }], claims ?? new Map<string, string>()), ...setupProblems([{ file: place, questions: list }])];
     const known = new Set(problemsOf(questions));
     const places = drafts.map(({ position }) => `${place} #${position}:`);
     return [
@@ -100,7 +101,7 @@ const { drafts, plan } = planOf(bankFile, draftFiles, root);
 for (const draft of drafts) {console.log(planLine(draft, plan, path.basename(bankFile)));}
 for (const { file } of plan.files) {console.log(`  change ${path.relative(root, file).replaceAll('\\', '/')}`);}
 
-const problems = [...plan.problems, ...intentProblemsOf(bankFile, drafts, plan)];
+const problems = [...plan.problems, ...questionProblemsOf(bankFile, drafts, plan)];
 if (problems.length > 0) {fail([...problems, `${problems.length} problem(s). Nothing is written.`], 1);}
 if (isApplied) {
     for (const { file, text } of plan.files) {writeFileSync(file, text);}

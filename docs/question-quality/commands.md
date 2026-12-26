@@ -161,7 +161,8 @@ assessment types, the guesses, the words, the evidence, and one line for each ba
 
 The table "Reading effort" compares the words with the targets of E106, and with the baseline when each target is a whole
 bank. It counts the prose, and it counts code, logs and tables apart. The reading grade reads the setup and the question with
-no technical term, because a developer knows those terms. No value of the table fails a command. A long question needs a written
+no technical term, because a developer knows those terms. The words of a quiz follow the planned mix of two junior, five mid and three senior
+questions. A target that does not fill those three tiers, such as one file, uses its mean. No value of the table fails a command. A long question needs a written
 reason in `word-budgets.json`.
 
 The table "Technical depth" gives the three shares of [the difficulty rubric](difficulty.md). It counts a written exception apart, and it gives

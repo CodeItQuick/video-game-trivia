@@ -646,7 +646,9 @@ loses its citation. No present question has a backslash.
 - A question with a backslash keeps its citation, and a test holds it
 
 ### QUIZ-1356 · A code block with an unknown language passes each check of a draft
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-26. `drafts-to-bank` runs `setupProblems`, the check that the build runs. It refuses a draft with a malformed
+block, table or list, and with code that does not parse. The E106 review reported the same defect as J8, for tables and lists too.
 **Discovered by:** QUIZ-1347 on 2026-12-25. `mid.ts#31` had a block with the language `text`. `drafts-to-bank`, `question-rules.mjs` and
 `questions:review:blind` accepted it, and only `questions:check` failed, after all reviews. The new label needed three more reviews.
 **Value alone:** an author sees the wrong label before a reviewer reads the question.
@@ -662,6 +664,120 @@ correction of `mid.ts#56` and `mid.ts#71` broke that rule, and the evidence revi
 **Acceptance Criteria:**
 - `validate-objectives.mjs` reports a question that keys a claim with the role `limits` in its own objective, and a test holds it
 - `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until a rewrite of the file
+
+### QUIZ-1378 · Correct the author pages that contradict the rules of E106
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings D1, D2, D3, D4, C6, K5, K6. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. `assessment-types.md` still orders a definition of each term and the study in the setup, and an author reads both pages before each question. Two more pages offer a wider format as a remedy that no longer works.
+
+**Value alone:** an author gets one rule from all pages of the authoring and review skills.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- The eval `keeps-context-over-word-count` offers no wider format
+
+### QUIZ-1379 · Correct the numbers and the examples that E106 made old
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings D5, D7, D9, D10, D11, M1, M3, M4, M5, F5, L3. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. A page says that 69 of 400 questions pass Friction, and the number is 152. Two example lines never came from a command. The documented `--check` of the coverage baseline exits 1.
+
+**Value alone:** a reader who runs a documented command gets the documented result.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- `question-coverage.mjs --check` on the Vibe Coding bank exits 0
+
+### QUIZ-1380 · Keep each serious finding on words in the verdict of a review
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings K1, K2, K3, K4. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. A serious finding on `comprehension` or `brevity` is lost when it is in the review that does not decide, and the verdict is then `keep`. No stored review shows the case, and the next conflict can cause it.
+
+**Value alone:** a question that one reviewer cannot read does not get `keep`, and a draft gets the comparison with its tier.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- A test holds the lost finding of K1, for a cleared conflict and for two reviews that agree
+- The user decides if a review that the investigation calls `odd-review` still counts for words
+
+### QUIZ-1381 · Find the setup defects that the build accepts
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings C1, C2, C3, C4, C5. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. The build accepts `const total;`, a table with no outer pipes and a `~~~` block, and it refuses JSX in a `typescript` block. No bank question has one of these today.
+
+**Value alone:** an author sees a defect of a setup in the build, and a player sees no raw characters.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- A test holds each accepted defect and each refused correct block
+
+### QUIZ-1382 · Give the reports and the ranking one meaning for each value
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings F2, F3, F4, F6, L1, L2, L4, L5. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. With no usage file, the JSON of the ranking gives 0 reports, and the page says that 0 is a result. The ranking excuses recall in a senior question, and rule QQ037 fails it.
+
+**Value alone:** an author can trust an empty value and a level in the output of the report commands.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- With no `--usage` file, the JSON gives `null` for the reports and the displays
+
+### QUIZ-1383 · Remove the wrong word warnings of QQ010 and QQ016
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings G1, G4, G5, G6, G7. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. 47 questions get a warning for a question sentence over 10 words, and the criteria name no such limit. QQ010 flags SSE, GGUF and GPT-4V, which a developer knows.
+
+**Value alone:** an author gets a warning only for a limit that the criteria name.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- No question gets QQ016 for the length of its question sentence alone
+- The user decides if HL7, FHIR and EDI are known names
+
+### QUIZ-1384 · Correct the count and the patterns of the guessing strategies
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings H1, H2, H3, H4, H5. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. The strategy "most careful" counts for banks with no measured choice, so two bank results and one topic say "Not proven" in place of "Revise first".
+
+**Value alone:** the action that `guess-keys.mjs` names comes only from strategies that read a question.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- A bank with no measured choice of "most careful" gets the same result as without that strategy
+
+### QUIZ-1385 · Refuse a wrong draft with a clear message in each bank script
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings J1, J2, J3, J4, J5, J6, J7, J9, J10. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. `drafts-to-bank` refuses a single draft for 49 of the 50 positions of `dev-questions/junior-developer.ts`, which QUIZ-1306 needs. `append-questions.mjs` accepts a misspelled `claim` and writes no reference. A wrong file name gives a false pass in `claims-without-question`.
+
+**Value alone:** a command names the draft and the defect, and it writes no bank with a wrong reference.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- A single draft for each position of `dev-questions/junior-developer.ts` passes
+- The row `code_quality-40` of its ledger holds a correct reference
+
+### QUIZ-1386 · Cover the draw, the titles and the setup screens with tests that can fail
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E106 on 2026-12-26, findings A4, A5, A6, B1, B2, B3, H6. `docs/notes/2026-12-26-e106-adversarial-review.md`
+holds the place and the smallest correction of each one. Seven behaviors are correct today, and their tests also pass when the code is wrong. For example, 19 of the 22 edited title ladders have no test, and no route test covers the mix of a drafted topic.
+
+**Value alone:** a change that breaks one of these behaviors fails a test.
+
+**Acceptance Criteria:**
+- Each finding of this ticket has a correction, or a reason why it stays, and the note names the commit
+- For each finding, the changed code that the refuter used fails a test
+
+### QUIZ-1387 · Mutation testing does not start in the domain package
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the correction of finding A1 of the E106 review on 2026-12-26. `npm run mutate -- src/questioners/player-questioner.ts` stops
+in its first test run. Stryker copies only `domain/` into its sandbox, and nine test files import scripts from `.claude/skills/`, so each one ends
+with `Cannot find module`. Nobody can measure the strength of the tests of a domain module now.
+
+**Value alone:** `npm run mutate` gives a score for one file of `domain/src` again.
+
+**Acceptance Criteria:**
+- `npm run mutate -- src/questioners/player-questioner.ts` in `domain/` ends with a score
+- `npm test` in `domain/` still runs the nine files
 
 ---
 
@@ -4204,7 +4320,7 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 Make the question easy to understand and difficult to answer.
 
 **Closed on 2026-12-26, by the user.** The tools and two of the four Vibe Coding files are done. QUIZ-1348, QUIZ-1349 and QUIZ-1353 are skipped. The
-senior and staff files keep the old style, because E107, which planned their rewrite, is skipped too. The adversarial review ran after the epic closed. It found no blocker and three major findings, and all 64 findings are open (`docs/notes/2026-12-26-e106-adversarial-review.md`).
+senior and staff files keep the old style, because E107, which planned their rewrite, is skipped too. The adversarial review ran after the epic closed. It found no blocker and three major findings, which are corrected. QUIZ-1378 to QUIZ-1386 hold the other 61 (`docs/notes/2026-12-26-e106-adversarial-review.md`).
 
 Filed on 2026-12-25 from acceptance criteria that the user wrote.
 [The criteria page](../question-quality/e106-acceptance-criteria.md) holds all 156 of them, word for word, with a number for each
@@ -5075,7 +5191,7 @@ that passed each review of E106.
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Skipped |
 | QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | Yes |
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
-| QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | Yes |
 | QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1362 | Rewrite the junior file of Vibe Coding | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1363 | Record the format and the reasoning activity of each question | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
@@ -5093,3 +5209,13 @@ that passed each review of E106.
 | QUIZ-1375 | Draw a varied quiz | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
 | QUIZ-1376 | Put the new findings in one report and in the pull request | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
 | QUIZ-1377 | Take the Vibe Coding bank through the new reviews | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1378 | Correct the author pages that contradict the rules of E106 | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1379 | Correct the numbers and the examples that E106 made old | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1380 | Keep each serious finding on words in the verdict of a review | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1381 | Find the setup defects that the build accepts | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1382 | Give the reports and the ranking one meaning for each value | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1383 | Remove the wrong word warnings of QQ010 and QQ016 | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1384 | Correct the count and the patterns of the guessing strategies | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1385 | Refuse a wrong draft with a clear message in each bank script | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1386 | Cover the draw, the titles and the setup screens with tests that can fail | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1387 | Mutation testing does not start in the domain package | E101 Question Quality Regression Suite | P2 | No |

@@ -33,6 +33,24 @@
       "explanation": 14804,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3454
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3355
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3352
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3333
+      }
+    },
     "long": {
       "setup": 0,
       "total": 1,
@@ -144,6 +162,24 @@
       "answers": 4140,
       "explanation": 13371,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3390
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3405
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3314
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3312
+      }
     },
     "long": {
       "setup": 0,
@@ -257,6 +293,24 @@
       "answers": 3880,
       "explanation": 16952,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "senior": {
+        "questions": 100,
+        "words": 2915
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2797
+      },
+      "mid": {
+        "questions": 100,
+        "words": 2828
+      },
+      "junior": {
+        "questions": 100,
+        "words": 2818
+      }
     },
     "long": {
       "setup": 0,
@@ -373,6 +427,24 @@
       "explanation": 15918,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3124
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3090
+      },
+      "senior": {
+        "questions": 100,
+        "words": 2987
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2878
+      }
+    },
     "long": {
       "setup": 0,
       "total": 1,
@@ -484,6 +556,24 @@
       "answers": 6932,
       "explanation": 17041,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 4089
+      },
+      "mid": {
+        "questions": 100,
+        "words": 4063
+      },
+      "senior": {
+        "questions": 100,
+        "words": 4057
+      },
+      "staff": {
+        "questions": 100,
+        "words": 4141
+      }
     },
     "long": {
       "setup": 0,
@@ -597,6 +687,24 @@
       "explanation": 17180,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3886
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3706
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3741
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3634
+      }
+    },
     "long": {
       "setup": 3,
       "total": 4,
@@ -709,6 +817,24 @@
       "answers": 3867,
       "explanation": 14846,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3347
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3296
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3296
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3277
+      }
     },
     "long": {
       "setup": 0,
@@ -825,6 +951,24 @@
       "explanation": 13061,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3170
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3043
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3189
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3196
+      }
+    },
     "long": {
       "setup": 0,
       "total": 1,
@@ -937,6 +1081,24 @@
       "answers": 4469,
       "explanation": 19896,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "mid": {
+        "questions": 100,
+        "words": 2889
+      },
+      "junior": {
+        "questions": 100,
+        "words": 2902
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2821
+      },
+      "senior": {
+        "questions": 100,
+        "words": 2789
+      }
     },
     "long": {
       "setup": 0,
@@ -1053,6 +1215,24 @@
       "explanation": 16597,
       "codeAndTables": 0
     },
+    "tiers": {
+      "mid": {
+        "questions": 100,
+        "words": 3552
+      },
+      "junior": {
+        "questions": 100,
+        "words": 3552
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3681
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3501
+      }
+    },
     "long": {
       "setup": 0,
       "total": 2,
@@ -1166,6 +1346,24 @@
       "explanation": 12915,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 4625
+      },
+      "mid": {
+        "questions": 100,
+        "words": 4476
+      },
+      "senior": {
+        "questions": 100,
+        "words": 4426
+      },
+      "staff": {
+        "questions": 100,
+        "words": 4318
+      }
+    },
     "long": {
       "setup": 0,
       "total": 0,
@@ -1276,6 +1474,24 @@
       "answers": 3134,
       "explanation": 12658,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3173
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3048
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3068
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3210
+      }
     },
     "long": {
       "setup": 0,
@@ -1394,6 +1610,24 @@
       "explanation": 23531,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3295
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3202
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3223
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3379
+      }
+    },
     "long": {
       "setup": 0,
       "total": 1,
@@ -1502,6 +1736,24 @@
       "answers": 18588,
       "explanation": 33188,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 50,
+        "words": 3217
+      },
+      "mid": {
+        "questions": 162,
+        "words": 10467
+      },
+      "senior": {
+        "questions": 170,
+        "words": 8053
+      },
+      "staff": {
+        "questions": 167,
+        "words": 9470
+      }
     },
     "long": {
       "setup": 0,
@@ -1613,6 +1865,24 @@
       "answers": 4749,
       "explanation": 21486,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "senior": {
+        "questions": 100,
+        "words": 2931
+      },
+      "junior": {
+        "questions": 100,
+        "words": 2870
+      },
+      "mid": {
+        "questions": 100,
+        "words": 2919
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2997
+      }
     },
     "long": {
       "setup": 0,
@@ -1732,6 +2002,24 @@
       "explanation": 16301,
       "codeAndTables": 0
     },
+    "tiers": {
+      "mid": {
+        "questions": 100,
+        "words": 3681
+      },
+      "staff": {
+        "questions": 98,
+        "words": 3610
+      },
+      "senior": {
+        "questions": 98,
+        "words": 3497
+      },
+      "junior": {
+        "questions": 100,
+        "words": 3670
+      }
+    },
     "long": {
       "setup": 0,
       "total": 3,
@@ -1848,6 +2136,24 @@
       "explanation": 16056,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 4992
+      },
+      "mid": {
+        "questions": 100,
+        "words": 4623
+      },
+      "senior": {
+        "questions": 100,
+        "words": 4680
+      },
+      "staff": {
+        "questions": 100,
+        "words": 4538
+      }
+    },
     "long": {
       "setup": 0,
       "total": 1,
@@ -1959,6 +2265,24 @@
       "answers": 4522,
       "explanation": 14294,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3338
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3309
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3423
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3131
+      }
     },
     "long": {
       "setup": 0,
@@ -2072,6 +2396,24 @@
       "explanation": 13078,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 5268
+      },
+      "mid": {
+        "questions": 100,
+        "words": 5021
+      },
+      "senior": {
+        "questions": 100,
+        "words": 5007
+      },
+      "staff": {
+        "questions": 100,
+        "words": 4941
+      }
+    },
     "long": {
       "setup": 0,
       "total": 0,
@@ -2181,6 +2523,24 @@
       "answers": 13038,
       "explanation": 18005,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 4928
+      },
+      "staff": {
+        "questions": 100,
+        "words": 4979
+      },
+      "mid": {
+        "questions": 100,
+        "words": 5005
+      },
+      "senior": {
+        "questions": 100,
+        "words": 4996
+      }
     },
     "long": {
       "setup": 0,
@@ -2295,6 +2655,24 @@
       "explanation": 14475,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3379
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3359
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3365
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3416
+      }
+    },
     "long": {
       "setup": 0,
       "total": 0,
@@ -2408,6 +2786,24 @@
       "answers": 4188,
       "explanation": 13494,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3415
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3346
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3298
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3287
+      }
     },
     "long": {
       "setup": 0,
@@ -2527,6 +2923,24 @@
       "explanation": 24160,
       "codeAndTables": 0
     },
+    "tiers": {
+      "staff": {
+        "questions": 100,
+        "words": 3322
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3399
+      },
+      "junior": {
+        "questions": 100,
+        "words": 3365
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3250
+      }
+    },
     "long": {
       "setup": 2,
       "total": 2,
@@ -2635,6 +3049,24 @@
       "answers": 3658,
       "explanation": 19552,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 2956
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3046
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3016
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2916
+      }
     },
     "long": {
       "setup": 0,
@@ -2749,6 +3181,24 @@
       "explanation": 11979,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3133
+      },
+      "mid": {
+        "questions": 100,
+        "words": 2969
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3000
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3052
+      }
+    },
     "long": {
       "setup": 0,
       "total": 0,
@@ -2860,6 +3310,24 @@
       "answers": 4052,
       "explanation": 22589,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 2805
+      },
+      "staff": {
+        "questions": 100,
+        "words": 2838
+      },
+      "mid": {
+        "questions": 100,
+        "words": 2845
+      },
+      "senior": {
+        "questions": 100,
+        "words": 2811
+      }
     },
     "long": {
       "setup": 0,
@@ -2974,6 +3442,24 @@
       "explanation": 12357,
       "codeAndTables": 0
     },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 3249
+      },
+      "mid": {
+        "questions": 100,
+        "words": 3186
+      },
+      "senior": {
+        "questions": 100,
+        "words": 3292
+      },
+      "staff": {
+        "questions": 100,
+        "words": 3197
+      }
+    },
     "long": {
       "setup": 0,
       "total": 0,
@@ -3082,6 +3568,24 @@
       "answers": 17178,
       "explanation": 54715,
       "codeAndTables": 0
+    },
+    "tiers": {
+      "junior": {
+        "questions": 100,
+        "words": 10571
+      },
+      "mid": {
+        "questions": 100,
+        "words": 12421
+      },
+      "senior": {
+        "questions": 100,
+        "words": 13088
+      },
+      "staff": {
+        "questions": 100,
+        "words": 13532
+      }
     },
     "long": {
       "setup": 245,

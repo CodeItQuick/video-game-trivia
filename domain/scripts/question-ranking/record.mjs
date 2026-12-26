@@ -5,9 +5,9 @@
 // it, and the JSON shows it as `null`. An empty list or a 0 is a result: somebody looked, and found nothing.
 import { createRequire } from 'node:module';
 import { DISPLAYED, proseWords, totalWords } from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
-import { gradeOfQuestion, hasWrittenReason, limitsPassed } from '../question-report/measure.mjs';
+import { gradeOfQuestion, hasWrittenReason, limitsPassed, tierOfQuestion } from '../question-report/measure.mjs';
 
-const { DIFFICULTY_OF_TIER, tierOf } = createRequire(import.meta.url)('../../../server/src/domain/dist/question-intent.js');
+const { DIFFICULTY_OF_TIER } = createRequire(import.meta.url)('../../../server/src/domain/dist/question-intent.js');
 const LEVELS = Object.values(DIFFICULTY_OF_TIER);
 
 const rounded = value => Number(value.toFixed(1));
@@ -23,9 +23,10 @@ function measuredOf(question) {
     };
 }
 
-function statedOf({ bank, file, intent = {} }) {
+function statedOf(question) {
+    const { intent = {} } = question;
     return {
-        difficulty: DIFFICULTY_OF_TIER[tierOf(`${bank}/${file.split(/[\\/]/).at(-1)}`)],
+        difficulty: DIFFICULTY_OF_TIER[tierOfQuestion(question)],
         learningObjective: intent.learningObjective,
         needsSoftwareKnowledge: intent.needsSoftwareKnowledge,
         reasoning: intent.reasoning,
