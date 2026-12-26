@@ -284,7 +284,7 @@ script counts, and not the `verdict` field of one blind review.
 | `keep` | 90 points or more | Nothing |
 | `keep`, "with small improvements" | 80 to 89 points | Read the list of improvements. A change is optional, and new words need a new review |
 | `reword` | 70 to 79 points, a critical defect, or a serious finding of `comprehension` or `brevity` | Start the [revision loop](#revision-loop) |
-| `replace` | Below 70 points, or a key that is wrong or that the evidence contradicts | Start the revision loop with a large revision. If the objective itself is weak, use the Triage of `sharpening-quiz-questions` |
+| `replace` | Below 70 points, or a key that is wrong or that the evidence contradicts | Start the revision loop with a large revision. If the objective itself is weak, use the section "Revise a file" of `sharpening-quiz-questions` |
 | `escalate` | An investigation stays open | Give the user both reviews and the investigation |
 | None yet | A second review or an investigation is missing | Do step 6. The script exits 1 |
 

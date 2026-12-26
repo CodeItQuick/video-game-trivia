@@ -1,10 +1,10 @@
-// The worked examples of SKILL.md, as a file that the gates can read. QUIZ-1203.
+// One worked example of each format, as a file that the gates can read. QUIZ-1203.
 //
-// SKILL.md shows four of the five, and not the scenario question. The tests beside question-friction.mjs
+// The tests beside question-friction.mjs
 // and short-form-stats.mjs run the gates on this file, and expect no flag and no
-// warning. If you change an example in SKILL.md, change it here too.
+// warning.
 //
-// The three short-form questions are the Three-Shot Exemplars. The first is quoted from
+// The first of the three short-form questions is quoted from
 // the software testing bank. The standard question can cite software_testing-16, and the
 // scenario question software_testing-20. Each key follows from its setup. QUIZ-1326.
 

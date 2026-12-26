@@ -469,8 +469,7 @@ instead (`converting-a-bank-to-categories`, step 7).
 Two constraints bind every question written here, stem and answers alike:
 
 - **No em dashes and no en dashes.** Use a comma or two sentences. A colon is
-  allowed only when all four answers use one (`sharpening-quiz-questions`, Hard
-  Constraint 1). `grep -n "—\|–" <file>` must come back empty.
+  allowed only when all four answers use one (`sharpening-quiz-questions`). `grep -n "—\|–" <file>` must come back empty.
 - **Turn the finding into an engineering situation, in the words of a developer.** The study
   name, the year, the sample size and the benchmark stay out of the setup, unless the answer
   needs them. Do not ask the player to remember a statistic, and do not widen the finding.

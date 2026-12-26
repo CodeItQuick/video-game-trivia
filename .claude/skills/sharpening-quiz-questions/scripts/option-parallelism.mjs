@@ -2,8 +2,8 @@
 // Measures the four DISPLAYED options (a, b, c, e) against each other for
 // grammatical shape, not for length or content. An option that breaks the
 // shape the others share is visible without reading it, which is a tell in
-// exactly the way a length outlier is. See the Option Parallelism section of
-// SKILL.md. Companion to answer-length-stats.mjs and stem-stats.mjs.
+// exactly the way a length outlier is.
+// Companion to answer-length-stats.mjs and stem-stats.mjs.
 //
 //   node scripts/option-parallelism.mjs domain/src/software-testing-questions
 //   node scripts/option-parallelism.mjs domain/src/software-testing-questions/senior-tester.ts

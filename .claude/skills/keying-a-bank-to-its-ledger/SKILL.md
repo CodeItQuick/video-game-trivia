@@ -193,7 +193,8 @@ Leave the other claims uncovered.
 
 ### 5. Convert one tier file
 
-Follow `sharpening-quiz-questions`' Short-Form Conversion. Then the gate loop,
+Follow Short-Form Conversion in
+`sharpening-quiz-questions/references/short-form.md`. Then the gate loop,
 which is where the time goes:
 
 ```bash

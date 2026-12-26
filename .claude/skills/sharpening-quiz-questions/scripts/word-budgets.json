@@ -29,7 +29,7 @@
         "bareQuestionWords": 8
     },
     "anyFormat": {
-        "about": "The longest question sentence that short-form-stats.mjs accepts. It is the 25 words of the Stem Rules.",
+        "about": "The longest question sentence that short-form-stats.mjs accepts.",
         "maxQuestionSentenceWords": 25
     },
     "exceptions": []

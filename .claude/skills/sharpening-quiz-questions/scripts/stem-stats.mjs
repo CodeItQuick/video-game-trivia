@@ -1,6 +1,6 @@
 // Stem readability gate for RawQuestion banks.
 // Measures the STEM (the `question:` field), not the answers.
-// See the Stem Rules section of SKILL.md. Companion to answer-length-stats.mjs.
+// Companion to answer-length-stats.mjs.
 //
 //   node scripts/stem-stats.mjs domain/src/software-testing-questions
 //   node scripts/stem-stats.mjs domain/src/software-testing-questions/senior-tester.ts

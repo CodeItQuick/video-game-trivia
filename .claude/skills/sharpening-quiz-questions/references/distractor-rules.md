@@ -75,7 +75,7 @@ answer to the same problem, and not an answer to a different problem.
 ## 5. The four answers have the same grammar and the same level of detail
 
 Write the four answers in one shape. If one answer gives a condition or a reason,
-the others give one too. `Option Parallelism` in `SKILL.md` has the shapes, and
+the others give one too.
 `scripts/option-parallelism.mjs` measures a key with a different shape.
 
 - Valid: `a: 'Rerun the test'`, `b: 'Delete the test'`, `c: 'Quarantine the test'`, `e: 'Extend the time limit'`

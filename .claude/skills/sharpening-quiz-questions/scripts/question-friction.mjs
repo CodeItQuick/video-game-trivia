@@ -1,5 +1,5 @@
 // Friction gate for RawQuestion banks: how much a player must read before the
-// options make sense. See the Friction Budget section of SKILL.md.
+// options make sense. word-budgets.json holds the limits.
 //
 //   node scripts/question-friction.mjs domain/src/software-testing-questions
 //   node scripts/question-friction.mjs domain/src/software-testing-questions/senior-tester.ts

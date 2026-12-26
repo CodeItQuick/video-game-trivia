@@ -138,10 +138,10 @@ $ python app.py
 ModuleNotFoundError: No module named 'color_kit'
 ```
 
-`structure-rules.md`, rule 8, has the form of a block in a bank file. Rule 9 has the form of a table and of an ordered list.
+The section "Write a block, a table or a list" of `SKILL.md` has the form of each one in a bank file.
 
 Then write the prose as you say it to a colleague at the next desk (`language-rules.md`). Delete each sentence that
-changes no reasoning (`context-checklist.md`, section 9). The targets for the length are in `Three Formats` of `SKILL.md`.
+changes no reasoning (`context-checklist.md`, section 9). The targets for the length are in the section "Write a question" of `SKILL.md`.
 
 ## 8. The check before a review
 
