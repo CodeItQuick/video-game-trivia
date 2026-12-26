@@ -614,7 +614,7 @@ Some of them change a file that an E106 story changes too. Correct those in that
 
 **Progress on 2026-12-25:** each finding of the table is corrected. The user decided E3: a `limits` claim never keys an answer. The note names the commit of each one.
 Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
-**Open:** the 3 findings that nobody reproduced yet, and 2 questions of E3. QUIZ-1347 corrected `mid.ts#56` and `mid.ts#71`, and QUIZ-1349
+**Open:** the 3 findings that nobody reproduced yet, and 2 questions of E3. QUIZ-1347 corrected `mid.ts#56` and `mid.ts#71`, and QUIZ-1377
 decides on `staff.ts#56` and `staff.ts#71`.
 
 **Value alone:** the tools and the pages of E105 say and do the same thing.
@@ -661,7 +661,7 @@ correction of `mid.ts#56` and `mid.ts#71` broke that rule, and the evidence revi
 **Value alone:** an author who names a limiting claim in `evidenceClaimIds` gets a problem, with the objective and the claim.
 **Acceptance Criteria:**
 - `validate-objectives.mjs` reports a question that keys a claim with the role `limits` in its own objective, and a test holds it
-- `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until QUIZ-1349 decides
+- `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until QUIZ-1377 rewrites the file
 
 ---
 
@@ -3132,7 +3132,7 @@ baseline, and the cost of the next bank is known.
 **Changed 2026-12-25:** E105 wins over this epic. The open bank tickets, QUIZ-1294 to QUIZ-1321, wait for QUIZ-1333 and start
 only if it recommends to expand. Their counts of defects come from the old rules, so count again before a bank starts.
 
-**Changed 2026-12-25, later that day:** E106 wins over this epic and over E105. The open bank tickets now wait for QUIZ-1349, which gives them
+**Changed 2026-12-25, later that day:** E106 wins over this epic and over E105. The open bank tickets now wait for QUIZ-1377, which gives them
 their procedure or closes them.
 
 ### QUIZ-1248 · Measure every bank, and change none
@@ -4202,6 +4202,9 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 
 Make the question easy to understand and difficult to answer.
 
+**Closed on 2026-12-26, by the user.** The tools and two of the four Vibe Coding files are done. QUIZ-1348, QUIZ-1349 and QUIZ-1353 are skipped, and
+QUIZ-1377 of E107 takes the senior and staff files. No adversarial review of the epic ran before it closed.
+
 Filed on 2026-12-25 from acceptance criteria that the user wrote.
 [The criteria page](../question-quality/e106-acceptance-criteria.md) holds all 156 of them, word for word, with a number for each
 one. **Covers** in a story names the numbers that it must meet. When a story and that page disagree, the page wins.
@@ -4245,7 +4248,7 @@ reasons behind each wrong answer (QUIZ-1212), the guess strategies (E99), the bl
   asks the user which rule wins, before the first rewrite.
 
 **Order.** QUIZ-1338 to QUIZ-1341 and QUIZ-1343 need nothing and can run in parallel. QUIZ-1336 of E2 comes before QUIZ-1344. No
-bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for the decision of QUIZ-1349.
+bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for the decision of QUIZ-1377.
 
 ### QUIZ-1338 · Measure the reading effort of each question
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -4506,7 +4509,9 @@ keep the old style. The user asked for the junior file now, before developers ju
 - A report compares the old and the new questions, and gives the cost for each question
 
 ### QUIZ-1348 · Let developers judge the rewritten questions
-**Type:** Spike | **Priority:** P1
+**Type:** Spike | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user. No developer judged the rewritten questions, so criteria 15.8 and 15.9 are not met. QUIZ-1377 of E107 asks
+developers about the whole bank. Reopen this ticket if the user wants the judgment before that rewrite.
 **Depends on:** QUIZ-1347
 **Covers:** 15.8, 15.9
 **Discovered by:** the user on 2026-12-25. Agents wrote and reviewed each question of the bank, and no developer judged them.
@@ -4522,7 +4527,9 @@ keep the old style. The user asked for the junior file now, before developers ju
 - The result says what it cannot prove with so few people. An agent does not replace a person in this ticket
 
 ### QUIZ-1349 · Decide on the other files and the other banks
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user. E107 rewrites the Vibe Coding bank with its new author rules, so QUIZ-1377 takes the senior and staff files
+and the decision on the other banks. Reopen this ticket if E107 stops before QUIZ-1377.
 **Depends on:** QUIZ-1347, QUIZ-1348
 **Covers:** 13.10, 15.2 to 15.5, 15.7
 **Discovered by:** the user on 2026-12-25. The criteria ask for the whole Vibe Coding bank before the other tracks.
@@ -4574,7 +4581,10 @@ to correct.
 - The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
 
 ### QUIZ-1353 · Reword the 52 keys that a semicolon shows
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, because a rewrite of the questions corrects it. The Vibe Coding rewrite does not reach these 52 keys: 50 are in
+`dev-questions`, 1 in `llm-apis-questions` and 1 in `observability-questions`. They stay until those banks get a rewrite. Reopen this ticket if
+QUIZ-1377 decides against a rewrite of one of these banks.
 **Discovered by:** QUIZ-1352 on 2026-12-25. In all banks, 52 correct answers have a semicolon, and none of the wrong answers has one. 47 are in
 `dev-questions/mid-level-developer.ts`, 3 in `dev-questions/junior-developer.ts`, 1 in `llm-apis-questions/mid.ts` and 1 in
 `observability-questions/service-owner.ts`. A player who picks the semicolon is always right.
@@ -4631,8 +4641,8 @@ finds the known bad questions of QUIZ-1372, and it keeps the good ones.
 on the words gives `reword`, which blocks (QUIZ-1342). That decision stays until the user changes it.
 
 **Order.** QUIZ-1363, QUIZ-1364, QUIZ-1368, QUIZ-1369, QUIZ-1371 and QUIZ-1372 need nothing and can run in parallel. No story before QUIZ-1377 changes
-the words of a bank question. QUIZ-1349 of E106 rewrites the senior and staff files, so it waits for the authoring stories of this epic, or
-those 200 questions get two rewrites.
+the words of a bank question. The user closed E106 on 2026-12-26 and skipped QUIZ-1348 and QUIZ-1349, so QUIZ-1377 rewrites the
+senior and staff files. It comes after the authoring stories, and those 200 questions get one rewrite.
 
 ### QUIZ-1363 · Record the format and the reasoning activity of each question
 **Type:** Feature | **Priority:** P1
@@ -4758,7 +4768,7 @@ that passed each review of E106.
 **Covers:** 10.2 to 10.11
 **Discovered by:** the user on 2026-12-26. In the senior and staff files, a study, a percentage or a sum often makes the question hard.
 
-**Value alone:** the next author of a senior or staff question has a procedure for it, before QUIZ-1349 rewrites 200 of them.
+**Value alone:** the next author of a senior or staff question has a procedure for it, before QUIZ-1377 rewrites 200 of them.
 
 **Acceptance Criteria:**
 - `difficulty.md` and the author brief say how each level gets harder: more knowledge together, constraints that interact, and competing solutions
@@ -4869,7 +4879,7 @@ that passed each review of E106.
 
 ### QUIZ-1377 · Take the Vibe Coding bank through the new reviews
 **Type:** Feature | **Priority:** P1
-**Depends on:** QUIZ-1348, QUIZ-1349, QUIZ-1364, QUIZ-1365, QUIZ-1366, QUIZ-1367, QUIZ-1368, QUIZ-1369, QUIZ-1370, QUIZ-1371, QUIZ-1375, QUIZ-1376
+**Depends on:** QUIZ-1364, QUIZ-1365, QUIZ-1366, QUIZ-1367, QUIZ-1368, QUIZ-1369, QUIZ-1370, QUIZ-1371, QUIZ-1375, QUIZ-1376
 **Covers:** 10.1, 10.12, 18.1 to 18.12, 20.1 to 20.12
 **Discovered by:** the user on 2026-12-26. The criteria ask for one complete bank before the other branches.
 
@@ -4877,14 +4887,17 @@ that passed each review of E106.
 
 **Acceptance Criteria:**
 - A baseline of the 400 questions and of 1,000 quizzes is saved before the first change
+- The senior and staff files get their rewrite here, to the criteria of QUIZ-1347. Each file has its own pull request
 - Each question has an authenticity review. The senior and staff files come first, and a question that passes keeps its words
 - A changed question follows ADR 0006 for its identity. A test shows that the answers, the progress and the mistakes of a player are still there
 - No blocking finding is open, and each question has an objective, a format and a reasoning activity
 - Fresh reviewers read ten quizzes from before and ten from after, and do not know which is which
 - The new questions are played in the app, on a phone and on a desktop
-- The developers of QUIZ-1348 say apart if a question was hard to understand or hard to solve. Their confusion goes into the fixtures of QUIZ-1372
+- Three or more developers of different levels do a sample, and the user finds them. They say apart if a question was hard to understand or hard to solve.
+  Their confusion goes into the fixtures of QUIZ-1372. An agent does not replace a person here
 - A report compares authenticity, variety, reasoning, words and cost. The mean words do not go above 81
-- The ticket says what another bank needs, with the cost for each question
+- The user decides if the other banks follow. The ticket records the decision, its reason and the cost for each question. QUIZ-1294 to QUIZ-1321 name the
+  new procedure, or this ticket closes them
 
 ---
 
@@ -5034,12 +5047,12 @@ that passed each review of E106.
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Skipped |
+| QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Skipped |
 | QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
-| QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Skipped |
 | QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | Yes |
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
