@@ -138,18 +138,3 @@ Correct each error. A warning is advice, so ignore one that makes the question w
 - Work on one bank file, then stop. Report what you kept, reworded and replaced, and what you could not solve.
 
 After this skill, `reviewing-question-clarity` gives each new or changed question to a reader who does not see the key.
-
-## Read more only when you need it
-
-| When | Read |
-|---|---|
-| Two rules ask for opposite edits | `docs/question-quality/precedence.md` |
-| You write the `intent`, or edit a question that has one | `references/intent-and-identity.md` |
-| The answers have one to five words, or you convert a file to that form | `references/short-form.md` |
-| You choose the assessment type | `references/assessment-types.md` |
-| You set the difficulty for a tier | `docs/question-quality/difficulty.md` |
-| The wrong answers are weak | `references/distractor-rules.md` |
-| The key needs a measured result | `references/scenario-and-calibration-rules.md` |
-| The clue is hard to find | `references/drafting-a-puzzle.md` |
-| A sentence is still unnatural | `references/language-rules.md` |
-| You are not sure that a fact is necessary | `references/context-checklist.md` |
