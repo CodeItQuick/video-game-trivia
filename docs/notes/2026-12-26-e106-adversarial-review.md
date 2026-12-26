@@ -7,12 +7,31 @@ refute the claims.
 
 The hunters reported 80 findings. They merge into 71 claims, and each claim went to a refuter. Seven
 claims were refuted. 64 stand, six of them only in part. There is no blocker, and three findings are
-major. **All 64 are open. No correction started, because the user decides first.**
+major. The three major findings are corrected, and nine tickets hold the other 61.
 
 The checks on this code pass:
 
 - Tests: domain 2509, server 676, frontend 1729, end-to-end 68 with 1 skipped
 - The domain build, `questions:check` on all banks, and the linters of `domain`, `server` and `frontend`
+
+## Result of each finding
+
+The user decided on 2026-12-26: correct the three major findings, and file the others.
+
+| Findings | Result |
+|---|---|
+| A1 | Corrected in `c86fbdd2` |
+| J8 | Corrected in `2f68d721`, which closes QUIZ-1356 |
+| F1 | Corrected in `9a8cd99e` |
+| D1, D2, D3, D4, C6, K5, K6 | QUIZ-1378 |
+| D5, D7, D9, D10, D11, M1, M3, M4, M5, F5, L3 | QUIZ-1379 |
+| K1, K2, K3, K4 | QUIZ-1380 |
+| C1, C2, C3, C4, C5 | QUIZ-1381 |
+| F2, F3, F4, F6, L1, L2, L4, L5 | QUIZ-1382 |
+| G1, G4, G5, G6, G7 | QUIZ-1383 |
+| H1, H2, H3, H4, H5 | QUIZ-1384 |
+| J1, J2, J3, J4, J5, J6, J7, J9, J10 | QUIZ-1385 |
+| A4, A5, A6, B1, B2, B3, H6 | QUIZ-1386 |
 
 ## Major findings
 

@@ -54,8 +54,11 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     if (!(questioner instanceof tiered_questioner_js_1.TieredQuestioner)) {
         return { questioner, remaining: undefined, exhausted: false };
     }
-    const wrongKeyList = [...wrongKeys];
-    const requeued = wrongKeyList.slice(0, exports.REQUEUE_LIMIT);
+    // A player also has mistakes on questions that left the bank, or that the
+    // drafted topic excludes. Those cannot come back, so they take no place.
+    const repeatable = questioner.allQuestions().filter(question => !isOutsideDraftedTags(question, tags));
+    const repeatableKeys = new Set(repeatable.map(question => (0, question_key_js_1.questionKey)(question)));
+    const requeued = [...wrongKeys].filter(key => repeatableKeys.has(key)).slice(0, exports.REQUEUE_LIMIT);
     const requeuedKeys = new Set(requeued);
     const requeuedQuestions = [];
     questioner.keepOnly(question => {

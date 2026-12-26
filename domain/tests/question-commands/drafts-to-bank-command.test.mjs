@@ -76,7 +76,7 @@ describe('npm run drafts-to-bank', { timeout: 30_000 }, () => {
 
     it('replaces one question, and each other question keeps its bytes', () => {
         const [first, , third] = read(BANK).split('\n    {\r\n').slice(1);
-        const drafted = questionOf('New?', ['area-02'], { setup: "Run:\n```\ngrep 'C:\\dir' \"$HOME\" `ls` ${x}\n    {\n```" });
+        const drafted = questionOf('New?', ['area-02'], { setup: "Run:\n```bash\ngrep 'C:\\dir' \"$HOME\" `ls` ${x}\n    {\n```" });
         const believed = withIntent(drafted, { evidenceClaimIds: [], distractors: [{ ...wrongAnswer('a'), isInvented: undefined, evidenceClaimId: 'area-03' }, wrongAnswer('b'), wrongAnswer('e')] });
         write('draft.ts', draftText(['2 area.read-logs.second', believed]));
 
@@ -85,7 +85,7 @@ describe('npm run drafts-to-bank', { timeout: 30_000 }, () => {
         expect(errors).not.toContain('problem(s)');
         expect(output).toContain('replace #2  no claim  area.read-logs.second');
         expect(exitCode).toBe(0);
-        expect(readBankFile(path.join(root, BANK)).questions[1].setup).toBe("Run:\n```\ngrep 'C:\\dir' \"$HOME\" `ls` ${x}\n    {\n```");
+        expect(readBankFile(path.join(root, BANK)).questions[1].setup).toBe("Run:\n```bash\ngrep 'C:\\dir' \"$HOME\" `ls` ${x}\n    {\n```");
         const parts = read(BANK).split('\n    {\r\n').slice(1);
         expect(parts).toHaveLength(3);
         expect(parts[0]).toBe(first);
@@ -183,6 +183,10 @@ describe('npm run drafts-to-bank', { timeout: 30_000 }, () => {
         ['an intent with no audience', [['1 area.read-logs.first', withIntent(good, { intendedAudience: '' })]], 'the intent has no intendedAudience'],
         ['an unknown claim', [['1 area.read-logs.first', questionOf('New?', ['area-99'])]], "the claim 'area-99' is not in the ledger"],
         ['a folklore claim behind the key', [['1 area.read-logs.first', questionOf('New?', ['area-03'])]], "the claim 'area-03' has the grade 'folklore'"],
+        ['a block in an unknown language', [['1 area.read-logs.first', { ...good, setup: 'Run:\n```text\nls\n```' }]], '#1: a block of the setup does not close, or it names no known language'],
+        ['a block that does not close', [['1 area.read-logs.first', { ...good, setup: 'Run:\n```bash\nls' }]], '#1: a block of the setup does not close, or it names no known language'],
+        ['a malformed table', [['1 area.read-logs.first', { ...good, setup: '| Run | Result |\n| 1 | fails |' }]], '#1: a table of the setup is malformed'],
+        ['a malformed list', [['1 area.read-logs.first', { ...good, setup: 'Steps:\n1. Build\n3. Ship' }]], '#1: a list of the setup is malformed'],
     ])('refuses %s, and writes no file', (_, drafts, problem) => {
         const before = three();
         write('draft.ts', draftText(...drafts));
