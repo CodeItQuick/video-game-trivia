@@ -1,143 +1,30 @@
 ---
 name: sharpening-quiz-questions
-description: "Use when writing, rewording or replacing multiple-choice questions in domain/src/*-questions/*.ts. Use it when a question reads unnaturally, feels like a textbook quiz, is too long, can be answered without software knowledge, or has silly wrong answers. Use it also when a player can guess the correct answer from its length, wording or tone."
+description: Write or improve a multiple-choice quiz question for software developers. Use when a learning objective needs a question, or when a question reads unnaturally, is off its subject, has silly wrong answers, or gives its answer away.
 ---
 
-# Sharpening Quiz Questions
+Take one learning objective, or a question that I name, and write one question that makes a software developer do what the objective says. Put a realistic problem from development work in the setup, and show the prompt, code, log or table itself when that is clearer than a description of it. Include one clue that decides the answer, and make the player combine it with knowledge of the subject: if the answer stays the same when you remove the AI from a vibe coding question, it tests something else, so choose another problem. Ask the question as you would ask a colleague, and delete everything that does not change the reasoning, so that the player spends the effort on the problem and not on the words. Write one correct answer and three wrong ones that a competent developer would propose in a code review. Each wrong answer must fail because of how the software or the AI works, and not because the setup rules it out in words. Give all four the same length, grammar and confidence, so that nobody can guess the answer from its form. Then try to defend each wrong answer, and replace it if you can win. Put the correct answer in `c`, the wrong ones in `a`, `b` and `e`, and copy the other fields and the format from a question beside it. In the explanation, start with the general idea, then say which clue decides and why each wrong answer fails. Reply with the question, and change the bank only when I ask. When you do, replace the question at its position, and never insert, delete or move one, because the evidence and the history of the players depend on it.
 
-**Write a realistic problem with one clue that decides it. Do not let the form of the answers show the key.**
-
-The players are software developers. They must understand the question on the first read, and then think
-about the software. Each minute that they spend on the wording is a minute that teaches nothing.
-
-## What good looks like
-
-This is question 78 of `domain/src/vibe-coding-questions/mid.ts`, in the Vibe Coding bank:
-
-```
-On Friday morning, you told an AI session to store money as integer cents. New sessions that
-afternoon and on Monday used floats. Each session built a separate service and used one type
-throughout.
-
-What most likely explains the money types in all of these sessions?
-
-a: A weekend model update changed the default number type
-b: The rule fell out of the model's context window
-c: The rule exists only in the first session's chat        <- the key
-e: The model samples a number type again for each file
-```
-
-It works for five reasons:
-
-- **It tests the subject of its bank.** The player must know how AI sessions keep and lose instructions. Knowledge of
-  floats does not help.
-- **It happens at work.** A developer had this problem, and wants the answer.
-- **One clue decides it.** The type changes between sessions, and never inside one.
-- **Each wrong answer is a real suspicion.** Each one does occur in some other case, and one fact here excludes it. The
-  floats of Friday afternoon exclude the weekend update.
-- **The form shows nothing.** The four answers have about the same length, grammar and confidence.
-
-This question was in the same bank, and it does not belong there. You change an address, the page shows the old one, and an
-`Age: 5400` header shows that a cache answered. It is realistic and has a good clue, but it tests HTTP caches. Nothing in it
-is about building with AI. "An agent generated this app" at the start does not repair it.
-
-## Write a question
-
-1. **Name the knowledge of this bank that the answer needs.** Write it in one sentence. If the sentence fits another bank
-   better, choose another problem. A planned situation can be off the subject too, so check it. The comment at the top of
-   `domain/src/<area>-questions/<area>-categories.ts` says what the bank owns.
-   Then search the four files of the bank for a question that already needs this knowledge. If one exists, choose other knowledge.
-2. **Start from a decision, and not from a study.** Name what the developer must decide or find, and what a developer
-   without the knowledge gets wrong. `docs/learning-objectives/` has planned ones for some areas.
-3. **Pick the form that fits the decision.** Show code, a log, a diff, a configuration or a test result when it says the
-   case better than prose. The player can find a bug, predict an output, choose a test, compare two fixes or say
-   what the evidence does not show. Sometimes the code is correct, and the player must see that. Do not use the
-   form of the question before it again.
-4. **Write the clue.** It is the fact that makes the key better than each other answer. State a technical fact that
-   changes the answer, such as a version or a deployment. A developer must not be able to reply "it depends".
-5. **Write the question as you say it to a colleague.** "What bug does this SQL contain?", and not "Which bug is left for
-   you to catch?". Use the normal term: "the pricing logic", and not "the part that calculates the price".
-6. **Write three wrong answers that a developer proposes in a code review.** The player rejects each one with
-   knowledge of the subject, and not because a sentence of the setup denies it. "You run it again with the same model and
-   settings" removes the answer "the model and its settings" for a player who knows nothing.
-7. **Delete what changes no reasoning.** That is usually the business, the names, the dates and the story.
-8. **Read the evidence last.** If a claim in the ledger supports the key, correct what goes past it, and put the study
-   in the explanation. The key never depends on a result that the player does not see.
-9. **Write the explanation and the `intent`.** Start the explanation with the general idea. Then say which fact decides,
-   why each wrong answer fails, and what to do next time.
-
-The usual size is 25 to 40 words of setup, 5 to 10 words for each answer, and 60 to 85 words in total. Code does not
-count. These are targets. Keep a necessary fact, also when it makes the question longer.
-
-## Write a block, a table or a list
-
-These go in the `setup` only. The question and the answers show them as plain text. Write the setup as a list of lines:
+The app can draw three things in the `setup`: a code block, a table and a numbered list. The question and the answers are always plain text. Write the setup as one string for each line, and join the lines:
 
 ```ts
 setup: [
-    'The export job fails each night. Its log says:',
-    '```log',
-    '02:00:01 ERROR connect ECONNREFUSED 10.0.0.4:5432',
+    'You asked an AI agent to retry failed payments. It returns this diff:',
+    '```diff',
+    '-  await charge(order);',
+    '+  await retry(() => charge(order), 3);',
     '```',
-    'Your team compares two caches:',
-    '| Cache | Hit rate | After a restart |',
+    'You run it two times against the test server:',
+    '| Run | First reply | Charges made |',
     '| --- | --- | --- |',
-    '| In each server | 90% | Empty |',
-    '| Shared | 60% | Full |',
-    'Then this happens:',
-    '1. A deploy restarts each server.',
-    '2. The traffic doubles.',
+    '| 1 | 200 | 1 |',
+    '| 2 | Timeout | 2 |',
+    'The agent then says:',
+    '1. The retry works.',
+    '2. The change is ready to merge.',
 ].join('\n'),
 ```
 
-- **Block:** name one of these languages after the first fence: `javascript`, `typescript`, `python`, `java`, `c`, `sql`,
-  `html`, `css`, `bash`, `dockerfile`, `json`, `yaml`, `diff` or `log`. Use 12 lines at most. A phone shows about 35
-  characters of a line. Do not mark the wrong line, and use a message that the tool really prints.
-- **Table:** give each row the same number of cells, with no empty cell and no `|` inside a cell. Use four columns at most.
-- **List:** number two steps or more from `1.`, with no gap.
-- Use single quotes for the lines, because the citation script reads the source of the file.
-
-The domain build fails on a block, a table or a list that it cannot read, and on a syntax error in JavaScript, TypeScript or
-JSON. If the error is the subject of the question, write `hasSyntaxErrorOnPurpose: true` in the `intent`.
-
-## Revise a file
-
-Read each question one time, at the speed of a player, and give it a verdict before you edit:
-
-- **Keep:** it works. Do not touch it.
-- **Reword:** the problem is good and the words are not. Keep its objective and its key.
-- **Replace:** the problem is off the subject of the bank or artificial, two answers are defensible, or the answer needs no software knowledge. Write a
-  new question at the same position. A good replacement is better than a bent rewrite.
-
-## Test each question before you finish
-
-1. Remove the subject of the bank from the question, such as the AI. If the same knowledge still gives the key, the question
-   is off the subject. Replace it.
-2. Delete the clue. Two or more answers must now be defensible. If the key still wins, the clue does not decide.
-3. Give it to a careful reader who knows no software and only matches words. Cross out each answer that the setup rules out
-   for that reader. Two or more wrong answers must stay. If not, change those answers, or take the sentence out of the setup.
-4. Defend each wrong answer as an expert. If you can win, replace that answer. Do not add a sentence that denies it.
-5. Cover the question and read only the four answers. If one looks like the key, make the four equal.
-6. Read it aloud. Replace each phrase that you do not say at work.
-
-Then run these commands from the repository root:
-
-```bash
-npm run questions:check -- domain/src/<area>-questions
-cd domain && npm test -- --run && npm run build && npm run lint
-```
-
-Correct each error. A warning is advice, so ignore one that makes the question worse, and say so in the report.
-
-## Rules that the app needs
-
-- A question has the answers `a`, `b`, `c` and `e`. `c` is always the key, and the app shuffles them.
-- Never insert, delete or move a question. The evidence points at a position in the file.
-- Do not use an em dash or an en dash. Do not give the key a colon that the other answers do not have.
-- Keep `mmr` and two tags or more. Write an `explanation` and an `intent` for each question that you write or change.
-- `domain/src/question-intent.ts` has the fields of the `intent`.
-- The app finds the history of a player by a hash of the question and its answers. If an edit corrects only the wording,
-  keep the old hash in `id`. If it changes the meaning, read `docs/adr/0006-pin-the-key-of-a-reworded-question.md`.
-- Work on one bank file, then stop. Report what you kept, reworded and replaced, and what you could not solve.
-
-After this skill, `reviewing-question-clarity` gives each new or changed question to a reader who does not see the key.
+- **Code block:** put ```` ```language ```` on its own line, then the code, then ```` ``` ```` on its own line. The language must be `javascript`, `typescript`, `python`, `java`, `c`, `sql`, `html`, `css`, `bash`, `dockerfile`, `json`, `yaml`, `diff` or `log`. Use 12 lines at most, and keep them short, because a phone shows about 35 characters.
+- **Table:** start and end each row with `|`. Put the header first, then `| --- | --- |` with one `---` for each column, then the rows. Give each row the same number of cells, leave no cell empty, and put no `|` inside a cell. Use four columns at most.
+- **Numbered list:** write two steps or more, from `1.`, with no gap in the numbers.
