@@ -45,6 +45,28 @@ describe('questionerForPlayer', () => {
         expect(sitting.remaining).toBe(0);
     });
 
+    it('gives no place to a wrong answer whose question left the bank', () => {
+        const answered = new Set(keys);
+        const presentKeys = keys.slice(0, 2);
+        const answeredWrong = new Set(['removed-1', 'removed-2', 'removed-3', ...presentKeys]);
+        const sitting = questionerForPlayer('api-design', answered, answeredWrong);
+        const held = heldBy(sitting.questioner);
+
+        expect(held).toBe(2);
+    });
+
+    it('gives no place to a wrong answer outside the drafted topic', () => {
+        const answered = new Set(keys);
+        const keysOfTopic = (topic: string) => apiDesignBank.filter(question => question.tags().includes(topic)).map(question => questionKey(question));
+        const outsideKeys = keysOfTopic('REST Design & Usability').slice(0, 3);
+        const draftedKeys = keysOfTopic('Query Styles').slice(0, 2);
+        const answeredWrong = new Set([...outsideKeys, ...draftedKeys]);
+        const sitting = questionerForPlayer('api-design', answered, answeredWrong, ['Query Styles']);
+        const held = heldBy(sitting.questioner);
+
+        expect(held).toBe(2);
+    });
+
     it('keeps only the questions of a drafted tag', () => {
         const answered = new Set<string>();
         const answeredWrong = new Set<string>();
