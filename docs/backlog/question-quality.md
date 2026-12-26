@@ -4204,7 +4204,7 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 Make the question easy to understand and difficult to answer.
 
 **Closed on 2026-12-26, by the user.** The tools and two of the four Vibe Coding files are done. QUIZ-1348, QUIZ-1349 and QUIZ-1353 are skipped. The
-senior and staff files keep the old style, because E107, which planned their rewrite, is skipped too. No adversarial review of the epic ran before it closed.
+senior and staff files keep the old style, because E107, which planned their rewrite, is skipped too. The adversarial review ran after the epic closed. It found no blocker and three major findings, and all 64 findings are open (`docs/notes/2026-12-26-e106-adversarial-review.md`).
 
 Filed on 2026-12-25 from acceptance criteria that the user wrote.
 [The criteria page](../question-quality/e106-acceptance-criteria.md) holds all 156 of them, word for word, with a number for each
