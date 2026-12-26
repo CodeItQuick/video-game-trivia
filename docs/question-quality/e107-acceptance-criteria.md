@@ -1,5 +1,7 @@
 # The acceptance criteria of E107
 
+**The user skipped E107 on 2026-12-26, so nothing must meet these criteria.**
+
 The user gave these criteria on 2026-12-26, and another LLM wrote them. The words are the words of that text. Only the numbers are added, and
 each heading is one level lower. Each story of E107 in [the backlog](../backlog/question-quality.md) names the numbers that it covers. Change a
 criterion here only when the user decides it.

@@ -614,8 +614,8 @@ Some of them change a file that an E106 story changes too. Correct those in that
 
 **Progress on 2026-12-25:** each finding of the table is corrected. The user decided E3: a `limits` claim never keys an answer. The note names the commit of each one.
 Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
-**Open:** the 3 findings that nobody reproduced yet, and 2 questions of E3. QUIZ-1347 corrected `mid.ts#56` and `mid.ts#71`, and QUIZ-1377
-decides on `staff.ts#56` and `staff.ts#71`.
+**Open:** the 3 findings that nobody reproduced yet, and 2 questions of E3. QUIZ-1347 corrected `mid.ts#56` and `mid.ts#71`, and `staff.ts#56`
+and `staff.ts#71` wait for a rewrite of that file. E107, which planned it, is skipped.
 
 **Value alone:** the tools and the pages of E105 say and do the same thing.
 
@@ -661,7 +661,7 @@ correction of `mid.ts#56` and `mid.ts#71` broke that rule, and the evidence revi
 **Value alone:** an author who names a limiting claim in `evidenceClaimIds` gets a problem, with the objective and the claim.
 **Acceptance Criteria:**
 - `validate-objectives.mjs` reports a question that keys a claim with the role `limits` in its own objective, and a test holds it
-- `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until QUIZ-1377 rewrites the file
+- `staff.ts#56` and `staff.ts#71` are correct, or a written list excludes them until a rewrite of the file
 
 ---
 
@@ -3132,8 +3132,9 @@ baseline, and the cost of the next bank is known.
 **Changed 2026-12-25:** E105 wins over this epic. The open bank tickets, QUIZ-1294 to QUIZ-1321, wait for QUIZ-1333 and start
 only if it recommends to expand. Their counts of defects come from the old rules, so count again before a bank starts.
 
-**Changed 2026-12-25, later that day:** E106 wins over this epic and over E105. The open bank tickets now wait for QUIZ-1377, which gives them
-their procedure or closes them.
+**Changed 2026-12-25, later that day:** E106 wins over this epic and over E105. The open bank tickets waited for QUIZ-1377.
+
+**Changed 2026-12-26:** the user skipped E107, and QUIZ-1377 with it. The open bank tickets stay open, and the user decides if and how they start.
 
 ### QUIZ-1248 · Measure every bank, and change none
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -4202,8 +4203,8 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 
 Make the question easy to understand and difficult to answer.
 
-**Closed on 2026-12-26, by the user.** The tools and two of the four Vibe Coding files are done. QUIZ-1348, QUIZ-1349 and QUIZ-1353 are skipped, and
-QUIZ-1377 of E107 takes the senior and staff files. No adversarial review of the epic ran before it closed.
+**Closed on 2026-12-26, by the user.** The tools and two of the four Vibe Coding files are done. QUIZ-1348, QUIZ-1349 and QUIZ-1353 are skipped. The
+senior and staff files keep the old style, because E107, which planned their rewrite, is skipped too. The adversarial review ran after the epic closed. It found no blocker and three major findings, and all 64 findings are open (`docs/notes/2026-12-26-e106-adversarial-review.md`).
 
 Filed on 2026-12-25 from acceptance criteria that the user wrote.
 [The criteria page](../question-quality/e106-acceptance-criteria.md) holds all 156 of them, word for word, with a number for each
@@ -4248,7 +4249,7 @@ reasons behind each wrong answer (QUIZ-1212), the guess strategies (E99), the bl
   asks the user which rule wins, before the first rewrite.
 
 **Order.** QUIZ-1338 to QUIZ-1341 and QUIZ-1343 need nothing and can run in parallel. QUIZ-1336 of E2 comes before QUIZ-1344. No
-bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for the decision of QUIZ-1377.
+bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for a decision of the user.
 
 ### QUIZ-1338 · Measure the reading effort of each question
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -4510,8 +4511,8 @@ keep the old style. The user asked for the junior file now, before developers ju
 
 ### QUIZ-1348 · Let developers judge the rewritten questions
 **Type:** Spike | **Priority:** P1 | **Status:** ⏭️ Skipped
-**Skipped:** 2026-12-26, by the user. No developer judged the rewritten questions, so criteria 15.8 and 15.9 are not met. QUIZ-1377 of E107 asks
-developers about the whole bank. Reopen this ticket if the user wants the judgment before that rewrite.
+**Skipped:** 2026-12-26, by the user. No developer judged the rewritten questions, so criteria 15.8 and 15.9 are not met. E107 is skipped
+too, so no ticket asks developers. Reopen this ticket if the user wants that judgment.
 **Depends on:** QUIZ-1347
 **Covers:** 15.8, 15.9
 **Discovered by:** the user on 2026-12-25. Agents wrote and reviewed each question of the bank, and no developer judged them.
@@ -4528,8 +4529,8 @@ developers about the whole bank. Reopen this ticket if the user wants the judgme
 
 ### QUIZ-1349 · Decide on the other files and the other banks
 **Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
-**Skipped:** 2026-12-26, by the user. E107 rewrites the Vibe Coding bank with its new author rules, so QUIZ-1377 takes the senior and staff files
-and the decision on the other banks. Reopen this ticket if E107 stops before QUIZ-1377.
+**Skipped:** 2026-12-26, by the user. E107 was to rewrite the senior and staff files, and the user skipped E107 later that day. Both files keep
+the old style. Reopen this ticket if the user wants their rewrite.
 **Depends on:** QUIZ-1347, QUIZ-1348
 **Covers:** 13.10, 15.2 to 15.5, 15.7
 **Discovered by:** the user on 2026-12-25. The criteria ask for the whole Vibe Coding bank before the other tracks.
@@ -4583,8 +4584,8 @@ to correct.
 ### QUIZ-1353 · Reword the 52 keys that a semicolon shows
 **Type:** Bug | **Priority:** P2 | **Status:** ⏭️ Skipped
 **Skipped:** 2026-12-26, by the user, because a rewrite of the questions corrects it. The Vibe Coding rewrite does not reach these 52 keys: 50 are in
-`dev-questions`, 1 in `llm-apis-questions` and 1 in `observability-questions`. They stay until those banks get a rewrite. Reopen this ticket if
-QUIZ-1377 decides against a rewrite of one of these banks.
+`dev-questions`, 1 in `llm-apis-questions` and 1 in `observability-questions`. They stay until those banks get a rewrite. E107 is skipped, so no
+rewrite of them is planned. Reopen this ticket if the user wants these keys corrected before a rewrite.
 **Discovered by:** QUIZ-1352 on 2026-12-25. In all banks, 52 correct answers have a semicolon, and none of the wrong answers has one. 47 are in
 `dev-questions/mid-level-developer.ts`, 3 in `dev-questions/junior-developer.ts`, 1 in `llm-apis-questions/mid.ts` and 1 in
 `observability-questions/service-owner.ts`. A player who picks the semicolon is always right.
@@ -4600,6 +4601,10 @@ QUIZ-1377 decides against a rewrite of one of these banks.
 ## E107 — Improve Developer Authenticity, Question Variety and Technical Reasoning
 
 Treat one question and one whole quiz as two separate units of quality.
+
+**Skipped on 2026-12-26, by the user, with all 15 stories.** Only QUIZ-1375 and QUIZ-1377 change what a player sees. The other stories add metadata,
+reports and reviews by agents, and the user does not see how they give better questions. Reopen a story when a rewrite of real questions shows
+that its tool is necessary. The text below is the plan as it was filed.
 
 Filed on 2026-12-26 from acceptance criteria that the user gave, and that another LLM wrote.
 [The criteria page](../question-quality/e107-acceptance-criteria.md) holds all 259 of them, word for word, with a number for each one.
@@ -4645,7 +4650,8 @@ the words of a bank question. The user closed E106 on 2026-12-26 and skipped QUI
 senior and staff files. It comes after the authoring stories, and those 200 questions get one rewrite.
 
 ### QUIZ-1363 · Record the format and the reasoning activity of each question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 3.1 to 3.3, 4.1, 4.2, 4.10, 5.1, 5.2, 6.14 to 6.27, 13.1, 15.1 to 15.6, 19.5 to 19.7
 **Discovered by:** the user on 2026-12-26. `intent.assessmentType` has six values, and none says if a player reads a diff, a log or a prompt.
 
@@ -4662,7 +4668,8 @@ senior and staff files. It comes after the authoring stories, and those 200 ques
 - A test shows that no new field reaches the browser
 
 ### QUIZ-1364 · Find a sentence that no developer says
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 2.1 to 2.13
 **Discovered by:** the user on 2026-12-26. Players say that the phrasing is odd, and three of the seven discouraged sentences in section 2 are from questions
 that passed each review of E106.
@@ -4678,7 +4685,8 @@ that passed each review of E106.
   and the good questions that it rejects
 
 ### QUIZ-1365 · Let an experienced developer judge if a question is real
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1363, QUIZ-1372
 **Covers:** 1.1 to 1.15, 19.3
 **Discovered by:** the user on 2026-12-26. The blind reviewer finds an answer that is wrong or given away. It does not say if the problem happens at work.
@@ -4695,7 +4703,8 @@ that passed each review of E106.
 - The ticket records what it finds on QUIZ-1372, what it rejects there without reason, and the tokens for each question
 
 ### QUIZ-1366 · Check that a question belongs to its lesson and its track
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1363
 **Covers:** 3.4 to 3.17
 **Discovered by:** the user on 2026-12-26. A question about JavaScript can carry "an agent wrote this" and still teach nothing about work with AI.
@@ -4712,7 +4721,8 @@ that passed each review of E106.
 - The review names a question that the lesson and its stated knowledge do not prepare
 
 ### QUIZ-1367 · Choose the form of a question from its objective
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1363
 **Covers:** 4.3 to 4.9, 5.3 to 5.10, 19.1
 **Discovered by:** the user on 2026-12-26. The author brief asks for a setup, a question and four answers each time, so the questions look the same.
@@ -4729,7 +4739,8 @@ that passed each review of E106.
   verdicts of both sets
 
 ### QUIZ-1368 · Name each assumption and each missing technical condition
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 6.1 to 6.13, 7.1 to 7.12
 **Discovered by:** the user on 2026-12-26. The reverse proxy question of `mid.ts` lacks a part of the configuration that decides the answer, and its verdict is `keep`.
 
@@ -4746,7 +4757,8 @@ that passed each review of E106.
 - On the reverse proxy question, the new review names the missing condition
 
 ### QUIZ-1369 · Replace one weak wrong answer, and measure more shortcuts
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 8.1 to 8.14, 9.1 to 9.11, 19.2
 **Discovered by:** the user on 2026-12-26. A weak wrong answer now sends the whole question back to its author.
 
@@ -4763,7 +4775,8 @@ that passed each review of E106.
 - A rule does not teach authors to put "always" and "never" only in wrong answers. The report counts these words for the keys and for the wrong answers
 
 ### QUIZ-1370 · Make a hard question hard through its reasoning
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1363, QUIZ-1367
 **Covers:** 10.2 to 10.11
 **Discovered by:** the user on 2026-12-26. In the senior and staff files, a study, a percentage or a sum often makes the question hard.
@@ -4780,7 +4793,8 @@ that passed each review of E106.
   effort of each pair
 
 ### QUIZ-1371 · Turn a finding into an engineering problem
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 11.1 to 11.11
 **Discovered by:** the user on 2026-12-26. The camper rental question of `staff.ts` asks how a benchmark result applies to a rental company.
 
@@ -4794,7 +4808,8 @@ that passed each review of E106.
 - A rewritten question keeps its claims, or the author writes why a claim no longer fits
 
 ### QUIZ-1372 · Keep the good and the bad reference questions as fixed tests
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Covers:** 16.1 to 16.10
 **Discovered by:** the user on 2026-12-26. The table of section 16 names ten real questions with a judgment for each one.
 
@@ -4810,7 +4825,8 @@ that passed each review of E106.
 - The present reviewer runs one time on the group. The ticket records what it misses
 
 ### QUIZ-1373 · Simulate 1,000 quizzes of a branch
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1363
 **Covers:** 12.1, 13.9, 13.11, 14.1 to 14.11, 14.13
 **Discovered by:** the user on 2026-12-26. The quiz draws with `Math.random`, so nobody can make the same quiz again.
@@ -4827,7 +4843,8 @@ that passed each review of E106.
 - It uses no model. The result of the present Vibe Coding bank is saved as the baseline
 
 ### QUIZ-1374 · Review a whole quiz as a player gets it
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1372, QUIZ-1373
 **Covers:** 12.2 to 12.16, 19.4
 **Discovered by:** the user on 2026-12-26. Ten good questions can still make a boring quiz.
@@ -4844,7 +4861,8 @@ that passed each review of E106.
 - On the repetitive quizzes of QUIZ-1372, it finds the repetition, and it accepts the varied ones
 
 ### QUIZ-1375 · Draw a varied quiz
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1373, QUIZ-1374
 **Covers:** 12.17 to 12.20, 13.2 to 13.8, 13.10, 13.12, 13.13, 14.12
 **Discovered by:** the user on 2026-12-26. The draw looks at the tier, and not at the format, the reasoning or the length.
@@ -4861,7 +4879,8 @@ that passed each review of E106.
 - The role test keeps its climb
 
 ### QUIZ-1376 · Put the new findings in one report and in the pull request
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1364, QUIZ-1365, QUIZ-1368, QUIZ-1374
 **Covers:** 17.1 to 17.11, 19.8 to 19.10
 **Discovered by:** the user on 2026-12-26. The new reviews give findings that no gate and no report knows.
@@ -4878,7 +4897,8 @@ that passed each review of E106.
 - Each review can run alone on an old bank, and `commands.md` says how
 
 ### QUIZ-1377 · Take the Vibe Coding bank through the new reviews
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Skipped:** 2026-12-26, by the user, with all of E107. The note of the epic holds the reason and the condition to reopen.
 **Depends on:** QUIZ-1364, QUIZ-1365, QUIZ-1366, QUIZ-1367, QUIZ-1368, QUIZ-1369, QUIZ-1370, QUIZ-1371, QUIZ-1375, QUIZ-1376
 **Covers:** 10.1, 10.12, 18.1 to 18.12, 20.1 to 20.12
 **Discovered by:** the user on 2026-12-26. The criteria ask for one complete bank before the other branches.
@@ -5058,18 +5078,18 @@ that passed each review of E106.
 | QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1362 | Rewrite the junior file of Vibe Coding | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1363 | Record the format and the reasoning activity of each question | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1364 | Find a sentence that no developer says | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1365 | Let an experienced developer judge if a question is real | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1366 | Check that a question belongs to its lesson and its track | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
-| QUIZ-1367 | Choose the form of a question from its objective | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1368 | Name each assumption and each missing technical condition | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1369 | Replace one weak wrong answer, and measure more shortcuts | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
-| QUIZ-1370 | Make a hard question hard through its reasoning | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1371 | Turn a finding into an engineering problem | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
-| QUIZ-1372 | Keep the good and the bad reference questions as fixed tests | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1373 | Simulate 1,000 quizzes of a branch | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1374 | Review a whole quiz as a player gets it | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1375 | Draw a varied quiz | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
-| QUIZ-1376 | Put the new findings in one report and in the pull request | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | No |
-| QUIZ-1377 | Take the Vibe Coding bank through the new reviews | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | No |
+| QUIZ-1363 | Record the format and the reasoning activity of each question | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1364 | Find a sentence that no developer says | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1365 | Let an experienced developer judge if a question is real | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1366 | Check that a question belongs to its lesson and its track | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
+| QUIZ-1367 | Choose the form of a question from its objective | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1368 | Name each assumption and each missing technical condition | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1369 | Replace one weak wrong answer, and measure more shortcuts | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
+| QUIZ-1370 | Make a hard question hard through its reasoning | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1371 | Turn a finding into an engineering problem | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
+| QUIZ-1372 | Keep the good and the bad reference questions as fixed tests | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1373 | Simulate 1,000 quizzes of a branch | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1374 | Review a whole quiz as a player gets it | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1375 | Draw a varied quiz | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
+| QUIZ-1376 | Put the new findings in one report and in the pull request | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P2 | Skipped |
+| QUIZ-1377 | Take the Vibe Coding bank through the new reviews | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
