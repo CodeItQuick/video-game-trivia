@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Repository } from './repository.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-report.mjs');
-const clean = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };
-const twice = { question: 'Which other one?', a: 'one', b: 'One.', c: 'three', e: 'four' };
+const clean = { question: 'Which sample question is this?', a: 'one', b: 'two', c: 'three', e: 'four' };
+const twice = { question: 'Which other sample question is this?', a: 'one', b: 'One.', c: 'three', e: 'four' };
 
 describe('node domain/scripts/question-report.mjs', { timeout: 60_000 }, () => {
     let repository;
@@ -22,7 +22,7 @@ describe('node domain/scripts/question-report.mjs', { timeout: 60_000 }, () => {
         const { status, stdout } = repository.run(COMMAND, 'domain/src/area-questions', '--json');
 
         const { total, changes } = JSON.parse(stdout);
-        expect(total).toMatchObject({ questions: 2, withoutIntent: 2, withEvidence: 0, statuses: { pending: 2 }, rules: { 'QQ001 Error': 1 } });
+        expect(total).toMatchObject({ questions: 2, withoutIntent: 2, withEvidence: 0, rules: { 'QQ001 Error': 1 } });
         expect(changes['area-questions']).toContainEqual({ name: 'questions', before: 0, now: 2 });
         expect(status).toBe(0);
     });

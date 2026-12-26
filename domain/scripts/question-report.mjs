@@ -5,7 +5,7 @@
 //     node domain/scripts/question-report.mjs --save
 //
 // A target is a bank file or a folder. With no target, the report holds all banks. It joins the
-// results of question-rules.mjs, guess-keys.mjs and review-questions.mjs, and it changes no bank file.
+// results of question-rules.mjs and guess-keys.mjs, and it changes no bank file.
 // It compares each whole bank with docs/question-quality/bank-baseline.json. `--save` writes that
 // file. Read the changes before you save them.
 //
@@ -13,16 +13,24 @@
 //
 // It exits 0 for each result, because the report is no gate. It exits 2 when it cannot run.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, shareWarnings } from './question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, measureOf, shareWarnings } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
 
+const { citationsByStem } = createRequire(import.meta.url)('../../server/src/domain/dist/generated/practice-citations.js');
+
 const BASELINE = path.join(REPOSITORY, 'docs/question-quality/bank-baseline.json');
+
+/**
+A claim that the intent names, or a claim of a ledger that names the question as its key. That ledger can be the one of another area.
+*/
+const hasEvidence = ({ question, intent }) => intent?.evidenceClaimIds?.length > 0 || (citationsByStem[question] ?? []).some(one => one.role === 'key');
 
 function questionsOf(targets, since) {
     const read = targets.flatMap(target => readBanks(target).banks);
@@ -36,7 +44,6 @@ function questionsOf(targets, since) {
 const percent = (part, whole) => whole ? `${(100 * part / whole).toFixed(1)}%` : '-';
 
 const issuesOf = ({ rules }, severity) => Object.entries(rules).filter(([name]) => name.endsWith(severity)).reduce((total, [, count]) => total + count, 0);
-const status = ({ statuses }, name) => statuses[name] ?? 0;
 
 const shareText = (one, at) => depthSharesOf(one)[at].value ?? '-';
 
@@ -49,8 +56,6 @@ const BANK_COLUMNS = {
     'strongest guess': (one, name, strongest) => `${strongest[name].strategy} ${percent(strongest[name].correct, strongest[name].choices)}`,
     'evidence': one => percent(one.withEvidence, one.questions),
     'no intent': one => one.withoutIntent,
-    'blind review': one => one.withBlindReview,
-    'approved': one => status(one, 'approved'),
     '% knowledge': one => shareText(one, 0),
     '% reasoning': one => shareText(one, 1),
     '% recall': one => shareText(one, 2),
@@ -67,24 +72,15 @@ function targetText(title, now, before) {
     return table([[title, 'target', 'now', 'baseline'], ...now.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
 }
 
-function textOf({ total, dimensions, banks, depth, depthBefore, warnings, changes, strongest }) {
+function textOf({ total, banks, depth, depthBefore, warnings, changes, strongest }) {
     const { questions, guesses } = total;
     return [
         table([
             ['Questions', 'count', 'share'],
             ['analyzed', questions, ''],
-            ['approved', status(total, 'approved'), percent(status(total, 'approved'), questions)],
-            ['due a revision', status(total, 'revision'), percent(status(total, 'revision'), questions)],
-            ['due a replacement', status(total, 'replacement'), percent(status(total, 'replacement'), questions)],
-            ['sent to a person', status(total, 'person'), percent(status(total, 'person'), questions)],
-            ['pending a review', status(total, 'pending'), percent(status(total, 'pending'), questions)],
             ['with evidence', total.withEvidence, percent(total.withEvidence, questions)],
-            ['with a blind review', total.withBlindReview, percent(total.withBlindReview, questions)],
             ['with no intent', total.withoutIntent, percent(total.withoutIntent, questions)],
         ]),
-        dimensions.length > 0
-            ? table([['Score by dimension', 'mean', 'of', 'questions'], ...dimensions.map(one => [one.name, one.points.toFixed(1), one.of, one.questions])])
-            : 'Score by dimension: no question has a score',
         Object.keys(total.rules).length > 0 ? counted('Defects by rule', total.rules, questions) : 'Defects by rule: none',
         counted('Types', total.types, questions),
         table([['Guess', 'choices', 'accuracy (chance 25%)'], ...Object.entries(guesses).map(([name, one]) => [name, one.choices, percent(one.correct, one.choices)])]),
@@ -128,21 +124,20 @@ async function main() {
     const isWhole = name => targets.length === 0 || wholeFolders.some(folder => path.basename(folder) === name || existsSync(path.join(folder, name)));
     const questions = questionsOf(targets.length > 0 ? targets : bankFolders(REPOSITORY), values.since);
     const given = [...targets, ...(values.since === undefined ? [] : ['--since', values.since])];
-    const [rules, guesses, reviews] = await Promise.all([
+    const [rules, guesses] = await Promise.all([
         jsonOf('question-rules.mjs', ...given),
         jsonOf('guess-keys.mjs', ...given),
-        jsonOf('review-questions.mjs', ...given, '--status'),
     ]);
 
     const names = [...new Set(questions.map(one => one.bank))].toSorted((one, two) => one.localeCompare(two));
     const banks = Object.fromEntries(names.map(name => [name, measureOf({
         questions: questions.filter(one => one.bank === name),
         issues: rules.issues.filter(one => one.bank === name && !one.accepted),
-        rows: reviews.questions.filter(one => one.bank === name),
+        hasEvidence,
         guesses: guesses.banks.find(one => one.name === name).results,
     })]));
     if (values.save) {writeFileSync(BASELINE, `${JSON.stringify(banks, undefined, 2)}\n`);}
-    const empty = measureOf({ questions: [], issues: [], rows: [], guesses: [] });
+    const empty = measureOf({ questions: [], issues: [], hasEvidence, guesses: [] });
     const whole = Object.fromEntries(Object.entries(banks).filter(([name]) => values.since === undefined && isWhole(name)));
     const strongest = Object.fromEntries(guesses.banks.map(one => [one.name, one.strongest]));
     const isEvery = targets.length === 0 && values.since === undefined;
@@ -152,7 +147,7 @@ async function main() {
     const isAllWhole = Object.keys(whole).length === Object.keys(banks).length;
     const before = compared && isAllWhole ? compared.before : {};
     const result = {
-        total, dimensions: dimensionsOf(reviews.questions), banks, strongest,
+        total, banks, strongest,
         depth: depthSharesOf(total), depthBefore: depthSharesOf(before),
         warnings: shareWarnings(banks),
         changes: compared?.changes,

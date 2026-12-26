@@ -2,8 +2,6 @@
 import path from 'node:path';
 import { flagsOf } from './flags.mjs';
 
-const NEEDS_WORK = new Set(['revision', 'replacement', 'person']);
-
 /**
 The count of each value. A known value with no question counts 0, and a question with no value is missing.
 */
@@ -51,12 +49,4 @@ export function coverageOf(questions, { area, categories, assessmentTypes, catal
         warnings: Object.fromEntries(flags),
         places: Object.fromEntries(joined.map(one => [one.questionKey, `${one.fileName}#${one.index}`])),
     };
-}
-
-/**
-The findings of the stored reviews. `rows` is the status of each question of the bank, as review-questions.mjs gives it.
-*/
-export function reviewOf(rows) {
-    const findings = rows.filter(one => NEEDS_WORK.has(one.status)).map(({ question, status, why, critical }) => ({ question, status, why, critical }));
-    return { questions: rows.length, reviewed: rows.filter(one => one.isReviewed).length, pending: rows.filter(one => one.status === 'pending').length, findings };
 }

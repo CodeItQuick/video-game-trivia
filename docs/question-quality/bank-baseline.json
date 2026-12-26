@@ -3,10 +3,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 3,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 1,
       "unclassified": 399
@@ -98,10 +94,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "prediction": 1,
       "unclassified": 399
@@ -191,10 +183,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -285,10 +273,6 @@
     "questions": 400,
     "withoutIntent": 398,
     "withEvidence": 400,
-    "withBlindReview": 5,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 2,
       "unclassified": 398
@@ -380,10 +364,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -473,10 +453,6 @@
     "questions": 400,
     "withoutIntent": 396,
     "withEvidence": 400,
-    "withBlindReview": 5,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 2,
       "practical-application": 1,
@@ -566,10 +542,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 1,
       "unclassified": 399
@@ -660,10 +632,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "practical-application": 1,
       "unclassified": 399
@@ -756,10 +724,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 397,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -850,10 +814,6 @@
     "questions": 400,
     "withoutIntent": 398,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "conceptual-understanding": 1,
       "prediction": 1,
@@ -946,10 +906,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -1040,10 +996,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 1,
       "unclassified": 399
@@ -1132,10 +1084,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 1,
       "unclassified": 399
@@ -1229,10 +1177,6 @@
     "questions": 549,
     "withoutIntent": 549,
     "withEvidence": 0,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 549
-    },
     "types": {
       "unclassified": 549
     },
@@ -1319,10 +1263,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 352,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -1411,10 +1351,6 @@
     "questions": 396,
     "withoutIntent": 392,
     "withEvidence": 396,
-    "withBlindReview": 4,
-    "statuses": {
-      "pending": 396
-    },
     "types": {
       "practical-application": 3,
       "prediction": 1,
@@ -1510,11 +1446,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "approved": 1,
-      "pending": 399
-    },
     "types": {
       "prediction": 1,
       "unclassified": 399
@@ -1606,10 +1537,6 @@
     "questions": 400,
     "withoutIntent": 396,
     "withEvidence": 400,
-    "withBlindReview": 5,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 2,
       "practical-application": 2,
@@ -1699,10 +1626,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -1793,10 +1716,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 382,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -1884,10 +1803,6 @@
     "questions": 400,
     "withoutIntent": 398,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "practical-application": 1,
       "prediction": 1,
@@ -1979,10 +1894,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 2,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -2074,10 +1985,6 @@
     "questions": 400,
     "withoutIntent": 396,
     "withEvidence": 400,
-    "withBlindReview": 4,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 2,
       "practical-application": 1,
@@ -2172,10 +2079,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 394,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -2262,10 +2165,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "evidence-interpretation": 1,
       "unclassified": 399
@@ -2356,10 +2255,6 @@
     "questions": 400,
     "withoutIntent": 400,
     "withEvidence": 400,
-    "withBlindReview": 0,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "unclassified": 400
     },
@@ -2449,10 +2344,6 @@
     "questions": 400,
     "withoutIntent": 399,
     "withEvidence": 400,
-    "withBlindReview": 1,
-    "statuses": {
-      "pending": 400
-    },
     "types": {
       "practical-application": 1,
       "unclassified": 399
@@ -2544,10 +2435,6 @@
     "questions": 400,
     "withoutIntent": 0,
     "withEvidence": 157,
-    "withBlindReview": 400,
-    "statuses": {
-      "approved": 400
-    },
     "types": {
       "conceptual-understanding": 77,
       "diagnosis": 101,

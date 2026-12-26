@@ -8,8 +8,7 @@
 // and a Warning only prints. A question that did not change is not checked. It exits 2 when it
 // cannot compare.
 //
-// Rules QQ027, QQ028, QQ031 and QQ037 ask for an objective, the rationales, an approved explanation and
-// the technical depth. They only print here, and `npm run questions:check -- --changed` fails on them.
+// Rules QQ027, QQ028 and QQ037 ask for an objective, the rationales and the technical depth. They only print here, and `npm run questions:check -- --changed` fails on them.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';
@@ -38,7 +37,7 @@ function main() {
         results.push(isPassed(`The rules on the questions that changed since ${reference}`, [path.join(SCRIPTS, 'question-rules.mjs'), '--root', root, '--since', reference]));
         const intentCheck = ['node_modules/ts-node/dist/bin.js', '--transpile-only', '--project', 'scripts/tsconfig.json', 'scripts/check-questions.ts', '--root', root, '--since', reference];
         // It gives work that the author still has, so its result does not count.
-        isPassed('The intent and the explanation of those questions. This part does not fail the build', intentCheck, DOMAIN);
+        isPassed('The intent of those questions. This part does not fail the build', intentCheck, DOMAIN);
     }
     if (isRuleChanged(files)) {
         results.push(

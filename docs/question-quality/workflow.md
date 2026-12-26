@@ -64,10 +64,8 @@ blocked question, a cleared question, or a question for the user. Then another a
 compares the objective that the reviewer inferred with the `intent` of the question.
 The reviewer judges the reading effort and the difficulty apart, and it never sees the tier. A script compares the
 difficulty with the tier after the review.
-The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
-key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
-question until that review approves its present words and evidence claims. Rules QQ034, QQ035 and QQ036 of
-`npm run questions:check -- --changed` fail it until it has an objective and each review passed.
+The old reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
+key, reviews the explanation. No check asks for a review, so a person decides when to run one.
 
 Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
 compares each question with the claim and the boundary of its ledger row.
@@ -104,11 +102,10 @@ repository root.
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
 
-**Which question comes first.** The ranking puts a wrong key first, and then a question that is hard to read and needs little technical
-knowledge. Rewrite those first. For example, `sre.ts #7  disguised  104 words, depth low` takes 104 words to ask for a name. Do not change a question of the list `Keep`. A question that is
-`unproven` needs a review or a stated depth, and not a rewrite. The ranking changes no question. [The question commands](commands.md) explain each level.
+**Which question comes first.** The ranking puts an Error first, and then the other defects. Rewrite those first. Do not change a question of the list `Keep`. A question that is
+`unproven` needs a stated depth, and not a rewrite. The ranking changes no question. [The question commands](commands.md) explain each level.
 
-**What blocks.** A wrong fact, a wrong key, a second defensible answer and an Error of a rule are `blocking`. A length is `advisory`.
+**What blocks.** An Error of a rule and a failure of the intent are `blocking`. No check finds a wrong fact or a wrong key. A length is `advisory`.
 `npm run questions:check -- --changed` prints both, and only a blocking finding fails the pull request.
 
 **No check of this table sees a necessary fact that is missing from a setup.** Friction fails a question of more than

@@ -21,7 +21,7 @@ export type BlindQuestion = {
 
 /**
 What the reviewer must not read: the slot behind each label, the correct label
-and the written intent, which `compare-objectives.mjs` reads after the review.
+and the written intent.
 */
 export type BlindKey = {
     position: number;

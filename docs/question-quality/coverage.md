@@ -38,9 +38,7 @@ Below the tables, the command lists these questions and scenarios:
 
 The text shows ten places of each list. The JSON holds each key, and `places` gives the place of a key.
 
-## The warnings and the review findings
-
-The two parts are separate, because they have different sources.
+## The warnings
 
 `WARNINGS` come from the words of the bank. The same words always give the same warnings. No warning proves a defect.
 
@@ -54,14 +52,10 @@ A number is not a defect. The command does not flag a figure that the question, 
 uses. It does not flag a question that names no study. It reads only figures in digits, so it does not find
 "one in four". If a flagged figure is necessary, name it in `essentialContext` of the intent.
 
-`REVIEW FINDINGS` come from the stored reviews, through `review-questions.mjs --status`. The part lists each question that
-a review sent to a revision, a replacement or a person. It also gives the number of questions with a review, and the number
-that still wait for one. When no question has a finished review, it says so.
-
 ## The baseline of Vibe Coding
 
 `vibe-coding-coverage-baseline.json` holds the counts, the missing data and the warnings of the 400 questions. It has no
-date and no review findings, because these change when the bank does not. To compare it with a new run:
+date, because a date changes when the bank does not. To compare it with a new run:
 
 ```powershell
 node domain/scripts/question-coverage.mjs domain/src/vibe-coding-questions --check docs/question-quality/vibe-coding-coverage-baseline.json
@@ -82,6 +76,6 @@ node domain/scripts/question-coverage.mjs domain/src/vibe-coding-questions --sav
 
 | Code | Meaning |
 |---|---|
-| 0 | The command ran. A warning or a review finding does not change this code |
+| 0 | The command ran. A warning does not change this code |
 | 1 | `--check` found a difference |
 | 2 | The command cannot run |

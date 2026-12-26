@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, shareWarnings } from '../../scripts/question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, measureOf, shareWarnings } from '../../scripts/question-report/measure.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const typed = { setup: 'You wait.', question: 'Which one?', a: 'one', b: 'two', c: 'the third one', e: 'four', explanation: 'It is third.', intent: { assessmentType: 'diagnosis' } };
@@ -10,13 +10,12 @@ describe('measureOf', () => {
         const measure = measureOf({
             questions: placed('area-questions/rookie.ts', [typed, plain]),
             issues: [{ rule: 'QQ008', severity: 'Warning' }, { rule: 'QQ008', severity: 'Warning' }],
-            rows: [{ status: 'approved', isReviewed: true, hasEvidence: true }, { status: 'pending', isReviewed: false, hasEvidence: false }],
+            hasEvidence: one => one.question === 'Which one?',
             guesses: [{ strategy: 'longest', choices: 2, correct: 1, accuracy: 0.5 }],
         });
 
         expect(measure).toEqual({
-            questions: 2, withoutIntent: 1, withEvidence: 1, withBlindReview: 1,
-            statuses: { approved: 1, pending: 1 },
+            questions: 2, withoutIntent: 1, withEvidence: 1,
             types: { diagnosis: 1, unclassified: 1 },
             rules: { 'QQ008 Warning': 2 },
             depth: { stated: 0, withException: 0, needsSoftwareKnowledge: 0, recall: 0 },
@@ -26,7 +25,7 @@ describe('measureOf', () => {
 });
 
 const asks = (needsSoftwareKnowledge, reasoning, depthException) => ({ ...plain, intent: { needsSoftwareKnowledge, reasoning, depthException } });
-const measured = questions => measureOf({ questions: placed('area-questions/rookie.ts', questions), issues: [], rows: [], guesses: [] });
+const measured = questions => measureOf({ questions: placed('area-questions/rookie.ts', questions), issues: [], hasEvidence: () => false, guesses: [] });
 
 describe('depthSharesOf', () => {
     it('gives the shares of the questions that state their depth, and counts the others apart', () => {
@@ -100,18 +99,5 @@ describe('changesBetween', () => {
             { name: 'rules, QQ001', before: 1, now: 0 },
             { name: 'rules, QQ002', before: 4, now: 5 },
         ]);
-    });
-});
-
-describe('dimensionsOf', () => {
-    it('gives the mean of the questions that a review measured', () => {
-        const rows = [
-            { dimensions: [{ name: 'Evidence alignment', points: 15, of: 15 }] },
-            { dimensions: [{ name: 'Evidence alignment', points: 6, of: 15 }] },
-            { dimensions: [{ name: 'Evidence alignment', points: 0, of: 15, isUnmeasured: true }] },
-            {},
-        ];
-
-        expect(dimensionsOf(rows)).toEqual([{ name: 'Evidence alignment', questions: 2, points: 10.5, of: 15 }]);
     });
 });

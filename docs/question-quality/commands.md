@@ -25,7 +25,6 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 |---|---|---|---|
 | `questions:lint` | `domain/scripts/question-rules.mjs` | A bank, or one question such as `rookie.ts#3` | A question has an Error that nobody accepted. A Warning and a Review exit 0 |
 | `questions:validate-evidence` | `validate-ledger.mjs`, `generate-citations.mjs --check` and `validate-citation-wiring.mjs` | A bank, or a ledger | A ledger fails, a citation is stale, or an area is not enabled |
-| `questions:review:blind` | `domain/scripts/review-questions.mjs`, which runs `blind-questions.ts` | A bank | Never. It prepares work for agents |
 | `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
 | `questions:regression` | `domain/scripts/measure-rules.mjs` | A rule file or the folder of the rules | A rule lost a defect, or flags a good question that it did not flag before |
 | `questions:report` | `domain/scripts/question-report.mjs` | A bank | Never. The report is no gate |
@@ -40,29 +39,16 @@ Four checks run at a time. The last lines give the time of each check and of the
 |---|---|
 | `rules` | An Error of the question rules |
 | `guesses` | Never |
-| `questions` | A wrong `id` or `intent`, a block, a table or a list in a setup that no screen can read, a block that does not parse, and QQ027, QQ028, QQ029, QQ031 and QQ037 |
-| `changed questions` | QQ034, QQ035 and QQ036. It runs only with `--changed` or `--base` |
+| `questions` | A wrong `id` or `intent`, a block, a table or a list in a setup that no screen can read, a block that does not parse, and QQ027, QQ028, QQ029 and QQ037 |
 | `objectives` | A learning objective catalogue or a mapping with a problem |
-| `reviewer cases` | The stored run of [the transfer cases](transfer-cases.md) has a new miss, or is of an older brief |
 | `regression`, `ledger`, `citations`, `citation wiring` | As the commands above |
 
 After the output of the checks that fail, **"The questions to revise"** names each question one time, with its key.
 Each line below it has the rule and a repair. With `--json`, the list is in `findings`. A failure of an `id` or
 an `intent` has no number, so its rule is `question-schema`.
 
-A question that is new, or that has other words, another objective or other claims, must pass these rules:
-
-| Rule | Fails when | Repair |
-|---|---|---|
-| QQ034 | The area has a catalogue in `docs/learning-objectives/`, and its mapping has no entry for the question, or an entry of an older question sentence or older answers. A change of the setup alone does not make an entry old | Add the entry, or correct its version |
-| QQ035 | No finished review approves the present words, objective, claims and explanation with the present brief and rubric | Finish the review |
-| QQ036 | The review asks for a revision, a replacement or a person | Revise the question and review it again, or ask the user |
-
-**A question that the branch did not change is never a finding.** An old question with no review also needs
-none when only its objective or its claims change. An area with no catalogue needs no mapping.
-
 The job `check-questions` of `.github/workflows/checks.yml` runs `questions:check -- --changed` on each pull request.
-It reads the reviews in the repository. It starts no agent and does no research.
+It starts no agent and does no research. No check asks for a review of a question.
 
 With `--changed`, `questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
 the intents (`check-questions.ts`) are always checked whole. `questions:validate-evidence` also prints the
@@ -74,7 +60,7 @@ Each finding has a `severity`. A `blocking` finding gives exit code 1. An `advis
 
 | Severity | What gives it |
 |---|---|
-| `blocking` | An Error of a rule, a failure of the schema, and QQ027, QQ028, QQ029, QQ031 and QQ034 to QQ037. A wrong fact, a wrong key and a second defensible answer block through the review, in QQ036 |
+| `blocking` | An Error of a rule, a failure of the schema, and QQ027, QQ028, QQ029 and QQ037. No check finds a wrong fact or a wrong key |
 | `advisory` | A Warning or a Review of a rule. The length of the key (QQ008) is here |
 
 The advisory findings are in the output only with `--changed` or `--base`, under "Advice on the changed questions". An old bank has too many of them.
@@ -88,42 +74,9 @@ devops-questions/sre.ts #101  key 9zW4HoIaVRaa
 
 The questions to revise:
 devops-questions/sre.ts #101  key 9zW4HoIaVRaa
-  QQ035: no finished review approves the present question: no blind review of it is finished
-    Repair: Run `npm run questions:review:blind -- <bank file> --changed --again`, and finish the review with reviewing-question-clarity
+  QQ027: a new or changed question has no learning objective
+    Repair: Write the learningObjective of the intent
 ```
-
-## The blind review and its approvals
-
-`questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
-the review. `--batch <number>` is the largest number of questions of a run, and 10 is the default. The
-reviews that an earlier run started count in that number. The command names their folder and their
-position there. The name of a folder does not hold the name of the bank file, because the reviewer sees the path and must not
-see the tier. The command also names each reviewed question that still needs another review.
-
-The command gives no review to these questions:
-
-- A question with an Error that nobody accepted. The rules run first.
-- A question with a finished review of its present words. After a change of the brief, `--again` takes it
-  again. Name a file or a folder to choose the questions.
-
-An approval has no store of its own. Each folder of `docs/question-quality/reviews/` holds the key of the
-question, the version of the brief, the words, the objective and the claims. The command compares them with
-the bank. `node domain/scripts/review-questions.mjs --status` lists each pending question with its reason, and
-the count of each status. With `--json` it gives the status of each question:
-
-| Status | Meaning |
-|---|---|
-| `approved` | Each review of the present content ran, the verdict is keep, and `verdicts.json` holds it |
-| `revision` | The verdict is reword, or the explanation review failed |
-| `replacement` | The verdict is replace |
-| `person` | The verdict is escalate |
-| `pending` | A review did not run, did not finish, or read other words, another claim, another objective or another explanation |
-
-A low score with no evidence scope review gives `pending`, because the score takes the
-points of the evidence away until that review runs.
-
-`questions:check -- --changed` fails on each changed question that is not `approved` by the present brief and
-rubric. With no `--changed`, the command only lists the new and changed questions that are pending.
 
 ## The guesses
 
@@ -153,9 +106,8 @@ Commit that file, so that the report gives the same result again. After an edit 
 
 ## The report and the baseline
 
-`questions:report` joins the results of the rules, the guesses and the reviews to one page for all banks.
-It gives the review status of the questions, the mean score of each dimension, the defects by rule, the
-assessment types, the guesses, the evidence, and one line for each bank. It changes no bank file.
+`questions:report` joins the results of the rules and the guesses to one page for all banks.
+It gives the defects by rule, the assessment types, the guesses, the evidence, and one line for each bank. It changes no bank file.
 
 The table "Technical depth" gives the three shares of [the difficulty rubric](difficulty.md). It counts a written exception apart, and it gives
 the number of questions that do not state their depth. Those are in no share.
@@ -185,61 +137,37 @@ After `--apply`, run `npm run generate:citations` in the root folder.
 
 `node domain/scripts/rank-questions.mjs` ranks the bank files by how much they need a fix. One file is one
 unit of work, so name a file to get each of its questions with the reasons. It joins the rules and the
-reviews, and it changes no bank file. It exits 0 for each ranking.
+intents, and it changes no bank file. It exits 0 for each ranking.
 
 | Level | Meaning |
 |---|---|
-| `factual` | A review confirmed that the key is wrong, or that the evidence contradicts it |
-| `critical` | A review confirmed another critical defect, such as two defensible answers, or a rule finds an Error of that kind |
-| `defect` | A rule gives a Warning, a review did not keep the question, or a player reported it |
+| `critical` | A rule finds an Error that gives the question no single correct answer |
+| `defect` | A rule gives another Error or a Warning, or a player reported the question |
+| `shallow` | The technical depth is low. The shares of the bank decide if it must change |
 | `cosmetic` | Only the brevity or the style is wrong |
+| `unproven` | No check found a defect, and the `intent` does not state the depth |
+| `keep` | No finding is open, and the depth is known and not low |
 
 Inside a level, the order is: the player reports, the first role test, the displays, then the number of
 defects. The first role test is the easy tier of the track that `/` opens. A Review severity asks a reader and
 breaks no rule, so it gives no level.
 
-### The reading effort and the technical depth
+### The technical depth
 
-QUIZ-1346 added the reading effort and the depth to the ranking. The table below has four more levels. The order is
-`factual`, `critical`, `disguised`, `defect`, `shallow`, `cosmetic`, `unproven` and `keep`.
+The depth is low when the `intent` says that the question needs no software knowledge, or asks only for recall. A
+`depthException` excuses both. The depth is unknown when the `intent` does not state both fields. An unknown depth is never low.
 
-| Level | Meaning |
-|---|---|
-| `disguised` | The reading effort is high, and the technical depth is low. It comes before each other defect that is not factual or critical. A wrong key teaches something false, and a hard text only takes time |
-| `shallow` | The depth is low, and the text is not hard to read. The shares of the bank decide if it must change |
-| `unproven` | No check found a defect. The depth is unknown, or no review approved the present question |
-| `keep` | No finding is open, the depth is known and not low, and a review approved the present question. Do not change it |
+With one file, the command lists each question to fix. With more files, it lists the first ten.
 
-- **The reading effort is high** when the reviewer judged it high. No script measures it. A high effort with no low depth is `cosmetic`.
-- **The depth is low** when the reviewer says that a reader with no software knowledge finds the answer, or judged a difficulty below the tier. It is
-  also low when the `intent` says that the question needs no software knowledge or only recall. A `depthException` excuses each of these, but not a
-  difficulty below the tier.
-- **The depth is unknown** when no review of `reviewer-brief-9` or later read the present words and the `intent` does not state both fields. An
-  unknown depth is never low. The command counts these questions apart.
-
-With one file, the command lists
-each question to fix. With more files, it lists the first ten. This is an example:
-
-```text
-Reading effort  depth low  depth enough  depth unknown
-high                    1             0              3
-not high                0            12             84
-
-The questions to fix first, 1 of 1
-1. domain/src/devops-questions/sre.ts #7  disguised  depth low
-     advisory  the reading effort is high: the reviewer judged the reading effort high. And the technical depth is low: the intent asks only for recall
-```
-
-With `--json`, `questions` holds one record for each question, in the order of the ranking. **`null` is unknown, because nobody stated or judged
+With `--json`, `questions` holds one record for each question, in the order of the ranking. **`null` is unknown, because nobody stated
 the value. A 0 or an empty list is a result.**
 
 | Part of the record | What it holds |
 |---|---|
 | `questionKey`, `place`, `lessons` | The question, and the ids of the lessons that teach the claim behind its key or that show it as an example. An empty list says that no lesson has it |
 | `stated` | What the author wrote: the level of the tier, the objective, the knowledge, the reasoning, the exception, and the number of wrong answers with a reason |
-| `judged` | What a blind reviewer said: the correct answers, if the wrong answers are plausible, the difficulty, the reading effort, the knowledge, the leaks of the answer, and the sentences to remove |
 | `findings` | Each finding with its level, and `blocking` or `advisory` |
-| `effort`, `depth`, `level`, `review` | The decision of the ranking with its reasons, and the status of the review |
+| `depth`, `level` | The decision of the ranking, with the reasons of a low depth |
 
 The reports and the displays are in the database. To count them, write them to a file first:
 
@@ -293,6 +221,6 @@ the output with no Warning line. `questions:lint` prints the Warnings.
 It runs the rules on the changed questions, and the
 tests and the measure of the rules for a changed rule. QUIZ-1240.
 
-The build prints each new or changed question with no learning objective, no rationale or no approved
-explanation (QQ027, QQ028 and QQ031), and it does not fail on them. `questions:check -- --changed` does fail, and
+The build prints each new or changed question with no learning objective, no rationale or no stated
+depth (QQ027, QQ028 and QQ037), and it does not fail on them. `questions:check -- --changed` does fail, and
 the pull request runs it.

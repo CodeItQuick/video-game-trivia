@@ -31,7 +31,6 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         expect(Object.entries(scripts).filter(([name]) => name.startsWith('questions:'))).toEqual([
             ['questions:lint', 'node ./domain/scripts/questions.mjs lint'],
             ['questions:validate-evidence', 'node ./domain/scripts/questions.mjs validate-evidence'],
-            ['questions:review:blind', 'node ./domain/scripts/questions.mjs review:blind'],
             ['questions:guessability', 'node ./domain/scripts/questions.mjs guessability'],
             ['questions:regression', 'node ./domain/scripts/questions.mjs regression'],
             ['questions:report', 'node ./domain/scripts/questions.mjs report'],
@@ -79,26 +78,13 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
     });
 
     // The ref is a commit of this repository, so each question of the other repository is new. E105, finding H3.
-    it('check with a ref exits 1 for a new question with no review, and gives the length of its key as advice', () => {
+    it('check with a ref gives the length of the key of a new question as advice, and exits 0', () => {
         repository.writeBank([longKey]);
 
         const { status, stdout } = run('check', 'domain/src/area-questions', '--base', 'HEAD', '--json');
 
-        const { findings, results } = JSON.parse(stdout);
-        expect(results.filter(one => one.exitCode !== 0).map(one => one.check)).toEqual(['changed questions']);
-        expect(findings.filter(one => one.severity === 'blocking')).toMatchObject([{ rule: 'QQ035', question: 'area-questions/rookie.ts #1' }]);
+        const { findings } = JSON.parse(stdout);
         expect(findings).toContainEqual(expect.objectContaining({ severity: 'advisory', rule: 'QQ008', check: 'rules' }));
-        expect(status).toBe(1);
-    });
-
-    it('check with no ref only lists that question', () => {
-        repository.writeBank([clean]);
-        // The test job of GitHub has one commit and no main.
-        repository.environment.QUESTIONS_BASE = 'HEAD';
-
-        const { status, stdout } = run('check', 'domain/src/area-questions');
-
-        expect(stdout).toContain('reviews of the new questions:\npending ');
         expect(status).toBe(0);
     });
 

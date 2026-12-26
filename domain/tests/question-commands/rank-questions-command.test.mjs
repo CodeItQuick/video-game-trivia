@@ -1,7 +1,5 @@
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { readBankFile } from '../../scripts/read-bank.mjs';
-import { DRAFT } from './present-review.mjs';
 import { Repository } from './repository.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/rank-questions.mjs');
@@ -49,26 +47,17 @@ describe('node domain/scripts/rank-questions.mjs', { timeout: 60_000 }, () => {
     it('puts a question with a low depth after a critical one, and gives null for an unknown metric', () => {
         repository.writeBank([clean, shallow, twice]);
 
-        const { effort, questions } = JSON.parse(repository.run(COMMAND, 'domain/src/area-questions', '--json').stdout);
+        const { questions } = JSON.parse(repository.run(COMMAND, 'domain/src/area-questions', '--json').stdout);
 
         expect(questions.map(one => [one.questionKey, one.level])).toEqual([['k3akvYqWKHl0', 'critical'], ['recall-one', 'shallow'], ['clean-one', 'unproven']]);
-        expect(JSON.stringify(questions[1].judged)).toBe('{"defensibleAnswers":null,"distractorsArePlausible":null,"difficulty":null,"readingEffort":null,"developerFindsAnswer":null,"outsiderFindsAnswer":null,"assumedKnowledge":null,"answerLeaks":null,"unnecessaryContext":null}');
-        expect(effort).toEqual({ 'high': { low: 0, enough: 0, unknown: 0 }, 'not high': { low: 1, enough: 0, unknown: 2 } });
+        // eslint-disable-next-line unicorn/no-null
+        expect(questions[2].stated).toMatchObject({ needsSoftwareKnowledge: null, reasoning: null });
     });
 
     it('gives the lessons that teach the claim behind a key', () => {
         const { questions } = JSON.parse(repository.run(COMMAND, path.join(import.meta.dirname, '../../src/llm-apis-questions/junior.ts'), '--json').stdout);
 
         expect(questions.find(one => one.questionKey === 'LKV2xRQ2z88A').lessons).toEqual(['reason-first-format-second']);
-    });
-
-    it('reads the judgment of the review that read the present words', () => {
-        const [reviewed] = readBankFile(`${DRAFT}.ts`).questions;
-        repository.writeBank([reviewed], 'domain/src/llm-apis-questions/senior.ts');
-
-        const { questions } = JSON.parse(repository.run(COMMAND, 'domain/src/llm-apis-questions', '--json').stdout);
-
-        expect(questions).toMatchObject([{ judged: { defensibleAnswers: 1, distractorsArePlausible: false }, depth: { level: 'unknown' } }]);
     });
 
     it('knows the file with which a first role test starts', () => {
