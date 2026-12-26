@@ -10,6 +10,8 @@ import { byCodeUnit, sortedCopy } from './support/sorting.js';
 const apiDesignBank = bankQuestions('api-design')!;
 const keys = apiDesignBank.map(question => questionKey(question));
 
+const keysOfTopic = (topic: string) => apiDesignBank.filter(question => question.tags().includes(topic)).map(question => questionKey(question));
+
 // How many questions a filtered questioner still holds.
 const heldBy = (questioner: IQuestioner) => (questioner as TieredQuestioner).allQuestions().length;
 
@@ -57,7 +59,6 @@ describe('questionerForPlayer', () => {
 
     it('gives no place to a wrong answer outside the drafted topic', () => {
         const answered = new Set(keys);
-        const keysOfTopic = (topic: string) => apiDesignBank.filter(question => question.tags().includes(topic)).map(question => questionKey(question));
         const outsideKeys = keysOfTopic('REST Design & Usability').slice(0, 3);
         const draftedKeys = keysOfTopic('Query Styles').slice(0, 2);
         const answeredWrong = new Set([...outsideKeys, ...draftedKeys]);

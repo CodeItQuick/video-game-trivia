@@ -31,6 +31,10 @@ describe('measureOf', () => {
 
 const words = count => Array.from({ length: count }, () => 'word').join(' ');
 
+// The question has 3 words and each answer has 1, so a question of `count` more words has `count` + 7.
+const tier = (name, count) => placed(`area-questions/${name}.ts`, [{ ...plain, setup: words(count) }, { ...plain, setup: words(count) }]);
+const quizWords = questions => readingOf(measureOf({ questions, issues: [], rows: [], guesses: [] })).find(one => one.name === 'words of a quiz of 10 questions').value;
+
 describe('readingOf', () => {
     it('gives the reading effort of a bank with one long and one short question', () => {
         const long = { ...plain, question: 'Which one now?', setup: `${words(61)}.\n\`\`\`\n${words(9)}\n\`\`\``, a: words(16), b: words(10), c: words(10), e: words(10) };
@@ -51,10 +55,6 @@ describe('readingOf', () => {
             ['words of code, logs and tables', '', 9],
         ]);
     });
-
-    // The question has 3 words and each answer has 1, so a question of `count` more words has `count` + 7.
-    const tier = (name, count) => placed(`area-questions/${name}.ts`, [{ ...plain, setup: words(count) }, { ...plain, setup: words(count) }]);
-    const quizWords = questions => readingOf(measureOf({ questions, issues: [], rows: [], guesses: [] })).find(one => one.name === 'words of a quiz of 10 questions').value;
 
     it('counts two junior, five mid and three senior questions in a quiz, and no staff question', () => {
         const bank = [...tier('junior', 3), ...tier('mid', 13), ...tier('senior', 33), ...tier('staff', 93)];

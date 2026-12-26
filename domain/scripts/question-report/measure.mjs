@@ -153,7 +153,7 @@ DIFFICULTY_MIX, and both lists go from the junior tier to the staff tier. Questi
 each planned tier, such as those of one file, give a quiz at their mean.
 */
 function wordsOfQuiz({ questions, words, tiers }) {
-    if (!tiers) {return undefined;}
+    if (!tiers) {return;}
     const mix = Object.values(DIFFICULTY_MIX);
     const planned = Object.keys(DIFFICULTY_OF_TIER).map((name, at) => ({ count: mix[at], ...tiers[name] })).filter(one => one.count > 0);
     const isFilled = planned.every(one => one.questions);
