@@ -19,13 +19,12 @@ flowchart TD
     E --> F[Step 6: Review the question blind]
     F -->|reword or replace| D
     F -->|keep| G[The question is reviewed]
-    F -->|escalate| H[The user decides]
 ```
 
 Text form: research a claim, group the bank into categories if it has free tags,
 plan the objectives, link a question to its evidence, write the words, run the checks, review the
 question blind. A review that asks for new words or a new question sends the
-question back to step 4. An escalated question goes to the user.
+question back to step 4.
 
 **A work-style item leaves this route after step 1.** It is a statement that a
 person rates, so it has no answers, no key and no claim. Steps 2, 3 and 6 do not
@@ -54,29 +53,11 @@ reasoning from the setup is enough to answer.
 | 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 4 |
 | 4 | `sharpening-quiz-questions` | The words of a question and its answers | One bank file, the objective and the situation of each new question, and the claims behind it | The revised `RawQuestion` text of that file | The scripts of step 5 | Step 5 |
 | 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
-| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review, a score and a verdict: keep, reword, replace or escalate | `verdict-reviews.mjs` | The revision loop for a reword or a replace, the user for an escalate, or the end for a keep |
+| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A verdict in the reply: keep, reword or replace, with the problems and a fix for each | None | Step 4 for a reword or a replace, or the end for a keep |
 
-`reviewing-question-clarity` gives each question to a fresh agent that does not
-know the key. A question gets a second blind review when the first answer is not the
-key, when the question fails, or when the first review escalates it or states a factual
-defect. A conflict between the two reviews gets an investigation. Its result is a
-blocked question, a cleared question, or a question for the user. Then another agent
-compares the objective that the reviewer inferred with the `intent` of the question.
-The reviewer judges the reading effort and the difficulty apart, and it never sees the tier. A script compares the
-difficulty with the tier after the review.
-The old reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
-key, reviews the explanation. No check asks for a review, so a person decides when to run one.
-
-Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
-compares each question with the claim and the boundary of its ledger row.
-
-[The rubric](rubric.md) turns the two reviews into a score from 0 to 100. `score-reviews.mjs` of
-the same skill writes it, and compares a question with its earlier version. `verdict-reviews.mjs`
-gives the verdict from the score and from the critical defects.
-
-**The revision loop is steps 4 to 6 with a limit.** An author agent answers each finding, new agents
-review the draft, and `revision-loop.mjs` compares it with the original. After three failed
-drafts, the question goes to the user, and the bank keeps the original.
+`reviewing-question-clarity` gives each question to a fresh agent that does not know the key. Then it compares the reply
+with the key, the objective, the claim and the explanation. No check asks for a review, so a person decides when to run one.
+The reviews of the earlier procedure are in `docs/question-quality/reviews/`, and [the rubric](rubric.md) explains their scores.
 
 [The remediation of one bank file](remediation.md) is the order of the work for an old bank, with the cost
 of the pilot.
