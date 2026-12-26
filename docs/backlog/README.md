@@ -169,7 +169,7 @@ by hand when an epic is filed. E84 only moves the lessons: no open epic improves
 | E104 | Automated Dependency Updates | Test and merge small Dependabot updates without work by hand, and decide on the major ones. | [platform-and-accounts.md](platform-and-accounts.md) |
 | E105 | Teach Transferable Concepts in Developer Quizzes | Ask questions that a player can reason out, and apply each lesson in a different situation. | [question-quality.md](question-quality.md) |
 | E106 | Reduce Reading Effort and Increase Technical Depth | Make a question quick to understand and difficult to answer, and test that with developers. | [question-quality.md](question-quality.md) |
-| E107 | Improve Developer Authenticity, Question Variety and Technical Reasoning | Make each question a problem that a developer recognizes, and each quiz a varied one. | [question-quality.md](question-quality.md) |
+| E107 | Improve Developer Authenticity, Question Variety and Technical Reasoning | Skipped on 2026-12-26. Make each question a problem that a developer recognizes, and each quiz a varied one. | [question-quality.md](question-quality.md) |
 
 ---
 
