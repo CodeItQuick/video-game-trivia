@@ -646,7 +646,9 @@ loses its citation. No present question has a backslash.
 - A question with a backslash keeps its citation, and a test holds it
 
 ### QUIZ-1356 · A code block with an unknown language passes each check of a draft
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-26. `drafts-to-bank` runs `setupProblems`, the check that the build runs. It refuses a draft with a malformed
+block, table or list, and with code that does not parse. The E106 review reported the same defect as J8, for tables and lists too.
 **Discovered by:** QUIZ-1347 on 2026-12-25. `mid.ts#31` had a block with the language `text`. `drafts-to-bank`, `question-rules.mjs` and
 `questions:review:blind` accepted it, and only `questions:check` failed, after all reviews. The new label needed three more reviews.
 **Value alone:** an author sees the wrong label before a reviewer reads the question.
@@ -5075,7 +5077,7 @@ that passed each review of E106.
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Skipped |
 | QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | Yes |
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
-| QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1356 | A code block with an unknown language passes each check of a draft | E101 Question Quality Regression Suite | P3 | Yes |
 | QUIZ-1357 | No check stops a limiting claim behind a key | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1362 | Rewrite the junior file of Vibe Coding | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1363 | Record the format and the reasoning activity of each question | E107 Improve Developer Authenticity, Question Variety and Technical Reasoning | P1 | Skipped |
