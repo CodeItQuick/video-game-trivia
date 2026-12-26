@@ -173,7 +173,7 @@ misinterpretation" are what earned the folklore rows for `system_design`.
 ### 4. Choose the objectives of the tier, then their claims
 
 **Objectives come first.** Read `docs/learning-objectives/<area>.json`. If it does not exist, run
-`designing-learning-objectives` and stop. Choose the objectives of this tier by what the role
+`designing-learning-objectives` on the claims of the area, and stop. Choose the objectives of this tier by what the role
 does and by the gaps in practice. Entry tiers take one clear decision. Senior tiers take
 decisions with trade-offs and constraints that interact. Use a different situation when an
 objective comes back.

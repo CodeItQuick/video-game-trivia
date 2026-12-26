@@ -72,7 +72,7 @@ const CHECKS = {
     },
     'coverage': options => run('domain/scripts/question-coverage.mjs', ...options.targets, ...(options.json ? ['--json'] : [])),
     'changed questions': ({ targets, reference }) => run('domain/scripts/check-reviews.mjs', ...targets, '--since', reference),
-    'objectives': () => run(`${SKILLS}/designing-learning-objectives/scripts/validate-objectives.mjs`),
+    'objectives': () => run('domain/scripts/validate-objectives.mjs'),
     'reviewer cases': () => run('domain/scripts/compare-transfer-cases.mjs', '--stored'),
     'citations': () => run('domain/scripts/generate-citations.mjs', '--check'),
     'citation wiring': () => run(`${SKILLS}/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`),

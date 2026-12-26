@@ -257,9 +257,9 @@ Slice by round and never by tier or by category. A per-tier slice leaves the
 balance guard red until the last ticket lands. A per-category slice writes a
 whole category onto its handful of claims in one sitting.
 
-**Choose the objectives of the round before its claims.** For each cell, take objectives and
+**Choose the objectives of the round before its questions.** For each cell, take objectives and
 situations from `docs/learning-objectives/<area>.json`, by the role and the gaps in practice.
-`designing-learning-objectives` writes that file. A claim with a free slot is not a reason for a question.
+`designing-learning-objectives` turns a claim into a new objective. A claim with a free slot is not a reason for a question.
 If a cell has too few objectives, add an objective or a smaller round, not another costume for a claim.
 
 **Every round runs four scripts, in this order.** QUIZ-265 landed them on

@@ -7,7 +7,7 @@ This page is the repeat procedure for QUIZ-1294 to QUIZ-1321. It starts from obj
 
 1. Give the bank a blind review of about 20 questions. If most of them get `keep`, replace only the questions that
    fail. Each question also costs the players their history.
-2. Write the catalogue with `designing-learning-objectives`. For 100 questions in a tier, it needs 20 objectives with
+2. Write the catalogue. `designing-learning-objectives` turns a claim into one objective, and the author adds the situations. For 100 questions in a tier, it needs 20 objectives with
    five situations each. Each tier uses each situation one time.
 3. Print the claims that the lessons of the area cite. Each one must stay in at least one question, or the domain build
    fails with "unknown claim". Each lesson needs five questions with a key claim. Give each claim to a position now.

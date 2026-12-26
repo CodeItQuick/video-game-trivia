@@ -23,8 +23,8 @@ practice claims**: what the literature supports, what it contests, and what is
 widely believed with no support at all. The grades then set what a question may
 claim: only a graded finding stands behind a key, and folklore supplies distractors.
 
-**The ledger does not choose what a question asks.** `designing-learning-objectives` does. It
-starts from the role and the gaps in practice, and chooses claims last. A finding
+**A claim is not a question.** `designing-learning-objectives` turns a claim into something that
+a developer does at work, and the question tests that. A finding
 is not a learning goal because it is in the ledger. It can also be background or
 an unscored prediction.
 
@@ -70,7 +70,7 @@ to a reviewed question. This skill is step 1.
 - **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
 - **Output:** a graded ledger that `validate-ledger.mjs` passes, and a list of flagged questions.
 - **Next:** at L2 or better, `converting-a-bank-to-categories` for a bank with free
-  tags. For a bank with categories, `designing-learning-objectives` chooses the objectives, and then
+  tags. For a bank with categories, `designing-learning-objectives` turns claims into objectives, and then
   `keying-a-bank-to-its-ledger` links the questions to the claims. Below L2,
   another run of this skill for the next level.
 
@@ -456,8 +456,8 @@ questions, nothing else.
 ### 6. Author questions (only when asked)
 
 **Select the objective first, then the claim.** Take an objective and a situation from
-`docs/learning-objectives/<area>.json`. If the area has no catalogue, run
-`designing-learning-objectives` first. Then read the claims that the objective links. The facts of
+`docs/learning-objectives/<area>.json`. If no objective fits, run
+`designing-learning-objectives` on a claim first. Then read the claims that the objective links. The facts of
 the question and relevant knowledge must decide the key. A result that only a reader
 of the study knows cannot decide it.
 
