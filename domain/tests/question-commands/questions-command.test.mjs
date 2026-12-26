@@ -6,6 +6,10 @@ import { Repository } from './repository.mjs';
 const COMMAND = path.join(import.meta.dirname, '../../scripts/questions.mjs');
 const PACKAGE = path.join(import.meta.dirname, '../../../package.json');
 const clean = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };
+const longKey = {
+    question: 'Which long one?', a: 'one two three four', b: 'five six seven eight', e: 'nine ten eleven twelve',
+    c: 'one two three four five six seven',
+};
 const twice = { question: 'Which other one?', a: 'one', b: 'One.', c: 'three', e: 'four' };
 
 describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
@@ -26,7 +30,6 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
 
         expect(Object.entries(scripts).filter(([name]) => name.startsWith('questions:'))).toEqual([
             ['questions:lint', 'node ./domain/scripts/questions.mjs lint'],
-            ['questions:validate-skills', 'node ./domain/scripts/questions.mjs validate-skills'],
             ['questions:validate-evidence', 'node ./domain/scripts/questions.mjs validate-evidence'],
             ['questions:review:blind', 'node ./domain/scripts/questions.mjs review:blind'],
             ['questions:guessability', 'node ./domain/scripts/questions.mjs guessability'],
@@ -76,15 +79,15 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
     });
 
     // The ref is a commit of this repository, so each question of the other repository is new. E105, finding H3.
-    it('check with a ref exits 1 for a new question with no review, and gives its length as advice', () => {
-        repository.writeBank([{ ...clean, setup: `${'word '.repeat(61)}.` }]);
+    it('check with a ref exits 1 for a new question with no review, and gives the length of its key as advice', () => {
+        repository.writeBank([longKey]);
 
         const { status, stdout } = run('check', 'domain/src/area-questions', '--base', 'HEAD', '--json');
 
         const { findings, results } = JSON.parse(stdout);
         expect(results.filter(one => one.exitCode !== 0).map(one => one.check)).toEqual(['changed questions']);
         expect(findings.filter(one => one.severity === 'blocking')).toMatchObject([{ rule: 'QQ035', question: 'area-questions/rookie.ts #1' }]);
-        expect(findings).toContainEqual(expect.objectContaining({ severity: 'advisory', rule: 'QQ016', check: 'rules' }));
+        expect(findings).toContainEqual(expect.objectContaining({ severity: 'advisory', rule: 'QQ008', check: 'rules' }));
         expect(status).toBe(1);
     });
 

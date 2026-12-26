@@ -2,15 +2,11 @@
     "severity": {
         "QQ010": "Warning",
         "QQ013": "Warning",
-        "QQ015": "Warning",
-        "QQ016": "Warning",
         "QQ017": "Review"
     },
     "category": {
         "QQ010": "comprehension",
         "QQ013": "comprehension",
-        "QQ015": "comprehension",
-        "QQ016": "brevity",
         "QQ017": "comprehension"
     },
     "settings": {
@@ -53,26 +49,6 @@
         ],
         "negativeQuestion": "^(?:which|what|who)\\b.*\\b(?:not|never|cannot|\\w+n't)\\b",
         "negativeAnswer": "^(?:not|never|cannot|don't|do not|does not|doesn't)\\b",
-        "maxSentenceWords": { "setup": 25, "question": 25, "answer": 25, "explanation": 40 },
-        "maxClauses": 2,
-        "maxParentheses": 1,
-        "reportedLongSentence": 25,
-        "technicalTerms": [
-            "algorithm", "async", "asynchronous", "atomic", "atomicity", "authentication", "backoff", "bytecode", "cache",
-            "callback", "canary", "cardinality", "checksum", "coherence", "compaction", "compiler", "concurrency",
-            "consensus", "container", "coroutine", "cursor", "daemon", "deadlock", "decoder", "deserialization",
-            "embedding", "encoder", "encryption", "endpoint", "eviction", "failover", "fencing", "fine-tuning", "fsync",
-            "gradient", "hash", "heap", "hydration", "idempotency", "idempotent", "index", "inference", "invalidation",
-            "isolation", "kernel", "latency", "linearizability", "linearizable", "livelock", "lock", "locking", "logit",
-            "memoization", "middleware", "migration", "multiplexing", "mutex", "namespace", "opcode", "optimizer",
-            "orchestration", "partition", "partitioning", "payload", "polymorphism", "pointer", "proxy", "quantization",
-            "quorum", "recursion", "reentrant", "replica", "replication", "rollback", "sandbox", "schema", "semaphore",
-            "serializability", "serializable", "shard", "sharding", "snapshot", "socket", "softmax", "syscall",
-            "telemetry", "tensor", "thread", "throughput", "token", "tokenizer", "transaction", "transformer",
-            "transpiler", "tuple", "vector", "webhook", "write-ahead"
-        ],
-        "denseSpan": 10,
-        "denseTerms": 4,
         "shortAnswerWords": 3,
         "jointedAnswers": 2,
         "joint": "[^\\d,][,;:] ?\\D| [-–—] ",

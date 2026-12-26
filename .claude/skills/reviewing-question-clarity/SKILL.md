@@ -146,7 +146,6 @@ It keeps judgments and measurements apart, on the screen and in `results.json`:
 
 - `judged`: what the reviewer judged. The difficulty, the reading effort, who finds the answer, the sentences to remove
   and the unclear phrases.
-- `measured`: the words that the script counted, also the words of the sentences to remove.
 - `intentFindings`: the script compares the difficulty with the tier of the file, and `outsiderFindsAnswer` with
   `needsSoftwareKnowledge` of the intent. A difference is a finding with a reason and a correction. The reviewer saw neither
   one, so do not ask it to explain the difference. The finding takes no points, and `verdicts.json` lists it as an improvement.

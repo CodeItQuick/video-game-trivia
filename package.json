@@ -11,7 +11,6 @@
     "generate:citations": "node ./domain/scripts/generate-citations.mjs",
     "check:citations": "node ./domain/scripts/generate-citations.mjs --check",
     "questions:lint": "node ./domain/scripts/questions.mjs lint",
-    "questions:validate-skills": "node ./domain/scripts/questions.mjs validate-skills",
     "questions:validate-evidence": "node ./domain/scripts/questions.mjs validate-evidence",
     "questions:review:blind": "node ./domain/scripts/questions.mjs review:blind",
     "questions:guessability": "node ./domain/scripts/questions.mjs guessability",

@@ -3,7 +3,7 @@
 // The app shuffles the answers and shows no letter, so "option b" points to a different answer
 // for each player. "The near miss" was the name of the answer in the slot `d`, and the app
 // removed the slots `d` and `f`.
-import { sentencesOf } from '../../../../.claude/skills/sharpening-quiz-questions/scripts/stem-stats.mjs';
+import { sentencesOf } from '../../question-text.mjs';
 import { DISPLAYED } from '../../read-bank.mjs';
 
 const base = { question: 'What does the cache return first?', a: 'An old value', b: 'An error', c: 'A new value', e: 'An empty list' };

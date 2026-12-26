@@ -24,7 +24,6 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 | Command | Script | Target | Exit 1 |
 |---|---|---|---|
 | `questions:lint` | `domain/scripts/question-rules.mjs` | A bank, or one question such as `rookie.ts#3` | A question has an Error that nobody accepted. A Warning and a Review exit 0 |
-| `questions:validate-skills` | `validate-question-skills.mjs` of `sharpening-quiz-questions` | A skill folder | A question skill has a problem, or the target is not a question skill |
 | `questions:validate-evidence` | `validate-ledger.mjs`, `generate-citations.mjs --check` and `validate-citation-wiring.mjs` | A bank, or a ledger | A ledger fails, a citation is stale, or an area is not enabled |
 | `questions:review:blind` | `domain/scripts/review-questions.mjs`, which runs `blind-questions.ts` | A bank | Never. It prepares work for agents |
 | `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
@@ -45,7 +44,7 @@ Four checks run at a time. The last lines give the time of each check and of the
 | `changed questions` | QQ034, QQ035 and QQ036. It runs only with `--changed` or `--base` |
 | `objectives` | A learning objective catalogue or a mapping with a problem |
 | `reviewer cases` | The stored run of [the transfer cases](transfer-cases.md) has a new miss, or is of an older brief |
-| `skills`, `regression`, `ledger`, `citations`, `citation wiring` | As the commands above |
+| `regression`, `ledger`, `citations`, `citation wiring` | As the commands above |
 
 After the output of the checks that fail, **"The questions to revise"** names each question one time, with its key.
 Each line below it has the rule and a repair. With `--json`, the list is in `findings`. A failure of an `id` or
@@ -65,8 +64,7 @@ none when only its objective or its claims change. An area with no catalogue nee
 The job `check-questions` of `.github/workflows/checks.yml` runs `questions:check -- --changed` on each pull request.
 It reads the reviews in the repository. It starts no agent and does no research.
 
-With `--changed`, `questions:validate-skills` reads only the changed skills, and
-`questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
+With `--changed`, `questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
 the intents (`check-questions.ts`) are always checked whole. `questions:validate-evidence` also prints the
 warnings of a ledger that passes, and it exits 2 for a target that no ledger names.
 
@@ -77,7 +75,7 @@ Each finding has a `severity`. A `blocking` finding gives exit code 1. An `advis
 | Severity | What gives it |
 |---|---|
 | `blocking` | An Error of a rule, a failure of the schema, and QQ027, QQ028, QQ029, QQ031 and QQ034 to QQ037. A wrong fact, a wrong key and a second defensible answer block through the review, in QQ036 |
-| `advisory` | A Warning or a Review of a rule. The length (QQ016) and the long sentences (QQ015) are here. The reading grade is only in the report and in the ranking |
+| `advisory` | A Warning or a Review of a rule. The length of the key (QQ008) is here |
 
 The advisory findings are in the output only with `--changed` or `--base`, under "Advice on the changed questions". An old bank has too many of them.
 A problem of a catalogue or a mapping has no question, so its rule is `objective-schema` and it names the file.
@@ -85,7 +83,7 @@ A problem of a catalogue or a mapping has no question, so its rule is `objective
 ```text
 Advice on the changed questions, which fails nothing:
 devops-questions/sre.ts #101  key 9zW4HoIaVRaa
-  QQ016: setup is 61w (limit 60): cut what changes no reasoning and keep each necessary fact, or write the reason in word-budgets.json
+  QQ008: the key has 14 words and the wrong answers have 9.0 on average, 56% more (limit 35%)
     Repair: Revise the question, or keep it when the advice does not fit
 
 The questions to revise:
@@ -157,12 +155,7 @@ Commit that file, so that the report gives the same result again. After an edit 
 
 `questions:report` joins the results of the rules, the guesses and the reviews to one page for all banks.
 It gives the review status of the questions, the mean score of each dimension, the defects by rule, the
-assessment types, the guesses, the words, the evidence, and one line for each bank. It changes no bank file.
-
-The table "Reading effort" compares the words with the targets of E106, and with the baseline when each target is a whole
-bank. It counts the prose, and it counts code, logs and tables apart. The reading grade reads the setup and the question with
-no technical term, because a developer knows those terms. No value of the table fails a command. A long question needs a written
-reason in `word-budgets.json`.
+assessment types, the guesses, the evidence, and one line for each bank. It changes no bank file.
 
 The table "Technical depth" gives the three shares of [the difficulty rubric](difficulty.md). It counts a written exception apart, and it gives
 the number of questions that do not state their depth. Those are in no share.
@@ -212,20 +205,19 @@ QUIZ-1346 added the reading effort and the depth to the ranking. The table below
 
 | Level | Meaning |
 |---|---|
-| `disguised` | The reading effort is high, and the technical depth is low. It comes before each other defect that is not factual or critical. A wrong key teaches something false, and a long text only takes time |
+| `disguised` | The reading effort is high, and the technical depth is low. It comes before each other defect that is not factual or critical. A wrong key teaches something false, and a hard text only takes time |
 | `shallow` | The depth is low, and the text is not hard to read. The shares of the bank decide if it must change |
 | `unproven` | No check found a defect. The depth is unknown, or no review approved the present question |
-| `keep` | No finding is open, no word limit is passed with no written reason, the depth is known and not low, and a review approved the present question. Do not change it |
+| `keep` | No finding is open, the depth is known and not low, and a review approved the present question. Do not change it |
 
-- **The reading effort is high** when the setup, the total or an answer passes its `limit` in `word-budgets.json` with no written reason, or
-  when the reviewer judged it high. A value past a target only is not high. A high effort with no low depth is `cosmetic`.
+- **The reading effort is high** when the reviewer judged it high. No script measures it. A high effort with no low depth is `cosmetic`.
 - **The depth is low** when the reviewer says that a reader with no software knowledge finds the answer, or judged a difficulty below the tier. It is
   also low when the `intent` says that the question needs no software knowledge or only recall. A `depthException` excuses each of these, but not a
   difficulty below the tier.
 - **The depth is unknown** when no review of `reviewer-brief-9` or later read the present words and the `intent` does not state both fields. An
-  unknown depth is never low. The command counts these questions apart, and it names the longest ones first.
+  unknown depth is never low. The command counts these questions apart.
 
-Two questions of one level with the same number of findings are in the order of their words, with the longest first. With one file, the command lists
+With one file, the command lists
 each question to fix. With more files, it lists the first ten. This is an example:
 
 ```text
@@ -234,17 +226,16 @@ high                    1             0              3
 not high                0            12             84
 
 The questions to fix first, 1 of 1
-1. domain/src/devops-questions/sre.ts #7  disguised  104 words, depth low
-     advisory  the reading effort is high: 104 words, and past the word limit of: setup, total. And the technical depth is low: the intent asks only for recall
+1. domain/src/devops-questions/sre.ts #7  disguised  depth low
+     advisory  the reading effort is high: the reviewer judged the reading effort high. And the technical depth is low: the intent asks only for recall
 ```
 
-With `--json`, `questions` holds one record for each question, in the order of the ranking. **`null` is unknown, because nobody measured, stated or judged
+With `--json`, `questions` holds one record for each question, in the order of the ranking. **`null` is unknown, because nobody stated or judged
 the value. A 0 or an empty list is a result.**
 
 | Part of the record | What it holds |
 |---|---|
 | `questionKey`, `place`, `lessons` | The question, and the ids of the lessons that teach the claim behind its key or that show it as an example. An empty list says that no lesson has it |
-| `measured` | Numbers that a script counts: the words of the setup, the total and the mean answer, the reading grade, and the limits that are passed |
 | `stated` | What the author wrote: the level of the tier, the objective, the knowledge, the reasoning, the exception, and the number of wrong answers with a reason |
 | `judged` | What a blind reviewer said: the correct answers, if the wrong answers are plausible, the difficulty, the reading effort, the knowledge, the leaks of the answer, and the sentences to remove |
 | `findings` | Each finding with its level, and `blocking` or `advisory` |
@@ -296,16 +287,10 @@ to measure.
 `questions:check` gives the highest code of its checks. For a check that fails, it prints
 the output with no Warning line. `questions:lint` prints the Warnings.
 
-## What `questions:check` does not run
-
-These five scripts do not run: `short-form-stats.mjs`, `question-friction.mjs`, `answer-length-stats.mjs`,
-`option-parallelism.mjs` and `stem-stats.mjs`. On 2026-12-25 `short-form-stats.mjs` fails six banks and
-`option-parallelism.mjs` fails one, so a whole check fails on questions that nobody changed. The other three fail no
-bank. An author runs all five on one file, as [the workflow](workflow.md) says. The rules
-QQ008, QQ015 and QQ016 measure the length of a key, the sentences and the word budgets in each run.
+## What the domain build runs
 
 `npm run build` in `domain/` runs a smaller set on what changed: `domain/scripts/check-changes.mjs`.
-It runs the rules on the changed questions, the skill check for a changed question skill, and the
+It runs the rules on the changed questions, and the
 tests and the measure of the rules for a changed rule. QUIZ-1240.
 
 The build prints each new or changed question with no learning objective, no rationale or no approved

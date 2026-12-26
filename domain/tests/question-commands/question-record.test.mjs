@@ -3,7 +3,6 @@ import { recordOf } from '../../scripts/question-ranking/record.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const short = { setup: 'You wait here now.', question: 'Which one?', a: 'one', b: 'two', c: 'the third one', e: 'four' };
-const long = { ...short, setup: 'word '.repeat(61) };
 const technical = { needsSoftwareKnowledge: true, reasoning: 'apply', requiredKnowledge: ['Test isolation'] };
 const judged = { difficulty: 'Intermediate', readingEffort: 'low', developerFindsAnswer: true, outsiderFindsAnswer: false, removableSentences: [], unclearPhrases: [] };
 const row = { defensibleCount: 1, seriousCategories: [], assumedKnowledge: ['A test can leave data behind.'], contextFailures: [], judged };
@@ -14,9 +13,8 @@ const judging = given => ({ ...row, judged: { ...judged, ...given } });
 const withIntent = (intent, raw = short) => ({ ...raw, intent });
 
 describe('recordOf', () => {
-    it('measures the words, and gives undefined for each value that nobody stated or judged', () => {
+    it('gives undefined for each value that nobody stated or judged', () => {
         expect(record(short)).toEqual({
-            measured: { setupWords: 4, totalWords: 12, meanAnswerWords: 1.5, readingGrade: -2.7, limitsPassed: [] },
             stated: { difficulty: 'Intermediate' },
             judged: {},
             effort: { isHigh: false, reasons: [] },
@@ -44,8 +42,8 @@ describe('recordOf', () => {
         expect({ answerLeaks, unnecessaryContext, defensibleAnswers }).toEqual({ answerLeaks: undefined, unnecessaryContext: undefined, defensibleAnswers: 1 });
     });
 
-    it('calls the reading effort high past a word limit, and for a judgment of the reviewer', () => {
-        expect(record(long).effort).toEqual({ isHigh: true, reasons: ['69 words, and past the word limit of: setup'] });
+    it('calls the reading effort high only for a judgment of the reviewer', () => {
+        expect(record({ ...short, setup: 'word '.repeat(200) }, row).effort).toEqual({ isHigh: false, reasons: [] });
         expect(record(short, judging({ readingEffort: 'high' })).effort).toEqual({ isHigh: true, reasons: ['the reviewer judged the reading effort high'] });
     });
 

@@ -6,7 +6,7 @@
 // A target is a bank file or a folder. With no target, the command ranks all banks. It joins the rules
 // and the reviews with the reading effort and the technical depth, and it changes no file. It names the ten questions to fix
 // first, and all of them for one file. Then it names the questions to keep. A question with a factual or a critical defect
-// comes before one that is only long and shallow, because a wrong key harms a player more.
+// comes before one that is only hard to read and shallow, because a wrong key harms a player more.
 //
 // `--json` gives one record for each question, with each metric of section 12 of the criteria of E106. `null` is unknown.
 //
@@ -105,7 +105,7 @@ const jsonText = result => JSON.stringify(result, (_, value) => value === undefi
 const FIRST = 10;
 
 const withFindings = questions => questions.flatMap((one, at) => [
-    `${at + 1}. ${one.place}  ${one.level}  ${one.measured.totalWords} words, depth ${one.depth.level}`,
+    `${at + 1}. ${one.place}  ${one.level}  depth ${one.depth.level}`,
     ...one.findings.map(({ severity, text }) => `     ${severity}  ${text}`),
 ]);
 
@@ -119,14 +119,14 @@ function textOf({ files, questions, effort }, hasUsage) {
     const toFix = questions.filter(one => LEVELS.includes(one.level));
     const shown = isOneFile ? toFix : toFix.slice(0, FIRST);
     const of = level => questions.filter(one => one.level === level);
-    const unknown = questions.filter(one => one.effort.isHigh && one.depth.level === 'unknown').toSorted((one, two) => two.measured.totalWords - one.measured.totalWords);
+    const unknown = questions.filter(one => one.effort.isHigh && one.depth.level === 'unknown');
     const lines = [
         table([Object.keys(FILE_COLUMNS), ...files.map(one => Object.values(FILE_COLUMNS).map(cellOf => cellOf(one)))]),
         table([['Reading effort', 'depth low', 'depth enough', 'depth unknown'], ...Object.entries(effort).map(([name, counts]) => [name, counts.low, counts.enough, counts.unknown])]),
         [`The questions to fix first, ${shown.length} of ${toFix.length}`, ...withFindings(shown)].join('\n'),
-        [`High reading effort and unknown depth, ${Math.min(FIRST, unknown.length)} of ${unknown.length}. Review these, or state their depth`, ...unknown.slice(0, FIRST).map(one => `  ${one.place}  ${one.measured.totalWords} words`)].join('\n'),
+        [`High reading effort and unknown depth, ${Math.min(FIRST, unknown.length)} of ${unknown.length}. Review these, or state their depth`, ...unknown.slice(0, FIRST).map(one => `  ${one.place}`)].join('\n'),
         [`Unproven: ${of('unproven').length}. No check found a defect, and the depth is unknown or no review approved the present question`, ...(isOneFile ? byFile(of('unproven')) : [])].join('\n'),
-        [`Keep: ${of('keep').length}. No open finding, no word limit passed with no written reason, a known depth that is not low, and an approved review of the present question`, ...byFile(of('keep'))].join('\n'),
+        [`Keep: ${of('keep').length}. No open finding, a known depth that is not low, and an approved review of the present question`, ...byFile(of('keep'))].join('\n'),
     ];
     if (!hasUsage) {lines.push('No --usage file, so the reports and the displays are not counted.');}
     return lines.join('\n\n');

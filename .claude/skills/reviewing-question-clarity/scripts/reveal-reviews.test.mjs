@@ -66,7 +66,6 @@ test('a review that picks the correct label agrees with the key', () => {
         decisiveClues: ['It fails after test_create_user'],
         assumedKnowledge: ['A test can leave data behind.'],
         judged: { difficulty: 'Beginner', readingEffort: 'low', developerFindsAnswer: true, outsiderFindsAnswer: false, removableSentences: [], unclearPhrases: [] },
-        measured: { setupWords: 9, questionWords: 4, answerWords: 8, totalWords: 21, removableWords: 0 },
         intentFindings: [],
         categories: [],
         seriousCategories: [],
@@ -102,7 +101,6 @@ test('a review that picks a wrong label names its slot, and each category one ti
         decisiveClues: ['It fails after test_create_user'],
         assumedKnowledge: ['A test can leave data behind.'],
         judged: { difficulty: 'Beginner', readingEffort: 'low', developerFindsAnswer: true, outsiderFindsAnswer: false, removableSentences: [], unclearPhrases: [] },
-        measured: { setupWords: 0, questionWords: 2, answerWords: 8, totalWords: 10, removableWords: 0 },
         intentFindings: [],
         categories: ['comprehension', 'sufficient-information'],
         seriousCategories: ['sufficient-information'],
@@ -117,13 +115,12 @@ test('a review that does not defend the key says so', () => {
     assert.deepEqual([row.keyIsDefensible, row.defensibleCount], [false, 1]);
 });
 
-test('the words of the removable sentences are counted by the script, and the sentences are a judgment of the reviewer', () => {
+test('the sentences to remove are a judgment of the reviewer', () => {
     const removable = { quote: 'A log shows one line.', reason: 'No answer uses the log.' };
 
     const [row] = reveal(BLIND, KEY, { ...REVIEWS, 3: { ...REVIEWS[3], removableSentences: [removable] } });
 
     assert.deepEqual(row.judged.removableSentences, [removable]);
-    assert.equal(row.measured.removableWords, 5);
 });
 
 test('a difficulty that differs from the tier is a finding, with a reason and a correction', () => {

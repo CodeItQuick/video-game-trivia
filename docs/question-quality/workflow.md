@@ -90,17 +90,10 @@ not change a question.
 
 `npm run questions:check -- <bank>` runs the checks that can block, and [the question
 commands](commands.md) lists each npm command with its exit codes. Run each command of the table from the
-repository root. `S` is
-`.claude/skills/sharpening-quiz-questions/scripts`.
+repository root.
 
 | Check | Command | Measures |
 |---|---|---|
-| Skill files | `node $S/validate-question-skills.mjs`, or `npm run questions:validate-skills` | The question skills themselves |
-| Friction | `node $S/question-friction.mjs <bank>` | The words that a player reads, against the targets and limits of E106. A length is a warning |
-| Short form | `node $S/short-form-stats.mjs <bank>` | Short answers that mean the same thing |
-| Answer length | `node $S/answer-length-stats.mjs <file>` | A key that is longer than the wrong answers |
-| Answer shape | `node $S/option-parallelism.mjs <bank>` | A key that alone has a colon. A key with a different grammar is advice |
-| Stem | `node $S/stem-stats.mjs <bank>` | A long question sentence, its commas and its clauses. Each result is advice |
 | Rules | `node domain/scripts/question-rules.mjs [<bank> ...]`, or `npm run questions:lint` | Each rule with an id, such as QQ001 for two answers that are the same |
 | Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]`, or `npm run questions:guessability` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
 | Types | `node domain/scripts/question-types.mjs [<bank> ...]` | How many questions of each assessment type a bank has, against the target of `domain/scripts/question-types/targets.json`. It never exits 1. Step 4 reads it before a new round |

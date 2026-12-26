@@ -1,9 +1,6 @@
 // The 32 examples of long, shallow and unnatural questions. QUIZ-1341.
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-    answerReasons, loadBudgets, setupReasons, sortReasons, totalReasons,
-} from '../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { flagsOf } from '../scripts/question-rules/measure.mjs';
 import { loadRules } from '../scripts/question-rules/engine.mjs';
 import { readBanks, wordsOf } from '../scripts/read-bank.mjs';
@@ -15,12 +12,6 @@ const heldOut = read('effort-held-out');
 const all = [...tuning, ...heldOut];
 const ofKind = kind => all.filter(one => one.raw.kind === kind);
 const sourcesOf = questions => questions.map(one => one.raw.source);
-
-const budgets = loadBudgets();
-const isPastLimit = (question, reason) => {
-    const lengths = [...setupReasons(question, budgets), ...answerReasons(question, budgets), ...totalReasons(question, budgets)];
-    return sortReasons(lengths, reason).warnings.some(one => one.pastLimit);
-};
 
 describe('the effort group of QUIZ-1341', () => {
     it.each([['tuning', tuning], ['held-out', heldOut]])('has half of each kind in the %s part', (_, questions) => {
@@ -45,13 +36,6 @@ describe('the effort group of QUIZ-1341', () => {
         expect(good).toHaveLength(12);
         expect(good.flatMap(one => one.defects)).toEqual([]);
         expect(good.filter(one => !one.reason)).toEqual([]);
-    });
-
-    it('has a long good example only with a written reason that accepts its length', () => {
-        const long = ofKind('long');
-
-        expect(sourcesOf(long.filter(one => !isPastLimit(one)))).toEqual([]);
-        expect(sourcesOf(long.filter(one => isPastLimit(one, one.raw.lengthReason)))).toEqual([]);
     });
 
     it('gets no flag for a hard text on a correct technical term', async () => {

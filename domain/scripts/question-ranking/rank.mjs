@@ -1,11 +1,11 @@
 // Ranks questions by how much each one needs a fix. QUIZ-1249. QUIZ-1346 added the reading effort and the depth.
 //
-// The level comes first, and a player report, the first role test, the displays, the number of
-// findings and the number of words order the questions of one level. The categories are those of
+// The level comes first, and a player report, the first role test, the displays and the number of
+// findings order the questions of one level. The categories are those of
 // docs/question-quality/precedence.md.
 //
 // `disguised` is a question that is hard to read and needs little technical knowledge. It comes after a factual or a
-// critical defect, because a wrong key teaches a player something false, and a long text only takes time.
+// critical defect, because a wrong key teaches a player something false, and a hard text only takes time.
 // `shallow` is a question with a low depth and no high effort. It breaks no rule alone, because the target
 // for the depth is a share of the bank.
 export const LEVELS = ['factual', 'critical', 'disguised', 'defect', 'shallow', 'cosmetic'];
@@ -43,8 +43,8 @@ function effortFindings({ effort, depth }) {
 }
 
 /**
-Each finding with its level and its severity. An Error of a rule and a confirmed critical defect block. A length, a reading
-grade and the depth never block.
+Each finding with its level and its severity. An Error of a rule and a confirmed critical defect block. The reading
+effort and the depth never block.
 */
 function findingsOf({ issues, review, reports, effort, depth }) {
     const ofRules = issues
@@ -96,7 +96,6 @@ export function ranked(questions) {
         Number(two.isFirst) - Number(one.isFirst),
         two.displays - one.displays,
         two.findings.length - one.findings.length,
-        two.measured.totalWords - one.measured.totalWords,
     ));
 }
 

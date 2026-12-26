@@ -1,6 +1,6 @@
 /**
 The six assessment types of a question. Add a seventh here and in `assessment-types.md`
-of the skill `reviewing-question-clarity`: `validate-question-skills.mjs` compares the two.
+of the skill `reviewing-question-clarity`: no script compares the two.
 */
 export const ASSESSMENT_TYPES: readonly string[] = [
     'practical-application',

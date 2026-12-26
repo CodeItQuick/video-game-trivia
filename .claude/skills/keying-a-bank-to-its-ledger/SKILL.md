@@ -47,7 +47,7 @@ into the app (that is `adding-a-quiz`).
 | What does the evidence say? | Is the evidence reaching the player? | Can the answer be guessed from form? |
 | The ledger | The wiring between them | The `RawQuestion` text |
 | Stops before `domain/src/` | Owns `ENABLED_AREAS` and the reference column | Reads the keyed claim, and never grades a claim |
-| `validate-ledger.mjs` | `validate-citation-wiring.mjs` | `short-form-stats.mjs` and four more |
+| `validate-ledger.mjs` | `validate-citation-wiring.mjs` | `domain/scripts/question-rules.mjs` |
 
 Use all three in order. This one is the checklist that spans them.
 
@@ -198,8 +198,7 @@ sentence, and each answer has one to five words. No two answers mean the same th
 which is where the time goes:
 
 ```bash
-node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>-questions
-node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>-questions
+node domain/scripts/question-rules.mjs domain/src/<area>-questions
 grep -c "—\|–" domain/src/<area>-questions/*.ts
 ```
 

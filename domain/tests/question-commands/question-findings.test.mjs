@@ -54,13 +54,13 @@ describe('findingsOf', () => {
         ]);
     });
 
-    it('gives a length as advice when a caller asks for advice, also from a check that passed', () => {
-        const output = [`QQ016 Warning  ${file} #1 setup: setup is 70w`, `QQ023 Review  ${file} #1 c: a broad claim`, `QQ005 Warning  ${file} #1 c: a word (accepted: a reason)`].join('\n');
+    it('gives a Warning as advice when a caller asks for advice, also from a check that passed', () => {
+        const output = [`QQ008 Warning  ${file} #1 c: the key has 9 words`, `QQ023 Review  ${file} #1 c: a broad claim`, `QQ005 Warning  ${file} #1 c: a word (accepted: a reason)`].join('\n');
 
         const findings = findingsOf([{ check: 'rules', exitCode: 0, output }], { withAdvice: true });
 
         expect(findings.map(one => [one.severity, one.rule, one.repair])).toEqual([
-            ['advisory', 'QQ016', 'Revise the question, or keep it when the advice does not fit'],
+            ['advisory', 'QQ008', 'Revise the question, or keep it when the advice does not fit'],
             ['advisory', 'QQ023', 'Revise the question, or keep it when the advice does not fit'],
         ]);
     });

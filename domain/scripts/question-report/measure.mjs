@@ -2,38 +2,8 @@
 //
 // Each value of a measure is a count, so the measure of all banks is the sum of the banks, and a
 // comparison with the baseline needs no rounding.
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import {
-    answerReasons, DISPLAYED, exceptionFor, loadBudgets, proseWords, setupReasons, structuredWords, totalReasons,
-} from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
-import { gradeOf, plainCounts } from '../question-rules/rules/readability.mjs';
-
-const budgets = loadBudgets();
-const { settings } = JSON.parse(readFileSync(path.join(import.meta.dirname, '../question-rules/rules/readability.json'), 'utf8'));
-
 const countBy = (all, nameOf) => Object.fromEntries([...Map.groupBy(all, one => nameOf(one))].map(([name, own]) => [name, own.length]).toSorted(([one], [two]) => one.localeCompare(two)));
 const sum = (all, valueOf) => all.reduce((total, one) => total + valueOf(one), 0);
-
-const LIMITS = { setup: setupReasons, total: totalReasons, answer: answerReasons };
-
-/**
-The limits of word-budgets.json that a question passes: `setup`, `total` and `answer`.
-*/
-export const limitsPassed = question => Object.keys(LIMITS).filter(name => LIMITS[name](question, budgets).some(one => one.pastLimit));
-
-export const hasWrittenReason = question => exceptionFor(question.file, question, budgets) !== undefined;
-
-/**
-The questions past a limit of word-budgets.json, and how many of them have a written reason.
-*/
-function longOf(questions) {
-    const long = questions.map(question => ({ question, passed: limitsPassed(question) })).filter(one => one.passed.length > 0);
-    return {
-        ...Object.fromEntries(Object.keys(LIMITS).map(name => [name, long.filter(one => one.passed.includes(name)).length])),
-        withReason: long.filter(one => hasWrittenReason(one.question)).length,
-    };
-}
 
 const hasDepth = ({ intent }) => intent?.needsSoftwareKnowledge !== undefined && intent.reasoning !== undefined;
 
@@ -65,16 +35,7 @@ export function measureOf({ questions, issues, rows, guesses }) {
         statuses: countBy(rows, one => one.status),
         types: countBy(questions, one => one.intent?.assessmentType ?? 'unclassified'),
         rules: countBy(issues, one => `${one.rule} ${one.severity}`),
-        words: {
-            setup: sum(questions, one => proseWords(one.setup)),
-            question: sum(questions, one => proseWords(one.question)),
-            answers: sum(questions, one => sum(DISPLAYED, slot => proseWords(one.options[slot]))),
-            explanation: sum(questions, one => proseWords(one.explanation)),
-            codeAndTables: sum(questions, one => sum([one.setup, one.question, ...DISPLAYED.map(slot => one.options[slot])], text => structuredWords(text))),
-        },
-        long: longOf(questions),
         depth: depthOf(questions),
-        plain: added([{ letters: 0, words: 0, sentences: 0 }, ...questions.map(one => plainCounts(one, settings))]),
         guesses: Object.fromEntries(guesses.map(({ strategy, choices, correct }) => [strategy, { choices, correct }])),
     };
 }
@@ -115,38 +76,7 @@ export function dimensionsOf(rows) {
     return [...Map.groupBy(all, one => one.name)].map(([name, own]) => ({ name, questions: own.length, points: sum(own, one => one.points) / own.length, of: own[0].of }));
 }
 
-const range = ({ targetMin, targetMax }) => `${targetMin} to ${targetMax}`;
 const mean = (part, whole) => whole ? Number((part / whole).toFixed(1)) : undefined;
-
-/**
-The reading grade of the setup and the question, with no technical term, or undefined for a question with no other word.
-*/
-export function gradeOfQuestion(question) {
-    const counts = plainCounts(question, settings);
-    return counts.words ? mean(gradeOf(counts), 1) : undefined;
-}
-
-/**
-The reading effort of a measure: each value of E106 with its target. A measure with no such counts, such
-as an old baseline, gives no value.
-*/
-export function readingOf({ questions = 0, words, long, plain }) {
-    if (!questions || !long || !plain) {return [];}
-    const { setupWords, totalWords, quizWords, readingGrade, formats } = budgets;
-    const total = words.setup + words.question + words.answers;
-    return [
-        { name: 'mean words of a question', target: range(totalWords), value: mean(total, questions) },
-        { name: 'mean words of a setup', target: range(setupWords), value: mean(words.setup, questions) },
-        { name: 'mean words of an answer', target: range(formats.standard.answerWords), value: mean(words.answers, DISPLAYED.length * questions) },
-        { name: `words of a quiz of ${quizWords.questions} questions`, target: range(quizWords), value: Math.round(quizWords.questions * total / questions) },
-        { name: 'reading grade, with no technical terms', target: range(readingGrade), value: plain.sentences ? mean(gradeOf(plain), 1) : undefined },
-        { name: `questions with a setup over ${setupWords.limit} words`, target: 'a reason', value: long.setup },
-        { name: `questions over ${totalWords.limit} words`, target: 'a reason', value: long.total },
-        { name: `questions with an answer over ${formats.standard.answerWords.limit} words`, target: 'a reason', value: long.answer },
-        { name: 'long questions with a written reason', target: '', value: long.withReason },
-        { name: 'words of code, logs and tables', target: '', value: words.codeAndTables },
-    ];
-}
 
 /**
 The technical depth of a measure: each share of E106 with its target. A share is a percent of the

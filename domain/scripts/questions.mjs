@@ -13,7 +13,7 @@ import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { parseBanks } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { changedFiles, defaultReference, mergeBase } from './bank-history.mjs';
-import { changedTargets, isRuleChanged, skillsToCheck } from './changes.mjs';
+import { isRuleChanged } from './changes.mjs';
 import { findingsOf, findingsText } from './question-findings.mjs';
 import { REPOSITORY, runScript as run } from './run-script.mjs';
 
@@ -57,13 +57,6 @@ function pendingReviews({ targets, reference }) {
 const CHECKS = {
     'rules': options => run('domain/scripts/question-rules.mjs', ...options.targets, ...flags(options)),
     'guesses': options => run('domain/scripts/guess-keys.mjs', ...options.targets, ...flags(options)),
-    'skills': ({ targets, changed, json }) => {
-        const skills = changed ? skillsToCheck(changed) : [];
-        const asked = changed ? changedTargets(targets, skills) : targets;
-        const given = targets.length > 0 ? asked : skills;
-        if (changed && given.length === 0) {return passed('No question skill changed\n');}
-        return run(`${SKILLS}/sharpening-quiz-questions/scripts/validate-question-skills.mjs`, ...given, ...(json ? ['--json'] : []));
-    },
     'review:blind': options => run('domain/scripts/review-questions.mjs', ...options.targets, ...flags(options), '--batch', options.batch, ...(options.again ? ['--again'] : [])),
     'report': options => run('domain/scripts/question-report.mjs', ...options.targets, ...flags(options)),
     'regression': ({ targets, changed, json }) => {
@@ -96,7 +89,6 @@ const REVIEWS = 'reviews of the new questions';
 
 const COMMANDS = {
     'lint': () => [['rules', CHECKS.rules]],
-    'validate-skills': () => [['skills', CHECKS.skills]],
     'validate-evidence': options => {
         if (options.targets.length > 0 && ledgersOf(options.targets).length === 0) {throw new Error('no ledger names these targets');}
         return evidenceChecks(options);
@@ -117,15 +109,14 @@ const COMMANDS = {
         options.reference ? ['changed questions', CHECKS['changed questions']] : [REVIEWS, pendingReviews],
         ['objectives', CHECKS.objectives],
         ['reviewer cases', CHECKS['reviewer cases']],
-        // A target of this command is a bank, and these two checks read no bank.
-        ['skills', () => CHECKS.skills(wholeRepository(options))],
+        // A target of this command is a bank, and this check reads no bank.
         ['regression', () => CHECKS.regression(wholeRepository(options))],
         ...evidenceChecks(options),
     ],
 };
 
 // One check of one command prints as the script prints it, so `--json` is the JSON of that script.
-const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression', 'report', 'coverage']);
+const WITH_OWN_OUTPUT = new Set(['lint', 'review:blind', 'guessability', 'regression', 'report', 'coverage']);
 
 const secondsSince = start => Math.round((performance.now() - start) / 100) / 10;
 

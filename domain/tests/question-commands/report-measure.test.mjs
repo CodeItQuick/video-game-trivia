@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf, shareWarnings } from '../../scripts/question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, shareWarnings } from '../../scripts/question-report/measure.mjs';
 import { placed } from '../../scripts/read-bank.mjs';
 
 const typed = { setup: 'You wait.', question: 'Which one?', a: 'one', b: 'two', c: 'the third one', e: 'four', explanation: 'It is third.', intent: { assessmentType: 'diagnosis' } };
@@ -19,40 +19,9 @@ describe('measureOf', () => {
             statuses: { approved: 1, pending: 1 },
             types: { diagnosis: 1, unclassified: 1 },
             rules: { 'QQ008 Warning': 2 },
-            words: { setup: 2, question: 5, answers: 10, explanation: 3, codeAndTables: 0 },
-            long: { setup: 0, total: 0, answer: 0, withReason: 0 },
             depth: { stated: 0, withException: 0, needsSoftwareKnowledge: 0, recall: 0 },
-            plain: { letters: 28, words: 7, sentences: 3 },
             guesses: { longest: { choices: 2, correct: 1 } },
         });
-    });
-});
-
-const words = count => Array.from({ length: count }, () => 'word').join(' ');
-
-describe('readingOf', () => {
-    it('gives the reading effort of a bank with one long and one short question', () => {
-        const long = { ...plain, question: 'Which one now?', setup: `${words(61)}.\n\`\`\`\n${words(9)}\n\`\`\``, a: words(16), b: words(10), c: words(10), e: words(10) };
-        const measure = measureOf({ questions: placed('area-questions/rookie.ts', [long, plain]), issues: [], rows: [], guesses: [] });
-
-        const values = readingOf(measure).map(one => [one.name, one.target, one.value]);
-
-        expect(values).toEqual([
-            ['mean words of a question', '60 to 85', 58.5],
-            ['mean words of a setup', '25 to 40', 30.5],
-            ['mean words of an answer', '5 to 10', 6.3],
-            ['words of a quiz of 10 questions', '600 to 850', 585],
-            ['reading grade, with no technical terms', '8 to 10', 8.6],
-            ['questions with a setup over 60 words', 'a reason', 1],
-            ['questions over 100 words', 'a reason', 1],
-            ['questions with an answer over 15 words', 'a reason', 1],
-            ['long questions with a written reason', '', 0],
-            ['words of code, logs and tables', '', 9],
-        ]);
-    });
-
-    it('gives nothing for a baseline from before the counts existed', () => {
-        expect(readingOf({ questions: 2, words: { setup: 2, question: 5, answers: 10 } })).toEqual([]);
     });
 });
 

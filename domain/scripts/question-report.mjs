@@ -17,7 +17,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
-import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, readingOf, shareWarnings } from './question-report/measure.mjs';
+import { added, changesBetween, depthSharesOf, dimensionsOf, measureOf, shareWarnings } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
@@ -34,12 +34,9 @@ function questionsOf(targets, since) {
 }
 
 const percent = (part, whole) => whole ? `${(100 * part / whole).toFixed(1)}%` : '-';
-const mean = (part, whole) => whole ? (part / whole).toFixed(1) : '-';
 
 const issuesOf = ({ rules }, severity) => Object.entries(rules).filter(([name]) => name.endsWith(severity)).reduce((total, [, count]) => total + count, 0);
 const status = ({ statuses }, name) => statuses[name] ?? 0;
-
-const playerWords = ({ words }) => words.setup + words.question + words.answers;
 
 const shareText = (one, at) => depthSharesOf(one)[at].value ?? '-';
 
@@ -49,7 +46,6 @@ const BANK_COLUMNS = {
     'errors': one => issuesOf(one, 'Error'),
     'warnings': one => issuesOf(one, 'Warning'),
     'reviews': one => issuesOf(one, 'Review'),
-    'words': one => mean(playerWords(one), one.questions),
     'strongest guess': (one, name, strongest) => `${strongest[name].strategy} ${percent(strongest[name].correct, strongest[name].choices)}`,
     'evidence': one => percent(one.withEvidence, one.questions),
     'no intent': one => one.withoutIntent,
@@ -71,8 +67,8 @@ function targetText(title, now, before) {
     return table([[title, 'target', 'now', 'baseline'], ...now.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
 }
 
-function textOf({ total, dimensions, banks, reading, readingBefore, depth, depthBefore, warnings, changes, strongest }) {
-    const { questions, words, guesses } = total;
+function textOf({ total, dimensions, banks, depth, depthBefore, warnings, changes, strongest }) {
+    const { questions, guesses } = total;
     return [
         table([
             ['Questions', 'count', 'share'],
@@ -92,9 +88,7 @@ function textOf({ total, dimensions, banks, reading, readingBefore, depth, depth
         Object.keys(total.rules).length > 0 ? counted('Defects by rule', total.rules, questions) : 'Defects by rule: none',
         counted('Types', total.types, questions),
         table([['Guess', 'choices', 'accuracy (chance 25%)'], ...Object.entries(guesses).map(([name, one]) => [name, one.choices, percent(one.correct, one.choices)])]),
-        targetText('Reading effort', reading, readingBefore),
         targetText('Technical depth', depth, depthBefore),
-        table([['Words of a question', 'mean'], ...Object.entries(words).map(([name, count]) => [name, mean(count, questions)])]),
         table([Object.keys(BANK_COLUMNS), ...Object.entries(banks).map(([name, one]) => Object.values(BANK_COLUMNS).map(cellOf => cellOf(one, name, strongest)))]),
         warningsText(warnings),
         changesText(changes),
@@ -159,7 +153,6 @@ async function main() {
     const before = compared && isAllWhole ? compared.before : {};
     const result = {
         total, dimensions: dimensionsOf(reviews.questions), banks, strongest,
-        reading: readingOf(total), readingBefore: readingOf(before),
         depth: depthSharesOf(total), depthBefore: depthSharesOf(before),
         warnings: shareWarnings(banks),
         changes: compared?.changes,

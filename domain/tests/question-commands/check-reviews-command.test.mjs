@@ -1,7 +1,6 @@
 import { cpSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { setupReasons } from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { readBankFile } from '../../scripts/read-bank.mjs';
 import { changeJson, DRAFT, questionOfReview, REVIEWS, reviewWithPresentBrief } from './present-review.mjs';
 import { Repository } from './repository.mjs';
@@ -66,22 +65,6 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
         const { status, stdout } = check();
 
         expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: no finished review approves the present question: no blind review of it is finished');
-        expect(status).toBe(1);
-    });
-
-    // QUIZ-1338. A length warning is gone when a fact is gone, so the approval must be gone too.
-    it('exits 1 when an author deletes a fact of the setup to remove a length warning', () => {
-        reviewWithPresentBrief(review);
-        const facts = approved.setup.split(/(?<=\.) /);
-        const shorter = { ...approved, setup: facts.slice(1).join(' ') };
-        const budgets = { setupWords: { targetMin: 1, targetMax: 1, limit: approved.setup.split(/\s+/).length - 1 } };
-        repository.writeBank([old, shorter], BANK);
-
-        const { status, stdout } = check();
-
-        expect(setupReasons(approved, budgets)[0].pastLimit).toBe(true);
-        expect(setupReasons(shorter, budgets)[0].pastLimit).toBeUndefined();
-        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: no finished review approves the present question');
         expect(status).toBe(1);
     });
 

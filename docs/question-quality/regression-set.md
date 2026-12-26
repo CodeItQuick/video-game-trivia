@@ -228,6 +228,8 @@ The first run of the rules was on 2026-12-25, after the commit with the expected
 | `ambiguous` | 2 | 0 | 1 |
 | `implausible` | 2 | 0 | 1 |
 
+The user deleted QQ015, QQ016 and QQ038 on 2026-12-26, so the rules find none of these defects now. The table shows the result before that.
+
 So the rules name 6 of the 20 known defects, and all 6 come from the word count. QQ016 also flags the 4 good long examples, and the
 written reason accepts each one. The word count cannot tell a story from necessary evidence.
 

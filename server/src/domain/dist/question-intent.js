@@ -4,7 +4,7 @@ exports.REASONING_KINDS = exports.DIFFICULTY_OF_TIER = exports.ASSESSMENT_TYPES 
 exports.tierOf = tierOf;
 /**
 The six assessment types of a question. Add a seventh here and in `assessment-types.md`
-of the skill `reviewing-question-clarity`: `validate-question-skills.mjs` compares the two.
+of the skill `reviewing-question-clarity`: no script compares the two.
 */
 exports.ASSESSMENT_TYPES = [
     'practical-application',
