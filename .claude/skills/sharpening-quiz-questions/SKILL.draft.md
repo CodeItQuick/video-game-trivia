@@ -44,19 +44,22 @@ is about building with AI. "An agent generated this app" at the start does not r
 ## Write a question
 
 1. **Name the knowledge of this bank that the answer needs.** Write it in one sentence. If the sentence fits another bank
-   better, choose another problem. A planned situation can be off the subject too, so check it.
+   better, choose another problem. A planned situation can be off the subject too, so check it. The comment at the top of
+   `domain/src/<area>-questions/<area>-categories.ts` says what the bank owns.
+   Then search the four files of the bank for a question that already needs this knowledge. If one exists, choose other knowledge.
 2. **Start from a decision, and not from a study.** Name what the developer must decide or find, and what a developer
    without the knowledge gets wrong. `docs/learning-objectives/` has planned ones for some areas.
 3. **Pick the form that fits the decision.** Show code, a log, a diff, a configuration or a test result when it says the
    case better than prose. The player can find a bug, predict an output, choose a test, compare two fixes or say
    what the evidence does not show. Sometimes the code is correct, and the player must see that. Do not use the
    form of the question before it again.
-4. **Write the clue.** It is the fact that makes the key better than each other answer. State each other condition that
+4. **Write the clue.** It is the fact that makes the key better than each other answer. State a technical fact that
    changes the answer, such as a version or a deployment. A developer must not be able to reply "it depends".
 5. **Write the question as you say it to a colleague.** "What bug does this SQL contain?", and not "Which bug is left for
    you to catch?". Use the normal term: "the pricing logic", and not "the part that calculates the price".
-6. **Write three wrong answers that a developer proposes in a code review.** Each one is wrong because of how the
-   software works, and not because a sentence of the setup denies it.
+6. **Write three wrong answers that a developer proposes in a code review.** The player rejects each one with
+   knowledge of the subject, and not because a sentence of the setup denies it. "You run it again with the same model and
+   settings" removes the answer "the model and its settings" for a player who knows nothing.
 7. **Delete what changes no reasoning.** That is usually the business, the names, the dates and the story.
 8. **Read the evidence last.** If a claim in the ledger supports the key, correct what goes past it, and put the study
    in the explanation. The key never depends on a result that the player does not see.
@@ -80,8 +83,9 @@ Read each question one time, at the speed of a player, and give it a verdict bef
 1. Remove the subject of the bank from the question, such as the AI. If the same knowledge still gives the key, the question
    is off the subject. Replace it.
 2. Delete the clue. Two or more answers must now be defensible. If the key still wins, the clue does not decide.
-3. Give it to a careful reader who knows no software. If that reader finds the key, add a fact that needs knowledge.
-4. Defend each wrong answer as an expert. If you can win, add the condition that excludes it.
+3. Give it to a careful reader who knows no software and only matches words. Cross out each answer that the setup rules out
+   for that reader. Two or more wrong answers must stay. If not, change those answers, or take the sentence out of the setup.
+4. Defend each wrong answer as an expert. If you can win, replace that answer. Do not add a sentence that denies it.
 5. Cover the question and read only the four answers. If one looks like the key, make the four equal.
 6. Read it aloud. Replace each phrase that you do not say at work.
 
