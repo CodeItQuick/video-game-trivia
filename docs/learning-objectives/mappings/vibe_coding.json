@@ -9,11 +9,11 @@
       "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.data-the-chat-cannot-see"
     },
     {
-      "questionKey": "Bsij0Jts79l/",
-      "version": "Bsij0Jts79l/",
+      "questionKey": "HsNCqxaNdpjg",
+      "version": "HsNCqxaNdpjg",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.check-against-a-known-answer",
-      "scenarioId": "vibe_coding.check-against-a-known-answer.dose-table"
+      "scenarioId": "vibe_coding.check-against-a-known-answer.scores-sorted-as-text"
     },
     {
       "questionKey": "5IWvk7gtIWZR",

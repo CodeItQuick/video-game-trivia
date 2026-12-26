@@ -671,6 +671,11 @@
           "id": "vibe_coding.check-against-a-known-answer.two-apps-agree",
           "pattern": "is-the-source-independent",
           "description": "Two apps from the same request give the same total. The builder takes the agreement as proof."
+        },
+        {
+          "id": "vibe_coding.check-against-a-known-answer.scores-sorted-as-text",
+          "pattern": "choose-the-input",
+          "description": "A generated JavaScript function sorts three two-digit scores correctly. The developer cannot read the code, and wants to know if it compares the scores as numbers."
         }
       ],
       "evidence": [
