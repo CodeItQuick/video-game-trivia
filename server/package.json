@@ -33,7 +33,7 @@
   "homepage": "https://github.com/CodeItQuick/video-game-trivia#readme",
   "dependencies": {
     "@fastify/cors": "^11.4.3",
-    "@fastify/static": "^9.0.0",
+    "@fastify/static": "^10.1.2",
     "@neondatabase/serverless": "^1.2.2",
     "fastify": "^5.12.10",
     "jose": "^6.3.1"
