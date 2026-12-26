@@ -73,6 +73,72 @@ exports.citations = {
             ]
         }
     ],
+    "All four checks can pass while orders are wrong. Which change to the plan prevents this?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-85",
+            "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+            "grade": "moderate",
+            "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Metacognitive strategy patterns in AI-assisted programming: Differences across programming resilience levels",
+                    "url": "https://consensus.app/papers/details/0480d92f286d5d3fa9d6fb494ca04c6e/?utm_source=claude_desktop",
+                    "authors": "Seyma Caglar-Ozhan",
+                    "year": 2025
+                },
+                {
+                    "n": 106,
+                    "title": "Exploring the effect of computational thinking levels on students' learning performance, cognition, and behavior when using AI coding assistants",
+                    "url": "https://consensus.app/papers/details/8876932c667858dc8cfc12e57f18cddb/?utm_source=claude_desktop",
+                    "authors": "Shunting Zhao et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 104,
+                    "title": "The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers",
+                    "url": "https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop",
+                    "authors": "James Prather et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 105,
+                    "title": "The dynamics of the self-regulation process in student-AI interactions: The case of problem-solving in programming education",
+                    "url": "https://consensus.app/papers/details/13471234f7315a47b202c238718768d2/?utm_source=claude_desktop",
+                    "authors": "Sonsoles López-Pernas et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "At which field does she hear \"Only 2 left\"?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-78",
+            "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+            "grade": "moderate",
+            "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "When LLM-Generated Code Perpetuates User Interface Accessibility Barriers, How Can We Break the Cycle?",
+                    "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
+                    "authors": "Alexandra E. Gurita et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 73,
+                    "title": "Insights and Implications of Evaluating Accessibility Compliance in AI-Generated Web Interfaces",
+                    "url": "https://consensus.app/papers/details/ea679cdb2c045717a213857e7890976d/?utm_source=claude_desktop",
+                    "authors": "Alexandra E. Gurita et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "At which moment does the reminder come before the long wait, when people already know the check?": [
         {
             "area": "vibe_coding",
@@ -121,103 +187,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/7d25030ee65d5c30b0bc1ea0db068f2a/?utm_source=claude_desktop",
                     "authors": "Stephen R. Piccolo et al.",
                     "year": 2023
-                }
-            ]
-        }
-    ],
-    "For how many of the 20 apps do you plan a repair after the first phone test?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-98",
-            "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
-            "grade": "moderate",
-            "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 129,
-                    "title": "AppForge: From Assistant to Independent Developer - Are GPTs Ready for Software Development?",
-                    "url": "https://consensus.app/papers/details/893e53d3e56e59b7a5d1ad13bb688962/?utm_source=claude_desktop",
-                    "authors": "De-Zhi Ran et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 130,
-                    "title": "SWE-Bench Mobile: Can Large Language Model Agents Develop Industry-Level Mobile Applications?",
-                    "url": "https://consensus.app/papers/details/53522630f0785284ad1c98b3b480543a/?utm_source=claude_desktop",
-                    "authors": "Mu-Xin Tian et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 131,
-                    "title": "OpenHarmony Bench: Evaluating LLMs and Coding Agents on OpenHarmony App Development",
-                    "url": "https://consensus.app/papers/details/ffcfbec174e756838c645b2a702578c1/?utm_source=claude_desktop",
-                    "authors": "Li Li et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "For which app do you arrange a developer for the rest of the year?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-10",
-            "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
-            "grade": "moderate",
-            "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 17,
-                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
-                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
-                    "authors": "Charlotte Kobiella et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 8,
-                    "title": "\"Can you feel the vibes?\": An exploration of novice programmer engagement with vibe coding",
-                    "url": "https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop",
-                    "authors": "Kiev Gama et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 23,
-                    "title": "When end users can build: AI-assisted application development and the new accountability gap in digital health",
-                    "url": "https://consensus.app/papers/details/34f30ad83a065b71be43d16148760387/?utm_source=claude_desktop",
-                    "authors": "Bo Xie",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-66",
-            "claim": "An AI app builder takes a non-technical user from an idea to a deployed product that the user maintains",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted, Prototype to Production: builders market creation for everyone, yet in 2025 and 2026 non-technical users stalled at deployment and upkeep, product teams kept vibe coding to prototypes, and novices' task completion fell as tasks moved past onboarding",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 17,
-                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
-                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
-                    "authors": "Charlotte Kobiella et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 44,
-                    "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
-                    "url": "https://consensus.app/papers/details/6d214776eb2f5e12bfb853b2c1a5a47f/?utm_source=claude_desktop",
-                    "authors": "Jie Li et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 55,
-                    "title": "Do Novices Struggle with AI Web Design? An Eye-Tracking Study of Full-Site Generation Tools",
-                    "url": "https://consensus.app/papers/details/7bdd47ea170452fb9f9b0aea96a4c304/?utm_source=claude_desktop",
-                    "authors": "Chen Chu et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -274,35 +243,28 @@ exports.citations = {
             ]
         }
     ],
-    "For which versions does the build already show whether a passenger can buy a ticket today?": [
+    "How did these photos most likely get past the rule?": [
         {
             "area": "vibe_coding",
-            "claimId": "vibe_coding-98",
-            "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+            "claimId": "vibe_coding-102",
+            "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
             "grade": "moderate",
-            "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs",
+            "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`",
             "role": "key",
             "sources": [
                 {
-                    "n": 129,
-                    "title": "AppForge: From Assistant to Independent Developer - Are GPTs Ready for Software Development?",
-                    "url": "https://consensus.app/papers/details/893e53d3e56e59b7a5d1ad13bb688962/?utm_source=claude_desktop",
-                    "authors": "De-Zhi Ran et al.",
+                    "n": 141,
+                    "title": "CodeA11y: Making AI Coding Assistants Useful for Accessible Web Development",
+                    "url": "https://consensus.app/papers/details/ccb26af067a5538c95cdfd19ad53486b/?utm_source=claude_desktop",
+                    "authors": "Peya Mowar et al.",
                     "year": 2025
                 },
                 {
-                    "n": 130,
-                    "title": "SWE-Bench Mobile: Can Large Language Model Agents Develop Industry-Level Mobile Applications?",
-                    "url": "https://consensus.app/papers/details/53522630f0785284ad1c98b3b480543a/?utm_source=claude_desktop",
-                    "authors": "Mu-Xin Tian et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 131,
-                    "title": "OpenHarmony Bench: Evaluating LLMs and Coding Agents on OpenHarmony App Development",
-                    "url": "https://consensus.app/papers/details/ffcfbec174e756838c645b2a702578c1/?utm_source=claude_desktop",
-                    "authors": "Li Li et al.",
-                    "year": 2026
+                    "n": 142,
+                    "title": "Tab to Autocomplete: The Effects of AI Coding Assistants on Web Accessibility",
+                    "url": "https://consensus.app/papers/details/467810d5c6a95bc387a82a41568e0a0d/?utm_source=claude_desktop",
+                    "authors": "Peya Mowar et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -397,32 +359,6 @@ exports.citations = {
             ]
         }
     ],
-    "How long do the corrections of the expert take in your plan?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-19",
-            "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
-            "grade": "moderate",
-            "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 21,
-                    "title": "Clinician-led, AI-assisted clinical software development: multi-domain verification of a deployed ePROM application.",
-                    "url": "https://consensus.app/papers/details/901e5c8cd2215893a3bb439aa5059b3e/?utm_source=claude_desktop",
-                    "authors": "A. Munuera et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 22,
-                    "title": "Building a research-software catalog with a coding agent: from hackathon prototype to public deployment",
-                    "url": "https://consensus.app/papers/details/72f2cef22cdd579b86c41d34852cee6f/?utm_source=claude_desktop",
-                    "authors": "Kazuyoshi Yoshimi et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "How many of the 100 clubs do you expect to get a broken app?": [
         {
             "area": "vibe_coding",
@@ -459,25 +395,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/17c1d5bf96785e89b4df9fbdc74da0e1/?utm_source=claude_desktop",
                     "authors": "Zhao-Xi Zhang et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "How many prompts do you plan in total for the 60 goals of the label app?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-07",
-            "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
-            "grade": "moderate",
-            "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding",
-                    "url": "https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop",
-                    "authors": "Yi-Hung Chou et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -560,25 +477,6 @@ exports.citations = {
             ]
         }
     ],
-    "If his 30 programs behave like those in the study, how many still fail after his work today?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-65",
-            "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
-            "grade": "moderate",
-            "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 53,
-                    "title": "AI-Generated Code Is Not Reproducible (Yet): An Empirical Study of Execution Reliability in LLM-Based Coding Agents",
-                    "url": "https://consensus.app/papers/details/30bf2827d99a51dcbc57c6a952d5047d/?utm_source=claude_desktop",
-                    "authors": "Bhanu Prakash Vangala et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "If ship() fails for an hour again, which edit still ships each order one time?": [
         {
             "area": "vibe_coding",
@@ -606,32 +504,6 @@ exports.citations = {
         }
     ],
     "If the zoo developers skip the replacement for most pictures, what do you expect for the next 100 pictures?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-102",
-            "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
-            "grade": "moderate",
-            "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 141,
-                    "title": "CodeA11y: Making AI Coding Assistants Useful for Accessible Web Development",
-                    "url": "https://consensus.app/papers/details/ccb26af067a5538c95cdfd19ad53486b/?utm_source=claude_desktop",
-                    "authors": "Peya Mowar et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 142,
-                    "title": "Tab to Autocomplete: The Effects of AI Coding Assistants on Web Accessibility",
-                    "url": "https://consensus.app/papers/details/467810d5c6a95bc387a82a41568e0a0d/?utm_source=claude_desktop",
-                    "authors": "Peya Mowar et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
-    "If your developers act like those in the study, which rule keeps the example text offline?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-102",
@@ -787,66 +659,26 @@ exports.citations = {
             ]
         }
     ],
-    "What did the analysts have that your colleague still needs?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-72",
-            "claim": "People checking an AI-generated data analysis check the data as much as the code: they compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically",
-            "grade": "moderate",
-            "boundary": "A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users of ChatGPT data analysis. Small qualitative samples",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 70,
-                    "title": "How Do Analysts Understand and Verify AI-Assisted Data Analyses?",
-                    "url": "https://consensus.app/papers/details/f3df739ec09057f58dd79464de7dd8df/?utm_source=claude_desktop",
-                    "authors": "Ken Gu et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 68,
-                    "title": "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
-                    "url": "https://consensus.app/papers/details/643565c558af5c2b9faac3494983c313/?utm_source=claude_desktop",
-                    "authors": "Liwenhan Xie et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
-    "What do you ask her, to find out if one of these two barriers is behind her complaint?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-93",
-            "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
-            "grade": "moderate",
-            "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 115,
-                    "title": "The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired",
-                    "url": "https://consensus.app/papers/details/be08b13e5bf5549f897150579a4092a3/?utm_source=claude_desktop",
-                    "authors": "Claudia Flores-Saviaga et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 116,
-                    "title": "Programmers Who Use Screen Readers in the Vibe Coding Era: Adaptation, Empowerment, and New Accessibility Landscape",
-                    "url": "https://consensus.app/papers/details/ddb8afefb3925f339a132e8e903ef972/?utm_source=claude_desktop",
-                    "authors": "Nan Chen et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 117,
-                    "title": "\"Game Changer\" or \"Overenthusiastic Drunk Acquaintance\"? Generative AI Use by Blind and Low Vision Software Professionals in the Workplace",
-                    "url": "https://consensus.app/papers/details/26541c61f6e950b98fdbf82152c3f4e6/?utm_source=claude_desktop",
-                    "authors": "Yoonha Cha et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "What do you change to get the right number?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-61",
+            "claim": "Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often next attempt, while a wrong program caused by the prompt leads them to refine the prompt",
+            "grade": "moderate",
+            "boundary": "2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs. Models not named",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "When AI Is Wrong on Purpose: How Students Respond to Buggy GenAI Code",
+                    "url": "https://consensus.app/papers/details/34820a39cddd538381316e7fc5518377/?utm_source=claude_desktop",
+                    "authors": "K. Riegel et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do you change to get what you asked for?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-61",
@@ -1051,115 +883,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/f7c0f092b8285251879b219ac919dc8b/?utm_source=claude_desktop",
                     "authors": "Haoyu Hu et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "What do you do with the two parts, to avoid a large loss and an unnecessary bill?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-01",
-            "claim": "Vibe coding is a spectrum of practice, not one practice: some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates",
-            "grade": "moderate",
-            "boundary": "Three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named in the abstracts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 1,
-                    "title": "Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding",
-                    "url": "https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop",
-                    "authors": "Yi-Hung Chou et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 2,
-                    "title": "Vibe coding: programming through conversation with artificial intelligence",
-                    "url": "https://consensus.app/papers/details/cfcc0e2049045418a3d16e9ae06a7317/?utm_source=claude_desktop",
-                    "authors": "Advait Sarkar et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 9,
-                    "title": "Good Vibrations? A Qualitative Study of Co-Creation, Communication, Flow, and Trust in Vibe Coding",
-                    "url": "https://consensus.app/papers/details/7e2e4a87462858b8827307f23b5cddf1/?utm_source=claude_desktop",
-                    "authors": "V. Pimenova et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "What do you measure in both halves to learn if the explanations let your labs end earlier?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-27",
-            "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
-            "grade": "moderate",
-            "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
-                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 31,
-                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
-                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
-                    "authors": "Alexandru-Radu Moraru et al.",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-28",
-            "claim": "Asking the AI to explain an error in plain language is enough for a novice to fix it",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted by two controlled studies, 2024 with GPT-4 and 2026: explanations felt better and did not reliably speed up repair",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
-                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 31,
-                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
-                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
-                    "authors": "Alexandru-Radu Moraru et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "What do you predict for the share of votes from women in the 2,000 code chats?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-70",
-            "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
-            "grade": "moderate",
-            "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 88,
-                    "title": "Hey ChatGPT, are we winning yet? A gendered analysis of generative AI usage in hackathons",
-                    "url": "https://consensus.app/papers/details/3c2482bb34185968858f020c813cc4b8/?utm_source=claude_desktop",
-                    "authors": "A. Górska et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 89,
-                    "title": "Gender Differences in the Use of Generative Artificial Intelligence Chatbots in Higher Education: Characteristics and Consequences",
-                    "url": "https://consensus.app/papers/details/f60d27efdef95f7a989f4513157f936a/?utm_source=claude_desktop",
-                    "authors": "Anja Møgelvang et al.",
-                    "year": 2024
                 }
             ]
         }
@@ -1381,6 +1104,49 @@ exports.citations = {
             ]
         }
     ],
+    "What does the query do?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-22",
+            "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+            "grade": "moderate",
+            "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
+                    "authors": "Yangtian Zi et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-54",
+            "claim": "A builder who knows that AI-generated code is often wrong will catch its errors",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
+                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
+                    "authors": "Yuvraj Virk et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 5,
+                    "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
+                    "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
+                    "authors": "Ahmed Fawzy et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does this experiment suggest about the plan with one learner on duty?": [
         {
             "area": "vibe_coding",
@@ -1402,6 +1168,32 @@ exports.citations = {
                     "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
                     "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
                     "authors": "Charlotte Kobiella et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What explains the different ids in the PySpark version?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-81",
+            "claim": "A model's general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks",
+            "grade": "moderate",
+            "boundary": "DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models. Complements `-64`, which holds the general-benchmark belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "Top General Performance = Top Domain Performance? DomainCodeBench: A Multi-domain Code Generation Benchmark",
+                    "url": "https://consensus.app/papers/details/767b114f192b524dab690a9eb8610e0c/?utm_source=claude_desktop",
+                    "authors": "De-Wu Zheng et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 95,
+                    "title": "KOCO-BENCH: Can Large Language Models Leverage Domain Knowledge in Software Development?",
+                    "url": "https://consensus.app/papers/details/7cccb619b737518b87eb9e17f21434ae/?utm_source=claude_desktop",
+                    "authors": "Xue Jiang et al.",
                     "year": 2026
                 }
             ]
@@ -1596,6 +1388,39 @@ exports.citations = {
             ]
         }
     ],
+    "What is different on that computer?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-97",
+            "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
+            "grade": "moderate",
+            "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?",
+                    "url": "https://consensus.app/papers/details/fe0a4a7ac5b556059595e072f8c74904/?utm_source=claude_desktop",
+                    "authors": "Yi-Xue Cai et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 127,
+                    "title": "GameXpert-Bench: How Far Are Coding Agents from Expert Game Development?",
+                    "url": "https://consensus.app/papers/details/758245341c685d6f80b098f2c42010c6/?utm_source=claude_desktop",
+                    "authors": "Kun Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 128,
+                    "title": "Boardwalk: Towards a Framework for Creating Board Games with LLMs",
+                    "url": "https://consensus.app/papers/details/1b724acc60bb5231a7dc6e56c4fd7938/?utm_source=claude_desktop",
+                    "authors": "Á. G. Becker et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What is the highest number of correct results that you can plan for from the 200 Chinese requests?": [
         {
             "area": "vibe_coding",
@@ -1785,53 +1610,6 @@ exports.citations = {
             ]
         }
     ],
-    "Which addition gives this reader the visible step that the chart hides?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-71",
-            "claim": "Breaking AI-generated data analysis into visible steps helps people check it: step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code",
-            "grade": "moderate",
-            "boundary": "Four small within-subjects studies from 2023 to 2025 (n=18, 24, 12 and 18) with code generators of those years, and a 2025 survey in which step formatting helped business users only partly (`-21`). Research prototypes, not commercial builders",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 66,
-                    "title": "Improving Steering and Verification in AI-Assisted Data Analysis with Interactive Task Decomposition",
-                    "url": "https://consensus.app/papers/details/ed5b7a945b105795b4c5f28b4cac8954/?utm_source=claude_desktop",
-                    "authors": "Majeed Kazemitabaar et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 67,
-                    "title": "COLDECO: An End User Spreadsheet Inspection Tool for AI-Generated Code",
-                    "url": "https://consensus.app/papers/details/39f013a87a9b59eda24327d499698d32/?utm_source=claude_desktop",
-                    "authors": "Kasra Ferdowsi et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 68,
-                    "title": "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
-                    "url": "https://consensus.app/papers/details/643565c558af5c2b9faac3494983c313/?utm_source=claude_desktop",
-                    "authors": "Liwenhan Xie et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 69,
-                    "title": "ViseGPT: Towards Better Alignment of LLM-generated Data Wrangling Scripts and User Prompts",
-                    "url": "https://consensus.app/papers/details/7d759f0b06f75f4a9543daba9dc6f122/?utm_source=claude_desktop",
-                    "authors": "Jiajun Zhu et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 20,
-                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
-                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
-                    "authors": "Yuvraj Virk et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "Which app leaves the agent the least new code to write?": [
         {
             "area": "vibe_coding",
@@ -1899,89 +1677,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/ea679cdb2c045717a213857e7890976d/?utm_source=claude_desktop",
                     "authors": "Alexandra E. Gurita et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which belief of your colleague about the warning does this study contradict?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-21",
-            "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
-            "grade": "moderate",
-            "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 20,
-                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
-                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
-                    "authors": "Yuvraj Virk et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 18,
-                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
-                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
-                    "authors": "Yangtian Zi et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 19,
-                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
-                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
-                    "authors": "S. Nguyen et al.",
-                    "year": 2024
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-54",
-            "claim": "A builder who knows that AI-generated code is often wrong will catch its errors",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted, Checking Unread Code: business users repeatedly warned that the AI errs still missed critical flaws in 2025, and a 2026 survey of 162 vibe coders found risk awareness spread across all groups while the capacity to verify stayed experience-dependent",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 20,
-                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
-                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
-                    "authors": "Yuvraj Virk et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 5,
-                    "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
-                    "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
-                    "authors": "Ahmed Fawzy et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which benefit of the explaining step does this experiment suggest for your ticket shop?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-50",
-            "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
-            "grade": "moderate",
-            "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 33,
-                    "title": "Mitigating \"Epistemic Debt\" in Generative AI-Scaffolded Novice Programming using Metacognitive Scripts",
-                    "url": "https://consensus.app/papers/details/cf176f7b162851d890159c644d769a47/?utm_source=claude_desktop",
-                    "authors": "Sreecharan Sankaranarayanan",
-                    "year": 2026
-                },
-                {
-                    "n": 17,
-                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
-                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
-                    "authors": "Charlotte Kobiella et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -2071,6 +1766,169 @@ exports.citations = {
             ]
         }
     ],
+    "Which change do you ask for, so that the space becomes free each night?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-35",
+            "claim": "Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans",
+            "grade": "moderate",
+            "boundary": "One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "LLM4FaaS: No-Code Application Development using LLMs and FaaS",
+                    "url": "https://consensus.app/papers/details/ce8cdfdc82b851378b339011375d796f/?utm_source=claude_desktop",
+                    "authors": "Minghe Wang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which change ends the restarts?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-80",
+            "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
+            "grade": "moderate",
+            "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Deployability-Centric Infrastructure-as-Code Generation: Fail, Learn, Refine, and Succeed through LLM-Empowered DevOps Simulation",
+                    "url": "https://consensus.app/papers/details/b0dd04e49da75fdb861abeba5284538f/?utm_source=claude_desktop",
+                    "authors": "Tianyi Zhang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 93,
+                    "title": "FDE-Bench: Evaluating LLM Agents for Deployment Environment Configuration",
+                    "url": "https://consensus.app/papers/details/09e6de89ed9e59b0a7e878ffe53c62f0/?utm_source=claude_desktop",
+                    "authors": "Wei-Hang Ding et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change gives you that?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-70",
+            "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
+            "grade": "moderate",
+            "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Hey ChatGPT, are we winning yet? A gendered analysis of generative AI usage in hackathons",
+                    "url": "https://consensus.app/papers/details/3c2482bb34185968858f020c813cc4b8/?utm_source=claude_desktop",
+                    "authors": "A. Górska et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 89,
+                    "title": "Gender Differences in the Use of Generative Artificial Intelligence Chatbots in Higher Education: Characteristics and Consequences",
+                    "url": "https://consensus.app/papers/details/f60d27efdef95f7a989f4513157f936a/?utm_source=claude_desktop",
+                    "authors": "Anja Møgelvang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which change keeps the other requests fast during an export?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-89",
+            "claim": "Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault",
+            "grade": "moderate",
+            "boundary": "37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "How Do Programming Students Use Generative AI?",
+                    "url": "https://consensus.app/papers/details/bab41c82b96b5aaa8c77064372ab56c4/?utm_source=claude_desktop",
+                    "authors": "Christian Rahe et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 110,
+                    "title": "Efficiency or Understanding? Novice Programmers' Problem-Solving With and Without ChatGPT",
+                    "url": "https://consensus.app/papers/details/788f9d5efb7452379b08d6254094008b/?utm_source=claude_desktop",
+                    "authors": "May Marie P. Talandron-Felipe",
+                    "year": 2025
+                },
+                {
+                    "n": 111,
+                    "title": "Engineering Students' Experiences With ChatGPT to Generate Code for Disciplinary Programming",
+                    "url": "https://consensus.app/papers/details/55cf2b58cc675a439252156694374fd9/?utm_source=claude_desktop",
+                    "authors": "Camilo Vieira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which change keeps the text for these users too?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-98",
+            "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+            "grade": "moderate",
+            "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "AppForge: From Assistant to Independent Developer - Are GPTs Ready for Software Development?",
+                    "url": "https://consensus.app/papers/details/893e53d3e56e59b7a5d1ad13bb688962/?utm_source=claude_desktop",
+                    "authors": "De-Zhi Ran et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 130,
+                    "title": "SWE-Bench Mobile: Can Large Language Model Agents Develop Industry-Level Mobile Applications?",
+                    "url": "https://consensus.app/papers/details/53522630f0785284ad1c98b3b480543a/?utm_source=claude_desktop",
+                    "authors": "Mu-Xin Tian et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 131,
+                    "title": "OpenHarmony Bench: Evaluating LLMs and Coding Agents on OpenHarmony App Development",
+                    "url": "https://consensus.app/papers/details/ffcfbec174e756838c645b2a702578c1/?utm_source=claude_desktop",
+                    "authors": "Li Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change lets the other members see the photo?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-44",
+            "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+            "grade": "moderate",
+            "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "FullStack-Agent: Enhancing Agentic Full-Stack Web Coding via Development-Oriented Testing and Repository Back-Translation",
+                    "url": "https://consensus.app/papers/details/2e87a7752c1d51e4945b0707cb6b8b31/?utm_source=claude_desktop",
+                    "authors": "Zi-Mu Lu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies",
+                    "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
+                    "authors": "Siddhant Saxena et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which change lets your browser reach the app?": [
         {
             "area": "vibe_coding",
@@ -2097,6 +1955,247 @@ exports.citations = {
             ]
         }
     ],
+    "Which change makes browsers warn every visitor, but only weeks or months later?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-10",
+            "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
+            "grade": "moderate",
+            "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
+                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
+                    "authors": "Charlotte Kobiella et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 8,
+                    "title": "\"Can you feel the vibes?\": An exploration of novice programmer engagement with vibe coding",
+                    "url": "https://consensus.app/papers/details/baba1c37f6d85104ab0638e53b81e480/?utm_source=claude_desktop",
+                    "authors": "Kiev Gama et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 23,
+                    "title": "When end users can build: AI-assisted application development and the new accountability gap in digital health",
+                    "url": "https://consensus.app/papers/details/34f30ad83a065b71be43d16148760387/?utm_source=claude_desktop",
+                    "authors": "Bo Xie",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change makes one run send all 800?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-19",
+            "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+            "grade": "moderate",
+            "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Clinician-led, AI-assisted clinical software development: multi-domain verification of a deployed ePROM application.",
+                    "url": "https://consensus.app/papers/details/901e5c8cd2215893a3bb439aa5059b3e/?utm_source=claude_desktop",
+                    "authors": "A. Munuera et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 22,
+                    "title": "Building a research-software catalog with a coding agent: from hackathon prototype to public deployment",
+                    "url": "https://consensus.app/papers/details/72f2cef22cdd579b86c41d34852cee6f/?utm_source=claude_desktop",
+                    "authors": "Kazuyoshi Yoshimi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change makes the release app show the date and the total?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-98",
+            "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+            "grade": "moderate",
+            "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "AppForge: From Assistant to Independent Developer - Are GPTs Ready for Software Development?",
+                    "url": "https://consensus.app/papers/details/893e53d3e56e59b7a5d1ad13bb688962/?utm_source=claude_desktop",
+                    "authors": "De-Zhi Ran et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 130,
+                    "title": "SWE-Bench Mobile: Can Large Language Model Agents Develop Industry-Level Mobile Applications?",
+                    "url": "https://consensus.app/papers/details/53522630f0785284ad1c98b3b480543a/?utm_source=claude_desktop",
+                    "authors": "Mu-Xin Tian et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 131,
+                    "title": "OpenHarmony Bench: Evaluating LLMs and Coding Agents on OpenHarmony App Development",
+                    "url": "https://consensus.app/papers/details/ffcfbec174e756838c645b2a702578c1/?utm_source=claude_desktop",
+                    "authors": "Li Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change makes the undo work on a busy evening too?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-12",
+            "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+            "grade": "moderate",
+            "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies",
+                    "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
+                    "authors": "Siddhant Saxena et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change stops the growth?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-79",
+            "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+            "grade": "moderate",
+            "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "Investigating Software Aging in LLM-Generated Software Systems",
+                    "url": "https://consensus.app/papers/details/fbf16699f9c6554891a0f18b6010b756/?utm_source=claude_desktop",
+                    "authors": "César Santos et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 91,
+                    "title": "Software Aging in LLM-Generated Applications: Runtime Evidence, Static Analysis, and Human-Written Comparisons",
+                    "url": "https://consensus.app/papers/details/14f5375b15be59ab91952b19a91aa874/?utm_source=claude_desktop",
+                    "authors": "César Santos et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change stops them and still loads the rooms when the city changes?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-27",
+            "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+            "grade": "moderate",
+            "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
+                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
+                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
+                    "authors": "Alexandru-Radu Moraru et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change stops these errors?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-27",
+            "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+            "grade": "moderate",
+            "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
+                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
+                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
+                    "authors": "Alexandru-Radu Moraru et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change to the cache stops the growth?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-79",
+            "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+            "grade": "moderate",
+            "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "Investigating Software Aging in LLM-Generated Software Systems",
+                    "url": "https://consensus.app/papers/details/fbf16699f9c6554891a0f18b6010b756/?utm_source=claude_desktop",
+                    "authors": "César Santos et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 91,
+                    "title": "Software Aging in LLM-Generated Applications: Runtime Evidence, Static Analysis, and Human-Written Comparisons",
+                    "url": "https://consensus.app/papers/details/14f5375b15be59ab91952b19a91aa874/?utm_source=claude_desktop",
+                    "authors": "César Santos et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change to the calculation gives the correct rate?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-72",
+            "claim": "People checking an AI-generated data analysis check the data as much as the code: they compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically",
+            "grade": "moderate",
+            "boundary": "A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users of ChatGPT data analysis. Small qualitative samples",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "How Do Analysts Understand and Verify AI-Assisted Data Analyses?",
+                    "url": "https://consensus.app/papers/details/f3df739ec09057f58dd79464de7dd8df/?utm_source=claude_desktop",
+                    "authors": "Ken Gu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 68,
+                    "title": "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
+                    "url": "https://consensus.app/papers/details/643565c558af5c2b9faac3494983c313/?utm_source=claude_desktop",
+                    "authors": "Liwenhan Xie et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which change to the load test can prove the agent wrong?": [
         {
             "area": "vibe_coding",
@@ -2119,6 +2218,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/14f5375b15be59ab91952b19a91aa874/?utm_source=claude_desktop",
                     "authors": "César Santos et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which change to this setup shows how many member pages the free model built correctly?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-62",
+            "claim": "The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4",
+            "grade": "moderate",
+            "boundary": "E2E-SWE with 13 models in 2026, ViBench in 2026 where no open-weight model passed 12 percent first time, and a 2025 non-technical prompting study with Gemini Pro and GPT-5",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "E2E-SWE: Benchmarking LLMs on Building Working Codebases from Scratch",
+                    "url": "https://consensus.app/papers/details/2a308ca639705fd986f4eee52ba2c44f/?utm_source=claude_desktop",
+                    "authors": "Hantian Ding et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 14,
+                    "title": "ViBench: A Benchmark on Vibe Coding",
+                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
+                    "authors": "P. Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 56,
+                    "title": "Using Natural Language Prompts With AI Models for Low-Cost Assistive Software Design: Exploratory Comparative Evaluation",
+                    "url": "https://consensus.app/papers/details/bdcfa580ae935c37baf65a1b56d84751/?utm_source=claude_desktop",
+                    "authors": "F. Bañuls-Lapuerta et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -2194,6 +2326,72 @@ exports.citations = {
             ]
         }
     ],
+    "Which code keeps this customer out of the other quotes?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-21",
+            "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+            "grade": "moderate",
+            "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
+                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
+                    "authors": "Yuvraj Virk et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
+                    "authors": "Yangtian Zi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 19,
+                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
+                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
+                    "authors": "S. Nguyen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which command gives her a correct report of what the agent changed?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-93",
+            "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
+            "grade": "moderate",
+            "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired",
+                    "url": "https://consensus.app/papers/details/be08b13e5bf5549f897150579a4092a3/?utm_source=claude_desktop",
+                    "authors": "Claudia Flores-Saviaga et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 116,
+                    "title": "Programmers Who Use Screen Readers in the Vibe Coding Era: Adaptation, Empowerment, and New Accessibility Landscape",
+                    "url": "https://consensus.app/papers/details/ddb8afefb3925f339a132e8e903ef972/?utm_source=claude_desktop",
+                    "authors": "Nan Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 117,
+                    "title": "\"Game Changer\" or \"Overenthusiastic Drunk Acquaintance\"? Generative AI Use by Blind and Low Vision Software Professionals in the Workplace",
+                    "url": "https://consensus.app/papers/details/26541c61f6e950b98fdbf82152c3f4e6/?utm_source=claude_desktop",
+                    "authors": "Yoonha Cha et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which command lists the agent commits?": [
         {
             "area": "vibe_coding",
@@ -2208,6 +2406,25 @@ exports.citations = {
                     "title": "SWE-chat: Coding Agent Interactions From Real Users in the Wild",
                     "url": "https://consensus.app/papers/details/1e12b271bd1457feab34adc3355ab235/?utm_source=claude_desktop",
                     "authors": "Joachim Baumann et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which commits can have caused the test failure?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-16",
+            "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+            "grade": "moderate",
+            "boundary": "The same 2026 ViBench study as `-15`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "ViBench: A Benchmark on Vibe Coding",
+                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
+                    "authors": "P. Zhong et al.",
                     "year": 2026
                 }
             ]
@@ -2254,25 +2471,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
                     "authors": "P. Zhong et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which conclusion about the office queries does the study support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-22",
-            "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
-            "grade": "moderate",
-            "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 18,
-                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
-                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
-                    "authors": "Yangtian Zi et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -2349,58 +2547,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
                     "authors": "Ahmed Fawzy et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which conclusion about your two scores does the study of the 100 students support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-95",
-            "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
-            "grade": "moderate",
-            "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency",
-                    "url": "https://consensus.app/papers/details/3c7395bc45cc5874a8d2ce5eceeb2e5a/?utm_source=claude_desktop",
-                    "authors": "S. Thorgeirsson et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 121,
-                    "title": "How Natural Language Proficiency Shapes Generative AI Code for Software Engineering Tasks",
-                    "url": "https://consensus.app/papers/details/ca978ed32cf35966854d0fcff87a7e07/?utm_source=claude_desktop",
-                    "authors": "Ruksit Rojpaisarnkit et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which conclusion of your colleague gets support from this report?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-86",
-            "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
-            "grade": "moderate",
-            "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 47,
-                    "title": "Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions",
-                    "url": "https://consensus.app/papers/details/be53f8f1a48755b5b6f553e577e118d1/?utm_source=claude_desktop",
-                    "authors": "Ningzhi Tang et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 107,
-                    "title": "Codified Context: Infrastructure for AI Agents in a Complex Codebase",
-                    "url": "https://consensus.app/papers/details/a23f5ad94e6b5748bb792aaebb1ed38d/?utm_source=claude_desktop",
-                    "authors": "Aristidis Vasilopoulos",
-                    "year": 2026
                 }
             ]
         }
@@ -2504,32 +2650,6 @@ exports.citations = {
             ]
         }
     ],
-    "Which decision about the quiz and the humidity program do these facts support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-08",
-            "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
-            "grade": "moderate",
-            "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 3,
-                    "title": "Vibe Coding in Practice: Motivations, Challenges, and a Future Outlook – a Grey Literature Review",
-                    "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
-                    "authors": "Ahmed Fawzy et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 12,
-                    "title": "Vibe Coding in Software Development: A Multivocal Literature Review",
-                    "url": "https://consensus.app/papers/details/772ef77321155db0a9f76a22319e4ac5/?utm_source=claude_desktop",
-                    "authors": "Shahbaz Siddeeq et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which decision from today must be in your notes, because the file does not show it?": [
         {
             "area": "vibe_coding",
@@ -2551,6 +2671,32 @@ exports.citations = {
                     "title": "Codified Context: Infrastructure for AI Agents in a Complex Codebase",
                     "url": "https://consensus.app/papers/details/a23f5ad94e6b5748bb792aaebb1ed38d/?utm_source=claude_desktop",
                     "authors": "Aristidis Vasilopoulos",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which detail do you add to the prompt so that more reports arrive in the first minute?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-87",
+            "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+            "grade": "moderate",
+            "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "How Beginning Programmers and Code LLMs (Mis)read Each Other",
+                    "url": "https://consensus.app/papers/details/a9c70cabee965d588b487af42c2b6b65/?utm_source=claude_desktop",
+                    "authors": "S. Nguyen et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 108,
+                    "title": "Understanding Student Perceptions, Mistakes, and Debugging Approaches when Solving Natural Language Programming Tasks",
+                    "url": "https://consensus.app/papers/details/6dc5b18b8caf5840b21076403f948d05/?utm_source=claude_desktop",
+                    "authors": "K. Riegel et al.",
                     "year": 2026
                 }
             ]
@@ -2628,32 +2774,6 @@ exports.citations = {
                     "n": 72,
                     "title": "When LLM-Generated Code Perpetuates User Interface Accessibility Barriers, How Can We Break the Cycle?",
                     "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
-                    "authors": "Alexandra E. Gurita et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which expectation for your booking page do these results support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-78",
-            "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
-            "grade": "moderate",
-            "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 72,
-                    "title": "When LLM-Generated Code Perpetuates User Interface Accessibility Barriers, How Can We Break the Cycle?",
-                    "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
-                    "authors": "Alexandra E. Gurita et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 73,
-                    "title": "Insights and Implications of Evaluating Accessibility Compliance in AI-Generated Web Interfaces",
-                    "url": "https://consensus.app/papers/details/ea679cdb2c045717a213857e7890976d/?utm_source=claude_desktop",
                     "authors": "Alexandra E. Gurita et al.",
                     "year": 2025
                 }
@@ -2929,25 +3049,6 @@ exports.citations = {
             ]
         }
     ],
-    "Which fact tells Leo if his page is a case for an edit of the code or for a better prompt?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-61",
-            "claim": "Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often next attempt, while a wrong program caused by the prompt leads them to refine the prompt",
-            "grade": "moderate",
-            "boundary": "2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs. Models not named",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 54,
-                    "title": "When AI Is Wrong on Purpose: How Students Respond to Buggy GenAI Code",
-                    "url": "https://consensus.app/papers/details/34820a39cddd538381316e7fc5518377/?utm_source=claude_desktop",
-                    "authors": "K. Riegel et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which fault can hide behind this green test?": [
         {
             "area": "vibe_coding",
@@ -3054,25 +3155,6 @@ exports.citations = {
                     "title": "ViBench: A Benchmark on Vibe Coding",
                     "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
                     "authors": "P. Zhong et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which fault explains both the twelve customers and the missing Mr. Lund?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-12",
-            "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
-            "grade": "moderate",
-            "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 11,
-                    "title": "SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies",
-                    "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
-                    "authors": "Siddhant Saxena et al.",
                     "year": 2026
                 }
             ]
@@ -3260,6 +3342,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which header do you change before the release?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-08",
+            "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+            "grade": "moderate",
+            "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Vibe Coding in Practice: Motivations, Challenges, and a Future Outlook – a Grey Literature Review",
+                    "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
+                    "authors": "Ahmed Fawzy et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 12,
+                    "title": "Vibe Coding in Software Development: A Multivocal Literature Review",
+                    "url": "https://consensus.app/papers/details/772ef77321155db0a9f76a22319e4ac5/?utm_source=claude_desktop",
+                    "authors": "Shahbaz Siddeeq et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which image needs a real alt text for a screen reader user?": [
         {
             "area": "vibe_coding",
@@ -3308,39 +3416,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
                     "authors": "Charlotte Kobiella et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which length do you compare with the test, to judge if the swim spreadsheet is in the range where results got worse?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-99",
-            "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
-            "grade": "moderate",
-            "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 132,
-                    "title": "WorkstreamBench: Evaluating LLM Agents on End-to-End Spreadsheet Tasks in Finance",
-                    "url": "https://consensus.app/papers/details/c0a114b7f03d56bc97bfba4301dcfe6c/?utm_source=claude_desktop",
-                    "authors": "Thomson Yen et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 133,
-                    "title": "Spreadsheet Modeling Experiments Using GPTs on Small Problem Statements and the Wall Task",
-                    "url": "https://consensus.app/papers/details/3ca4d7db45fc5f3191d9806e2c2ec8c3/?utm_source=claude_desktop",
-                    "authors": "Thomas A. Grossman et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 134,
-                    "title": "ChatGPT's Performance Evaluation in Spreadsheets Modelling to Inform Assessments Redesign",
-                    "url": "https://consensus.app/papers/details/bae47a646fab58f3bf31b1e0b4ddc9fa/?utm_source=claude_desktop",
-                    "authors": "Michelle Cheong",
-                    "year": 2025
                 }
             ]
         }
@@ -3416,6 +3491,39 @@ exports.citations = {
             ]
         }
     ],
+    "Which new log entry is most likely to show the cause?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-89",
+            "claim": "Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault",
+            "grade": "moderate",
+            "boundary": "37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "How Do Programming Students Use Generative AI?",
+                    "url": "https://consensus.app/papers/details/bab41c82b96b5aaa8c77064372ab56c4/?utm_source=claude_desktop",
+                    "authors": "Christian Rahe et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 110,
+                    "title": "Efficiency or Understanding? Novice Programmers' Problem-Solving With and Without ChatGPT",
+                    "url": "https://consensus.app/papers/details/788f9d5efb7452379b08d6254094008b/?utm_source=claude_desktop",
+                    "authors": "May Marie P. Talandron-Felipe",
+                    "year": 2025
+                },
+                {
+                    "n": 111,
+                    "title": "Engineering Students' Experiences With ChatGPT to Generate Code for Disciplinary Programming",
+                    "url": "https://consensus.app/papers/details/55cf2b58cc675a439252156694374fd9/?utm_source=claude_desktop",
+                    "authors": "Camilo Vieira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which new result would be evidence that the dashboard does not have the weakness of those projects?": [
         {
             "area": "vibe_coding",
@@ -3437,6 +3545,32 @@ exports.citations = {
                     "title": "Constraint Decay: The Fragility of LLM Agents in Backend Code Generation",
                     "url": "https://consensus.app/papers/details/3fc44ce403e255d69c38aba9dd9aee20/?utm_source=claude_desktop",
                     "authors": "Francesco Dente et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which new rule prevents these deadlocks?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-86",
+            "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+            "grade": "moderate",
+            "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions",
+                    "url": "https://consensus.app/papers/details/be53f8f1a48755b5b6f553e577e118d1/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 107,
+                    "title": "Codified Context: Infrastructure for AI Agents in a Complex Codebase",
+                    "url": "https://consensus.app/papers/details/a23f5ad94e6b5748bb792aaebb1ed38d/?utm_source=claude_desktop",
+                    "authors": "Aristidis Vasilopoulos",
                     "year": 2026
                 }
             ]
@@ -3464,6 +3598,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
                     "authors": "Alexandru-Radu Moraru et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which next prompt makes the query fast and still finds the same parts?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-95",
+            "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+            "grade": "moderate",
+            "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency",
+                    "url": "https://consensus.app/papers/details/3c7395bc45cc5874a8d2ce5eceeb2e5a/?utm_source=claude_desktop",
+                    "authors": "S. Thorgeirsson et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "How Natural Language Proficiency Shapes Generative AI Code for Software Engineering Tasks",
+                    "url": "https://consensus.app/papers/details/ca978ed32cf35966854d0fcff87a7e07/?utm_source=claude_desktop",
+                    "authors": "Ruksit Rojpaisarnkit et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -3542,6 +3702,53 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
                     "authors": "Siddhant Saxena et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which number after the join do you ask for, to test what the agent says?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-71",
+            "claim": "Breaking AI-generated data analysis into visible steps helps people check it: step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code",
+            "grade": "moderate",
+            "boundary": "Four small within-subjects studies from 2023 to 2025 (n=18, 24, 12 and 18) with code generators of those years, and a 2025 survey in which step formatting helped business users only partly (`-21`). Research prototypes, not commercial builders",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Improving Steering and Verification in AI-Assisted Data Analysis with Interactive Task Decomposition",
+                    "url": "https://consensus.app/papers/details/ed5b7a945b105795b4c5f28b4cac8954/?utm_source=claude_desktop",
+                    "authors": "Majeed Kazemitabaar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 67,
+                    "title": "COLDECO: An End User Spreadsheet Inspection Tool for AI-Generated Code",
+                    "url": "https://consensus.app/papers/details/39f013a87a9b59eda24327d499698d32/?utm_source=claude_desktop",
+                    "authors": "Kasra Ferdowsi et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 68,
+                    "title": "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
+                    "url": "https://consensus.app/papers/details/643565c558af5c2b9faac3494983c313/?utm_source=claude_desktop",
+                    "authors": "Liwenhan Xie et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 69,
+                    "title": "ViseGPT: Towards Better Alignment of LLM-generated Data Wrangling Scripts and User Prompts",
+                    "url": "https://consensus.app/papers/details/7d759f0b06f75f4a9543daba9dc6f122/?utm_source=claude_desktop",
+                    "authors": "Jiajun Zhu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Non-programmers Assessing AI-Generated Code: A Case Study of Business Users Analyzing Data",
+                    "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
+                    "authors": "Yuvraj Virk et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -3702,6 +3909,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which order do you compare with the bank statement to show that the report is still wrong?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-72",
+            "claim": "People checking an AI-generated data analysis check the data as much as the code: they compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically",
+            "grade": "moderate",
+            "boundary": "A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users of ChatGPT data analysis. Small qualitative samples",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "How Do Analysts Understand and Verify AI-Assisted Data Analyses?",
+                    "url": "https://consensus.app/papers/details/f3df739ec09057f58dd79464de7dd8df/?utm_source=claude_desktop",
+                    "authors": "Ken Gu et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 68,
+                    "title": "WaitGPT: Monitoring and Steering Conversational LLM Agent in Data Analysis with On-the-Fly Code Visualization",
+                    "url": "https://consensus.app/papers/details/643565c558af5c2b9faac3494983c313/?utm_source=claude_desktop",
+                    "authors": "Liwenhan Xie et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which order do you compare with the export to learn which query is correct?": [
         {
             "area": "vibe_coding",
@@ -3799,34 +4032,20 @@ exports.citations = {
             ]
         }
     ],
-    "Which plan do you choose for the list of gifts tonight?": [
+    "Which place on your laptop gives the same error?": [
         {
             "area": "vibe_coding",
-            "claimId": "vibe_coding-26",
-            "claim": "When the AI is stuck, re-prompting until it works will get there",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted: repeated prompts often restate an earlier intent, regeneration is experienced as rolling the dice, unhelpful responses drive abandonment, and models degrade when they extend their own code. 2024 to 2026",
-            "role": "distractor",
+            "claimId": "vibe_coding-65",
+            "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+            "grade": "moderate",
+            "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent",
+            "role": "key",
             "sources": [
                 {
-                    "n": 1,
-                    "title": "Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding",
-                    "url": "https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop",
-                    "authors": "Yi-Hung Chou et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 28,
-                    "title": "\"Should I Give Up Now?\" Investigating LLM Pitfalls in Software Engineering",
-                    "url": "https://consensus.app/papers/details/dad08bb768795753ac27d8ee13ddb109/?utm_source=claude_desktop",
-                    "authors": "Jiessie Tie et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
+                    "n": 53,
+                    "title": "AI-Generated Code Is Not Reproducible (Yet): An Empirical Study of Execution Reliability in LLM-Based Coding Agents",
+                    "url": "https://consensus.app/papers/details/30bf2827d99a51dcbc57c6a952d5047d/?utm_source=claude_desktop",
+                    "authors": "Bhanu Prakash Vangala et al.",
                     "year": 2026
                 }
             ]
@@ -3847,25 +4066,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/dad08bb768795753ac27d8ee13ddb109/?utm_source=claude_desktop",
                     "authors": "Jiessie Tie et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "Which plan does the result of the benchmark support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-16",
-            "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
-            "grade": "moderate",
-            "boundary": "The same 2026 ViBench study as `-15`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -4097,6 +4297,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which reason is correct?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-86",
+            "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+            "grade": "moderate",
+            "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions",
+                    "url": "https://consensus.app/papers/details/be53f8f1a48755b5b6f553e577e118d1/?utm_source=claude_desktop",
+                    "authors": "Ningzhi Tang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 107,
+                    "title": "Codified Context: Infrastructure for AI Agents in a Complex Codebase",
+                    "url": "https://consensus.app/papers/details/a23f5ad94e6b5748bb792aaebb1ed38d/?utm_source=claude_desktop",
+                    "authors": "Aristidis Vasilopoulos",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which repair do you accept from the agent?": [
         {
             "area": "vibe_coding",
@@ -4116,6 +4342,58 @@ exports.citations = {
             ]
         }
     ],
+    "Which repair saves new orders and leaves the old ones as they are?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-47",
+            "claim": "Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge",
+            "grade": "moderate",
+            "boundary": "One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Impact of Developer Queries on the Effectiveness of Conversational Large Language Models in Programming",
+                    "url": "https://consensus.app/papers/details/73ef308660bf5299b35e8f60b746b5fe/?utm_source=claude_desktop",
+                    "authors": "Viktor Taneski et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which repair shows an error for an unknown product and keeps the other quotes right?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-99",
+            "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+            "grade": "moderate",
+            "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "WorkstreamBench: Evaluating LLM Agents on End-to-End Spreadsheet Tasks in Finance",
+                    "url": "https://consensus.app/papers/details/c0a114b7f03d56bc97bfba4301dcfe6c/?utm_source=claude_desktop",
+                    "authors": "Thomson Yen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 133,
+                    "title": "Spreadsheet Modeling Experiments Using GPTs on Small Problem Statements and the Wall Task",
+                    "url": "https://consensus.app/papers/details/3ca4d7db45fc5f3191d9806e2c2ec8c3/?utm_source=claude_desktop",
+                    "authors": "Thomas A. Grossman et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 134,
+                    "title": "ChatGPT's Performance Evaluation in Spreadsheets Modelling to Inform Assessments Redesign",
+                    "url": "https://consensus.app/papers/details/bae47a646fab58f3bf31b1e0b4ddc9fa/?utm_source=claude_desktop",
+                    "authors": "Michelle Cheong",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which reply makes the job remove a customer who has orders?": [
         {
             "area": "vibe_coding",
@@ -4131,105 +4409,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
                     "authors": "P. Zhong et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which reply to your colleague fits the ranking, the trial and the study?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-81",
-            "claim": "A model's general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks",
-            "grade": "moderate",
-            "boundary": "DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models. Complements `-64`, which holds the general-benchmark belief",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 94,
-                    "title": "Top General Performance = Top Domain Performance? DomainCodeBench: A Multi-domain Code Generation Benchmark",
-                    "url": "https://consensus.app/papers/details/767b114f192b524dab690a9eb8610e0c/?utm_source=claude_desktop",
-                    "authors": "De-Wu Zheng et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 95,
-                    "title": "KOCO-BENCH: Can Large Language Models Leverage Domain Knowledge in Software Development?",
-                    "url": "https://consensus.app/papers/details/7cccb619b737518b87eb9e17f21434ae/?utm_source=claude_desktop",
-                    "authors": "Xue Jiang et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which reply to your colleague fits the study?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-97",
-            "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
-            "grade": "moderate",
-            "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 126,
-                    "title": "Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?",
-                    "url": "https://consensus.app/papers/details/fe0a4a7ac5b556059595e072f8c74904/?utm_source=claude_desktop",
-                    "authors": "Yi-Xue Cai et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 127,
-                    "title": "GameXpert-Bench: How Far Are Coding Agents from Expert Game Development?",
-                    "url": "https://consensus.app/papers/details/758245341c685d6f80b098f2c42010c6/?utm_source=claude_desktop",
-                    "authors": "Kun Chen et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 128,
-                    "title": "Boardwalk: Towards a Framework for Creating Board Games with LLMs",
-                    "url": "https://consensus.app/papers/details/1b724acc60bb5231a7dc6e56c4fd7938/?utm_source=claude_desktop",
-                    "authors": "Á. G. Becker et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which result in your course is the best support for what your colleague says?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-85",
-            "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
-            "grade": "moderate",
-            "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 103,
-                    "title": "Metacognitive strategy patterns in AI-assisted programming: Differences across programming resilience levels",
-                    "url": "https://consensus.app/papers/details/0480d92f286d5d3fa9d6fb494ca04c6e/?utm_source=claude_desktop",
-                    "authors": "Seyma Caglar-Ozhan",
-                    "year": 2025
-                },
-                {
-                    "n": 106,
-                    "title": "Exploring the effect of computational thinking levels on students' learning performance, cognition, and behavior when using AI coding assistants",
-                    "url": "https://consensus.app/papers/details/8876932c667858dc8cfc12e57f18cddb/?utm_source=claude_desktop",
-                    "authors": "Shunting Zhao et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 104,
-                    "title": "The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers",
-                    "url": "https://consensus.app/papers/details/650a177891a1556faf385ee57bf006ec/?utm_source=claude_desktop",
-                    "authors": "James Prather et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 105,
-                    "title": "The dynamics of the self-regulation process in student-AI interactions: The case of problem-solving in programming education",
-                    "url": "https://consensus.app/papers/details/13471234f7315a47b202c238718768d2/?utm_source=claude_desktop",
-                    "authors": "Sonsoles López-Pernas et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -4555,6 +4734,51 @@ exports.citations = {
             ]
         }
     ],
+    "Which step ends the warning?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-50",
+            "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+            "grade": "moderate",
+            "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Mitigating \"Epistemic Debt\" in Generative AI-Scaffolded Novice Programming using Metacognitive Scripts",
+                    "url": "https://consensus.app/papers/details/cf176f7b162851d890159c644d769a47/?utm_source=claude_desktop",
+                    "authors": "Sreecharan Sankaranarayanan",
+                    "year": 2026
+                },
+                {
+                    "n": 17,
+                    "title": "From Throw-Away to Takeaway: How GenAI and Vibe Coding Accelerate Prototyping Across Technical Skill Levels",
+                    "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
+                    "authors": "Charlotte Kobiella et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which step lets the app find sharp under Compose?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-07",
+            "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
+            "grade": "moderate",
+            "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding",
+                    "url": "https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop",
+                    "authors": "Yi-Hung Chou et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which step of the plan must change?": [
         {
             "area": "vibe_coding",
@@ -4596,65 +4820,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
                     "authors": "Ahmed Fawzy et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which student is still in the loop that the study describes?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-89",
-            "claim": "Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault",
-            "grade": "moderate",
-            "boundary": "37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 109,
-                    "title": "How Do Programming Students Use Generative AI?",
-                    "url": "https://consensus.app/papers/details/bab41c82b96b5aaa8c77064372ab56c4/?utm_source=claude_desktop",
-                    "authors": "Christian Rahe et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 110,
-                    "title": "Efficiency or Understanding? Novice Programmers' Problem-Solving With and Without ChatGPT",
-                    "url": "https://consensus.app/papers/details/788f9d5efb7452379b08d6254094008b/?utm_source=claude_desktop",
-                    "authors": "May Marie P. Talandron-Felipe",
-                    "year": 2025
-                },
-                {
-                    "n": 111,
-                    "title": "Engineering Students' Experiences With ChatGPT to Generate Code for Disciplinary Programming",
-                    "url": "https://consensus.app/papers/details/55cf2b58cc675a439252156694374fd9/?utm_source=claude_desktop",
-                    "authors": "Camilo Vieira et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which test can show before the release that the new version still fills its memory like desk A?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-79",
-            "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
-            "grade": "moderate",
-            "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 90,
-                    "title": "Investigating Software Aging in LLM-Generated Software Systems",
-                    "url": "https://consensus.app/papers/details/fbf16699f9c6554891a0f18b6010b756/?utm_source=claude_desktop",
-                    "authors": "César Santos et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 91,
-                    "title": "Software Aging in LLM-Generated Applications: Runtime Evidence, Static Analysis, and Human-Written Comparisons",
-                    "url": "https://consensus.app/papers/details/14f5375b15be59ab91952b19a91aa874/?utm_source=claude_desktop",
-                    "authors": "César Santos et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -4739,58 +4904,6 @@ exports.citations = {
             ]
         }
     ],
-    "Which trial covers the work that the study left out of its 71 percent?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-35",
-            "claim": "Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans",
-            "grade": "moderate",
-            "boundary": "One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 32,
-                    "title": "LLM4FaaS: No-Code Application Development using LLMs and FaaS",
-                    "url": "https://consensus.app/papers/details/ce8cdfdc82b851378b339011375d796f/?utm_source=claude_desktop",
-                    "authors": "Minghe Wang et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which trial tests the plan of the agency?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-62",
-            "claim": "The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4",
-            "grade": "moderate",
-            "boundary": "E2E-SWE with 13 models in 2026, ViBench in 2026 where no open-weight model passed 12 percent first time, and a 2025 non-technical prompting study with Gemini Pro and GPT-5",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 63,
-                    "title": "E2E-SWE: Benchmarking LLMs on Building Working Codebases from Scratch",
-                    "url": "https://consensus.app/papers/details/2a308ca639705fd986f4eee52ba2c44f/?utm_source=claude_desktop",
-                    "authors": "Hantian Ding et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 56,
-                    "title": "Using Natural Language Prompts With AI Models for Low-Cost Assistive Software Design: Exploratory Comparative Evaluation",
-                    "url": "https://consensus.app/papers/details/bdcfa580ae935c37baf65a1b56d84751/?utm_source=claude_desktop",
-                    "authors": "F. Bañuls-Lapuerta et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "Which two tasks break the app after the merge?": [
         {
             "area": "vibe_coding",
@@ -4820,6 +4933,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/a30b248306fa5eb5b32ccda92a075f4b/?utm_source=claude_desktop",
                     "authors": "Qian-Hui Wei et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which unsafe line in newToken() passes this test?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-01",
+            "claim": "Vibe coding is a spectrum of practice, not one practice: some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates",
+            "grade": "moderate",
+            "boundary": "Three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named in the abstracts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding",
+                    "url": "https://consensus.app/papers/details/aad4dd3f2067533d93212a1f064e7f86/?utm_source=claude_desktop",
+                    "authors": "Yi-Hung Chou et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 2,
+                    "title": "Vibe coding: programming through conversation with artificial intelligence",
+                    "url": "https://consensus.app/papers/details/cfcc0e2049045418a3d16e9ae06a7317/?utm_source=claude_desktop",
+                    "authors": "Advait Sarkar et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 9,
+                    "title": "Good Vibrations? A Qualitative Study of Co-Creation, Communication, Flow, and Trust in Vibe Coding",
+                    "url": "https://consensus.app/papers/details/7e2e4a87462858b8827307f23b5cddf1/?utm_source=claude_desktop",
+                    "authors": "V. Pimenova et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -5268,25 +5414,6 @@ exports.citations = {
                     "title": "AI Agents for Web Testing: A Case Study in the Wild",
                     "url": "https://consensus.app/papers/details/aae8d27dd61558c68c27c05707f13ed2/?utm_source=claude_desktop",
                     "authors": "Naimeng Ye et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Why does the study not support what the colleague says about the invoice total?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-47",
-            "claim": "Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge",
-            "grade": "moderate",
-            "boundary": "One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 36,
-                    "title": "Impact of Developer Queries on the Effectiveness of Conversational Large Language Models in Programming",
-                    "url": "https://consensus.app/papers/details/73ef308660bf5299b35e8f60b746b5fe/?utm_source=claude_desktop",
-                    "authors": "Viktor Taneski et al.",
                     "year": 2025
                 }
             ]
