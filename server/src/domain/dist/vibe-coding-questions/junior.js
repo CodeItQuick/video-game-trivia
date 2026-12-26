@@ -14,7 +14,7 @@ const juniorQuestions = [
             ']',
             '```',
         ].join('\n'),
-        question: 'Which fact does the prompt need so that your checkout shows the right total?',
+        question: 'Which fact does the prompt need so that your checkout gets the right total?',
         a: 'A cart can be empty',
         b: 'A cart can repeat an item',
         c: 'A price is a string',

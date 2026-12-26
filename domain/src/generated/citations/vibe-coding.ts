@@ -2341,7 +2341,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which fact does the prompt need so that your checkout shows the right total?": [
+    "Which fact does the prompt need so that your checkout gets the right total?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-87",
