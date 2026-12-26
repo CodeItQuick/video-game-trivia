@@ -17,8 +17,7 @@ Read these files first:
 - `<original.ts>`: the question, with its `intent`
 - `<THE FILE TO REVISE: original.ts, or the last draft-<n>.ts>`: the words to change
 - `<findings-<n>.json>`: each defect, with an id
-- `<sharpening-quiz-questions/SKILL.md>` and the files in its `references/` folder: the
-  rules for the words
+- `<sharpening-quiz-questions/SKILL.md>`: the rules for the words
 - `<docs/question-quality/rubric.md>` and `<docs/question-quality/precedence.md>`
 - the ledger row of each claim in `evidenceClaimIds`, in `<docs/research/practice/<area>.md>`.
   Search for the claim id. Do not read the whole ledger.
@@ -36,8 +35,8 @@ change the bank file.
    Keep `needsSoftwareKnowledge`, `reasoning` and `depthException` too. If the intent does not have the
    first two, write them, as `<docs/question-quality/difficulty.md>` says.
 3. Say no more than the ledger row and its boundary say.
-4. Write a rationale for each of `a`, `b` and `e` in `intent.distractors`, by rule 9 of
-   `distractor-rules.md`.
+4. Write a rationale for each of `a`, `b` and `e` in `intent.distractors`, with the
+   fields of `DistractorIntent` in `<domain/src/question-intent.ts>`.
 5. Write the explanation again for the new words.
 6. Keep `source`, `mmr` and `tags`.
 

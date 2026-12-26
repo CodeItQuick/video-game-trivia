@@ -10,8 +10,6 @@ import { BUDGETS, question, REVIEW, runOn, words } from './test-support.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'question-friction.mjs');
-const EXAMPLES = join(HERE, '..', 'examples', 'formats.ts');
-const PAIRS = join(HERE, '..', 'examples', 'short-pairs.ts');
 
 const BANK = `const questions = [
     {
@@ -157,20 +155,6 @@ test('an unknown format is a flag', () => {
     assert.deepEqual(frictionReasons(question({ format: 'essay' }), BUDGETS), [
         { level: 'flag', text: "unknown format 'essay' (use one of short, standard, scenario)" },
     ]);
-});
-
-test('the command passes each worked example of the skill, with no flag', () => {
-    const run = spawnSync(process.execPath, [SCRIPT, EXAMPLES], { encoding: 'utf8' });
-
-    assert.equal(run.status, 0);
-    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 0 with a warning only, 0 with a recorded exception');
-});
-
-test('the long form of each pair has a warning, and its short form has none', () => {
-    const run = spawnSync(process.execPath, [SCRIPT, PAIRS], { encoding: 'utf8' });
-
-    assert.deepEqual(run.stdout.match(/^~ +\d+/gm), ['~  1', '~  3', '~  5']);
-    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/6 questions flagged, 3 with a warning only, 0 with a recorded exception');
 });
 
 test('the command exits 0 on a setup and a total past their limits', () => {

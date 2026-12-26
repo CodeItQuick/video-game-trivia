@@ -135,6 +135,9 @@ Correct each error. A warning is advice, so ignore one that makes the question w
 - Never insert, delete or move a question. The evidence points at a position in the file.
 - Do not use an em dash or an en dash. Do not give the key a colon that the other answers do not have.
 - Keep `mmr` and two tags or more. Write an `explanation` and an `intent` for each question that you write or change.
+- `domain/src/question-intent.ts` has the fields of the `intent`.
+- The app finds the history of a player by a hash of the question and its answers. If an edit corrects only the wording,
+  keep the old hash in `id`. If it changes the meaning, read `docs/adr/0006-pin-the-key-of-a-reworded-question.md`.
 - Work on one bank file, then stop. Report what you kept, reworded and replaced, and what you could not solve.
 
 After this skill, `reviewing-question-clarity` gives each new or changed question to a reader who does not see the key.

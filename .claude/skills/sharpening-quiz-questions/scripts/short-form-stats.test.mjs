@@ -1,6 +1,5 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -10,7 +9,6 @@ import { BUDGETS, question, runOn, words } from './test-support.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'short-form-stats.mjs');
-const EXAMPLES = join(HERE, '..', 'examples', 'formats.ts');
 
 const PARENT = mkdtempSync(join(tmpdir(), 'short-form-stats-'));
 after(() => rmSync(PARENT, { recursive: true, force: true }));
@@ -160,13 +158,6 @@ test('a short question with no setup is not a flag in the standard format', () =
     });
 
     assert.deepEqual(shortFormReasons(standard, BUDGETS), []);
-});
-
-test('the command passes each worked example of the skill, with no flag', () => {
-    const run = spawnSync(process.execPath, [SCRIPT, EXAMPLES], { encoding: 'utf8' });
-
-    assert.equal(run.status, 0);
-    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/5 questions flagged, 0 with a warning only, 0 with a recorded exception');
 });
 
 test('the command exits 0 on a warning', () => {

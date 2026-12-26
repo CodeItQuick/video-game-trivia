@@ -6,7 +6,7 @@ below, change both.
 
 Give a fresh agent the text between the two lines, with the three placeholders
 filled. Give it nothing else. The second file is
-`.claude/skills/sharpening-quiz-questions/references/assessment-types.md`, the one
+`.claude/skills/reviewing-question-clarity/references/assessment-types.md`, the one
 description of the types. One agent can compare up to ten questions, because
 this step is not blind.
 

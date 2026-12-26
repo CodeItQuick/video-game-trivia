@@ -338,7 +338,7 @@ history. The bank file does not change before a draft is accepted.
 `L` is a new folder, `docs/question-quality/reviews/<area>-questions/loop-<n>`.
 
 1. If the question has no `intent`, write one from the present words first
-   (`sharpening-quiz-questions/references/intent-and-identity.md`). The loop keeps it.
+   (`QuestionIntent` in `domain/src/question-intent.ts` has the fields). The loop keeps it.
 2. Start the loop. It writes `original.ts` and `findings-1.json`.
 
    ```
@@ -458,8 +458,7 @@ answer the findings of the reviews. The target of QUIZ-1264 is eight, and the lo
 it on the fifth draft. Expect more than one draft for most questions.
 
 **Compare `reviewer-brief-6` with the row of 8, and not with the row of 9.** Both read the
-same text one time. Version 6 asks for two credible wrong answers, as `distractor-rules.md`
-does. Version 4 asked for one, and the fifth draft was written for that rule. Version 6
+same text one time. Version 6 asks for two credible wrong answers. Version 4 asked for one, and the fifth draft was written for that rule. Version 6
 gave a `major` finding on `distractor-quality` to corrected questions 2, 3, 5 and 8, and
 the same finding again in a second run of those four. QUIZ-1276 then
 gave those four new wrong answers.

@@ -1,6 +1,5 @@
 // Answer gate for RawQuestion banks. It began as the gate of the short form,
 // whose answers are 1-3 words, and it keeps that name.
-// See references/short-form.md.
 //
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions/junior-tester.ts

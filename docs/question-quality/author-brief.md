@@ -25,10 +25,7 @@ developer of this tier has. Prefer questions that let the player do one of these
 
 Read these files first, and no other file of the repository:
 
-- `<ROOT>/.claude/skills/sharpening-quiz-questions/SKILL.md`, before the others. If this brief disagrees with it, follow the skill.
-- `<ROOT>/.claude/skills/sharpening-quiz-questions/references/`: `drafting-a-puzzle.md` first, then `language-rules.md`,
-  `context-checklist.md`, `assessment-types.md`, `distractor-rules.md`, `scenario-and-calibration-rules.md`
-- `<ROOT>/.claude/skills/sharpening-quiz-questions/examples/`: `short-pairs.ts` for the length and the tone, and `decisive-clue.ts` for the clue
+- `<ROOT>/.claude/skills/sharpening-quiz-questions/SKILL.md`. If this brief disagrees with it, follow the skill.
 - `<ROOT>/domain/src/vibe-coding-questions/junior.ts`, one question with an `intent`, and only for the layout of the file
 
 ## The order of the work

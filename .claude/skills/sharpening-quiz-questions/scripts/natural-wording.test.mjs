@@ -85,18 +85,3 @@ test('stem-stats exits 0 on a long sentence', () => {
     assert.equal(run.status, 0);
     assert.match(run.stdout, /^1\/1 stems with advice$/m);
 });
-
-for (const [gate, summary] of [
-    ['question-friction.mjs', '0/7 questions flagged, '],
-    ['short-form-stats.mjs', '0/7 questions flagged, '],
-    ['answer-length-stats.mjs', 'when that average is under 10 words): 0/7'],
-    ['option-parallelism.mjs', '0/7 questions flagged, 0 with advice only'],
-    ['stem-stats.mjs', '0/7 stems with advice'],
-]) {
-    test(`${gate} finds no flag in the examples of the decisive clue`, () => {
-        const run = spawnSync(process.execPath, [join(HERE, gate), join(HERE, '..', 'examples', 'decisive-clue.ts')], { encoding: 'utf8' });
-
-        assert.equal(run.status, 0);
-        assert.ok(run.stdout.includes(summary), run.stdout);
-    });
-}

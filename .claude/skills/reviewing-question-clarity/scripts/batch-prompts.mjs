@@ -16,7 +16,7 @@ import { parseArgs } from 'node:util';
 import { tierOf } from '../../../../server/src/domain/dist/question-intent.js';
 
 const REFERENCES = fileURLToPath(new URL('../references/', import.meta.url));
-const TYPES = fileURLToPath(new URL('../../sharpening-quiz-questions/references/assessment-types.md', import.meta.url));
+const TYPES = join(REFERENCES, 'assessment-types.md');
 const slashed = file => resolve(file).replaceAll('\\', '/');
 
 export const KINDS = {

@@ -9,7 +9,6 @@ import { assessmentTypeProblems, checkSkill, QUESTION_SKILLS } from './validate-
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'validate-question-skills.mjs');
-const TYPE_EXAMPLES = join(HERE, '..', 'examples', 'assessment-types.ts');
 
 const VALID = `---
 name: demo
@@ -51,16 +50,12 @@ const TYPE_LIST = `export const ASSESSMENT_TYPES: readonly string[] = [
     'prediction',
 ];
 `;
-const TYPE_SECTIONS = '# Types\n\n## `diagnosis`\n\n## `prediction`\n\n## When a claim is necessary\n';
-const DIAGNOSIS = "            assessmentType: 'diagnosis',\n";
-const PREDICTION = "            assessmentType: 'prediction',\n";
-const SIX_EXAMPLES = DIAGNOSIS.repeat(3) + PREDICTION.repeat(3);
+const TYPE_TABLE = '# Types\n\n| The player says | Type |\n|---|---|\n| "Why" | `diagnosis` |\n| "Next" | `prediction` |\n';
 
-/** Writes the type list, the reference file and the examples, with two types that agree unless a test changes one. */
-function writeTypes(root, { list = TYPE_LIST, sections = TYPE_SECTIONS, examples = SIX_EXAMPLES } = {}) {
+/** Writes the type list and the table, with two types that agree unless a test changes one. */
+function writeTypes(root, { list = TYPE_LIST, table = TYPE_TABLE } = {}) {
     write(root, 'domain/src/question-intent.ts', list);
-    write(root, '.claude/skills/sharpening-quiz-questions/references/assessment-types.md', sections);
-    write(root, '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts', examples);
+    write(root, '.claude/skills/reviewing-question-clarity/references/assessment-types.md', table);
     return root;
 }
 
@@ -462,35 +457,25 @@ for (const line of ["{ question: 'Q?', a: 'x', d: 'w' }", String.raw`a: 'It\'s',
     });
 }
 
-test('a type with a section and three examples has no problem', () => {
+test('a type with a row has no problem', () => {
     const root = writeTypes(repoWith(VALID));
 
     assert.deepEqual(assessmentTypeProblems(root), []);
 });
 
-test('a new type of the list with no section and no example is two problems', () => {
+test('a new type of the list with no row is a problem', () => {
     const root = writeTypes(repoWith(VALID), { list: TYPE_LIST.replace("    'prediction',", "    'prediction',\n    'estimation',") });
 
     assert.deepEqual(assessmentTypeProblems(root), [
-        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: has no section for the type estimation',
-        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has 0 example(s) of the type estimation, and 3 are necessary',
+        '.claude/skills/reviewing-question-clarity/references/assessment-types.md: has no row for the type estimation',
     ]);
 });
 
-test('a type with two examples is a problem', () => {
-    const root = writeTypes(repoWith(VALID), { examples: DIAGNOSIS.repeat(2) + PREDICTION.repeat(3) });
-
-    assert.deepEqual(assessmentTypeProblems(root), [
-        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has 2 example(s) of the type diagnosis, and 3 are necessary',
-    ]);
-});
-
-test('a type that left the list is a problem in the reference file and in the examples', () => {
+test('a type that left the list is a problem in the table', () => {
     const root = writeTypes(repoWith(VALID), { list: TYPE_LIST.replace("    'prediction',\n", '') });
 
     assert.deepEqual(assessmentTypeProblems(root), [
-        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: has a section for prediction, which is not in domain/src/question-intent.ts',
-        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has an example of prediction, which is not in domain/src/question-intent.ts',
+        '.claude/skills/reviewing-question-clarity/references/assessment-types.md: has a row for prediction, which is not in domain/src/question-intent.ts',
     ]);
 });
 
@@ -507,25 +492,9 @@ test('a repository with no type files names each absent file', () => {
 
     assert.deepEqual(assessmentTypeProblems(root), [
         'domain/src/question-intent.ts: does not exist',
-        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: does not exist',
-        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: does not exist',
+        '.claude/skills/reviewing-question-clarity/references/assessment-types.md: does not exist',
     ]);
 });
-
-for (const [gate, summary] of [
-    ['question-friction.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
-    ['short-form-stats.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
-    ['answer-length-stats.mjs', 'when that average is under 10 words): 0/18'],
-    ['option-parallelism.mjs', '0/18 questions flagged'],
-    ['stem-stats.mjs', '0/18 stems with advice'],
-]) {
-    test(`${gate} finds no flag in the worked examples of the types`, () => {
-        const run = spawnSync(process.execPath, [join(HERE, gate), TYPE_EXAMPLES], { encoding: 'utf8' });
-
-        assert.equal(run.status, 0);
-        assert.ok(run.stdout.includes(summary), run.stdout);
-    });
-}
 
 test('answer-length-stats names the file of a flagged question when the target is a folder', () => {
     const folder = mkdtempSync(join(PARENT, 'length-questions-'));

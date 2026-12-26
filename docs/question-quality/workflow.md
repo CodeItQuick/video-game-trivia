@@ -121,7 +121,7 @@ knowledge. Rewrite those first. For example, `sre.ts #7  disguised  104 words, d
 **No check of this table sees a necessary fact that is missing from a setup.** Friction fails a question of more than
 10 words with no setup, and Short form does so for 8 words or fewer in the short form. Without their setup, 69 of the 400 Vibe
 Coding questions still pass Friction. A setup that lost one fact passes too, because the sentences that stay are correct. The
-author removes the decisive clue as a test (`drafting-a-puzzle.md` of step 4), and the blind review of step 6 looks for the gap.
+author removes the decisive clue as a test (step 4), and the blind review of step 6 looks for the gap.
 
 The rules command takes a file, a folder, one question such as `rookie.ts#3`, or
 nothing for all banks. `--since main` checks only the changed questions, `--rule QQ001`

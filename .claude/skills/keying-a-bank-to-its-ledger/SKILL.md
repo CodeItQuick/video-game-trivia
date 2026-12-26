@@ -193,8 +193,8 @@ Leave the other claims uncovered.
 
 ### 5. Convert one tier file
 
-Follow Short-Form Conversion in
-`sharpening-quiz-questions/references/short-form.md`. Then the gate loop,
+Follow `sharpening-quiz-questions`. In the short form, the scenario goes in `setup`, `question` is one
+sentence, and each answer has one to five words. No two answers mean the same thing. Then the gate loop,
 which is where the time goes:
 
 ```bash

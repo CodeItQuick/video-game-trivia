@@ -16,7 +16,7 @@ const OBJECTIVES = 'objective-schema';
 What to do for each rule that can fail `questions:check`. docs/question-quality/commands.md names the owner of each one.
 */
 export const REPAIRS = {
-    [SCHEMA]: 'Correct the id or the intent, as references/intent-and-identity.md of sharpening-quiz-questions says',
+    [SCHEMA]: 'Correct the id or the intent, as domain/src/question-intent.ts says',
     [OBJECTIVES]: 'Correct the entry that the message names, as docs/learning-objectives/README.md says',
     QQ001: 'Write a different wrong answer',
     QQ002: 'Change the numbers so that no two answers overlap',
