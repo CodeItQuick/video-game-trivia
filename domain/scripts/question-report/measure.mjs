@@ -3,11 +3,16 @@
 // Each value of a measure is a count, so the measure of all banks is the sum of the banks, and a
 // comparison with the baseline needs no rounding.
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import {
     answerReasons, DISPLAYED, exceptionFor, loadBudgets, proseWords, setupReasons, structuredWords, totalReasons,
 } from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { gradeOf, plainCounts } from '../question-rules/rules/readability.mjs';
+
+const fromDomain = createRequire(import.meta.url);
+const { DIFFICULTY_OF_TIER, tierOf } = fromDomain('../../../server/src/domain/dist/question-intent.js');
+const { DIFFICULTY_MIX } = fromDomain('../../../server/src/domain/dist/questioners/tiered-questioner.js');
 
 const budgets = loadBudgets();
 const { settings } = JSON.parse(readFileSync(path.join(import.meta.dirname, '../question-rules/rules/readability.json'), 'utf8'));
@@ -53,6 +58,21 @@ function depthOf(questions) {
 }
 
 /**
+The tier of a question, from the name of its file, or undefined for a file with no known tier.
+*/
+export const tierOfQuestion = ({ bank, file }) => tierOf(`${bank}/${file.split(/[\\/]/).at(-1)}`);
+
+const playerWords = question => proseWords(question.setup) + proseWords(question.question) + sum(DISPLAYED, slot => proseWords(question.options[slot]));
+
+/**
+The questions and their words in each tier that has one.
+*/
+function tiersOf(questions) {
+    const own = Map.groupBy(questions.filter(one => tierOfQuestion(one)), one => tierOfQuestion(one));
+    return Object.fromEntries([...own].map(([tier, all]) => [tier, { questions: all.length, words: sum(all, one => playerWords(one)) }]));
+}
+
+/**
 The measure of one bank. `issues`, `rows` and `guesses` are the parts of the three checks that belong
 to the bank: the open issues of the rules, the review status of each question, and each strategy.
 */
@@ -72,6 +92,7 @@ export function measureOf({ questions, issues, rows, guesses }) {
             explanation: sum(questions, one => proseWords(one.explanation)),
             codeAndTables: sum(questions, one => sum([one.setup, one.question, ...DISPLAYED.map(slot => one.options[slot])], text => structuredWords(text))),
         },
+        tiers: tiersOf(questions),
         long: longOf(questions),
         depth: depthOf(questions),
         plain: added([{ letters: 0, words: 0, sentences: 0 }, ...questions.map(one => plainCounts(one, settings))]),
@@ -127,10 +148,25 @@ export function gradeOfQuestion(question) {
 }
 
 /**
+The words of one quiz, or undefined for a baseline from before the tiers were counted. A quiz draws
+DIFFICULTY_MIX, and both lists go from the junior tier to the staff tier. Questions that do not fill
+each planned tier, such as those of one file, give a quiz at their mean.
+*/
+function wordsOfQuiz({ questions, words, tiers }) {
+    if (!tiers) {return undefined;}
+    const mix = Object.values(DIFFICULTY_MIX);
+    const planned = Object.keys(DIFFICULTY_OF_TIER).map((name, at) => ({ count: mix[at], ...tiers[name] })).filter(one => one.count > 0);
+    const isFilled = planned.every(one => one.questions);
+    return Math.round(isFilled
+        ? sum(planned, one => one.count * one.words / one.questions)
+        : budgets.quizWords.questions * (words.setup + words.question + words.answers) / questions);
+}
+
+/**
 The reading effort of a measure: each value of E106 with its target. A measure with no such counts, such
 as an old baseline, gives no value.
 */
-export function readingOf({ questions = 0, words, long, plain }) {
+export function readingOf({ questions = 0, words, tiers, long, plain }) {
     if (!questions || !long || !plain) {return [];}
     const { setupWords, totalWords, quizWords, readingGrade, formats } = budgets;
     const total = words.setup + words.question + words.answers;
@@ -138,7 +174,7 @@ export function readingOf({ questions = 0, words, long, plain }) {
         { name: 'mean words of a question', target: range(totalWords), value: mean(total, questions) },
         { name: 'mean words of a setup', target: range(setupWords), value: mean(words.setup, questions) },
         { name: 'mean words of an answer', target: range(formats.standard.answerWords), value: mean(words.answers, DISPLAYED.length * questions) },
-        { name: `words of a quiz of ${quizWords.questions} questions`, target: range(quizWords), value: Math.round(quizWords.questions * total / questions) },
+        { name: `words of a quiz of ${quizWords.questions} questions`, target: range(quizWords), value: wordsOfQuiz({ questions, words, tiers }) },
         { name: 'reading grade, with no technical terms', target: range(readingGrade), value: plain.sentences ? mean(gradeOf(plain), 1) : undefined },
         { name: `questions with a setup over ${setupWords.limit} words`, target: 'a reason', value: long.setup },
         { name: `questions over ${totalWords.limit} words`, target: 'a reason', value: long.total },
