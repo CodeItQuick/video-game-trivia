@@ -40,6 +40,11 @@
           "id": "vibe_coding.say-what-the-ai-cannot-know.translated-request",
           "pattern": "lost-in-translation",
           "description": "A builder writes the request in a second language and leaves out a condition that has no simple word there. The result handles every case except that one."
+        },
+        {
+          "id": "vibe_coding.say-what-the-ai-cannot-know.data-the-chat-cannot-see",
+          "pattern": "hidden-data",
+          "description": "A developer asks for a function that adds the prices of a cart. The API returns each price as a string, and the request does not say so."
         }
       ],
       "evidence": [

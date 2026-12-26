@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "score": 91,
+      "verdict": "reword",
+      "why": "The score is 91 of 100, and that gives keep. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The population is wider: The words \"Your checkout API\" suggest a person who works on a real shop, and the evidence covers only programming students. The question does not say how often such a person omits a detail, so the gap is small. Fix: Make the writer of the prompt a beginner, for example \"You are new to programming, and you build a practice shop.\""
+        }
+      ],
+      "improvements": [
+        "Evidence alignment: major: population of the question against its evidence, 'wider': The words \"Your checkout API\" suggest a person who works on a real shop, and the evidence covers only programming students. The question does not say how often such a person omits a detail, so the gap is small.",
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The setup moves a finding about students to a person who can be a professional. A player who learns the exact finding does the same thing: the player puts the key detail of the data in the prompt.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

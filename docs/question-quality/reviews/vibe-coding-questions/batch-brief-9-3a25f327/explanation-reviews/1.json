@@ -1,0 +1,81 @@
+{
+  "explanationKey": "Rd610l8srrZc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An AI fills a gap in a prompt with the usual case, so state each point where your case is not the usual one.",
+    "situation": "You ask an AI chat for an SQL query that counts the orders of each year. Your company starts its financial year in April, and the report must use financial years. The prompt says only \"per year\".",
+    "action": "Tell the chat that the year starts in April, because it will probably group by calendar year.",
+    "difference": "The task is a report query and not a sum in JavaScript. The deciding fact is a business rule about dates, and not the data type of a field.",
+    "stopsWhere": "The principle gives no advice when you do not know what the usual case is, or do not know that your data is different. Then you cannot name the gap, and you must test the result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The quotes around \"12.50\" show a string\" and the result \"012.505.005.00\" support the marked answer. The result is correct for a loop from 0 over the three rows.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The value \"12.50\", the second pen, the empty cart and the two decimals are all in the displayed setup or answers. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"+ joins a string to what comes before it\", so the loop builds text and not a sum.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the two decimals reads \"Two decimals change how you show a number, and not how you add it\". The amount 22.5 is right without that fact. The question says \"shows the right total\", so the word \"show\" is a little close to that answer, but the player still learns that the amount does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The explanation reports no research. \"An AI fills a gap in your prompt with the usual case\" reads as the rule of the author, and not as a result of a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The boundary limits the finding to programming students and to two models. These limits do not change the use of the answer, because the decision rests on the displayed data and on JavaScript.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives two things to do: \"tell it where your data is different\" and \"paste one real record into the prompt\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The quotes around the prices and the silence of the prompt about them are in the setup. \"A normal loop from 0\" is knowledge of how such code is written, and not a new fact of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "No research finding is mentioned, so no cause is given for one. The cause of the wrong total is how JavaScript works.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "Sentence one gives the idea that an AI fills a gap with the usual case. Sentence two gives the deciding fact: a price is usually a number, and the prompt \"does not say that yours is not\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "\"Tell it where your data is different\" decides the case of a financial year that starts in April, which has another task and another deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "explanationKey": "Rd610l8srrZc",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "An AI fills a gap in a prompt with the usual case, so state each point where your case is not the usual one.",
+        "situation": "You ask an AI chat for an SQL query that counts the orders of each year. Your company starts its financial year in April, and the report must use financial years. The prompt says only \"per year\".",
+        "action": "Tell the chat that the year starts in April, because it will probably group by calendar year.",
+        "difference": "The task is a report query and not a sum in JavaScript. The deciding fact is a business rule about dates, and not the data type of a field.",
+        "stopsWhere": "The principle gives no advice when you do not know what the usual case is, or do not know that your data is different. Then you cannot name the gap, and you must test the result.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

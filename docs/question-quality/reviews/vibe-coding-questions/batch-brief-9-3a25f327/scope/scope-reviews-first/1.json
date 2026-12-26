@@ -1,0 +1,100 @@
+{
+  "questionKey": "YbydUCSQImkv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who works on a checkout with its own API (\"your checkout API\") and who prompts an AI chat.",
+      "inEvidence": "\"120 beginning coders\" and \"more than 900 CS1 students\". The boundary says \"Programming students, not non-programmers\".",
+      "standing": "wider",
+      "explanation": "The words \"your checkout API\" put the player in a working product. The claim covers only students in a first course. A player will apply the lesson to professional prompts, which the claim did not study.",
+      "suggestedFix": "Make the writer of the prompt a beginner, for example \"In your first programming course, you are about to send this prompt\", or add a claim that covers professional developers."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The player writes a prompt in words for a small function, and the prompt leaves out the type of the price.",
+      "inEvidence": "Students wrote and edited prompts for programming problems \"at their own skill level\", and the common failure was \"leaving out key details\".",
+      "standing": "match",
+      "explanation": "A prompt for a short function that leaves out a detail of its input is one specific case of the studied situation. The checkout and the JSON are added details that do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the prompt gives code with the right total.",
+      "inEvidence": "Whether students could write \"working prompts\", and which failure was the most common.",
+      "standing": "match",
+      "explanation": "Both are about a prompt that does or does not lead to correct code. \"Shows the right total\" is the concrete form of a working prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The prompt needs a detail that it leaves out, so the omission is the problem.",
+      "inEvidence": "\"The most common failure ... was leaving out key details\".",
+      "standing": "match",
+      "explanation": "Both treat a missing key detail as the failure. The claim does not say that string prices are such a detail. That step comes from the JSON in the setup and from the behavior of JavaScript.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no model, no year and no level of experience.",
+      "inEvidence": "A code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "The models and the years do not change which of the four facts the prompt needs, because the chat \"cannot see your data\". The limit to students is judged under the population.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The prompt \"needs\" one fact so that the total is right.",
+      "inEvidence": "Moderate grade. Omission is the most common failure, and not the only one.",
+      "standing": "match",
+      "explanation": "The question asks which fact to supply. It does not say how often a prompt without the fact fails, or that each chat fails. The setup supports the choice among the four facts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\": a controlled study, and an observed count of failures in a course."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing type of the price leads to a wrong total.",
+      "inEvidence": "Left-out details were the most common failure of the prompts of students.",
+      "severity": "none",
+      "explanation": "The question states no cause for the finding. The link from a string price to a wrong total comes from how the code works, and the setup shows the string.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One prompt lacks one needed fact.",
+      "inEvidence": "A result about groups of 120 and more than 900 students.",
+      "severity": "none",
+      "explanation": "The question does not predict that this player forgets details because groups do. The gap is visible in the displayed prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The prompt \"needs\" the fact for the right total.",
+      "inEvidence": "The most common failure, with no statement that each omission fails.",
+      "severity": "none",
+      "explanation": "\"Need\" asks what to add for a dependable result. The question does not say that a chat always writes wrong code without the fact.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds a gap before the prompt is sent.",
+      "inEvidence": "Failure types counted across many student prompts.",
+      "severity": "none",
+      "explanation": "No system failed in the scenario (\"You are about to send\"), so the question explains no failure with a count from many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The lesson applies to a person with a production checkout and to \"an AI chat\" of any kind.",
+      "inEvidence": "Programming students, a code model of 2023 and GPT-4o mini.",
+      "severity": "minor",
+      "explanation": "The question moves a finding about students to work on a product. The player would do the same with the exact finding: state the detail that the chat cannot see. The correct answer rests on the displayed data and not on the population.",
+      "suggestedFix": "Set the scenario in a first programming course, or add a claim about professional developers."
+    }
+  ]
+}

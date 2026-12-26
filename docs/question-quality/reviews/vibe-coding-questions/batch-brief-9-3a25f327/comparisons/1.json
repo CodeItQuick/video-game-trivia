@@ -1,0 +1,7 @@
+{
+  "questionKey": "YbydUCSQImkv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the detail that a prompt leaves out and that makes the generated code give a wrong result. The reviewer adds the method, which is to compare the prompt with the real data. That is a narrower statement of the same concept. The text tests it: \"Which fact does the prompt need so that your checkout shows the right total?\" The player chooses what to add to the prompt, so practical-application fits. The answer needs the behavior of + with strings, which the written knowledge names. The three other facts are true of carts, so the player must reason about their effect on the sum.",
+  "flags": []
+}

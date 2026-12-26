@@ -2,11 +2,11 @@
   "area": "vibe_coding",
   "questions": [
     {
-      "questionKey": "dGC12JoXxMcm",
-      "version": "dGC12JoXxMcm",
+      "questionKey": "YbydUCSQImkv",
+      "version": "YbydUCSQImkv",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
-      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.late-fee"
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.data-the-chat-cannot-see"
     },
     {
       "questionKey": "Bsij0Jts79l/",

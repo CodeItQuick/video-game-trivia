@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798280519261",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Missing Details"
+      ],
+      "intent": {
+        "learningObjective": "Find the missing detail in a prompt that lets the LLM build a version with a wrong result for the user.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "in JavaScript, + joins a string to the value before it, and adds only when both values are numbers"
+        ],
+        "essentialContext": [
+          "Decisive clue: each price in the cart is in quotes, so it is a string",
+          "the chat cannot see the data",
+          "the prompt says only that an item has a price"
+        ],
+        "misconceptionTested": "a request that is clear to its writer is complete for the AI",
+        "evidenceClaimIds": [
+          "vibe_coding-87"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A sum over an empty cart fails unless the prompt names that case.",
+            "whyPlausible": "A reduce with no start value does throw an error on an empty array.",
+            "whyIncorrect": "The usual sum starts at 0, so an empty cart gives 0 with no extra instruction.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A sum counts two rows with the same name only once.",
+            "whyPlausible": "The cart shows the pen twice, and duplicates do cause errors in other code.",
+            "whyIncorrect": "Each pen is its own row, and a sum over the rows adds both prices.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The AI must know the number of decimals to add prices correctly.",
+            "whyPlausible": "Money often needs rounding when a page shows it.",
+            "whyIncorrect": "The number of decimals changes how a total looks, and the joined strings stay wrong.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

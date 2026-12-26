@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798280519261",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "setup": "You are about to send this prompt to an AI chat: \"Write a JavaScript function cartTotal(items). Each item has a name and a price. Return the sum of the prices.\"\nThe chat cannot see your data. Your checkout API returns carts like this:\n```json\n[\n  { \"name\": \"Mug\", \"price\": \"12.50\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" },\n  { \"name\": \"Pen\", \"price\": \"5.00\" }\n]\n```",
+      "question": "Which fact does the prompt need so that your checkout shows the right total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A price is a string"
+        },
+        {
+          "label": "B",
+          "text": "A cart can be empty"
+        },
+        {
+          "label": "C",
+          "text": "A price has two decimals"
+        },
+        {
+          "label": "D",
+          "text": "A cart can repeat an item"
+        }
+      ]
+    }
+  ]
+}

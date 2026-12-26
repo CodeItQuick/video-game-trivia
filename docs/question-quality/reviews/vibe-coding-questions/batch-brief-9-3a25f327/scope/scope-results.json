@@ -1,0 +1,41 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "YbydUCSQImkv",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "\"You\" are a person with a checkout API who sends a prompt for a small function to an AI chat. The setup does not say that the person is a beginner.",
+          "inEvidence": "\"120 beginning coders\" and \"more than 900 CS1 students\". The boundary says \"Programming students, not non-programmers\".",
+          "standing": "wider",
+          "explanation": "The words \"Your checkout API\" suggest a person who works on a real shop, and the evidence covers only programming students. The question does not say how often such a person omits a detail, so the gap is small.",
+          "suggestedFix": "Make the writer of the prompt a beginner, for example \"You are new to programming, and you build a practice shop.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "Any person with a checkout API who uses any AI chat.",
+          "inEvidence": "\"Programming students\", with \"a code model of 2023\" and \"GPT-4o mini\".",
+          "severity": "minor",
+          "explanation": "The setup moves a finding about students to a person who can be a professional. A player who learns the exact finding does the same thing: the player puts the key detail of the data in the prompt.",
+          "suggestedFix": "Make the writer of the prompt a beginner, for example \"You are new to programming, and you build a practice shop.\""
+        }
+      ]
+    }
+  ]
+}
