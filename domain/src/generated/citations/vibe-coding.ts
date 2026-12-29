@@ -541,6 +541,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do you do first, so that you can trust the next reports?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-36",
+            "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
+            "grade": "moderate",
+            "boundary": "Two 2026 end-to-end web application benchmarks with frontier models",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Vibe Code Bench: Evaluating AI Models on End-to-End Web Application Development",
+                    "url": "https://consensus.app/papers/details/3a5167cbba275188ab1f07f6421ce910/?utm_source=claude_desktop",
+                    "authors": "H. Tran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 14,
+                    "title": "ViBench: A Benchmark on Vibe Coding",
+                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
+                    "authors": "P. Zhong et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do you do for the freeze?": [
         {
             "area": "vibe_coding",
@@ -875,6 +901,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that tell you?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-74",
+            "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+            "grade": "moderate",
+            "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Evaluating LLM-generated code for domain-specific languages: molecular dynamics with LAMMPS",
+                    "url": "https://consensus.app/papers/details/3de8fe41aa605c18acfb634ec3724470/?utm_source=claude_desktop",
+                    "authors": "Ethan W. Holbrook et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 78,
+                    "title": "Toward Automated and Trustworthy Scientific Analysis and Visualization with LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/95ee7fe6177159c3824afb8dc30e0db8/?utm_source=claude_desktop",
+                    "authors": "Apu Kumar Chakroborti et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 79,
+                    "title": "Generating Statistical Charts with Validation-Driven LLM Workflows",
+                    "url": "https://consensus.app/papers/details/ed746e3eca2852f181d7c61b2dfe5886/?utm_source=claude_desktop",
+                    "authors": "Pavlin G. Poličar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the browser do when a customer chooses Blue?": [
         {
             "area": "vibe_coding",
@@ -988,39 +1047,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Constraint Decay: The Fragility of LLM Agents in Backend Code Generation",
                     "url": "https://consensus.app/papers/details/3fc44ce403e255d69c38aba9dd9aee20/?utm_source=claude_desktop",
                     "authors": "Francesco Dente et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "What does the method return for 212 °F, the boiling point of water?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-74",
-            "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
-            "grade": "moderate",
-            "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 77,
-                    "title": "Evaluating LLM-generated code for domain-specific languages: molecular dynamics with LAMMPS",
-                    "url": "https://consensus.app/papers/details/3de8fe41aa605c18acfb634ec3724470/?utm_source=claude_desktop",
-                    "authors": "Ethan W. Holbrook et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 78,
-                    "title": "Toward Automated and Trustworthy Scientific Analysis and Visualization with LLM-Generated Code",
-                    "url": "https://consensus.app/papers/details/95ee7fe6177159c3824afb8dc30e0db8/?utm_source=claude_desktop",
-                    "authors": "Apu Kumar Chakroborti et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 79,
-                    "title": "Generating Statistical Charts with Validation-Driven LLM Workflows",
-                    "url": "https://consensus.app/papers/details/ed746e3eca2852f181d7c61b2dfe5886/?utm_source=claude_desktop",
-                    "authors": "Pavlin G. Poličar et al.",
                     "year": 2026
                 }
             ]
@@ -1232,32 +1258,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What happens when company B saves its invoice 1?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-52",
-            "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
-            "grade": "moderate",
-            "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 45,
-                    "title": "Context Before Code: An Experience Report on Vibe Coding in Practice",
-                    "url": "https://consensus.app/papers/details/e3aaea2584f953e59631d857b4c4d751/?utm_source=claude_desktop",
-                    "authors": "Md Nasir Uddin Shuvo et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 44,
-                    "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
-                    "url": "https://consensus.app/papers/details/6d214776eb2f5e12bfb853b2c1a5a47f/?utm_source=claude_desktop",
-                    "authors": "Jie Li et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "What happens when you try the new picker with only the keyboard?": [
         {
             "area": "vibe_coding",
@@ -1279,6 +1279,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Insights and Implications of Evaluating Accessibility Compliance in AI-Generated Web Interfaces",
                     "url": "https://consensus.app/papers/details/ea679cdb2c045717a213857e7890976d/?utm_source=claude_desktop",
                     "authors": "Alexandra E. Gurita et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What helps you most to judge it?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-75",
+            "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+            "grade": "moderate",
+            "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Non-Programmers Can Label Programs Indirectly via Active Examples: A Case Study with Text-to-SQL",
+                    "url": "https://consensus.app/papers/details/534314a818b45f41b3ca6c2210610cd0/?utm_source=claude_desktop",
+                    "authors": "Ruiqi Zhong et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 69,
+                    "title": "ViseGPT: Towards Better Alignment of LLM-generated Data Wrangling Scripts and User Prompts",
+                    "url": "https://consensus.app/papers/details/7d759f0b06f75f4a9543daba9dc6f122/?utm_source=claude_desktop",
+                    "authors": "Jiajun Zhu et al.",
                     "year": 2025
                 }
             ]
@@ -1457,6 +1483,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d61fd0859c28525f9aa4ebd266222457/?utm_source=claude_desktop",
                     "authors": "Charlotte Kobiella et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What usually takes most of the work?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-52",
+            "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+            "grade": "moderate",
+            "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Context Before Code: An Experience Report on Vibe Coding in Practice",
+                    "url": "https://consensus.app/papers/details/e3aaea2584f953e59631d857b4c4d751/?utm_source=claude_desktop",
+                    "authors": "Md Nasir Uddin Shuvo et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 44,
+                    "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
+                    "url": "https://consensus.app/papers/details/6d214776eb2f5e12bfb853b2c1a5a47f/?utm_source=claude_desktop",
+                    "authors": "Jie Li et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -3515,32 +3567,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which fault explains both reports?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-36",
-            "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
-            "grade": "moderate",
-            "boundary": "Two 2026 end-to-end web application benchmarks with frontier models",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 13,
-                    "title": "Vibe Code Bench: Evaluating AI Models on End-to-End Web Application Development",
-                    "url": "https://consensus.app/papers/details/3a5167cbba275188ab1f07f6421ce910/?utm_source=claude_desktop",
-                    "authors": "H. Tran et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "Which fault in the page explains both test results?": [
         {
             "area": "vibe_coding",
@@ -4793,32 +4819,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Boardwalk: Towards a Framework for Creating Board Games with LLMs",
                     "url": "https://consensus.app/papers/details/1b724acc60bb5231a7dc6e56c4fd7938/?utm_source=claude_desktop",
                     "authors": "Á. G. Becker et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "Which scores do you test next to check that the function compares them as numbers?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-75",
-            "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
-            "grade": "moderate",
-            "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 80,
-                    "title": "Non-Programmers Can Label Programs Indirectly via Active Examples: A Case Study with Text-to-SQL",
-                    "url": "https://consensus.app/papers/details/534314a818b45f41b3ca6c2210610cd0/?utm_source=claude_desktop",
-                    "authors": "Ruiqi Zhong et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 69,
-                    "title": "ViseGPT: Towards Better Alignment of LLM-generated Data Wrangling Scripts and User Prompts",
-                    "url": "https://consensus.app/papers/details/7d759f0b06f75f4a9543daba9dc6f122/?utm_source=claude_desktop",
-                    "authors": "Jiajun Zhu et al.",
                     "year": 2025
                 }
             ]

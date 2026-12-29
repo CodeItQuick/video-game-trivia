@@ -1491,6 +1491,11 @@
           "id": "vibe_coding.check-against-a-known-answer.moving-data-comparison",
           "pattern": "snapshot-comparison",
           "description": "An agent rewrote a slow report as a new query. The trusted old query gives other totals, but orders change while you compare them."
+        },
+        {
+          "id": "vibe_coding.check-against-a-known-answer.function-you-cannot-read",
+          "pattern": "known-result-or-opinion",
+          "description": "A developer cannot read a generated function and chooses how to judge if it does what they asked."
         }
       ],
       "evidence": [
@@ -1695,6 +1700,11 @@
           "id": "vibe_coding.name-what-a-passed-check-did-not-see.team-without-admin",
           "pattern": "check-by-one-user",
           "description": "A generated transaction keeps the last admin in a team when one person tries it. A week later, a team has no admin."
+        },
+        {
+          "id": "vibe_coding.name-what-a-passed-check-did-not-see.cost-script-no-error",
+          "pattern": "no-error-is-not-correct",
+          "description": "A generated script prints the monthly costs of a user and shows no error message."
         }
       ],
       "evidence": [
@@ -1907,6 +1917,11 @@
           "id": "vibe_coding.get-a-check-that-is-independent.rule-for-old-and-new-orders",
           "pattern": "explained-database-rule",
           "description": "An agent suggests a database rule for new orders and explains what it does to the old ones. Staff still update the old orders."
+        },
+        {
+          "id": "vibe_coding.get-a-check-that-is-independent.the-dashboard-works",
+          "pattern": "vague-requirement-two-testers",
+          "description": "Two agents test one app against the requirement that the dashboard works, and their reports disagree."
         }
       ],
       "evidence": [
@@ -2246,6 +2261,11 @@
           "id": "vibe_coding.report-the-fault-with-its-facts.idle-new-servers",
           "pattern": "general-explanation-against-numbers",
           "description": "An agent adds four servers to a slow service. The clients keep long connections open, and the new servers get no calls."
+        },
+        {
+          "id": "vibe_coding.report-the-fault-with-its-facts.save-button-does-not-work",
+          "pattern": "what-the-ai-cannot-find",
+          "description": "A developer tells an agent that can read the whole project only that the save button does not work."
         }
       ],
       "evidence": [
@@ -2963,6 +2983,11 @@
           "id": "vibe_coding.list-what-production-adds.login-limit-under-attack",
           "pattern": "limit-meets-an-attacker",
           "description": "An agent adds a limit for failed logins. Attackers with thousands of addresses try one account, and a stranger must not lock out its owner."
+        },
+        {
+          "id": "vibe_coding.list-what-production-adds.one-day-demo",
+          "pattern": "where-the-work-goes",
+          "description": "A demo that an AI built in one day works, and the developer prepares it for real customers."
         }
       ],
       "evidence": [

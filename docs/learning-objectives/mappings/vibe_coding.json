@@ -9,39 +9,39 @@
       "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.smart-enough-to-know"
     },
     {
-      "questionKey": "HsNCqxaNdpjg",
-      "version": "HsNCqxaNdpjg",
+      "questionKey": "ihx/02MLMyU6",
+      "version": "ihx/02MLMyU6",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.check-against-a-known-answer",
-      "scenarioId": "vibe_coding.check-against-a-known-answer.scores-sorted-as-text"
+      "scenarioId": "vibe_coding.check-against-a-known-answer.function-you-cannot-read"
     },
     {
-      "questionKey": "mOdBt7WGDzi3",
-      "version": "mOdBt7WGDzi3",
+      "questionKey": "5S3w+L/fjPwr",
+      "version": "5S3w+L/fjPwr",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
-      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.html-instead-of-json"
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.save-button-does-not-work"
     },
     {
-      "questionKey": "zRFc5+3C+sQM",
-      "version": "zRFc5+3C+sQM",
+      "questionKey": "EioV+z8QqnyV",
+      "version": "EioV+z8QqnyV",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.list-what-production-adds",
-      "scenarioId": "vibe_coding.list-what-production-adds.second-company-invoice-number"
+      "scenarioId": "vibe_coding.list-what-production-adds.one-day-demo"
     },
     {
-      "questionKey": "cyL4BEAqrdvk",
-      "version": "cyL4BEAqrdvk",
+      "questionKey": "2IgG5FxaOJ9o",
+      "version": "2IgG5FxaOJ9o",
       "file": "junior.ts",
       "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
-      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.fahrenheit-to-celsius"
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.cost-script-no-error"
     },
     {
-      "questionKey": "wkWZ6YkqflAw",
-      "version": "wkWZ6YkqflAw",
+      "questionKey": "9DvEENnF34V9",
+      "version": "9DvEENnF34V9",
       "file": "junior.ts",
-      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
-      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.blank-dashboard"
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.the-dashboard-works"
     },
     {
       "questionKey": "qNkdaLRkUd1x",
