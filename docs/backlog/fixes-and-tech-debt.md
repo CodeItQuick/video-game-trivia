@@ -2841,6 +2841,24 @@ server suite with "Test timed out in 5000ms", in the tests that use `sitUntilRec
 
 ---
 
+### QUIZ-1390 · The browser tests fail on Linux because the start scripts set variables the Windows way
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the user's `npm run e2e` on Linux on 2026-12-29, where 6 of the first 7 tests failed. `start:server` in `package.json` runs `set NODE_ENV=dev &&`, which sets
+nothing in a Linux shell. The server then starts without its dev CORS rule, so the frontend on port 5173 cannot call it and shows "Failed to load the track". CI passes because
+`.github/workflows/checks.yml` sets `NODE_ENV: dev` itself. `NODE_ENV=dev npm run e2e` works on Linux. `start:frontend` has the same fault with `VITE_NODE_ENV`.
+
+**The cost:** the browser tests fail for a reason that has nothing to do with the change, and the app does not load when it is started with the documented scripts.
+
+**Acceptance Criteria:**
+- `npm run e2e` passes on Linux with no variable set by hand
+- `npm run start:server` and `npm run start:frontend` still work on Windows
+
+**Shipped:** `server/dev.env` holds `NODE_ENV=dev`, and `start:server` and the `dev` script of the server load it with `--env-file`. `start:frontend` lost `VITE_NODE_ENV`, which
+nothing read. `checks.yml` no longer sets the variable, so CI tests the script itself. On Linux, `npm run e2e` passed with `NODE_ENV` unset: 68 passed, 1 skipped. The new
+scripts use nothing that depends on the shell, but nobody ran them on Windows.
+
+---
+
 ## E61 — Domain Scripts
 
 **E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
@@ -3182,3 +3200,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | Yes |
 | QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | Yes |
 | QUIZ-1389 | The recycled-bank tests time out when the computer is busy | E2 Tech Debt | P3 | No |
+| QUIZ-1390 | The browser tests fail on Linux because the start scripts set variables the Windows way | E2 Tech Debt | P2 | Yes |
